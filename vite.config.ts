@@ -248,6 +248,18 @@ export default defineConfig({
 
   server: {
     host: '0.0.0.0',
-    port: 3000
+    port: 3000,
+    // Песочница: воркер MVSEP пускает только Origin https://app.mybelive.com,
+    // поэтому браузер с localhost:3000 блокировал бы ответ. Дев-прокси делает
+    // запрос same-origin для браузера и подставляет разрешённый Origin наружу.
+    proxy: {
+      '/mvsep-worker': {
+        target: 'https://belive-mvsep.nikitosss007.workers.dev',
+        changeOrigin: true,
+        secure: true,
+        rewrite: (path) => path.replace(/^\/mvsep-worker/, ''),
+        headers: { Origin: 'https://app.mybelive.com' },
+      },
+    },
   }
 })
