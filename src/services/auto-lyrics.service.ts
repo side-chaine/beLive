@@ -1799,6 +1799,14 @@ async function _fetchLrclib(
  * Returns array sorted by score (best first).
  * Used by LRC Version Picker UI.
  */
+/** Первый таймкод LRC в секундах. 0 — если его нет. */
+function firstTimestamp(lrc: string): number {
+  const m = /^\[(\d{1,2}):(\d{2})(?:[.:](\d{1,3}))?\]/m.exec(lrc || '');
+  if (!m) {return 0;}
+  const frac = m[3] ? parseInt(m[3], 10) / (m[3].length === 3 ? 1000 : 100) : 0;
+  return parseInt(m[1], 10) * 60 + parseInt(m[2], 10) + frac;
+}
+
 export async function fetchLrcVersions(
   artist: string,
   title: string,
@@ -1822,6 +1830,17 @@ export async function fetchLrcVersions(
       Math.abs((r.duration || 0) - trackDurationSec) <= 5
     );
 
+    // Согласие версий: у большинства первый таймкод одинаковый. Версия, которая
+    // стартует на 4–5 с позже остальных, — другой монтаж с более длинным интро,
+    // и её тайминги уезжают на всю песню. Ровно это и случилось на «The
+    // Unforgiven II»: выбралась 552432 (0:42.29) при девятнадцати версиях с
+    // 0:37, и маркеры вставали на 4–5 с позже вокала.
+    const firstTimes = synced
+      .map((r: any) => firstTimestamp(r.syncedLyrics))
+      .filter((t: number) => t > 0)
+      .sort((a: number, b: number) => a - b);
+    const consensus = firstTimes.length ? firstTimes[Math.floor(firstTimes.length / 2)] : 0;
+
     // Score: duration proximity + line count
     const versions: LrcVersion[] = synced.map((r: any) => {
       const durationDelta = Math.abs((r.duration || 0) - trackDurationSec);
@@ -1829,10 +1848,14 @@ export async function fetchLrcVersions(
         (l: string) => /^\[\d/.test(l)
       ).length;
 
-      // Score: closer duration = better, more lines = slightly better
+      // Score: closer duration = better, more lines = slightly better,
+      // отрыв от общего первого таймкода — штраф.
       const durationScore = Math.max(0, 10 - durationDelta * 2);
       const lineScore = Math.min(5, lineCount / 10);
-      const score = durationScore + lineScore;
+      const first = firstTimestamp(r.syncedLyrics);
+      const driftPenalty =
+        consensus > 0 && first > 0 ? Math.min(4, Math.abs(first - consensus) / 1.5) : 0;
+      const score = durationScore + lineScore - driftPenalty;
 
       return {
         id: r.id || 0,
