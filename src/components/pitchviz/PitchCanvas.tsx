@@ -605,7 +605,9 @@ function selfTest(
   // Шов у 902 ≠ «нет высоты». scream (316 шт.) и creak — это «высота есть, цель не та»:
   // внутри лежат кадры с conf 0.96 и +5887 ¢. Поэтому проверяем СТРУКТУРУ швов и то,
   // что ни одна плашка не натянута поверх шва (bug4-no-edge-over-seam ниже).
-  const seamReasons = new Set(['no-ref', 'scream', 'creak', 'low-conf', 'octave'])
+  // v1r3: причины шва — residue / mix / low-conf / depth / outlier / scream (scream в этих файлах = 0)
+  const seamReasons = new Set(['no-ref', 'scream', 'creak', 'low-conf', 'octave',
+    'residue', 'mix', 'depth', 'outlier'])
   const seamOk = d.seams.every((s, i) => {
     const r = (s as { reason?: string }).reason ?? ''
     return s.t1 > s.t0 && seamReasons.has(r) && (i === 0 || s.t0 >= d.seams[i - 1].t0)

@@ -12,6 +12,10 @@ export interface Frame {
   kStar: -1 | 0 | 1 | null; vetoReason: string | null; creak: boolean; residue: boolean
   /** 902: знаменатель масок отказа. Без него «нет звука» и «звук есть, но отказ» неотличимы. */
   voiced?: boolean
+  /** v1r3: акустическая ось кадра — тишина / тихий звук / голос. Не путать с вердиктом. */
+  acoustic?: 'silence' | 'quiet' | 'voiced'
+  /** v1r3: кадр требует вердикта (есть высота, но судить ещё нельзя) */
+  needsVerdict?: boolean
 }
 export interface VoiceFrame {
   tContent: number; f0Cents: number | null; conf: number; octUp: boolean
@@ -35,6 +39,13 @@ export interface Meta {
   tonRef?: true
   /** эталон — контур вокального стема (движок на vocalReferenceTap) */
   stemRef?: true
+  /** v1r3: явные знаменатели 902 — доли считаем от них, а не от общего числа кадров */
+  denominators?: {
+    framesTotal: number; voiced: number; judged: number; refusedVoiced: number
+    silenceFrames: number; quietFrames: number
+    silenceSec: number; quietSec: number; voicedSec: number
+    judgedSec: number; refusedVoicedSec: number
+  }
   /** живой поток: конец данных = «сейчас», а не последний кадр буфера */
   live?: true
 }
