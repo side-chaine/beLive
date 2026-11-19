@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import styles from './PitchCanvas.module.css'
 import { adaptPayload, type Frame, type PitchVizData, type Plaque, type VoiceFrame, type ZoomLevel } from './contract'
-import { anchorWindow, buildNotes, isEnd, type SegFrame } from './notes'
+import { anchorWindow, buildNotes, isEnd, QUANT_PORT, type SegFrame } from './notes'
 import { paintNotes, type NoteDrawn } from './notes-render'
 import { runNoteChecks } from './note-checks'
 import { makeFixture } from './fixtures'
@@ -521,6 +521,22 @@ function draw(
   if (tMaxNow <= now + 0.5) {
     ctx.fillStyle = C.text2
     ctx.fillText('контур вперёд: жду 902', Math.max(8, W - 150), 12)
+  }
+  // Диагностика для приёмки: видно, ЧЕЙ это конец — данных, окна или квантования.
+  // В консоли: __pvizDraw · рядом __pvizFeed (движок эталона и голоса).
+  if (typeof window !== 'undefined'
+    && document.documentElement.dataset.s702 === 'on') {
+    const confs = wideRef.filter((f) => f.f0Cents !== null).map((f) => f.conf).sort((a, b) => a - b)
+    const med = confs.length > 0 ? confs[confs.length >> 1] : 0
+    ;(window as unknown as Record<string, unknown>).__pvizDraw = {
+      w0: +view.w0.toFixed(2), w1: +view.w1.toFixed(2), now: +now.toFixed(2),
+      tMax: +tMaxNow.toFixed(2), endBranch: isEnd(now, tMaxNow),
+      refFrames: wideRef.length, refVoiced: confs.length, refConfMed: +med.toFixed(2),
+      confFloor: QUANT_PORT.confFloor,
+      notesDrawn: notesOut.reduce((a, r) => a + r.notes.length, 0),
+      dotsDrawn: notesOut.reduce((a, r) => a + r.dots.length, 0),
+      byTrack: notesOut.map((r) => ({ t: r.track, n: r.notes.length, d: r.dots.length })),
+    }
   }
 
   const times = d.ref.map((f) => f.tContent)
