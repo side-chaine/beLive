@@ -71,6 +71,25 @@ const spans = (v: unknown): Span[] =>
     })
     .filter((p): p is Span => p !== null)
 
+/**
+ * Живой писатель (902 bridge) публикует ЧАСТИЧНУЮ meta: writer, quant, clockMap, maskId —
+ * без sr/draw/stemSha. Полотно же считает от sr и draw. Без нормализации был TypeError
+ * `reading 'nMin'` и чёрный экран всего приложения: визуал не имеет права падать.
+ * sr берём из clockMap (у живого потока там 1000 — миллисекунды транспорта).
+ */
+export function requireMeta(m: Partial<Meta> | null | undefined): Meta {
+  const src = m ?? {}
+  const sr = num(src.sr) ?? num(src.clockMap?.sr) ?? 44100
+  return {
+    ...baseMeta(sr, src.hopSamples ?? Math.max(1, Math.round(sr / 43))),
+    ...src,
+    sr,
+    draw: { ...DRAW_DEFAULT, ...(src.draw ?? {}) },
+    seamClock: src.seamClock ?? 'tContent',
+    lagFrames: src.lagFrames ?? 0,
+  } as Meta
+}
+
 function baseMeta(sr: number, hop: number): Meta {
   return {
     contract: 'v1', stemSha: 'unknown', analyzerSha: 'unknown', sr, hopSamples: hop,

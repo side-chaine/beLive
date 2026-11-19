@@ -16,7 +16,7 @@ import { usePitchVizStore } from '../../stores/pitchViz.store'
 import type { PitchEngineLike, PitchV2Context } from '../../sandbox702/pitch/types'
 import type { WorkletMessage } from '../../audio/pitch/types'
 import type { Frame, PitchVizData, VoiceFrame } from './contract'
-import { DRAW_DEFAULT } from './contract'
+import { DRAW_DEFAULT, requireMeta } from './contract'
 
 /** Сколько секунд истории держим в буфере. */
 const KEEP_SEC = 120
@@ -262,14 +262,14 @@ export function useLivePitchFeed(): PitchVizData | null {
         if (lastAt !== -1) { return }
         lastAt = -1
         setData({
-          meta: st.meta as PitchVizData['meta'], ref: [], voice: [], seams: [], units: null,
+          meta: requireMeta(st.meta), ref: [], voice: [], seams: [], units: null,
         })
         return
       }
       if (st.publishedAt === lastAt) { return }
       lastAt = st.publishedAt
       setData({
-        meta: st.meta as PitchVizData['meta'],
+        meta: requireMeta(st.meta),
         ref: st.ref as Frame[],
         voice: st.voice,
         seams: st.seams,
@@ -286,7 +286,8 @@ export function useLivePitchFeed(): PitchVizData | null {
     ensureRefEngine()
     // диагностика для приёмки: видно, поднялся ли движок на стеме и сколько кадров он дал
     if (new URLSearchParams(window.location.search).has('s702')) {
-      (window as unknown as Record<string, unknown>).__pvizFeed = {
+      ;(window as unknown as Record<string, unknown>).__pvizStore = usePitchVizStore
+      ;(window as unknown as Record<string, unknown>).__pvizFeed = {
         owner: () => (bridgeOwns() ? 'bridge' : 'visual'),
         tap: () => _tgt !== null,
         engine: () => _eng !== null,

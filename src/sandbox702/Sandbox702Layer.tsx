@@ -8,6 +8,7 @@ import { useAiCoachStore } from '../features/ai-coach/ai-coach.store';
 import { useS702Columns, type S702Side } from './useS702Columns';
 import { installLatencyProbe } from './latencyProbe';
 import { RehearsalRail } from '../components/RehearsalRail';
+import { VizBoundary } from '../components/pitchviz/VizBoundary';
 import './sandbox702.css';
 
 /**
@@ -189,7 +190,9 @@ export function Sandbox702Layer({ active }: Props) {
 
       {/* Пич_Визуал: вместо телеметрии — полотно питча в правой колонке,
           над чатом AI Coach. Чат при этом занимает нижнюю половину колонки. */}
-      <RehearsalRail />
+      <VizBoundary>
+        <RehearsalRail />
+      </VizBoundary>
     </>
   );
 }

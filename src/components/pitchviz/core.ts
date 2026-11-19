@@ -138,7 +138,9 @@ export function billyState(d: PitchVizData, now: number): BillyState {
       }
     }
   }
-  const off = diffs.length >= dr.nMin ? median(diffs) : null
+  const dmin = dr?.nMin ?? 6
+  const dshareMax = dr?.shareMax ?? 0.2
+  const off = diffs.length >= dmin ? median(diffs) : null
   const lbl = phrase ? fmt(phrase[0] / sr) : fmt(now)
   let txt: string
   if (state !== 'ref') {txt = 'Здесь эталона нет — веду текст, не сужу.'}
@@ -147,7 +149,7 @@ export function billyState(d: PitchVizData, now: number): BillyState {
   else if (off < -60) {txt = `На фразе ${lbl} чуть ниже — тяни вверх. Дальше по фразе ровно.`}
   else if (off > 60) {txt = `На фразе ${lbl} чуть выше — опусти к эталону. Дальше по фразе ровно.`}
   else {
-    txt = share < dr.shareMax
+    txt = share < dshareMax
       ? `Фраза ${lbl}: вход ровно, держи так же до конца фразы.`
       : `Фраза ${lbl}: шов большой — по нему не сужу, остальное ровно.`
   }
