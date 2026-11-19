@@ -522,6 +522,13 @@ function draw(
     ctx.fillStyle = C.text2
     ctx.fillText('контур вперёд: жду 902', Math.max(8, W - 150), 12)
   }
+  // Самодиагноз живого потока: кадры есть, но в окно не попали — почти всегда чужой клок
+  // (так и было: кадры штамповались временем AudioContext вместо транспорта).
+  if (d.meta.live === true && d.ref.length > 5
+    && !d.ref.some((f) => f.f0Cents !== null && f.tContent / sr >= view.w0 && f.tContent / sr <= view.w1)) {
+    ctx.fillStyle = C.text2
+    ctx.fillText('кадры есть, но вне окна — клок', 10, H - 20)
+  }
   // Диагностика для приёмки: видно, ЧЕЙ это конец — данных, окна или квантования.
   // В консоли: __pvizDraw · рядом __pvizFeed (движок эталона и голоса).
   if (typeof window !== 'undefined'

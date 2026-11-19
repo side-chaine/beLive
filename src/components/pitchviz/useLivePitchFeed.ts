@@ -47,6 +47,12 @@ function hzToCents(hz: number): number {
   return 6900 + 1200 * Math.log2(hz / 440)
 }
 
+/** Медиана confidence по озвученным кадрам — чтобы шкала движка была видна числом. */
+function medConf(buf: Frame[]): number {
+  const c = buf.filter((f) => f.f0Cents !== null).map((f) => f.conf).sort((a, b) => a - b)
+  return c.length > 0 ? +c[c.length >> 1].toFixed(2) : 0
+}
+
 function pushRef(frame: Frame): void {
   const last = refBuf[refBuf.length - 1]
   if (last && last.tContent === frame.tContent) { refBuf[refBuf.length - 1] = frame; return }
@@ -58,7 +64,12 @@ function pushRef(frame: Frame): void {
 }
 
 function onRefMessage(m: WorkletMessage): void {
-  const t = contentOf(typeof m.tAudible === 'number' ? m.tAudible : useAudioStore.getState().currentTime)
+  // КЛОК. `m.tAudible` у движка — это время AudioContext (`getOutputTimestamp().contextTime`
+  // минус задержка выхода), а не транспорт. Транспорт стартует с нуля на каждом треке, ctx
+  // живёт с открытия страницы — на живом треке кадры улетали на сотни секунд мимо окна
+  // (бейдж при этом честно писал «эталон стема», а плашек не было). Живому потоку нужен
+  // транспортный клок, тот же, что у курсора.
+  const t = contentOf(useAudioStore.getState().currentTime)
   if (t <= 0) { return }
   if (m.type === 'pitch') {
     const voiced = m.confidence >= 0.3 && m.frequency > 0
@@ -98,7 +109,7 @@ function pushMic(frame: Frame): void {
 }
 
 function onMicMessage(m: WorkletMessage): void {
-  const t = contentOf(typeof m.tAudible === 'number' ? m.tAudible : useAudioStore.getState().currentTime)
+  const t = contentOf(useAudioStore.getState().currentTime)   // транспортный клок, см. onRefMessage
   if (t <= 0) { return }
   if (m.type === 'pitch') {
     const voiced = m.confidence >= 0.5 && m.frequency > 0
@@ -237,8 +248,16 @@ export function useLivePitchFeed(): PitchVizData | null {
         tap: () => _tgt !== null,
         engine: () => _eng !== null,
         mic: () => _micEng !== null,
-        ref: () => ({ frames: refBuf.length, voiced: refBuf.filter((f) => f.f0Cents !== null).length }),
-        voice: () => ({ frames: micBuf.length, voiced: micBuf.filter((f) => f.f0Cents !== null).length }),
+        ref: () => ({
+          frames: refBuf.length,
+          voiced: refBuf.filter((f) => f.f0Cents !== null).length,
+          confMed: medConf(refBuf),
+        }),
+        voice: () => ({
+          frames: micBuf.length,
+          voiced: micBuf.filter((f) => f.f0Cents !== null).length,
+          confMed: medConf(micBuf),
+        }),
       }
     }
     ensureMicEngine()
