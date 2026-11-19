@@ -169,7 +169,9 @@ export function PitchCanvas({ level, src, data, getNow, demoClock, onStatus }: P
           ? 'legacy · unconfirmed неизвестен'
           : p.data.meta.tonRef === true
             ? 'тон · эталон партии'
-            : p.data.voice.length > 0 ? 'v1 · ref+голос' : 'v1 · без голоса'
+            : p.data.meta.stemRef === true
+              ? `v1 · эталон стема${p.data.voice.length > 0 ? ' + голос' : ', голоса нет'}`
+              : p.data.voice.length > 0 ? 'v1 · ref+голос' : 'v1 · без голоса'
     const key = badge + (bs ? bs.tag + bs.txt : '')
     if (key !== statusKeyRef.current) {
       statusKeyRef.current = key

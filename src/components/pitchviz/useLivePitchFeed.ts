@@ -1,14 +1,21 @@
 // Пич_Визуал · живой фид полотна.
-// Берёт питч из того же стора, что и Док (usePitchStore — он питается от вокального тапа стема),
-// и накапливает кадры в кольцевой буфер, привязывая их ко времени транспорта.
-// На паузе не пишет ничего (время не идёт), в конце трека данных нет — полотно пустое,
-// а не «рисует чужую песню».
+// Две дорожки из двух источников:
+//   эталон  — движок питча на `__belive.pipeline.vocalReferenceTap` (вокальный стем), либо
+//             партия, присланная из TON·LAB (`beLive.noteEvents@1`);
+//   голос   — микрофонный питч из `usePitchStore`.
+// Раньше здесь был только микрофон: трек играет, вокал звучит, а полотно пишет
+// «данные не подключены» — эталон стема никто не считал (PitchTab не смонтирован).
+// На паузе кадры не пишутся: время стоит, значит и контур стоит. В конце трека — пусто,
+// а не «чужая песня».
 import { useEffect, useRef, useState } from 'react'
 import { usePitchStore } from '../../stores/pitch.store'
 import { useAudioStore } from '../../stores/audio.store'
 import { useTonStore } from '../../features/tone/ton.store'
-import type { Frame, PitchVizData, VoiceFrame } from '../pitchviz/contract'
-import { DRAW_DEFAULT } from '../pitchviz/contract'
+import { createPitchEngine } from '../../sandbox702/pitch/createPitchEngine'
+import type { PitchEngineLike, PitchV2Context } from '../../sandbox702/pitch/types'
+import type { WorkletMessage } from '../../audio/pitch/types'
+import type { Frame, PitchVizData, VoiceFrame } from './contract'
+import { DRAW_DEFAULT } from './contract'
 
 /** Сколько секунд истории держим в буфере. */
 const KEEP_SEC = 120
@@ -17,12 +24,92 @@ const POLL_MS = 100
 /** Шаг кадра в «сэмплах» для контракта: 10 Гц → 4410 сэмплов при 44,1 кГц. */
 const SR = 44100
 const HOP = 4410
-
-/** Шаг кадра эталона: 1024 сэмпла (23,2 мс) — как у движка 902. */
+/** Шаг кадра эталона TON·LAB: 1024 сэмпла (23,2 мс) — как у движка. */
 const STEP = 1024
 
+/* ── Эталон вокального стема: один движок на приложение ─────────────────────
+   Держим его на уровне модуля: пересборка компонента (HMR, ремоунт рейла) не должна
+   поднимать второй DSP-поток и второй tap. */
+let _eng: PitchEngineLike | null = null
+let _tgt: AudioNode | null = null
+const refBuf: Frame[] = []
+
+/** Слышимое время → сэмплы контента. Отрицательное и NaN не пускаем. */
+function contentOf(t: number): number {
+  return Number.isFinite(t) && t > 0 ? Math.round(t * SR) : 0
+}
+
+/** Частота → центы (MIDI-абсолют, 69 = A4 = 6900 ¢). Не целые полутоны: нужен вибрато. */
+function hzToCents(hz: number): number {
+  return 6900 + 1200 * Math.log2(hz / 440)
+}
+
+function pushRef(frame: Frame): void {
+  const last = refBuf[refBuf.length - 1]
+  if (last && last.tContent === frame.tContent) { refBuf[refBuf.length - 1] = frame; return }
+  if (last && frame.tContent < last.tContent) { return }
+  refBuf.push(frame)
+  const now = useAudioStore.getState().currentTime
+  const minT = Math.round((now - KEEP_SEC) * SR)
+  while (refBuf.length > 0 && refBuf[0].tContent < minT) { refBuf.shift() }
+}
+
+function onRefMessage(m: WorkletMessage): void {
+  const t = contentOf(typeof m.tAudible === 'number' ? m.tAudible : useAudioStore.getState().currentTime)
+  if (t <= 0) { return }
+  if (m.type === 'pitch') {
+    const voiced = m.confidence >= 0.3 && m.frequency > 0
+    pushRef({
+      tContent: t,
+      f0Cents: voiced ? hzToCents(m.frequency) : null,
+      source: voiced ? 'ref' : 'none',
+      unconfirmed: false,
+      conf: m.confidence,
+      depth: null,
+      rms: m.rms,
+      octUp: false,
+      kStar: null,
+      vetoReason: voiced ? null : 'low-conf',
+      creak: false,
+      residue: false,
+      voiced,
+    })
+    return
+  }
+  // silence / no_pitch — это НЕ пустое место в контуре, а честный шов
+  pushRef({
+    tContent: t, f0Cents: null, source: 'none', unconfirmed: false, conf: 0,
+    depth: null, rms: 'rms' in m && typeof m.rms === 'number' ? m.rms : 0,
+    octUp: false, kStar: null, vetoReason: m.type, creak: false, residue: false, voiced: false,
+  })
+}
+
+/** Поднять (или перецепить) движок эталона на актуальный tap. */
+function ensureRefEngine(): boolean {
+  const tap = ((window as unknown as { __belive?: { pipeline?: { vocalReferenceTap?: AudioNode | null } } })
+    .__belive?.pipeline?.vocalReferenceTap) ?? null
+  if (!tap) {
+    _eng?.pause()
+    return false
+  }
+  if (_eng && _tgt === tap) { return true }
+  if (_eng) {
+    _tgt = tap
+    void _eng.retarget(tap)
+    return true
+  }
+  const eng = createPitchEngine(false, null as unknown as PitchV2Context, 'vocal')
+  _eng = eng
+  _tgt = tap
+  eng.subscribe(onRefMessage)
+  void eng.initFromNode(tap).catch((err: unknown) => {
+    console.warn('[pviz] эталон стема не поднялся:', err)
+  })
+  return true
+}
+
 /** Ноты, присланные из TON·LAB, → кадры эталона в окне истории. */
-function toneFrames(ref: ReturnType<typeof useTonStore.getState>['ref'], now: number, live: Frame[]): Frame[] {
+function toneFrames(ref: NonNullable<ReturnType<typeof useTonStore.getState>['ref']>, now: number, live: Frame[]): Frame[] {
   if (!ref) { return [] }
   const w0 = now - KEEP_SEC
   const out: Frame[] = []
@@ -85,6 +172,34 @@ export function useLivePitchFeed(): PitchVizData | null {
   const framesRef = useRef<Frame[]>([])
   const fpRef = useRef('')
 
+  // движок эталона: поднимаем сразу и перепроверяем, пока стем не отдал tap
+  useEffect(() => {
+    ensureRefEngine()
+    // диагностика для приёмки: видно, поднялся ли движок на стеме и сколько кадров он дал
+    if (new URLSearchParams(window.location.search).has('s702')) {
+      (window as unknown as Record<string, unknown>).__pvizFeed = {
+        tap: () => _tgt !== null,
+        engine: () => _eng !== null,
+        ref: () => ({ frames: refBuf.length, voiced: refBuf.filter((f) => f.f0Cents !== null).length }),
+      }
+    }
+    let tries = 0
+    const id = window.setInterval(() => {
+      tries += 1
+      if (ensureRefEngine() || tries > 40) { window.clearInterval(id) }
+    }, 500)
+    const onState = (e: Event): void => {
+      const d = (e as CustomEvent<{ isPlaying?: boolean }>).detail
+      if (d?.isPlaying) { _eng?.resume() } else { _eng?.pause() }
+    }
+    window.addEventListener('playback-state-changed', onState)
+    return () => {
+      window.clearInterval(id)
+      window.removeEventListener('playback-state-changed', onState)
+      // движок не глушим: он общий на приложение (см. комментарий выше)
+    }
+  }, [])
+
   useEffect(() => {
     const tick = (): void => {
       const p = usePitchStore.getState()
@@ -110,7 +225,7 @@ export function useLivePitchFeed(): PitchVizData | null {
       const frame: Frame = {
         tContent,
         f0Cents: cents,
-        source: voiced ? 'ref' : 'none',
+        source: voiced ? 'blind' : 'none',
         unconfirmed: false,
         conf: p.confidence || 0,
         depth: null,
@@ -128,29 +243,56 @@ export function useLivePitchFeed(): PitchVizData | null {
       const minT = Math.round((now - KEEP_SEC) * SR)
       while (buf.length > 0 && buf[0].tContent < minT) { buf.shift() }
 
-      const voicedCount = buf.filter((f) => f.f0Cents !== null).length
-      // пока движок не отдал ни одного озвученного кадра — честно «данных нет»,
-      // а не пустая сетка с бейджем v1
-      if (buf.length > 2 && voicedCount >= 3) {
-        // Эталон из TON·LAB: сыгранная партия — оранжевая плашка «эталон»,
-        // а живой питч уходит в синюю дорожку «твой голос». Так видно, что
-        // движок реально услышал, а не что мы ему подсказали.
-        const ton = tonRef
-        const refFrames: Frame[] = toneFrames(ton, now, buf)
-        const fp = ton ? `ton:${ton.notes.length}:${buf.length}:${voicedCount}` : ''
-        if (fp && fp === fpRef.current) { return }
+      const voiceVoiced = buf.filter((f) => f.f0Cents !== null).length
+      const refVoiced = refBuf.filter((f) => f.f0Cents !== null).length
+
+      // 1) эталон TON·LAB — его выбрал человек, он и главный
+      if (tonRef) {
+        const refFrames = toneFrames(tonRef, now, buf)
+        const fp = `ton:${tonRef.notes.length}:${voiceVoiced}`
+        if (fp === fpRef.current) { return }
+        fpRef.current = fp
+        setData(tonPayload(tonRef, buf))
+        void refFrames
+        return
+      }
+
+      // 2) эталон вокального стема: трек играет → контур есть, даже если не поёшь
+      if (refVoiced >= 3) {
+        const fp = `stem:${refBuf.length}:${refVoiced}:${voiceVoiced}`
+        if (fp === fpRef.current) { return }
         fpRef.current = fp
         setData({
           meta: {
-            contract: 'v1', stemSha: ton ? 'tonlab-reference' : 'live-vocal-tap',
-            analyzerSha: 'pitch.store',
+            contract: 'v1', stemSha: 'vocal-stem-tap', analyzerSha: 'pitch-engine/YIN',
+            sr: SR, hopSamples: HOP, frameSamples: HOP * 2, confFloor: 0.3,
+            unitsSha: null, seamClock: 'tContent', lagFrames: 0,
+            draw: { ...DRAW_DEFAULT }, stemRef: true,
+          },
+          ref: [...refBuf],
+          // пустая мик-дорожка не выдаётся за голос: иначе бейдж обещает «+ голос»,
+          // которого нет (микрофон молчит, а кадры-заглушки есть)
+          voice: voiceVoiced > 0 ? toVoice(buf) : [],
+          seams: [],
+          units: null,
+        })
+        return
+      }
+
+      // 3) без эталона: то, что слышит микрофон, — единственная дорожка (честный blind)
+      if (buf.length > 2 && voiceVoiced >= 3) {
+        const fp = `mic:${voiceVoiced}`
+        if (fp === fpRef.current) { return }
+        fpRef.current = fp
+        setData({
+          meta: {
+            contract: 'v1', stemSha: 'live-vocal-tap', analyzerSha: 'pitch.store',
             sr: SR, hopSamples: HOP, frameSamples: HOP * 2, confFloor: 0.5,
             unitsSha: 'pitch.store', seamClock: 'tContent', lagFrames: 0,
             draw: { ...DRAW_DEFAULT },
-            ...(ton ? { tonRef: true as const } : {}),
           },
-          ref: refFrames.length > 0 ? refFrames : [...buf],
-          voice: refFrames.length > 0 ? toVoice(buf) : [],
+          ref: buf.map((f) => ({ ...f, source: f.f0Cents === null ? 'none' : 'blind' })),
+          voice: [],
           seams: [],
           units: null,
         })
