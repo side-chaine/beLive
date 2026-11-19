@@ -262,14 +262,16 @@ export function useLivePitchFeed(): PitchVizData | null {
         if (lastAt !== -1) { return }
         lastAt = -1
         setData({
-          meta: requireMeta(st.meta), ref: [], voice: [], seams: [], units: null,
+          meta: { ...requireMeta(st.meta), live: true }, ref: [], voice: [], seams: [], units: null,
         })
         return
       }
       if (st.publishedAt === lastAt) { return }
       lastAt = st.publishedAt
       setData({
-        meta: requireMeta(st.meta),
+        // meta от бриджа: это ЖИВОЙ поток, даже если флага live в ней нет.
+        // Без флага «конец данных» скачет вместе с последним кадром и окно дёргается.
+        meta: { ...requireMeta(st.meta), live: true },
         ref: st.ref as Frame[],
         voice: st.voice,
         seams: st.seams,

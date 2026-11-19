@@ -80,6 +80,10 @@ export function RehearsalRail() {
   const q = new URLSearchParams(window.location.search)
   const live = useLivePitchFeed()
   const src = q.get('pvizSrc') ?? undefined
+  // Явный источник (файл 902 или фикстура) главнее живого потока: иначе стор бриджа
+  // молча перебивает то, что человек попросил открыть руками. Правило владельца:
+  // никаких данных по умолчанию — значит и никакой подмены явного выбора.
+  const explicit = !!src || q.has('pvizFix')
   // Время берём у ТРАНСПОРТА: V3StatePublisher тикает 60 Гц в useAudioStore.
   // На паузе время стоит — значит и полотно стоит. Демо-клок только по явному флагу.
   // Эталон партии из TON·LAB без живого голоса показываем демо-клоком: транспорт
@@ -118,7 +122,7 @@ export function RehearsalRail() {
           <PitchCanvas
             level={level}
             src={src}
-            data={live ?? undefined}
+            data={explicit ? undefined : (live ?? undefined)}
             demoClock={demo}
             getNow={() => useAudioStore.getState().currentTime}
             getDur={() => useAudioStore.getState().duration}

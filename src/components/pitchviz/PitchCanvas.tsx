@@ -66,6 +66,9 @@ export function PitchCanvas({ level, src, data, getNow, getDur, forceWindow, dem
     && new URLSearchParams(window.location.search).has('pvizFix')
   const fixFlagRef = useRef(fixFlag)
   const dirtyRef = useRef(true)
+  // Вертикальный диапазон держим с гистерезисом: иначе при каждом новом кадре
+  // honestRange меняется на полутон, и всё полотно «дышит» — это и видно как дёрганье.
+  const rangeHoldRef = useRef<{ lo: number; hi: number; since: number } | null>(null)
   const hatchRef = useRef<CanvasPattern | null>(null)
   const statusKeyRef = useRef('')
   const reducedRef = useRef(false)
@@ -249,10 +252,33 @@ export function PitchCanvas({ level, src, data, getNow, getDur, forceWindow, dem
           ? [forced[0], forced[1]] as [number, number]
           : unitsS
             ? windowFor(propsRef.current.level, nowRef.current, { ...p.data, units: unitsS })
-            : anchorWindow(nowRef.current, tMax, spanLvl)
+            : anchorWindow(nowRef.current, tMax, spanLvl,
+                // Курсор слева, только если впереди ДЕЙСТВИТЕЛЬНО есть кадры:
+                // пустое будущее справа не должно занимать полотно, но и обещать
+                // «вперёд всё известно» курсором по центру нельзя.
+                p.data.ref.some((f) => tSec(p.data, f) > nowRef.current + 0.5) ? 0.4 : 0.18)
         const wide = [w[0] - 5, w[1] + 1]
         const range = honestRange(p.data.ref.filter((f) => tSec(p.data, f) >= wide[0] && tSec(p.data, f) <= wide[1]))
-        const target: View = { w0: w[0], w1: w[1], lo: range ? range[0] : 5000, hi: range ? range[1] : 7000 }
+        // Диапазон: округляем до полутона (200 ¢) и держим — расширяем сразу, сужаем неохотно.
+        if (range) {
+          const q = 200
+          const lo = Math.floor(range[0] / q) * q
+          const hi = Math.ceil(range[1] / q) * q
+          const hold = rangeHoldRef.current
+          const nowMs = performance.now()
+          if (!hold) { rangeHoldRef.current = { lo, hi, since: nowMs } }
+          else if (lo < hold.lo || hi > hold.hi) {
+            rangeHoldRef.current = { lo: Math.min(lo, hold.lo), hi: Math.max(hi, hold.hi), since: nowMs }
+          } else if ((lo > hold.lo + 200 || hi < hold.hi - 200) && nowMs - hold.since > 900) {
+            rangeHoldRef.current = { lo, hi, since: nowMs }
+          }
+        }
+        const rHeld = rangeHoldRef.current
+        const target: View = {
+          w0: w[0], w1: w[1],
+          lo: rHeld ? rHeld.lo : (range ? range[0] : 5000),
+          hi: rHeld ? rHeld.hi : (range ? range[1] : 7000),
+        }
         const cur = targetRef.current
         if (!cur || cur.w0 !== target.w0 || cur.w1 !== target.w1 || cur.lo !== target.lo || cur.hi !== target.hi) {
           targetRef.current = target

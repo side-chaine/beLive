@@ -108,9 +108,16 @@ export function buildNotes(
 }
 
 /** Якорь окна: есть контур вперёд — курсор на 40 %; только прошлое — на 85 %. */
-export function anchorWindow(now: number, tMax: number, span: number): [number, number] {
+/**
+ * Окно вокруг курсора. Позиция курсора внутри окна — не вкус, а смысл:
+ *   есть контур вперёд (предрасчёт) → 0.40 (видно и прошлое, и будущее);
+ *   живого будущего нет           → 0.18, курсор СЛЕВА: человеку нужно видеть,
+ *   что будет дальше, а не что уже спето (заказ Босса 19.11).
+ */
+export function anchorWindow(now: number, tMax: number, span: number, at?: number): [number, number] {
   const forward = tMax > now + 0.5
-  const w0 = now - span * (forward ? 0.4 : 0.85)
+  const pos = at ?? (forward ? 0.4 : 0.18)
+  const w0 = now - span * pos
   return [w0, w0 + span]
 }
 export const isEnd = (now: number, tMax: number): boolean => tMax > 0 && now > tMax + 0.3
