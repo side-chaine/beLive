@@ -116,6 +116,7 @@ export function RehearsalRail() {
             data={live ?? undefined}
             demoClock={demo}
             getNow={() => useAudioStore.getState().currentTime}
+            getDur={() => useAudioStore.getState().duration}
             onStatus={setStatus}
           />
         </div>

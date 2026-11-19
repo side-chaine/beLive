@@ -35,6 +35,8 @@ export interface Meta {
   tonRef?: true
   /** эталон — контур вокального стема (движок на vocalReferenceTap) */
   stemRef?: true
+  /** живой поток: конец данных = «сейчас», а не последний кадр буфера */
+  live?: true
 }
 export interface PitchVizData { meta: Meta; ref: Frame[]; voice: VoiceFrame[]; seams: Seam[]; units: Units | null }
 export interface Plaque { kind: 'amber' | 'red'; text: string }

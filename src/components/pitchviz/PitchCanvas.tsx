@@ -24,6 +24,8 @@ interface Props {
   data?: PitchVizData
   /** транспортный клок, read-only; wiring — на стороне интеграции */
   getNow?: () => number
+  /** длительность трека для детекта конца в живом потоке (пропс, не импорт стора) */
+  getDur?: () => number
   /** явный демо-клок (плашка), не транспорт */
   demoClock?: boolean
   onStatus?: (s: PitchVizStatus) => void
@@ -38,14 +40,14 @@ const C = {
 interface View { w0: number; w1: number; lo: number; hi: number }
 const sr2 = (p: { data: PitchVizData }): number => p.data.meta.sr
 
-export function PitchCanvas({ level, src, data, getNow, demoClock, onStatus }: Props) {
+export function PitchCanvas({ level, src, data, getNow, getDur, demoClock, onStatus }: Props) {
   const hostRef = useRef<HTMLDivElement | null>(null)
   const cvRef = useRef<HTMLCanvasElement | null>(null)
   const [payload, setPayload] = useState<{ data: PitchVizData; plaques: Plaque[] } | null>(data ? { data, plaques: [] } : null)
   const [load, setLoad] = useState<'idle' | 'loading' | 'error'>(data ? 'idle' : src ? 'loading' : 'idle')
 
-  const propsRef = useRef({ level, getNow, demoClock })
-  propsRef.current = { level, getNow, demoClock }
+  const propsRef = useRef({ level, getNow, getDur, demoClock })
+  propsRef.current = { level, getNow, getDur, demoClock }
   const payRef = useRef(payload)
   payRef.current = payload
   const sizeRef = useRef({ w: 0, h: 0, dpr: 1 })
@@ -267,7 +269,8 @@ export function PitchCanvas({ level, src, data, getNow, demoClock, onStatus }: P
       }
       if (!dirtyRef.current) { return }
       dirtyRef.current = false
-      draw(ctx, W, H, p, viewRef.current, nowRef.current, hoverRef.current, hatchRef.current, drawnRef, notesRef.current, rawFlag)
+      draw(ctx, W, H, p, viewRef.current, nowRef.current, hoverRef.current, hatchRef.current,
+        drawnRef, notesRef.current, rawFlag, propsRef.current.getDur ? propsRef.current.getDur() : 0)
     }
     raf = requestAnimationFrame(loop)
     return () => { cancelAnimationFrame(raf) }
@@ -328,6 +331,7 @@ function draw(
   p: { data: PitchVizData; plaques: Plaque[] } | null, view: View | null, now: number,
   hover: { x: number; y: number } | null, hatch: CanvasPattern | null,
   drawnRef: { current: DrawnRecord }, notesOut: NoteDrawn[], rawOn: boolean,
+  dur = 0,
 ): void {
   ctx.clearRect(0, 0, W, H)
   const grad = ctx.createLinearGradient(0, 0, 0, H)
@@ -480,7 +484,12 @@ function draw(
   // NoteQuantizer: октавный скачок только после 3 подтверждений, conf<0.5 ⇒ ноты нет.
   // Кадровые линии остались только под ?pvizRaw=1 (отладка), в прод не идут.
   notesOut.length = 0
-  const tMaxNow = d.ref.length > 0 ? d.ref[d.ref.length - 1].tContent / sr : 0
+  // Конец данных. В живом потоке последний кадр — это «сейчас», а не конец трека:
+  // сравнивать курсор с ним нельзя, иначе полотно всё время пишет «трек закончился».
+  const lastFrameT = d.ref.length > 0 ? d.ref[d.ref.length - 1].tContent / sr : 0
+  const tMaxNow = d.meta.live === true
+    ? Math.max(lastFrameT + 2, now + 2, dur)
+    : lastFrameT
   const toSeg = (fr: readonly (Frame | VoiceFrame)[]): SegFrame[] =>
     fr.map((f) => ({
       t: f.tContent / sr, cents: f.f0Cents, conf: f.conf,

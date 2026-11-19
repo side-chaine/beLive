@@ -33,6 +33,9 @@ const STEP = 1024
 let _eng: PitchEngineLike | null = null
 let _tgt: AudioNode | null = null
 const refBuf: Frame[] = []
+/** Голос: пассивный анализ на УЖЕ открытом стриме микрофона (нового разрешения не просим). */
+const micBuf: Frame[] = []
+let _micEng: PitchEngineLike | null = null
 
 /** Слышимое время → сэмплы контента. Отрицательное и NaN не пускаем. */
 function contentOf(t: number): number {
@@ -82,6 +85,59 @@ function onRefMessage(m: WorkletMessage): void {
     depth: null, rms: 'rms' in m && typeof m.rms === 'number' ? m.rms : 0,
     octUp: false, kStar: null, vetoReason: m.type, creak: false, residue: false, voiced: false,
   })
+}
+
+function pushMic(frame: Frame): void {
+  const last = micBuf[micBuf.length - 1]
+  if (last && last.tContent === frame.tContent) { micBuf[micBuf.length - 1] = frame; return }
+  if (last && frame.tContent < last.tContent) { return }
+  micBuf.push(frame)
+  const now = useAudioStore.getState().currentTime
+  const minT = Math.round((now - KEEP_SEC) * SR)
+  while (micBuf.length > 0 && micBuf[0].tContent < minT) { micBuf.shift() }
+}
+
+function onMicMessage(m: WorkletMessage): void {
+  const t = contentOf(typeof m.tAudible === 'number' ? m.tAudible : useAudioStore.getState().currentTime)
+  if (t <= 0) { return }
+  if (m.type === 'pitch') {
+    const voiced = m.confidence >= 0.5 && m.frequency > 0
+    pushMic({
+      tContent: t, f0Cents: voiced ? hzToCents(m.frequency) : null, source: voiced ? 'blind' : 'none',
+      unconfirmed: false, conf: m.confidence, depth: null, rms: m.rms, octUp: false, kStar: null,
+      vetoReason: voiced ? null : 'low-conf', creak: false, residue: false, voiced,
+    })
+    return
+  }
+  pushMic({
+    tContent: t, f0Cents: null, source: 'none', unconfirmed: false, conf: 0, depth: null,
+    rms: 'rms' in m && typeof m.rms === 'number' ? m.rms : 0, octUp: false, kStar: null,
+    vetoReason: m.type, creak: false, residue: false, voiced: false,
+  })
+}
+
+/** Голос: движок на общем мик-стриме. Стрим уже открыт монитором 902 — разрешение не спрашиваем. */
+function ensureMicEngine(): boolean {
+  if (_micEng) { return true }
+  const src = (window as unknown as {
+    __belive?: { micSource?: { acquire?: () => Promise<MediaStream>; release?: () => Promise<void> | void } }
+  }).__belive?.micSource
+  const ctx = (window as unknown as { __belive?: { pipeline?: { ctx?: AudioContext } } })
+    .__belive?.pipeline?.ctx
+  if (!src?.acquire || !ctx) { return false }
+  void src.acquire().then((stream: MediaStream) => {
+    if (_micEng) { return }
+    const node = ctx.createMediaStreamSource(stream)
+    const eng = createPitchEngine(false, null as unknown as PitchV2Context, 'mic')
+    _micEng = eng
+    eng.subscribe(onMicMessage)
+    void eng.initFromNode(node).catch((err: unknown) => {
+      console.warn('[pviz] голос не поднялся:', err)
+    })
+  }).catch((err: unknown) => {
+    console.warn('[pviz] мик-стрим недоступен:', err)
+  })
+  return true
 }
 
 /** Поднять (или перецепить) движок эталона на актуальный tap. */
@@ -180,17 +236,22 @@ export function useLivePitchFeed(): PitchVizData | null {
       (window as unknown as Record<string, unknown>).__pvizFeed = {
         tap: () => _tgt !== null,
         engine: () => _eng !== null,
+        mic: () => _micEng !== null,
         ref: () => ({ frames: refBuf.length, voiced: refBuf.filter((f) => f.f0Cents !== null).length }),
+        voice: () => ({ frames: micBuf.length, voiced: micBuf.filter((f) => f.f0Cents !== null).length }),
       }
     }
+    ensureMicEngine()
     let tries = 0
     const id = window.setInterval(() => {
       tries += 1
-      if (ensureRefEngine() || tries > 40) { window.clearInterval(id) }
+      const refOk = ensureRefEngine()
+      const micOk = ensureMicEngine()
+      if ((refOk && micOk) || tries > 40) { window.clearInterval(id) }
     }, 500)
     const onState = (e: Event): void => {
       const d = (e as CustomEvent<{ isPlaying?: boolean }>).detail
-      if (d?.isPlaying) { _eng?.resume() } else { _eng?.pause() }
+      if (d?.isPlaying) { _eng?.resume(); _micEng?.resume() } else { _eng?.pause(); _micEng?.pause() }
     }
     window.addEventListener('playback-state-changed', onState)
     return () => {
@@ -218,7 +279,7 @@ export function useLivePitchFeed(): PitchVizData | null {
       const voiced = p.isSinging && p.midi !== null && p.confidence >= 0.5
       const cents = voiced && p.midi !== null ? p.midi * 100 + (p.cents || 0) : null
 
-      const buf = framesRef.current
+      const buf = micBuf.length >= 3 ? micBuf : framesRef.current
       const tContent = Math.round(now * SR)
       const last = buf[buf.length - 1]
       // на том же тике времени — обновляем кадр, а не плодим дубли
@@ -267,7 +328,7 @@ export function useLivePitchFeed(): PitchVizData | null {
             contract: 'v1', stemSha: 'vocal-stem-tap', analyzerSha: 'pitch-engine/YIN',
             sr: SR, hopSamples: HOP, frameSamples: HOP * 2, confFloor: 0.3,
             unitsSha: null, seamClock: 'tContent', lagFrames: 0,
-            draw: { ...DRAW_DEFAULT }, stemRef: true,
+            draw: { ...DRAW_DEFAULT }, stemRef: true, live: true,
           },
           ref: [...refBuf],
           // пустая мик-дорожка не выдаётся за голос: иначе бейдж обещает «+ голос»,
@@ -289,7 +350,7 @@ export function useLivePitchFeed(): PitchVizData | null {
             contract: 'v1', stemSha: 'live-vocal-tap', analyzerSha: 'pitch.store',
             sr: SR, hopSamples: HOP, frameSamples: HOP * 2, confFloor: 0.5,
             unitsSha: 'pitch.store', seamClock: 'tContent', lagFrames: 0,
-            draw: { ...DRAW_DEFAULT },
+            draw: { ...DRAW_DEFAULT }, live: true,
           },
           ref: buf.map((f) => ({ ...f, source: f.f0Cents === null ? 'none' : 'blind' })),
           voice: [],
