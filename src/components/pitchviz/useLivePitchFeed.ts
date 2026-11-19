@@ -12,6 +12,7 @@ import { usePitchStore } from '../../stores/pitch.store'
 import { useAudioStore } from '../../stores/audio.store'
 import { useTonStore } from '../../features/tone/ton.store'
 import { createPitchEngine } from '../../sandbox702/pitch/createPitchEngine'
+import { usePitchVizStore } from '../../stores/pitchViz.store'
 import type { PitchEngineLike, PitchV2Context } from '../../sandbox702/pitch/types'
 import type { WorkletMessage } from '../../audio/pitch/types'
 import type { Frame, PitchVizData, VoiceFrame } from './contract'
@@ -127,8 +128,17 @@ function onMicMessage(m: WorkletMessage): void {
   })
 }
 
+/** Кто писатель. 902 ставит window.__pitchOwner='bridge' до старта своего движка. */
+function bridgeOwns(): boolean {
+  const w = window as unknown as { __pitchOwner?: string }
+  if (w.__pitchOwner === 'bridge') { return true }
+  const meta = usePitchVizStore.getState().meta
+  return meta?.writer === 'bridge'
+}
+
 /** Голос: движок на общем мик-стриме. Стрим уже открыт монитором 902 — разрешение не спрашиваем. */
 function ensureMicEngine(): boolean {
+  if (bridgeOwns()) { _micEng?.pause(); return false }
   if (_micEng) { return true }
   const src = (window as unknown as {
     __belive?: { micSource?: { acquire?: () => Promise<MediaStream>; release?: () => Promise<void> | void } }
@@ -153,6 +163,8 @@ function ensureMicEngine(): boolean {
 
 /** Поднять (или перецепить) движок эталона на актуальный tap. */
 function ensureRefEngine(): boolean {
+  // Чужой писатель: свой движок эталона глушим, данные придят из pitchViz.store.
+  if (bridgeOwns()) { _eng?.pause(); return false }
   const tap = ((window as unknown as { __belive?: { pipeline?: { vocalReferenceTap?: AudioNode | null } } })
     .__belive?.pipeline?.vocalReferenceTap) ?? null
   if (!tap) {
@@ -239,12 +251,43 @@ export function useLivePitchFeed(): PitchVizData | null {
   const framesRef = useRef<Frame[]>([])
   const fpRef = useRef('')
 
+  // Читаем ТОЛЬКО стор 902 (read-only), когда писатель — их бридж.
+  useEffect(() => {
+    let lastAt = -1
+    const pull = (): void => {
+      const st = usePitchVizStore.getState()
+      if (st.meta?.writer !== 'bridge') { return }
+      // Бридж владеет, но кадров ещё нет: показываем это честно, а не «макет».
+      if (st.ref.length === 0) {
+        if (lastAt !== -1) { return }
+        lastAt = -1
+        setData({
+          meta: st.meta as PitchVizData['meta'], ref: [], voice: [], seams: [], units: null,
+        })
+        return
+      }
+      if (st.publishedAt === lastAt) { return }
+      lastAt = st.publishedAt
+      setData({
+        meta: st.meta as PitchVizData['meta'],
+        ref: st.ref as Frame[],
+        voice: st.voice,
+        seams: st.seams,
+        units: st.units,
+      })
+    }
+    pull()
+    const unsub = usePitchVizStore.subscribe(pull)
+    return () => { unsub() }
+  }, [])
+
   // движок эталона: поднимаем сразу и перепроверяем, пока стем не отдал tap
   useEffect(() => {
     ensureRefEngine()
     // диагностика для приёмки: видно, поднялся ли движок на стеме и сколько кадров он дал
     if (new URLSearchParams(window.location.search).has('s702')) {
       (window as unknown as Record<string, unknown>).__pvizFeed = {
+        owner: () => (bridgeOwns() ? 'bridge' : 'visual'),
         tap: () => _tgt !== null,
         engine: () => _eng !== null,
         mic: () => _micEng !== null,

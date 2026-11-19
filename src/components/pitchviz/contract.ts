@@ -39,6 +39,10 @@ export interface Meta {
   tonRef?: true
   /** эталон — контур вокального стема (движок на vocalReferenceTap) */
   stemRef?: true
+  /** v1r3/P0: кто единственный писатель живого контура — бридж движка или вкладка */
+  writer?: 'bridge' | 'tab'
+  /** v1r3/P0: пороги квантования из данных, а не константой в UI */
+  quant?: { jumpCents: number; confirm: number; nMin: number; confFloor: number }
   /** v1r3: явные знаменатели 902 — доли считаем от них, а не от общего числа кадров */
   denominators?: {
     framesTotal: number; voiced: number; judged: number; refusedVoiced: number

@@ -167,6 +167,8 @@ export function PitchCanvas({ level, src, data, getNow, getDur, forceWindow, dem
     const bs = p ? billyState(p.data, nowRef.current) : null
     const badge = !p
       ? 'макет · данные не подключены'
+      : p.data.meta.writer === 'bridge' && p.data.ref.length === 0
+        ? 'bridge · кадров нет'
       : p.data.meta.stemSha === 'fixture'
         ? 'фикстура · проверка формы'
         : p.data.meta.contract === 'legacy-902'
