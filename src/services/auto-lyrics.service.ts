@@ -8,6 +8,7 @@ import type { DetectedBlock } from '../blocks/parser/tagged-lyrics.parser';
 import type { PersistedSyncMarker, PersistedTextBlock } from '../types/persistence.types';
 import { computeLocalStopWords } from '../utils/block-utils';
 import { TAXONOMY_VERSION } from '../blocks/parser/block-taxonomy';
+import { runC36Gate } from '../blocks/c36/wiring.js';
 
 // ── Types ──────────────────────────────────────────────
 
@@ -585,6 +586,59 @@ export function blockFirstLineSync(
     _GENIUS_FIRST_LINES.push(gl.length > 0 ? gl[0] : '');
   }
 
+  // ═══ TC-153-rev (t73, path A — EARLY pass, ДО CGP) · opener re-anchor ═══
+  // ГЕНЕРИК (без хардкода I Disappear). Кража строк (string-theft): блок bi
+  // стартует на LRC-строке S, но его ИСТИННЫЙ опенер — это строка S-1, которая
+  // «мягко повторяет» предыдущий блок (bi-1) и потому проглочена диапазоном bi-1.
+  // Пример: I Disappear V2 опенер «Hey, hey, hey» на LRC 9 забрал V1, т.к. matcher
+  // выбрал S=10 («Ain't no mercy»), а CGP потом докорректировал до 16.
+  // Правило (ограничено ТОЛЬКО «opener совпадает с хвостом предыдущего»):
+  //   A) строка S-1 — истинный опенер bi (ведущий префикс первой Genius-строки bi
+  //      ИЛИ containment ≥ 0.6);
+  //   B) строка S-1 мягко повторяет ПРЕДЫДУЩИЙ блок bi-1 (близка к любой его
+  //      Genius-строке).
+  // Запуск ДО CGP: CGP увидит startIdx=S-1 (containment опенера ≥ 0.6, не < 0.6)
+  // и не докорректирует. Не трогает Pass-3 тай-брейк.
+  // Пишем только в _lrcStartIdx (CGP и Section-4 применят к blocks[] далее).
+  for (let bi = 1; bi < N; bi++) {
+    const s = _lrcStartIdx[bi];
+    if (s == null || s <= 0) {continue;}
+    const prevLineIdx = s - 1;
+    const prevLine = displayLines[prevLineIdx];
+    if (!prevLine?.trim()) {continue;}
+    const opener = _GENIUS_FIRST_LINES[bi];
+    if (!opener) {continue;}
+
+    // Condition A: prevLine — истинный опенер bi.
+    const prevNorm = _normalizeText(prevLine);
+    const openNorm = _normalizeText(opener);
+    const isOpeningPrefix = !!prevNorm && !!openNorm &&
+      (openNorm === prevNorm || openNorm.startsWith(prevNorm));
+    const openContain = _containmentScore(opener, prevLine);
+    if (!isOpeningPrefix && openContain < 0.6) {continue;}
+
+    // Condition B (scoped): prevLine мягко повторяет ПРЕДЫДУЩИЙ блок bi-1.
+    const prevBi = bi - 1;
+    const prevGeniusLines = (tagResult.blocks[prevBi]?.contentLines ?? [])
+      .filter((l: string) => l.trim());
+    let softRepeatsPrev = false;
+    if (prevGeniusLines.length > 0) {
+      for (const gl of prevGeniusLines) {
+        if (_containmentScore(gl, prevLine) >= 0.6) { softRepeatsPrev = true; break; }
+      }
+    }
+    if (!softRepeatsPrev) {continue;}
+
+    // Re-anchor bi на S-1.
+    _lrcStartIdx[bi] = prevLineIdx;
+    if (import.meta.env.DEV) {
+      console.log(
+        `  [TC-153-rev] block ${bi} [${tagResult.blocks[bi]?.type ?? '?'}] re-anchored: ` +
+        `startIdx ${s} → ${prevLineIdx} (opener «${opener.substring(0, 30)}» soft-repeats prev block)`
+      );
+    }
+  }
+
   function _containmentScore(geniusLine: string, lrcLine: string): number {
     const gNorm = _normalizeText(geniusLine);
     const lNorm = _normalizeText(lrcLine);
@@ -686,7 +740,7 @@ export function blockFirstLineSync(
       (blocks[bi] as any)._matchScore = _chosenMatchScore[bi];
     }
   }
-  
+
   // 4. Assign LRC line ranges to blocks
   //    Block N owns lines from its startIdx to block N+1's startIdx
   let _prevChronoEnd = -1;  // DIAG-CHRONO tracker
@@ -992,6 +1046,8 @@ export function blockFirstLineSync(
       const { loBi, hiBi } = findStructuralWindow(i);   // ← TC-150: новая строка
       let bestBlock = lastValidBlockIdx;  // fallback: предыдущий
       let bestOverlap = 0;
+      let tiedNextBlock = -1;        // TC-153-rev (BL-042 t73): ближайший СЛЕДУЮЩИЙ блок в тай-зоне overlap
+      let tiedNextOverlap = 0;
       for (const [b, blockWords] of blockWordSets) {
         if (b < loBi || b > hiBi) {continue;}             // ← TC-150: новая строка (guard)
         let overlap = 0;
@@ -999,10 +1055,31 @@ export function blockFirstLineSync(
         if (overlap > bestOverlap) {
           bestOverlap = overlap;
           bestBlock = b;
+          tiedNextBlock = -1; tiedNextOverlap = 0;
         } else if (overlap === bestOverlap && overlap > 0 && b === lastValidBlockIdx) {
           // TC-153: при равном overlap предпочесть lastValidBlockIdx
           // (принципиально, а не "первый по порядку итерации")
           bestBlock = b;
+        }
+        if (overlap === bestOverlap && overlap > 0 && b > lastValidBlockIdx) {
+          // TC-153-rev: запоминаем ближайший СЛЕДУЮЩИЙ блок, попавший в тай-зону
+          if (tiedNextBlock === -1 || b < tiedNextBlock) {tiedNextBlock = b; tiedNextOverlap = overlap;}
+        }
+      }
+
+      // TC-153-rev (BL-042 t73, ХИРУРГИЧЕСКИ): сирот-повтор дословно ПОВТОРЯЕТ
+      // открывающую строку ПРЕДЫДУЩЕГО блока и стоит на границе со СЛЕДУЮЩИМ —
+      // это открывающий повтор СЛЕДУЮЩЕГО блока (V1/V2 делят одну фразу, напр.
+      // I Disappear «Hey, hey, hey»). Роутим в СЛЕДУЮЩИЙ блок. НЕ глобальный
+      // тай-брейк: не бьёт Runaway (line 35 не повторяет открытие пред. блока) и
+      // не трогает TC-150 window-guard. Срабатывает строго когда orphan УЖЕ ушёл бы
+      // в предыдущий (bestBlock === lastValidBlockIdx) и в тай-зоне есть СЛЕДУЮЩИЙ.
+      if (bestBlock === lastValidBlockIdx && bestOverlap > 0 &&
+          tiedNextBlock !== -1 && tiedNextOverlap === bestOverlap) {
+        const prevFirstIdx = blocks[lastValidBlockIdx].lineIndices[0];
+        const prevFirst = prevFirstIdx !== undefined ? _normalizeText(displayLines[prevFirstIdx]) : '';
+        if (prevFirst && prevFirst === orphanNorm) {
+          bestBlock = tiedNextBlock;
         }
       }
 
@@ -1067,6 +1144,15 @@ export function blockFirstLineSync(
   for (let b = 0; b < blocks.length; b++) {
     if (blocks[b].lineIndices.length > 0) {
       blocks[b].lineIndices.sort((a, z) => a - z);
+      // BL-050-full (К1): сохранить логический (Genius) слой ДО перезаписи
+      // contentLines LRC-текстом. Сплиттеру нужен logical→LRC align, иначе
+      // rule D на логических строках недоступен (contentLines уже = LRC).
+      const genius = (tagResult.blocks[b]?.contentLines ?? []).filter((l: string) => l.trim());
+      const align = alignLogicalToLrc(genius, blocks[b].lineIndices, displayLines);
+      if (align) {
+        blocks[b].logicalLines = genius;
+        blocks[b].logicalToLrc = align;
+      }
       blocks[b].contentLines = blocks[b].lineIndices.map((idx: number) => displayLines[idx]);
     }
   }
@@ -1080,7 +1166,14 @@ export function blockFirstLineSync(
     delete (blocks[i] as any)._oversized;        // TC-6B
     delete (blocks[i] as any)._instrumentalGap;   // TC-6C
   }
-  
+
+  // ── t72 wiring: c36 как пост-процесс. Адаптер — blocks/c36/wiring.ts,
+  // применение (атомарно + post-validate + rollback) — blocks/c36/apply.ts.
+  // tagResult.blocks — источник ИСХОДНОГО Genius-текста: blocks[].contentLines
+  // к этому моменту уже перезаписан LRC-текстом (Section 4 / Pass 3).
+  const c36 = runC36Gate(blocks, tagResult.blocks, displayLines, markers);
+  if (import.meta.env.DEV && c36.logLine) { console.log(c36.logLine); }
+
   return {
     markers,
     blocks,
@@ -1795,11 +1888,10 @@ async function _fetchLrclib(
 }
 
 /**
- * TC-LRCPICKER-01: Fetch ALL matching synced LRC versions from lrclib.
- * Returns array sorted by score (best first).
- * Used by LRC Version Picker UI.
+ * TC-LRCPICKER-02: первый таймкод LRC в секундах. 0 — если его нет.
+ * Версии одного мастера начинают текст с одного места; версия с другим интро
+ * (длиннее вступление) даёт сдвинутым весь тайминг, а не одну строку.
  */
-/** Первый таймкод LRC в секундах. 0 — если его нет. */
 function firstTimestamp(lrc: string): number {
   const m = /^\[(\d{1,2}):(\d{2})(?:[.:](\d{1,3}))?\]/m.exec(lrc || '');
   if (!m) {return 0;}
@@ -1807,6 +1899,11 @@ function firstTimestamp(lrc: string): number {
   return parseInt(m[1], 10) * 60 + parseInt(m[2], 10) + frac;
 }
 
+/**
+ * TC-LRCPICKER-01: Fetch ALL matching synced LRC versions from lrclib.
+ * Returns array sorted by score (best first).
+ * Used by LRC Version Picker UI.
+ */
 export async function fetchLrcVersions(
   artist: string,
   title: string,
@@ -1830,26 +1927,38 @@ export async function fetchLrcVersions(
       Math.abs((r.duration || 0) - trackDurationSec) <= 5
     );
 
-    // Согласие версий: у большинства первый таймкод одинаковый. Версия, которая
-    // стартует на 4–5 с позже остальных, — другой монтаж с более длинным интро,
-    // и её тайминги уезжают на всю песню. Ровно это и случилось на «The
-    // Unforgiven II»: выбралась 552432 (0:42.29) при девятнадцати версиях с
-    // 0:37, и маркеры вставали на 4–5 с позже вокала.
+    // TC-LRCPICKER-02: версии одного мастера начинают текст с одного места.
+    // Кластер по первому таймкоду отсекает чужой мастер: у него длиннее
+    // вступление, и уезжает не одна строка, а вся сетка. На «The Unforgiven II»
+    // так выбиралась 552432 (0:42.29) при восемнадцати версиях с 0:37.
     const firstTimes = synced
       .map((r: any) => firstTimestamp(r.syncedLyrics))
       .filter((t: number) => t > 0)
       .sort((a: number, b: number) => a - b);
     const consensus = firstTimes.length ? firstTimes[Math.floor(firstTimes.length / 2)] : 0;
+    // Допуск: секунда или 5 % от первого таймкода — что больше. На 0:37 это
+    // 1.85 с, то есть разница в 4.65 с отсекается, а живой разброс внутри
+    // одного мастера (доли секунды) — нет.
+    const tolerance = Math.max(1.0, 0.05 * consensus);
+    // Версия без разборчивого таймкода остаётся: судить о ней нечем.
+    const inCluster = (t: number) => t === 0 || Math.abs(t - consensus) <= tolerance;
+    const clustered = consensus > 0
+      ? synced.filter((r: any) => inCluster(firstTimestamp(r.syncedLyrics)))
+      : synced;
+    // Защита: версий мало или кластер меньше половины — берём все, как раньше.
+    // На двух-трёх результатах «медиана» ещё не признак мастера.
+    const pool = synced.length < 3 || clustered.length * 2 < synced.length ? synced : clustered;
 
     // Score: duration proximity + line count
-    const versions: LrcVersion[] = synced.map((r: any) => {
+    const versions: LrcVersion[] = pool.map((r: any) => {
       const durationDelta = Math.abs((r.duration || 0) - trackDurationSec);
       const lineCount = (r.syncedLyrics || '').split('\n').filter(
         (l: string) => /^\[\d/.test(l)
       ).length;
 
       // Score: closer duration = better, more lines = slightly better,
-      // отрыв от общего первого таймкода — штраф.
+      // отрыв от общего первого таймкода — штраф. Кластер уже отсекает чужой
+      // мастер, штраф держит порядок внутри кластера.
       const durationScore = Math.max(0, 10 - durationDelta * 2);
       const lineScore = Math.min(5, lineCount / 10);
       const first = firstTimestamp(r.syncedLyrics);
@@ -1874,7 +1983,10 @@ export async function fetchLrcVersions(
 
     if (import.meta.env.DEV) {console.log(
       `[LRC-Picker] Found ${versions.length} versions ` +
-      `for "${artist} — ${title}" (${trackDurationSec}s)`
+      `for "${artist} — ${title}" (${trackDurationSec}s)` +
+      (versions.length < synced.length
+        ? ` · отсечено ${synced.length - versions.length} чужим интро (${consensus.toFixed(2)}s ±${tolerance.toFixed(2)}s)`
+        : '')
     );}
 
     return versions;
@@ -2088,6 +2200,48 @@ function _parseLrc(syncedLyrics: string): LrcLine[] {
   }
 
   return result.sort((a, b) => a.time - b.time);
+}
+
+/**
+ * BL-050-full (К1, §12.1 В10): логические (Genius) строки блока → локальные
+ * индексы в lineIndices. Строго возрастает; null — блок не выровнен, и
+ * сплиттер идёт по LRC-домену (FALLBACK, нулевая регрессия).
+ *
+ * Genius может быть сокращением LRC (S18: 1 логич. : N>2 LRC), поэтому после
+ * точного равенства пробуем containment.
+ */
+function alignLogicalToLrc(
+  logical: readonly string[],
+  lineIndices: readonly number[],
+  displayLines: readonly string[],
+): number[] | null {
+  if (logical.length === 0 || logical.length > lineIndices.length) {return null;}
+
+  const lrcNorm = lineIndices.map((i) => _normalizeText(displayLines[i] ?? ''));
+  const out: number[] = [];
+  let cursor = 0;
+
+  for (const raw of logical) {
+    const want = _normalizeText(raw);
+    if (!want) {return null;}
+
+    let found = -1;
+    for (let k = cursor; k < lrcNorm.length; k++) {
+      if (lrcNorm[k] === want) {found = k; break;}
+    }
+    if (found === -1) {
+      for (let k = cursor; k < lrcNorm.length; k++) {
+        const have = lrcNorm[k];
+        if (have && (have.includes(want) || want.includes(have))) {found = k; break;}
+      }
+    }
+    if (found === -1) {return null;}
+
+    out.push(found);
+    cursor = found + 1;
+  }
+
+  return out;
 }
 
 export function _normalizeText(s: string): string {

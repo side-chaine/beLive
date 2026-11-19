@@ -15,7 +15,6 @@ import type { LrcVersion } from '../../services/auto-lyrics.service';
 import { openBlockEditor } from '../../blocks/bridge/blockEditor.service';
 import { uploadBlobToTelegram } from '../../services/tg-upload.service';
 import { generateTrackZip } from '../../sync/services/zip-export.service';
-import { splitArtistTitle } from '../artist-title';
 import { STEM_TRANSCODE_CONFIG } from '../../config/stem-transcode.config';
 
 function formatTime(sec: number): string {
@@ -635,11 +634,12 @@ export default function SyncEditorPanel() {
         }
       }
 
-      // Fallback: разбираем имя файла — «Metallica - X», «Metallica-X», «Metallica – X».
-      if (!artistName && trackName) {
-        const split = splitArtistTitle(trackName);
-        artistName = split.artist;
-        trackName = split.title;
+      // Fallback: parse from title if artist is empty
+      // Title often contains "Artist - Title" format
+      if (!artistName && trackName.includes(' - ')) {
+        const parts = trackName.split(' - ');
+        artistName = parts[0].trim();
+        trackName = parts.slice(1).join(' - ').trim();
       }
 
       // Another fallback: from track store
@@ -650,18 +650,17 @@ export default function SyncEditorPanel() {
           if (!artistName) {artistName = current.artist || '';}
           if (!trackName) {
             trackName = current.title || '';
-            if (!artistName) {
-              const split = splitArtistTitle(trackName);
-              artistName = split.artist;
-              trackName = split.title;
+            // Same "Artist - Title" split
+            if (!artistName && trackName.includes(' - ')) {
+              const parts = trackName.split(' - ');
+              artistName = parts[0].trim();
+              trackName = parts.slice(1).join(' - ').trim();
             }
           }
         }
       }
 
-      // Артист не обязателен: lrclib ищет и по одному названию, а «No track info»
-      // из-за пустого артиста убивал весь выбор версий.
-      if (!trackName) {
+      if (!artistName || !trackName) {
         console.warn('[LRC-Picker] No track info available');
         setLrcLoading(false);
         return;
