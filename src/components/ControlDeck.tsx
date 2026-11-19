@@ -593,10 +593,10 @@ export function ControlDeck() {
           className={styles.tab}
           data-active={tonOpen ? 'true' : 'false'}
           onClick={() => {
-            interruptPracticeSession(() => {
-              useDeckStore.getState().setTab('');
-              useTonStore.getState().toggleTon();
-            });
+            // Тон — это стенд проверки Пич, а не смена поверхности: сессию не рвём,
+            // иначе умирает слой 902 и полотно справа исчезает вместе с ним.
+            useDeckStore.getState().setTab('');
+            useTonStore.getState().toggleTon();
           }}
           title='Тон: игра на клавиатуре ПК, запись партии, эталон для сверки с Пич'
         >

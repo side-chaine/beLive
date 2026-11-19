@@ -271,6 +271,7 @@
           <button class="btn" id="expJson">JSON партии</button>
           <button class="btn" id="expMidi">MIDI .mid</button>
           <button class="btn" id="expRef">эталон для Пич</button>
+          <button class="btn" id="sendPich">→ в Пич</button>
         </div>
         <div class="hint" style="margin-top:8px">«эталон для Пич» = note-events <b>{midi,t0,t1}</b> + meta источника. Голосовая дорожка не выдумывается: сравнение появится, когда 902 отдаст контракт.</div>
       </div>
@@ -827,17 +828,29 @@ function exportMidi() {
   download(t.name.replace(/\s+/g, '-') + '.mid', new Blob([bytes], { type: 'audio/midi' }));
   toast('MIDI сохранён (SMF type 0, ' + t.events.length + ' нот)');
 }
-function exportRef() {
-  const t = S.takes[S.active]; if (!t) { toast('Нет партии для экспорта'); return; }
-  const payload = {
+function refPayload() {
+  const t = S.takes[S.active]; if (!t) { return null; }
+  return {
     schema: 'beLive.noteEvents@1', clock: 'transport-sec',
     meta: { source: 'tonlab', take: t.name, bpm: t.bpm, synthetic: t.synthetic, created: new Date().toISOString() },
     notes: t.events.map((e) => ({ midi: e.midi, t0: e.t0, t1: e.t1, vel: e.vel })),
     voice: [], seams: [],
     note: 'голосовая дорожка не выдумывается: сравнение с Пич — после контракта 902',
   };
+}
+function exportRef() {
+  const t = S.takes[S.active]; const payload = refPayload();
+  if (!t || !payload) { toast('Нет партии для экспорта'); return; }
   download(t.name.replace(/\s+/g, '-') + '.reference.json', new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
   toast('Эталон note-events сохранён для Пич');
+}
+function sendPich() {
+  const t = S.takes[S.active]; const payload = refPayload();
+  if (!t || !payload) { toast('Нет партии для отправки'); return; }
+  if (window.parent === window) { toast('Открыт отдельно — некуда отдавать'); return; }
+  // '/' = «только своему источнику» (same-origin); строка 'same-origin' браузером не принимается
+  window.parent.postMessage({ type: 'beLive.noteEvents', payload }, '/');
+  toast('Партия ушла в Пич: ' + payload.notes.length + ' нот');
 }
 function seedTake() {
   const mel = [[60,0,0.4],[64,0.4,0.4],[67,0.8,0.6],[64,1.4,0.4],[69,1.8,0.8],[67,2.6,0.6],[65,3.2,0.4],[64,3.6,0.4],[62,4.0,0.8],[60,4.8,1.2]];
@@ -951,6 +964,7 @@ function wire() {
   $('expJson').addEventListener('click', exportJson);
   $('expMidi').addEventListener('click', exportMidi);
   $('expRef').addEventListener('click', exportRef);
+  $('sendPich').addEventListener('click', sendPich);
   $('dupBtn').addEventListener('click', () => { const t = S.takes[S.active]; if (!t) { toast('Нечего копировать'); return; } S.takes.push({ ...t, id: uid(), name: t.name + ' · копия', events: t.events.map((e) => ({ ...e })) }); S.active = S.takes.length - 1; renderTakes(); renderRoll(); });
   $('delBtn').addEventListener('click', deleteTake);
   $('takeName').addEventListener('change', (e) => { const t = S.takes[S.active]; if (t) { t.name = e.target.value || t.name; renderTakes(); } });
@@ -1025,7 +1039,7 @@ function selfTest() {
   console.table(checks);
   return { pass, total: checks.length - nA, nA, checks };
 }
-window.__tonlab = { selfTest, state: S, mapping, scaleSet, engines: EngineRegistry, exportRef, exportMidi, exportJson };
+window.__tonlab = { selfTest, state: S, mapping, scaleSet, engines: EngineRegistry, exportRef, sendPich, refPayload, exportMidi, exportJson };
 S.takes.push(seedTake());
 wire();
 refreshKeys();

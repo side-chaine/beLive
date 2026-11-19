@@ -31,6 +31,8 @@ export interface Meta {
   clockMap?: ClockMap
   unitsClock?: 'transport'
   refusalRate?: number | null
+  /** эталон партии прислан из TON·LAB (beLive.noteEvents@1), а не из движка */
+  tonRef?: true
 }
 export interface PitchVizData { meta: Meta; ref: Frame[]; voice: VoiceFrame[]; seams: Seam[]; units: Units | null }
 export interface Plaque { kind: 'amber' | 'red'; text: string }

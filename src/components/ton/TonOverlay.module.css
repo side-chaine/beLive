@@ -1,16 +1,18 @@
+/* Стенд проверки: играем слева, полотно Пич справа должно остаться видимым —
+   поэтому не полноэкранная шторка, а панель над ЛЕВОЙ половиной. */
 .backdrop {
   position: fixed;
   inset: 0;
-  z-index: 999998;
-  display: grid;
-  place-items: center;
-  background: rgba(4, 5, 10, 0.72);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  z-index: 60;
+  pointer-events: none;
 }
 .panel {
-  width: min(1360px, 96vw);
-  height: min(900px, 94vh);
+  position: absolute;
+  left: 12px;
+  top: 56px;
+  width: calc(50vw - 24px);
+  height: min(760px, calc(100vh - 132px));
+  pointer-events: auto;
   display: flex;
   flex-direction: column;
   border-radius: 16px;

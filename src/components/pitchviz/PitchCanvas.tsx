@@ -167,7 +167,9 @@ export function PitchCanvas({ level, src, data, getNow, demoClock, onStatus }: P
         ? 'фикстура · проверка формы'
         : p.data.meta.contract === 'legacy-902'
           ? 'legacy · unconfirmed неизвестен'
-          : p.data.voice.length > 0 ? 'v1 · ref+голос' : 'v1 · без голоса'
+          : p.data.meta.tonRef === true
+            ? 'тон · эталон партии'
+            : p.data.voice.length > 0 ? 'v1 · ref+голос' : 'v1 · без голоса'
     const key = badge + (bs ? bs.tag + bs.txt : '')
     if (key !== statusKeyRef.current) {
       statusKeyRef.current = key
@@ -362,7 +364,7 @@ function draw(
   // ось времени
   const winSec = view.w1 - view.w0
   const stepT = [0.5, 1, 2, 5, 10, 20].find((t) => winSec / t <= 8) ?? 20
-  for (let tt = Math.ceil(view.w0 / stepT) * stepT; tt <= view.w1; tt += stepT) {
+  for (let tt = Math.max(0, Math.ceil(view.w0 / stepT) * stepT); tt <= view.w1; tt += stepT) {
     const x = X(tt)
     ctx.strokeStyle = C.grid; ctx.lineWidth = 1
     ctx.beginPath(); ctx.moveTo(x, H - 12); ctx.lineTo(x, H); ctx.stroke()
@@ -579,7 +581,12 @@ function selfTest(
     return { l, w, r: honestRange(d.ref.filter((f) => f.tContent / sr >= w[0] && f.tContent / sr <= w[1])) }
   })
   ok('accept11-windows', ws[0].w[0] !== ws[1].w[0] && ws[1].w[0] !== ws[2].w[0], JSON.stringify(ws.map((x) => x.w.map((v) => +v.toFixed(1)))))
-  if (ws.filter((x) => x.r).length >= 2) {
+  // Проверка «шкалы различны» имеет смысл только если данных хватает на три разных
+  // окна. У короткой партии TON·LAB (5 с) все три уровня смотрят одно и то же —
+  // это не дефект вида, поэтому n/a, а не ложный провал.
+  const haveSpan = d.ref.length > 0 ? d.ref[d.ref.length - 1].tContent / sr : 0
+  if (haveSpan < 12) { na('accept11-scales', `трасса ${haveSpan.toFixed(1)} с — короче трёх окон`) }
+  else if (ws.filter((x) => x.r).length >= 2) {
     ok('accept11-scales',
       ws[0].r !== null && ws[1].r !== null && ws[2].r !== null && ws[0].r[0] !== ws[1].r[0] && ws[1].r[0] !== ws[2].r[0],
       'шкалы различны')

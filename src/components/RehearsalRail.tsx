@@ -79,7 +79,10 @@ export function RehearsalRail() {
   const src = q.get('pvizSrc') ?? undefined
   // Время берём у ТРАНСПОРТА: V3StatePublisher тикает 60 Гц в useAudioStore.
   // На паузе время стоит — значит и полотно стоит. Демо-клок только по явному флагу.
+  // Эталон партии из TON·LAB без живого голоса показываем демо-клоком: транспорт
+  // стоит, а пролистать сыгранное надо — иначе полотно выглядело бы «мёртвым».
   const demo = q.get('pvizDemo') === '1'
+    || (live?.meta.tonRef === true && live.voice.length === 0)
 
   return (
     <aside className={styles.rail} data-rail="pitch-billy">
