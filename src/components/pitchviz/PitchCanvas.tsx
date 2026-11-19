@@ -168,7 +168,7 @@ export function PitchCanvas({ level, src, data, getNow, getDur, forceWindow, dem
     const badge = !p
       ? 'макет · данные не подключены'
       : p.data.meta.writer === 'bridge' && p.data.ref.length === 0
-        ? 'bridge · кадров нет'
+        ? `bridge · ${p.data.meta.bridge?.state ?? 'кадров нет'}`
       : p.data.meta.stemSha === 'fixture'
         ? 'фикстура · проверка формы'
         : p.data.meta.contract === 'legacy-902'
@@ -507,6 +507,12 @@ function draw(
   // запас ±5 с с ОБЕИХ сторон: нота на краю окна не должна обрезаться в огрызок
   const wideRef = d.ref.filter((f) => f.tContent / sr >= view.w0 - 5 && f.tContent / sr <= view.w1 + 5)
   const wideVoice = d.voice.filter((f) => f.tContent / sr >= view.w0 - 5 && f.tContent / sr <= view.w1 + 5)
+  const bridgeDetail = d.meta.bridge?.detail
+  if (d.ref.length === 0 && bridgeDetail) {
+    ctx.fillStyle = C.text2
+    ctx.font = '12px ui-sans-serif, system-ui, sans-serif'
+    ctx.fillText(bridgeDetail, 10, H / 2)
+  }
   if (isEnd(now, tMaxNow)) {
     ctx.fillStyle = C.text2
     ctx.fillText('трек закончился — данных нет', 10, H / 2)

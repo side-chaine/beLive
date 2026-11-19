@@ -41,6 +41,13 @@ export interface Meta {
   stemRef?: true
   /** v1r3/P0: кто единственный писатель живого контура — бридж движка или вкладка */
   writer?: 'bridge' | 'tab'
+  /** v2: состояние живого бриджа — почему кадров нет словами, а не «нет данных» */
+  bridge?: {
+    state: 'waiting-audio' | 'waiting-tap' | 'mic-only' | 'both' | 'error'
+    detail: string
+    refFrames: number
+    voiceFrames: number
+  }
   /** v1r3/P0: пороги квантования из данных, а не константой в UI */
   quant?: { jumpCents: number; confirm: number; nMin: number; confFloor: number }
   /** v1r3: явные знаменатели 902 — доли считаем от них, а не от общего числа кадров */
