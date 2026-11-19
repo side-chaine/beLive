@@ -14,12 +14,20 @@ function useDockOffset(): number {
     const dock = document.querySelector<HTMLElement>('[data-bl-deck]');
     if (!dock) {return;}
 
-    const apply = () => setOffset(dock.offsetHeight + 12);
+    // Пич_Визуал: при открытом слое питча (?s702=1) спрайт Билли стоит на Доке
+    // в правом нижнем углу и накрывал поле ввода чата. Поднимаем низ панели
+    // на высоту спрайта + зазор только в этом режиме.
+    const billyExtra = () => (document.documentElement.dataset.s702 ? 48 : 0);
+    const apply = () => setOffset(dock.offsetHeight + 12 + billyExtra());
     apply();
 
     const ro = new ResizeObserver(apply);
     ro.observe(dock);
-    return () => ro.disconnect();
+    // слой питча включает data-s702 на <html> уже ПОСЛЕ маунта панели —
+    // пересчитываем, когда режим меняется, иначе запас под спрайт не встаёт
+    const mo = new MutationObserver(apply);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-s702'] });
+    return () => { ro.disconnect(); mo.disconnect(); };
   }, []);
 
   return offset;
@@ -36,6 +44,18 @@ export function AiCoachPanel() {
   const isStreaming = useAiCoachStore((s) => s.isStreaming);
   const toggleCollapsed = useAiCoachStore((s) => s.toggleCollapsed);
   const setCollapsed = useAiCoachStore((s) => s.setCollapsed);
+  // Слой песка ставит data-s702 на <html> уже после маунта панели —
+  // поэтому следим за атрибутом, а не читаем один раз.
+  const [s702, setS702] = useState(() => typeof document !== 'undefined'
+    && document.documentElement.dataset.s702 === 'on');
+  useEffect(() => {
+    const root = document.documentElement;
+    const sync = () => setS702(root.dataset.s702 === 'on');
+    sync();
+    const mo = new MutationObserver(sync);
+    mo.observe(root, { attributes: true, attributeFilter: ['data-s702'] });
+    return () => mo.disconnect();
+  }, []);
   const addMessage = useAiCoachStore((s) => s.addMessage);
   const appendToken = useAiCoachStore((s) => s.appendToken);
   const setMessageContent = useAiCoachStore((s) => s.setMessageContent);
@@ -101,7 +121,13 @@ export function AiCoachPanel() {
     <aside
       className={styles.panel}
       data-collapsed={collapsed}
-      style={{ '--ai-coach-bottom': `${dockOffset}px` } as CSSProperties}
+      style={{
+        '--ai-coach-bottom': `${dockOffset}px`,
+        // 902 · песок: при ?s702=1 и открытом слое ширину правой колонки задаёт
+        // песочный каркас (симметрия с телеметрией, ресайз, сворачивание в 56 px).
+        // Без флага переменной нет — остаётся исходный clamp(360px, 34vw, 420px).
+        ...(s702 ? { width: 'var(--s702-col-right)' } : null),
+      } as CSSProperties}
       role="complementary"
       aria-label="AI Coach"
     >

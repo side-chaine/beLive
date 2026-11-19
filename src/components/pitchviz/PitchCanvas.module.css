@@ -1,0 +1,48 @@
+/* Пич_Визуал · только содержимое .plot. Геометрию колонки/карточек не трогаем. */
+.host { position: relative; width: 100%; height: 100%; }
+.canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.center,
+.centerRed {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  padding: 0 16px;
+}
+.centerRed { color: #ffb4b4; }
+.plaques {
+  /* Полотно больше не рисует стопку плашек поверх графика — они занимали
+     треть высоты. Их выводит рейл компактной строкой под полотном. */
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-width: 92%;
+  pointer-events: none;
+  font: 9.5px/1.3 ui-monospace, Menlo, Consolas, monospace;
+  opacity: 0.9;
+  display: none !important;   /* плашки выводит рейл под полотном, не поверх графика */
+}
+.plaque,
+.plaqueRed {
+  padding: 1px 6px;
+  border-radius: 5px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  background: rgba(60, 40, 0, 0.72);
+  border: 1px solid rgba(255, 176, 32, 0.5);
+  color: #ffd28a;
+}
+.plaqueRed {
+  background: rgba(60, 0, 0, 0.82);
+  border-color: rgba(255, 80, 80, 0.6);
+  color: #ffb4b4;
+}

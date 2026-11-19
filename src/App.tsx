@@ -11,6 +11,7 @@ import { CatalogPanel } from './components/CatalogPanel';
 import { Header } from './components/Header';
 import { WagonTrain } from './components/WagonTrain';
 import { RehearsalLyrics } from './components/RehearsalLyrics';
+import { TonOverlay } from './components/ton/TonOverlay';
 import { KaraokeLyricsBoard } from './components/KaraokeLyricsBoard';
 import { LiveSubtitle } from './components/LiveSubtitle';
 import { CameraPreview } from './components/CameraPreview';
@@ -18,6 +19,7 @@ import { LiveControls } from './components/LiveControls';
 import { ControlDeck } from './components/ControlDeck';
 import { BillyDock } from './components/BillyDock/BillyDock';
 import { AiCoachPanel } from './features/ai-coach';
+import { Sandbox702Layer } from './sandbox702/Sandbox702Layer';
 // TC-PITCH-04: Removed PianoOverlay import (now PitchTab in dock)
 
 // retired: textStyle.bridge → text-style-events (main.tsx)
@@ -266,6 +268,8 @@ export default function App() {
                 <WagonTrain />
               </div>
               <RehearsalLyrics />
+              {/* Питч-анализатор монтируется внутри слоя 902 (Sandbox702Layer) —
+                  он открывается кнопкой AI Coach. Отдельного монтажа здесь нет. */}
             </>
           )}
           {syncOpen && !showActive && !featureActive && <SyncLyrics />}
@@ -284,6 +288,10 @@ export default function App() {
           {isPresenting && <PresenterDock />}
           {!showActive && !featureActive && <BillyDock />}
           <AiCoachPanel />
+          <TonOverlay />
+          {/* 902 · песок: левая колонка телеметрии + правая колонка Билли в одном каркасе.
+              Без ?s702=1 слой не рендерится и не публикует CSS-переменные. */}
+          <Sandbox702Layer active={splashGone && surface === 'app' && mode === 'rehearsal' && !syncOpen && !showActive && !featureActive} />
           {!showActive && !featureActive && <TriggerDebugOverlay />}
           {!showActive && !featureActive && <PlaybackPerfOverlay />}
           <AudioCrashModal visible={!isHealthy} />

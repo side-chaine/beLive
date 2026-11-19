@@ -12,6 +12,7 @@ import { usePracticeStore } from '../stores/practice-session.store';
 import { useStemStore } from '../stem/stem.store';
 import { BUILTIN_STEMS } from '../stem/stemTypes';
 import { useSyncStore } from '../sync/store/sync.store';
+import { useTonStore } from '../features/tone/ton.store';
 import { useMonitorStore } from '../stores/monitor.store';
 import { useRecordingStore } from '../stores/recording.store';
 import { interruptPracticeSession } from '../exercises/exercise.interruption';
@@ -43,6 +44,7 @@ export function ControlDeck() {
   const [hotFader, setHotFader] = useState<'' | 'inst' | 'voc'>('');
 
   const syncOpen = useSyncStore(s => s.open);
+  const tonOpen = useTonStore(s => s.open);
   const trackInfoOpen = useTrackInfoStore(s => s.isOpen);
   const monitorEnabled = useMonitorStore(s => s.enabled);
   const isRecording = useRecordingStore(s => s.isRecording);
@@ -584,6 +586,21 @@ export function ControlDeck() {
           title='Sync'
         >
           Sync
+        </button>
+
+        {/* Тон · генератор партий для проверки Пич (TON·LAB) */}
+        <button
+          className={styles.tab}
+          data-active={tonOpen ? 'true' : 'false'}
+          onClick={() => {
+            interruptPracticeSession(() => {
+              useDeckStore.getState().setTab('');
+              useTonStore.getState().toggleTon();
+            });
+          }}
+          title='Тон: игра на клавиатуре ПК, запись партии, эталон для сверки с Пич'
+        >
+          Тон
         </button>
 
         {/* TrackMap Info Board */}

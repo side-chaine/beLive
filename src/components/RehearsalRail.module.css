@@ -1,0 +1,335 @@
+/* Пич_Визуал · правая половина экрана репетиции: питч сверху, чат снизу.
+   Обе карточки привязаны к прямоугольнику плашки (низ вагонов → верх Дока). */
+
+.rail {
+  /* Пич-анализатор = ВЕРХНЯЯ часть прямоугольника плашки.
+     Прямоугольник публикует useColumnMetrics() в RehearsalRail.tsx:
+       --pviz-col-top — низ ряда вагонов (или низ шапки, если вагонов нет)
+       --pviz-col-bot — верх Дока
+     Высота колонки делится: питч 46 %, чат 54 %, зазор 4 px.
+     Своей арифметики здесь нет — обе карточки в тех же границах, что плашка. */
+  position: fixed;
+  left: auto;
+  right: 0;
+  width: var(--s702-col-right, clamp(360px, 34vw, 420px));
+  --col-h: calc(var(--pviz-col-bot, calc(100vh - 76px)) - var(--pviz-col-top, 130px));
+  top: var(--pviz-col-top, 130px);
+  height: calc(var(--col-h) * 0.46 - 2px);
+  bottom: auto;
+  z-index: 999994;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  pointer-events: none; /* макет: клики пока никуда не идут */
+}
+
+
+/* сама граница — тонкая янтарная линия ровно по центру */
+.boundary {
+  position: absolute;
+  left: -1px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(255, 140, 0, 0.35) 12%,
+    rgba(255, 140, 0, 0.35) 88%,
+    transparent
+  );
+}
+
+.pitch,
+.chat {
+  position: relative;
+  border-radius: 16px;
+  background: rgba(10, 12, 22, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  min-height: 0;
+}
+
+.pitch {
+  /* единственная карточка в рейле: чат — это настоящий AiCoachPanel под рейлом.
+     overflow: hidden обязателен — иначе содержимое (с min-height полотна)
+     ВЫЛЕЗАЕТ из карточки и накрывает чат. */
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px 12px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.head {
+  flex: 0 0 auto;   /* иначе flex-shrink сжимал шапку до нуля и она пропадала */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.badge {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(96, 165, 250, 0.55);
+  color: #93c5fd;
+  background: rgba(96, 165, 250, 0.12);
+  white-space: nowrap;
+}
+
+.zoom {
+  display: flex;
+  gap: 6px;
+  margin-left: 4px;
+  pointer-events: auto;   /* чипы живые при pointer-events:none на рейле */
+}
+
+.zchip {
+  font: inherit;
+  font-size: 12px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.zchipOn {
+  border-color: rgba(255, 140, 0, 0.7);
+  background: rgba(255, 140, 0, 0.16);
+  color: #fff;
+  font-weight: 600;
+}
+
+.legend {
+  margin-left: auto;
+  display: flex;
+  gap: 12px;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swRef,
+.swVoice {
+  width: 16px;
+  height: 4px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.swRef {
+  background: #ff8c00;
+}
+
+.swVoice {
+  background: #60a5fa;
+}
+
+.swHatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  display: inline-block;
+  background: repeating-linear-gradient(45deg, rgba(255, 140, 0, 0.55) 0 2px, transparent 2px 5px);
+}
+
+.plot {
+  margin-top: 10px;
+  flex: 1 1 auto;
+  min-height: 0;   /* даёт сжаться: иначе карточка растёт и наезжает на чат */
+  pointer-events: auto;   /* hover-считывание полотна; геометрия не меняется */
+  border-radius: 10px;
+  background: rgba(8, 10, 20, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.sketch {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.billyLine {
+  flex: 0 0 auto;
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(96, 165, 250, 0.1);
+  border: 1px solid rgba(96, 165, 250, 0.3);
+}
+
+.face {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: #06301a;
+  background: radial-gradient(circle at 35% 30%, #7ef0a8, #1f9d55);
+}
+
+.say {
+  font-size: 14px;
+  color: #e8f4ff;
+}
+
+.say b {
+  color: #93c5fd;
+}
+
+.chat {
+  flex: 0 0 auto;
+  height: 214px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chead {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.cname {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.aitag {
+  font-size: 9.5px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: #7c3aed;
+  letter-spacing: 0.05em;
+}
+
+.feed {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 9px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 7px;
+  overflow: hidden;
+}
+
+.msgPlaceholder {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.55);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.msgPlaceholderNote {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.msgB,
+.msgU {
+  max-width: 92%;
+  font-size: 12.5px;
+  line-height: 1.38;
+  padding: 7px 10px;
+  border-radius: 11px;
+}
+
+.msgB {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.msgU {
+  align-self: flex-end;
+  background: rgba(96, 165, 250, 0.16);
+  border: 1px solid rgba(96, 165, 250, 0.25);
+}
+
+.quick {
+  display: flex;
+  gap: 7px;
+  padding: 0 14px 7px;
+}
+
+.q {
+  font-size: 11.5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.input {
+  margin: 0 12px 10px;
+  padding: 7px 11px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* узкий экран: границы не по вертикали, а по горизонтали — текст сверху, питч снизу */
+@media (max-width: 900px) {
+  .rail {
+    left: 0;
+    top: auto;
+    bottom: var(--bl-deck-height, 76px);
+    height: 46%;
+  }
+  .boundary {
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 2px;
+    top: -1px;
+    bottom: auto;
+    background: linear-gradient(90deg, transparent, rgba(255, 140, 0, 0.35) 12%, rgba(255, 140, 0, 0.35) 88%, transparent);
+  }
+}
+
+/* Строка «чего нет» под полотном: одна строка, полный текст — в title.
+   Раньше плашки лежали поверх графика и съедали треть высоты. */
+.missing {
+  flex: 0 0 auto;
+  margin-top: 6px;
+  font-size: 10.5px;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.45);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.missingTag {
+  color: rgba(255, 176, 32, 0.75);
+  margin-right: 4px;
+}
