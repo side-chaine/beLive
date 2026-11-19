@@ -31,7 +31,8 @@ export function paintNotes(
       ctx.beginPath(); ctx.moveTo((x0 + x1) / 2, g.H - 10); ctx.lineTo((x0 + x1) / 2, g.H - 2); ctx.stroke()
     }
   }
-  const body = track === 'ref' ? 7 : 4
+  // Обзор всей партии: на большой ширине тонкая полоса теряется — держим её заметной.
+  const body = track === 'ref' ? (coarse ? 9 : 7) : coarse ? 5 : 4
   for (const n of built.notes) {
     const x0 = g.X(n.t0); const x1 = g.X(n.t1)
     if (x1 < 0 || x0 > g.W) { continue }

@@ -26,6 +26,8 @@ interface Props {
   getNow?: () => number
   /** длительность трека для детекта конца в живом потоке (пропс, не импорт стора) */
   getDur?: () => number
+  /** жёсткое окно (фуллскрин «весь трек»): перебивает уровни зума */
+  forceWindow?: [number, number]
   /** явный демо-клок (плашка), не транспорт */
   demoClock?: boolean
   onStatus?: (s: PitchVizStatus) => void
@@ -40,14 +42,14 @@ const C = {
 interface View { w0: number; w1: number; lo: number; hi: number }
 const sr2 = (p: { data: PitchVizData }): number => p.data.meta.sr
 
-export function PitchCanvas({ level, src, data, getNow, getDur, demoClock, onStatus }: Props) {
+export function PitchCanvas({ level, src, data, getNow, getDur, forceWindow, demoClock, onStatus }: Props) {
   const hostRef = useRef<HTMLDivElement | null>(null)
   const cvRef = useRef<HTMLCanvasElement | null>(null)
   const [payload, setPayload] = useState<{ data: PitchVizData; plaques: Plaque[] } | null>(data ? { data, plaques: [] } : null)
   const [load, setLoad] = useState<'idle' | 'loading' | 'error'>(data ? 'idle' : src ? 'loading' : 'idle')
 
-  const propsRef = useRef({ level, getNow, getDur, demoClock })
-  propsRef.current = { level, getNow, getDur, demoClock }
+  const propsRef = useRef({ level, getNow, getDur, forceWindow, demoClock })
+  propsRef.current = { level, getNow, getDur, forceWindow, demoClock }
   const payRef = useRef(payload)
   payRef.current = payload
   const sizeRef = useRef({ w: 0, h: 0, dpr: 1 })
@@ -240,9 +242,12 @@ export function PitchCanvas({ level, src, data, getNow, getDur, demoClock, onSta
             }
           : null
         void toSamples
-        const w = unitsS
-          ? windowFor(propsRef.current.level, nowRef.current, { ...p.data, units: unitsS })
-          : anchorWindow(nowRef.current, tMax, spanLvl)
+        const forced = propsRef.current.forceWindow
+        const w = forced
+          ? [forced[0], forced[1]] as [number, number]
+          : unitsS
+            ? windowFor(propsRef.current.level, nowRef.current, { ...p.data, units: unitsS })
+            : anchorWindow(nowRef.current, tMax, spanLvl)
         const wide = [w[0] - 5, w[1] + 1]
         const range = honestRange(p.data.ref.filter((f) => tSec(p.data, f) >= wide[0] && tSec(p.data, f) <= wide[1]))
         const target: View = { w0: w[0], w1: w[1], lo: range ? range[0] : 5000, hi: range ? range[1] : 7000 }

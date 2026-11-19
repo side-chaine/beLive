@@ -8,6 +8,7 @@ import { PitchCanvas, type PitchVizStatus } from './pitchviz/PitchCanvas'
 import type { ZoomLevel } from './pitchviz/contract'
 import { useAudioStore } from '../stores/audio.store'
 import { useLivePitchFeed } from './pitchviz/useLivePitchFeed'
+import { PitchFullscreen } from './pitchviz/PitchFullscreen'
 
 // Геометрия правой колонки = РОВНО прямоугольник плашки:
 //   верх = низ ряда вагонов (или низ шапки, если вагонов нет),
@@ -70,6 +71,8 @@ export function RehearsalRail() {
 
   const [level, setLevel] = useState<ZoomLevel>('line')
   const [status, setStatus] = useState<PitchVizStatus | null>(null)
+  // Обзор всей партии: нужен, чтобы видеть рисунок на расстоянии и калибровать движок.
+  const [wholeSong, setWholeSong] = useState(false)
 
   // Данные: живой питч из того же стора, что питает Док (вокальный тап стема).
   // Чужой файл (BTH-экспорт) больше НЕ подставляется по умолчанию — именно он рисовал
@@ -102,6 +105,8 @@ export function RehearsalRail() {
             <button type="button" aria-pressed={level === 'block'}
               className={level === 'block' ? `${styles.zchip} ${styles.zchipOn}` : styles.zchip}
               onClick={() => { setLevel('block') }}>блок</button>
+            <button type="button" className={styles.zchip} onClick={() => { setWholeSong(true) }}
+              title="Вся партия в одну ширину: рисунок на расстоянии, калибровка">весь трек</button>
           </div>
           <div className={styles.legend}>
             <span><i className={styles.swRef} />эталон</span>
@@ -120,6 +125,15 @@ export function RehearsalRail() {
             onStatus={setStatus}
           />
         </div>
+        {wholeSong && (
+          <PitchFullscreen
+            data={live}
+            getNow={() => useAudioStore.getState().currentTime}
+            getDur={() => useAudioStore.getState().duration}
+            onClose={() => { setWholeSong(false) }}
+            onFocus={() => { setWholeSong(false); setLevel('line') }}
+          />
+        )}
       </section>
 
 
