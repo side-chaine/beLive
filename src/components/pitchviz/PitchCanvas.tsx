@@ -13,6 +13,9 @@ import {
   stepSec, styleOf, tSec, voiceStyleOf, windowFor,
   type DrawnRecord, type Style,
 } from './core'
+import { a8Probe, applyA8ToFrames, type A8Stats } from './a8-smoothing'
+import { getA8RawSource } from './a8-raw-source'
+import { usePitchVizStore } from '../../stores/pitchViz.store'
 
 export interface PitchVizStatus { badge: string; tag: string; billy: string; plaques: Plaque[] }
 
@@ -40,6 +43,7 @@ const C = {
   text2: 'rgba(255,255,255,.62)', grid: 'rgba(255,255,255,.06)',
 }
 interface View { w0: number; w1: number; lo: number; hi: number }
+interface A8Cache { current: { key: string; frames: Frame[]; stats: A8Stats } | null }
 const sr2 = (p: { data: PitchVizData }): number => p.data.meta.sr
 
 export function PitchCanvas({ level, src, data, getNow, getDur, forceWindow, demoClock, onStatus }: Props) {
@@ -65,6 +69,14 @@ export function PitchCanvas({ level, src, data, getNow, getDur, forceWindow, dem
   const fixFlag = typeof window !== 'undefined'
     && new URLSearchParams(window.location.search).has('pvizFix')
   const fixFlagRef = useRef(fixFlag)
+  // A8 — только песок: ?a8=1. Поведение без флага не меняется.
+  const a8Flag = typeof window !== 'undefined'
+    && new URLSearchParams(window.location.search).get('a8') === '1'
+  const a8FlagRef = useRef(a8Flag)
+  const a8CacheRef = useRef<{ key: string; frames: Frame[]; stats: A8Stats } | null>(null)
+  // Сырые кадры бриджа — скользящее окно. Держим read-only снапшот, чтобы
+  // сиреневый A8-слой не пропадал на паузе/seek, не меняя канон и стор.
+  const a8RawSnapRef = useRef<{ key: string; byT: Map<number, Frame> } | null>(null)
   const dirtyRef = useRef(true)
   // Вертикальный диапазон держим с гистерезисом: иначе при каждом новом кадре
   // honestRange меняется на полутон, и всё полотно «дышит» — это и видно как дёрганье.
@@ -74,6 +86,16 @@ export function PitchCanvas({ level, src, data, getNow, getDur, forceWindow, dem
   const reducedRef = useRef(false)
 
   useEffect(() => { reducedRef.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches }, [])
+
+  // A8 raw-слой: поднимаем офлайн-контур стема один раз и следим за сменой трека.
+  // Не пишет в сторы, не трогает замок useLivePitchFeed.
+  useEffect(() => {
+    if (!a8Flag) { return }
+    const tick = (): void => { getA8RawSource().ensure() }
+    tick()
+    const id = window.setInterval(tick, 1000)
+    return () => { window.clearInterval(id) }
+  }, [a8Flag])
 
   useEffect(() => {
     if (data) { setPayload({ data, plaques: [] }); setLoad('idle'); return }
@@ -163,6 +185,7 @@ export function PitchCanvas({ level, src, data, getNow, getDur, forceWindow, dem
         extra.push({ kind: 'amber', text: 'время не подключено: курсор стоит на первом озвученном кадре' })
       }
       if (propsRef.current.demoClock) { extra.push({ kind: 'amber', text: 'демо-клок, не транспорт' }) }
+      if (a8FlagRef.current) { extra.push({ kind: 'amber', text: 'A8 песок: гистерезис вибрато включён' }) }
       if (!p.data.units || p.data.units.words.length === 0) {
         extra.push({ kind: 'amber', text: 'чип «слово» = окно 1,5 с, не слово' })
       }
@@ -171,7 +194,7 @@ export function PitchCanvas({ level, src, data, getNow, getDur, forceWindow, dem
     const badge = !p
       ? 'макет · данные не подключены'
       : p.data.meta.writer === 'bridge' && p.data.ref.length === 0
-        ? `bridge · ${p.data.meta.bridge?.state ?? 'кадров нет'}`
+        ? `bridge · ${p.data.bridge?.status ?? p.data.meta.bridge?.state ?? 'кадров нет'}`
       : p.data.meta.stemSha === 'fixture'
         ? 'фикстура · проверка формы'
         : p.data.meta.contract === 'legacy-902'
@@ -303,7 +326,8 @@ export function PitchCanvas({ level, src, data, getNow, getDur, forceWindow, dem
       if (!dirtyRef.current) { return }
       dirtyRef.current = false
       draw(ctx, W, H, p, viewRef.current, nowRef.current, hoverRef.current, hatchRef.current,
-        drawnRef, notesRef.current, rawFlag, propsRef.current.getDur ? propsRef.current.getDur() : 0)
+        drawnRef, notesRef.current, rawFlag, propsRef.current.getDur ? propsRef.current.getDur() : 0,
+        !!propsRef.current.forceWindow, a8Flag, a8CacheRef, a8RawSnapRef)
     }
     raf = requestAnimationFrame(loop)
     return () => { cancelAnimationFrame(raf) }
@@ -319,6 +343,7 @@ export function PitchCanvas({ level, src, data, getNow, getDur, forceWindow, dem
         w.__pviz = {
           selfTest: () => selfTest(payRef.current, drawnRef.current, nowRef.current, hostRef.current, notesRef.current, fixFlagRef.current),
           geometry: () => hostRef.current?.getBoundingClientRect().toJSON() ?? null,
+          a8: () => w.__pvizA8 ?? null,
         }
       } else {
         delete w.__pviz
@@ -364,7 +389,8 @@ function draw(
   p: { data: PitchVizData; plaques: Plaque[] } | null, view: View | null, now: number,
   hover: { x: number; y: number } | null, hatch: CanvasPattern | null,
   drawnRef: { current: DrawnRecord }, notesOut: NoteDrawn[], rawOn: boolean,
-  dur = 0,
+  dur = 0, wholeMode = false, a8On = false, a8Cache?: A8Cache,
+  a8RawSnap?: { current: { key: string; byT: Map<number, Frame> } | null },
 ): void {
   ctx.clearRect(0, 0, W, H)
   const grad = ctx.createLinearGradient(0, 0, 0, H)
@@ -435,8 +461,130 @@ function draw(
   }
   const inWin = <T extends { tContent: number }>(fr: T[]): T[] =>
     fr.filter((f) => f.tContent / sr >= view.w0 && f.tContent / sr <= view.w1)
-  const rf = inWin(d.ref)
+  const rfRaw = inWin(d.ref)
+  let rf = rfRaw
   const vf = inWin(d.voice)
+  // A8 raw-слой: не меняет канон и не пишет в стор, только рисует сравнение.
+  let a8RawFrames: Frame[] = []
+  let a8RawSmoothed: Frame[] = []
+  let a8RawStats: A8Stats | null = null
+  let a8HopSec = st
+  let a8RawSourceName: 'offline' | 'snapshot' | 'live' = 'live'
+  if (a8On) {
+    // Диагностика всегда доступна при ?a8=1, даже если кадров в окне нет.
+    // Раньше зонд молчал при rfRaw.length === 0 или data-s702 != on —
+    // из-за этого было невозможно отличить «флаг не доехал» от «нет данных».
+    const plausibleHop = (v: number): boolean => Number.isFinite(v) && v >= 0.005 && v <= 0.1
+    const metaHop = d.meta.hopSamples > 0 && d.meta.sr > 0 ? d.meta.hopSamples / d.meta.sr : NaN
+    const rawDelta = rfRaw.length > 1 ? rfRaw[1].tContent - rfRaw[0].tContent : NaN
+    const sampleHop = Number.isFinite(rawDelta) && d.meta.sr > 0 ? rawDelta / d.meta.sr : NaN
+    const msHop = Number.isFinite(rawDelta) ? rawDelta / 1000 : NaN
+    const hopSec = plausibleHop(metaHop) ? metaHop
+      : plausibleHop(sampleHop) ? sampleHop
+        : plausibleHop(msHop) ? msHop : st
+    const hopSource = plausibleHop(metaHop) ? 'meta'
+      : plausibleHop(sampleHop) ? 'frames-samples'
+        : plausibleHop(msHop) ? 'frames-ms' : 'fallback'
+    a8HopSec = hopSec
+    // Сырой контур из стора движка — до med7nc. Только чтение, только под флагом.
+    // Стор — скользящее окно бриджа: на паузе/seek оно пустеет, поэтому держим
+    // собственный read-only снапшот по tContent, чтобы сиреневая линия не исчезала.
+    const rawStore = usePitchVizStore.getState().ref
+    const rawKey = [d.meta.stemSha, d.meta.sr, d.meta.hopSamples].join('|')
+    let snap = a8RawSnap?.current
+    if (!snap || snap.key !== rawKey) {
+      snap = { key: rawKey, byT: new Map<number, Frame>() }
+      if (a8RawSnap) { a8RawSnap.current = snap }
+    }
+    for (const f of rawStore) { snap.byT.set(f.tContent, f) }
+    const rawAll = [...snap.byT.values()].sort((a, b) => a.tContent - b.tContent)
+    a8RawFrames = rawAll.filter((f) => f.tContent / sr >= view.w0 && f.tContent / sr <= view.w1)
+    a8RawSourceName = a8RawFrames.length > 0 && rawStore.length === 0 ? 'snapshot' : 'live'
+    if (a8RawFrames.length > 0) {
+      const raw = applyA8ToFrames(a8RawFrames, { hopSec, confFloor: d.meta.confFloor })
+      a8RawSmoothed = raw.frames
+      a8RawStats = raw.stats
+    }
+    const diagBase = {
+      flag: 'a8=1',
+      href: typeof location !== 'undefined' ? location.href : null,
+      s702: document.documentElement.dataset.s702 ?? null,
+      frames: rfRaw.length,
+      applied: false,
+      reason: rfRaw.length === 0 ? 'no-frames-in-window' : 'ready',
+      gate: 'no-op',
+      eligible: 0, support: 0, supportRuns: 0, vibMask: 0,
+      baseVibMask: 0, snapped: 0, spikeGuard: 0, blocks: 0,
+      reject: {
+        notRef: 0, nullF0: 0, unconfirmed: 0, lowConf: 0,
+        residue: 0, creak: 0, octUp: 0, veto: 0, depth: 0,
+      },
+      hopSec: +hopSec.toFixed(6),
+      hopSource,
+    }
+    if (typeof window !== 'undefined') {
+      (window as unknown as Record<string, unknown>).__pvizA8 = diagBase
+    }
+    if (a8Cache && rfRaw.length > 0) {
+      // A8 — render-only. Cache is quantized to 0.1 s so a moving transport
+      // does not re-run the O(n·window) mask on every animation frame.
+      const q = (v: number): number => Math.round(v * 10) / 10
+      const first = d.ref[0], last = d.ref[d.ref.length - 1]
+      const key = [
+        d.meta.stemSha, d.ref.length,
+        first?.tContent ?? 0, first?.f0Cents ?? 'x',
+        last?.tContent ?? 0, last?.f0Cents ?? 'x',
+        q(view.w0), q(view.w1), d.meta.sr, d.meta.hopSamples, d.meta.confFloor, hopSec,
+      ].join(':')
+      let hit = a8Cache.current
+      if (!hit || hit.key !== key) {
+        const res = applyA8ToFrames(rfRaw, { hopSec, confFloor: d.meta.confFloor })
+        hit = { key, frames: res.frames, stats: res.stats }
+        a8Cache.current = hit
+      }
+      if (typeof window !== 'undefined') {
+        const probe = a8Probe(hit.stats)
+        ;(window as unknown as Record<string, unknown>).__pvizA8 = {
+          ...diagBase,
+          ...probe,
+          applied: true,
+          reason: hit.stats.eligible === 0 ? 'no-eligible-frames' : 'rendered',
+          gate: hit.stats.snapped > 0 ? 'active'
+            : hit.stats.eligible === 0 ? 'no-eligible' : 'no-op',
+        }
+      }
+      rf = hit.frames
+    }
+  } else if (typeof window !== 'undefined') {
+    const w = window as unknown as Record<string, unknown>
+    if (!('__pvizA8' in w)) w.__pvizA8 = null
+  }
+  if (a8On && typeof window !== 'undefined' && a8RawStats) {
+    const w = window as unknown as Record<string, unknown>
+    const cur = w.__pvizA8
+    if (cur && typeof cur === 'object') {
+      const snapTs = a8RawSnap?.current
+        ? [...a8RawSnap.current.byT.keys()].sort((a, b) => a - b)
+        : []
+      const snapshotSpan = snapTs.length > 0
+        ? {
+          minSec: +(snapTs[0] / d.meta.sr).toFixed(1),
+          maxSec: +(snapTs[snapTs.length - 1] / d.meta.sr).toFixed(1),
+        }
+        : null
+      ;(cur as Record<string, unknown>).raw = {
+        source: a8RawSourceName,
+        frames: a8RawFrames.length,
+        snapshot: a8RawSnap?.current?.byT.size ?? 0,
+        snapshotSpan,
+        liveWindow: usePitchVizStore.getState().ref.length,
+        ...a8Probe(a8RawStats),
+        gate: a8RawStats.snapped > 0 ? 'active'
+          : a8RawStats.eligible === 0 ? 'no-eligible' : 'no-op',
+        hopSec: +a8HopSec.toFixed(6),
+      }
+    }
+  }
   const fpp = (view.w1 - view.w0) / st / W
   // Если ВСЕ кадры эталона unconfirmed (legacy-экспорт), пунктир не различает ничего:
   // он одинаков у всех кадров и превращает контур в «пыль». Тогда рисуем линию,
@@ -533,7 +681,7 @@ function draw(
   // запас ±5 с с ОБЕИХ сторон: нота на краю окна не должна обрезаться в огрызок
   const wideRef = d.ref.filter((f) => f.tContent / sr >= view.w0 - 5 && f.tContent / sr <= view.w1 + 5)
   const wideVoice = d.voice.filter((f) => f.tContent / sr >= view.w0 - 5 && f.tContent / sr <= view.w1 + 5)
-  const bridgeDetail = d.meta.bridge?.detail
+  const bridgeDetail = d.bridge?.message ?? d.meta.bridge?.detail
   if (d.ref.length === 0 && bridgeDetail) {
     ctx.fillStyle = C.text2
     ctx.font = '12px ui-sans-serif, system-ui, sans-serif'
@@ -544,18 +692,46 @@ function draw(
     ctx.fillText('трек закончился — данных нет', 10, H / 2)
   } else {
     const spanSec = view.w1 - view.w0
-    // Швы объявлены движком (902, maskId) ⇒ рисуем только их. Иначе шов был бы
-    // нарисован дважды: из провалов buildNotes и из d.seams — двойная штриховка.
-    const ownSeams = !!d.meta.maskId
+    // Швы рисует d.seams (движок 902, maskId) — без дублирования из buildNotes.
     const clip: [number, number] = [view.w0, view.w1]
-    paintNotes(ctx, { W, H, X, Y }, buildNotes(toSeg(wideRef)), C.ref, 'ref', ownSeams ? null : hatch, notesOut, spanSec, clip)
+    // 21.11: fullscreen «вся партия» показывает НЕПРЕРЫВНЫЙ контур.
+    // buildNotes на 3-минутном окне превращает каждую ноту в 2-пиксельный
+    // прямоугольник — это читается как россыпь тиков, а не линия. Рисование
+    // кадров (paint) при fpp < 1 даёт сплошную линию по f0.
+    const whole = wholeMode && d.ref.length > 200
+    // 21.11 (Никита, скрин «та самая кривая»): ЕДИНИЦА РИСОВАНИЯ — КАДР f0.
+    // building нот нужен только для учёта (notesOut → self-test/зонд), сам контур
+    // рисуется paint() во ВСЕХ режимах: слово/строка/блок/full. Иначе на экране
+    // кирпичи и точки, а не непрерывная vocal line. Кирпичи — приглушённый фон.
+    paint(rf, 'ref', C.ref, whole ? 2 : 2.4, (f) => styleOf(f, 'ref', d.meta.confFloor))
     if (wideVoice.length > 0) {
-      paintNotes(ctx, { W, H, X, Y }, buildNotes(toSeg(wideVoice)), C.voice, 'voice', ownSeams ? null : hatch, notesOut, spanSec, clip)
+      paint(vf, 'voice', C.voice, 1.8, (f) => voiceStyleOf(f as VoiceFrame, d.meta.confFloor))
     }
-    if (rawOn) {
-      paint(rf, 'ref', C.ref, 1, (f) => styleOf(f, 'ref', d.meta.confFloor))
-      paint(vf, 'voice', C.voice, 1, (f) => voiceStyleOf(f as VoiceFrame, d.meta.confFloor))
+    // Фон: квантованные ноты-кирпичи с пониженной прозрачностью. Учёт (N1/N3/N5)
+    // и self-test продолжают читать notesOut — логика приёмки не меняется.
+    ctx.save()
+    ctx.globalAlpha = 0.16
+    paintNotes(ctx, { W, H, X, Y }, buildNotes(toSeg(wideRef)), C.ref, 'ref', null, notesOut, spanSec, clip)
+    if (wideVoice.length > 0) {
+      paintNotes(ctx, { W, H, X, Y }, buildNotes(toSeg(wideVoice)), C.voice, 'voice', null, notesOut, spanSec, clip)
     }
+    ctx.restore()
+    if (a8On && a8RawFrames.length > 0) {
+      // Песочный слой сравнения: серый = сырой f0 до med7nc, сиреневый = A8(raw).
+      // Main-line self-test не трогаем: paint() пишет в drawnRef, поэтому snapshot.
+      const saved: DrawnRecord = {
+        edges: drawnRef.current.edges.slice(),
+        runs: drawnRef.current.runs.slice(),
+        voiceC: drawnRef.current.voiceC.slice(),
+      }
+      paint(a8RawFrames, 'ref', 'rgba(255,255,255,0.22)', 1, (f) => styleOf(f, 'ref', d.meta.confFloor))
+      paint(a8RawSmoothed, 'ref', C.creak, 1.7, (f) => styleOf(f, 'ref', d.meta.confFloor))
+      drawnRef.current = saved
+      ctx.fillStyle = C.creak
+      ctx.font = '11px ui-sans-serif, system-ui, sans-serif'
+      ctx.fillText('A8 raw → сглажено', 10, 14)
+    }
+    if (rawOn) { paint(rfRaw, 'ref', C.ref, 1, (f) => styleOf(f, 'ref', d.meta.confFloor)) }
   }
   if (tMaxNow <= now + 0.5) {
     ctx.fillStyle = C.text2

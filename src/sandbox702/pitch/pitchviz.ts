@@ -13,10 +13,22 @@
  *   • границы единиц (слово/фраза…) — секунды ТРАНСПОРТА;
  *   • мост между ними               — `clockMap` (ниже), применяется в ОДНОМ месте.
  */
-import type { Frame, Meta, Seam, Span, Units, VoiceFrame } from '../../components/pitchviz/contract';
+import type { BridgeStatus, Frame, Meta, Seam, Span, Units, VoiceFrame } from '../../components/pitchviz/contract';
 
 /** Версия контракта публикации. Меняется только вместе с 007. */
 export const PITCHVIZ_CONTRACT = 'v1' as const;
+
+/** 51 CORRECTIONS №2: пауза — отдельное состояние моста, доходит до UI без кадров. */
+export type LiveBridgeState = 'waiting-audio' | 'waiting-tap' | 'mic-only' | 'both' | 'paused' | 'error' | 'off';
+
+/** Чистая проекция состояния бриджа в контракт 007 (тестируется без React). */
+export function bridgeStatus(s: LiveBridgeState): BridgeStatus['status'] {
+  if (s === 'both') { return 'running'; }
+  if (s === 'mic-only') { return 'mic-only'; }
+  if (s === 'paused') { return 'paused'; }
+  if (s === 'error') { return 'error'; }
+  return 'idle';
+}
 
 /**
  * Кадр эталона с полями, которых в контракте 007 нет, но без которых число «не сужу»
@@ -32,6 +44,11 @@ export interface RefFrame extends Frame {
   refAgeMs?: number;
   /** прошёл ли кадр VAD ядра и по уровню */
   vadPassed?: boolean;
+  /**
+   * Поколение сессии (K3 Гвен_PE): кадр принадлежит конкретному проходу.
+   * after seek старые кадры не должны попадать в контракт — визуал фильтрует по нему.
+   */
+  generation?: number;
 }
 
 /** Порог уверенности ядра по умолчанию (совпадает с PITCH_V2_CONFIG.octConfFloor). */
@@ -39,19 +56,78 @@ export const DEFAULT_CONF_FLOOR = 0.12;
 /** Порог «в тоне» движка для маски M2: ниже — кадр не судится. */
 export const DEFAULT_CONF_CUT = 0.45;
 
-export type MaskId = 'M1' | 'M2' | 'M3';
+/**
+ * Маски отказа. **M3 снят (19.11, по находке внешнего архитектора 51):** его ветка
+ * (`depth ≥ 0,5`) уже входит в M1, то есть M3 ≡ M2, а разметки выбросов («студия») в коде нет.
+ * Числа «M3» из ранних отчётов — это числа M2; маска без определения не имеет права называться.
+ */
+export type MaskId = 'M1' | 'M2';
 
 /**
  * Три определения отказа. Все три честные, но числа разные — поэтому в meta едет
  * не только id, но и формулировка: через месяц никто не должен спорить, что такое M2.
  */
 export const MASK_DEFS: Record<MaskId, string> = {
-  M1: 'экспортёр: флаги 2|4|8|16 (остаток/апериодика/смесь/выброс) ИЛИ depth ≥ 0.5',
+  M1: 'экспортёр: source ≠ ref (флаги 2|4|8|16) ИЛИ depth ≥ 0.5',
   M2: 'движок: M1 ИЛИ conf < 0.45 (кадр не подтверждён ядром)',
-  M3: 'студия: M2 ИЛИ разметка выбросов при загрузке (|Δ| от медианы > 600 ¢)',
 };
 
-/** Контракт моста клоков: одна формула, два направления, без «примеров». */
+
+/**
+ * 902 · 19.11 · МОСТ ЖИВОГО КЛОКА (ответ на вопрос 007 «для живого потока clockMap нет»).
+ *
+ * Факт из движка: `PitchEngine._onMsg` штампует кадр как
+ *   `tAudible = getOutputTimestamp().contextTime − outputLatency`
+ * — это время **AudioContext** (живёт с открытия страницы), а не транспорта (стартует с нуля на треке).
+ * Поэтому живой кадр нельзя сравнивать с транспортным окном напрямую: нужен якорь.
+ *
+ * Канон: публикуем якорь `{ctxAnchor, transportAnchor, generation}` при play/seek/load, и каждый
+ * живой кадр переводим одной формулой. При `seek` якорь пересоздаётся, `generation` растёт, старые
+ * кадры отбрасываются — иначе после перемотки кадры «висят» в прошлом.
+ */
+export interface LiveClockMap {
+  /** ctx-время (сек), в которое транспорт стоял на transportAnchor */
+  ctxAnchor: number;
+  /** позиция транспорта (сек) в этот момент */
+  transportAnchor: number;
+  /** измеренная задержка от звука до кадра, сек (пока не измерена — 0 и флаг measured=false) */
+  latencySec: number;
+  /** была ли задержка измерена или это ноль «по умолчанию» */
+  measured: boolean;
+  /** растёт при каждом play/seek/load: кадры с чужим generation отбрасываем */
+  generation: number;
+  fwd: string;
+}
+
+export function buildLiveClockMap(opts: {
+  ctxAnchor: number; transportAnchor: number; latencySec?: number; measured?: boolean; generation: number;
+}): LiveClockMap {
+  return {
+    ctxAnchor: opts.ctxAnchor,
+    transportAnchor: opts.transportAnchor,
+    latencySec: opts.latencySec ?? 0,
+    measured: opts.measured ?? false,
+    generation: opts.generation,
+    fwd: 'transportSec = transportAnchor + (ctxTime - ctxAnchor) - latencySec',
+  };
+}
+
+/** ctx-время живого кадра → секунды транспорта. */
+export function ctxTimeToTransportSec(ctxTime: number, m: LiveClockMap): number {
+  return m.transportAnchor + (ctxTime - m.ctxAnchor) - m.latencySec;
+}
+
+/** секунды транспорта → ctx-время (для проверки и обратных тестов). */
+export function transportSecToCtxTime(transportSec: number, m: LiveClockMap): number {
+  return transportSec - m.transportAnchor + m.ctxAnchor + m.latencySec;
+}
+
+/** Кадр живого потока годится к показу только если его generation совпадает с текущим. */
+export function isLiveFrameFresh(frameGeneration: number, m: LiveClockMap): boolean {
+  return frameGeneration === m.generation;
+}
+
+/** Контракт моста клоков (офлайн): одна формула, два направления, без «примеров». */
 export interface ClockMap {
   /** первый кадр контура, сэмплы контента */
   tContent0: number;
@@ -102,15 +178,10 @@ export const isVoicedFrame = (f: RefFrame): boolean =>
   f.voiced !== undefined ? f.voiced : (f.source !== 'none' || f.f0Cents !== null);
 const isVoiced = isVoicedFrame;
 
+/** Одно формальное определение на маску. Никаких пересчётов и «на будущее». */
 function refusedByMask(f: RefFrame, maskId: MaskId, confCut: number): boolean {
-  const m1 = f.source === 'none' || (f.depth !== null && f.depth >= 0.5) || f.residue || !f.f0Cents !== false;
-  if (maskId === 'M1') {
-    return f.source === 'none' || (f.depth !== null && f.depth >= 0.5) || f.residue || f.f0Cents === null;
-  }
-  const m2 = m1 || f.conf < confCut;
-  if (maskId === 'M2') {return m2;}
-  // M3 = M2 + выбросы студии; на входе их помечает отдельный слой, здесь — флаг creak/шкала не годится
-  return m2 || (f.depth !== null && f.depth >= 0.5);
+  const m1 = f.source !== 'ref' || (f.depth !== null && f.depth >= 0.5);
+  return maskId === 'M1' ? m1 : m1 || f.conf < confCut;
 }
 
 export function maskStats(frames: RefFrame[], maskId: MaskId, confCut = DEFAULT_CONF_CUT): MaskStats {
@@ -133,18 +204,37 @@ export function maskStats(frames: RefFrame[], maskId: MaskId, confCut = DEFAULT_
  * `low-conf` — периодичность есть, уверенность ниже порога;
  * `octave`   — устойчивая октавная неоднозначность.
  */
-export type SeamReason = 'no-ref' | 'scream' | 'creak' | 'low-conf' | 'octave';
-export const SEAM_REASONS: readonly SeamReason[] = ['no-ref', 'scream', 'creak', 'low-conf', 'octave'];
+export type SeamReason =
+  | 'residue'      // остаточная высота (2f/3f без f) — «голос без опоры»
+  | 'mix'          // нецелый лаг: несколько голосов/инструментов
+  | 'scream'       // апериодика: периодичности нет вовсе (крик/шум)
+  | 'depth'        // офлайн-факт: CMND-depth ≥ 0,5 при отсутствии флагов (в двух песнях 0 кадров)
+  | 'low-conf';    // ядро не подтвердило (conf < пола) — отказ, а не «бледная точка"
+export const SEAM_REASONS: readonly SeamReason[] =
+  ['residue', 'mix', 'scream', 'depth', 'low-conf'];
 
-function seamReason(f: RefFrame, confCut: number): SeamReason | null {
-  if (f.creak) {return 'creak';}
-  if (f.f0Cents === null || f.source === 'none') {
-    // апериодика/крик: нет высоты и низкая уверенность ядра
-    return f.conf < confCut ? 'scream' : 'no-ref';
-  }
-  if (f.residue) {return 'no-ref';}
-  if (f.conf < confCut) {return 'low-conf';}
-  if (f.octUp) {return 'octave';}
+/**
+ * Владельцы значений. Значение без владельца не живёт в контракте (наша красная линия):
+ * `depth` оставлен с владельцем — офлайн-экспортёр (живой путь его НЕ эмитит: там depth не измеряется).
+ * `outlier` снят: разметки выбросов нет, вместе с маской M3.
+ */
+export const SEAM_REASON_OWNERS: Record<SeamReason, string> = {
+  residue: 'экспортёр: флаги & 2 (остаток 2f/3f без основного тона)',
+  mix: 'экспортёр: флаги & 8 (нецелый лаг)',
+  scream: 'экспортёр: флаги & 4 (апериодика); в двух песнях 0 кадров',
+  depth: 'экспортёр: depth ≥ 0,5 при отсутствии флагов; живой путь не эмитит (depth = null)',
+  'low-conf': 'движок: conf ниже пола суждения',
+};
+
+/**
+ * Причина шва — ТОЛЬКО факт из кадра: `vetoReason` от экспортёра/движка, иначе `low-conf`.
+ * Никаких «если нет высоты и conf мал, значит крик»: тишина и крик — разные вещи,
+ * и именно эта эвристика давала 316 ложных `scream` в первом экспорте.
+ */
+export function seamReason(f: RefFrame, confCut: number): SeamReason | null {
+  const v = f.vetoReason as SeamReason | null | undefined;
+  if (v && (SEAM_REASONS as readonly string[]).includes(v)) {return v;}
+  if (f.f0Cents !== null && f.conf < confCut) {return 'low-conf';}
   return null;
 }
 

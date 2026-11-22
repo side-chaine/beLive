@@ -591,6 +591,7 @@ export async function analyzeAudioRange(
 
 /** Декодированный стем держим в памяти: окна режутся из него, без повторного decode. */
 const pcmCache = new Map<string, { pcm: Float32Array; sampleRate: number }>();
+const vocalsFrameCache = new Map<string, Frame[]>();
 
 export function clearDecodedCache(url?: string): void {
   if (url) {pcmCache.delete(url);} else {pcmCache.clear();}
@@ -619,6 +620,49 @@ export function clearVocalsCache(url?: string): void {
 
 export function getCachedVocals(url: string): VocalNote[] | undefined {
   return vocalsCache.get(url);
+}
+
+/**
+ * 702 · 21.11 · полный покадровый контур эталонного стема.
+ *
+ * Dock использует analyzeVocalsUrl (сегменты и bricks). Современному Пич
+ * нужен непрерывный f0 по всей партии, а не только то, что успел наслушать
+ * живой бридж за 120 с. Функция отдаёт сырые кадры frameStream без
+ * сегментации — ровно тот же детектор, но с абсолютными секундами трека.
+ * Работа кусочная и отменяемая: главный поток не блокируется.
+ */
+export async function analyzeVocalsFrames(
+  url: string,
+  opts: AnalyzeOptions = {},
+  onProgress?: (pct: number) => void,
+  signal?: AbortSignal,
+): Promise<Frame[]> {
+  const cached = vocalsFrameCache.get(url);
+  if (cached) {onProgress?.(100); return cached;}
+  const dec = await decodeVocals(url, opts);
+  if (!dec) {return [];}
+  const frames: Frame[] = [];
+  const hop = opts.hopSize ?? 1024;
+  const chunkFrames = Math.max(8, Math.round((opts.chunkSec ?? 0.25) * dec.sampleRate / hop));
+  let inChunk = 0;
+  for (const f of frameStream(dec.pcm, dec.sampleRate, opts)) {
+    if (signal?.aborted) {throw new DOMException('aborted', 'AbortError');}
+    frames.push(f);
+    if (++inChunk >= chunkFrames) {
+      inChunk = 0;
+      const total = dec.pcm.length / dec.sampleRate;
+      onProgress?.(total > 0 ? Math.min(99, (f.timeSec / total) * 100) : 0);
+      await new Promise<void>(resolve => setTimeout(resolve, 0));
+    }
+  }
+  if (signal?.aborted) {throw new DOMException('aborted', 'AbortError');}
+  onProgress?.(100);
+  vocalsFrameCache.set(url, frames);
+  return frames;
+}
+
+export function clearVocalsFramesCache(url?: string): void {
+  if (url) {vocalsFrameCache.delete(url);} else {vocalsFrameCache.clear();}
 }
 
 /**

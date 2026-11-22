@@ -34,6 +34,9 @@ export function pushPitchFrame(f: PitchFrameV3): void {
   }
 }
 
+/** 902 · 19.11 · доступ к кольцу кадров для публикатора визуала (P0). Только чтение. */
+export function getPitchFrames(): PitchFrameV3[] {return frames;}
+
 export function resetPitchFrames(): void {
   frames = [];
 }

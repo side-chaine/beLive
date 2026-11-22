@@ -17,6 +17,8 @@ import type { PitchEngineLike, PitchV2Context } from '../../sandbox702/pitch/typ
 import type { WorkletMessage } from '../../audio/pitch/types'
 import type { Frame, PitchVizData, VoiceFrame } from './contract'
 import { DRAW_DEFAULT, requireMeta } from './contract'
+import { applyReferenceLine, installReferenceLineProbe, lastReferenceLineStats, markReferenceLineFeed } from './reference-line-feed'
+import { analyzeVocalsFrames, getVocalsUrl } from '../../sandbox702/upcoming-notes'
 
 /** Сколько секунд истории держим в буфере. */
 const KEEP_SEC = 120
@@ -28,6 +30,11 @@ const HOP = 4410
 /** Шаг кадра эталона TON·LAB: 1024 сэмпла (23,2 мс) — как у движка. */
 const STEP = 1024
 
+// Зонд линии ставим на импорт модуля, а не в эффект RehearsalRail:
+// слой песка может быть неактивен (режим не rehearsal / чат закрыт), но при
+// любом ?s702 консоль обязана видеть __s702RefLine, иначе ловим ReferenceError.
+installReferenceLineProbe()
+
 /* ── Эталон вокального стема: один движок на приложение ─────────────────────
    Держим его на уровне модуля: пересборка компонента (HMR, ремоунт рейла) не должна
    поднимать второй DSP-поток и второй tap. */
@@ -37,6 +44,33 @@ const refBuf: Frame[] = []
 /** Голос: пассивный анализ на УЖЕ открытом стриме микрофона (нового разрешения не просим). */
 const micBuf: Frame[] = []
 let _micEng: PitchEngineLike | null = null
+
+/** 702 · 21.11 · полный контур стема (offline), чтобы Пич видел не только 120 с живого потока. */
+let _offlineKey = ''
+let _offlineFrames: Frame[] = []
+let _offlineProgress = 0
+let _offlineAbort: AbortController | null = null
+
+function toOfflineFrames(rows: Array<{ timeSec: number; midi: number | null; depth: number; amb: number }>): Frame[] {
+  return rows.map((r) => {
+    const voiced = r.midi !== null
+    return {
+      tContent: Math.round(r.timeSec * 1000),
+      f0Cents: voiced ? r.midi! * 100 : null,
+      source: voiced ? 'ref' : 'none',
+      unconfirmed: false,
+      conf: voiced ? Math.max(0.05, Math.min(1, 1 - r.depth)) : 0,
+      depth: r.depth,
+      rms: 0,
+      octUp: false,
+      kStar: null,
+      vetoReason: voiced ? null : 'no-ref',
+      creak: false,
+      residue: false,
+      voiced,
+    }
+  })
+}
 
 /** Слышимое время → сэмплы контента. Отрицательное и NaN не пускаем. */
 function contentOf(t: number): number {
@@ -253,34 +287,86 @@ export function useLivePitchFeed(): PitchVizData | null {
 
   // Читаем ТОЛЬКО стор 902 (read-only), когда писатель — их бридж.
   useEffect(() => {
-    let lastAt = -1
+    let lastSig = ''
     const pull = (): void => {
       const st = usePitchVizStore.getState()
-      if (st.meta?.writer !== 'bridge') { return }
-      // Бридж владеет, но кадров ещё нет: показываем это честно, а не «макет».
-      if (st.ref.length === 0) {
-        if (lastAt !== -1) { return }
-        lastAt = -1
+      if (st.meta?.writer !== 'bridge' && !st.bridge) { return }
+      // Бридж владеет, но кадров ещё нет: показываем состояние, а не «макет».
+      const sig = `${st.publishedAt}:${_offlineFrames.length}:${_offlineKey}`
+      if (st.ref.length === 0 && _offlineFrames.length === 0) {
+        if (lastSig !== '' && !st.bridge) { return }
+        lastSig = sig
+        // Честный ноль: зонд показывает «кадров эталона нет», а не null.
+        applyReferenceLine([], requireMeta(st.meta).sr)
         setData({
           meta: { ...requireMeta(st.meta), live: true }, ref: [], voice: [], seams: [], units: null,
+          bridge: st.bridge ?? null,
         })
         return
       }
-      if (st.publishedAt === lastAt) { return }
-      lastAt = st.publishedAt
+      if (sig === lastSig) { return }
+      lastSig = sig
+      const t0 = performance.now()
+      const meta = requireMeta(st.meta)
+      // 702 · 21.11: эталон из бриджа идёт через канон med7nc. Канон не трогаем —
+      // адаптер только переводит Frame[] ↔ точки и возвращает те же времена.
+      const base = _offlineFrames.length > 0 ? _offlineFrames : (st.ref as Frame[])
+      const line = applyReferenceLine(base, meta.sr)
       setData({
         // meta от бриджа: это ЖИВОЙ поток, даже если флага live в ней нет.
         // Без флага «конец данных» скачет вместе с последним кадром и окно дёргается.
-        meta: { ...requireMeta(st.meta), live: true },
-        ref: st.ref as Frame[],
+        meta: {
+          ...meta,
+          live: true,
+          // fullscreen рисует контур кадрами: порог сегментации должен совпадать
+          // с каноном med7nc (600 ¢), иначе линия рвётся на каждом полутоне.
+          draw: { ...meta.draw, jumpCents: _offlineFrames.length > 0 ? 600 : meta.draw.jumpCents },
+        },
+        ref: line.frames,
         voice: st.voice,
         seams: st.seams,
         units: st.units,
+        bridge: st.bridge ?? null,
       })
+      markReferenceLineFeed('bridge', t0)
     }
     pull()
     const unsub = usePitchVizStore.subscribe(pull)
     return () => { unsub() }
+  }, [])
+
+  // 702 · 21.11 · фоновый предрасчёт полного контура стема.
+  // Живой бридж держит только 120 с и начинает с нуля после смены трека —
+  // поэтому «весь трек» раньше показывал только первые секунды. Здесь мы
+  // один раз на трек считаем тот же f0, что использует Dock, и отдаём его
+  // как эталонную линию. Работа кусочная и отменяемая.
+  useEffect(() => {
+    const start = (): void => {
+      const url = getVocalsUrl()
+      if (!url) { return }
+      const trackId = String((useAudioStore.getState() as { trackId?: string | number }).trackId ?? 'none')
+      const key = `${trackId}|${url}`
+      if (key === _offlineKey) { return }
+      _offlineAbort?.abort()
+      _offlineKey = key
+      _offlineFrames = []
+      _offlineProgress = 0
+      const ac = new AbortController()
+      _offlineAbort = ac
+      void analyzeVocalsFrames(url, { chunkSec: 0.25 }, (pct) => {
+        _offlineProgress = pct
+      }, ac.signal).then((rows) => {
+        if (ac.signal.aborted || key !== _offlineKey) { return }
+        _offlineFrames = toOfflineFrames(rows)
+        _offlineProgress = 100
+      }).catch((e: unknown) => {
+        if (ac.signal.aborted) { return }
+        console.warn('[pviz] offline contour:', String(e).slice(0, 120))
+      })
+    }
+    start()
+    const id = window.setInterval(start, 500)
+    return () => { window.clearInterval(id); _offlineAbort?.abort() }
   }, [])
 
   // движок эталона: поднимаем сразу и перепроверяем, пока стем не отдал tap
@@ -289,21 +375,56 @@ export function useLivePitchFeed(): PitchVizData | null {
     // диагностика для приёмки: видно, поднялся ли движок на стеме и сколько кадров он дал
     if (new URLSearchParams(window.location.search).has('s702')) {
       ;(window as unknown as Record<string, unknown>).__pvizStore = usePitchVizStore
+      const summarize = (buf: readonly Frame[]): { frames: number; voiced: number; confMed: number } => ({
+        frames: buf.length,
+        voiced: buf.filter((f) => f.f0Cents !== null).length,
+        confMed: medConf(buf as Frame[]),
+      })
+      const summarizeTimes = (buf: readonly Frame[], sr: number) => {
+        const rows = buf.filter((f) => f.f0Cents !== null).map((f) => f.tContent / sr)
+        if (rows.length === 0) { return { minSec: null, maxSec: null, buckets: {} as Record<string, number> } }
+        const buckets: Record<string, number> = {}
+        for (const t of rows) {
+          const k = `${Math.floor(t / 10) * 10}-${Math.floor(t / 10) * 10 + 10}`
+          buckets[k] = (buckets[k] ?? 0) + 1
+        }
+        return {
+          minSec: +Math.min(...rows).toFixed(2),
+          maxSec: +Math.max(...rows).toFixed(2),
+          buckets,
+        }
+      }
       ;(window as unknown as Record<string, unknown>).__pvizFeed = {
         owner: () => (bridgeOwns() ? 'bridge' : 'visual'),
         tap: () => _tgt !== null,
         engine: () => _eng !== null,
         mic: () => _micEng !== null,
-        ref: () => ({
-          frames: refBuf.length,
-          voiced: refBuf.filter((f) => f.f0Cents !== null).length,
-          confMed: medConf(refBuf),
-        }),
-        voice: () => ({
-          frames: micBuf.length,
-          voiced: micBuf.filter((f) => f.f0Cents !== null).length,
-          confMed: medConf(micBuf),
-        }),
+        // Бридж владеет — локальный движок на паузе, поэтому refBuf честно пуст.
+        // Приёмка смотрит СТОР, а не локальный буфер (иначе «frames: 0» вводит в заблуждение).
+        ref: () => (bridgeOwns()
+          ? summarize(usePitchVizStore.getState().ref)
+          : summarize(refBuf)),
+        localRef: () => summarize(refBuf),
+        voice: () => summarize(micBuf),
+        // Одна команда вместо трёх: DevTools при multifile-paste показывает только последний результат.
+        probe: () => {
+          const st = usePitchVizStore.getState()
+          return {
+            owner: bridgeOwns() ? 'bridge' : 'visual',
+            tap: _tgt !== null,
+            engine: _eng !== null,
+            mic: _micEng !== null,
+            bridge: st.bridge ?? null,
+            storeRef: summarize(st.ref),
+            shownRef: summarize(_offlineFrames.length > 0 ? _offlineFrames : st.ref),
+            offline: { frames: _offlineFrames.length, voiced: _offlineFrames.filter((f) => f.f0Cents !== null).length, progress: _offlineProgress, key: _offlineKey },
+            time: summarizeTimes(st.ref, requireMeta(st.meta).sr),
+            shownTime: summarizeTimes(_offlineFrames.length > 0 ? _offlineFrames : st.ref, requireMeta(st.meta).sr),
+            localRef: summarize(refBuf),
+            voice: summarize(micBuf),
+            line: lastReferenceLineStats(),
+          }
+        },
       }
     }
     ensureMicEngine()
@@ -388,20 +509,24 @@ export function useLivePitchFeed(): PitchVizData | null {
         const fp = `stem:${refBuf.length}:${refVoiced}:${voiceVoiced}`
         if (fp === fpRef.current) { return }
         fpRef.current = fp
+        const t0 = performance.now()
+        const base = _offlineFrames.length > 0 ? _offlineFrames : refBuf
+        const line = applyReferenceLine(base, SR)
         setData({
           meta: {
-            contract: 'v1', stemSha: 'vocal-stem-tap', analyzerSha: 'pitch-engine/YIN',
+            contract: 'v1', stemSha: 'vocal-stem-tap', analyzerSha: 'pitch-engine/YIN/med7nc',
             sr: SR, hopSamples: HOP, frameSamples: HOP * 2, confFloor: 0.3,
             unitsSha: null, seamClock: 'tContent', lagFrames: 0,
             draw: { ...DRAW_DEFAULT }, stemRef: true, live: true,
           },
-          ref: [...refBuf],
+          ref: line.frames,
           // пустая мик-дорожка не выдаётся за голос: иначе бейдж обещает «+ голос»,
           // которого нет (микрофон молчит, а кадры-заглушки есть)
           voice: voiceVoiced > 0 ? toVoice(buf) : [],
           seams: [],
           units: null,
         })
+        markReferenceLineFeed('stem', t0)
         return
       }
 

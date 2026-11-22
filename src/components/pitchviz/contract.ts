@@ -14,6 +14,8 @@ export interface Frame {
   voiced?: boolean
   /** v1r3: акустическая ось кадра — тишина / тихий звук / голос. Не путать с вердиктом. */
   acoustic?: 'silence' | 'quiet' | 'voiced'
+  /** 51 Q4 / X1: детектор вызывался на кадре. quiet-подстановка depth=1.0 ⇒ false. */
+  analyzed?: boolean
   /** v1r3: кадр требует вердикта (есть высота, но судить ещё нельзя) */
   needsVerdict?: boolean
 }
@@ -60,7 +62,13 @@ export interface Meta {
   /** живой поток: конец данных = «сейчас», а не последний кадр буфера */
   live?: true
 }
-export interface PitchVizData { meta: Meta; ref: Frame[]; voice: VoiceFrame[]; seams: Seam[]; units: Units | null }
+export interface BridgeStatus {
+  status: 'idle' | 'mic-only' | 'error' | 'running' | 'paused'
+  message?: string
+  generation?: number
+  at: number
+}
+export interface PitchVizData { meta: Meta; ref: Frame[]; voice: VoiceFrame[]; seams: Seam[]; units: Units | null; bridge?: BridgeStatus | null }
 export interface Plaque { kind: 'amber' | 'red'; text: string }
 export const DRAW_DEFAULT: DrawRules = { jumpCents: 300, confirm: 2, nMin: 6, shareMax: 0.2 }
 
