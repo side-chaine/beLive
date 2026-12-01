@@ -48,6 +48,31 @@ export function classifyStemFromFilename(baseName: string): string | null {
   return null; // No keyword match = instrumental
 }
 
+/** W7.2: MVSEP bundles name the real instrumental with "instrum" in the filename. */
+export function isExplicitInstrumentalName(baseName: string): boolean {
+  return baseName.toLowerCase().includes('instrum');
+}
+
+export type ZipInstrumentalSlot = 'explicit' | 'residual' | 'other' | 'skip';
+
+/**
+ * Order-independent instrument slot resolution.
+ * A residual file like "Artist - Title_other.mp3" must NOT steal the
+ * instrumental slot when a real "Artist - Title_instrumental.mp3" exists
+ * later in the ZIP. In that case it becomes an additional 'other' stem.
+ */
+export function resolveZipInstrumentalSlot(
+  baseName: string,
+  hasExplicitInstrumental: boolean,
+  instrumentalAlreadySet: boolean,
+): ZipInstrumentalSlot {
+  if (isExplicitInstrumentalName(baseName)) {
+    return (!instrumentalAlreadySet && hasExplicitInstrumental) ? 'explicit' : 'skip';
+  }
+  if (!instrumentalAlreadySet && !hasExplicitInstrumental) {return 'residual';}
+  return 'other';
+}
+
 /** Normalize dashes in track titles: add spaces around unspaced separators */
 function normalizeTitleDashes(title: string): string {
   // Left ≥3 letters, right ≥2 letters — avoids rock-n-roll, a-ha, dates
@@ -55,6 +80,31 @@ function normalizeTitleDashes(title: string): string {
     /([A-Za-zА-Яа-яЁё]{3,})([-–—])([A-Za-zА-Яа-яЁё]{2,})/g,
     '$1 $2 $3'
   );
+}
+
+/**
+ * Strip a trailing stem suffix from a filename-derived title, so the track is
+ * named after the song, not after the stem file.
+ *   "Linkin Park - Numb_other"        → "Linkin Park - Numb"
+ *   "Artist - Title (vocals)"         → "Artist - Title"
+ *   "Artist - Title_bass [mvsep.com]" → "Artist - Title"
+ * Only a separator-delimited or bracketed stem token is removed, so ordinary
+ * titles that merely end in a stem word (e.g. "Alicia Keys") stay intact.
+ */
+function stripStemSuffix(name: string): string {
+  const original = name.trim();
+  if (!original) {return original;}
+  const STEM = '(?:other|vocals?|vox|backing[\\s_-]?vocals?|bgvoc|bvoc|bv|drums?|drm|bass|keys?|piano|synth|guitars?|gtr|guit|instrumental|instrum|acap+ella|lead[\\s_-]?vocal)';
+  const stripped = original
+    // drop trailing mvsep tags: "[mvsep.com]", "(mvsep.com)", "[mvsep]"
+    .replace(/\s*[\[(]\s*mvsep(?:\.com)?\s*[\])]\s*$/i, '')
+    .trim()
+    // "…_other" / "…-bass" / "…–vocals"
+    .replace(new RegExp(`[\\s]*[_\-\u2013\u2014][\\s]*${STEM}\\s*$`, 'i'), '')
+    // "… (vocals)" / "…[drums]"
+    .replace(new RegExp(`[\\s]*[\\[(]\\s*${STEM}\\s*[\\])]\\s*$`, 'i'), '')
+    .trim();
+  return stripped || original;
 }
 
 // Upload session types
@@ -781,6 +831,12 @@ export async function handleZipFileSelect(file: File, onProgress?: (pct: number)
       onProgress?.(33 + Math.round((processedEntries / totalEntries) * 37));
     }
 
+    // W7.2/W6.2: decide once whether the ZIP has an explicit instrumental.
+    // Without this pre-scan, a residual "_other" earlier in the archive could
+    // claim the instrumental slot and silently drop the real instrumental.
+    const hasExplicitInstrumental = audioFiles.some((entry) =>
+      isExplicitInstrumentalName(entry.baseNameNoExt));
+
     // W6.2: Residual classification — file with NO stem keyword = instrumental
     // Logic: instrumentals are named after the track (e.g., "Linkin Park - In the End"),
     //        they never have stem keywords like "drums", "vocals", "bass" etc.
@@ -812,52 +868,58 @@ export async function handleZipFileSelect(file: File, onProgress?: (pct: number)
           console.warn(`[Upload] W6.2: stem slot '${stemSlot}' already taken, skipping: ${file.name}`);
         }
       } else {
-        // No keyword match = residual block
-        // W7.2: Explicit instrum detection for mvsep bundles
-        if (baseNameNoExt.toLowerCase().includes('instrum')) {
-          if (!instrumentalFile) {
-            instrumentalFile = file;
-            uploadSession.overrideTitle = normalizeTitleDashes(zipFileName
-              .replace(/\.zip$/i, '')
-              .replace(/\.(flac|mp3|wav|aac|m4a|ogg)$/i, '')
-              .trim());
-            if (import.meta.env.DEV) {console.log(`[Upload] W7.2: mvsep instrum detected, title="${uploadSession.overrideTitle}" ← ${file.name}`);}
-            // W11: fire-and-forget lrclib prefetch (параллельно с загрузкой аудио)
-            // Захватываем title синхронно ДО async импорта — сессия может сброситься раньше
-            // Используем prefetch без duration — Audio duration hack удалён
-            // (new Audio() + URL.createObjectURL создавал лишнюю память на MBP 2013)
-            const _prefetchTitle = uploadSession.overrideTitle;
-            if (_prefetchTitle) {
-              import('./auto-lyrics.service').then(({ prefetch }) => {
-                if (import.meta.env.DEV) {
-                  if (import.meta.env.DEV) {console.log('[W11] prefetch called, title:', _prefetchTitle);}
-                }
-                prefetch(_prefetchTitle);
-              }).catch(() => {});
-            }
+        // No keyword match = residual / explicit-instrumental block
+        const slot = resolveZipInstrumentalSlot(
+          baseNameNoExt,
+          hasExplicitInstrumental,
+          !!instrumentalFile,
+        );
+
+        if (slot === 'explicit') {
+          // W7.2: the real instrumental wins even if a residual file was seen earlier.
+          instrumentalFile = file;
+          uploadSession.overrideTitle = normalizeTitleDashes(zipFileName
+            .replace(/\.zip$/i, '')
+            .replace(/\.(flac|mp3|wav|aac|m4a|ogg)$/i, '')
+            .trim());
+          if (import.meta.env.DEV) {console.log(`[Upload] W7.2: mvsep instrum detected, title="${uploadSession.overrideTitle}" ← ${file.name}`);}
+          // W11: fire-and-forget lrclib prefetch (параллельно с загрузкой аудио)
+          const _prefetchTitle = uploadSession.overrideTitle;
+          if (_prefetchTitle) {
+            import('./auto-lyrics.service').then(({ prefetch }) => {
+              if (import.meta.env.DEV) {console.log('[W11] prefetch called, title:', _prefetchTitle);}
+              prefetch(_prefetchTitle);
+            }).catch(() => {});
           }
-        } else if (!instrumentalFile) {
+        } else if (slot === 'residual') {
           // True instrumental (no stem keyword, no 'instrum' in name)
           instrumentalFile = file;
           if (import.meta.env.DEV) {console.log(`[Upload] W6.2: classified as instrumental (no stem keyword) ← ${file.name}`);}
-          // TC-ZIP-06: If instrumental filename has no artist separator, derive title from ZIP name
+          // TC-ZIP-06 + BUGFIX: the instrumental here can be a residual stem file
+          // (e.g. "Artist - Title_other.mp3"). Strip the trailing stem suffix so the
+          // track is titled after the song, not after the stem file.
+          const rawTitle = getFileNameWithoutExtension(file.name);
+          const cleanTitle = stripStemSuffix(rawTitle);
           if (!uploadSession.overrideTitle) {
-            const titleFromFile = getFileNameWithoutExtension(file.name);
-            if (titleFromFile && !titleFromFile.includes(' - ') && !titleFromFile.includes(' – ')) {
+            if (cleanTitle && (cleanTitle.includes(' - ') || cleanTitle.includes(' – '))) {
+              uploadSession.overrideTitle = normalizeTitleDashes(cleanTitle);
+              if (import.meta.env.DEV) {console.log(`[Upload] TC-ZIP-06: overrideTitle from file: "${uploadSession.overrideTitle}" ← "${rawTitle}"`);}
+            } else {
               uploadSession.overrideTitle = normalizeTitleDashes(zipFileName.replace(/\.zip$/i, '').trim());
-              if (import.meta.env.DEV) {console.log(`[Upload] TC-ZIP-06: overrideTitle from ZIP: "${uploadSession.overrideTitle}" ← "${titleFromFile}"`);}
+              if (import.meta.env.DEV) {console.log(`[Upload] TC-ZIP-06: overrideTitle from ZIP: "${uploadSession.overrideTitle}" ← "${rawTitle}"`);}
             }
           }
           // TC-ZIP-05: fire-and-forget lrclib prefetch for 2-stem ZIP (no 'instrum' in name)
-          const _pfTitle = uploadSession.overrideTitle || getFileNameWithoutExtension(file.name);
+          const _pfTitle = uploadSession.overrideTitle || cleanTitle;
           if (_pfTitle) {
             import('./auto-lyrics.service').then(({ prefetch }) => {
               if (import.meta.env.DEV) {console.log('[W11] prefetch called (2-stem), title:', _pfTitle);}
               prefetch(_pfTitle);
             }).catch(() => {});
           }
-        } else {
-          // Second unclassified file → other stem
+        } else if (slot === 'other') {
+          // Residual "_other" in a bundle WITH a real instrumental → keep it as
+          // an additional stem instead of dropping it or stealing the main slot.
           if (!uploadSession.additionalStems) {uploadSession.additionalStems = {};}
           if (!uploadSession.additionalStems['other']) {
             uploadSession.additionalStems['other'] = file;
@@ -866,6 +928,7 @@ export async function handleZipFileSelect(file: File, onProgress?: (pct: number)
             console.warn(`[Upload] W6.2: 'other' slot already taken, skipping: ${file.name}`);
           }
         }
+        // 'skip' — duplicate explicit instrumental, nothing to do
       }
     }
 
