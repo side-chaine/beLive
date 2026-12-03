@@ -25,28 +25,30 @@ export interface AnalysisResult {
 }
 
 // ─── Camelot Wheel Mapping ─────────────────────────────
+// Правило: минор = номер параллельного мажора − 3 (mod 12), не просто B→A.
+// Старая таблица давала G# minor = 4A вместо 1A (сдвиг +3 по кругу).
 
 const CAMELOT_MAP: Record<string, string> = {
-  'C major': '8B', 'C minor': '8A',
-  'C# major': '3B', 'C# minor': '3A',
-  'Db major': '3B', 'Db minor': '3A',
-  'D major': '10B', 'D minor': '10A',
-  'D# major': '5B', 'D# minor': '5A',
-  'Eb major': '5B', 'Eb minor': '5A',
-  'E major': '12B', 'E minor': '12A',
-  'F major': '7B', 'F minor': '7A',
-  'F# major': '2B', 'F# minor': '2A',
-  'Gb major': '2B', 'Gb minor': '2A',
-  'G major': '9B', 'G minor': '9A',
-  'G# major': '4B', 'G# minor': '4A',
-  'Ab major': '4B', 'Ab minor': '4A',
-  'A major': '11B', 'A minor': '11A',
-  'A# major': '6B', 'A# minor': '6A',
-  'Bb major': '6B', 'Bb minor': '6A',
-  'B major': '1B', 'B minor': '1A',
+  'C major': '8B', 'C minor': '5A',
+  'C# major': '3B', 'C# minor': '12A',
+  'Db major': '3B', 'Db minor': '12A',
+  'D major': '10B', 'D minor': '7A',
+  'D# major': '5B', 'D# minor': '2A',
+  'Eb major': '5B', 'Eb minor': '2A',
+  'E major': '12B', 'E minor': '9A',
+  'F major': '7B', 'F minor': '4A',
+  'F# major': '2B', 'F# minor': '11A',
+  'Gb major': '2B', 'Gb minor': '11A',
+  'G major': '9B', 'G minor': '6A',
+  'G# major': '4B', 'G# minor': '1A',
+  'Ab major': '4B', 'Ab minor': '1A',
+  'A major': '11B', 'A minor': '8A',
+  'A# major': '6B', 'A# minor': '3A',
+  'Bb major': '6B', 'Bb minor': '3A',
+  'B major': '1B', 'B minor': '10A',
 };
 
-function keyToCamelot(keyName: string): string | null {
+export function keyToCamelot(keyName: string): string | null {
   if (CAMELOT_MAP[keyName]) {return CAMELOT_MAP[keyName];}
 
   const lower = keyName.toLowerCase();
