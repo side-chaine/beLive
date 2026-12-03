@@ -1,5 +1,12 @@
 import { describe, it, expect } from 'vitest';
-import { classifyStemFromFilename, getFileNameWithoutExtension, getFileExtension, getBaseNameFromPath } from '../upload.service';
+import {
+  classifyStemFromFilename,
+  isExplicitInstrumentalName,
+  resolveZipInstrumentalSlot,
+  getFileNameWithoutExtension,
+  getFileExtension,
+  getBaseNameFromPath,
+} from '../upload.service';
 
 describe('upload.service — чистые функции', () => {
   describe('classifyStemFromFilename', () => {
@@ -72,6 +79,43 @@ describe('upload.service — чистые функции', () => {
       it('other_track (без разделителя) → null после удаления bare other', () => {
         expect(classifyStemFromFilename('other_track')).toBeNull();
       });
+    });
+  });
+
+  describe('ZIP instrumental priority (W7.2 / W6.2)', () => {
+    it('explicit _instrumental is detected regardless of ordering', () => {
+      expect(isExplicitInstrumentalName('Linkin Park - Numb_instrumental')).toBe(true);
+      expect(isExplicitInstrumentalName('Linkin Park - Numb_other')).toBe(false);
+    });
+
+    it('_other before _instrumental becomes an additional stem, not the main track', () => {
+      const files = [
+        'Linkin Park - Numb_bass',
+        'Linkin Park - Numb_drums',
+        'Linkin Park - Numb_guitar',
+        'Linkin Park - Numb_other',
+        'Linkin Park - Numb_piano',
+        'Linkin Park - Numb_vocals',
+        'Linkin Park - Numb_instrumental',
+      ];
+      const hasExplicit = files.some(isExplicitInstrumentalName);
+      expect(hasExplicit).toBe(true);
+      // The residual file is met earlier in the ZIP.
+      expect(resolveZipInstrumentalSlot(files[3], hasExplicit, false)).toBe('other');
+      // The real instrumental still takes the slot when its turn comes.
+      expect(resolveZipInstrumentalSlot(files[6], hasExplicit, false)).toBe('explicit');
+    });
+
+    it('_other still becomes the instrumental when no explicit instrumental exists', () => {
+      expect(resolveZipInstrumentalSlot('Linkin Park - Numb_other', false, false)).toBe('residual');
+      // A second residual file after the slot is taken is kept as 'other'.
+      expect(resolveZipInstrumentalSlot('Linkin Park - Numb_unclassified', false, true)).toBe('other');
+    });
+
+    it('duplicate explicit instrumental is skipped, not loaded twice', () => {
+      expect(
+        resolveZipInstrumentalSlot('Artist - Title_instrumental_2', true, true),
+      ).toBe('skip');
     });
   });
 
