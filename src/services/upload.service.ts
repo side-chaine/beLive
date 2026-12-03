@@ -97,10 +97,10 @@ function stripStemSuffix(name: string): string {
   const STEM = '(?:other|vocals?|vox|backing[\\s_-]?vocals?|bgvoc|bvoc|bv|drums?|drm|bass|keys?|piano|synth|guitars?|gtr|guit|instrumental|instrum|acap+ella|lead[\\s_-]?vocal)';
   const stripped = original
     // drop trailing mvsep tags: "[mvsep.com]", "(mvsep.com)", "[mvsep]"
-    .replace(/\s*[\[(]\s*mvsep(?:\.com)?\s*[\])]\s*$/i, '')
+    .replace(/\s*[([]\s*mvsep(?:\.com)?\s*[)\]]\s*$/i, '')
     .trim()
     // "…_other" / "…-bass" / "…–vocals"
-    .replace(new RegExp(`[\\s]*[_\-\u2013\u2014][\\s]*${STEM}\\s*$`, 'i'), '')
+    .replace(new RegExp(`[\\s]*[-_\u2013\u2014][\\s]*${STEM}\\s*$`, 'i'), '')
     // "… (vocals)" / "…[drums]"
     .replace(new RegExp(`[\\s]*[\\[(]\\s*${STEM}\\s*[\\])]\\s*$`, 'i'), '')
     .trim();
