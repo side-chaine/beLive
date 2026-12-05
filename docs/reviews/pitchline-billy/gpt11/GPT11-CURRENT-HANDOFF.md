@@ -1,0 +1,203 @@
+# GPT11 CURRENT HANDOFF
+
+This is the single compact current-state snapshot for GPT_11 continuity. A new GPT_11 session starts here, then reads the latest records in `GPT11-SESSION-JOURNAL.md`, then follows only the needed links from `GPT11-EVIDENCE-INDEX.md`.
+
+This file is replaceable. It is not a journal. Do not rewrite history here.
+
+---
+
+## 0. Control block
+
+```yaml
+handoff_id: GPT11-HANDOFF-2026-12-05-2315
+generated_at_iso: 2026-12-05T23:15:11+03:00
+generated_by: 702
+valid_as_of_branch: review/pitchline-billy-gpt11-gwen5
+valid_as_of_sha: bdb6aca4102f44702eecae9a05fc5c6a3820bfea
+review_snapshot_sha: 49b51464626dfc076ee69f3bd5ae0e969c1460b8
+production_base_sha: a1072dc02cb6fe7c4099103a42981b974a8305aa
+checkpoint_id: GPT11-HANDOFF-2026-12-05-2315
+previous_checkpoint_id: NONE
+source_message_sha256: 0c0567f8d0934cea0f57676ac7d0b9e497a0ae59dd2ccc20785da957f28e4efd
+branch_tip_sha: bdb6aca4102f44702eecae9a05fc5c6a3820bfea
+snapshot_sha: 49b51464626dfc076ee69f3bd5ae0e969c1460b8
+verification_status: CONFIRMED
+next_checkpoint_expected: after next substantive GPT_11 conclusion or OWNER decision
+```
+
+---
+
+## 1. Current GPT_11 task
+
+GPT_11 is establishing a rolling handoff system for sequential sessions. The goal is not to predict context exhaustion. The goal is to keep the current state continuously saved so that a fresh session can recover quickly from the three handoff documents.
+
+Current immediate task: three handoff documents are being published into the review branch under `docs/reviews/pitchline-billy/gpt11/`.
+
+---
+
+## 2. Active branch purpose
+
+- Branch: `review/pitchline-billy-gpt11-gwen5`
+- Purpose: shared review source for GPT_11 and Gwen5 on PitchLine + Billy + Plaque.
+- Status: review only.
+- Forbidden: merge, deploy, production release, code changes.
+- Production base remains `a1072dc02cb6fe7c4099103a42981b974a8305aa`.
+- PitchLine snapshot remains `49b51464626dfc076ee69f3bd5ae0e969c1460b8`.
+
+---
+
+## 3. Commit identities
+
+| Item | Value |
+|---|---|
+| Branch | `review/pitchline-billy-gpt11-gwen5` |
+| Baseline tip | `bdb6aca4102f44702eecae9a05fc5c6a3820bfea` |
+| Baseline author | `702 <702@belive.local>` |
+| Baseline date | `2026-12-05 17:33:53 +0300` |
+| Baseline subject | `docs(review): add GO-01 observed clock analysis` |
+| Review snapshot | `49b51464626dfc076ee69f3bd5ae0e969c1460b8` |
+| Production base | `a1072dc02cb6fe7c4099103a42981b974a8305aa` |
+| Original dirty tree SHA | `1c42fbad66c7fc15ca821e4b510400c1a7fd3fc00c57376f0ead4c204d7b3bfd` |
+
+---
+
+## 4. Latest OWNER decisions
+
+Only explicitly confirmed Nikita decisions belong here. Every entry has a raw source SHA.
+
+| Decision | Status | Source |
+|---|---|---|
+| F1 (`buildContour`) is the current target detector/processor of PitchLine | OWNER CONFIRMED | Nikita, 2026-12-05 22:07:45 GMT+3, `source_message_sha256=aecc26bc41c8b58a8c43e68fb078becda4e054f3951933e7cbbf7f43f52e036d` |
+| Blue is vocal/reference color (`C.voice`); orange is rehearsal/user voice | OWNER CONFIRMED | Nikita, 2026-12-05 22:18:26 GMT+3, `source_message_sha256=8ecb9113857b974d50df15c8bff2910531b275881f41ac54cb79754bae515358` |
+| One visible product line; target/F1 line is blue | OWNER CONFIRMED | same 22:18 source |
+| Old Pitch/duplicate detectors are removed only after F1 safely becomes the note source | OWNER CONFIRMED | same 22:18 source |
+| F1 first feeds keyboard and PitchLine through one note-event stream; only then duplicate analyzers are deactivated | OWNER CONFIRMED | same 22:18 source |
+| Dock tab `Notes` becomes `Key`; keyboard stays; `PianoRoll` canvas/note pills are removed from default product view | OWNER CONFIRMED | 22:07 source |
+| TON-LAB becomes an instrument inside `Key`, not a second pitch detector | OWNER CONFIRMED | 22:18 source |
+| Plaque is the key scene object and requires full atomic mechanics/animation work | OWNER CONFIRMED | Nikita, 2026-12-05 22:44:31 GMT+3, `source_message_sha256=d898a652de225da57f5d2bc518f044f36b181784cbd5e3e6b55e9805a8e6bb24` |
+| A future Plaque agent is planned as Gwen6 for animations, mechanics and Plaque-Billy interaction | OWNER CONFIRMED as direction | same 22:44 source |
+| Implementation GO for the reform | ABSENT | no OWNER GO in available material |
+| Gwen6 final prompt scope | OPEN | atoms collected; prompt not finalized |
+
+---
+
+## 5. Current architecture
+
+```text
+one A8 cache
+  -> F1 buildContour as current target detector
+  -> one normalized note-event stream
+       -> PitchLine / Billy
+       -> Key keyboard
+       -> TON-LAB reference path
+
+Plaque = key scene object
+  -> slot matrix
+  -> word/line/none modes
+  -> preview line transitions
+  -> Billy interaction layer
+```
+
+The product triad remains: **PitchLine + Billy + Plaque**.
+
+---
+
+## 6. Confirmed technical facts
+
+| Fact | Status | Source |
+|---|---|---|
+| Review branch tip and SHAs match CEO table | CONFIRMED | `git rev-parse`, `git log -1` |
+| 17 untracked `Zone.Identifier` artifacts exist; no tracked modifications | CONFIRMED | `git status --porcelain` |
+| F1 is `buildContour` in `src/sandbox702/pitchline/buildContour.ts` | CONFIRMED | snapshot `49b5146` |
+| Legacy PitchCanvas uses live store and `splitSegments/buildNotes` | CONFIRMED | snapshot `49b5146` |
+| LineV2Layer old lane and F1 lane both read A8 frames | CONFIRMED | `LineV2Layer.tsx`, `a8-raw-source.ts` |
+| LIVE fixture `48e7ffbe...` has `voiceVoiced=1034`, `sourceVoice=1034`, `refVoiced=0` | CONFIRMED | fixture local verification |
+| A8 fixture `7f29377e...` has 18,583 frames, measured hop 21 ms | CONFIRMED | fixture local verification |
+| Run N/C/S complete; Run C is differential, not parity | CONFIRMED | `702-MP002-RUN-N-C-S-REPORT.md` |
+| Run S matrix corrected with explicit `source/residue` fields | CONFIRMED | `702-MP002-RUN-S-ADMISSION-MATRIX-CORRECTION.md` |
+| Terminal `hopSec=1s` false pass proven synthetically; not observed on full A8 fixture | CONFIRMED | correction report + Gwen5 review |
+| `midiF` vs `midi` is a confirmed source mechanism; effect size unknown | CONFIRMED mechanism / OPEN impact | evidence reconciliation |
+| Delivery-time `generation` confirmed; capture-time generation NOT AVAILABLE | CONFIRMED / NOT AVAILABLE | Bridge source audit |
+| Slot matrix living doc is `docs/architecture/slot-matrix.md`; tombstone v2.2 is historical | CONFIRMED | docs/code scout |
+| Preview line uses `GROW/TRAVEL/DISSOLVE/ENTER`, travel target `containerHeight`, one reflow | CONFIRMED | `RehearsalLyrics.tsx`, `measure-next-block.ts` |
+| Billy receives `activeLineIndex`; bridge writes CSS vars; no verdict-to-Billy path in app | CONFIRMED | Billy source scout |
+| `data-sync`, `data-w`, `PlaqueSlot`, verdict-to-Billy are prototype/gap, not app reality | CONFIRMED | plaque atom inventory |
+
+---
+
+## 7. Open questions
+
+| Question | Owner | Blocked by |
+|---|---|---|
+| Final Gwen6 prompt scope | OWNER Nikita / CEO | review of Plaque atom inventory |
+| Which prototype plaque attributes become canon | CEO / Nikita | `data-w`, `data-msgs`, `data-billy`, `data-dots`, `data-channel` decisions |
+| Whether `near` remains forbidden | CEO | verdict semantics decision |
+| Whether line mode ever receives verdict highlight | CEO | P1B neutral-line rule |
+| Whether Gwen5 gets byte-level fixtures for independent recheck | Nikita | fixture transfer |
+| Whether TON-LAB stays iframe or becomes native React | CEO/OWNER | implementation architecture decision |
+| Whether a new note-event contract is approved | CEO | contract design |
+| Implementation GO for Plaque/Gwen6/reform | Nikita | explicit GO |
+
+---
+
+## 8. Active defects and risks
+
+| Risk | Status | GO? |
+|---|---|---|
+| `hopSec=1s` terminal inflation | source defect confirmed | no implementation GO |
+| `midiF` not updated by octave classification | mechanism confirmed, impact unknown | no implementation GO |
+| F1 ignores `source/residue/unconfirmed` | confirmed rule | no implementation GO |
+| `VoiceFrame` field erasure in adapters | confirmed route risk | no implementation GO |
+| capture-time generation | NOT AVAILABLE | evidence required |
+| LIVE ref empty | mechanism explained by `silence` frames | no implementation GO |
+| duplicate analyzers consuming resources | product decision to retire; not yet implemented | no implementation GO |
+| Plaque prototype attributes not in app | GAP | no implementation GO |
+
+---
+
+## 9. Constraints
+
+- READ-ONLY unless explicit GO.
+- No production/main changes.
+- No deploy.
+- No operator.
+- No external-agent contact without owner request.
+- FROZEN zones stay stopped without OVERRIDE.
+- `Zone.Identifier` artifacts are never staged.
+- OWNER decisions are never inferred from GPT_11 or 702 text.
+- Technical verdicts are not product decisions.
+
+---
+
+## 10. Evidence pointers
+
+- `GPT11-SESSION-JOURNAL.md`
+- `GPT11-EVIDENCE-INDEX.md`
+- canonical repository index: `../evidence/EVIDENCE-INDEX.md`
+- baseline: `../REVIEW-BASELINE.md`
+- recent CEO report: `../../../../Downloads/702-GPT11-ROLLING-HANDOFF-SYSTEM-REPORT.md` if available outside repo; otherwise treat as external evidence listed in the GPT11 evidence index
+- Plaque atoms: `C:/Users/nikit/Downloads/702-MP002-PLAQUE-ATOM-INVENTORY.md`
+
+---
+
+## 11. Next continuation point
+
+A new GPT_11 session should:
+
+1. Read this CURRENT-HANDOFF completely.
+2. Read the latest 3 journal entries.
+3. Open only the evidence links needed for the current question.
+4. Confirm or challenge the Plaque atom inventory and reform plan.
+5. Await Nikita's decision on Gwen6 prompt scope.
+6. Do not assume implementation GO.
+
+---
+
+## 12. Handoff rules reminder
+
+- CURRENT-HANDOFF = replaceable.
+- SESSION-JOURNAL = append-only.
+- EVIDENCE-INDEX = navigation only.
+- Raw OWNER and GPT_11 statements are preserved in journal.
+- Corrections are new journal entries with `supersedes`.
+- If evidence conflicts with an OWNER decision, mark both and ask Nikita.
