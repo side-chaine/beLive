@@ -11,15 +11,20 @@ This file is replaceable. It is not a journal. Do not rewrite history here.
 ```yaml
 handoff_id: GPT11-HANDOFF-2026-12-05-2315
 generated_at_iso: 2026-12-05T23:15:11+03:00
+reconciled_at_iso: 2026-12-05T23:26:02+03:00
 generated_by: 702
 valid_as_of_branch: review/pitchline-billy-gpt11-gwen5
-valid_as_of_sha: bdb6aca4102f44702eecae9a05fc5c6a3820bfea
+code_snapshot_sha: 49b51464626dfc076ee69f3bd5ae0e969c1460b8
+previous_evidence_tip_sha: bdb6aca4102f44702eecae9a05fc5c6a3820bfea
+handoff_publication_commit_sha: 086578b0021dcd5bccd028a78b57e19b4744cfa4
+current_branch_tip_sha: 086578b0021dcd5bccd028a78b57e19b4744cfa4
+current_branch_tip_note: publication commit verified at reconciliation time; a reconciliation commit will supersede this value
 review_snapshot_sha: 49b51464626dfc076ee69f3bd5ae0e969c1460b8
 production_base_sha: a1072dc02cb6fe7c4099103a42981b974a8305aa
 checkpoint_id: GPT11-HANDOFF-2026-12-05-2315
 previous_checkpoint_id: NONE
 source_message_sha256: 0c0567f8d0934cea0f57676ac7d0b9e497a0ae59dd2ccc20785da957f28e4efd
-branch_tip_sha: bdb6aca4102f44702eecae9a05fc5c6a3820bfea
+branch_tip_sha: 086578b0021dcd5bccd028a78b57e19b4744cfa4
 snapshot_sha: 49b51464626dfc076ee69f3bd5ae0e969c1460b8
 verification_status: CONFIRMED
 next_checkpoint_expected: after next substantive GPT_11 conclusion or OWNER decision
@@ -31,7 +36,7 @@ next_checkpoint_expected: after next substantive GPT_11 conclusion or OWNER deci
 
 GPT_11 is establishing a rolling handoff system for sequential sessions. The goal is not to predict context exhaustion. The goal is to keep the current state continuously saved so that a fresh session can recover quickly from the three handoff documents.
 
-Current immediate task: three handoff documents are being published into the review branch under `docs/reviews/pitchline-billy/gpt11/`.
+Three handoff documents were already published into the review branch under `docs/reviews/pitchline-billy/gpt11/` at commit `086578b0021dcd5bccd028a78b57e19b4744cfa4`. Current task is the first publication reconciliation requested by CEO: fix metadata, split current implementation from approved target architecture, downgrade the LIVE reference root-cause claim, and append a publication checkpoint to the journal.
 
 ---
 
@@ -51,10 +56,12 @@ Current immediate task: three handoff documents are being published into the rev
 | Item | Value |
 |---|---|
 | Branch | `review/pitchline-billy-gpt11-gwen5` |
-| Baseline tip | `bdb6aca4102f44702eecae9a05fc5c6a3820bfea` |
+| Previous evidence tip | `bdb6aca4102f44702eecae9a05fc5c6a3820bfea` |
 | Baseline author | `702 <702@belive.local>` |
 | Baseline date | `2026-12-05 17:33:53 +0300` |
 | Baseline subject | `docs(review): add GO-01 observed clock analysis` |
+| Handoff publication commit | `086578b0021dcd5bccd028a78b57e19b4744cfa4` |
+| Publication subject | `docs(review): publish GPT11 rolling handoff documents` |
 | Review snapshot | `49b51464626dfc076ee69f3bd5ae0e969c1460b8` |
 | Production base | `a1072dc02cb6fe7c4099103a42981b974a8305aa` |
 | Original dirty tree SHA | `1c42fbad66c7fc15ca821e4b510400c1a7fd3fc00c57376f0ead4c204d7b3bfd` |
@@ -81,24 +88,63 @@ Only explicitly confirmed Nikita decisions belong here. Every entry has a raw so
 
 ---
 
-## 5. Current architecture
+## 5. CURRENT IMPLEMENTATION - CONFIRMED
+
+This is what actually exists in code at snapshot `49b5146`. These paths coexist today; the migration is not done.
+
+```text
+Legacy PitchCanvas path
+  live store ref/voice
+    -> splitSegments() / buildNotes()
+    -> PitchCanvas live line and note blocks
+
+LineV2Layer old diagnostic lane
+  offline A8 frames from getA8RawSource()
+    -> inline old lane
+    -> gap/conf-based runs, no note quantization
+
+LineV2Layer F1 lane
+  same offline A8 frames
+    -> buildContour()
+    -> experimental F1 segments and notes
+
+PianoRoll / useUpcomingNotes path
+  vocal stem windowed analysis
+    -> note pills above keyboard
+    -> duplicate note producer
+
+TON-LAB
+  external iframe
+    -> beLive.noteEvents@1
+    -> reference part for testing
+```
+
+Plaque today is `RehearsalLyrics.tsx` + slot matrix + preview-line travel. Billy receives `activeLineIndex`; verdict-to-Billy is not implemented.
+
+---
+
+## 5A. OWNER-APPROVED TARGET ARCHITECTURE - NOT IMPLEMENTED
+
+This is the approved destination, not the current app state. Do not read it as completed migration.
 
 ```text
 one A8 cache
-  -> F1 buildContour as current target detector
+  -> F1 buildContour as the single product detector
   -> one normalized note-event stream
        -> PitchLine / Billy
        -> Key keyboard
-       -> TON-LAB reference path
-
-Plaque = key scene object
-  -> slot matrix
-  -> word/line/none modes
-  -> preview line transitions
-  -> Billy interaction layer
+       -> TON-LAB as reference source only
 ```
 
-The product triad remains: **PitchLine + Billy + Plaque**.
+Rules:
+
+- F1 first becomes the source of note events for keyboard and PitchLine.
+- Only after that successful connection are duplicate analyzers deactivated.
+- TON-LAB is an instrument/reference source, not a second detector.
+- `Notes` becomes `Key`; keyboard stays; `PianoRoll` note pills/canvas leave the default product view.
+- One visible product line; F1 target line is blue `C.voice`; orange stays rehearsal/user voice.
+
+The product triad remains: **PitchLine + Billy + Plaque**. Implementation GO is absent.
 
 ---
 
@@ -111,7 +157,7 @@ The product triad remains: **PitchLine + Billy + Plaque**.
 | F1 is `buildContour` in `src/sandbox702/pitchline/buildContour.ts` | CONFIRMED | snapshot `49b5146` |
 | Legacy PitchCanvas uses live store and `splitSegments/buildNotes` | CONFIRMED | snapshot `49b5146` |
 | LineV2Layer old lane and F1 lane both read A8 frames | CONFIRMED | `LineV2Layer.tsx`, `a8-raw-source.ts` |
-| LIVE fixture `48e7ffbe...` has `voiceVoiced=1034`, `sourceVoice=1034`, `refVoiced=0` | CONFIRMED | fixture local verification |
+| LIVE fixture `48e7ffbe...` has `voiceVoiced=1034`, `sourceVoice=1034`, `refVoiced=0` | OBSERVED: `refVoiced=0` in immutable LIVE fixture; root cause OPEN | fixture local verification |
 | A8 fixture `7f29377e...` has 18,583 frames, measured hop 21 ms | CONFIRMED | fixture local verification |
 | Run N/C/S complete; Run C is differential, not parity | CONFIRMED | `702-MP002-RUN-N-C-S-REPORT.md` |
 | Run S matrix corrected with explicit `source/residue` fields | CONFIRMED | `702-MP002-RUN-S-ADMISSION-MATRIX-CORRECTION.md` |

@@ -13,9 +13,9 @@ This file answers: which evidence exists, where it is, how it is identified, and
 
 | # | class | path | sha256 | source | verdict | owner-decision ref | freshness | note |
 |---:|---|---|---|---|---|---|---|---|
-| 1 | handoff-doc | `gpt11/GPT11-CURRENT-HANDOFF.md` | `d9373df008747a92d698badd923d98e83c2445203e4e461f25d7cb2a9250760b` | 702 | CONFIRMED | GPT11-HANDOFF-2026-12-05-2315 | CURRENT | replaceable snapshot |
+| 1 | handoff-doc | `gpt11/GPT11-CURRENT-HANDOFF.md` | `133b676bf09bd003c4fa627c21377cf4a689d52cb07a8b99f64bd11a31af2fa9` | 702 | CONFIRMED | GPT11-HANDOFF-2026-12-05-2315 | CURRENT | replaceable snapshot; reconciled 23:26 |
 | 2 | journal-entry | `gpt11/GPT11-SESSION-JOURNAL.md` | `7ce050c21633870ee13b1483d77ce1a58288d4a1322d693572618ad46ac0f2da` | 702 | CONFIRMED | 22:07 / 22:18 / 22:44 OWNER statements | CURRENT | append-only; first entry |
-| 3 | handoff-doc | `gpt11/GPT11-EVIDENCE-INDEX.md` | self-hash computed at commit | 702 | CONFIRMED | GPT11-HANDOFF-2026-12-05-2315 | CURRENT | this file |
+| 3 | handoff-doc | `gpt11/GPT11-EVIDENCE-INDEX.md` | NOT RECORDED | 702 | CONFIRMED | GPT11-HANDOFF-2026-12-05-2315 | CURRENT | self-reference not stored; use external manifest if needed |
 
 ---
 
@@ -92,6 +92,20 @@ These files are in `C:/Users/nikit/Downloads` and are not copied into the review
 | 33 | source-file | `src/slot-matrix/measure-next-block.ts` | snapshot | CONFIRMED | CURRENT | one-reflow shadow measurement |
 | 34 | source-file | `src/data/transition-presets.ts` | snapshot | CONFIRMED | CURRENT | five presets |
 | 35 | source-file | `src/stores/wordSync.store.ts` | snapshot | CONFIRMED | CURRENT | word/line mode gates |
+
+---
+
+## 6A. Portability status
+
+| Location class | Items | Access rule |
+|---|---|---|
+| Directly in GitHub review branch | rows 1-5, 22-35 | any GPT_11 session can open by branch/path; use these first |
+| Transcript / OWNER source SHAs | rows 6-10 | preserved in `GPT11-SESSION-JOURNAL.md`; reopen corresponding journal entry, not local files |
+| Downloads-only CEO reports | rows 11-17 | exist only on Nikita's machine; next GPT session cannot open them; request transfer from Nikita if needed; do not copy blindly |
+| Immutable fixtures | rows 18-21 | bytes stay in Downloads with SHA-256; transfer only by OWNER decision; never treat SHA alone as available bytes |
+| External prototype | row 30 | Downloads-only; treat as reference vocabulary, not app code |
+
+Rule: a SHA-256 proves identity only when the bytes are available. For rows 11-21, the next GPT session has identity but not portable access.
 
 ---
 

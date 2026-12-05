@@ -248,3 +248,317 @@ F1. Остальные analyze-пути, дублирующие детекцию
 - Read latest three journal entries.
 - Follow only needed evidence links.
 - Await Nikita on Gwen6 prompt scope and any implementation GO.
+
+
+---
+
+## SESSION GPT11/(handoff-first-publication-reconciliation)
+
+```yaml
+checkpoint_id: GPT11-PUBLICATION-2026-12-05-2319
+previous_checkpoint_id: GPT11-HANDOFF-2026-12-05-2315
+iso_date: 2026-12-05T23:26:02+03:00
+branch: review/pitchline-billy-gpt11-gwen5
+branch_sha_before_reconciliation: 086578b0021dcd5bccd028a78b57e19b4744cfa4
+snapshot_sha: 49b51464626dfc076ee69f3bd5ae0e969c1460b8
+source_message_sha256: e82c675a6f33bda882012e8a401fb300af3f6d461160add2931e37d63a3ef5ac
+verification_status: CONFIRMED
+supersedes: NONE
+superseded_by: NONE
+```
+
+### raw_GPT11_statement
+
+<details>
+<summary>CEO first-publication reconciliation checkpoint, verbatim</summary>
+
+БРО, **да — публикация прошла правильно. Но я нашёл несколько вещей, которые стоит поправить, чтобы handoff действительно был надёжной точкой входа для следующей сессии.**
+
+Самое главное: 702 хорошо выполнил работу. Это не провал публикации, а небольшая доработка качества handoff.
+
+## **1. Сначала проверка Git — всё чисто**
+
+Я самостоятельно проверил GitHub API.
+
+Публикация подтверждена
+
+| Проверка             | Результат                                          |
+| -------------------- | -------------------------------------------------- |
+| Review branch tip    | `086578b0021dcd5bccd028a78b57e19b4744cfa4`         |
+| Предыдущий commit    | `bdb6aca4102f44702eecae9a05fc5c6a3820bfea`         |
+| Изменений в commit   | Только 3 новых Markdown-файла                      |
+| Изменений исходников | 0                                                  |
+| `main`               | Остался `a1072dc02cb6fe7c4099103a42981b974a8305aa` |
+| Deploy / production  | Не затронуты                                       |
+
+[Опубликованный commit 086578b](https://github.com/side-chaine/beLive/commit/086578b0021dcd5bccd028a78b57e19b4744cfa4?utm_source=chatgpt.com)
+
+Все три документа действительно доступны:
+
+1. [GPT11-CURRENT-HANDOFF.md](https://github.com/side-chaine/beLive/blob/086578b0021dcd5bccd028a78b57e19b4744cfa4/docs/reviews/pitchline-billy/gpt11/GPT11-CURRENT-HANDOFF.md?utm_source=chatgpt.com)
+2. [GPT11-SESSION-JOURNAL.md](https://github.com/side-chaine/beLive/blob/086578b0021dcd5bccd028a78b57e19b4744cfa4/docs/reviews/pitchline-billy/gpt11/GPT11-SESSION-JOURNAL.md?utm_source=chatgpt.com)
+3. [GPT11-EVIDENCE-INDEX.md](https://github.com/side-chaine/beLive/blob/086578b0021dcd5bccd028a78b57e19b4744cfa4/docs/reviews/pitchline-billy/gpt11/GPT11-EVIDENCE-INDEX.md?utm_source=chatgpt.com)
+
+## **2. Что я обнаружил в самих документах**
+
+### **Проблема №1. CURRENT-HANDOFF уже немного устарел**
+
+В нём написано:
+
+> Current immediate task: three handoff documents are being published.
+
+Но они уже опубликованы.
+
+В control block также указано:
+
+```
+valid_as_of_sha: bdb6aca...
+branch_tip_sha: bdb6aca...
+```
+
+Это SHA состояния до публикации.
+
+Необходимо разделить три идентификатора:
+
+- `code_snapshot_sha`: `49b5146…`
+- `previous_evidence_tip_sha`: `bdb6aca…`
+- `handoff_publication_commit_sha`: `086578b…`
+
+И указать, что текущий tip review-ветки — `086578b…`.
+
+Это не ошибка сохранности данных, а ошибка актуальности метаданных.
+
+### **Проблема №2. Target architecture выглядит как уже реализованная**
+
+В CURRENT-HANDOFF сейчас раздел называется `Current architecture`:
+
+```
+one A8 cache
+  -> F1 buildContour
+  -> one normalized note-event stream
+       -> PitchLine / Billy
+       -> Key keyboard
+       -> TON-LAB reference path
+```
+
+Но это **целевая архитектура, одобренная Никитой, а не действующее состояние приложения**.
+
+Сегодня у нас ещё есть Legacy PitchCanvas, отдельные анализаторы и экспериментальный F1 в review sandbox.
+
+Я предлагаю разделить:
+
+**CURRENT IMPLEMENTATION — CONFIRMED**
+
+Что реально существует в коде на snapshot `49b5146`.
+
+**OWNER-APPROVED TARGET ARCHITECTURE — NOT IMPLEMENTED**
+
+Единый F1 → note events → PitchLine + Key, с последующим отключением дублирующих анализаторов.
+
+Это самая важная корректировка. Новая сессия не должна прочитать handoff и решить, что миграция уже выполнена.
+
+### **Проблема №3. Причина пустого reference**
+
+В таблице технических фактов написано:
+
+`LIVE ref empty — mechanism explained by silence frames`.
+
+Я бы изменил статус на:
+
+`OBSERVED: refVoiced=0 in fixture; root cause OPEN`.
+
+Мы знаем, что reference был пуст в этом конкретном экспорте. Но окончательно объяснять это через конкретную ветку адаптера или silence frames без полного доказательства нельзя.
+
+### **Проблема №4. Локальные Downloads**
+
+В EVIDENCE-INDEX есть хорошие SHA-256 для отчётов 702, но сами файлы находятся по адресам:
+
+`C:/Users/nikit/Downloads/...`
+
+Следующая сессия GPT не сможет открыть такой путь на компьютере Никиты.
+
+Для важных отчётов лучше постепенно переносить Markdown-документы в review-ветку в `evidence/702/`. Fixtures можно оставлять отдельными неизменяемыми артефактами с SHA и передавать при необходимости.
+
+### **Небольшое замечание к EVIDENCE-INDEX**
+
+Строка для самого индекса говорит `self-hash computed at commit`.
+
+Для обычного SHA-256 всего файла это не вполне корректная схема: сам файл содержит запись о собственном хеше. Лучше не хранить его self-hash внутри него же, а использовать внешний manifest или оставить self-hash незаполненным.
+
+## **3. Что сделано особенно хорошо**
+
+Хочу отдельно отметить три решения 702:
+
+**Append-only journal.** Он сохраняет исходные формулировки Никиты и GPT_11. Это защищает от ситуации, когда будущая сессия случайно перепишет историю и представит старую гипотезу как принятое решение.
+
+**Provenance.** Есть `checkpoint_id`, предыдущая точка, SHA сообщения и SHA репозитория. Именно это позволит понять, откуда появилась информация.
+
+**Разделение полномочий.** OWNER decision, GPT_11 conclusion, 702 finding и Gwen finding не смешаны.
+
+Это фундамент системы, а не просто удобное оформление.
+
+## **4. Что поручить 702 сейчас**
+
+Не надо переделывать документы с нуля. Достаточно небольшого документационного checkpoint.
+
+# GPT_11 / CEO → 702
+
+## ROLLING HANDOFF · FIRST PUBLICATION RECONCILIATION
+
+**Режим:** documentation-only\
+**Branch:** `review/pitchline-billy-gpt11-gwen5`\
+**Publication commit:** `086578b0021dcd5bccd028a78b57e19b4744cfa4`\
+**Code:** не менять.
+
+### 1. CURRENT-HANDOFF
+
+Исправить metadata:
+
+- code_snapshot_sha = `49b51464626dfc076ee69f3bd5ae0e969c1460b8`
+- previous_evidence_tip_sha = `bdb6aca4102f44702eecae9a05fc5c6a3820bfea`
+- handoff_publication_commit_sha = `086578b0021dcd5bccd028a78b57e19b4744cfa4`
+- current_branch_tip_sha — фактический HEAD при обновлении.
+
+Исправить описание текущей задачи: три документа уже опубликованы.
+
+### 2. Current implementation vs Target architecture
+
+Разделить на две самостоятельные схемы.
+
+**CURRENT IMPLEMENTATION — CONFIRMED**
+
+Фактические работающие и sandbox-пути на snapshot `49b5146`. Legacy, Live store, A8 diagnostic lane и F1 обозначить отдельно.
+
+**OWNER-APPROVED TARGET — NOT IMPLEMENTED**
+
+F1 → normalized note-event stream → PitchLine + Key.
+
+Отключение старых анализаторов — только после успешного подключения общего потока нот.
+
+TON-LAB — инструмент/reference source, не второй detector.
+
+Не выдавать целевую схему за реализованную.
+
+### 3. LIVE reference
+
+Заменить формулировку о причине пустого reference на:
+
+`OBSERVED: refVoiced=0 in immutable LIVE fixture; root cause OPEN`.
+
+Не переносить гипотезу adaptLegacy на Bridge-owned fixture без доказательства.
+
+### 4. Evidence portability
+
+В INDEX явно отметить:
+
+- какие документы доступны прямо в GitHub;
+- какие существуют только в Downloads и требуют передачи Никитой;
+- какие являются immutable fixtures.
+
+Самостоятельно не копировать файлы из Downloads без доступа к их байтам.
+
+Self-hash EVIDENCE-INDEX не записывать как обычный SHA-256 самого файла; использовать внешний manifest или пометку NOT RECORDED.
+
+### 5. Journal
+
+Добавить отдельную запись о публикации трёх документов:
+
+- OWNER GO;
+- публикационный commit `086578b`;
+- три опубликованных пути;
+- отсутствие source changes;
+- отсутствие implementation GO.
+
+Старые записи не переписывать.
+
+### 6. Границы
+
+Только документы. Никакого изменения кода, main, deploy или implementation. Не изменять другие решения OWNER.
+
+В конце вернуть diff документации, новые SHA и checkpoint receipt.
+
+## **5. Финальный вердикт**
+
+**Rolling Handoff**
+
+Опубликован
+
+# **Архитектура принята**
+
+Три документа на GitHub. История и доказательства разделены. Production не затронут.
+
+**Что осталось:** актуализировать первый CURRENT-HANDOFF, отделить реализованную архитектуру от целевой и добавить checkpoint публикации в журнал.
+
+Бро, мы сделали важную вещь: теперь следующая сессия GPT_11 сможет начать не с рассказа Никиты о нескольких неделях работы, а с конкретного состояния проекта, ссылок и исходных решений.
+
+**Это уже рабочая основа долгосрочной памяти проекта.**
+
+</details>
+
+### raw_OWNER_statement
+
+- Owner GO selection: `Да, публикуй`
+- `owner_message_timestamp`: 2026-12-05T23:17:00+03:00 approximate session time
+- `owner_decision_status`: OWNER CONFIRMED for publication of three handoff documents only
+- `source_message_sha256`: NOT AVAILABLE as standalone message; selection recorded in session action
+
+### owner_decisions_added
+
+- OWNER GO granted for creating and publishing the three handoff documents in `review/pitchline-billy-gpt11-gwen5`.
+- No implementation GO granted.
+
+### architecture_conclusions
+
+- First publication is valid; reconciliation is documentation-only quality work.
+- CURRENT-HANDOFF metadata must distinguish code snapshot, previous evidence tip and publication commit.
+- Current implementation and OWNER-approved target architecture must be separate sections.
+- LIVE `refVoiced=0` is OBSERVED; root cause stays OPEN.
+- Evidence index must declare portability: GitHub-available, Downloads-only, immutable fixtures.
+- Self-hash of the index must not be stored inside itself.
+
+### 702_results
+
+- Publication commit verified: `086578b0021dcd5bccd028a78b57e19b4744cfa4`.
+- Previous review tip: `bdb6aca4102f44702eecae9a05fc5c6a3820bfea`.
+- Only three Markdown files added in publication commit; source changes: 0.
+- GitHub remote tip matched local commit at verification time.
+- 17 `Zone.Identifier` artifacts remained untracked and were not staged.
+
+### Gwen5_results
+
+- No new Gwen5 result in this checkpoint.
+
+### reasons
+
+- A fresh GPT_11 session must not read the target architecture as already implemented.
+- Current branch tip metadata must not point to the pre-publication commit.
+- A SHA is not portable access; Downloads-only evidence must be marked as such.
+
+### contradictions_found
+
+- `Current immediate task: documents are being published` was stale after publication.
+- `Current architecture` mixed implemented paths with approved target state.
+- LIVE reference root cause was overstated as explained by silence frames.
+- `self-hash computed at commit` was not a valid in-file self-hash convention.
+
+### verdicts
+
+- `publication`: CONFIRMED.
+- `source_changes`: CONFIRMED none.
+- `implementation_GO`: NOT GRANTED.
+- `rolling handoff architecture`: ACCEPTED by CEO.
+
+### links
+
+- `GPT11-CURRENT-HANDOFF.md`
+- `GPT11-EVIDENCE-INDEX.md`
+- canonical `../REVIEW-BASELINE.md`
+- canonical `../evidence/EVIDENCE-INDEX.md`
+- publication commit `086578b0021dcd5bccd028a78b57e19b4744cfa4`
+
+### next_session_seed
+
+- Read CURRENT-HANDOFF after reconciliation commit.
+- Read this journal entry and the preceding handoff-setup entry.
+- Treat target architecture as NOT IMPLEMENTED unless a newer OWNER GO and source diff say otherwise.
+- Request Nikita transfer for Downloads-only evidence when needed.
