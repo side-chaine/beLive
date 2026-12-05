@@ -11,6 +11,7 @@
 | Merge-base исходных веток | `ec48ea1ac9281e2ee7042d4dfaf116cce99b3b2e` |
 | Snapshot commit | `49b51464626dfc076ee69f3bd5ae0e969c1460b8` (ревью-база для GPT_11 и Gwen5) |
 | Docs-only follow-up commit | добавляет точный SHA snapshot в этот документ; исходники не меняет |
+| Evidence commit | отчёты 702 и модели CEO: `docs/reviews/pitchline-billy/evidence/` (индекс с SHA-256 — `EVIDENCE-INDEX.md`) |
 | Способ изоляции | локальный `git clone --no-hardlinks` из исходного репо, новая ветка от точного SHA `a1072dc…` |
 | Оригинальное грязное дерево | не изменено: 431 строка, SHA `1c42fbad66c7fc15ca821e4b510400c1a7fd3fc00c57376f0ead4c204d7b3bfd` |
 ## 3. Dependency map · PitchLine
