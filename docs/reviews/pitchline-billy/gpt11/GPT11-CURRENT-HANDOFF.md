@@ -12,22 +12,24 @@ This file is replaceable. It is not a journal. Do not rewrite history here.
 handoff_id: GPT11-HANDOFF-2026-12-05-2315
 generated_at_iso: 2026-12-05T23:15:11+03:00
 reconciled_at_iso: 2026-12-05T23:26:02+03:00
+refreshed_at_iso: 2026-12-06T00:43:43+03:00
 generated_by: 702
 valid_as_of_branch: review/pitchline-billy-gpt11-gwen5
 code_snapshot_sha: 49b51464626dfc076ee69f3bd5ae0e969c1460b8
 previous_evidence_tip_sha: bdb6aca4102f44702eecae9a05fc5c6a3820bfea
 handoff_publication_commit_sha: 086578b0021dcd5bccd028a78b57e19b4744cfa4
-current_branch_tip_sha: 086578b0021dcd5bccd028a78b57e19b4744cfa4
-current_branch_tip_note: publication commit verified at reconciliation time; a reconciliation commit will supersede this value
+first_reconciliation_commit_sha: 77c0ad08342c9d810317cb496b312d6899b74175
+last_verified_tip_sha: 77c0ad08342c9d810317cb496b312d6899b74175
+tip_verification_rule: this file is a snapshot, not a live pointer; run git rev-parse HEAD before trusting the current branch tip
 review_snapshot_sha: 49b51464626dfc076ee69f3bd5ae0e969c1460b8
 production_base_sha: a1072dc02cb6fe7c4099103a42981b974a8305aa
-checkpoint_id: GPT11-HANDOFF-2026-12-05-2315
-previous_checkpoint_id: NONE
-source_message_sha256: 0c0567f8d0934cea0f57676ac7d0b9e497a0ae59dd2ccc20785da957f28e4efd
-branch_tip_sha: 086578b0021dcd5bccd028a78b57e19b4744cfa4
+checkpoint_id: GPT11-GWEN6-PREP-2026-12-06-0043
+previous_checkpoint_id: GPT11-PUBLICATION-2026-12-05-2319
+source_message_sha256: 5ab9fb9b2336d1038c5b9daf6d38bcd3fd54751f24e2b6b6ad666b770a8637cb
+branch_tip_sha: 77c0ad08342c9d810317cb496b312d6899b74175
 snapshot_sha: 49b51464626dfc076ee69f3bd5ae0e969c1460b8
 verification_status: CONFIRMED
-next_checkpoint_expected: after next substantive GPT_11 conclusion or OWNER decision
+next_checkpoint_expected: after Gwen6 Repository Access Preflight result
 ```
 
 ---
@@ -36,7 +38,7 @@ next_checkpoint_expected: after next substantive GPT_11 conclusion or OWNER deci
 
 GPT_11 is establishing a rolling handoff system for sequential sessions. The goal is not to predict context exhaustion. The goal is to keep the current state continuously saved so that a fresh session can recover quickly from the three handoff documents.
 
-Three handoff documents were already published into the review branch under `docs/reviews/pitchline-billy/gpt11/` at commit `086578b0021dcd5bccd028a78b57e19b4744cfa4`. Current task is the first publication reconciliation requested by CEO: fix metadata, split current implementation from approved target architecture, downgrade the LIVE reference root-cause claim, and append a publication checkpoint to the journal.
+Three handoff documents were published at `086578b0021dcd5bccd028a78b57e19b4744cfa4` and reconciled at `77c0ad08342c9d810317cb496b312d6899b74175`. Current task is Gwen6 preparation: verify that Gwen6 can read pinned sources, then design the Plaque Scene Architecture, mechanics, animations and Billy interactions. Web Dev should be used as Plaque Lab, not as proof of repository access. No implementation GO.
 
 ---
 
@@ -148,6 +150,39 @@ The product triad remains: **PitchLine + Billy + Plaque**. Implementation GO is 
 
 ---
 
+## 5B. PLAQUE SCENE ARCHITECTURE - PROPOSED BY CEO, NOT IMPLEMENTED
+
+Plaque should become the visual owner of the rehearsal scene, but not the owner of truth for other domains.
+
+```text
+DATA SOURCES
+  F1 NoteEvent | WordSync | Lyrics markers | Billy verdict | Audio stems / Trigger
+
+SIGNAL ADAPTERS
+  normalize time, source, confidence, event type
+
+PLAQUE
+  Slot Layout       -> blocks, lines, words, preview
+  Pitch Layer       -> reference, note events, key
+  Billy Layer       -> verdict, focus, cue
+  Trigger Layer     -> stem hits, envelopes, impulses
+  Style Profiles    -> visual families
+  Motion System     -> transitions, choreography, reduced motion
+
+RENDERED REHEARSAL SCENE
+```
+
+Rules:
+
+- Content, events, visual reactions and animations are separate concerns.
+- CSS animation must not decide which block is active.
+- Audio stems must not drive lyric time.
+- Continuous energy should use CSS variables / scheduler, not full React re-render per audio frame.
+- `initAudioReactiveEvents` and `initStemReactiveEvents` are registered in runtime, but full stem-trigger events are not yet available.
+- Gwen6 must distinguish proven code facts from proposed scene architecture.
+
+---
+
 ## 6. Confirmed technical facts
 
 | Fact | Status | Source |
@@ -175,8 +210,10 @@ The product triad remains: **PitchLine + Billy + Plaque**. Implementation GO is 
 
 | Question | Owner | Blocked by |
 |---|---|---|
-| Final Gwen6 prompt scope | OWNER Nikita / CEO | review of Plaque atom inventory |
+| Final Gwen6 prompt scope | OWNER Nikita / CEO | CEO Gwen6 prompt accepted; Nikita GO pending for final dispatch |
+| Can Gwen6 read pinned GitHub sources directly | CEO / 702 | Repository Access Preflight result |
 | Which prototype plaque attributes become canon | CEO / Nikita | `data-w`, `data-msgs`, `data-billy`, `data-dots`, `data-channel` decisions |
+| Next Line semantics conflict | CEO / 702 | `styles-system.md` says next block; current renderer/CSS suggests next line in block; mark OPEN |
 | Whether `near` remains forbidden | CEO | verdict semantics decision |
 | Whether line mode ever receives verdict highlight | CEO | P1B neutral-line rule |
 | Whether Gwen5 gets byte-level fixtures for independent recheck | Nikita | fixture transfer |
@@ -195,7 +232,7 @@ The product triad remains: **PitchLine + Billy + Plaque**. Implementation GO is 
 | F1 ignores `source/residue/unconfirmed` | confirmed rule | no implementation GO |
 | `VoiceFrame` field erasure in adapters | confirmed route risk | no implementation GO |
 | capture-time generation | NOT AVAILABLE | evidence required |
-| LIVE ref empty | mechanism explained by `silence` frames | no implementation GO |
+| LIVE ref empty | OBSERVED: `refVoiced=0` in immutable LIVE fixture; root cause OPEN | no implementation GO |
 | duplicate analyzers consuming resources | product decision to retire; not yet implemented | no implementation GO |
 | Plaque prototype attributes not in app | GAP | no implementation GO |
 
@@ -233,9 +270,11 @@ A new GPT_11 session should:
 1. Read this CURRENT-HANDOFF completely.
 2. Read the latest 3 journal entries.
 3. Open only the evidence links needed for the current question.
-4. Confirm or challenge the Plaque atom inventory and reform plan.
-5. Await Nikita's decision on Gwen6 prompt scope.
-6. Do not assume implementation GO.
+4. Confirm or challenge the Plaque atom inventory and the CEO-expanded Plaque Scene Architecture.
+5. Run or review the Gwen6 Repository Access Preflight before architecture work.
+6. Treat Web Dev output as Plaque Lab / Simulation until source access is proven.
+7. Await Nikita's decision on final Gwen6 dispatch and prompt scope.
+8. Do not assume implementation GO.
 
 ---
 

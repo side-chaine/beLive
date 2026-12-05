@@ -562,3 +562,607 @@ Self-hash EVIDENCE-INDEX не записывать как обычный SHA-256
 - Read this journal entry and the preceding handoff-setup entry.
 - Treat target architecture as NOT IMPLEMENTED unless a newer OWNER GO and source diff say otherwise.
 - Request Nikita transfer for Downloads-only evidence when needed.
+
+
+---
+
+## SESSION GPT11/(gwen6-prep-refresh)
+
+```yaml
+checkpoint_id: GPT11-GWEN6-PREP-2026-12-06-0043
+previous_checkpoint_id: GPT11-PUBLICATION-2026-12-05-2319
+iso_date: 2026-12-06T00:43:43+03:00
+branch: review/pitchline-billy-gpt11-gwen5
+branch_sha_before_refresh: 77c0ad08342c9d810317cb496b312d6899b74175
+snapshot_sha: 49b51464626dfc076ee69f3bd5ae0e969c1460b8
+source_message_sha256: 5ab9fb9b2336d1038c5b9daf6d38bcd3fd54751f24e2b6b6ad666b770a8637cb
+verification_status: CONFIRMED
+supersedes: NONE
+superseded_by: NONE
+```
+
+### raw_GPT11_statement
+
+<details>
+<summary>CEO Gwen6 prompt, verbatim</summary>
+
+Первое важное уточнение по Qwen: **Qwen4-Max — не просто «модель, которая пишет HTML».** В официальном анонсе от 16 ноября 2026 года Qwen заявляет для неё нативное зрение, контекст до 1 млн токенов и улучшенное выполнение длинных задач. Там же Qwen4-Max указан среди моделей, доступных в QwenStudio. Это хороший фундамент для работы с большой архитектурой и визуальными материалами.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://qwen.ai\&sz=32)
+
+qwen.ai+1
+
+
+
+Но есть принципиальное различие: официальный Web Dev описан как инструмент создания готовых веб-страниц по запросу. В доступной документации я пока не вижу обещания, что именно этот режим предоставляет полноценную файловую систему, Git-клон, терминал и запуск React-проекта. Поэтому мы не будем путать «Гвен умеет собрать интерактивный HTML» с «Гвен подключена к исходникам beLive как IDE». Это проверим отдельно, не отказываясь от Web Dev.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://qwen.ai\&sz=32)
+
+qwen.ai+1
+
+
+
+БРО, я разобрал и Qwen, и исходники beLive. Теперь у меня есть конкретная рекомендация.
+
+**Оставляем твою бесплатную связку: Qwen Chat + Qwen4-Max + Web Dev. Но меняем способ постановки задачи.** Не просим Гвен просто «склонировать репозиторий и придумать красивую плашку». Нам надо заставить её работать от реальной архитектуры, а Web Dev использовать как полноценную визуальную лабораторию Plaque.
+
+И ещё: твоя идея подключить к Plaque Trigger-слой и аудиостемы архитектурно очень перспективна. В коде для этого уже есть несколько важных кирпичей.
+
+## **1. Что реально умеет Qwen4-Max**
+
+Подтверждено официальной документацией
+
+У Qwen4-Max есть три сильные стороны, которые нам нужны:
+
+- Нативное понимание изображений. Значит, можно передавать скриншоты текущего Rehearsal, макеты Gwen5 и визуальные референсы.
+- Контекст модели до 1 млн токенов по спецификации QwenCloud.
+- Режим Thinking с высоким уровнем рассуждения и поддержкой повышенного reasoning effort на уровне API.&#x20;
+
+  [image](https://www.google.com/s2/favicons?domain=https://qwen.ai\&sz=32)
+
+  qwen.ai+1
+
+
+
+Есть важная оговорка: **1 млн токенов в спецификации API не означает, что бесплатный интерфейс Qwen Chat разрешает загружать миллион токенов или файлы любого размера.** Ограничения интерфейса, вложений и Web Dev могут быть отдельными. Их надо проверять непосредственно в твоей сессии.
+
+Теперь про Web Dev.
+
+Официально Qwen описывает его как инструмент, который по естественному языковому заданию создаёт готовую веб-страницу с HTML, CSS и JavaScript. Я не нашёл официального подтверждения, что этот режим предоставляет полноценный терминал, Git clone и локальное Node/npm-окружение.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://qwen.ai\&sz=32)
+
+qwen.ai+1
+
+
+
+Поэтому я бы не строил нашу работу на предположении, что Web Dev — это полноценная IDE.
+
+## **2. Что показал HTML, который Гвен тебе собрала**
+
+Здесь я нашёл важный момент.
+
+Я внимательно разобрал JavaScript прямо из присланной тобой страницы.
+
+Гвен сделала:
+
+- визуальное дерево файлов;
+- ссылки на репозиторий;
+- интерактивный чек-лист окружения;
+- визуальный микшер;
+- генератор сообщений для задач.
+
+Но в этом HTML ссылки на файлы формируются примерно так:
+
+```
+var url = kind === 'file'
+  ? 'https://raw.githubusercontent.com/side-chaine/beLive/main/' + path
+  : 'https://github.com/side-chaine/beLive/tree/main/' + path;
+```
+
+При нажатии ссылка копируется в буфер обмена. Сам JavaScript не скачивает файлы, не обходит дерево репозитория и не выполняет Git clone.
+
+А волны микшера рисуются математическими функциями `Math.sin()`, а не реальными аудиоданными beLive.
+
+Это не означает, что Гвен вообще не читала GitHub: она могла отдельно пользоваться поиском или веб-доступом. Но **сама HTML-страница не доказывает, что репозиторий подключён и прочитан**.
+
+Это надо проверить до начала архитектурной работы.
+
+И ещё одна ошибка: её страница генерирует GitHub-ссылки на `main`. Для Gwen6 это не годится. Нам нужна закреплённая review-база.
+
+## **3. Что я обнаружил в настоящем beLive**
+
+Я открыл исходники непосредственно в GitHub на снимке `49b51464626dfc076ee69f3bd5ae0e969c1460b8`.
+
+**Базы, на которых должна работать Gwen6**
+
+Основной репозиторий
+
+Public
+
+[side-chaine/beLive](https://github.com/side-chaine/beLive?utm_source=chatgpt.com)
+
+Рабочая review-ветка
+
+`review/pitchline-billy-gpt11-gwen5`
+
+[Открыть review-ветку](https://github.com/side-chaine/beLive/tree/review/pitchline-billy-gpt11-gwen5?utm_source=chatgpt.com)
+
+Неподвижная база исходников для Gwen6
+
+`49b51464626dfc076ee69f3bd5ae0e969c1460b8`
+
+[Открыть точный snapshot](https://github.com/side-chaine/beLive/tree/49b51464626dfc076ee69f3bd5ae0e969c1460b8?utm_source=chatgpt.com)
+
+Production base — только для понимания границы
+
+`a1072dc02cb6fe7c4099103a42981b974a8305aa`
+
+Это принципиально: Gwen6 должна читать review snapshot, а не случайно подменять его текущим `main`. Review-ветка — не кандидат на production merge.
+
+### **3.1. Плашка — это уже не пустое место**
+
+Я открыл живой документ Slot Matrix, расчёт слотов, React-рендерер и CSS.
+
+[Clip Magic](https://images.openai.com/static-rsc-4/yrxW7S77k7BFr124naszaXF7VlMNTR_BEf2T_JblNLqlTt2Uf96CtMJXCIiqKA74hKWie4kYR3_O1as-XFIfY3Jk0YfBXWh1pE4304Ev0jTNjhOy9ezEMMZXjxob57_TlXgGL8LLHu5KBdGMOk8GPGdXxM9ZHpzT5wOTwPKPqDM?purpose=inline)
+
+В реальном коде уже существуют:
+
+- `TextBlock`;
+- `Block`;
+- `SubBlock` с ограничением до 6 строк;
+- `Slot`;
+- `SlotPart`;
+- `SlotMatrix`;
+- два уровня Preview Slot.
+
+Самое важное: Preview Slot — это **структурный элемент системы**, который существует, когда есть следующий подблок или блок. Анимируемая строка поверх него — отдельная визуальная сущность.
+
+Это надо сохранить в будущей архитектуре.
+
+Исходники:
+
+- [Живой документ Slot Matrix](https://github.com/side-chaine/beLive/blob/49b51464626dfc076ee69f3bd5ae0e969c1460b8/docs/architecture/slot-matrix.md?utm_source=chatgpt.com)
+- [Расчёт Slot Matrix](https://github.com/side-chaine/beLive/blob/49b51464626dfc076ee69f3bd5ae0e969c1460b8/src/slot-matrix/compute-slot-matrix.ts?utm_source=chatgpt.com)
+- [Реальный Plaque renderer](https://github.com/side-chaine/beLive/blob/49b51464626dfc076ee69f3bd5ae0e969c1460b8/src/components/RehearsalLyrics.tsx?utm_source=chatgpt.com)
+- [Стили Plaque](https://github.com/side-chaine/beLive/blob/49b51464626dfc076ee69f3bd5ae0e969c1460b8/src/components/RehearsalLyrics.module.css?utm_source=chatgpt.com)
+
+### **3.2. Анимации Preview Slot**
+
+У нас уже есть:
+
+- пять пресетов: smooth, bounce, spotlight, snap, gentle;
+- тайминги переходов;
+- измерение следующего блока через off-screen shadow DOM;
+- travel с расчётом целевой позиции;
+- dissolve и enter;
+- защита от устаревшего измерения;
+- подавление перехода при выходе за границы loop;
+- удержание блока во время записи или закреплённого тейка.
+
+Особо важны два инварианта:
+
+**Первый:** измерение выполняется с одним reflow.
+
+**Второй:** travel рассчитывается по `containerHeight`, а не `contentHeight`. Потому что контейнер включает Preview Slot и отступы.
+
+Это не мелочи, которые можно заново придумать дизайнерским решением. Это реальные ограничения работающей системы.
+
+Есть ещё тонкость с GROW: в коде остались `data-grow-cue` и CSS-поведение, которое усиливает видимость Preview Slot. Но это не подтверждает, что GROW существует как самостоятельная фаза текущего runtime state machine. Гвен должна различить визуальный cue и реальные стадии TRAVEL / DISSOLVE / ENTER.
+
+Документы:
+
+- [Измерение следующего блока](https://github.com/side-chaine/beLive/blob/49b51464626dfc076ee69f3bd5ae0e969c1460b8/src/slot-matrix/measure-next-block.ts?utm_source=chatgpt.com)
+- [Transition presets](https://github.com/side-chaine/beLive/blob/49b51464626dfc076ee69f3bd5ae0e969c1460b8/src/data/transition-presets.ts?utm_source=chatgpt.com)
+
+### **3.3. Trigger — вот где начинается самое интересное**
+
+Здесь я специально проверил не только документы, но и реальную инициализацию.
+
+Оба реактивных слоя зарегистрированы в runtime
+
+В `src/boot/registry.ts` действительно регистрируются:
+
+- `initAudioReactiveEvents`;
+- `initStemReactiveEvents`.
+
+То есть это не только старые документы или мёртвые файлы.
+
+Что уже умеет система:
+
+| Источник        | Реальная возможность                 |
+| --------------- | ------------------------------------ |
+| Общий аудиомикс | Energy, bass, mid, high, beat        |
+| Отдельные стемы | Energy и hit для загруженных стемов  |
+| Drums           | Отдельное обнаружение kick           |
+| WordSync        | Word start/end/active/progress       |
+| Lyrics markers  | Line start/end/active                |
+| Trigger         | Discrete, gate, envelope, continuous |
+
+Например, `stem-reactive.ts` публикует CSS-переменные:
+
+```
+--bl-stem-{id}-energy
+--bl-stem-{id}-hit
+```
+
+А общий аудиослой:
+
+```
+--bl-audio-energy
+--bl-audio-bass
+--bl-audio-mid
+--bl-audio-high
+--bl-audio-beat
+```
+
+Это уже фундамент для аудиореактивной сцены.
+
+Но есть и границы:
+
+- `stem-reactive` сейчас пропускает `instrumental`;
+- это пока CSS-переменные, а не полноценные события TriggerBus;
+- действующий `TriggerEngine` подключает только `WordLineDetector`;
+- в `TriggerSignalId` пока нет нормального набора сигналов отдельных стемов.
+
+То есть **любая аудиореакция от любого стема — реальная перспектива развития, но не уже готовая функция Trigger**.
+
+Вот источники:
+
+- [Регистрация реактивных слоёв](https://github.com/side-chaine/beLive/blob/49b51464626dfc076ee69f3bd5ae0e969c1460b8/src/boot/registry.ts?utm_source=chatgpt.com)
+- [Реакции отдельных стемов](https://github.com/side-chaine/beLive/blob/49b51464626dfc076ee69f3bd5ae0e969c1460b8/src/foundation/event-bus/wrappers/stem-reactive.ts?utm_source=chatgpt.com)
+- [Реакции общего микса](https://github.com/side-chaine/beLive/blob/49b51464626dfc076ee69f3bd5ae0e969c1460b8/src/foundation/event-bus/wrappers/audio-reactive.ts?utm_source=chatgpt.com)
+- [Типы Trigger](https://github.com/side-chaine/beLive/blob/49b51464626dfc076ee69f3bd5ae0e969c1460b8/src/triggers/trigger.types.ts?utm_source=chatgpt.com)
+- [Активный Trigger runtime](https://github.com/side-chaine/beLive/blob/49b51464626dfc076ee69f3bd5ae0e969c1460b8/src/triggers/trigger-visual.service.ts?utm_source=chatgpt.com)
+
+### **3.4. Billy и PitchLine нельзя смешать в один источник данных**
+
+Важнейший архитектурный момент.
+
+Я подтверждаю четыре разные области данных:
+
+F1 / PitchLine
+
+**Ноты и эталонная вокальная линия**
+
+Поток NoteEvent для PitchLine и Key — целевая архитектура, пока не подключённая полностью.
+
+Lyrics / WordSync
+
+**Строчки, слова и время их появления**
+
+Marker-driven line sync и word timing — отдельная временная система.
+
+Billy verdict
+
+**Оценка исполнения и подсказки**
+
+`in / off / unjudged`. Связь с визуальными поверхностями Plaque ещё нужно спроектировать. Billy bridge сейчас публикует CSS-позицию, а не вердикт.
+
+Audio / Stems / Trigger
+
+**Импульсы и энергия аудиостемов**
+
+Энергия, атаки, удары, envelopes и будущие эффекты.
+
+Моя рекомендация: Plaque должен быть визуальным владельцем сцены, но не владельцем истины этих данных.
+
+Он должен получать их через отдельные адаптеры и объединять в единую визуальную композицию.
+
+Иначе со временем у нас смешаются F1-ноты, тайминг слов, оценки Billy и удары барабанов в одну непонятную кашу.
+
+## **4. Какую архитектуру Plaque я предлагаю исследовать через Gwen6**
+
+Вот здесь, на мой взгляд, надо поставить основную задачу Гвен.
+
+## **Plaque Scene Architecture**
+
+Целевая концепция — не реализована
+
+**DATA SOURCES**
+
+F1 · WordSync · Markers · Billy · Audio Stems
+
+**SIGNAL ADAPTERS**
+
+Нормализация времени, типов, источников и уверенности
+
+# **PLAQUE**
+
+Единая сцена репетиции
+
+**Slot Layout**
+
+Блоки, строки, слова, Preview
+
+**Pitch Layer**
+
+Reference, NoteEvent, Key
+
+**Billy Layer**
+
+Verdict, focus, cue
+
+**Trigger Layer**
+
+Stem hits, envelopes, impulses
+
+**Style Profiles + Motion System**
+
+Темы · визуальные семейства · переходы · взаимодействия · performance tiers
+
+**RENDERED REHEARSAL SCENE**
+
+Единый объект, разные визуальные состояния и стили
+
+Это даёт масштабирование: завтра мы подключаем другой аудиоисточник, новый тип события или ещё одну механику Billy — и не переписываем всю плашку.
+
+Особенно важно отделить четыре механики:
+
+**1. Содержание.** SlotMatrix и текстовая структура определяют, что показывать и где.
+
+**2. События.** Trigger и адаптеры определяют, что произошло и когда.
+
+**3. Визуальные реакции.** Style Profile определяет, как Plaque реагирует на событие.
+
+**4. Анимации.** Motion System определяет, как состояние меняется во времени.
+
+Нельзя, чтобы CSS-анимация сама решала, какой блок сейчас активен, или чтобы аудиостем управлял текстовой синхронизацией.
+
+### **Что Gwen6 должна исследовать особенно глубоко**
+
+- Preview Slot L1 и L2: подблок → подблок, блок → блок.
+- Word / Line / None — три режима отображения с разной семантикой.
+- Active / Next Line / Others — стильовые слои.
+- Word progress, focus, settled state, line transitions.
+- Billy: focus word, cue, verdict, индикаторы и состояния.
+- Trigger: дискретные импульсы, gate, envelope, continuous.
+- Аудиостемы: drums, bass, guitar, keys, vocals и другие источники.
+- Приоритеты событий: например, барабанный hit не должен разрушить читаемость активной строки.
+- Performance: непрерывная энергия — CSS-переменные и scheduler; не надо заставлять React перерисовывать всю плашку на каждом аудиофрейме.
+- Reduced Motion, loop, pinned block, recording.
+
+Кстати, нашёл ещё одно противоречие, которое надо обязательно передать Gwen6: старый `styles-system.md` описывает Next Line как строку следующего блока, а текущие `RehearsalLyrics.tsx` и CSS трактуют её как ближайшую следующую строку внутри блока. Это нельзя молча объединить. Gwen6 должна отметить расхождение как `OPEN`, а не самостоятельно менять продуктовый закон.
+
+## **5. Как именно подключать Gwen6 к репозиторию**
+
+Мой выбор — **не начинать с полного clone**.
+
+В этом snapshot 1394 файлов. Для архитектурного проектирования Plaque полный репозиторий не нужен. Более того, если Web Dev не имеет полноценной файловой системы, команда `git clone` просто останется текстом в HTML.
+
+Я бы сделал так:
+
+**Первое.** Gwen6 получает закреплённую ссылку на review-ветку и обязательно snapshot SHA `49b5146…`.
+
+**Второе.** Она читает точечно, но глубоко: не только документы, а реальные `.tsx`, `.css`, `.ts`, stores, Trigger, Billy и измерения Preview Slot.
+
+**Третье.** Ты передаёшь ей визуальные материалы как настоящие вложения: текущий Rehearsal screenshot, макет Gwen5, HTML `BILLY-F2B-TEXTPLATE.html`, Ref-Pack 08. Одного упоминания SHA для локальных файлов недостаточно.
+
+**Четвёртое.** Если Qwen Web Dev действительно умеет открывать эти raw GitHub-файлы — отлично. Если нет, тогда передаём ей выборочный ZIP или файлы. Не весь репозиторий.
+
+**Пятое.** Все источники должны сопровождаться commit SHA и путями. Ни одной фразы «я прочитала весь проект» без доказательств.
+
+Ещё важный момент: я повторно посмотрел `GPT11-CURRENT-HANDOFF.md` на публикации `77c0ad`. В нём остались старые поля: текущий tip указан как `086578b`, а задача названа первой публикационной сверкой, хотя она уже завершилась. Там же сохранилось старое объяснение LIVE ref emptiness через silence frames, хотя root cause остаётся OPEN. Перед передачей Gwen6 702 должен освежить handoff — иначе мы сами дадим ей устаревшую точку входа.
+
+## **6. Web Dev должен стать Plaque Lab**
+
+Вот это я считаю главным использованием возможностей Qwen.
+
+Не надо просить её сделать просто красивую HTML-страницу плашки.
+
+Нам нужна **интерактивная лаборатория будущей сцены beLive**, в которой можно будет исследовать и сравнивать механики.
+
+# **Gwen6 · Plaque Lab**
+
+Концепция HTML-прототипа, не production-компонент
+
+[Adding lyrics, beat grid & waveform to all pending titles](https://images.openai.com/static-rsc-4/1MmTdCkZwuJGeT8BioEPhs083oPc7QcObhwcYea8fzrpGRGc4Iea_Pzte9sI27GMKv_1AInNu3Ig-ax43xksPyMKSOq45u9JEDG0McPjWq_y9SRBcmQiT6jRTV0gDYxYpnGFSYIab_loOHmQ9-yJn7SXTYBcRMeMyz05QibkmPs?purpose=inline)
+
+[VoxMark — Your Lyrics, Your Roadmap | Free iOS App for Vocalists](https://images.openai.com/static-rsc-4/xD4sd_tNm_-2MKrxVv9b_g8KQftJNScFRQJtCaDnhbO-kgTGLnhkKbLaA6STHzJlAvsUBaL2B-DKxJO6PdUoII1RKhP2I3FObjoh2GbAi1ISv5iDpDm9MULtObIIKUBu4pp33-eWBddPKHC2IszdxnxwkuZrMbS24e4FuSyLUPw?purpose=inline)
+
+[Cakewalk Next](https://images.openai.com/static-rsc-4/TB1CHbehDjch3duUWFVQIW6wkMjRv6ouj34KAnbgy3rXPoef3c0Vt1hIZuukR2rr7nABye5uAjE8WaT9LxOCMhMm3WlH3HAibduiUFGjcszNKCLjsgl3HGchRfjnXr7hLuaTgsxOTPv4y_zgAQ7bBb-6P4UCFCOQR7Inhm9CbV8?purpose=inline)
+
+13
+
+**Что должно быть в лаборатории:**
+
+1. **Plaque Styles**
+
+   Несколько визуальных семейств, их типографика, поверхности, состояния слов и строк. Без неона, стекла и градиента как материала.
+2. **Slot & Preview Playground**
+
+   Переключение L1/L2, Preview Slot, центрирование, появление, travel, dissolve, enter. Отдельно визуализация структуры слотов и overlay.
+3. **Word / Line / None Playground**
+
+   Проверка фокуса слова, прогресса, active line, next line, settled trail и разных вариантов чтения.
+4. **Trigger Playground**
+
+   Симуляция ударов и огибающих стемов. Можно подключать разные импульсы к разным эффектам Plaque.
+5. **Billy Interaction Playground**
+
+   Фокус слова, подсказки, состояния Billy, тестирование одного вердикта на разных визуальных поверхностях. Прототипные функции должны быть явно обозначены как предложения.
+6. **Motion Playground**
+
+   Скорости, easing, длительности, последовательности событий, reduced motion и переключение пресетов.
+
+Так мы будем оценивать не одну красивую картинку, а систему вариантов. Можно увидеть, как одна и та же сцена ведёт себя в разных режимах и при разных импульсах.
+
+Очень важное правило: если Web Dev использует синтетические сигналы вместо реальных данных, это должно быть подписано как **Simulation**. Нельзя выдать красивую демонстрацию за реальный audio integration.
+
+## **7. Что я предлагаю сделать перед полноценным запуском Gwen6**
+
+Провести короткий тест доступа. Не просить её пока проектировать Plaque. Просто доказать, что она действительно читает закреплённый исходный код.
+
+Промт ниже рассчитан на твой Qwen Chat с включённым Web Dev. Он специально просит создать небольшой HTML-аудит: раз Web Dev всё равно стремится собирать HTML, направим эту склонность на полезную проверку.
+
+# Gwen6 · REPOSITORY ACCESS PREFLIGHT
+
+## READ-ONLY · Web Dev capability verification
+
+Ты работаешь с beLive — браузерной музыкальной студией.
+
+**Твоя задача сейчас — доказать, что ты читаешь реальные исходники репозитория, а не строишь представление по README или названиям файлов.**
+
+### Repository
+
+[https://github.com/side-chaine/beLive](https://github.com/side-chaine/beLive)
+
+Review branch:\
+`review/pitchline-billy-gpt11-gwen5`
+
+Pinned code snapshot:\
+`49b51464626dfc076ee69f3bd5ae0e969c1460b8`
+
+Production base:\
+`a1072dc02cb6fe7c4099103a42981b974a8305aa`
+
+**Запрещено подменять pinned snapshot веткой main.**
+
+### Прочитай непосредственно по pinned SHA:
+
+1. `src/components/RehearsalLyrics.tsx`
+2. `src/slot-matrix/measure-next-block.ts`
+3. `src/triggers/trigger.types.ts`
+4. `src/foundation/event-bus/wrappers/stem-reactive.ts`
+5. `src/boot/registry.ts`
+6. `src/billy/billy.service.ts`
+
+### Что нужно проверить
+
+**A. Preview Slot**
+
+- Как измеряется следующий блок?
+- В чём разница между containerHeight и contentHeight?
+- Какой механизм защищает измерение от устаревшего nextBlock?
+
+**B. Trigger**
+
+- Какие TriggerType реально существуют?
+- Какие Signal ID существуют сейчас?
+- Есть ли сейчас полноценные stem-trigger events?
+
+**C. Audio Stems**
+
+- Какие CSS variables публикует stem-reactive?
+- Какие стемы пропускаются?
+- Как обрабатываются drums?
+
+**D. Runtime**
+
+- Где регистрируется initStemReactiveEvents?
+- Где регистрируется initAudioReactiveEvents?
+
+**E. Billy**
+
+- Что именно публикует billy.service?
+- Получает ли этот bridge verdict/scoring?
+
+### Требования к доказательствам
+
+Для каждого файла выведи:
+
+- точный URL на commit `49b51464626dfc076ee69f3bd5ae0e969c1460b8`;
+- SHA файла, если доступен;
+- один-два дословных фрагмента кода;
+- короткий вывод;
+- статус `READ CONFIRMED` либо `NOT AVAILABLE`.
+
+Не делай выводы по одному имени файла.\
+Не используй знания из старых диалогов как замену исходникам.\
+Не подменяй отсутствующий источник предположением.
+
+### Результат
+
+Создай небольшой self-contained HTML `Gwen6 Repository Access Report` с шестью карточками доказательств.
+
+Никаких больших UI-макетов, никаких анимаций ради красоты, никаких выдуманных данных.
+
+Код не менять. Git не использовать. Clone не выполнять. Production не трогать.
+
+В конце отдельно укажи: удалось ли прочитать все шесть файлов непосредственно из pinned snapshot или нет.
+
+После того как она вернёт этот отчёт, 702 проверит его по тем же исходникам. Это даст нам честный ответ, может ли Gwen6 самостоятельно читать GitHub или для неё нужно передавать файлы.
+
+## **Мой окончательный вердикт**
+
+1. **Qwen Chat + Qwen4-Max + Web Dev оставляем.** Платный Qwen Code не нужен для этой архитектурной задачи.
+2. **Не начинаем с clone всего проекта.** Сначала доказываем доступ к source на pinned SHA.
+3. **Web Dev используем активно**, но в роли Plaque Lab — визуальной и интерактивной лаборатории, а не выдаём HTML за работающий React-код.
+4. **Gwen6 проектирует архитектуру Plaque**, а не только стили и эффекты.
+5. **Trigger — один из главных расширяемых механизмов**, но F1 NoteEvent, WordSync, Billy Verdict и Audio/Stems должны остаться отдельными источниками с явными адаптерами.
+6. **702 проверяет каждое техническое утверждение**, GPT_11 собирает архитектуру, Никита принимает продуктовые решения и выдаёт GO.
+
+И ещё: я бы не ограничивал Gwen6 задачей «сделай пять красивых стилей». Нам нужна архитектура сцены, в которой через год можно будет подключить десятки новых эффектов, аудиоимпульсов, реакций Billy и способов отображения вокала — без переписывания базового движка Plaque.
+
+**Вот это уже достойная задача для отдельного архитектора.**
+
+</details>
+
+### raw_OWNER_statement
+
+- Owner GO selection: `Да, обновить оба`
+- `owner_message_timestamp`: 2026-12-06T00:43:43+03:00 approximate session time
+- `owner_decision_status`: OWNER CONFIRMED for updating CURRENT-HANDOFF and Gwen6 CEO brief
+- `source_message_sha256`: NOT AVAILABLE as standalone message; recorded in session action
+
+### owner_decisions_added
+
+- GO granted to refresh CURRENT-HANDOFF stale tip/task semantics.
+- GO granted to expand the Gwen6 CEO brief with CEO's Plaque Scene Architecture, Trigger/Stem layer, Repository Access Preflight and Plaque Lab concept.
+- No implementation GO.
+
+### architecture_conclusions
+
+- Qwen Chat + Qwen4-Max + Web Dev remains the chosen free route; paid Qwen Code is not needed.
+- Web Dev is not proven to be a full IDE; HTML output is not proof of repository access.
+- Gwen6 must first prove it can read pinned GitHub sources via Repository Access Preflight.
+- Plaque should be visual owner of the rehearsal scene, not owner of truth for F1, WordSync, Billy or Audio/Stems.
+- Four data domains must stay separate: F1 NoteEvent, Lyrics/WordSync, Billy verdict, Audio/Stems/Trigger.
+- Plaque Lab should be an interactive HTML laboratory with explicit `Simulation` labels for synthetic signals.
+- Next Line semantics conflict is OPEN: styles-system says next block, current renderer/CSS implies next line in block.
+- CURRENT-HANDOFF must store `last_verified_tip_sha` plus git rev-parse rule, not claim a live tip after commit.
+
+### 702_results
+
+- Verified via `git show 77c0ad...` that LIVE ref line is already `OBSERVED: refVoiced=0; root cause OPEN`; CEO's note about that specific line was based on older/other view.
+- Confirmed CEO was right that `current_branch_tip_sha` and task text remained stale.
+- Updated CURRENT-HANDOFF: `last_verified_tip_sha`, `tip_verification_rule`, Gwen6 task, Plaque Scene Architecture, new open questions and next continuation.
+- Plaque atom inventory remains the atom source; CEO additions expand it with Trigger/Stem and Scene Architecture.
+
+### Gwen5_results
+
+- No new Gwen5 result in this checkpoint.
+
+### reasons
+
+- A new GPT_11 session must not trust a stale self-referential branch tip.
+- Gwen6 must prove source access before architecture work.
+- Web Dev's strength should be used as a lab, not mistaken for production integration.
+- Four data domains must not collapse into one opaque event stream.
+
+### contradictions_found
+
+- CURRENT-HANDOFF stale tip/task fixed.
+- LIVE ref root-cause wording was already fixed at `77c0ad`; no change needed except matching risk table.
+- Next Line semantics conflict recorded OPEN.
+- Web Dev HTML proof vs real source reading separated.
+
+### verdicts
+
+- `CEO Gwen6 prompt`: ACCEPTED with 702 corrections.
+- `repository access preflight`: REQUIRED before architecture work.
+- `implementation GO`: NOT GRANTED.
+
+### links
+
+- `GPT11-CURRENT-HANDOFF.md`
+- `GPT11-EVIDENCE-INDEX.md`
+- `C:/Users/nikit/Downloads/702-GWEN6-CEO-BRIEF-WITH-FULL-PLAQUE-ATOMS.md`
+- canonical snapshot `49b51464626dfc076ee69f3bd5ae0e969c1460b8`
+
+### next_session_seed
+
+- Run or review Gwen6 Repository Access Preflight.
+- Treat Web Dev output as Plaque Lab / Simulation until source access is proven.
+- Keep F1, WordSync, Billy and Audio/Stems as separate sources with adapters.
+- Await Nikita for final Gwen6 dispatch and any implementation GO.

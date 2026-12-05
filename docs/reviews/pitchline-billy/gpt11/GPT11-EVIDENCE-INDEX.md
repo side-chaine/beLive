@@ -13,8 +13,8 @@ This file answers: which evidence exists, where it is, how it is identified, and
 
 | # | class | path | sha256 | source | verdict | owner-decision ref | freshness | note |
 |---:|---|---|---|---|---|---|---|---|
-| 1 | handoff-doc | `gpt11/GPT11-CURRENT-HANDOFF.md` | `133b676bf09bd003c4fa627c21377cf4a689d52cb07a8b99f64bd11a31af2fa9` | 702 | CONFIRMED | GPT11-HANDOFF-2026-12-05-2315 | CURRENT | replaceable snapshot; reconciled 23:26 |
-| 2 | journal-entry | `gpt11/GPT11-SESSION-JOURNAL.md` | `7ce050c21633870ee13b1483d77ce1a58288d4a1322d693572618ad46ac0f2da` | 702 | CONFIRMED | 22:07 / 22:18 / 22:44 OWNER statements | CURRENT | append-only; first entry |
+| 1 | handoff-doc | `gpt11/GPT11-CURRENT-HANDOFF.md` | `3106278e1f9c888aede16e77b1d22e5232b9e8cd55cc1c08c300b9706b403fde` | 702 | CONFIRMED | GPT11-GWEN6-PREP-2026-12-06-0043 | CURRENT | replaceable snapshot; last_verified_tip 77c0ad |
+| 2 | journal-entry | `gpt11/GPT11-SESSION-JOURNAL.md` | `661bd037a48107a76f95049e0c907dec99b0ea4354b0b232698cbc5d2ffad0fc` | 702 | CONFIRMED | 22:07 / 22:18 / 22:44 OWNER + CEO Gwen6 prompt | CURRENT | append-only; latest entry = Gwen6 prep refresh |
 | 3 | handoff-doc | `gpt11/GPT11-EVIDENCE-INDEX.md` | NOT RECORDED | 702 | CONFIRMED | GPT11-HANDOFF-2026-12-05-2315 | CURRENT | self-reference not stored; use external manifest if needed |
 
 ---
@@ -37,6 +37,8 @@ This file answers: which evidence exists, where it is, how it is identified, and
 | 8 | owner-decision | transcript user message 2026-12-05 22:44:31 GMT+3 | `d898a652de225da57f5d2bc518f044f36b181784cbd5e3e6b55e9805a8e6bb24` | Nikita | OWNER CONFIRMED as direction | Plaque / Gwen6 | CURRENT | final Gwen6 prompt OPEN |
 | 9 | ceo-checkpoint | 2026-12-05 23:15:11 GMT+3 CEO checkpoint quote | `0c0567f8d0934cea0f57676ac7d0b9e497a0ae59dd2ccc20785da957f28e4efd` | GPT_11 / CEO | CONFIRMED | GPT11-HANDOFF-2026-12-05-2315 | CURRENT | raw statement in journal |
 | 10 | owner-go | user selection `Да, публикуй` | NOT AVAILABLE as standalone SHA | Nikita | OWNER CONFIRMED | publish three handoff docs | CURRENT | GO recorded in session action |
+| 10a | ceo-checkpoint | CEO Gwen6 prompt, 2026-12-06 00:43 | `5ab9fb9b2336d1038c5b9daf6d38bcd3fd54751f24e2b6b6ad666b770a8637cb` | GPT_11 / CEO | ACCEPTED with 702 corrections | Gwen6 prep refresh | CURRENT | raw statement in journal |
+| 10b | ceo-report | `C:/Users/nikit/Downloads/702-GWEN6-CEO-BRIEF-WITH-FULL-PLAQUE-ATOMS.md` | `214b1ca828ef9ba21def0c3524855030e3b370c5d76662bca96d33c4cdaf9cbb` | 702 | CONFIRMED | Gwen6 brief | CURRENT | Downloads-only; transfer required for Gwen6 |
 
 ---
 
