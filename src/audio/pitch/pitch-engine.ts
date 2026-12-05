@@ -50,6 +50,24 @@ export class PitchEngine {
   private _detector: YinDetector | null = null;
   private _freqBuf: Float32Array | null = null;
 
+  /* TASK A: AudibleClock. L_s = выходная задержка тракта; 0 = неизвестно. */
+  private _outLatencySec = 0;
+
+  /** Вызывается владельцем аудио-маршрута после измерения output latency. */
+  setOutputLatency(sec: number): void {
+    this._outLatencySec = Number.isFinite(sec) && sec > 0 ? sec : 0;
+  }
+
+  /** getOutputTimestamp().contextTime − L_s; фолбэк на currentTime. */
+  private _audibleNow(): number {
+    const c = this._ctx;
+    if (!c) { return 0; }
+    const anyCtx = c as unknown as { getOutputTimestamp?: () => { contextTime?: number } };
+    const ts = typeof anyCtx.getOutputTimestamp === "function" ? anyCtx.getOutputTimestamp() : null;
+    const contextTime = ts && typeof ts.contextTime === "number" ? ts.contextTime : c.currentTime;
+    return contextTime - this._outLatencySec;
+  }
+
   get status(): PitchStatus {
     return this._status;
   }
@@ -227,7 +245,7 @@ export class PitchEngine {
       if (rmsCheck > 0.003) {
         this._onMsg({ type: 'no_pitch', rms: rmsCheck, noiseScore: noiseFromSFM });
       } else {
-        this._onMsg({ type: 'silence', rms: 0 });
+        this._onMsg({ type: 'silence', rms: rmsCheck });
       }
     }
   }
@@ -273,6 +291,7 @@ export class PitchEngine {
     this._detector = null;
     this._ctx = null;
     this._ownStream = false;
+    this._outLatencySec = 0;
     this._listeners.clear();
     this.ring.clear();
     this._status = 'idle';
@@ -324,6 +343,8 @@ export class PitchEngine {
   /* ── Message handler ── */
 
   private _onMsg(msg: WorkletMessage): void {
+    /* TASK A: штампуем КАЖДЫЙ кадр до подписчиков. */
+    msg.tAudible = this._audibleNow();
     if (msg.type === 'pitch') {
       this.ring.push({
         frequency: msg.frequency,

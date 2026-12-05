@@ -11,7 +11,6 @@ import type { StemDataEntry } from './idb.service';
 import { getTrack as getTrackFromIDB } from './idb.service';
 import { useStemStore } from '../stem/stem.store';
 import { ENGINE_MODE } from '../engine-mode';
-import { autoApplyLrcAtLoad } from './auto-lyrics.service';
 
 export interface LoadTrackOptions {
   autoplay?: boolean;
@@ -115,21 +114,6 @@ export async function loadTrack(index: number, opts: LoadTrackOptions = {}): Pro
       await ld.loadImportedBlocks(track.blocksData, lyrics, false);
     } else if (ld) {
       await ld.reloadLyrics(lyrics, track.duration, false);
-    }
-
-    // HOTFIX (2026-11-20, auto-apply-at-load): трек без своего текста/блоков
-    // («играет, но пусто») подтягивает уже подогретый prefetch'ом lrclib.
-    // Guard-ы внутри autoApplyLrcAtLoad: при track.blocksData > 0 или своем
-    // тексте путь НЕ меняется — 3b (IDB-лирика есть, blocks-events не подтянул)
-    // этим фиксом не маскируется.
-    const hasOwnText = typeof lyrics === 'string' && lyrics.trim().length > 3;
-    const hasOwnBlocks = (track.blocksData?.length ?? 0) > 0;
-    const applied = await autoApplyLrcAtLoad(
-      ld, track.title || '', track.duration,
-      hasOwnText, hasOwnBlocks, 3000,
-    );
-    if (applied && import.meta.env.DEV) {
-      console.log('[AutoLyrics] auto-applied lrclib at load for', track.title);
     }
     _mark('Step 8: Load lyrics');
 
@@ -445,12 +429,37 @@ export async function loadTrack(index: number, opts: LoadTrackOptions = {}): Pro
 
     // Step 11b: word-sync hydration
     try {
+      let cachedAlignment = track.alignmentData;
+      // Repair legacy lrclib artifacts that mapped words by index: lrclib and
+      // the chosen LRC version can split/merge lines, so old artifacts shift
+      // every later line and stop highlighting after the last lrclib line.
+      if (
+        cachedAlignment?.provider === 'lrclib-word-timed'
+        && !String(cachedAlignment.providerVersion ?? '').includes('remap2')
+        && typeof lyrics === 'string'
+        && cachedAlignment.lines?.length
+      ) {
+        const displayLines = lyrics.split(/\r?\n/);
+        const shifted = cachedAlignment.lines.length !== displayLines.length
+          || cachedAlignment.lines.some(
+            (l: any) => l.text !== displayLines[l.rawLineIndex ?? -1],
+          );
+        if (shifted) {
+          const { remapLrclibArtifact } = await import('../services/lrclib-word-alignment.service');
+          const remapped = remapLrclibArtifact(cachedAlignment, lyrics);
+          if (remapped) {
+            cachedAlignment = remapped;
+            const { updateTrackField } = await import('./idb.service');
+            await updateTrackField(track.id, { alignmentData: cachedAlignment });
+          }
+        }
+      }
       const wsInput = {
         displayLyrics: typeof lyrics === 'string' ? lyrics : '',
         hashSourceLyrics: typeof raw === 'string' ? raw : '',
         audioSource: track.vocalsData ? 'vocal-stem' as const : 'instrumental' as const,
         cachedLineMap: track.lineMap,
-        cachedAlignmentData: track.alignmentData,
+        cachedAlignmentData: cachedAlignment,
       };
       _mark('Step 11b: word-sync input ready');
       prepareWordSyncLayer(wsInput);

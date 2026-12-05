@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { UserProfile, UserState, OnboardingProgress } from '../types/user.types';
+import type { UserProfile, UserState, OnboardingProgress, VocalProfile } from '../types/user.types';
+import { defaultVocalProfile, isVocalProfileExpired } from '../types/user.types';
 
 // Генерация UUID v4
 function generateId(): string {
@@ -49,6 +50,8 @@ interface UserProfileStoreState extends UserState {
   setCatalogOnboardingComplete: (v: boolean) => void;
   setOnboardingProgress: (p: Partial<OnboardingProgress>) => void;
   setMvsepApiKey: (key: string | null) => void;
+  /** TASK A: k* и режим октавы. Пишет только явное действие, не фоновый оценщик. */
+  setVocalProfile: (p: Partial<VocalProfile>) => void;
 }
 
 const initialState = {
@@ -180,24 +183,53 @@ export const useUserProfileStore = create<UserProfileStoreState>()(
         };
       }),
 
+    setVocalProfile: (p) =>
+      set((state) => {
+        if (!state.currentUser) { return state; }
+        const prev = state.currentUser.preferences?.vocalProfile ?? defaultVocalProfile();
+        const next: VocalProfile = { ...prev, ...p };
+        return {
+          currentUser: {
+            ...state.currentUser,
+            preferences: {
+              ...state.currentUser.preferences,
+              vocalProfile: next,
+            },
+            lastSeenAt: new Date().toISOString(),
+          },
+        };
+      }),
+
     // ADDITIVE: app surface state (migrated from appStore)
     setSurface: (surface) => set({ surface }),
     setAuthChecked: (authChecked) => set({ authChecked }),
   }), {
     name: 'belive:user-profile',
-    version: 2,
+    version: 3,
     migrate: (persisted: any, version: number) => {
+      let state = persisted;
       // v1 → v2: добавить новые поля, не теряя старые
       if (version === 1) {
-        return {
-          ...persisted,
-          catalogOnboardingComplete: persisted.catalogOnboardingComplete ?? false,
-          onboardingProgress: persisted.onboardingProgress ?? {
+        state = {
+          ...state,
+          catalogOnboardingComplete: state.catalogOnboardingComplete ?? false,
+          onboardingProgress: state.onboardingProgress ?? {
             step1Done: false, step2Done: false, activeStep: 1,
           },
         };
       }
-      return persisted;
+      // v2 → v3: профиль певца. Аддитивно, старый профиль не теряется.
+      if (version < 3 && state?.currentUser) {
+        const prefs = state.currentUser.preferences ?? {};
+        state = {
+          ...state,
+          currentUser: {
+            ...state.currentUser,
+            preferences: { ...prefs, vocalProfile: prefs.vocalProfile ?? defaultVocalProfile() },
+          },
+        };
+      }
+      return state;
     },
     partialize: (state) => ({
       currentUserId: state.currentUserId,
@@ -223,6 +255,16 @@ export const useUserProfileStore = create<UserProfileStoreState>()(
         state.userAvatar = state.currentUser.emoji ?? '🎤';
         state.catalogOnboardingComplete ??= false;
         state.onboardingProgress ??= { step1Done: false, step2Done: false, activeStep: 1 };
+        const prefs = state.currentUser.preferences ?? {};
+        const vp = prefs.vocalProfile ?? defaultVocalProfile();
+        /* Протухший auto-профиль не воскрешаем: k обнуляется, режим остаётся auto. */
+        const fresh = isVocalProfileExpired(vp)
+          ? { ...vp, octShiftK: null, octShiftSessions: 0 }
+          : vp;
+        state.currentUser = {
+          ...state.currentUser,
+          preferences: { ...prefs, vocalProfile: fresh },
+        };
       }
     },
   })

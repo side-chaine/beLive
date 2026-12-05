@@ -11,6 +11,7 @@ import { CatalogPanel } from './components/CatalogPanel';
 import { Header } from './components/Header';
 import { WagonTrain } from './components/WagonTrain';
 import { RehearsalLyrics } from './components/RehearsalLyrics';
+import { TonOverlay } from './components/ton/TonOverlay';
 import { KaraokeLyricsBoard } from './components/KaraokeLyricsBoard';
 import { LiveSubtitle } from './components/LiveSubtitle';
 import { CameraPreview } from './components/CameraPreview';
@@ -18,6 +19,8 @@ import { LiveControls } from './components/LiveControls';
 import { ControlDeck } from './components/ControlDeck';
 import { BillyDock } from './components/BillyDock/BillyDock';
 import { AiCoachPanel } from './features/ai-coach';
+import { Sandbox702Layer } from './sandbox702/Sandbox702Layer';
+import { PitchVizBridge } from './sandbox702/PitchVizBridge';
 // TC-PITCH-04: Removed PianoOverlay import (now PitchTab in dock)
 
 // retired: textStyle.bridge → text-style-events (main.tsx)
@@ -56,6 +59,7 @@ import { authService } from './services/auth.service';
 import { WelcomePage } from './components/welcome/WelcomePage';
 import { LoadingSplash } from './components/welcome/LoadingSplash';
 import { SplashSimple } from './components/welcome/SplashSimple';
+import { StartCarousel } from './components/start/StartCarousel';
 import { UserRoom } from './components/profile/UserRoom';
 import { useUIStore } from './stores/ui.store';
 import { useUserProfileStore } from './stores/user-profile.store';
@@ -262,10 +266,15 @@ export default function App() {
           <BlockScenesModal />
           {mode === 'rehearsal' && !syncOpen && !showActive && !featureActive && (
             <>
+              {/* C61: витрина возможностей на пустой сцене (место бывшей
+                  надписи Welcome). Сама скрывается, когда загружен трек. */}
+              <StartCarousel enabled={splashGone} />
               <div data-wagon-train-wrapper>
                 <WagonTrain />
               </div>
               <RehearsalLyrics />
+              {/* Питч-анализатор монтируется внутри слоя 902 (Sandbox702Layer) —
+                  он открывается кнопкой AI Coach. Отдельного монтажа здесь нет. */}
             </>
           )}
           {syncOpen && !showActive && !featureActive && <SyncLyrics />}
@@ -284,6 +293,12 @@ export default function App() {
           {isPresenting && <PresenterDock />}
           {!showActive && !featureActive && <BillyDock />}
           <AiCoachPanel />
+          <TonOverlay />
+          {/* 902 · песок: левая колонка телеметрии + правая колонка Билли в одном каркасе.
+              Без ?s702=1 слой не рендерится и не публикует CSS-переменные. */}
+          {/* P0 · headless-бридж кадров питча → pitchViz.store (полотно). Только под ?s702=1. */}
+          {typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('s702') && <PitchVizBridge />}
+          <Sandbox702Layer active={splashGone && surface === 'app' && mode === 'rehearsal' && !syncOpen && !showActive && !featureActive} />
           {!showActive && !featureActive && <TriggerDebugOverlay />}
           {!showActive && !featureActive && <PlaybackPerfOverlay />}
           <AudioCrashModal visible={!isHealthy} />

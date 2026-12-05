@@ -3,6 +3,9 @@ import { ModeButtons } from './ModeButtons';
 import { QuickActions } from './QuickActions';
 import { useModeStore } from '../stores/mode.store';
 import { useUIStore } from '../stores/ui.store';
+import { useTrackStore } from '../stores/track.store';
+import { useBlocksStore } from '../stores/blocks.store';
+import { useLyricsStore } from '../stores/lyrics.store';
 import { CurrentTrackBadge } from './CurrentTrackBadge';
 import { AiCoachHeaderButton } from '../features/ai-coach';
 
@@ -25,6 +28,16 @@ export function Header() {
   // The orange logo + orange header rule used to announce "Rehearsal" before
   // the user had chosen anything. Keep them matte until a real click happens.
   const color = modeChosen ? (MODE_COLORS[mode] || '#fff') : QUIET_ACCENT;
+
+  /** Логотип — кнопка возврата в Холл: убираем загруженный трек и сцену. */
+  const openHall = () => {
+    useModeStore.getState().setMode('rehearsal');
+    useTrackStore.getState().setCurrentTrack(null);
+    useBlocksStore.getState().clearBlocks();
+    useLyricsStore.getState().setLines([]);
+    useUIStore.getState().setCatalogOpen(false);
+    window.dispatchEvent(new CustomEvent('belive:open-hall'));
+  };
 
   useEffect(() => {
     const el = ref.current;
@@ -72,7 +85,23 @@ export function Header() {
           gap: 10,
         }}
       >
-        <div style={{ color, fontWeight: 700 }}>beLive</div>
+        <button
+          type="button"
+          onClick={openHall}
+          aria-label="Открыть Холл"
+          title="Холл"
+          style={{
+            padding: 0,
+            border: 0,
+            background: 'none',
+            color,
+            font: 'inherit',
+            fontWeight: 700 as const,
+            cursor: 'pointer',
+          }}
+        >
+          beLive
+        </button>
         <CurrentTrackBadge />
       </div>
 

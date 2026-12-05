@@ -1,0 +1,317 @@
+/**
+ * lrclib word-timed alignment service.
+ *
+ * Extends the existing LRC-only integration: lrclib now returns `lyricsfile`,
+ * a YAML block with per-line and per-word `start_ms`. This service converts it
+ * into the app's AlignmentResult so a freshly uploaded track gets word-level
+ * highlighting without running MMS.
+ *
+ * Install to: src/services/lrclib-word-alignment.service.ts
+ */
+import { computeLyricsHash } from '../sync/word-sync/hash';
+import type { AlignmentResult, AudioSource, LineTiming, WordTiming } from '../sync/word-sync/types';
+
+export interface LrclibWordAlignmentOptions {
+  artist: string;
+  title: string;
+  duration?: number;
+  /** Exact text the loader hashes: track.lyricsOriginalContent || track.lyrics. */
+  hashSourceLyrics?: string;
+  /** Lyrics text used for the cache key when hashSourceLyrics is absent. */
+  lyrics?: string;
+  /** Must match the loader's vocalsData-derived audio source. */
+  audioSource?: AudioSource;
+  /** Clean display lines; enables text-based remapping of lrclib lines to the UI. */
+  displayLyrics?: string;
+  /** Constant shift applied to every timestamp. Positive = lrclib runs late. */
+  offsetSec?: number;
+  timeoutMs?: number;
+}
+
+type ParsedLine = {
+  text: string;
+  start: number;
+  end: number;
+  words: Array<{ text: string; start: number; end?: number }>;
+};
+
+/** Minimal parser for the `lyricsfile` YAML subset returned by lrclib. No dependency. */
+export function parseLyricsfile(yamlText: string): ParsedLine[] {
+  const lines: ParsedLine[] = [];
+  let line: ParsedLine | null = null;
+  let word: ParsedLine['words'][number] | null = null;
+
+  for (const raw of yamlText.split(/\r?\n/)) {
+    if (/^- text:/.test(raw)) {
+      line = {
+        text: raw.slice(raw.indexOf(':') + 1).trim().replace(/^['"]|['"]$/g, ''),
+        start: 0,
+        end: 0,
+        words: [],
+      };
+      lines.push(line);
+      word = null;
+      continue;
+    }
+    if (!line) continue;
+    if (/^\s+- text:/.test(raw)) {
+      word = {
+        text: raw.slice(raw.indexOf(':') + 1).trim().replace(/^['"]|['"]$/g, ''),
+        start: 0,
+      };
+      line.words.push(word);
+      continue;
+    }
+    const m = raw.match(/^\s+(start_ms|end_ms):\s*(\d+)/);
+    if (!m) continue;
+    const target: any = word ?? line;
+    target[m[1] === 'start_ms' ? 'start' : 'end'] = Number(m[2]) / 1000;
+  }
+
+  for (const l of lines) {
+    l.words.forEach((w, i) => {
+      if (w.end === undefined) {
+        w.end = l.words[i + 1]?.start ?? l.end;
+      }
+    });
+  }
+  return lines.filter((l) => l.words.length > 0 && Number.isFinite(l.start));
+}
+
+function textTokens(text: string): string[] {
+  return text
+    .toLowerCase()
+    .replace(/[’`]/g, "'")
+    .replace(/[^a-z0-9'\s]/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
+function lineSimilarity(a: string, b: string): number {
+  const ta = textTokens(a);
+  const tb = textTokens(b);
+  if (!ta.length || !tb.length) return 0;
+  const counts = new Map<string, number>();
+  ta.forEach((t) => counts.set(t, (counts.get(t) ?? 0) + 1));
+  let common = 0;
+  tb.forEach((t) => {
+    const left = counts.get(t) ?? 0;
+    if (left > 0) { common += 1; counts.set(t, left - 1); }
+  });
+  const overlap = common / Math.max(ta.length, tb.length);
+  const containment = (common / Math.min(ta.length, tb.length)) * 0.7;
+  return Math.max(overlap, containment);
+}
+
+/**
+ * Map lrclib lines onto the lines the UI actually renders.
+ * lrclib and the selected LRC version often split/merge lines differently
+ * (Papercut: 57 lrclib lines vs 61 display lines). Index-based mapping shifts
+ * every later line and leaves the tail unhighlighted, so align by text instead.
+ * Words are re-tokenised from the display line and inherit the closest lrclib
+ * timings, so the renderer never replaces visible text with a different version.
+ */
+export function buildAlignedLines(
+  parsed: ParsedLine[],
+  displayLyrics: string,
+  shift: (t: number) => number,
+): LineTiming[] {
+  const display = displayLyrics.split(/\r?\n/);
+  const n = display.length;
+  const m = parsed.length;
+  if (!n || !m) return [];
+
+  const GAP = -0.35;
+  const REUSE = 0.12;
+  const dp: number[][] = Array.from({ length: n + 1 }, () => new Array<number>(m + 1).fill(0));
+  for (let i = 1; i <= n; i += 1) dp[i][0] = i * GAP;
+  for (let j = 1; j <= m; j += 1) dp[0][j] = j * GAP;
+
+  const score = (i: number, j: number) => {
+    const sim = lineSimilarity(display[i - 1], parsed[j - 1].text);
+    return sim >= 0.34 ? sim : -0.8;
+  };
+  for (let i = 1; i <= n; i += 1) {
+    for (let j = 1; j <= m; j += 1) {
+      const s = score(i, j);
+      dp[i][j] = Math.max(
+        dp[i - 1][j - 1] + s,
+        dp[i - 1][j] + s - REUSE,
+        dp[i - 1][j] + GAP,
+        dp[i][j - 1] + GAP,
+      );
+    }
+  }
+
+  const pairs: Array<[number, number]> = [];
+  let i = n;
+  let j = m;
+  while (i > 0 && j > 0) {
+    const s = score(i, j);
+    if (Math.abs(dp[i][j] - (dp[i - 1][j - 1] + s)) < 1e-9) {
+      pairs.push([i - 1, j - 1]);
+      i -= 1; j -= 1;
+    } else if (Math.abs(dp[i][j] - (dp[i - 1][j] + s - REUSE)) < 1e-9) {
+      pairs.push([i - 1, j - 1]);
+      i -= 1;
+    } else if (Math.abs(dp[i][j] - (dp[i - 1][j] + GAP)) < 1e-9) {
+      i -= 1;
+    } else {
+      j -= 1;
+    }
+  }
+  pairs.reverse();
+
+  const groups = new Map<number, number[]>();
+  pairs.forEach(([di, lj]) => {
+    const group = groups.get(lj) ?? [];
+    group.push(di);
+    groups.set(lj, group);
+  });
+
+  const lines: LineTiming[] = [];
+  groups.forEach((displayIndices, lj) => {
+    const source = parsed[lj];
+    const ordered = [...displayIndices].sort((a, b) => a - b);
+    const totalTokens = ordered.reduce((sum, di) => sum + Math.max(1, textTokens(display[di]).length), 0);
+    let cursor = 0;
+    ordered.forEach((di, k) => {
+      const tokens = display[di].split(/\s+/).filter(Boolean);
+      const share = Math.max(1, textTokens(display[di]).length);
+      const take = k === ordered.length - 1
+        ? source.words.length - cursor
+        : Math.max(1, Math.round(source.words.length * share / totalTokens));
+      const slice = source.words.slice(cursor, cursor + Math.max(0, take));
+      cursor += Math.max(0, take);
+      if (!tokens.length || !slice.length) return;
+
+      const words = tokens.map<WordTiming>((text, wi) => {
+        const timing = slice[Math.min(slice.length - 1, Math.floor(wi * slice.length / tokens.length))];
+        return {
+          id: `lrclib-${di}-${wi}`,
+          text,
+          start: shift(timing.start),
+          end: shift(timing.end ?? timing.start),
+          confidence: 1,
+          rawLineIndex: di,
+          contentLineIndex: di,
+          wordIndex: wi,
+        };
+      });
+      lines.push({
+        rawLineIndex: di,
+        contentLineIndex: di,
+        text: display[di],
+        start: words[0].start,
+        end: words[words.length - 1].end,
+        confidence: 1,
+        words,
+      });
+    });
+  });
+  return lines.sort((a, b) => a.rawLineIndex - b.rawLineIndex);
+}
+
+/** Repair an old index-mapped lrclib artifact using its own stored timings. No network needed. */
+export function remapLrclibArtifact(
+  alignment: AlignmentResult,
+  displayLyrics: string,
+): AlignmentResult | null {
+  const parsed = (alignment.lines ?? []).map((l) => ({
+    text: String(l.text ?? ''),
+    start: typeof l.start === 'number' ? l.start : 0,
+    end: typeof l.end === 'number' ? l.end : 0,
+    words: (l.words ?? []).map((w) => ({
+      text: String(w.text ?? ''),
+      start: Number(w.start ?? 0),
+      end: Number(w.end ?? w.start ?? 0),
+    })),
+  }));
+  if (!parsed.length) return null;
+  const lines = buildAlignedLines(parsed, displayLyrics, (t) => t);
+  if (!lines.length) return null;
+  return {
+    ...alignment,
+    lines,
+    providerVersion: `${alignment.providerVersion ?? 'lrclib'}+remap2`,
+  };
+}
+
+/**
+ * Fetch word timings and build an alignment artifact.
+ * Returns null on any failure — upload must never break because lrclib is down.
+ */
+export async function fetchLrclibWordAlignment(
+  opts: LrclibWordAlignmentOptions,
+): Promise<AlignmentResult | null> {
+  if (!opts.artist || !opts.title) return null;
+
+  const params = new URLSearchParams({
+    artist_name: opts.artist,
+    track_name: opts.title,
+    ...(opts.duration ? { duration: String(Math.round(opts.duration)) } : {}),
+  });
+
+  try {
+    const res = await fetch(`https://lrclib.net/api/get?${params.toString()}`, {
+      signal: AbortSignal.timeout(opts.timeoutMs ?? 15000),
+    });
+    if (!res.ok) return null;
+    const data: any = await res.json();
+    if (!data?.hasWordSync || typeof data.lyricsfile !== 'string') return null;
+
+    const parsed = parseLyricsfile(data.lyricsfile);
+    if (!parsed.length) return null;
+
+    const envOffset = Number((import.meta as any).env?.VITE_LRCLIB_OFFSET_SEC);
+    const offset = opts.offsetSec ?? (Number.isFinite(envOffset) ? envOffset : 0);
+    const hashSource = opts.hashSourceLyrics || opts.lyrics || data.plainLyrics
+      || parsed.map((l) => l.text).join('\n');
+    const shift = (t: number) => Math.max(0, Number((t - offset).toFixed(3)));
+
+    const lines: LineTiming[] = opts.displayLyrics
+      ? buildAlignedLines(parsed, opts.displayLyrics, shift)
+      : parsed.map((l, i) => ({
+        rawLineIndex: i,
+        contentLineIndex: i,
+        text: l.text,
+        start: shift(l.start),
+        end: shift(l.end || l.words[l.words.length - 1]?.end || l.start),
+        confidence: 1,
+        words: l.words.map<WordTiming>((w, j) => ({
+          id: `lrclib-${i}-${j}`,
+          text: w.text,
+          start: shift(w.start),
+          end: shift(w.end ?? w.start),
+          confidence: 1,
+          rawLineIndex: i,
+          contentLineIndex: i,
+          wordIndex: j,
+        })),
+      }));
+
+    if ((import.meta as any).env?.DEV) {
+      const wordCount = lines.reduce((n, l) => n + l.words.length, 0);
+      console.log(
+        `[LrclibWordSync] id=${data.id ?? '?'} artist=${opts.artist} title=${opts.title} `
+        + `hashSource=${hashSource.length} lines=${lines.length} words=${wordCount} `
+        + `audioSource=${opts.audioSource ?? 'vocal-stem'}`,
+      );
+    }
+
+    return {
+      source: 'lrclib',
+      version: 1,
+      language: data.language || 'en',
+      lyricsHash: computeLyricsHash(hashSource),
+      audioSource: opts.audioSource ?? 'vocal-stem',
+      provider: 'lrclib-word-timed',
+      providerVersion: `lrclib-id:${data.id ?? 'unknown'}`,
+      mode: 'word-timed',
+      lines,
+    };
+  } catch (err) {
+    console.warn('[LrclibWordSync] fetch failed:', (err as Error)?.message);
+    return null;
+  }
+}

@@ -6,8 +6,8 @@
 .bl-hint-layer {
   --bl-hint-ink:   rgba(255, 255, 255, 0.52);
   --bl-hint-dust:  rgba(255, 255, 255, 0.13);
-  --bl-hint-text:  rgba(255, 255, 255, 0.80);
-  --bl-hint-muted: rgba(255, 255, 255, 0.34);
+  --bl-hint-text:  rgba(255, 255, 255, 0.95);
+  --bl-hint-muted: rgba(255, 255, 255, 0.55);
 
   position: fixed;
   inset: 0;
@@ -20,8 +20,14 @@
   .bl-hint-layer {
     --bl-hint-ink:   rgba(24, 26, 34, 0.48);
     --bl-hint-dust:  rgba(24, 26, 34, 0.12);
-    --bl-hint-text:  rgba(24, 26, 34, 0.82);
-    --bl-hint-muted: rgba(24, 26, 34, 0.42);
+    --bl-hint-text:  rgba(24, 26, 34, 0.96);
+    --bl-hint-muted: rgba(24, 26, 34, 0.62);
+  }
+  .bl-hint::before {
+    background: radial-gradient(ellipse at 68% 36%,
+      rgba(255, 255, 255, 0.86) 0%,
+      rgba(255, 255, 255, 0.62) 46%,
+      rgba(255, 255, 255, 0) 75%);
   }
 }
 
@@ -69,6 +75,22 @@
   user-select: none;
   -webkit-user-select: none;
   caret-color: transparent;
+}
+
+/* Мягкое затемнение видео только в зоне подсказки — текст не сливается
+   со светлыми участками кадра, но остального изображения не касается. */
+.bl-hint::before {
+  content: '';
+  position: absolute;
+  inset: -24px -34px -20px -52px;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 40% 46% 50% 44%;
+  background: radial-gradient(ellipse at 68% 36%,
+    rgba(0, 0, 0, 0.66) 0%,
+    rgba(0, 0, 0, 0.38) 46%,
+    rgba(0, 0, 0, 0) 75%);
+  filter: blur(7px);
 }
 
 .bl-hint__text { position: relative; padding: 4px 8px 0; }

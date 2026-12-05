@@ -409,3 +409,55 @@
     animation: none;
   }
 }
+
+/* Пич_Визуал · когда открыт слой питча (?s702=1): правая колонка = половина страницы,
+   чат занимает её НИЖНЮЮ половину, полотно питча — верхнюю. Ширину задаёт 902
+   через --s702-col-right, чтобы карточки стояли ровно одна под другой.
+   Без слоя чат остаётся как был — на всю высоту. */
+:global(html[data-s702='on']) .panel {
+  /* НИЖНЯЯ часть прямоугольника плашки: 54 % его высоты, ровно под питчем.
+     Одна арифметика с RehearsalRail.module.css. */
+  --col-h: calc(var(--pviz-col-bot, calc(100vh - 76px)) - var(--pviz-col-top, 130px));
+  top: calc(var(--pviz-col-top, 130px) + var(--col-h) * 0.46);
+  height: calc(var(--col-h) * 0.54);
+  bottom: auto;
+  right: 0;
+  width: var(--s702-col-right, clamp(360px, 34vw, 420px));
+}
+
+/* Пич_Визуал · чат живёт в НИЖНЕЙ половине правой колонки, высоты мало.
+   Ужимаем только «пустое состояние» приветствия и только при включённом слое
+   питча (?s702=1). Без слоя панель выглядит как раньше.
+   Классы — по хэш-суффиксу: имена `_emptyBadge_1oa7c_263` меняются от сборки,
+   поэтому цепляемся за префикс. */
+:global(html[data-s702='on']) .empty {
+  gap: 6px;
+  padding: 8px 12px 4px;
+}
+:global(html[data-s702='on']) [class*='_emptyBadge_'] {
+  display: none;                     /* звезда-эмблема: 39 px впустую */
+}
+:global(html[data-s702='on']) [class*='_emptyTitle_'] {
+  font-size: 13px;
+  margin: 0;
+  line-height: 1.2;
+}
+:global(html[data-s702='on']) [class*='_emptyText_'] {
+  /* в половине высоты подпись не помещается вместе с подсказками — убираем её,
+     текст приветствия не несёт рабочей информации */
+  display: none;
+}
+:global(html[data-s702='on']) [class*='_suggestions_'] {
+  gap: 6px;
+  margin-top: 2px;
+}
+:global(html[data-s702='on']) [class*='_suggestion_'] {
+  height: 24px;
+  padding: 0 10px;
+  font-size: 11.5px;
+  line-height: 24px;
+}
+
+/* Пич_Визуал: правый отступ у поля ввода отменил — он скрывал кнопку отправки.
+   Спрайт Билли (BillyDock) стоит на Доке в правом нижнем углу и частично лежит
+   на краю поля; это зона BillyDock, чинится там, не здесь. */

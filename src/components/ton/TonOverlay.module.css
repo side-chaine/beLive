@@ -1,0 +1,46 @@
+/* Стенд проверки: играем слева, полотно Пич справа должно остаться видимым —
+   поэтому не полноэкранная шторка, а панель над ЛЕВОЙ половиной. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+.panel {
+  position: absolute;
+  left: 12px;
+  top: 56px;
+  width: calc(50vw - 24px);
+  height: min(760px, calc(100vh - 132px));
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #07080c;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+}
+.bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(90deg, rgba(255, 140, 0, 0.1), rgba(192, 132, 252, 0.08));
+}
+.title { font-size: 13px; font-weight: 700; }
+.hint { margin-left: auto; font-size: 11px; color: rgba(255, 255, 255, 0.45); }
+.close {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  cursor: pointer;
+  font-size: 13px;
+}
+.close:hover { background: rgba(255, 77, 141, 0.2); border-color: rgba(255, 77, 141, 0.5); }
+.frame { flex: 1 1 auto; width: 100%; border: 0; background: #07080c; }

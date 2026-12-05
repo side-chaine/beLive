@@ -39,10 +39,10 @@ export type SeparatorTiming = {
 };
 
 export type AudioSource = 'vocal-stem' | 'mix' | 'instrumental';
-export type AlignmentMode = 'full' | 'anchored' | 'repair-window';
+export type AlignmentMode = 'full' | 'anchored' | 'repair-window' | 'word-timed';
 
 export type AlignmentResult = {
-  source: 'ai-aligner';
+  source: 'ai-aligner' | 'lrclib';
   version: 1;
   trackId?: number | string;
   language?: string;

@@ -97,10 +97,10 @@ function stripStemSuffix(name: string): string {
   const STEM = '(?:other|vocals?|vox|backing[\\s_-]?vocals?|bgvoc|bvoc|bv|drums?|drm|bass|keys?|piano|synth|guitars?|gtr|guit|instrumental|instrum|acap+ella|lead[\\s_-]?vocal)';
   const stripped = original
     // drop trailing mvsep tags: "[mvsep.com]", "(mvsep.com)", "[mvsep]"
-    .replace(/\s*[([]\s*mvsep(?:\.com)?\s*[)\]]\s*$/i, '')
+    .replace(/\s*[\[(]\s*mvsep(?:\.com)?\s*[\])]\s*$/i, '')
     .trim()
     // "…_other" / "…-bass" / "…–vocals"
-    .replace(new RegExp(`[\\s]*[-_\u2013\u2014][\\s]*${STEM}\\s*$`, 'i'), '')
+    .replace(new RegExp(`[\\s]*[_\-\u2013\u2014][\\s]*${STEM}\\s*$`, 'i'), '')
     // "… (vocals)" / "…[drums]"
     .replace(new RegExp(`[\\s]*[\\[(]\\s*${STEM}\\s*[\\])]\\s*$`, 'i'), '')
     .trim();
@@ -449,6 +449,33 @@ export async function saveTrack(): Promise<void> {
   }
 
   const session = detachUploadSession();
+
+  // ── lrclib word sync: auto-attach word timings for a newly uploaded track ──
+  // Only when the upload already carries lyrics: hash the same raw source the
+  // loader uses (lyricsOriginalContent || lyrics), else the verdict is stale.
+  if (!session.alignmentArtifact && session.instrumental && session.parsedLyricsContent) {
+    try {
+      const rawTitle = session.overrideTitle?.trim()
+        || getFileNameWithoutExtension(session.instrumental.name);
+      const { parseTitleToArtistTrack } = await import('./auto-lyrics.service');
+      const { fetchLrclibWordAlignment } = await import('./lrclib-word-alignment.service');
+      const { artist, track } = parseTitleToArtistTrack(rawTitle);
+      if (artist && track) {
+        const artifact = await fetchLrclibWordAlignment({
+          artist,
+          title: track,
+          hashSourceLyrics: session.lyricsOriginalContent || session.parsedLyricsContent,
+          audioSource: session.vocal ? 'vocal-stem' : 'instrumental',
+        });
+        if (artifact) {
+          session.alignmentArtifact = { name: 'alignment.json', data: artifact };
+          session.lyricsHash = artifact.lyricsHash;
+        }
+      }
+    } catch (err) {
+      console.warn('[Upload] lrclib word alignment skipped:', (err as Error)?.message);
+    }
+  }
 
   // cancelUpload before branch split — exact legacy order
 

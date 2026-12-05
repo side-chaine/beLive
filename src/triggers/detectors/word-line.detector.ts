@@ -60,7 +60,10 @@ export class WordLineDetector implements TriggerDetector {
     // Trigger word FX should follow fill-truth, not cue-truth,
     // otherwise progress and activation diverge.
     if (lineIndex >= 0 && ws.status === 'ready' && ws.hasUsableWordSyncForLine(lineIndex)) {
-      const activeWord = ws.getFillWordForLine(lineIndex, time);
+      // Markers are VOC-shifted, lrclib words are not — normalise the query
+      // time to the same base before selecting a word.
+      const t = time - ws.getLineTimeOffset(lineIndex);
+      const activeWord = ws.getFillWordForLine(lineIndex, t);
 
       if (activeWord) {
         const wordId = activeWord.id;
@@ -95,7 +98,7 @@ export class WordLineDetector implements TriggerDetector {
 
         const wordDuration = activeWord.end - activeWord.start;
         const rawProgress = wordDuration > 0
-          ? Math.max(0, Math.min(1, (time - activeWord.start) / wordDuration))
+          ? Math.max(0, Math.min(1, (t - activeWord.start) / wordDuration))
           : 0;
 
         events.push({
