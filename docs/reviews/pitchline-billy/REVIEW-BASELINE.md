@@ -9,7 +9,8 @@
 | Исходный локальный HEAD | `f8f33c357d8055f52797c6b3b4123863d9594c33` (`pitch-a8-sandbox`) |
 | Базовый `origin/main` (переснят HTTPS) | `a1072dc02cb6fe7c4099103a42981b974a8305aa` |
 | Merge-base исходных веток | `ec48ea1ac9281e2ee7042d4dfaf116cce99b3b2e` |
-| Snapshot commit | см. сообщение публикации и `git rev-parse HEAD` ветки |
+| Snapshot commit | `49b51464626dfc076ee69f3bd5ae0e969c1460b8` (ревью-база для GPT_11 и Gwen5) |
+| Docs-only follow-up commit | добавляет точный SHA snapshot в этот документ; исходники не меняет |
 | Способ изоляции | локальный `git clone --no-hardlinks` из исходного репо, новая ветка от точного SHA `a1072dc…` |
 | Оригинальное грязное дерево | не изменено: 431 строка, SHA `1c42fbad66c7fc15ca821e4b510400c1a7fd3fc00c57376f0ead4c204d7b3bfd` |
 ## 3. Dependency map · PitchLine
