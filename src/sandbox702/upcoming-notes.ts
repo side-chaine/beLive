@@ -305,7 +305,9 @@ export function detectFrameMidi(
        * один: тот же критерий, что у спуска, и та же арифметика CMND, без новых зондов.
        * Канарейки после фикса: скрим 740 → 66 (спуск), чистая C4 → 60 (стоит),
        * missing fundamental 196 → 55 (стоит, ложного спуска нет). */
-      const best = descentByPeriodGain(cmnd, picked.tau, sampleRate, [2, 3, 5, 7])
+      // P0: спуск ограничен [2,3] — ÷5/÷7 арифметически невозможны.
+      // Гармоническое подтверждение кандидата проектируется отдельно (001).
+      const best = descentByPeriodGain(cmnd, picked.tau, sampleRate, [2, 3])
       if (best) {
         const h = Math.round(picked.tau * best.k)
         if (h > tauMin + 1 && h < tauMax) {
