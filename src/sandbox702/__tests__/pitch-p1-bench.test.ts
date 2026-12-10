@@ -19,7 +19,7 @@ type Row = {
   depth: number; amb: number; octFlag?: 0 | 1 | 2; octProven?: boolean
 }
 
-type LayerOpts = { octaveEvidence?: boolean; subharmonicLift?: boolean; octMode?: AnalyzeOptions['octMode'] }
+type LayerOpts = { octaveEvidence?: boolean; subharmonicLift?: boolean; octMode?: AnalyzeOptions['octMode']; preferHarmonicOctave?: boolean }
 
 const harm = (f0: number, amps: number[]): Array<[number, number]> => amps.map((a, i) => [f0 * (i + 1), a])
 
@@ -69,7 +69,7 @@ type LayerStats = { lifted: number; abstained: number; reasons: Record<string, n
 function runPipeline(pcm: Float32Array, opts: LayerOpts): { rows: Row[]; ev: LayerStats; lift: LayerStats } {
   const base: Row[] = []
   for (let off = 0; off + FRAME <= pcm.length; off += HOP) {
-    const r = detectFrameMidi(pcm.subarray(off, off + FRAME), SR, { octMode: opts.octMode })
+    const r = detectFrameMidi(pcm.subarray(off, off + FRAME), SR, { octMode: opts.octMode, preferHarmonicOctave: opts.preferHarmonicOctave })
     base.push({
       timeSec: (off + FRAME / 2) / SR, midi: r.midi, midiF: r.midiF, rms: r.rms,
       depth: r.depth, amb: r.amb, octFlag: r.octFlag, ...(r.octProven ? { octProven: true } : {}),
@@ -377,4 +377,19 @@ describe('P1 bench · synthetic', () => {
     expect(cand.filter((x) => x.reason === 'no-octave-support').length).toBe(rep010.evReasons?.['no-octave-support'] ?? 0)
     expect(shifts.length).toBe((report['f-100'] as { changed: number }).changed)
   }, 60000)
+
+  it('T12 HARM A/B на стимулах', () => {
+    const out: Record<string, unknown> = {}
+    for (const c of CASES.filter((x) => x.cls !== 'D')) {
+      const base = runPipeline(c.pcm, { octMode: 'off', preferHarmonicOctave: false }).rows
+      const alt = runPipeline(c.pcm, { octMode: 'off', preferHarmonicOctave: true }).rows
+      const vb = verdict(base, base, c.truthAt)
+      const va = verdict(base, alt, c.truthAt)
+      out[c.id] = { base: vb, alt: va }
+      // кандидат не имеет права ухудшить ни один кейс
+      expect(va.wrong, c.id).toBeLessThanOrEqual(vb.wrong)
+    }
+    // eslint-disable-next-line no-console
+    console.log('HARM ' + JSON.stringify(out))
+  })
 })

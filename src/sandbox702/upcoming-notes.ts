@@ -66,6 +66,8 @@ export interface AnalyzeOptions {
    *  - `both`     — оценить τ/2, τ, 2τ и выбрать лучший по правилу «период, а не обертон».
    */
   octMode?: 'off' | 'shorten' | 'lengthen' | 'both' | 'fundamental';
+  /** A/B-кандидат: предпочесть 2τ, если у кандидата есть 2-я и 3-я гармоники. */
+  preferHarmonicOctave?: boolean;
   /**
    * 01.12 · root predicate for the lengthen branch. `legacy` (default) is
    * byte-for-byte the old rectangular-window residue test; `both` is the
@@ -235,6 +237,13 @@ export function detectFrameMidi(
     if (cmnd[t] <= cmnd[t - 1] && cmnd[t] <= cmnd[t + 1]) {
       if (cmnd[t] <= depthMin + tolerance && cmnd[t] < maxDepth) {picked = { tau: t, depth: cmnd[t] }; break;}
     }
+  }
+  // A/B-кандидат: если ТЕКУЩАЯ высота выглядит гармоникой (сильна 1.5f, слаба f/2),
+  // а на 2τ глубина не хуже допуска — берём 2τ как истинный период. Тот же
+  // критерий, что в ветке lengthen (:341), но применённый в свою сторону.
+  if ((opts.preferHarmonicOctave ?? true) && picked && picked.tau * 2 < tauMax && cmnd[picked.tau * 2] <= depthMin + tolerance) {
+    const fa = fundamentalAbsent(frame, sampleRate, sampleRate / picked.tau, 'both');
+    if (fa.absent) {picked = { tau: picked.tau * 2, depth: cmnd[picked.tau * 2] };}
   }
   // исследовательское: второй по глубине локальный минимум, отстоящий от пика
   let secondDepth = 1;

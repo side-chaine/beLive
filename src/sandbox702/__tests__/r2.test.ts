@@ -143,6 +143,8 @@ describe('r2 harness', () => {
     // eslint-disable-next-line no-console
     console.log('R2B ' + JSON.stringify(t.counts) + ' covMin=' + t.coverageMin.toFixed(3) + ' covMean=' + t.coverageMean.toFixed(3))
     expect(dump.n).toBe(265)
+    // Замер MP-38: при preferHarmonicOctave=true счётчики не изменились
+    // (R2B-NEW = 243/18/88/25, coverage 0.850) — ассерт остаётся прежним.
     expect(t.counts).toEqual({ match: 243, octave: 18, other: 88, absent: 25 })
   })
 })
