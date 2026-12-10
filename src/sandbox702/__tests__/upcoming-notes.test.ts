@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
-  analyzePcm, analyzePcmChunked, analyzeAudioRange, framesToNotes, midiToName, detectFrameMidi, markOctaveAmbiguity,
+  analyzePcm, analyzePcmChunked, analyzeAudioRange, framesToNotes, midiToName, detectFrameMidi,
+  markOctaveAmbiguity, stabilizeFrames,
 } from '../upcoming-notes';
 
 describe('upcoming-notes · Ф1.3', () => {
@@ -142,5 +143,78 @@ describe('markOctaveAmbiguity · спорную ноту помечаем, а н
   it('длинная нота октавой выше (регион) — не спайк', () => {
     const out = markOctaveAmbiguity([n(68, 1.0, 1.2), n(80, 1.25, 2.6), n(68, 2.65, 3.0)]);
     expect(out.every(x => !x.weak)).toBe(true);
+  });
+});
+
+describe('stabilizeFrames · experimental octave dip lift', () => {
+  const f = (midi: number | null, midiF?: number) => ({
+    timeSec: 0, midi, midiF: midiF ?? midi, depth: 0.1, amb: 0,
+  });
+  const run = (midi: number, n: number) => Array.from({ length: n }, () => f(midi));
+
+  it('off by default: two-octave dip stays untouched', () => {
+    const rows = [...run(79, 6), ...run(67, 2), ...run(55, 6), ...run(79, 6)];
+    const out = stabilizeFrames(rows);
+    expect(out.slice(8, 14).map(r => r.midi)).toEqual([55, 55, 55, 55, 55, 55]);
+  });
+
+  it('on: cascade 67 -> 55 -> 79 lifts the dip to 67', () => {
+    const rows = [...run(79, 6), ...run(67, 2), ...run(55, 6), ...run(79, 6)];
+    const out = stabilizeFrames(rows, { octaveDipLift: true });
+    expect(out.slice(8, 14).map(r => r.midi)).toEqual([67, 67, 67, 67, 67, 67]);
+  });
+
+  it('on: equal neighbours lift two octaves to the neighbour pitch', () => {
+    const rows = [...run(79, 6), ...run(55, 6), ...run(79, 6)];
+    const out = stabilizeFrames(rows, { octaveDipLift: true });
+    expect(out.slice(6, 12).map(r => r.midi)).toEqual([79, 79, 79, 79, 79, 79]);
+  });
+
+  it('on: a real one-octave move is not lifted', () => {
+    const rows = [...run(79, 6), ...run(67, 6), ...run(79, 6)];
+    const out = stabilizeFrames(rows, { octaveDipLift: true });
+    expect(out.slice(6, 12).map(r => r.midi)).toEqual([67, 67, 67, 67, 67, 67]);
+  });
+});
+
+/* ── octMode='fundamental' · фикс направления (Гвен_исс_2, раунд 4) ───────────
+ * Режим назывался «фундаментальный», а искал гармоники: деление лага на pDiv даёт
+ * КОРОЧЕ лаг, то есть ВЫШЕ частоту. Субкратная частота f/k — это ДЛИННЕЕ лаг k·τ.
+ * Одного умножения мало: у периодического сигнала периодом является любое кратное,
+ * и каскад уезжал на две октавы (замер: чистая C4 261.63 → midi 36).
+ * Поэтому шаг только при строгом выигрыше периода и только один.
+ */
+describe('octMode=fundamental · направление и остановка', () => {
+  const SR = 48000;
+  const N = 2048;
+  const tone = (parts: Array<[number, number]>): Float32Array => {
+    const buf = new Float32Array(Math.floor(SR * 0.6));
+    for (const [f, a] of parts) {
+      for (let i = 0; i < buf.length; i++) buf[i] += a * Math.sin((2 * Math.PI * f * i) / SR);
+    }
+    return buf.subarray(0, N);
+  };
+  const midiOf = (parts: Array<[number, number]>, octMode: 'off' | 'fundamental'): number | null =>
+    detectFrameMidi(tone(parts), SR, { residueMode: 'both', octMode }).midi;
+
+  const SCREAM: Array<[number, number]> = [
+    [370, Math.sqrt(0.0089)], [740, Math.sqrt(6.47)], [1110, Math.sqrt(0.18)],
+  ];
+  const CLEAN_C4: Array<[number, number]> = [[261.63, 0.6], [523.26, 1.0], [784.89, 0.3]];
+  const MF: Array<[number, number]> = [[196, 0], [392, 0.85], [588, 0.40], [784, 0.15]];
+
+  it('скрим: уходит с 740 на истинную основную 370 (midi 66)', () => {
+    expect(midiOf(SCREAM, 'off')).toBe(78);
+    expect(midiOf(SCREAM, 'fundamental')).toBe(66);
+  });
+
+  it('чистая C4 стоит на месте — каскад не уезжает на две октавы', () => {
+    expect(midiOf(CLEAN_C4, 'off')).toBe(60);
+    expect(midiOf(CLEAN_C4, 'fundamental')).toBe(60);
+  });
+
+  it('missing fundamental стоит на месте — ложного спуска нет', () => {
+    expect(midiOf(MF, 'off')).toBe(55);
+    expect(midiOf(MF, 'fundamental')).toBe(55);
   });
 });

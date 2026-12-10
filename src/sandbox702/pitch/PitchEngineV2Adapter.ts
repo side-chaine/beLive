@@ -1,12 +1,34 @@
 import type { WorkletMessage } from '../../audio/pitch/types';
 import { PITCH_V2_CONFIG, WINDOW_V2_CONFIG } from './config';
 import { gateBlindSource, gateRefSource } from './source-gate';
-import { LatencyModel } from './LatencyModel';
-import { PitchEngineV2 } from './pitch-core-v2';
+import {
+  admissibleForGate,
+  anchorFromSamples,
+  clockRank,
+  contentCenterOfBlock,
+  contentCenterPlaybackOffset,
+  splitLatency,
+  type CadenceConfig,
+  type ClockVerdict,
+  type ContentCenter,
+  type LatencySplit,
+} from './clock-domain';
+import {
+  installR1Dump,
+  pushR1LiveDump,
+} from './r1-live-dump';
+import { PitchEngineV2, type PitchFrameV2 } from './pitch-core-v2';
 import { computeCmnd } from './yin-core';
 import { pickWindowV2 } from './window-v2';
-import type { PitchEngineLike, PitchFrameV3, PitchV2Context, RefState } from './types';
+import type {
+  PitchEngineLike,
+  PitchFrameV3,
+  PitchV2Context,
+  RefState,
+  WindowV2Result,
+} from './types';
 import { pushPitchFrame } from './metrics';
+import { DEV_DIAGNOSTICS, diagnosticParam } from '../pitchline/dev-diagnostics';
 
 
 interface BeliveWindow {
@@ -17,6 +39,16 @@ interface BeliveWindow {
 }
 
 type Role = 'vocal' | 'mic';
+
+interface WorkletBlockMessage {
+  pcm: Float32Array<ArrayBuffer>;
+  blockStartFrame: number;
+  currentFrameAtPost: number;
+  blockIndex: number;
+  sr: number;
+}
+
+type TickInput = Float32Array<ArrayBuffer> | WorkletBlockMessage;
 
 /**
  * Адаптер «новый движок → старый контракт».
@@ -29,8 +61,9 @@ type Role = 'vocal' | 'mic';
  * S1-wiring (MAP-2 Центр_12/Sonnet, аудит ЗЕЛЁНЫЙ):
  *  - N0a: processFrame получает РЕАЛЬНЫЙ шаг (buf.length = 2048), а не 512 ⇒
  *    maxSemis = 12 (было 5) — точность без регресса задержки.
- *  - N1 : метка эталона = ЦЕНТР СОДЕРЖИМОГО кадра (now − (lag+0.5)·шаг), а не «now».
- *  - N2 : Δ пишет ЕДИНСТВЕННЫЙ владелец — mic-адаптер через LatencyModel.
+ *  - R1b: метка эталона = blockStartFrame + F/2 − lag·H в часах mainCtx;
+ *         performance.now() и момент приёма сообщения НЕ участвуют.
+ *  - R1b: Δ = commit + output + input; performerSec лежит рядом, не вычитается.
  *  - N4 : RefTrack вместо refHistory[] + refHzAt ⇒ refState, а не «что нашёл».
  *  - N5 : pause() глушит и mic-ворклет (флаг _paused); addModule кешируется.
  */
@@ -53,18 +86,34 @@ export class PitchEngineV2Adapter implements PitchEngineLike {
     binCents: PITCH_V2_CONFIG.binCents,
     lag: PITCH_V2_CONFIG.lag,
     absGate: PITCH_V2_CONFIG.absGate,
+    // R1c: `?r1dip=1` включает допуск к depthMin в ядре; без флага байт-в-байт legacy.
+    dipSelectMode: diagnosticParam(
+      DEV_DIAGNOSTICS,
+      typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null,
+      'r1dip',
+    )
+      ? 'admissible'
+      : 'legacy',
+    tolerance: PITCH_V2_CONFIG.tolerance,
   });
   private _status: 'idle' | 'starting' | 'running' | 'error' = 'idle';
   private _vocalLogged = false;
-  /** N2: единственный писатель Δ (используется только mic-ролью). */
-  private _latency = new LatencyModel();
+  /** R1b: machine/performer split. Δ пишет только mic-роль. */
+  private _split: LatencySplit | null = null;
+  private _verdict: ClockVerdict | null = null;
+  private _cadence: CadenceConfig | null = null;
+  private _inputLatencySec: number | null = null;
+  /** Один общий AudioContext: никогда его не закрываем в destroy(). */
+  private _ownsAudioContext = false;
   /** N5: глушит обработку и по analyser-, и по worklet-пути. */
   private _paused = false;
 
   constructor(
     private readonly _ref: PitchV2Context,
     private readonly _role: Role,
-  ) {}
+  ) {
+    installR1Dump();
+  }
 
   private _getContext(): AudioContext {
     const w = window as unknown as BeliveWindow;
@@ -95,28 +144,144 @@ export class PitchEngineV2Adapter implements PitchEngineLike {
     this._listeners.forEach(fn => fn(msg));
   }
 
-  private _tick(fromWorklet?: Float32Array<ArrayBuffer>): void {
+  /** Legacy-формат для логов: R1b machine total, performer в него не входит. */
+  private _latencySnapshot(): {
+    deltaUsedMs: number;
+    deltaPhysMs: number;
+    deltaEstMs: number;
+    deltaConf: number;
+    mode: string;
+  } {
+    const s = this._split;
+    if (!s) {
+      return {
+        deltaUsedMs: 0, deltaPhysMs: 0, deltaEstMs: 0, deltaConf: 0, mode: 'unset',
+      };
+    }
+    return {
+      deltaUsedMs: s.machineTotalSec * 1000,
+      deltaPhysMs: s.machineTotalSec * 1000,
+      deltaEstMs: 0,
+      deltaConf: s.inputKnown ? 1 : 0,
+      mode: s.inputKnown ? 'machine' : 'machine-unknown-input',
+    };
+  }
+
+  /** R1b §7: строка на КАЖДЫЙ блок, включая no_pitch / none. */
+  private _recordR1Dump(args: {
+    ctx: AudioContext;
+    sr: number;
+    hop: number;
+    lag: number;
+    stamp: WorkletBlockMessage | null;
+    center: ContentCenter | null;
+    tContentSec: number;
+    f0: number;
+    source: string;
+    refHz: number | null;
+    core: PitchFrameV2;
+    win: WindowV2Result;
+  }): void {
+    const dw = window as unknown as { __s702R1OfflineHzAt?: (sec: number) => number | null };
+    const offlineHz = typeof dw.__s702R1OfflineHzAt === 'function'
+      ? dw.__s702R1OfflineHzAt(args.tContentSec)
+      : null;
+    const refHzNum = Number.isFinite(args.refHz as number) ? (args.refHz as number) : null;
+    const receiveJitterMs = args.stamp
+      ? (args.ctx.currentTime - args.stamp.currentFrameAtPost / args.sr) * 1000
+      : 0;
+    const n = args.stamp?.blockIndex ?? this._ref.frame;
+    const ds = args.core.dipStats;
+    pushR1LiveDump({
+      n,
+      samplesFed: (n + 1) * args.hop,
+      blockStartFrame: args.stamp?.blockStartFrame ?? null,
+      currentFrameAtPost: args.stamp?.currentFrameAtPost ?? null,
+      srActual: args.sr,
+      captureHopActual: args.hop,
+      hopParamPassed: args.hop,
+      committedIndex: args.center?.contentIndex ?? (this._ref.frame - args.lag),
+      contentCenterSamples: args.center?.samples ?? null,
+      contentCenterSec: args.tContentSec,
+      mainCtxNowAtReceive: args.ctx.currentTime,
+      receiveJitterMs,
+      outputLatencySec: this._split?.outputSec ?? 0,
+      inputLatencySec: this._inputLatencySec ?? this._split?.inputSec ?? 0,
+      inputKnown: this._split?.inputKnown ?? false,
+      crossContextOffsetSec: 0,
+      anchorUncertaintySec: 0,
+      rank: this._verdict?.rank ?? 2,
+      offlineHzAtContentCenter: offlineHz,
+      referenceHzAtContentCenter: refHzNum,
+      admissible: admissibleForGate(offlineHz, refHzNum),
+      coreF0: args.core.f0,
+      coreBin: args.core.bin ?? -1,
+      coreConf: args.core.conf,
+      winPickTau: args.win.pickTau,
+      winPickedF0: args.win.pickedF0,
+      winHalfTau: args.win.halfTau,
+      winHalfF0: args.win.halfF0,
+      winDepth: args.win.winDepth,
+      winHalfDepth: args.win.halfDepth,
+      winOctUpRaw: args.win.octUp,
+      winOctUpAccepted: args.win.octUp
+        && args.core.conf >= PITCH_V2_CONFIG.octConfFloor,
+      depthMin: ds?.depthMin ?? Number.POSITIVE_INFINITY,
+      dipsAll: ds?.dipsAll ?? 0,
+      dipsAdmissible: ds?.dipsAdmissible ?? 0,
+      rejectedByTolerance: ds?.rejectedByTolerance ?? 0,
+      rejectedPlateau: ds?.rejectedPlateau ?? 0,
+      holdState: 'off',
+      liveHz: args.f0,
+      liveSource: args.source,
+      liveEdge: this._ref.frame,
+    });
+  }
+
+  private _tick(fromWorklet?: TickInput): void {
     if (this._paused) {return;}
     const ctx = this._ctx;
     if (!ctx) {return;}
-    const buf = fromWorklet ?? this._buf;
-    const analyser = this._analyser;
-    if (!buf) {return;}
-    if (!fromWorklet) {
-      if (!analyser) {return;}
-      analyser.getFloatTimeDomainData(buf);
+
+    let buf: Float32Array<ArrayBuffer> | null;
+    let stamp: WorkletBlockMessage | null = null;
+    if (fromWorklet && 'pcm' in fromWorklet) {
+      stamp = fromWorklet as WorkletBlockMessage;
+      buf = stamp.pcm;
+    } else if (fromWorklet instanceof Float32Array) {
+      buf = fromWorklet as Float32Array<ArrayBuffer>;
+    } else {
+      buf = this._buf;
+      if (!this._analyser || !buf) {return;}
+      this._analyser.getFloatTimeDomainData(buf);
     }
+    if (!buf) {return;}
+
     const sr = ctx.sampleRate;
-    const hop = buf.length; // N0a: реальный каденс кадра (2048), а не PITCH_V2_CONFIG.hop (512)
-    const stepSec = hop / sr;
+    const hop = buf.length; // R1b: реальный каденс = 2048; config.hop не участвует
     const lag = PITCH_V2_CONFIG.lag;
-    const now = performance.now() / 1000;
-    // N1: метка ЦЕНТРА СОДЕРЖИМОГО закоммиченного кадра (Viterbi lag кадров назад).
-    const tContentSec = now - (lag + 0.5) * stepSec;
+    const cfg: CadenceConfig = {
+      sampleRate: sr,
+      frameSamples: PITCH_V2_CONFIG.frameSize,
+      captureHopSamples: hop,
+      lagFrames: lag,
+    };
+    const center = stamp
+      ? contentCenterOfBlock(
+        { blockStartFrame: stamp.blockStartFrame, blockIndex: stamp.blockIndex },
+        cfg,
+      )
+      : null;
+    // В mic-пути центр берётся из currentFrame ворклета: без performance.now
+    // и без момента приёма сообщения. Fallback — только analyser-путь без штампа.
+    const tContentSec = center
+      ? center.sec
+      : performance.now() / 1000 - (lag + 0.5) * hop / sr;
 
     const frameRms = Math.sqrt(buf.reduce((s, v) => s + v * v, 0) / buf.length);
     const { cmnd } = computeCmnd(buf, Math.floor(sr / PITCH_V2_CONFIG.fmin), 1);
     const coreFrame = this._core.processFrame(buf, sr, hop);
+    if (center && center.warmup) {return;}
 
     if (this._role === 'vocal') {
       if (coreFrame.voiced && coreFrame.f0 > 0) {
@@ -131,7 +296,7 @@ export class PitchEngineV2Adapter implements PitchEngineLike {
           confidence: coreFrame.conf,
           rms: coreFrame.rms,
           midi: coreFrame.midi,
-          timestamp: ctx.currentTime,
+          timestamp: tContentSec,
         });
       } else if (frameRms > PITCH_V2_CONFIG.absGate) {
         this._emit({ type: 'no_pitch', rms: frameRms });
@@ -144,7 +309,7 @@ export class PitchEngineV2Adapter implements PitchEngineLike {
     // ── mic: окно v2 ────────────────────────────────────────────────
     // N2: Δ — только из LatencyModel (единственный писатель, см. initFromMic).
     const delta = this._ref.deltaSec;
-    const snap = this._latency.snapshot;
+    const snap = this._latencySnapshot();
     // t_ref = tContent(mic) − Δ; ищем эталон по центру содержимого певца.
     const look = tContentSec - delta;
     // Второй аргумент — КОНТЕНТ-время микрофона (а не wall-clock now), т.к.
@@ -174,6 +339,7 @@ export class PitchEngineV2Adapter implements PitchEngineLike {
     let f0 = win.f0;
     let source = gate.source;
     let unconfirmed = win.unconfirmed || gate.vetoed;
+    let octUp = win.octUp;
     // Слепой V2 допускается ТОЛЬКО как source='blind' + unconfirmed=true.
     if (source !== 'ref' && blindF0 > 0) {
       f0 = blindF0;
@@ -183,7 +349,6 @@ export class PitchEngineV2Adapter implements PitchEngineLike {
     // Р4: октавный скачок доверяем только при уверенности ядра выше порога.
     // conf:0 / вырожденный кадр (vmass≈0) ⇒ откат к независимой оценке ядра
     // (blindF0), иначе помечаем unconfirmed (не идёт в скоринг T-9).
-    let octUp = win.octUp;
     if (octUp && coreFrame.conf < PITCH_V2_CONFIG.octConfFloor) {
       if (blindF0 > 0) {
         f0 = blindF0;
@@ -241,6 +406,10 @@ export class PitchEngineV2Adapter implements PitchEngineLike {
           vetoReason: gate.reason ?? blindReason,
         });
       }
+      this._recordR1Dump({
+        ctx, sr, hop, lag, stamp, center,
+        tContentSec, f0: 0, source, refHz, core: coreFrame, win,
+      });
       this._emit({ type: 'no_pitch', rms: frameRms });
       return;
     }
@@ -275,6 +444,12 @@ export class PitchEngineV2Adapter implements PitchEngineLike {
     // Р3: каждый V3-кадр mic-роли — в буфер для живых долей source + экспорта лога.
     pushPitchFrame(v3);
 
+    // R1b §7: receiveJitter публикуется, но НЕ компенсируется.
+    this._recordR1Dump({
+      ctx, sr, hop, lag, stamp, center,
+      tContentSec, f0, source, refHz, core: coreFrame, win,
+    });
+
     // ~5 Гц в консоль, чтобы лог можно было скопировать без лавины.
     if (this._ref.frame++ % 4 === 0) {
       console.log('[s702:v2] ' + JSON.stringify({
@@ -307,8 +482,21 @@ export class PitchEngineV2Adapter implements PitchEngineLike {
       confidence: coreFrame.conf,
       rms: frameRms,
       midi,
-      timestamp: ctx.currentTime,
+      timestamp: tContentSec,
     });
+  }
+
+  /** R1b: мост вычитает output+input; commit уже внутри content-center stamp. */
+  get machineAlignmentSec(): number {
+    return this._split ? contentCenterPlaybackOffset(this._split) : 0;
+  }
+
+  get inputLatencyKnown(): boolean {
+    return this._split?.inputKnown ?? false;
+  }
+
+  get clockVerdict(): ClockVerdict | null {
+    return this._verdict;
   }
 
   async initFromNode(node: AudioNode): Promise<void> {
@@ -333,19 +521,13 @@ export class PitchEngineV2Adapter implements PitchEngineLike {
     if (this._status === 'running' || this._status === 'starting') {return;}
     this._status = 'starting';
     try {
-      // 702 · песок: отдельный AudioContext с latencyHint:'interactive' под
-      // захват микрофона — снижает входную задержку getUserMedia (общий контекст
-      // приложения может держать больший буфер). Фолбэк на общий контекст.
-      this._getContext(); // гарантируем, что audioEngine.ctx жив
-      let micCtx: AudioContext;
-      try {
-        micCtx = new AudioContext({ latencyHint: 'interactive' });
-      } catch {
-        micCtx = this._ctx as AudioContext;
-      }
+      // R1b (Гвен): захват и воспроизведение в ОДНОМ AudioContext.
+      // crossContextOffset ≡ 0 тождественно, без измерения и без НТП-якоря.
+      const micCtx = this._getContext();
       if (micCtx.state === 'suspended') { await micCtx.resume(); }
       this._micCtx = micCtx;
       this._ctx = micCtx;
+      this._ownsAudioContext = false;
 
       const host = window as unknown as BeliveWindow;
       const micSource = host.__belive?.micSource;
@@ -359,20 +541,33 @@ export class PitchEngineV2Adapter implements PitchEngineLike {
         this._ownStream = true;
       }
 
-      // N2: единственный писатель Δ — через LatencyModel.
-      // Физика: out (outputLatency) + in (track.getSettings().latency) + τ_react.
-      // inputLatency у AudioContext — НЕ стандарт; берём из track.getSettings().latency.
+      // R1b: machineTotal = commit + output + input. performer НЕ вычитается.
+      // physFactor удалён: незнание inputLatency — это ранг и полоса, не 0.8.
       const w = micCtx as AudioContext & { outputLatency?: number };
       const outLat = Number.isFinite(w.outputLatency as number) ? (w.outputLatency as number) : 0;
-      let inLat = 0;
       const track = this._stream?.getAudioTracks?.()[0];
       const settings = track?.getSettings?.() as { latency?: number } | undefined;
-      if (settings && typeof settings.latency === 'number') {
-        inLat = settings.latency;
-      }
-      // τ_react входит в физику Δ (певец реагирует после эталона).
-      this._latency.setPhysics(outLat, inLat + this._ref.tauReactSec);
-      this._ref.deltaSec = this._latency.deltaUsedSec;
+      const inputKnown = typeof settings?.latency === 'number'
+        && Number.isFinite(settings.latency as number);
+      const inLat = inputKnown ? (settings?.latency as number) : 0;
+      this._inputLatencySec = inputKnown ? inLat : null;
+      this._cadence = {
+        sampleRate: micCtx.sampleRate,
+        frameSamples: PITCH_V2_CONFIG.frameSize,
+        captureHopSamples: PITCH_V2_CONFIG.frameSize,
+        lagFrames: PITCH_V2_CONFIG.lag,
+      };
+      this._split = splitLatency(this._cadence, {
+        outputLatencySec: outLat,
+        inputLatencySec: inputKnown ? inLat : undefined,
+        performerSec: this._ref.tauReactSec,
+      });
+      this._verdict = clockRank(
+        this._split,
+        anchorFromSamples([], micCtx.sampleRate, true),
+        true,
+      );
+      this._ref.deltaSec = this._split.machineTotalSec;
 
       const src = micCtx.createMediaStreamSource(this._stream);
 
@@ -395,7 +590,7 @@ export class PitchEngineV2Adapter implements PitchEngineLike {
       this._hp.connect(this._lp);
       this._lp.connect(this._worklet);
       this._source = src;
-      this._worklet.port.onmessage = (e: MessageEvent) => this._tick(e.data as Float32Array<ArrayBuffer>);
+      this._worklet.port.onmessage = (e: MessageEvent) => this._tick(e.data as TickInput);
 
       this._paused = false;
       this._status = 'running';
@@ -466,11 +661,14 @@ export class PitchEngineV2Adapter implements PitchEngineLike {
     this._source = null;
     this._stream = null;
     this._buf = null;
-    if (this._micCtx) {
+    if (this._micCtx && this._ownsAudioContext) {
       try { void this._micCtx.close(); } catch { /* ignore */ }
-      this._micCtx = null;
     }
-    this._latency.reset();
+    this._micCtx = null;
+    this._split = null;
+    this._verdict = null;
+    this._cadence = null;
+    this._inputLatencySec = null;
     this._paused = false;
     this._ctx = null;
     this._ownStream = false;

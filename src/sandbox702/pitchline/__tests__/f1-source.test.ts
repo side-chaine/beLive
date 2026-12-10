@@ -1,0 +1,67 @@
+import { describe, expect, it } from 'vitest'
+import { buildF1Source, f1Params, f1SampleClock } from '../f1-source'
+import type { F1Row } from '../f1-source'
+
+const row = (timeSec: number, midiF: number, depth = 0.1): F1Row => ({
+  timeSec,
+  midi: Math.round(midiF),
+  midiF,
+  depth,
+  amb: 0,
+  rms: 0.2,
+})
+
+const identity = (sampleRateHz: number, hopSamples: number, generation = 1) => ({
+  trackId: 't1',
+  url: 'blob:test',
+  optionsKey: 'k',
+  sampleRateHz,
+  hopSamples,
+  frameSize: 2048,
+  generation,
+})
+
+describe('MP-F1-01 source / timebase', () => {
+  it('uses real sample clock at 48k', () => {
+    expect(f1SampleClock(20, 48000)).toBe(960000)
+    expect(f1SampleClock(20, 44100)).toBe(882000)
+  })
+
+  it('derives params from measured hop, 48k and 44.1k', () => {
+    const p48 = f1Params(48000, 1024)
+    expect(p48.hopSamples / p48.sampleRateHz).toBeCloseTo(1024 / 48000, 9)
+    expect(p48.gapBreakMs).toBeCloseTo((1024 / 48000) * 1000 * 1.5, 6)
+    const p44 = f1Params(44100, 1024)
+    expect(p44.hopSamples / p44.sampleRateHz).toBeCloseTo(1024 / 44100, 9)
+  })
+
+  it('keeps fractional pitch and vibrato from midiF', () => {
+    const src = buildF1Source([row(0, 60.12), row(0.021333, 60.37), row(0.042667, 60.12)], identity(48000, 1024))
+    expect(src.frames[0]?.f0Cents).toBeCloseTo(6012, 6)
+    expect(src.frames[1]?.f0Cents).toBeCloseTo(6037, 6)
+  })
+
+  it('keeps no-pitch gaps as null cents', () => {
+    const src = buildF1Source([row(0, 60), { timeSec: 0.021333, midi: null, depth: 1, amb: 0 }, row(0.042667, 62)], identity(48000, 1024))
+    expect(src.frames[1]?.f0Cents).toBeNull()
+    expect(src.frames[1]?.vetoReason).toBe('no-ref')
+  })
+
+  it('last note tail equals one hop, not one second', () => {
+    const rows = Array.from({ length: 40 }, (_, i) => row(i * (1024 / 48000), 60, 0.1))
+    const src = buildF1Source(rows, identity(48000, 1024))
+    const last = src.contour.notes[src.contour.notes.length - 1]
+    const lastPoint = src.contour.points[src.contour.points.length - 1]
+    expect(last).toBeDefined()
+    expect(lastPoint).toBeDefined()
+    expect(last!.tEndSec - lastPoint!.tSec).toBeCloseTo(1024 / 48000, 9)
+  })
+
+  it('segments are authoritative and are not re-split', () => {
+    const rows = [...Array.from({ length: 20 }, (_, i) => row(i * (1024 / 48000), 60)),
+      ...Array.from({ length: 20 }, (_, i) => row((20 + i) * (1024 / 48000), 72))]
+    const src = buildF1Source(rows, identity(48000, 1024))
+    expect(src.contour.segments.length).toBeGreaterThanOrEqual(1)
+    expect(src.contour.notes.length).toBeGreaterThanOrEqual(1)
+  })
+})

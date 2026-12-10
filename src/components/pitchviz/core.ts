@@ -1,6 +1,18 @@
 // Пич_Визуал · чистое ядро: сегменты, шкала, окна, Билли. Без React, без движка, без сторов.
 import type { Frame, PitchVizData, Span, VoiceFrame, ZoomLevel } from './contract'
 
+const frameIndexCache = new WeakMap<object, { times: number[]; by: Map<number, unknown> }>()
+
+/** Индекс кадров строится один раз на массив, а не на каждый кадр отрисовки. */
+export function frameIndex<T extends { tContent: number }>(frames: readonly T[]): { times: number[]; by: Map<number, T> } {
+  let hit = frameIndexCache.get(frames as object)
+  if (!hit) {
+    hit = { times: frames.map((f) => f.tContent), by: new Map(frames.map((f) => [f.tContent, f])) }
+    frameIndexCache.set(frames as object, hit)
+  }
+  return hit as { times: number[]; by: Map<number, T> }
+}
+
 export const median = (a: number[]): number | null => {
   if (a.length === 0) {return null}
   const v = [...a].sort((x, y) => x - y)
@@ -72,13 +84,20 @@ export function styleOf(f: Frame, track: 'ref' | 'voice', confFloor: number): St
   }
   return 'solid'
 }
-/** Шкала p5…p95 по озвученным + 200¢; пустое окно ⇒ null (не заглушка). */
-export function honestRange(frames: SegFrame[]): Span | null {
-  const vals = frames.filter((f) => f.f0Cents !== null && f.source !== 'none').map((f) => f.f0Cents as number)
-  if (vals.length === 0) {return null}
-  vals.sort((a, b) => a - b)
+/** Шкала p5…p95 по центам + 200¢; пустое окно ⇒ null (не заглушка). */
+export function honestRangeCents(input: readonly number[]): Span | null {
+  if (input.length === 0) {return null}
+  const vals = [...input].sort((a, b) => a - b)
   const q = (k: number): number => vals[Math.min(vals.length - 1, Math.floor(k * (vals.length - 1)))]
   return [q(0.05) - 200, q(0.95) + 200]
+}
+
+/** Шкала p5…p95 по озвученным + 200¢; пустое окно ⇒ null (не заглушка). */
+export function honestRange(frames: SegFrame[]): Span | null {
+  const vals = frames
+    .filter((f) => f.f0Cents !== null && f.source !== 'none')
+    .map((f) => f.f0Cents as number)
+  return honestRangeCents(vals)
 }
 export function windowFor(level: ZoomLevel, now: number, d: PitchVizData): Span {
   const sr = d.meta.sr
@@ -111,8 +130,10 @@ export function billyState(d: PitchVizData, now: number): BillyState {
   const sr = d.meta.sr
   const st = stepSec(d)
   const dr = d.meta.draw
-  const rf = frameAt(d.ref.map((f) => f.tContent), new Map(d.ref.map((f) => [f.tContent, f])), now, sr, st)
-  const vf = frameAt(d.voice.map((f) => f.tContent), new Map(d.voice.map((f) => [f.tContent, f])), now, sr, st)
+  const ri = frameIndex(d.ref)
+  const vi = frameIndex(d.voice)
+  const rf = frameAt(ri.times, ri.by, now, sr, st)
+  const vf = frameAt(vi.times, vi.by, now, sr, st)
   let state: BillyState['state'] = 'none'
   let tag = 'none'
   if (vf && vf.vetoReason === 'scream') {state = 'scream'; tag = 'крик/none'}

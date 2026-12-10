@@ -18,6 +18,7 @@ import type { WorkletMessage } from '../../audio/pitch/types'
 import type { Frame, PitchVizData, VoiceFrame } from './contract'
 import { DRAW_DEFAULT, requireMeta } from './contract'
 import { applyReferenceLine, installReferenceLineProbe, lastReferenceLineStats, markReferenceLineFeed } from './reference-line-feed'
+import { DEV_DIAGNOSTICS, diagnosticHas } from '../../sandbox702/pitchline/dev-diagnostics'
 import { analyzeVocalsFrames, getVocalsUrl } from '../../sandbox702/upcoming-notes'
 
 /** Сколько секунд истории держим в буфере. */
@@ -311,12 +312,14 @@ export function useLivePitchFeed(): PitchVizData | null {
       // 702 · 21.11: эталон из бриджа идёт через канон med7nc. Канон не трогаем —
       // адаптер только переводит Frame[] ↔ точки и возвращает те же времена.
       const base = _offlineFrames.length > 0 ? _offlineFrames : (st.ref as Frame[])
-      const line = applyReferenceLine(base, meta.sr)
+      const baseSr = base === _offlineFrames ? 1000 : meta.sr
+      const line = applyReferenceLine(base, baseSr)
       setData({
         // meta от бриджа: это ЖИВОЙ поток, даже если флага live в ней нет.
         // Без флага «конец данных» скачет вместе с последним кадром и окно дёргается.
         meta: {
           ...meta,
+          sr: baseSr,
           live: true,
           // fullscreen рисует контур кадрами: порог сегментации должен совпадать
           // с каноном med7nc (600 ¢), иначе линия рвётся на каждом полутоне.
@@ -373,7 +376,7 @@ export function useLivePitchFeed(): PitchVizData | null {
   useEffect(() => {
     ensureRefEngine()
     // диагностика для приёмки: видно, поднялся ли движок на стеме и сколько кадров он дал
-    if (new URLSearchParams(window.location.search).has('s702')) {
+    if (diagnosticHas(DEV_DIAGNOSTICS, new URLSearchParams(window.location.search), 's702')) {
       ;(window as unknown as Record<string, unknown>).__pvizStore = usePitchVizStore
       const summarize = (buf: readonly Frame[]): { frames: number; voiced: number; confMed: number } => ({
         frames: buf.length,
@@ -511,11 +514,12 @@ export function useLivePitchFeed(): PitchVizData | null {
         fpRef.current = fp
         const t0 = performance.now()
         const base = _offlineFrames.length > 0 ? _offlineFrames : refBuf
-        const line = applyReferenceLine(base, SR)
+        const baseSr = base === _offlineFrames ? 1000 : SR
+        const line = applyReferenceLine(base, baseSr)
         setData({
           meta: {
             contract: 'v1', stemSha: 'vocal-stem-tap', analyzerSha: 'pitch-engine/YIN/med7nc',
-            sr: SR, hopSamples: HOP, frameSamples: HOP * 2, confFloor: 0.3,
+            sr: baseSr, hopSamples: HOP, frameSamples: HOP * 2, confFloor: 0.3,
             unitsSha: null, seamClock: 'tContent', lagFrames: 0,
             draw: { ...DRAW_DEFAULT }, stemRef: true, live: true,
           },

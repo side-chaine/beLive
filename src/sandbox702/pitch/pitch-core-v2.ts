@@ -10,6 +10,7 @@
  */
 
 import { computeCmnd, parabolicTau, rms } from './yin-core';
+import { observationFromDips, selectDips } from './dip-select';
 
 export interface PitchFrameV2 {
   /** 0 when unvoiced */
@@ -25,6 +26,16 @@ export interface PitchFrameV2 {
   /** lag-0 estimate, used by callers during warmup */
   currentF0?: number;
   currentVoiced?: boolean;
+  /** R1c: индекс бина закоммиченного состояния — чтобы отличить ядро от окна. */
+  bin?: number;
+  /** R1c: телеметрия отбора провалов CMND. */
+  dipStats?: {
+    depthMin: number;
+    dipsAll: number;
+    dipsAdmissible: number;
+    rejectedByTolerance: number;
+    rejectedPlateau: number;
+  };
 }
 
 export interface CoreOptions {
@@ -38,6 +49,10 @@ export interface CoreOptions {
   absGate?: number;
   floorFactor?: number;
   maxSemitonesCap?: number;
+  /** R1c: legacy = байт-в-байт старый отбор; admissible = допуск к depthMin. */
+  dipSelectMode?: 'legacy' | 'admissible';
+  /** Тот же допуск, что в pickWindowV2; по умолчанию 0.10. */
+  tolerance?: number;
 }
 
 /** Beta(2,18) CDF in closed form (a=2, b=18 integers) */
@@ -72,6 +87,8 @@ export class PitchEngineV2 {
       absGate: o.absGate ?? 0.003,
       floorFactor: o.floorFactor ?? 2.5,
       maxSemitonesCap: o.maxSemitonesCap ?? 12,
+      dipSelectMode: o.dipSelectMode ?? 'legacy',
+      tolerance: o.tolerance ?? 0.10,
     };
     const { fmin, fmax, binCents, nThresholds } = this.opts;
     // P3: +1, иначе hzToBin(fmax) == nBins и obs[b] вылезает за границу.
@@ -113,32 +130,62 @@ export class PitchEngineV2 {
     const gate = Math.max(this.opts.absGate, this.noiseFloor * this.opts.floorFactor);
     const passesVad = r >= gate;
 
-    const obs = this.obsScratch;
+    let obs: Float64Array = this.obsScratch;
     obs.fill(0);
     let voicedMass = 0;
     let noTroughMass = 0;
+    let dipStats = {
+      depthMin: Number.POSITIVE_INFINITY,
+      dipsAll: 0,
+      dipsAdmissible: 0,
+      rejectedByTolerance: 0,
+      rejectedPlateau: 0,
+    };
     if (passesVad) {
       const tauMax = Math.min(Math.floor(sr / this.opts.fmin), frame.length - 1);
       const { cmnd } = computeCmnd(frame, tauMax, 1);
       const tauMin = Math.max(2, Math.floor(sr / this.opts.fmax) - 2);
-      const dips: { tau: number; depth: number }[] = [];
-      for (let tau = tauMin; tau < tauMax; tau++) {
-        if (cmnd[tau] < cmnd[tau - 1] && cmnd[tau] <= cmnd[tau + 1] && cmnd[tau] < 1) {
-          dips.push({ tau: parabolicTau(cmnd, tau), depth: cmnd[tau] });
-        }
-      }
-      for (let k = 0; k < this.thresholds.length; k++) {
-        const th = this.thresholds[k];
-        const first = dips.find(d => d.depth < th);
-        if (first) {
-          const f = sr / first.tau;
-          if (f >= this.opts.fmin && f <= this.opts.fmax) {
-            const b = this.hzToBin(f);
-            obs[b] += this.thrWeights[k];
-            voicedMass += this.thrWeights[k];
+      const admissible = this.opts.dipSelectMode === 'admissible';
+      const selection = selectDips(
+        cmnd, tauMin, tauMax,
+        admissible
+          ? { tolerance: this.opts.tolerance }
+          : { strictLocalMin: false, useTolerance: false },
+      );
+      dipStats = {
+        depthMin: selection.depthMin,
+        dipsAll: selection.rejectedByTolerance + selection.dips.length,
+        dipsAdmissible: selection.dips.length,
+        rejectedByTolerance: selection.rejectedByTolerance,
+        rejectedPlateau: selection.rejectedPlateau,
+      };
+      // Параболическое уточнение сохраняет старую сетку Tau в обоих режимах.
+      const dips = selection.dips.map((d) => ({
+        tau: parabolicTau(cmnd, Math.round(d.tau)),
+        depth: d.depth,
+      }));
+      if (admissible) {
+        const o = observationFromDips(
+          dips, this.thresholds, this.thrWeights,
+          sr, this.opts.fmin, this.opts.fmax, this.opts.binCents, this.nBins,
+        );
+        obs = o.obs;
+        voicedMass = o.voicedMass;
+        noTroughMass = o.noTroughMass;
+      } else {
+        for (let k = 0; k < this.thresholds.length; k++) {
+          const th = this.thresholds[k];
+          const first = dips.find((d) => d.depth < th);
+          if (first) {
+            const f = sr / first.tau;
+            if (f >= this.opts.fmin && f <= this.opts.fmax) {
+              const b = this.hzToBin(f);
+              obs[b] += this.thrWeights[k];
+              voicedMass += this.thrWeights[k];
+            }
+          } else {
+            noTroughMass += this.thrWeights[k];
           }
-        } else {
-          noTroughMass += this.thrWeights[k];
         }
       }
     }
@@ -226,9 +273,15 @@ export class PitchEngineV2 {
         f0, conf, voiced: true,
         midi, cents: (midi - Math.round(midi)) * 100, rms: r,
         currentF0, currentVoiced,
+        bin: committed,
+        dipStats,
       };
     }
-    return { f0: 0, conf, voiced: false, midi: 0, cents: 0, rms: r, currentF0, currentVoiced };
+    return {
+      f0: 0, conf, voiced: false, midi: 0, cents: 0, rms: r, currentF0, currentVoiced,
+      bin: committed,
+      dipStats,
+    };
   }
 
   reset(): void {

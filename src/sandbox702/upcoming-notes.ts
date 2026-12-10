@@ -20,6 +20,10 @@
  */
 
 import { computeCmnd, parabolicTau, rms } from './pitch/yin-core';
+import { applyOctaveEvidence } from './pitch/octave-evidence';
+import { applySubharmonicLift } from './pitch/subharmonic-lift';
+import { descentByPeriodGain } from './pitch/period-gain';
+import { fundamentalAbsent, type ResidueMode } from './pitch/odd-comb';
 
 export interface VocalNote {
   /** секунды от начала стема */
@@ -52,6 +56,8 @@ export interface AnalyzeOptions {
   legacySegmentation?: boolean;
   /** оставить изолированные октавные спайки (для A/B и отладки); по умолчанию гасим */
   keepSpikes?: boolean;
+  /** 702 experimental: lift a short two-octave dip to the middle octave (?octlift=1). */
+  octaveDipLift?: boolean;
   /**
    * 902 · Ф2-d · режим октавной защиты в кадре (правка по письму Гвен 17.11):
    *  - `off`      — как было;
@@ -60,16 +66,58 @@ export interface AnalyzeOptions {
    *  - `both`     — оценить τ/2, τ, 2τ и выбрать лучший по правилу «период, а не обертон».
    */
   octMode?: 'off' | 'shorten' | 'lengthen' | 'both' | 'fundamental';
+  /**
+   * 01.12 · root predicate for the lengthen branch. `legacy` (default) is
+   * byte-for-byte the old rectangular-window residue test; `both` is the
+   * Hann + local-prominence gate (Gwen_iss_2 round 3).
+   */
+  residueMode?: ResidueMode;
+  /**
+   * 01.12 · метка «октава этого кадра установлена детектором» (ответ Гвен_исс_2,
+   * раунд 2, E1/H4). Замер E1: в припевах BTH `both` даёт призрак в сырых кадрах
+   * 2.1 %, после классификатора 0 %, но на ВИДИМОМ пути 79.4 % — призрак
+   * воссоздаёт развёртка `smoothDisplayRows`, заякориваясь на историческую
+   * высоту. Метка говорит развёртке: «не переустанавливай октаву этого кадра».
+   *  - `off`     (по умолчанию) — поведение байт-в-байт прежнее;
+   *  - `verdict` — метка на каждом кадре, где октавный блок вынес решение;
+   *  - `moved`   — метка только на кадрах, где блок реально сдвинул высоту.
+   */
+  octProvenMode?: 'off' | 'verdict' | 'moved';
+  /**
+   * 01.12 · отдать наружу выбранный лаг ДО ветки спуска (для замера `gain`).
+   * Аддитивное поле только при `true`: без него форма кадра прежняя.
+   */
+  octDebug?: boolean;
   /** допуск, при котором соседний по октаве лаг считается «тоже периодом» (0.15 по умолчанию) */
   octMargin?: number;
   /** Допуск к самому глубокому провалу (как tolerance окна). */
   tolerance?: number;
+  /** Минимальная длина ноты для ПОКАЗА; влияет на сегментацию и его cache identity. */
+  displayMinLenSec?: number;
   frameSize?: number;
   hopSize?: number;
   minRms?: number;
   maxDepth?: number;
   /** Сколько секунд звука обрабатывать за один кусок (по умолчанию 2). */
   chunkSec?: number;
+  /**
+   * 902 · 01.12 · экспериментальный пост-слой октавного доказательства
+   * (ответ Gwen_iss_2, T1-D; `pitch/octave-evidence.ts`). По умолчанию ВЫКЛЮЧЕН:
+   * без флага путь байт-в-байт прежний. Включается `?oct=1` в песке.
+   */
+  octaveEvidence?: boolean;
+  /** порог prominence для слоя D (по умолчанию PI_DEFAULT из octave-evidence) */
+  octEvidencePi?: number;
+  /** полуширина окна поддержки в кадрах (по умолчанию 8) */
+  octEvidenceWindow?: number;
+  /**
+   * Центр_72 · 01.12 · CHORUS-OCTAVE З2: пост-слой подъёма субгармоники. По умолчанию
+   * ВЫКЛЮЧЕН — без флага путь байт-в-байт прежний. Включается `?sublift=1` в песке.
+   * Подъём только вверх, ровно на октаву, решение по кадру без состояния.
+   */
+  subharmonicLift?: boolean;
+  /** порог rC для слоя subharmonicLift (по умолчанию THETA_DEFAULT = 0.02) */
+  subLiftTheta?: number;
 }
 
 const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
@@ -81,7 +129,7 @@ export function midiToName(midi: number): string {
 /** Чистое преобразование списка кадров → сегменты нот (без аудио). */
 export function framesToNotes(
   frames: Array<{ timeSec: number; midi: number | null; depth: number; amb?: number }>,
-  minLenSec = 0.12,
+  minLenSec = 0.10,
 ): VocalNote[] {
   type Acc = { note: VocalNote; depthSum: number; n: number; ambMax: number };
   const acc: Acc[] = [];
@@ -107,7 +155,11 @@ export function framesToNotes(
   }
   const out: VocalNote[] = [];
   for (const a of acc) {
-    if (a.note.endSec - a.note.startSec < minLenSec) {continue;}
+    // Центр_72 · Правка B: length is n frames of SOUND, not n-1 label gaps.
+    const span = a.note.endSec - a.note.startSec;
+    const step = a.n > 1 ? span / (a.n - 1) : 0.02322;
+    const dur = span + step;
+    if (dur < minLenSec) {continue;}
     const depth = a.depthSum / a.n;
     const amb = a.ambMax;
     a.note.depth = depth;
@@ -151,14 +203,17 @@ export function detectFrameMidi(
   frame: Float32Array,
   sampleRate: number,
   opts: AnalyzeOptions = {},
-): { midi: number | null; depth: number; amb: number; octFlag?: 0 | 1 | 2 } {
+): { midi: number | null; midiF?: number; rms?: number; depth: number; amb: number; octFlag?: 0 | 1 | 2; octProven?: boolean; tauPick?: number } {
   const minRms = opts.minRms ?? 0.012;
   // 902: порог согласован с окном (θ_win), а не отдельные «0.2».
   // При 0.2 рычащие участки (Бридж: медиана depth 0.44–0.53) давали НОЛЬ нот,
   // хотя живое окно при θ=1.3 те же кадры показывало — отсюда «предстоящих нет,
   // а настоящие отрабатываются».
   const maxDepth = opts.maxDepth ?? 0.8;
-  if (rms(frame) < minRms) {return { midi: null, depth: 1, amb: 0, octFlag: 0 };}
+  // Пич_з · 29.11: rms выпускается наружу (аддитивно, как midiF) — офлайн-преком
+  // раньше нёс rms=0, и огибающая Ф3 от таких кадров была плоской.
+  const frameRms = rms(frame);
+  if (frameRms < minRms) {return { midi: null, rms: frameRms, depth: 1, amb: 0, octFlag: 0 };}
 
   // Голос C2–C6: 65..1050 Гц ⇒ tau от sr/1050 до sr/65
   const tauMax = Math.min(Math.floor(sampleRate / 65), frame.length - 2);
@@ -194,11 +249,28 @@ export function detectFrameMidi(
    * провал, вопрос решается по правилу, а не по соседним нотам (соседи убивают
    * настоящие форшлаги — замерено Гвен, письмо 2117). */
   let octFlag: 0 | 1 | 2 = 0;
+  /** лаг перед веткой спуска — только для замера gain, в кадр уходит при octDebug */
+  let tauPreLengthen: number | null = null;
   const OCT_MARGIN = opts.octMargin ?? 0.15;
-  // 902 · Ф2-f · по умолчанию — оба направления (Boss, 17.11): на скриме «призраки»
-  // октавой выше уходят (длинных 4 → 0 на припеве Crawling), правильных нот 13 → 20,
-  // на чистом пении регрессии нет (OpenCpop recall 63,4 → 62,7 %, precision 88,9 → 88,6 %).
-  const octMode = opts.octMode ?? 'both';
+  /* 01.12 · РЕШЕНИЕ ПО ЗАМЕРУ: октавная защита по умолчанию ВЫКЛЮЧЕНА.
+   *
+   * Было `?? 'both'` с 17.11, калибровано числом нот на одном скриме. Канон C1
+   * на 5 певческих треках (2099 эталонных нот) даёт другой ответ:
+   *   octMode=off      1053 точно / 18 ниже / 130 выше   (recall 0.5017)
+   *   octMode=shorten  1038 /  6 / 165
+   *   octMode=both     1030 / 67 / 137
+   * То есть защита целиком убыточна: −23 точных, +49 ниже, +7 выше.
+   * Покадрово спуск ошибочен в 75 % случаев (1222 ложных на 408 верных), и ни один
+   * из четырёх гейтов (residue, odd, curvature, period-gain) не поднял точность
+   * спуска выше 0.41 при планке 0.6667 — см. ROUND5-RESULT.md.
+   *
+   * `?octmode=both` в песке и явная опция в коде возвращают прежнее поведение —
+   * для A/B и для класса съеденной основной, когда появится событийный режим. */
+  const octMode = opts.octMode ?? 'off';
+  /* 01.12 · «сырой» выбранный лаг — до всех октавных ветвей. При octMode='off'
+   * других присваиваний не будет, поэтому он же уходит наружу как tauPick.
+   * Нужно для замера cmnd[τ] против cmnd[2τ] на 84 нотах октавой выше. */
+  if (picked) {tauPreLengthen = picked.tau;}
   if (picked && octMode !== 'off') {
     const evalLag = (lag: number): number | null => {
       const h = Math.round(lag);
@@ -224,24 +296,21 @@ export function detectFrameMidi(
      * (/2 /3 /5 /7 — деления на 2 недостаточно: квинта требует /3), гипотезу применять потом.
      * Здесь реализован только шаг 1 — он же лечит октавные спайки без знания эталона. */
     if (octMode === 'fundamental') {
-      let moved = true;
-      let guard = 0;
-      while (moved && guard++ < 8) {
-        moved = false;
-        for (const pDiv of [2, 3, 5, 7]) {
-          const h0 = Math.round(picked.tau / pDiv);
-          if (h0 <= tauMin + 1 || h0 >= tauMax) {continue;}
-          let hm = h0;
-          for (let t = Math.max(tauMin + 1, h0 - 2); t <= Math.min(tauMax - 1, h0 + 2); t++) {
-            if (cmnd[t] < cmnd[hm]) {hm = t;}
-          }
-          const isMin = cmnd[hm] <= cmnd[hm - 1] && cmnd[hm] <= cmnd[hm + 1];
-          if (isMin && cmnd[hm] <= cmnd[picked.tau] + OCT_MARGIN) {
-            picked = { tau: hm, depth: cmnd[hm] };
-            octFlag = 1;
-            moved = true;
-            break;
-          }
+      /* 01.12 · ФИКС НАПРАВЛЕНИЯ + УСЛОВИЕ ОСТАНОВКИ (нашёл 702 по коду, подтвердил Гвен_исс_2).
+       * Было `picked.tau / pDiv` — КОРОЧЕ лаг, то есть ВЫШЕ частота: режим с именем
+       * `fundamental` искал гармоники. Субкратная частота f/k — это ДЛИННЕЕ лаг k·τ.
+       * Но одного умножения мало: у периодического сигнала периодом является ЛЮБОЕ
+       * кратное, и каскад уезжает на две октавы (замер: чистая C4 261.63 → 36).
+       * Поэтому шаг делается только при СТРОГОМ выигрыше периода (gain ≥ δ) и только
+       * один: тот же критерий, что у спуска, и та же арифметика CMND, без новых зондов.
+       * Канарейки после фикса: скрим 740 → 66 (спуск), чистая C4 → 60 (стоит),
+       * missing fundamental 196 → 55 (стоит, ложного спуска нет). */
+      const best = descentByPeriodGain(cmnd, picked.tau, sampleRate, [2, 3, 5, 7])
+      if (best) {
+        const h = Math.round(picked.tau * best.k)
+        if (h > tauMin + 1 && h < tauMax) {
+          picked = { tau: h, depth: cmnd[h] }
+          octFlag = 1
         }
       }
     }
@@ -255,6 +324,8 @@ export function detectFrameMidi(
        * Поэтому удлиняем только с доказательством: основного тона на выбранной частоте
        * физически нет (он слабее своих гармоник), а нечётная гармоника нижней октавы есть.
        * Это случай скрима: основной тон съеден, обертона есть. */
+      // 01.12 · лаг ДО спуска — единственное место, где он ещё не изменён.
+      tauPreLengthen = picked.tau;
       const f0 = sampleRate / picked.tau;
       const ePicked = energyAt(frame, sampleRate, f0);
       const eLowerFund = energyAt(frame, sampleRate, f0 / 2);        // сам основной тон нижней октавы
@@ -266,8 +337,10 @@ export function detectFrameMidi(
        * Crawling длинные октавные призраки 4 → 0 и поднимает число верных нот 13 → 15,
        * ценой −0,8 пп recall на чистом пении (OpenCpop 63,4 → 62,6 %). Более строгие пороги
        * призраки почти не трогают (24 из 18 при 2 %/5 %), поэтому оставлен этот. */
-      const residue = eThirdOfLower > 0.01 * Math.max(ePicked, 1e-12)
-        && eLowerFund < 0.2 * Math.max(ePicked, 1e-12);
+      const residue = opts.residueMode === 'both'
+        ? fundamentalAbsent(frame, sampleRate, f0, 'both').absent
+        : eThirdOfLower > 0.01 * Math.max(ePicked, 1e-12)
+          && eLowerFund < 0.2 * Math.max(ePicked, 1e-12);
       const lg = residue ? consider(picked.tau * 2) : null;
       if (lg) {const delta = Math.abs(lg.depth - picked.depth); picked = lg; octFlag = delta < 0.05 ? 2 : 1;}
     }
@@ -275,14 +348,32 @@ export function detectFrameMidi(
 
   const bestDepth = picked ? picked.depth : depthMin;
   const amb = bestDepth > 1e-4 ? Math.min(9, secondDepth / bestDepth) : 0;
-  if (!picked) {return { midi: null, depth: Number.isFinite(depthMin) ? depthMin : 1, amb, octFlag };}
+  if (!picked) {return { midi: null, rms: frameRms, depth: Number.isFinite(depthMin) ? depthMin : 1, amb, octFlag };}
 
   const f0 = sampleRate / parabolicTau(cmnd, picked.tau);
-  if (!Number.isFinite(f0) || f0 < 60 || f0 > 1200) {return { midi: null, depth: picked.depth, amb };}
-  return { midi: Math.round(69 + 12 * Math.log2(f0 / 440)), depth: picked.depth, amb, octFlag };
+  if (!Number.isFinite(f0) || f0 < 60 || f0 > 1200) {return { midi: null, rms: frameRms, depth: picked.depth, amb };}
+  // Пич_з (ZCode) · 29.11: midiF — НЕквантованная высота кадра; parabolicTau уже даёт
+  // суб-семпловую точность, а Math.round убивал вибрато на уровне кадра (кривая
+  // витрины linev2 из таких кадров — прямые линии). `midi` остаётся целым:
+  // нотная цепочка живёт на нём без единого изменения поведения.
+  const midiF = 69 + 12 * Math.log2(f0 / 440);
+  /* 01.12 · H4 (Гвен_исс_2, раунд 2): метка ставится ЗДЕСЬ, потому что здесь
+   * единственное место, где известно, что октавный блок действительно вынес
+   * решение по этому кадру. Свойство добавляется только когда оно true —
+   * иначе форма кадра меняется у всех и байт-идентичность без флага рвётся. */
+  const proven = opts.octProvenMode === 'verdict'
+    ? octMode !== 'off'
+    : opts.octProvenMode === 'moved'
+      ? octMode !== 'off' && octFlag !== 0
+      : false;
+  return {
+    midi: Math.round(midiF), midiF, rms: frameRms, depth: picked.depth, amb, octFlag,
+    ...(proven ? { octProven: true } : {}),
+    ...(opts.octDebug && tauPreLengthen !== null ? { tauPick: tauPreLengthen } : {}),
+  };
 }
 
-type Frame = { timeSec: number; midi: number | null; depth: number; amb: number };
+type Frame = { timeSec: number; midi: number | null; midiF?: number; rms?: number; depth: number; amb: number; octFlag?: 0 | 1 | 2; octProven?: boolean };
 
 /**
  * 902: стабилизация кадров перед склейкой в ноты.
@@ -291,8 +382,18 @@ type Frame = { timeSec: number; midi: number | null; depth: number; amb: number 
  *  - медиана по 5 кадрам убирает одиночные выбросы;
  *  - дыры до 2 кадров закрываются: короткий провал не рвёт ноту пополам.
  */
+export interface StabilizeOptions {
+  /**
+   * 702 experimental (?octlift=1): lift a short two-octave dip to the middle
+   * octave when stable neighbours bracket it. Default off; byte-identical when
+   * omitted.
+   */
+  octaveDipLift?: boolean;
+}
+
 export function stabilizeFrames<T extends { timeSec: number; midi: number | null; depth: number; amb: number }>(
   frames: T[],
+  opts: StabilizeOptions = {},
 ): T[] {
   const out = frames.map(f => ({ ...f }));
   // 1) медиана midi по окну ±2 (только голосовые кадры)
@@ -308,6 +409,17 @@ export function stabilizeFrames<T extends { timeSec: number; midi: number | null
       out[i].midi = win[Math.floor(win.length / 2)];
     }
   }
+  // midiF is the unquantised display pitch. Raw YIN can report 49.4 while the
+  // stabilised note is 61; snapping the fractional part into +/-6 semitones of
+  // the note keeps vibrato but removes the octave alias from the rendered line.
+  for (const f of out) {
+    const cell = f as unknown as { midiF?: number | null };
+    if (f.midi === null || f.midi === undefined || typeof cell.midiF !== 'number') {continue;}
+    let d = cell.midiF - f.midi;
+    while (d > 6) {d -= 12;}
+    while (d < -6) {d += 12;}
+    cell.midiF = f.midi + d;
+  }
   // 2) закрыть дыры ≤ 2 кадров, если по краям одна и та же нота
   for (let i = 0; i < out.length; i++) {
     if (out[i].midi !== null) {continue;}
@@ -320,6 +432,43 @@ export function stabilizeFrames<T extends { timeSec: number; midi: number | null
       for (let k = i; k < j; k++) {out[k].midi = before;}
     }
     i = j;
+  }
+  // 3) 702 experimental (?octlift=1): short two-octave dip between stable
+  // neighbours is lifted to the middle octave, not to the neighbour itself.
+  // Default off, so the baseline path stays byte-identical.
+  if (opts.octaveDipLift) {
+    const midiOf = (f: T): number | null => (f.midi === null || f.midi === undefined ? null : f.midi as number);
+    for (let i = 0; i < out.length;) {
+      const base = midiOf(out[i]);
+      if (base === null) { i++; continue; }
+      let j = i;
+      while (j + 1 < out.length) {
+        const next = midiOf(out[j + 1]);
+        if (next === null || Math.abs(next - base) > 1) { break; }
+        j++;
+      }
+      const run = j - i + 1;
+      const before = i > 0 ? midiOf(out[i - 1]) : null;
+      const after = j + 1 < out.length ? midiOf(out[j + 1]) : null;
+      if (run <= 8 && before !== null && after !== null) {
+        const rb = Math.round(before);
+        const ra = Math.round(after);
+        const rx = Math.round(base);
+        let target: number | null = null;
+        if (Math.abs(rb - ra) <= 1 && ra - rx >= 23 && ra - rx <= 25) { target = ra; }
+        else if (ra - rb >= 11 && ra - rb <= 13 && rb - rx >= 11 && rb - rx <= 13) { target = ra - 12; }
+        if (target !== null && target > base) {
+          const delta = target - base;
+          for (let k = i; k <= j; k++) {
+            out[k].midi = target;
+            const cell = out[k] as unknown as { midiF?: number | null; octLifted?: boolean };
+            if (typeof cell.midiF === 'number') { cell.midiF = cell.midiF + delta; }
+            cell.octLifted = true;
+          }
+        }
+      }
+      i = j + 1;
+    }
   }
   return out;
 }
@@ -358,15 +507,26 @@ export function segmentByHysteresis(
   const hyst = opts.hystCents ?? 70;
   const confirm = Math.max(1, opts.confirmFrames ?? 2);
   const bridge = Math.max(0, opts.bridgeFrames ?? 4);
-  const minLen = opts.minLenSec ?? 0.12;
+  const minLen = opts.minLenSec ?? 0.10;
   const displayMin = opts.displayMinLenSec ?? 0.07;
+  // Центр_72 · Правка B: median frame step from the actual run. Used to
+  // measure a note as n frames of sound instead of (n-1) label gaps.
+  const steps: number[] = [];
+  for (let k = 1; k < frames.length; k += 1) {
+    const d = frames[k].timeSec - frames[k - 1].timeSec;
+    if (d > 0) {steps.push(d);}
+  }
+  steps.sort((x, y) => x - y);
+  const dtSec = steps.length > 0
+    ? (steps.length % 2 ? steps[Math.floor(steps.length / 2)] : (steps[steps.length / 2 - 1] + steps[steps.length / 2]) / 2)
+    : 0.02322;
 
   const out: SegmentedNote[] = [];
   type Cur = { midis: number[]; start: number; last: number; depthSum: number; ambMax: number; miss: number };
   let cur: Cur | null = null;
 
   const close = (c: Cur) => {
-    const dur = c.last - c.start;
+    const dur = (c.last - c.start) + dtSec;
     if (dur + 1e-9 < displayMin) {return;}
     const s = c.midis.slice().sort((a, b) => a - b);
     const mean = s.reduce((x, y) => x + y, 0) / s.length;
@@ -485,11 +645,42 @@ function* frameStream(
   const hopSize = opts.hopSize ?? 1024;
   for (let off = 0; off + frameSize <= pcm.length; off += hopSize) {
     const frame = pcm.subarray(off, off + frameSize);
-    const { midi, depth, amb } = detectFrameMidi(frame, sampleRate, opts);
+    const { midi, midiF, rms: frameRms, depth, amb, octFlag, octProven } = detectFrameMidi(frame, sampleRate, opts);
     // 902 · фикс по брифу с 702/Гвен: метка кадра = ЦЕНТР содержимого, не начало.
     // Раньше начало давало систематический сдвиг ~23 мс (half-hop) относительно живого окна.
-    yield { timeSec: (off + frameSize / 2) / sampleRate, midi, depth, amb };
+    // 01.12: octFlag раньше терялся здесь (деструктуризация не включала поле), из-за чего
+    // причину октавных правок нельзя было наблюдать постфактум. Теперь идёт в кадр.
+    // 01.12: octProven идёт тем же путём — он нужен развёртке, а не нотной цепочке.
+    yield {
+      timeSec: (off + frameSize / 2) / sampleRate, midi, midiF, rms: frameRms, depth, amb, octFlag,
+      ...(octProven ? { octProven: true } : {}),
+    };
   }
+}
+
+/**
+ * 01.12 · пост-слой октавного доказательства (T1-D Gwen_iss_2).
+ * Пропускает кадры насквозь, если опция не включена — без флага путь прежний.
+ */
+function evidencePass(
+  frames: Frame[],
+  pcm: Float32Array,
+  sampleRate: number,
+  opts: AnalyzeOptions,
+): Frame[] {
+  if (frames.length === 0) {return frames;}
+  let out = frames;
+  if (opts.octaveEvidence) {
+    out = applyOctaveEvidence(out, pcm, sampleRate, opts.frameSize ?? 2048, {
+      pi: opts.octEvidencePi,
+      window: opts.octEvidenceWindow,
+    }).rows;
+  }
+  if (opts.subharmonicLift) {
+    out = applySubharmonicLift(out, pcm, sampleRate, opts.frameSize ?? 2048,
+      opts.subLiftTheta === undefined ? {} : { theta: opts.subLiftTheta }).rows;
+  }
+  return out;
 }
 
 /** Синхронный разбор — для тестов и для коротких фрагментов. */
@@ -500,10 +691,13 @@ export function analyzePcm(
 ): VocalNote[] {
   // 902 · Ф2-ноты: по умолчанию — гистерезис в центах (см. segmentByHysteresis),
   // старый путь `framesToNotes` оставлен для сравнения через opts.legacySegmentation.
-  const frames = stabilizeFrames([...frameStream(pcm, sampleRate, opts)]);
-  if (opts.legacySegmentation) {return framesToNotes(frames, opts.minLenSec ?? 0.12);}
+  // 01.12: пост-слой октавного доказательства применяется ДО стабилизации (он смотрит
+  // сырые кадры) и только при opts.octaveEvidence.
+  const rawFrames = [...frameStream(pcm, sampleRate, opts)];
+  const frames = stabilizeFrames(evidencePass(rawFrames, pcm, sampleRate, opts), { octaveDipLift: opts.octaveDipLift });
+  if (opts.legacySegmentation) {return framesToNotes(frames, opts.minLenSec ?? 0.10);}
   const seg = segmentByHysteresis(frames, {
-    minLenSec: opts.minLenSec ?? 0.12,
+    minLenSec: opts.minLenSec ?? 0.10,
     hystCents: opts.hystCents,
     confirmFrames: opts.confirmFrames,
     bridgeFrames: opts.bridgeFrames,
@@ -547,13 +741,13 @@ export async function analyzePcmChunked(
   if (signal?.aborted) {throw new DOMException('aborted', 'AbortError');}
   onProgress?.(100);
   // та же сегментация, что и в синхронном пути — иначе окно и полный разбор расходятся
-  const stab = stabilizeFrames(frames);
+  const stab = stabilizeFrames(evidencePass(frames, pcm, sampleRate, opts), { octaveDipLift: opts.octaveDipLift });
   // ⚠️ 17.11: этот флаг читал только синхронный analyzePcm, а два публичных пути
   // (кусочный и оконный) его МОЛЧА игнорировали — A/B «legacy vs 70/2/4» на файлах
   // давал один и тот же результат. Поймано прогоном file-path-dry-run на трёх сидах.
-  if (opts.legacySegmentation) {return framesToNotes(stab, opts.minLenSec ?? 0.12);}
+  if (opts.legacySegmentation) {return framesToNotes(stab, opts.minLenSec ?? 0.10);}
   const seg = segmentByHysteresis(stab, {
-    minLenSec: opts.minLenSec ?? 0.12,
+    minLenSec: opts.minLenSec ?? 0.10,
     hystCents: opts.hystCents,
     confirmFrames: opts.confirmFrames,
     bridgeFrames: opts.bridgeFrames,
@@ -589,16 +783,58 @@ export async function analyzeAudioRange(
     .filter(n => n.endSec >= fromSec && n.startSec <= toSec);
 }
 
+/**
+ * Ключ параметров разбора для кэшей.
+ * 01.12: кэши ключевались ТОЛЬКО по URL — A/B на одном треке (hop, octMode,
+ * новый слой D) молча возвращал старые кадры. Ровно та же болезнь была с
+ * `legacySegmentation` 17.11. Всё, что меняет результат, теперь входит в ключ.
+ */
+function optsKey(opts: AnalyzeOptions): string {
+  return [
+    opts.sampleRate ?? 48000,
+    opts.frameSize ?? 2048,
+    opts.hopSize ?? 1024,
+    opts.octMode ?? 'off',
+    opts.residueMode === 'both' ? 'res2' : 'res0',
+    opts.octProvenMode ?? 'off',
+    opts.octDebug ? 'dbg1' : 'dbg0',
+    opts.octMargin ?? 0.15,
+    opts.minRms ?? 0.012,
+    opts.maxDepth ?? 0.8,
+    opts.tolerance ?? 0.10,
+    opts.minLenSec ?? 0.10,
+    opts.hystCents ?? 70,
+    Math.max(1, opts.confirmFrames ?? 2),
+    Math.max(0, opts.bridgeFrames ?? 4),
+    opts.displayMinLenSec ?? 0.07,
+    opts.octaveEvidence
+      ? `oct1:${opts.octEvidencePi ?? ''}:${opts.octEvidenceWindow ?? ''}`
+      : 'oct0',
+    opts.subharmonicLift
+      ? `sub1:${opts.subLiftTheta ?? ''}`
+      : 'sub0',
+    opts.legacySegmentation ? 'leg1' : 'leg0',
+    opts.octaveDipLift ? 'dip1' : 'dip0',
+    opts.keepSpikes ? 'spk1' : 'spk0',
+  ].join('|');
+}
+
+export function analyzeOptionsKey(opts: AnalyzeOptions): string {
+  return optsKey(opts);
+}
+
 /** Декодированный стем держим в памяти: окна режутся из него, без повторного decode. */
 const pcmCache = new Map<string, { pcm: Float32Array; sampleRate: number }>();
-const vocalsFrameCache = new Map<string, Frame[]>();
+const vocalsFrameCache = new Map<string, { key: string; frames: Frame[] }>();
 
 export function clearDecodedCache(url?: string): void {
-  if (url) {pcmCache.delete(url);} else {pcmCache.clear();}
+  if (!url) {pcmCache.clear(); return;}
+  for (const k of [...pcmCache.keys()]) {if (k === url || k.startsWith(`${url}|`)) {pcmCache.delete(k);}}
 }
 
 export async function decodeVocals(url: string, opts: AnalyzeOptions = {}): Promise<{ pcm: Float32Array; sampleRate: number } | null> {
-  const cached = pcmCache.get(url);
+  const cacheKey = `${url}|sr:${opts.sampleRate ?? 48000}`;
+  const cached = pcmCache.get(cacheKey);
   if (cached) {return cached;}
   const res = await fetch(url);
   const buf = await res.arrayBuffer();
@@ -607,19 +843,19 @@ export async function decodeVocals(url: string, opts: AnalyzeOptions = {}): Prom
   const ctx = new Ctx(1, 1, opts.sampleRate ?? 48000);
   const audio = await ctx.decodeAudioData(buf);
   const value = { pcm: audio.getChannelData(0), sampleRate: audio.sampleRate };
-  pcmCache.set(url, value);
+  pcmCache.set(cacheKey, value);
   return value;
 }
 
 /** Кэш разобранных стемов: повторный трек не разбирается заново. */
-const vocalsCache = new Map<string, VocalNote[]>();
+const vocalsCache = new Map<string, { key: string; notes: VocalNote[] }>();
 
 export function clearVocalsCache(url?: string): void {
   if (url) {vocalsCache.delete(url);} else {vocalsCache.clear();}
 }
 
 export function getCachedVocals(url: string): VocalNote[] | undefined {
-  return vocalsCache.get(url);
+  return vocalsCache.get(url)?.notes;
 }
 
 /**
@@ -637,8 +873,9 @@ export async function analyzeVocalsFrames(
   onProgress?: (pct: number) => void,
   signal?: AbortSignal,
 ): Promise<Frame[]> {
+  const key = optsKey(opts);
   const cached = vocalsFrameCache.get(url);
-  if (cached) {onProgress?.(100); return cached;}
+  if (cached && cached.key === key) {onProgress?.(100); return cached.frames;}
   const dec = await decodeVocals(url, opts);
   if (!dec) {return [];}
   const frames: Frame[] = [];
@@ -657,8 +894,10 @@ export async function analyzeVocalsFrames(
   }
   if (signal?.aborted) {throw new DOMException('aborted', 'AbortError');}
   onProgress?.(100);
-  vocalsFrameCache.set(url, frames);
-  return frames;
+  // 01.12 · слой D: применяем ДО кэша и ДО стабилизации — он смотрит сырые кадры.
+  const withEvidence = evidencePass(frames, dec.pcm, dec.sampleRate, opts);
+  vocalsFrameCache.set(url, { key, frames: withEvidence });
+  return withEvidence;
 }
 
 export function clearVocalsFramesCache(url?: string): void {
@@ -675,8 +914,9 @@ export async function analyzeVocalsUrl(
   onProgress?: (pct: number) => void,
   signal?: AbortSignal,
 ): Promise<VocalNote[]> {
+  const key = optsKey(opts);
   const cached = vocalsCache.get(url);
-  if (cached) {onProgress?.(100); return cached;}
+  if (cached && cached.key === key) {onProgress?.(100); return cached.notes;}
 
   const res = await fetch(url);
   const buf = await res.arrayBuffer();
@@ -690,7 +930,7 @@ export async function analyzeVocalsUrl(
   if (signal?.aborted) {throw new DOMException('aborted', 'AbortError');}
   const pcm = audio.getChannelData(0);
   const notes = await analyzePcmChunked(pcm, audio.sampleRate, opts, onProgress, signal);
-  vocalsCache.set(url, notes);
+  vocalsCache.set(url, { key, notes });
   return notes;
 }
 

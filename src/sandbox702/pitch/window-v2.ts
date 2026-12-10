@@ -32,7 +32,9 @@ export function pickWindowV2(
       pickTau: -1,
       edge: false,
       halfDepth: Number.POSITIVE_INFINITY,
+      halfTau: -1,
       halfF0: 0,
+      pickedF0: 0,
       refHz: refHz ?? null,
     };
   }
@@ -44,8 +46,8 @@ export function pickWindowV2(
     return {
       f0: 0, source: 'blind', octUp: false,
       winDepth: Number.POSITIVE_INFINITY, unconfirmed: true,
-      pickTau: -1, edge: false, halfDepth: Number.POSITIVE_INFINITY,
-      halfF0: 0, refHz,
+      pickTau: -1, edge: false,       halfDepth: Number.POSITIVE_INFINITY,
+      halfTau: -1, halfF0: 0, pickedF0: 0, refHz,
     };
   }
 
@@ -102,7 +104,9 @@ export function pickWindowV2(
     pickTau: pick,
     edge,
     halfDepth,
+    halfTau,
     halfF0,
+    pickedF0,
     refHz,
   };
 }

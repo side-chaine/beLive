@@ -38,7 +38,7 @@ export interface PitchFrameV3 {
   tContentMs: number;
   /** использованная Δ (мс) — из LatencyModel */
   deltaUsedMs: number;
-  /** физическая Δ (мс) = out + in + τ_react */
+  /** R1b: машинная Δ (мс) = commit + output + input; performer в неё не входит */
   deltaPhysMs: number;
   /** оценочная Δ (мс), если оценщик активен; 0 иначе */
   deltaEstMs: number;
@@ -67,7 +67,7 @@ export interface PitchFrameV3 {
 }
 
 export interface RefPoint {
-  /** секунды, performance.now() / 1000 */
+  /** R1b: секунды AudioContext (content-center из currentFrame), не performance.now */
   t: number;
   hz: number;
 }
@@ -106,7 +106,10 @@ export interface WindowV2Result {
   pickTau: number;
   edge: boolean;
   halfDepth: number;
+  halfTau: number;
   halfF0: number;
+  /** Полный лаг до возможной транспозиции — нужен, чтобы откатить удержание. */
+  pickedF0: number;
   refHz: number | null;
 }
 

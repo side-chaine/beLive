@@ -18,6 +18,7 @@ import {
   type ReferenceSamplePoint,
 } from '../../sandbox702/pitch/reference-line';
 import type { Frame } from './contract';
+import { DEV_DIAGNOSTICS, diagnosticHas } from '../../sandbox702/pitchline/dev-diagnostics';
 
 export type ReferenceLinePath = 'bridge' | 'stem';
 
@@ -157,7 +158,7 @@ export function markReferenceLineFeed(path: ReferenceLinePath, startedAt: number
 /** Зонд для браузера: только под `?s702=1`. */
 export function installReferenceLineProbe(): void {
   if (typeof window === 'undefined') { return }
-  if (!new URLSearchParams(window.location.search).has('s702')) { return }
+  if (!diagnosticHas(DEV_DIAGNOSTICS, new URLSearchParams(window.location.search), 's702')) { return }
   const w = window as unknown as Record<string, unknown>;
   if (w.__s702RefLine) { return }
   // Зонд обязан отвечать объектом сразу: `null` в консоли выглядит как поломка,

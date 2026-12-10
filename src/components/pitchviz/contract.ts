@@ -18,6 +18,8 @@ export interface Frame {
   analyzed?: boolean
   /** v1r3: кадр требует вердикта (есть высота, но судить ещё нельзя) */
   needsVerdict?: boolean
+  /** R4.2: короткий октавный фрагмент сложен классификатором, не исходные данные */
+  octFolded?: boolean
 }
 export interface VoiceFrame {
   tContent: number; f0Cents: number | null; conf: number; octUp: boolean
