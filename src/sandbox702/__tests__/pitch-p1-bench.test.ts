@@ -107,19 +107,22 @@ function verdict(base: Row[], run: Row[], truthAt: (t: number) => number | null)
   return { changed, keep, wrong, other }
 }
 
-const CONFIGS: Array<{ id: string; opts: LayerOpts }> = [
-  { id: 'A-ev0-lift0', opts: { octMode: 'off' } },
-  { id: 'A-ev1-lift0', opts: { octMode: 'off', octaveEvidence: true } },
-  { id: 'A-ev0-lift1', opts: { octMode: 'off', subharmonicLift: true } },
-  { id: 'A-ev1-lift1', opts: { octMode: 'off', octaveEvidence: true, subharmonicLift: true } },
-  { id: 'B-pick-off', opts: { octMode: 'off' } },
-  { id: 'B-pick-fund', opts: { octMode: 'fundamental' } },
-]
+const CONFIGS: Array<{ id: string; opts: LayerOpts }> = (() => {
+  const out: Array<{ id: string; opts: LayerOpts }> = []
+  for (const o of [0, 1]) for (const e of [0, 1]) for (const l of [0, 1]) {
+    out.push({ id: `f-${o}${e}${l}`, opts: {
+      octMode: o ? 'fundamental' : 'off', octaveEvidence: !!e, subharmonicLift: !!l,
+    } })
+  }
+  return out
+})()
 
 describe('P1 bench · synthetic', () => {
-  it('A{00} ≡ B{off}: одинаковые опции в CONFIGS', () => {
-    expect(CONFIGS.find((c) => c.id === 'A-ev0-lift0')!.opts)
-      .toEqual(CONFIGS.find((c) => c.id === 'B-pick-off')!.opts)
+  it('CONFIGS: полный 2³ без дублей', () => {
+    expect(CONFIGS).toHaveLength(8)
+    expect(new Set(CONFIGS.map((c) => c.id)).size).toBe(8)
+    const combos = new Set(CONFIGS.map((c) => `${c.opts.octMode === 'fundamental' ? 1 : 0}${c.opts.octaveEvidence ? 1 : 0}${c.opts.subharmonicLift ? 1 : 0}`))
+    expect(combos.size).toBe(8)
   })
 
   it('shape и контракт нарезки кадров', () => {
@@ -152,6 +155,30 @@ describe('P1 bench · synthetic', () => {
       }
       report[c.id] = per
     }
+    const yates = (caseId: string, metric: 'changed' | 'keep' | 'wrong'): Record<string, number> => {
+      const per = report[caseId] as Record<string, Record<string, number>>
+      const y = (o: number, e: number, l: number): number => per[`f-${o}${e}${l}`]?.[metric] ?? 0
+      const mean = (sel: (o: number, e: number, l: number) => boolean): number => {
+        let s = 0, n = 0
+        for (const o of [0, 1]) for (const e of [0, 1]) for (const l of [0, 1]) if (sel(o, e, l)) { s += y(o, e, l); n++ }
+        return n ? s / n : 0
+      }
+      return {
+        oct: mean((o) => o === 1) - mean((o) => o === 0),
+        ev: mean((_, e) => e === 1) - mean((_, e) => e === 0),
+        lift: mean((_, __, l) => l === 1) - mean((_, __, l) => l === 0),
+        octEv: mean((o, e) => o === 1 && e === 1) - mean((o, e) => o === 1 && e === 0) - mean((o, e) => o === 0 && e === 1) + mean((o, e) => o === 0 && e === 0),
+        octLift: mean((o, _, l) => o === 1 && l === 1) - mean((o, _, l) => o === 1 && l === 0) - mean((o, _, l) => o === 0 && l === 1) + mean((o, _, l) => o === 0 && l === 0),
+        evLift: mean((_, e, l) => e === 1 && l === 1) - mean((_, e, l) => e === 1 && l === 0) - mean((_, e, l) => e === 0 && l === 1) + mean((_, e, l) => e === 0 && l === 0),
+        triple: mean((o, e, l) => o === 1 && e === 1 && l === 1) - mean((o, e, l) => o === 1 && e === 1 && l === 0) - mean((o, e, l) => o === 1 && e === 0 && l === 1) - mean((o, e, l) => o === 0 && e === 1 && l === 1) + mean((o, e, l) => o === 1 && e === 0 && l === 0) + mean((o, e, l) => o === 0 && e === 1 && l === 0) + mean((o, e, l) => o === 0 && e === 0 && l === 1) - mean((o, e, l) => o === 0 && e === 0 && l === 0),
+      }
+    }
+    const interactions: Record<string, unknown> = {}
+    for (const c of CASES.filter((x) => x.cls !== 'D')) {
+      interactions[c.id] = { wrong: yates(c.id, 'wrong'), changed: yates(c.id, 'changed'), keep: yates(c.id, 'keep') }
+    }
+    // eslint-disable-next-line no-console
+    console.log('YATES ' + JSON.stringify(interactions))
     // C-класс: ни одна конфигурация не имеет права дать 'wrong' на контролях.
     for (const c of CASES.filter((x) => x.cls === 'C')) {
       const per = report[c.id] as Record<string, { wrong: number }>
@@ -161,7 +188,7 @@ describe('P1 bench · synthetic', () => {
     }
     // eslint-disable-next-line no-console
     console.log('BENCH ' + JSON.stringify(report))
-  })
+  }, 60000)
 
   it('случайная фаза и свип расстройки (запись, без ассерта на вердикт)', () => {
     const out: Record<string, unknown> = {}
@@ -202,6 +229,21 @@ describe('P1 bench · synthetic', () => {
     const onClean = applySubharmonicLift([rowAt(0.75)], mixed, SR, FRAME, {})
     expect(onScream.lifted).toBe(1)
     expect(onClean.lifted).toBe(0)
+  })
+
+  it('D-класс: фактическое поведение (range-policy)', () => {
+    const out: Record<string, unknown> = {}
+    for (const c of CASES.filter((x) => x.cls === 'D')) {
+      const rows = runPipeline(c.pcm, { octMode: 'off' }).rows
+      const midis = [...new Set(rows.map((r) => r.midi))]
+      out[c.id] = { midis, rangeViolation: rows.some((r) => r.midi !== null) }
+    }
+    // eslint-disable-next-line no-console
+    console.log('RANGE ' + JSON.stringify(out))
+    // D1 2000 Гц: документируем известный дефект — уверенная октава вниз (987.77 Гц, midi 83).
+    expect((out['D1-HIGH'] as { rangeViolation: boolean }).rangeViolation).toBe(true)
+    // D2 58.27 Гц: ниже нижней границы, ожидаемо midi=null.
+    expect((out['D2-LOW'] as { rangeViolation: boolean }).rangeViolation).toBe(false)
   })
 
   it('P2 · pickWindowV2: три refHz на кейс', () => {
