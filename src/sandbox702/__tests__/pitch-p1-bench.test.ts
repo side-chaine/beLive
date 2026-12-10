@@ -376,6 +376,36 @@ describe('P1 bench · synthetic', () => {
     const rep010 = report['f-010'] as { evReasons?: Record<string, number> | null }
     expect(cand.filter((x) => x.reason === 'no-octave-support').length).toBe(rep010.evReasons?.['no-octave-support'] ?? 0)
     expect(shifts.length).toBe((report['f-100'] as { changed: number }).changed)
+
+    const offRows = runPipeline(ex, { octMode: 'off', preferHarmonicOctave: false }).rows
+    const tAB = performance.now()
+    const onRows = runPipeline(ex, { octMode: 'off', preferHarmonicOctave: true }).rows
+    const msAB = performance.now() - tAB
+    let changed = 0, up = 0, down = 0, confUp = 0, confDown = 0, deadZoneChanged = 0
+    const confOf = (d: number): number => Math.max(0.05, Math.min(1, 1 - d))
+    for (let i = 0; i < offRows.length; i++) {
+      const b = offRows[i]
+      const r = onRows[i]
+      if (!b || !r) continue
+      const bm = b.midi ?? null
+      const rm = r.midi ?? null
+      if (bm !== rm) {
+        changed++
+        if (bm !== null && rm !== null) { if (rm > bm) up++; else down++ }
+        if (bm !== null) {
+          const hz = 440 * Math.pow(2, (bm - 69) / 12)
+          if (hz <= 130.4) deadZoneChanged++
+        }
+      }
+      const bc = confOf(b.depth)
+      const rc = confOf(r.depth)
+      if (bc < 0.5 && rc >= 0.5) confUp++
+      if (bc >= 0.5 && rc < 0.5) confDown++
+    }
+    // eslint-disable-next-line no-console
+    console.log('AB-HARM ' + JSON.stringify({ changed, up, down, confUp, confDown, deadZoneChanged, ms: +msAB.toFixed(1) }))
+    // preferHarmonicOctave срабатывает только при 2τ<tauMax ⇒ f0>130.4 Гц; ниже изменений быть не может.
+    expect(deadZoneChanged).toBe(0)
   }, 60000)
 
   it('T12 HARM A/B на стимулах', () => {
