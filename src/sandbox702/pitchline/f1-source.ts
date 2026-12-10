@@ -10,7 +10,7 @@ import { buildContour } from './buildContour'
 import { DEV_DIAGNOSTICS, diagnosticValue } from './dev-diagnostics'
 
 /** Bump when detector, preprocessing or contour rules change; this invalidates persistent F1 cache. */
-export const F1_ALGORITHM_VERSION = 'f1-v1-2026-12-07'
+export const F1_ALGORITHM_VERSION = 'f1-v2-2026-12-10'
 
 /**Detector rows before the F1 adapter. No octave classifier, no display smoothing. */
 export interface F1Row {
