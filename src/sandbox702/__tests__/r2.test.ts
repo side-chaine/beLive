@@ -148,8 +148,10 @@ describe('r2 harness', () => {
     // eslint-disable-next-line no-console
     console.log('R2B ' + JSON.stringify(t.counts) + ' covMin=' + t.coverageMin.toFixed(3) + ' covMean=' + t.coverageMean.toFixed(3))
     expect(dump.n).toBe(265)
-    // Замер MP-38: при preferHarmonicOctave=true счётчики не изменились
-    // (R2B-NEW = 243/18/88/25, coverage 0.850) — ассерт остаётся прежним.
+    // Фикстура снята ДО гармонической проверки (265 нот). В браузере при
+    // preferHarmonicOctave=true (дефолт) контур даёт 260 нот и
+    // 246/16/89/23, coverage 0.612 — но это ДРУГОЙ контур, не эта фикстура.
+    // Здесь пиним исходную фикстуру; новый замер живёт в отчётах и коммите.
     expect(t.counts).toEqual({ match: 243, octave: 18, other: 88, absent: 25 })
   })
 })
