@@ -47,6 +47,8 @@ describe('r2 harness', () => {
 
   it('T3 октава и её границы', () => {
     expect(r2Table(bth, pitch(bth, 1200)).counts.octave).toBe(374)
+    // coverage высотно-осознанна: октавный сдвиг не покрывает ref
+    expect(r2Table(bth, pitch(bth, 1200)).rows.every((r) => r.refCoverage === 0)).toBe(true)
     expect(r2Table(bth, pitch(bth, 1150)).counts.octave).toBe(374)
     expect(r2Table(bth, pitch(bth, 1250)).counts.octave).toBe(374)
     expect(r2Table(bth, pitch(bth, 1149)).counts.other).toBe(374)
@@ -124,9 +126,12 @@ describe('r2 harness', () => {
     for (let i = 0; i < bth.length; i++) {
       const len = bth[i].tEndSec - bth[i].tStartSec
       const gap = i > 0 ? bth[i].tStartSec - bth[i - 1].tEndSec : Infinity
-      if (gap <= 1e-9) exact++
-      // свой кандидат даёт len−0.02; предыдущий после сдвига добавляет (0.02−gap), если gap<0.02
-      const expected = gap >= 0.02 ? (len - 0.02) / len : gap <= 1e-9 ? 1 : (len - gap) / len
+      const prevSame = i > 0 && Math.abs(bth[i - 1].pitchCents - bth[i].pitchCents) <= 50
+      if (prevSame && gap <= 1e-9) exact++
+      // coverage высотно-осознанна: сосед добавляет перекрытие только при той же высоте
+      const expected = prevSame && gap < 0.02
+        ? (gap <= 1e-9 ? 1 : (len - gap) / len)
+        : (len - 0.02) / len
       expect(cov[i]).toBeCloseTo(expected, 12)
     }
     // eslint-disable-next-line no-console

@@ -63,11 +63,13 @@ function overlapSec(a0: number, a1: number, b0: number, b1: number): number {
   return Math.max(0, Math.min(a1, b1) - Math.max(a0, b0))
 }
 
-/** Доля каждой ref-ноты, покрытая объединением перекрытий кандидатов. Полуоткрытые интервалы. */
-export function coveragePerRefNote(ref: readonly R2Note[], cand: readonly R2Note[]): number[] {
+/** Доля каждой ref-ноты, покрытая объединением перекрытий кандидатов, чья высота
+ *  в пределах matchCents от ref. Полуоткрытые интервалы. */
+export function coveragePerRefNote(ref: readonly R2Note[], cand: readonly R2Note[], matchCents = 50): number[] {
   return ref.map((r) => {
     const iv: Array<[number, number]> = []
     for (const c of cand) {
+      if (Math.abs(c.pitchCents - r.pitchCents) > matchCents) continue
       const s = Math.max(r.tStartSec, c.tStartSec)
       const e = Math.min(r.tEndSec, c.tEndSec)
       if (e > s) iv.push([s, e])
@@ -90,7 +92,7 @@ export function coveragePerRefNote(ref: readonly R2Note[], cand: readonly R2Note
 export function r2Table(ref: readonly R2Note[], cand: readonly R2Note[], opts: R2Options = {}): R2Table {
   const matchCents = opts.matchCents ?? 50
   const gridTolSec = opts.gridTolSec ?? 0.05
-  const cov = coveragePerRefNote(ref, cand)
+  const cov = coveragePerRefNote(ref, cand, matchCents)
   const rows: R2Row[] = ref.map((r, i) => {
     let best: R2Note | null = null
     let bestOv = 0
