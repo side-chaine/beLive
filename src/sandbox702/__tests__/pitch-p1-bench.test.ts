@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { detectFrameMidi, stabilizeFrames, type AnalyzeOptions } from '../upcoming-notes'
-import { applyOctaveEvidence } from '../pitch/octave-evidence'
+import { applyOctaveEvidence, octaveEvidenceAt } from '../pitch/octave-evidence'
 import { applySubharmonicLift } from '../pitch/subharmonic-lift'
 import { computeCmnd } from '../pitch/yin-core'
 import { pickWindowV2 } from '../pitch/window-v2'
@@ -353,5 +353,28 @@ describe('P1 bench · synthetic', () => {
     console.log('STEM ' + JSON.stringify({ seconds: sec, fromSec: start / 48000, srcSr: sr, frames: baseline.length, report }))
     const all = Object.values(report) as Array<{ changed: number; lifted: number }>
     console.log('STEM-STOP ' + JSON.stringify({ changedTotal: all.reduce((s, x) => s + x.changed, 0), liftedTotal: all.reduce((s, x) => s + x.lifted, 0) }))
-  }, 30000)
+    const cand: Array<Record<string, unknown>> = []
+    for (let i = 0; i < baseline.length; i++) {
+      const r = baseline[i]
+      if (r.midi === null) continue
+      const off = Math.round(r.timeSec * 48000 - FRAME / 2)
+      if (off < 0 || off + FRAME > ex.length) continue
+      const res = octaveEvidenceAt(ex.subarray(off, off + FRAME), baseline, i, 48000, {})
+      if (res.reason === 'no-octave-support' || res.reason === 'absent-and-supported') {
+        cand.push({ i, t: +r.timeSec.toFixed(3), midi: r.midi, verdict: res.verdict, reason: res.reason, prom: +res.prominence.toFixed(3) })
+      }
+    }
+    const rowsF = runPipeline(ex, { octMode: 'fundamental' }).rows
+    const shifts: Array<Record<string, unknown>> = []
+    for (let i = 0; i < baseline.length; i++) {
+      const a = baseline[i]?.midi ?? null
+      const b = rowsF[i]?.midi ?? null
+      if (a !== null && b !== null && a !== b) shifts.push({ i, t: +baseline[i].timeSec.toFixed(3), from: a, to: b, d: +(b - a).toFixed(3) })
+    }
+    // eslint-disable-next-line no-console
+    console.log('STEM-DIAG ' + JSON.stringify({ cand, shiftsN: shifts.length, shifts: shifts.slice(0, 60) }))
+    const rep010 = report['f-010'] as { evReasons?: Record<string, number> | null }
+    expect(cand.filter((x) => x.reason === 'no-octave-support').length).toBe(rep010.evReasons?.['no-octave-support'] ?? 0)
+    expect(shifts.length).toBe((report['f-100'] as { changed: number }).changed)
+  }, 60000)
 })
