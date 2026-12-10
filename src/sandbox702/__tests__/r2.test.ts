@@ -133,4 +133,16 @@ describe('r2 harness', () => {
     console.log('MASK exact=' + exact + ' cov1=' + cov.filter((c) => c === 1).length)
     expect(cov.filter((c) => c === 1).length).toBe(exact)
   })
+
+  it('T11 R2CAND BTH: реальные числа', () => {
+    const p = resolve(cwd(), 'src/sandbox702/pitchline/r2-cand-bth-1796912569053-2026-12-10.json')
+    if (!existsSync(p)) return
+    const dump = JSON.parse(readFileSync(p).toString('utf8')) as { n: number; notes: Array<[number, number, number]> }
+    const cand = dump.notes.map(([t0, t1, pc], i) => ({ id: `c${i}`, tStartSec: t0, tEndSec: t1, pitchCents: pc }))
+    const t = r2Table(bth, cand)
+    // eslint-disable-next-line no-console
+    console.log('R2B ' + JSON.stringify(t.counts) + ' covMin=' + t.coverageMin.toFixed(3) + ' covMean=' + t.coverageMean.toFixed(3))
+    expect(dump.n).toBe(265)
+    expect(t.counts).toEqual({ match: 243, octave: 18, other: 88, absent: 25 })
+  })
 })
