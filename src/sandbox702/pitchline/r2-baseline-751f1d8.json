@@ -1,0 +1,49 @@
+{
+  "head": "751f1d8",
+  "branch": "pitch-solutions-2026-12-10",
+  "p0Commit": "751f1d8",
+  "note": "Baseline R2-a: эталонные probe-ноты против самих себя. Реальные cand-ноты появятся в R2-b (браузерный DEV-дамп). Метки short/ragged/post_jump 702 НЕ ратифицированы и в счётчики не входят.",
+  "probes": {
+    "bth": {
+      "file": "public/probe-linkin-park-breaking-the-habit.out.txt",
+      "sha256": "8a8ded0d2321869fa86c2d0c6695955733a6f0cac67c0f6725b295f00e1749b5",
+      "declared": 374,
+      "parsed": 374,
+      "durSec": 196.11
+    },
+    "bthGolden": {
+      "file": "public/probe-1795635281362.out.txt",
+      "sha256": "8a8ded0d2321869fa86c2d0c6695955733a6f0cac67c0f6725b295f00e1749b5",
+      "note": "побайтно равен bth (одинаковый SHA), фикстура bth-probe-fixture.ts сгенерирована из него"
+    },
+    "fti": {
+      "file": "public/probe-from-the-inside.out.txt",
+      "sha256": "9a9529934c7b6bf33f8f6b3e50df4ea4939d666d2ae297981be3aff365f72397",
+      "declared": 268,
+      "parsed": 268,
+      "durSec": 175.53
+    }
+  },
+  "contiguity": {
+    "bth": { "transitions": 373, "equalEnds": 121 },
+    "fti": { "transitions": 267, "equalEnds": 54 }
+  },
+  "cases": {
+    "selfMatch": { "match": 374, "octave": 0, "other": 0, "absent": 0, "coverageMin": 1 },
+    "plus1200": { "octave": 374 },
+    "boundaries": { "1150": "octave", "1250": "octave", "1149": "other", "1251": "other" },
+    "drop10": { "absent": 37, "match": 337 },
+    "shift002": { "match": 374, "onRefGrid": true, "coverage0": 0.8666666666666667 },
+    "matchCents": {
+      "offset30": { "match50": 374, "match35_8": 374 },
+      "offset40": { "match50": 374, "other35_8": 374 },
+      "offset60": { "other50": 374, "other35_8": 374 }
+    },
+    "join": { "pairs": 374, "keys": ["base", "cand", "onRefGrid", "refCoverage", "refId"], "broken": 374, "fixed": 0 },
+    "mask": { "exact": 121, "cov1": 121 }
+  },
+  "gates": {
+    "tsc": 0,
+    "vitest": { "file": "src/sandbox702/__tests__/r2.test.ts", "tests": 10, "passed": 10 }
+  }
+}
