@@ -34,9 +34,15 @@ describe('MP-F1-00 options key completeness', () => {
   it('keeps explicit defaults equivalent to omitted values', () => {
     expect(analyzeOptionsKey({})).toBe(analyzeOptionsKey({
       sampleRate: 48000, frameSize: 2048, hopSize: 1024, octMode: 'off',
+      preferHarmonicOctave: true,
       octMargin: 0.15, minRms: 0.012, maxDepth: 0.8, tolerance: 0.10,
       minLenSec: 0.10, hystCents: 70, confirmFrames: 2, bridgeFrames: 4,
       displayMinLenSec: 0.07,
     }));
+  });
+
+  it('changes on preferHarmonicOctave (default true)', () => {
+    expect(analyzeOptionsKey({ preferHarmonicOctave: false })).not.toBe(analyzeOptionsKey({}));
+    expect(analyzeOptionsKey({ preferHarmonicOctave: true })).toBe(analyzeOptionsKey({}));
   });
 });

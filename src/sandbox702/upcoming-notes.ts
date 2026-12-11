@@ -806,6 +806,7 @@ function optsKey(opts: AnalyzeOptions): string {
     opts.frameSize ?? 2048,
     opts.hopSize ?? 1024,
     opts.octMode ?? 'off',
+    opts.preferHarmonicOctave === false ? 'harm0' : 'harm1',
     opts.residueMode === 'both' ? 'res2' : 'res0',
     opts.octProvenMode ?? 'off',
     opts.octDebug ? 'dbg1' : 'dbg0',
