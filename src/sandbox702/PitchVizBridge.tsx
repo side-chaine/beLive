@@ -380,6 +380,14 @@ export function PitchVizBridge(): null {
       try {
         await mic.initFromMic();
         if (stopped) {mic.destroy(); return;}
+        // R1b: адаптер штампует content-center, поэтому commit уже учтён;
+        // мост вычитает только output+input, иначе 149.333 мс снимутся дважды.
+        const aligned = mic as unknown as {
+          machineAlignmentSec?: number;
+          inputLatencyKnown?: boolean;
+        };
+        liveMap.latencySec = aligned.machineAlignmentSec ?? 0;
+        liveMap.measured = aligned.inputLatencyKnown ?? false;
         setState('mic-only', 'микрофон подключён · эталона ещё нет');
         logS2('mic-init');
         for (const ms of S2_TIMES_MS) {

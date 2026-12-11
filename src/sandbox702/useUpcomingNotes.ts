@@ -6,6 +6,7 @@ import {
 import {
   analyzeAudioRange, decodeVocals, getVocalsUrl, type VocalNote,
 } from './upcoming-notes';
+import { DEV_DIAGNOSTICS, diagnosticParam } from './pitchline/dev-diagnostics';
 
 /**
  * 902 · Ф1.3 · предстоящие ноты по требованию (окнами).
@@ -30,6 +31,18 @@ export interface UpcomingState {
 }
 
 export function useUpcomingNotes(nowSec: number, aheadSec = AHEAD_SEC): UpcomingState {
+  /* 01.12 · ?oct=1 — экспериментальный пост-слой октавного доказательства (Gwen_iss_2 T1-D).
+   * Без флага путь прежний байт-в-байт. P3b: только DEV. */
+  const diagParams = typeof window !== 'undefined'
+    ? new URLSearchParams(window.location.search) : null;
+  const octEvidence = diagnosticParam(DEV_DIAGNOSTICS, diagParams, 'oct');
+  /* Центр_72 · 01.12 · CHORUS-OCTAVE З2: ?sublift=1 — пост-слой подъёма субгармоники
+   * (pitch/subharmonic-lift.ts) — паритет с ?oct=1 на оконном пути нот. Выкл. по умолчанию. */
+  const subLift = diagnosticParam(DEV_DIAGNOSTICS, diagParams, 'sublift');
+  /* 702 · 01.12 · ?octroot=1 = residue both + sublift; ?residue=both — только корень. */
+  const octRoot = diagnosticParam(DEV_DIAGNOSTICS, diagParams, 'octroot');
+  const residueBoth = octRoot || diagnosticParam(DEV_DIAGNOSTICS, diagParams, 'residue', 'both');
+  const subLiftEffective = subLift || octRoot;
   const [url, setUrl] = useState<string | null>(() => getVocalsUrl());
   const [notes, setNotes] = useState<VocalNote[]>([]);
   const [scanned, setScanned] = useState<number[]>([]);
@@ -86,7 +99,8 @@ export function useUpcomingNotes(nowSec: number, aheadSec = AHEAD_SEC): Upcoming
         const idx = queueRef.current.shift()!;
         if (scannedRef.current.has(idx)) {continue;}
         const { fromSec, toSec } = windowRange(idx);
-        const part = await analyzeAudioRange(dec.pcm, dec.sampleRate, fromSec, toSec, {}, 0.35, abortRef.current?.signal);
+        // 01.12: ?oct=1 включает пост-слой октавного доказательства и на оконном пути.
+        const part = await analyzeAudioRange(dec.pcm, dec.sampleRate, fromSec, toSec, { octaveEvidence: octEvidence, subharmonicLift: subLiftEffective, residueMode: residueBoth ? 'both' : 'legacy' }, 0.35, abortRef.current?.signal);
         if (abortRef.current?.signal.aborted) {break;}
         scannedRef.current.add(idx);
         setScanned([...scannedRef.current]);

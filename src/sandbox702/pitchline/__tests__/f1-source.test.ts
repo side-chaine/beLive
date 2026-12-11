@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { buildF1Source, f1Params, f1SampleClock } from '../f1-source'
+import { buildF1Source, f1Params, f1SampleClock, f1SourceKey } from '../f1-source'
 import type { F1Row } from '../f1-source'
+import { variantContourParams } from '../ab-variant'
 
 const row = (timeSec: number, midiF: number, depth = 0.1): F1Row => ({
   timeSec,
@@ -63,5 +64,42 @@ describe('MP-F1-01 source / timebase', () => {
     const src = buildF1Source(rows, identity(48000, 1024))
     expect(src.contour.segments.length).toBeGreaterThanOrEqual(1)
     expect(src.contour.notes.length).toBeGreaterThanOrEqual(1)
+  })
+
+  it('Y contour params are byte-compatible with the control params', () => {
+    const base = f1Params(48000, 1024)
+    expect(variantContourParams(base, 'Y')).toEqual(base)
+  })
+
+  it('X tightens jump, gap and note minimum from the runtime hop', () => {
+    const x48 = variantContourParams(f1Params(48000, 1024), 'X')
+    expect(x48.jumpCents).toBe(70)
+    expect(x48.gapBreakMs).toBeCloseTo((1024 / 48000) * 1000 * 2, 6)
+    expect(x48.minNoteMs).toBeCloseTo((1024 / 48000) * 1000 * 6, 6)
+    const x44 = variantContourParams(f1Params(44100, 1024), 'X')
+    expect(x44.gapBreakMs).toBeCloseTo((1024 / 44100) * 1000 * 2, 6)
+    expect(x44.minNoteMs).toBeCloseTo((1024 / 44100) * 1000 * 6, 6)
+  })
+
+  it('X splits a 100-cent step that Y keeps as one note', () => {
+    const hopSec = 1024 / 48000
+    const rows = [
+      ...Array.from({ length: 10 }, (_, i) => row(i * hopSec, 57)),
+      ...Array.from({ length: 10 }, (_, i) => row((10 + i) * hopSec, 58)),
+    ]
+    const id = identity(48000, 1024)
+    const y = buildF1Source(rows, id, variantContourParams(f1Params(48000, 1024), 'Y'))
+    const x = buildF1Source(rows, id, variantContourParams(f1Params(48000, 1024), 'X'))
+    expect(y.contour.notes).toHaveLength(1)
+    expect(x.contour.notes).toHaveLength(2)
+  })
+
+  it('cache key is stable X -> Y -> X and differs X vs Y', () => {
+    const base = { trackId: 't1', generation: 1, url: 'blob:test', optionsKey: 'k' }
+    const xBefore = f1SourceKey({ ...base, abVariant: 'X' })
+    const y = f1SourceKey({ ...base, abVariant: 'Y' })
+    const xAfter = f1SourceKey({ ...base, abVariant: 'X' })
+    expect(xAfter).toBe(xBefore)
+    expect(xBefore).not.toBe(y)
   })
 })

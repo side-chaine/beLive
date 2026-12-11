@@ -8,9 +8,10 @@ import {
 import type { Contour, Frame, Params } from './contract'
 import { buildContour } from './buildContour'
 import { DEV_DIAGNOSTICS, diagnosticValue } from './dev-diagnostics'
+import { readAbVariant, variantContourParams, type AbVariant } from './ab-variant'
 
 /** Bump when detector, preprocessing or contour rules change; this invalidates persistent F1 cache. */
-export const F1_ALGORITHM_VERSION = 'f1-v2-2026-12-10'
+export const F1_ALGORITHM_VERSION = 'f1-v2-2026-12-11-ab'
 
 /**Detector rows before the F1 adapter. No octave classifier, no display smoothing. */
 export interface F1Row {
@@ -95,13 +96,25 @@ export function f1Params(sampleRateHz: number, hopSamples: number): Params {
 export function buildF1Source(
   rows: readonly F1Row[],
   identity: F1Identity,
+  params?: Params,
 ): F1Source {
   const frames = f1RowsToFrames(rows, identity.sampleRateHz)
   return {
     identity,
     frames,
-    contour: buildContour(frames, f1Params(identity.sampleRateHz, identity.hopSamples)),
+    contour: buildContour(frames, params ?? f1Params(identity.sampleRateHz, identity.hopSamples)),
   }
+}
+
+/** F1 cache key: one generation, one option set, one A/B variant. */
+export function f1SourceKey(args: {
+  trackId: string
+  generation: number
+  url: string
+  optionsKey: string
+  abVariant: AbVariant
+}): string {
+  return `${args.trackId}|${args.generation}|${args.url}|${args.optionsKey}|var:${args.abVariant}`
 }
 
 interface F1CacheEntry {
@@ -129,12 +142,19 @@ export async function ensureF1Source(args: {
     octaveDipLift: false,
   }
   const params = typeof location !== 'undefined' ? new URLSearchParams(location.search) : null
+  const abVariant = readAbVariant(DEV_DIAGNOSTICS, params)
   const octModeRaw = diagnosticValue(DEV_DIAGNOSTICS, params, 'octmode')
   if (octModeRaw === 'fundamental' || octModeRaw === 'off') {
     opts.octMode = octModeRaw
   }
   const optionsKey = analyzeOptionsKey(opts)
-  const key = `${args.trackId}|${args.generation}|${args.url}|${optionsKey}`
+  const key = f1SourceKey({
+    trackId: args.trackId,
+    generation: args.generation,
+    url: args.url,
+    optionsKey,
+    abVariant,
+  })
   if (f1Cache && f1Cache.key === key) return f1Cache.source
 
   const dec = await decodeVocals(args.url, opts)
@@ -146,6 +166,7 @@ export async function ensureF1Source(args: {
   const stabilized = stabilizeFrames(raw as F1Row[], { octaveDipLift: false })
   const frameSize = opts.frameSize ?? 2048
   const hopSamples = opts.hopSize ?? 1024
+  const contourParams = variantContourParams(f1Params(dec.sampleRate, hopSamples), abVariant)
   const identity: F1Identity = {
     trackId: args.trackId,
     url: args.url,
@@ -155,7 +176,7 @@ export async function ensureF1Source(args: {
     frameSize,
     generation: args.generation,
   }
-  const source = buildF1Source(stabilized, identity)
+  const source = buildF1Source(stabilized, identity, contourParams)
   f1Cache = { key, source }
   return source
 }

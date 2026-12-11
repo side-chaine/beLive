@@ -55,3 +55,7 @@ export function canShowOctaveRenderFilter(dev: boolean, params: URLSearchParams 
   return diagnosticParam(dev, params, 'pvizoct')
     || (s702DiagnosticMode(dev, params) && diagnosticParam(dev, params, 'oct'))
 }
+
+export function variantParam(dev: boolean, params: URLSearchParams | null): string | undefined {
+  return diagnosticValue(dev, params, 'variant')
+}

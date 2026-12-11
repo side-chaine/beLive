@@ -212,4 +212,18 @@ describe('F1 precompute owner', () => {
     expect(mocks.saveF1PersistentRecord).not.toHaveBeenCalled()
     expect(mocks.ensureF1Source.mock.calls[0]?.[0]?.opts?.octMode).toBe('fundamental')
   })
+
+  it('DEV ?variant=X bypasses persistent cache read and write', async () => {
+    window.history.pushState({}, '', '/?variant=X')
+    mocks.loadF1PersistentRecord.mockResolvedValue({ fake: 'cached' })
+    mocks.ensureF1Source.mockResolvedValue(source('1', 1))
+    const { result } = renderHook(() => useF1Precompute())
+
+    emitReady(ready('1', 1, 'blob:1'))
+
+    await waitFor(() => expect(result.current.status).toBe('ready'))
+    expect(mocks.loadF1PersistentRecord).not.toHaveBeenCalled()
+    expect(mocks.saveF1PersistentRecord).not.toHaveBeenCalled()
+    expect(mocks.ensureF1Source).toHaveBeenCalledTimes(1)
+  })
 })

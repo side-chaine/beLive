@@ -55,6 +55,11 @@ describe('F1 persistent cache key and validation', () => {
     expect(buildF1CacheKey(base)).toBe(buildF1CacheKey({ ...base }))
   })
 
+  it('variant is not in the persistent key, so DEV must bypass it', () => {
+    expect(buildF1CacheKey(base)).toBe(buildF1CacheKey({ ...base, optionsKey: 'k' }))
+    expect(buildF1CacheKey(base)).not.toBe(buildF1CacheKey({ ...base, optionsKey: 'k|variant-X' }))
+  })
+
   it('accepts a valid record', () => {
     expect(isValidF1PersistentRecord(validRecord())).toBe(true)
   })

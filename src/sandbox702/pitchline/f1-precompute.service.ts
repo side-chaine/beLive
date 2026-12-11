@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { getTrack } from '../../services/idb.service'
 import { analyzeOptionsKey } from '../upcoming-notes'
 import { DEV_DIAGNOSTICS, diagnosticValue } from './dev-diagnostics'
+import { readAbVariant } from './ab-variant'
 import {
   ensureF1Source,
   f1Params,
@@ -107,6 +108,8 @@ async function processReady(detail: F1TrackUrlsReady): Promise<void> {
   if (!detail || typeof detail.trackId !== 'string' || typeof detail.generation !== 'number') return
 
   const octMode = devOctMode()
+  const urlParams = typeof location !== 'undefined' ? new URLSearchParams(location.search) : null
+  const abVariant = readAbVariant(DEV_DIAGNOSTICS, urlParams)
   const opts = { ...BASE_PRECOMPUTE_OPTIONS, octMode }
   if (DEV_DIAGNOSTICS && octMode !== 'off') {
     // eslint-disable-next-line no-console
@@ -129,7 +132,7 @@ async function processReady(detail: F1TrackUrlsReady): Promise<void> {
     return
   }
 
-  const key = `${detail.trackId}|${detail.generation}|${detail.vocalsUrl}|${octMode}`
+  const key = `${detail.trackId}|${detail.generation}|${detail.vocalsUrl}|${octMode}|${abVariant}`
   if (key === lastKey && (state.status === 'loading' || state.status === 'ready')) return
   lastKey = key
 
@@ -161,7 +164,7 @@ async function processReady(detail: F1TrackUrlsReady): Promise<void> {
     })
 
     // DEV A/B не должен читать продуктовый кэш.
-    const cached = octMode === 'off' ? await loadF1PersistentRecord(cacheKey) : null
+    const cached = octMode === 'off' && abVariant === 'Y' ? await loadF1PersistentRecord(cacheKey) : null
     if (controller.signal.aborted) return
     if (cached) {
       setState({
@@ -199,7 +202,7 @@ async function processReady(detail: F1TrackUrlsReady): Promise<void> {
       return
     }
 
-    if (octMode === 'off') {
+    if (octMode === 'off' && abVariant === 'Y') {
       try {
         await saveF1PersistentRecord(cacheKey, toF1PersistentRecord(source, vocalsSha256))
       } catch {

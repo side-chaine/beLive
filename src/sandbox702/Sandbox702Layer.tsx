@@ -5,10 +5,14 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from 'react';
 import { useAiCoachStore } from '../features/ai-coach/ai-coach.store';
+import { usePlateStore } from '../stores/plate.store';
 import { useS702Columns, type S702Side } from './useS702Columns';
 import { installLatencyProbe } from './latencyProbe';
 import { RehearsalRail } from '../components/RehearsalRail';
 import { VizBoundary } from '../components/pitchviz/VizBoundary';
+import { LineV2Layer } from './pitchline/LineV2Layer';
+import { R3LivePanel } from './R3LivePanel';
+import { DEV_DIAGNOSTICS, canShowLineV2, canShowR3Panel, diagnosticParam } from './pitchline/dev-diagnostics';
 import './sandbox702.css';
 
 /**
@@ -57,15 +61,20 @@ function useEntrance(on: boolean): number {
 
 export function Sandbox702Layer({ active }: Props) {
   const params = new URLSearchParams(window.location.search);
-  const flag = params.get('s702') === '1';
-  const testMode = params.get('s702Test') === '1'; // только для безголовых проверок песка
+  const flag = diagnosticParam(DEV_DIAGNOSTICS, params, 's702');
+  const linev2 = canShowLineV2(DEV_DIAGNOSTICS, params); // Пич_з: полоса «сырьё vs Ф1» — DEV-only
+  const testMode = diagnosticParam(DEV_DIAGNOSTICS, params, 's702Test'); // только для безголовых проверок песка
+  const r3 = canShowR3Panel(DEV_DIAGNOSTICS, params); // 702 · 03.12: R3 live panel — DEV-only
   const coachOpen = useAiCoachStore(s => s.open);
   const coachCollapsed = useAiCoachStore(s => s.collapsed);
 
   // Никита: «обе колонки должны открываться по кнопке AI Coach».
   // coachOpen — обязательный мастер-выключатель всегда; testMode обходит только
   // гейт режима (в безголовом браузере сплеш не вызывает onComplete).
-  const enabled = flag && coachOpen && (testMode || active);
+  // MP-04: сцена репетиции несёт PitchLine и AI Coach по умолчанию.
+  // Флаг ?s702=1 больше не является воротами продукта — он оставляет только
+  // песочную окантовку и ручки ресайза.
+  const enabled = testMode || active;
 
   const [win, setWin] = useState(() => ({ w: window.innerWidth, h: window.innerHeight }));
   const t = useEntrance(enabled);
@@ -98,8 +107,12 @@ export function Sandbox702Layer({ active }: Props) {
   // Пич_Визуал (18.11): левую колонку телеметрии убрали — вместо неё роль «левой
   // крайней» больше не нужна, плашка занимает весь остаток слева от чата.
   // Сама телеметрия не удалена: см. TelemetryRail.tsx, вернуть = одна строка.
-  const reserveLeft = 0;
-  const reserveRight = coachWidth;
+  // MP-02: сторона области инструментов производна от позиции плашки.
+  // Плашка справа → колонка питча и чата слева, и наоборот.
+  const platePosition = usePlateStore((s) => s.position);
+  const toolSide = platePosition === 'right' ? 'left' : 'right';
+  const reserveLeft = toolSide === 'left' ? coachWidth : 0;
+  const reserveRight = toolSide === 'right' ? coachWidth : 0;
   // центральная полоса и симметрия считались для линейки телеметрии; она убрана
   // вместе с левой колонкой, поэтому расчёт больше не нужен.
 
@@ -111,8 +124,9 @@ export function Sandbox702Layer({ active }: Props) {
     const vars: Record<string, string> = {
       '--bl-rail-left': `${reserveLeft}px`,
       '--bl-rail-right': `${reserveRight}px`,
-      '--s702-col-left': '0px',
-      '--s702-col-right': `${coachWidth}px`,  // полная половина: карточки вплотную к краю
+      '--s702-col-left': `${reserveLeft}px`,
+      '--s702-col-right': `${reserveRight}px`,  // полная половина: карточки вплотную к краю
+      '--s702-col-width': `${coachWidth}px`,   // ширина активной колонки независимо от стороны
       '--s702-gutter': '0px',
       '--s702-gap': '0px',
       '--s702-space': '8px',
@@ -164,35 +178,45 @@ export function Sandbox702Layer({ active }: Props) {
 
   return (
     <>
-      {/* Окантовка == ровно прямоугольник сцены. Ярлыки убраны: они дублировали
-          заголовки панелей и налезали на Док (design-review, п.6). */}
-      <div className="s702-frame" data-dragging={dragging || undefined} aria-hidden="true">
-        <i className="s702-corner s702-corner--tl" />
-        <i className="s702-corner s702-corner--tr" />
-        <i className="s702-corner s702-corner--bl" />
-        <i className="s702-corner s702-corner--br" />
-      </div>
+      {/* Песочная окантовка и ручки ресайза — только под ?s702=1. */}
+      {flag && (
+        <>
+          <div className="s702-frame" data-dragging={dragging || undefined} aria-hidden="true">
+            <i className="s702-corner s702-corner--tl" />
+            <i className="s702-corner s702-corner--tr" />
+            <i className="s702-corner s702-corner--bl" />
+            <i className="s702-corner s702-corner--br" />
+          </div>
 
-      {/* Ручки стоят ровно на швах, а не в 12px зазоре. */}
-      <div
-        className="s702-handle s702-handle--0"
-        style={{ left: reserveLeft }}
-        data-active={dragging || undefined}
-        {...handleProps('left', resolved.left)}
-      />
-      <div
-        className="s702-handle s702-handle--1"
-        style={{ right: reserveRight }}
-        data-active={dragging || undefined}
-        data-hidden={collapsed || undefined}
-        {...handleProps('right', resolved.right)}
-      />
+          {/* Ручки стоят ровно на швах, а не в 12px зазоре. */}
+          <div
+            className="s702-handle s702-handle--0"
+            style={{ left: reserveLeft }}
+            data-active={dragging || undefined}
+            {...handleProps('left', resolved.left)}
+          />
+          <div
+            className="s702-handle s702-handle--1"
+            style={{ right: reserveRight }}
+            data-active={dragging || undefined}
+            data-hidden={collapsed || undefined}
+            {...handleProps('right', resolved.right)}
+          />
+        </>
+      )}
 
       {/* Пич_Визуал: вместо телеметрии — полотно питча в правой колонке,
           над чатом AI Coach. Чат при этом занимает нижнюю половину колонки. */}
       <VizBoundary>
         <RehearsalRail />
       </VizBoundary>
+
+      {/* MP-F1-03: сравнение «сырьё vs F1» — developer diagnostic only.
+          продуктовый поток не монтирует второй анализатор даже при пользовательском ?linev2=1. */}
+      {linev2 && <LineV2Layer />}
+
+      {/* 702 · 03.12: R3 live panel, ?r3=1; ?r3demo=1 — явный демо-мост mic→ref */}
+      {r3 && <R3LivePanel />}
     </>
   );
 }

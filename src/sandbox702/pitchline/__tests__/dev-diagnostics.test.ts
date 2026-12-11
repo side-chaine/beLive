@@ -11,6 +11,7 @@ import {
   octaveEvidenceEnabled,
   s702DiagnosticMode,
 } from '../dev-diagnostics'
+import { readAbVariant } from '../ab-variant'
 
 const allFlags = new URLSearchParams(
   'linev2=1&s702=1&s702Test=1&a8=1&a8octev=1&pvizoct=1&r3=1&oct=1&pvizRaw&pvizFix&octTier=1&octDebug=1&solo=vocal&a8interp=1&a8stab=0&a8octfix=0&octlift=1&smooth=1&sublift=1&octroot=1&residue=both&octproven=1&octmode=off&pvizSrc=blob:x&pvizDemo=1&r1dip=1',
@@ -45,6 +46,14 @@ describe('P3b DEV-only diagnostics', () => {
     expect(diagnosticValue(false, allFlags, 'pvizSrc')).toBeUndefined()
     expect(diagnosticParam(false, allFlags, 'octmode', 'off')).toBe(false)
     expect(diagnosticParam(false, allFlags, 'r1dip')).toBe(false)
+  })
+
+  it('variant: X only in dev, everything else is Y', () => {
+    expect(readAbVariant(true, new URLSearchParams('variant=X'))).toBe('X')
+    expect(readAbVariant(true, new URLSearchParams('variant=Y'))).toBe('Y')
+    expect(readAbVariant(true, new URLSearchParams('variant=jump=70'))).toBe('Y')
+    expect(readAbVariant(true, new URLSearchParams(''))).toBe('Y')
+    expect(readAbVariant(false, new URLSearchParams('variant=X'))).toBe('Y')
   })
 
   it('does not let s702Test bypass the DEV gate', () => {
