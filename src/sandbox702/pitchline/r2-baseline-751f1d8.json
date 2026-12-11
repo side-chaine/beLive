@@ -44,6 +44,6 @@
   },
   "gates": {
     "tsc": 0,
-    "vitest": { "file": "src/sandbox702/__tests__/r2.test.ts", "tests": 10, "passed": 10 }
+    "vitest": { "file": "src/sandbox702/__tests__/r2.test.ts", "tests": 11, "passed": 11 }
   }
 }

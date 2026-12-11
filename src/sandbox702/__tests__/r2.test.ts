@@ -141,7 +141,7 @@ describe('r2 harness', () => {
 
   it('T11 R2CAND BTH: реальные числа', () => {
     const p = resolve(cwd(), 'src/sandbox702/pitchline/r2-cand-bth-1796912569053-2026-12-10.json')
-    if (!existsSync(p)) return
+    if (!existsSync(p)) throw new Error('R2CAND фикстуры нет: ' + p)
     const dump = JSON.parse(readFileSync(p).toString('utf8')) as { n: number; notes: Array<[number, number, number]> }
     const cand = dump.notes.map(([t0, t1, pc], i) => ({ id: `c${i}`, tStartSec: t0, tEndSec: t1, pitchCents: pc }))
     const t = r2Table(bth, cand)
@@ -151,7 +151,12 @@ describe('r2 harness', () => {
     // Фикстура снята ДО гармонической проверки (265 нот). В браузере при
     // preferHarmonicOctave=true (дефолт) контур даёт 260 нот и
     // 246/16/89/23, coverage 0.612 — но это ДРУГОЙ контур, не эта фикстура.
+    // Текущий контур (дефолт preferHarmonicOctave=true) на 2026-12-11: 260 нот,
+    // 246/16/89/23, coverage 0.612 — НЕ пинится здесь: кандидат-дампа текущего
+    // контура в репо нет, числа из браузерного DEV-дампа (r2.test.ts T11-комментарий).
     // Здесь пиним исходную фикстуру; новый замер живёт в отчётах и коммите.
     expect(t.counts).toEqual({ match: 243, octave: 18, other: 88, absent: 25 })
+    expect(t.coverageMean).toBeCloseTo(0.591094, 6)
+    expect(t.rows.filter((r) => r.refCoverage === 0).length).toBe(124)
   })
 })
