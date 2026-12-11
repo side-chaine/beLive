@@ -6,6 +6,7 @@ import { applyOctaveEvidence, octaveEvidenceAt } from '../pitch/octave-evidence'
 import { applySubharmonicLift } from '../pitch/subharmonic-lift'
 import { computeCmnd } from '../pitch/yin-core'
 import { pickWindowV2 } from '../pitch/window-v2'
+import { goertzel } from '../pitch/octave-evidence'
 import { PITCH_V2_CONFIG } from '../pitch/config'
 import { YinDetector } from '../../audio/pitch/yin-detect'
 
@@ -312,7 +313,8 @@ describe('P1 bench · synthetic', () => {
   }
 
   it('реальный стем: ценз движения (эмулируется путь analyzePcm: detect → layers → stabilize)', () => {
-    const stem = resolve((globalThis as unknown as { process: { cwd(): string } }).process.cwd(), 'PACK-CENTER12-SONNET-2026-11-16/data/stem.vocals.wav')
+    const env = (globalThis as unknown as { process?: { env?: Record<string, string | undefined> } }).process?.env ?? {}
+    const stem = env.P1_STEM ?? resolve((globalThis as unknown as { process: { cwd(): string } }).process.cwd(), 'PACK-CENTER12-SONNET-2026-11-16/data/stem.vocals.wav')
     if (!existsSync(stem)) { console.log('STEM-ABSENT ' + stem); return }
     const { sr, pcm } = readWavMono(stem)
     expect([44100, 48000]).toContain(sr)
@@ -406,6 +408,36 @@ describe('P1 bench · synthetic', () => {
     console.log('AB-HARM ' + JSON.stringify({ changed, up, down, confUp, confDown, deadZoneChanged, ms: +msAB.toFixed(1) }))
     // preferHarmonicOctave срабатывает только при 2τ<tauMax ⇒ f0>130.4 Гц; ниже изменений быть не может.
     expect(deadZoneChanged).toBe(0)
+  const r1s: number[] = []
+  const r3s: number[] = []
+  let d1sig = 0
+  let mfsig = 0
+  for (let i = 0; i < baseline.length; i++) {
+    const r = baseline[i]
+    if (r.midi === null) continue
+    const off = Math.round(r.timeSec * 48000 - FRAME / 2)
+    if (off < 0 || off + FRAME > ex.length) continue
+    const frame = ex.subarray(off, off + FRAME)
+    const f = 440 * Math.pow(2, (r.midi - 69) / 12)
+    const e2 = goertzel(frame, 48000, 2 * f)
+    if (e2 <= 1e-9) continue
+    const a = goertzel(frame, 48000, f) / e2
+    const b = goertzel(frame, 48000, 3 * f) / e2
+    r1s.push(a)
+    r3s.push(b)
+    if (a < 0.1 && b < 0.1) d1sig++
+    if (a < 0.1 && b >= 0.1) mfsig++
+  }
+  const pct = (arr: number[], p: number): number => {
+    const s = [...arr].sort((x, y) => x - y)
+    return s.length ? +s[Math.min(s.length - 1, Math.floor(s.length * p))].toFixed(4) : 0
+  }
+  // eslint-disable-next-line no-console
+  console.log('RATIOS ' + JSON.stringify({
+    measured: r1s.length, d1sig, mfsig,
+    r1: { p10: pct(r1s, .1), p50: pct(r1s, .5), p90: pct(r1s, .9) },
+    r3: { p10: pct(r3s, .1), p50: pct(r3s, .5), p90: pct(r3s, .9) },
+  }))
   }, 60000)
 
   it('T12 HARM A/B на стимулах', () => {
