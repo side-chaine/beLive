@@ -1,7 +1,24 @@
-import { describe, expect, it } from 'vitest'
-import { buildF1Source, f1Params, f1SampleClock, f1SourceKey } from '../f1-source'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { buildF1Source, clearF1Source, ensureF1Source, f1Params, f1SampleClock, f1SourceKey } from '../f1-source'
 import type { F1Row } from '../f1-source'
 import { variantContourParams } from '../ab-variant'
+
+// X→Y→X на уровне контура: детерминированный ряд (10 кадров midi 60, 10 кадров midi 62).
+// Остальные экспорты upcoming-notes остаются реальными через orig().
+const hoisted = vi.hoisted(() => {
+  const hopSec = 1024 / 48000
+  const rows = [
+    ...Array.from({ length: 10 }, (_, i) => ({ timeSec: i * hopSec, midi: 60, midiF: 60, depth: 0.1, amb: 0, rms: 0.2 })),
+    ...Array.from({ length: 10 }, (_, i) => ({ timeSec: (10 + i) * hopSec, midi: 62, midiF: 62, depth: 0.1, amb: 0, rms: 0.2 })),
+  ]
+  return { rows }
+})
+
+vi.mock('../../upcoming-notes', async (orig) => ({
+  ...(await orig()),
+  decodeVocals: vi.fn(async () => ({ pcm: new Float32Array(48000), sampleRate: 48000 })),
+  analyzeVocalsFrames: vi.fn(async () => hoisted.rows),
+}))
 
 const row = (timeSec: number, midiF: number, depth = 0.1): F1Row => ({
   timeSec,
@@ -101,5 +118,28 @@ describe('MP-F1-01 source / timebase', () => {
     const xAfter = f1SourceKey({ ...base, abVariant: 'X' })
     expect(xAfter).toBe(xBefore)
     expect(xBefore).not.toBe(y)
+  })
+})
+
+describe('ensureF1Source · контур X → Y → X', () => {
+  afterEach(() => {
+    window.history.pushState({}, '', '/')
+    clearF1Source()
+  })
+
+  it('контур стабилен X → Y → X, Y отличается, optionsKey не зависит от варианта', async () => {
+    clearF1Source()
+    const args = { url: 'blob:t', trackId: 't', generation: 1 }
+
+    window.history.pushState({}, '', '/?variant=X')
+    const x1 = await ensureF1Source(args)
+    window.history.pushState({}, '', '/?variant=Y')
+    const y = await ensureF1Source(args)
+    window.history.pushState({}, '', '/?variant=X')
+    const x2 = await ensureF1Source(args)
+
+    expect(x2?.contour).toEqual(x1?.contour)
+    expect(y?.contour).not.toEqual(x1?.contour)
+    expect(y?.identity.optionsKey).toBe(x1?.identity.optionsKey)
   })
 })

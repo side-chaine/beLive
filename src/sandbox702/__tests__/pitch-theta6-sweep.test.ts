@@ -779,8 +779,10 @@ describe('Θ6 · матрица', () => {
   }, 300_000)
 
   // ── P2/P3: B2/B5 dump ───────────────────────────────────────────────────────
-  it('P2/P3: B2/B5 dump', () => {
+  it('P2/P3: B2/B5 dump', async () => {
     expect(v0Pass).toBe(true)
+
+    const th6dRows: Record<string, unknown>[] = []
 
     // Точный односторонний хвост P(X >= c), X ~ Bin(n, 0.5) — та же итеративная формула, что в A1.
     const binomTail = (n: number, c: number): number => {
@@ -967,40 +969,125 @@ describe('Θ6 · матрица', () => {
         // Единственная разрешённая формула: P(X >= new_oct). Старая колонка по fixed_oct не печатается.
         const p_worse_oct = binomTail(n_oct, new_oct)
 
-        // D_stem: |octCell_ffmpeg − octCell_browser|. flag, не veto. FTI browser всегда MISSING.
+        // ffmpeg = research control, печатается ОТДЕЛЬНО от canonical octave.
+        const octave_ffmpeg_control = {
+          source: 'ffmpeg_research_control',
+          new_oct,
+          fixed_oct,
+          n_oct,
+          delta_oct,
+          p_worse_oct: round6(p_worse_oct),
+        }
+
+        // Canonical octave = browser base/cell. BTH только если задан P1_STEM_BROWSER; FTI всегда MISSING.
+        // D_stem: |octCell_ffmpeg − octCell_browser|. flag, не veto.
+        let octave: Record<string, unknown> = { source: 'MISSING' }
         let D_stem: number | 'MISSING' = 'MISSING'
         if (browserBase) {
-          const browserCellCand = toR2(reseg(browserBase.frames, params).notes)
-          const tcBrowser = r2Table(ref, browserCellCand)
+          const tbBrowser = r2Table(ref, toR2(reseg(browserBase.frames, baseParams).notes))
+          const tcBrowser = r2Table(ref, toR2(reseg(browserBase.frames, params).notes))
+          let br_new_oct = 0
+          let br_fixed_oct = 0
+          for (let i = 0; i < ref.length; i += 1) {
+            const baseCls = tbBrowser.rows[i]?.cls
+            const cellCls = tcBrowser.rows[i]?.cls
+            if (cellCls === 'octave' && baseCls !== 'octave') br_new_oct += 1
+            if (baseCls === 'octave' && cellCls !== 'octave') br_fixed_oct += 1
+          }
+          const br_n_oct = br_new_oct + br_fixed_oct
+          octave = {
+            unit: 'ref_notes',
+            source: 'browser_decode',
+            new_oct: br_new_oct,
+            fixed_oct: br_fixed_oct,
+            n_oct: br_n_oct,
+            delta_oct: br_new_oct - br_fixed_oct,
+            p_worse_oct: round6(binomTail(br_n_oct, br_new_oct)),
+          }
           D_stem = Math.abs(tc.counts.octave - tcBrowser.counts.octave)
         }
 
-        console.log(
-          'TH6D ' +
-            JSON.stringify({
-              stem: stem.id,
-              cell: cell.label,
-              b,
-              c,
-              n,
-              p_gain: round6(p_gain),
-              p_worse: round6(p_worse),
-              one_minus_p_worse: round6(one_minus_p_worse),
-              flip_distance,
-              b_solid,
-              b_marginal,
-              N_covered_base,
-              N_any_base,
-              N_gap,
-              loss_time: { '0': lossBuckets['0'], '1': lossBuckets['1'], N_covered_base, N_any_base },
-              loss_time_pitch_regression: pr2x2,
-              pitch_regression_all,
-              pitch_regression_excl,
-              octave: { unit: 'ref_notes', new_oct, fixed_oct, n_oct, delta_oct, p_worse_oct: round6(p_worse_oct) },
-              D_stem,
-            }),
-        )
+        const semantics = {
+          b_solid: 'OPEN/NOT-SET (не gate)',
+          pitch_regression_all: 'OPEN/NOT-SET (не gate)',
+          pitch_regression_excl: 'OPEN/NOT-SET (не gate)',
+        }
+
+        const th6d = {
+          stem: stem.id,
+          cell: cell.label,
+          b,
+          c,
+          n,
+          p_gain: round6(p_gain),
+          p_worse: round6(p_worse),
+          one_minus_p_worse: round6(one_minus_p_worse),
+          flip_distance,
+          b_solid,
+          b_marginal,
+          N_covered_base,
+          N_any_base,
+          N_gap,
+          loss_time: { '0': lossBuckets['0'], '1': lossBuckets['1'], N_covered_base, N_any_base },
+          loss_time_pitch_regression: pr2x2,
+          pitch_regression_all,
+          pitch_regression_excl,
+          metrics_source: 'ffmpeg_research_control',
+          octave,
+          octave_ffmpeg_control,
+          D_stem,
+          semantics,
+        }
+        th6dRows.push(th6d)
+        console.log('TH6D ' + JSON.stringify(th6d))
       }
     }
+
+    // ── artifact ─────────────────────────────────────────────────────────────
+    // node:fs/node:crypto не объявлены в node-shim.d.ts (tsconfig: types=["vite/client"]),
+    // поэтому динамический импорт с нестроковым спецификатором не резолвится tsc; типы сужены вручную.
+    const nodeFs = (await import('node:fs' as string)) as {
+      mkdirSync(path: string, options?: { recursive?: boolean }): void
+      writeFileSync(path: string, data: string): void
+    }
+    const nodeCrypto = (await import('node:crypto' as string)) as {
+      createHash(algorithm: string): { update(data: unknown, inputEncoding?: string): { digest(encoding: string): string } }
+    }
+    const sha256File = (path: string): string => {
+      try {
+        return nodeCrypto.createHash('sha256').update(readFileSync(resolve(cwd(), path))).digest('hex')
+      } catch {
+        return 'MISSING'
+      }
+    }
+    const artifact = {
+      generatedAt: new Date().toISOString(),
+      head: env.GIT_HEAD ?? 'not-set',
+      sr: SR,
+      hop: HOP,
+      frameSize: FRAME,
+      params: {
+        base: { jumpCents: 300, confirmFrames: 2, gapBreakMs: 32.0, minNoteMs: 128.0 },
+        cells: [
+          { label: '70/2/6', jumpCents: 70, confirmFrames: 2, gapBreakMs: 42.6667, minNoteMs: 128.0 },
+          { label: '70/4/6', jumpCents: 70, confirmFrames: 2, gapBreakMs: 85.3333, minNoteMs: 128.0 },
+        ],
+      },
+      stems: [
+        { id: 'BTH', wav: STEMS[0]?.wav ?? 'MISSING', sha256: sha256File(STEMS[0]?.wav ?? 'MISSING') },
+        { id: 'FTI', wav: STEMS[1]?.wav ?? 'MISSING', sha256: sha256File(STEMS[1]?.wav ?? 'MISSING') },
+        {
+          id: 'BTH_BROWSER',
+          wav: env.P1_STEM_BROWSER ?? 'MISSING',
+          sha256: env.P1_STEM_BROWSER ? sha256File(env.P1_STEM_BROWSER) : 'MISSING',
+        },
+      ],
+      rows: th6dRows,
+    }
+    const artifactPath = 'team-m/reports/TH6-B2B5-DUMP-2026-12-11.json'
+    const artifactText = JSON.stringify(artifact, null, 2) + '\n'
+    nodeFs.mkdirSync(resolve(cwd(), 'team-m/reports'), { recursive: true })
+    nodeFs.writeFileSync(resolve(cwd(), artifactPath), artifactText)
+    console.log('TH6D-ARTIFACT path=' + artifactPath + ' sha256=' + nodeCrypto.createHash('sha256').update(artifactText).digest('hex'))
   }, 300_000)
 })
