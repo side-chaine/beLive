@@ -2,10 +2,12 @@ import { act, renderHook, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   disposeF1Precompute,
+  f1CacheParams,
   installF1Precompute,
   useF1Precompute,
   type F1TrackUrlsReady,
 } from '../f1-precompute.service'
+import { f1Params } from '../f1-source'
 
 const mocks = vi.hoisted(() => ({
   ensureF1Source: vi.fn(),
@@ -225,5 +227,31 @@ describe('F1 precompute owner', () => {
     expect(mocks.loadF1PersistentRecord).not.toHaveBeenCalled()
     expect(mocks.saveF1PersistentRecord).not.toHaveBeenCalled()
     expect(mocks.ensureF1Source).toHaveBeenCalledTimes(1)
+  })
+
+  it('stale ready event cannot become active', async () => {
+    ;(window as any).__belive = { trackUrlsReady: ready('2', 2, 'blob:2') }
+    renderHook(() => useF1Precompute())
+    emitReady(ready('1', 1, 'blob:1'))
+    await act(async () => { await Promise.resolve() })
+    expect(mocks.ensureF1Source).not.toHaveBeenCalled()
+  })
+
+  it('late result of a superseded event is not published', async () => {
+    const dA = deferred<ReturnType<typeof source>>()
+    mocks.ensureF1Source.mockImplementationOnce(() => dA.promise)
+    ;(window as any).__belive = { trackUrlsReady: ready('1', 1, 'blob:1') }
+    const { result } = renderHook(() => useF1Precompute())
+    emitReady(ready('1', 1, 'blob:1'))
+    await waitFor(() => expect(mocks.ensureF1Source).toHaveBeenCalledTimes(1))
+    ;(window as any).__belive = { trackUrlsReady: ready('2', 2, 'blob:2') }
+    await act(async () => { dA.resolve(source('1', 1)) })
+    await act(async () => { await Promise.resolve() })
+    expect(result.current.reference).toBeNull()
+  })
+
+  it('C-06: cache params come from the same opts as decode', () => {
+    expect(f1CacheParams({ sampleRate: 44100, hopSize: 1024 })).toEqual(f1Params(44100, 1024))
+    expect(f1CacheParams({})).toEqual(f1Params(48000, 1024))
   })
 })

@@ -1,13 +1,12 @@
 // Пич_Визуал · полотно питча. Встаёт внутрь .plot вместо <PitchSketch />.
 // Геометрию колонки НЕ считает: host заполняет .plot, canvas — DPR-aware, ResizeObserver.
-// Без импортов движка, без записи в сторы, без any. Данные — пропсы или fetch(src).
+// Без импортов движка, без записи в сторы, без any. Данные — пропсы от session owner (explicit loader живёт в RehearsalRail).
 import { useCallback, useEffect, useRef, useState } from 'react'
 import styles from './PitchCanvas.module.css'
-import { adaptPayload, type Frame, type PitchVizData, type Plaque, type Span, type VoiceFrame, type ZoomLevel } from './contract'
+import { type Frame, type PitchVizData, type Plaque, type PresentationMode, type Span, type VoiceFrame, type ZoomLevel } from './contract'
 import { anchorWindow, buildNotes, isEnd, QUANT_PORT, type SegFrame } from './notes'
 import { paintNotes, type NoteDrawn } from './notes-render'
 import { runNoteChecks } from './note-checks'
-import { makeFixture } from './fixtures'
 import {
   billyState, cursorTime, fmt, frameAt, frameIndex, honestRange, honestRangeCents, splitSegments,
   stepSec, styleOf, tSec, voiceStyleOf, windowFor,
@@ -37,6 +36,8 @@ import { f1DiagOnce, resetF1DiagOnce } from '../../sandbox702/pitchline/f1-diag'
 import { DEFAULT_PARAMS } from '../../sandbox702/pitchline/contract'
 import { readSmoothMode, smoothCents } from '../../sandbox702/pitchline/smoothing'
 import { perfDraw, perfDrew, perfEnter, perfLeave, perfLoopPoints, perfMatches, perfRaf, perfRetarget, perfStart } from '../../sandbox702/pitchline/perf-probe'
+import type { SessionViewport } from './session-viewport'
+import { unionRanges } from './session-viewport'
 
 /** DEV: отчёты печатаются один раз на трек, а не один раз на вкладку. */
 let corridorReported = false
@@ -46,8 +47,8 @@ export interface PitchVizStatus { badge: string; tag: string; billy: string; pla
 
 interface Props {
   level: ZoomLevel
-  /** URL JSON (legacy-экспорт 902 или v1-payload), same-origin */
-  src?: string
+  /** T5.1: готовый payload от session owner (explicit загрузка живёт в RehearsalRail). */
+  explicitPayload?: { data: PitchVizData; plaques: Plaque[] } | null
   /** либо готовые данные из интеграции */
   data?: PitchVizData
   /** MP-F1-02: authoritative F1 contour. When provided, the old reference/voice/bricks painters are not used. */
@@ -66,6 +67,10 @@ interface Props {
   perfTag?: string
   /** пауза кадра: мини-холст под полноэкранным оверлеем не рисует и не пушит статус */
   paused?: boolean
+  /** T4.1: сессионный вьюпорт — единственный счётчик окна и вертикали, когда передан */
+  viewport?: SessionViewport
+  /** T2.3: что показывать из пары эталон/голос. Пока только хранится в propsRef. */
+  presentationMode?: PresentationMode
   onStatus?: (s: PitchVizStatus) => void
 }
 
@@ -79,17 +84,58 @@ interface View { w0: number; w1: number; lo: number; hi: number }
 interface A8Cache { current: { key: string; frames: Frame[]; stats: A8Stats } | null }
 const sr2 = (p: { data: PitchVizData }): number => p.data.meta.sr
 
-export function PitchCanvas({ level, src, data, f1Reference, f1Loading, f1Error, getNow, getDur, forceWindow, demoClock, perfTag, paused, onStatus }: Props) {
+/** T2.1: own view of an F1 contour — independent of the payload window. */
+export function f1OwnView(input: F1ReferenceInput): View {
+  const times = input.contour.points.map((p) => p.tSec)
+  const cents = input.contour.points.filter((p) => p.cents !== null && p.voiced).map((p) => p.cents as number)
+  const t0 = times.length ? Math.min(...times) : 0
+  const t1 = times.length ? Math.max(...times) : 1
+  const lo = cents.length ? Math.min(...cents) - 100 : 0
+  const hi = cents.length ? Math.max(...cents) + 100 : 1200
+  return { w0: t0, w1: Math.max(t1, t0 + 1), lo, hi }
+}
+
+/** C-04: независимая шкала Voice-области в split-режиме (без общего X/Y overlay). */
+export function voicePanelModel(input: {
+  frames: readonly { tContent: number; f0Cents: number | null }[]
+  sr: number
+  fallback: { w0: number; w1: number; lo: number; hi: number }
+}): { w0: number; w1: number; lo: number; hi: number } {
+  let t0 = Infinity
+  let t1 = -Infinity
+  const cents: number[] = []
+  for (const f of input.frames) {
+    const t = f.tContent / input.sr
+    if (t < t0) t0 = t
+    if (t > t1) t1 = t
+    if (f.f0Cents !== null) cents.push(f.f0Cents)
+  }
+  let w0 = Number.isFinite(t0) ? t0 : input.fallback.w0
+  let w1 = Number.isFinite(t1) ? t1 : input.fallback.w1
+  if (!(w1 - w0 >= 0.5)) { const c = (w0 + w1) / 2; w0 = c - 0.25; w1 = c + 0.25 }
+  const range = honestRangeCents(cents)
+  const lo = range ? Math.floor(range[0] / 200) * 200 : input.fallback.lo
+  const hi = range ? Math.ceil(range[1] / 200) * 200 : input.fallback.hi
+  return { w0, w1, lo, hi: hi > lo ? hi : lo + 200 }
+}
+
+/** T3.2: единственное условие планирования основного RAF.
+ *  paused/inactive поверхность кадров не планирует. */
+export function shouldScheduleRaf(paused: boolean | undefined, active: boolean): boolean {
+  return !paused && active
+}
+
+export function PitchCanvas({ level, explicitPayload, data, f1Reference, f1Loading, f1Error, getNow, getDur, forceWindow, demoClock, perfTag, paused, presentationMode, viewport, onStatus }: Props) {
   const hostRef = useRef<HTMLDivElement | null>(null)
   const cvRef = useRef<HTMLCanvasElement | null>(null)
   const [payload, setPayload] = useState<{ data: PitchVizData; plaques: Plaque[] } | null>(data ? { data, plaques: [] } : null)
-  const [load, setLoad] = useState<'idle' | 'loading' | 'error'>(data ? 'idle' : src ? 'loading' : 'idle')
+  const [load] = useState<'idle' | 'loading' | 'error'>('idle')
   const [clean, setClean] = useState(false)
   const cleanRef = useRef(false)
   const perfOn = perfMatches(perfTag ?? 'canvas')
 
-  const propsRef = useRef({ level, getNow, getDur, forceWindow, demoClock, f1Reference, f1Loading, f1Error, paused })
-  propsRef.current = { level, getNow, getDur, forceWindow, demoClock, f1Reference, f1Loading, f1Error, paused }
+  const propsRef = useRef({ level, getNow, getDur, forceWindow, demoClock, f1Reference, f1Loading, f1Error, paused, presentationMode, viewport })
+  propsRef.current = { level, getNow, getDur, forceWindow, demoClock, f1Reference, f1Loading, f1Error, paused, presentationMode, viewport }
   const payRef = useRef(payload)
   payRef.current = payload
   const sizeRef = useRef({ w: 0, h: 0, dpr: 1 })
@@ -150,48 +196,18 @@ export function PitchCanvas({ level, src, data, f1Reference, f1Loading, f1Error,
   }, [a8Flag])
 
   useEffect(() => {
-    if (data) { setPayload({ data, plaques: [] }); setLoad('idle'); return }
-    if (!src) {
-      // фикстура — ТОЛЬКО по явному флагу, никогда по умолчанию
-      if (fixFlag) {
-        const fx = makeFixture()
-        const toFrame = (s: { t: number; cents: number | null; conf: number; source?: string; unconfirmed?: boolean }): Frame => ({
-          tContent: Math.round(s.t * 44100), f0Cents: s.cents, source: s.cents === null ? 'none' : 'ref',
-          unconfirmed: s.unconfirmed === true, conf: s.conf, depth: null, rms: 0,
-          octUp: false, kStar: null, vetoReason: s.cents === null ? 'no-ref' : null, creak: false, residue: false,
-        })
-        setPayload({
-          data: {
-            meta: { contract: 'v1', stemSha: 'fixture', analyzerSha: 'fixture', sr: 44100,
-              hopSamples: 1024, frameSamples: 2048, confFloor: 0.5, unitsSha: 'fixture',
-              seamClock: 'tContent', lagFrames: 0, draw: { jumpCents: 300, confirm: 3, nMin: 6, shareMax: 0.2 } },
-            ref: fx.ref.map(toFrame),
-            voice: fx.voice.map(toFrame) as unknown as VoiceFrame[],
-            seams: [],
-            units: null,
-          },
-          plaques: [{ kind: 'amber', text: 'фикстура · проверка формы, не данные трека' }],
-        })
-        setLoad('idle')
-      }
+    if (explicitPayload !== undefined) {
+      setPayload(explicitPayload)
+      dirtyRef.current = true
+      const fv = explicitPayload?.data.ref.find((f) => f.f0Cents !== null)
+      nowRef.current = fv ? fv.tContent / explicitPayload!.data.meta.sr : 0
       return
     }
-    const ac = new AbortController()
-    setLoad('loading')
-    fetch(src, { signal: ac.signal })
-      .then((r) => r.json())
-      .then((j: unknown) => {
-        const p = adaptPayload(j)
-        if (!p) { setLoad('error'); return }
-        // стартовая точка — первый озвученный кадр: иначе демо-клок начинает
-        // с интро, где «не сужу» на всю ширину, и полотно выглядит пустым
-        const firstVoiced = p.data.ref.find((f) => f.f0Cents !== null)
-        nowRef.current = firstVoiced ? firstVoiced.tContent / p.data.meta.sr : 0
-        setPayload(p); setLoad('idle')
-      })
-      .catch(() => { if (!ac.signal.aborted) { setLoad('error') } })
-    return () => { ac.abort() }
-  }, [src, data])
+    if (data) { setPayload({ data, plaques: [] }); dirtyRef.current = true; return }
+    // C-05: данные исчезли → очищаем модель, а не оставляем последний live payload.
+    setPayload(null)
+    dirtyRef.current = true
+  }, [data, explicitPayload])
 
   const resize = useCallback(() => {
     const host = hostRef.current
@@ -234,7 +250,7 @@ export function PitchCanvas({ level, src, data, f1Reference, f1Loading, f1Error,
     if (paused) { return }
     const p = payRef.current
     const extra: Plaque[] = []
-    const f1Mode = propsRef.current.f1Reference !== undefined
+    const f1Mode = propsRef.current.f1Reference != null
     if (f1Mode) {
       const f1 = propsRef.current.f1Reference
       const statusError = propsRef.current.f1Error
@@ -300,18 +316,14 @@ export function PitchCanvas({ level, src, data, f1Reference, f1Loading, f1Error,
   useEffect(() => { perfStart(perfTag ?? 'canvas') }, [perfTag])
 
   useEffect(() => {
+    if (propsRef.current.paused) { return }
+    dirtyRef.current = true
+    jitterRef.current?.reset()
     let raf = 0
     let last = 0
-    let wasPaused = false
     const loop = (ts: number): void => {
+      if (!shouldScheduleRaf(propsRef.current.paused, true)) { return }
       raf = requestAnimationFrame(loop)
-      if (propsRef.current.paused) { wasPaused = true; return }
-      if (wasPaused) {
-        wasPaused = false
-        last = 0
-        dirtyRef.current = true
-        jitterRef.current?.reset()
-      }
       if (perfOn) { perfRaf(ts) }
       const dt = last ? Math.min(0.1, (ts - last) / 1000) : 0
       last = ts
@@ -383,6 +395,48 @@ export function PitchCanvas({ level, src, data, f1Reference, f1Loading, f1Error,
             }
           : null
         void toSamples
+        const vp = propsRef.current.viewport
+        if (vp) {
+          // Окно и вертикаль считает вьюпорт: Canvas отдаёт только честные диапазоны.
+          const known = vp.getTarget() ?? vp.getWindow()
+          const seed = known ? [known.w0, known.w1] : anchorWindow(nowRef.current, tMax, spanLvl, 0.4)
+          const wide: [number, number] = [seed[0] - 5, seed[1] + 1]
+          const confFloor = p.data.meta.confFloor
+          const f1 = propsRef.current.f1Reference
+          let f1Range: [number, number] | null = null
+          if (f1) {
+            const cents: number[] = []
+            for (const point of f1.contour.points) {
+              if (point.tSec < wide[0] || point.tSec > wide[1]) continue
+              if (point.cents === null || !point.voiced || point.conf < confFloor) continue
+              cents.push(point.cents)
+            }
+            f1Range = honestRangeCents(cents)
+          }
+          const sharedAxes = propsRef.current.presentationMode === 'shared'
+          const refRange = honestRange((p.data.presentation?.ref ?? p.data.ref).filter((f) =>
+            tSec(p.data, f) >= wide[0] && tSec(p.data, f) <= wide[1] && f.conf >= confFloor))
+          const voiceRange = honestRange((p.data.presentation?.voice ?? p.data.voice).filter((f) =>
+            tSec(p.data, f) >= wide[0] && tSec(p.data, f) <= wide[1] && f.conf >= confFloor))
+          // C-05: split = независимые оси, поэтому voice не смешивается с ref; shared (только VERIFIED) может.
+          const referenceRange = unionRanges(refRange, f1Range, sharedAxes ? voiceRange : null)
+          vp.tick({
+            nowSec: nowRef.current,
+            tMax,
+            level: propsRef.current.level,
+            referenceRange,
+            voiceRange: sharedAxes ? null : voiceRange,
+            dtSec: dt,
+          })
+          const w = vp.getWindow()
+          if (w === null) {
+            // обе дорожки недоступны: контур не рисуем, RAF продолжается
+            dirtyRef.current = false
+            return
+          }
+          viewRef.current = w
+        }
+        if (!vp) {
         const forced = propsRef.current.forceWindow
         const w = forced
           ? [forced[0], forced[1]] as [number, number]
@@ -451,6 +505,7 @@ export function PitchCanvas({ level, src, data, f1Reference, f1Loading, f1Error,
           }
           dirtyRef.current = true
         }
+        }
       }
       if (!dirtyRef.current) { return }
       dirtyRef.current = false
@@ -459,7 +514,7 @@ export function PitchCanvas({ level, src, data, f1Reference, f1Loading, f1Error,
       draw(ctx, W, H, p, viewRef.current, targetRef.current, nowRef.current, hoverRef.current, hatchRef.current,
         drawnRef, notesRef.current, rawFlag, propsRef.current.getDur ? propsRef.current.getDur() : 0,
         !!propsRef.current.forceWindow, a8Flag, a8CacheRef, a8RawSnapRef, octFlag, octTierFlag, octDebugFlag, jitterRef, soloFlag,
-        (i) => { r43InputRef.current = i }, propsRef.current.f1Reference)
+        (i) => { r43InputRef.current = i }, propsRef.current.f1Reference, propsRef.current.presentationMode)
       if (perfOn) {
         perfLeave()
         perfDraw(performance.now() - perfT0)
@@ -468,7 +523,7 @@ export function PitchCanvas({ level, src, data, f1Reference, f1Loading, f1Error,
     }
     raf = requestAnimationFrame(loop)
     return () => { cancelAnimationFrame(raf) }
-  }, [])
+  }, [paused])
 
   // приёмочный зонд — только под песочным флагом, в проде окна нет.
   // ВАЖНО: слой 902 ставит data-s702 на <html> ПОСЛЕ маунта полотна,
@@ -660,6 +715,7 @@ function draw(
   soloOn = false,
   r43Sink?: (i: R43DiagnosticsInput) => void,
   f1Reference?: F1ReferenceInput | null,
+  presentationMode?: PresentationMode,
 ): void {
   const drawStart = performance.now()
   ctx.clearRect(0, 0, W, H)
@@ -669,17 +725,27 @@ function draw(
   ctx.fillStyle = grad
   ctx.fillRect(0, 0, W, H)
   drawnRef.current = { edges: [], runs: [], voiceC: [] }
-  if (!p || !view) { return }
+  if (!p || !view) {
+    // T2.1: F1 paints on its own view even without a payload window.
+    const f1 = f1Reference
+    if (f1) paintF1Reference(f1, f1OwnView(f1))
+    return
+  }
   const d = p.data
+  const layerRef = d.presentation?.ref ?? d.ref
+  const layerVoice = d.presentation?.voice ?? d.voice
   const sr = d.meta.sr
   const st = stepSec(d)
+  const mode = presentationMode ?? 'split'
+  const splitMode = mode === 'split'
+  const refBandBottom = splitMode ? H / 2 : H
   const X = (t: number): number => (t - view.w0) / (view.w1 - view.w0) * W
-  const Y = (c: number): number => H - 6 - (c - view.lo) / (view.hi - view.lo) * (H - 12)
+  const Y = (c: number): number => refBandBottom - 6 - (c - view.lo) / (view.hi - view.lo) * (refBandBottom - 12)
+  const vModel = splitMode ? voicePanelModel({ frames: layerVoice, sr, fallback: view }) : view
+  const vTop = splitMode ? H / 2 : 0
+  const Xv = (t: number): number => (t - vModel.w0) / (vModel.w1 - vModel.w0) * W
+  const Yv = (c: number): number => H - 6 - (c - vModel.lo) / (vModel.hi - vModel.lo) * (H - vTop - 12)
   const clean = typeof window !== 'undefined' && document.documentElement.dataset.s702 === 'on'
-  const smoothMode = readSmoothMode(
-    DEV_DIAGNOSTICS,
-    typeof location !== 'undefined' ? new URLSearchParams(location.search) : null,
-  )
   // 702 · 03.12: в s702 жёлтый эталон по умолчанию скрыт (решение 23.11).
   // В R3-прогоне (?r3=1) он нужен — comparator «спето vs эталон» без него слеп.
   const r3Ref = canShowR3Panel(
@@ -750,7 +816,7 @@ function draw(
     confFloor: d.meta.confFloor,
     ...(octTier ? { longRunSpread: 12 } : {}),
   }
-  const rfRaw0 = inWin(d.ref)
+  const rfRaw0 = inWin(layerRef)
   const octRes = octOn ? applyOctaveConsistency(rfRaw0, octOpts) : null
   const octMainStats: OctaveStats | null = octRes ? octRes.stats : null
   let octMainDebug: OctDebug | null = null
@@ -759,7 +825,7 @@ function draw(
   let octRawStats: OctaveStats | null = null
   let octRawDebug: OctDebug | null = null
   let rf = rfRaw
-  const vf = inWin(d.voice)
+  const vf = inWin(layerVoice)
   // A8 raw-слой: не меняет канон и не пишет в стор, только рисует сравнение.
   let a8RawFrames: Frame[] = []
   let a8RawSmoothed: Frame[] = []
@@ -1094,7 +1160,16 @@ function draw(
   // Если ВСЕ кадры эталона unconfirmed (legacy-экспорт), пунктир не различает ничего:
   // он одинаков у всех кадров и превращает контур в «пыль». Тогда рисуем линию,
   // а смысл «данные не подтверждены» несёт бейдж в шапке.
-  const paintF1Reference = (input: F1ReferenceInput): void => {
+  // T2.1: hoisted so the early (no payload/view) path can paint F1 on its own
+  // view. Everything TDZ-sensitive (view, clean, smoothMode) is local here.
+  function paintF1Reference(input: F1ReferenceInput, v: View = view as View): void {
+    const Xv = (t: number): number => (t - v.w0) / (v.w1 - v.w0) * W
+    const Yv = (c: number): number => H - 6 - (c - v.lo) / (v.hi - v.lo) * (H - 12)
+    const clean = typeof window !== 'undefined' && document.documentElement.dataset.s702 === 'on'
+    const smoothMode = readSmoothMode(
+      DEV_DIAGNOSTICS,
+      typeof location !== 'undefined' ? new URLSearchParams(location.search) : null,
+    )
     // DEV: смена трека / режима обязана обнулять однократные отчёты.
     const trackKey = `${input.identity.trackId}|${input.identity.generation}|${input.identity.url}|${input.identity.optionsKey}`
     if (DEV_DIAGNOSTICS && trackKey !== diagnosticTrackKey) {
@@ -1163,25 +1238,25 @@ function draw(
     // Плашки — фон, кривая — форма, переход — пунктир: коннектор не измерение
     // и не имеет права утверждать высоту наравне с кривой (ответ Гвен4 на Q2).
     const f1Notes = input.contour.notes
-    const ny = (c: number): number => Math.min(H - 2, Math.max(2, Y(c)))
-    ctx.strokeStyle = '#60A5FA'
+    const ny = (c: number): number => Math.min(H - 2, Math.max(2, Yv(c)))
+    ctx.strokeStyle = '#FFB020'
     ctx.lineCap = 'round'
     ctx.lineJoin = 'round'
     // 1) Плашки нот — фон. Плашка не создаёт второго объекта: объект = нота (Б12).
     ctx.setLineDash([])
-    ctx.fillStyle = 'rgba(96,165,250,0.13)'
+    ctx.fillStyle = 'rgba(255,176,32,0.13)'
     for (let ni = 0; ni < f1Notes.length; ni += 1) {
       const n = f1Notes[ni]
       if (!n) continue
-      const x0 = X(n.tStartSec)
-      const x1 = X(n.tEndSec)
+      const x0 = Xv(n.tStartSec)
+      const x1 = Xv(n.tEndSec)
       if (x1 < -4 || x0 > W + 4) continue
       const y = ny(n.pitchCents)
       ctx.fillRect(x0, y - 7, Math.max(2, x1 - x0), 14)
     }
     // 2) Кривая питча внутри ноты — живая линия по кадрам. Медиана-3 по Y снимает
     // одиночные спайки и сохраняет вибрато. Кадр здесь даёт форму, объект — нота (R1).
-    ctx.strokeStyle = '#60A5FA'
+    ctx.strokeStyle = '#FFB020'
     ctx.lineWidth = 2.4
     ctx.lineCap = 'round'
     ctx.lineJoin = 'round'
@@ -1197,7 +1272,7 @@ function draw(
         ts.push(p.tSec)
       }
       if (cs.length < 2) continue
-      if (X(ts[ts.length - 1] as number) < -4 || X(ts[0] as number) > W + 4) continue
+      if (Xv(ts[ts.length - 1] as number) < -4 || Xv(ts[0] as number) > W + 4) continue
       ctx.setLineDash([])
       ctx.beginPath()
       for (let i = 0; i < cs.length; i += 1) {
@@ -1213,7 +1288,7 @@ function draw(
         } else if (sm > cHi) {
           sm = cHi
         }
-        const x = X(ts[i] as number)
+        const x = Xv(ts[i] as number)
         const y = ny(sm)
         if (i === 0) ctx.moveTo(x, y)
         else ctx.lineTo(x, y)
@@ -1268,13 +1343,18 @@ function draw(
   const paint = <T extends { tContent: number; f0Cents: number | null }>(
     frames: T[], track: 'ref' | 'voice', color: string, width: number,
     styleFn: (f: T) => Style, invisible = false,
+    geom?: { xf: (t: number) => number; yf: (c: number) => number; yMin: number; yMax: number },
   ): void => {
+    const xf = geom?.xf ?? X
+    const yf = geom?.yf ?? Y
+    const yMin = geom?.yMin ?? 2
+    const yMax = geom?.yMax ?? H - 2
     const { segs, dots } = splitSegments(frames, st, d.meta.draw.jumpCents, sr)
     if (fpp > 1) {
       const cols = new Map<number, [number, number]>()
       for (const s of segs) {
         for (const f of s) {
-          const x = Math.floor(X(f.tContent / sr))
+          const x = Math.floor(xf(f.tContent / sr))
           const e = cols.get(x) ?? [Infinity, -Infinity]
           e[0] = Math.min(e[0], f.f0Cents as number)
           e[1] = Math.max(e[1], f.f0Cents as number)
@@ -1284,7 +1364,7 @@ function draw(
       ctx.fillStyle = color
       ctx.globalAlpha = track === 'ref' ? 0.14 : 0.12
       if (!invisible) {
-        for (const [x, e] of cols) { ctx.fillRect(x, Y(e[1]), 1, Math.max(1, Y(e[0]) - Y(e[1]))) }
+        for (const [x, e] of cols) { ctx.fillRect(x, yf(e[1]), 1, Math.max(1, yf(e[0]) - yf(e[1]))) }
       }
       ctx.globalAlpha = 1
     }
@@ -1301,8 +1381,8 @@ function draw(
           ctx.setLineDash(dashed ? [2.5, 2.5] : [])
           ctx.beginPath()
           run.forEach((f, i) => {
-            const y = Math.min(H - 2, Math.max(2, Y(f.f0Cents as number)))
-            if (i) { ctx.lineTo(X(f.tContent / sr), y) } else { ctx.moveTo(X(f.tContent / sr), y) }
+            const y = Math.min(yMax, Math.max(yMin, yf(f.f0Cents as number)))
+            if (i) { ctx.lineTo(xf(f.tContent / sr), y) } else { ctx.moveTo(xf(f.tContent / sr), y) }
           })
           if (!invisible) ctx.stroke()
           ctx.setLineDash([])
@@ -1329,7 +1409,7 @@ function draw(
     if (!invisible) {
       for (const f of dots) {
         ctx.beginPath()
-        ctx.arc(X(f.tContent / sr), Math.min(H - 2, Math.max(2, Y(f.f0Cents as number))), 2.4, 0, 6.283)
+        ctx.arc(xf(f.tContent / sr), Math.min(yMax, Math.max(yMin, yf(f.f0Cents as number))), 2.4, 0, 6.283)
         ctx.fill()
       }
     }
@@ -1345,7 +1425,7 @@ function draw(
   notesOut.length = 0
   // Конец данных. В живом потоке последний кадр — это «сейчас», а не конец трека:
   // сравнивать курсор с ним нельзя, иначе полотно всё время пишет «трек закончился».
-  const lastFrameT = d.ref.length > 0 ? d.ref[d.ref.length - 1].tContent / sr : 0
+  const lastFrameT = layerRef.length > 0 ? layerRef[layerRef.length - 1].tContent / sr : 0
   const tMaxNow = d.meta.live === true
     ? Math.max(lastFrameT + 2, now + 2, dur)
     : lastFrameT
@@ -1357,22 +1437,39 @@ function draw(
       residue: 'residue' in f ? f.residue : false,
     }))
   // запас ±5 с с ОБЕИХ сторон: нота на краю окна не должна обрезаться в огрызок
-  const wideRef = d.ref.filter((f) => f.tContent / sr >= view.w0 - 5 && f.tContent / sr <= view.w1 + 5)
-  const wideVoice = d.voice.filter((f) => f.tContent / sr >= view.w0 - 5 && f.tContent / sr <= view.w1 + 5)
+  const wideRef = layerRef.filter((f) => f.tContent / sr >= view.w0 - 5 && f.tContent / sr <= view.w1 + 5)
+  const wideVoice = splitMode
+    ? layerVoice
+    : layerVoice.filter((f) => f.tContent / sr >= view.w0 - 5 && f.tContent / sr <= view.w1 + 5)
+  // T2.1: voice is its own painter, drawn once for every presentation path.
+  const paintVoiceLayer = (): void => {
+    if (soloOn) return
+    const spanSec = splitMode ? vModel.w1 - vModel.w0 : view.w1 - view.w0
+    const clip: [number, number] = splitMode ? [vModel.w0, vModel.w1] : [view.w0, view.w1]
+    const geom = splitMode ? { xf: Xv, yf: Yv, yMin: H / 2 + 2, yMax: H - 2 } : undefined
+    if (wideVoice.length > 0) {
+      paint(vf, 'voice', C.voice, 1.8, (f) => voiceStyleOf(f as VoiceFrame, d.meta.confFloor), false, geom)
+      ctx.save()
+      ctx.globalAlpha = 0.16
+      paintNotes(ctx, { W, H, X: geom?.xf ?? X, Y: geom?.yf ?? Y }, buildNotes(toSeg(wideVoice)), C.voice, 'voice', null, notesOut, spanSec, clip)
+      ctx.restore()
+    }
+  }
   const bridgeDetail = d.bridge?.message ?? d.meta.bridge?.detail
-  if (d.ref.length === 0 && bridgeDetail) {
+  if (layerRef.length === 0 && bridgeDetail) {
     ctx.fillStyle = C.text2
     ctx.font = '12px ui-sans-serif, system-ui, sans-serif'
-    drawText(bridgeDetail, 10, H / 2)
+    drawText(bridgeDetail, 10, splitMode ? H / 4 : H / 2)
   }
-  if (f1Reference !== undefined) {
+  const showRef = mode === 'shared' || mode === 'split' || mode === 'reference-only'
+  const showVoice = mode === 'shared' || mode === 'split' || mode === 'voice-only'
+  if (showRef && f1Reference) {
     // MP-F1-02: one authoritative F1 contour in the primary canvas.
-    // No old ref painter, no voice line, no MIDI bricks, no A8 overlay.
-    if (f1Reference) paintF1Reference(f1Reference)
-  } else if (isEnd(now, tMaxNow)) {
+    paintF1Reference(f1Reference)
+  } else if (showRef && isEnd(now, tMaxNow)) {
     ctx.fillStyle = C.text2
-    drawText('трек закончился — данных нет', 10, H / 2)
-  } else {
+    drawText('трек закончился — данных нет', 10, splitMode ? H / 4 : H / 2)
+  } else if (showRef) {
     const spanSec = view.w1 - view.w0
     // Швы рисует d.seams (движок 902, maskId) — без дублирования из buildNotes.
     const clip: [number, number] = [view.w0, view.w1]
@@ -1388,9 +1485,6 @@ function draw(
     // ?s702=1 (Никита 23.11): жёлтый эталонный контур убран — даёт визуальный шум.
     // Считаем его как обычно (drawnRef/selfTest/зонды), но не выводим на канвас.
     if (!soloOn) paint(rf, 'ref', C.ref, whole ? 2 : 2.4, (f) => styleOf(f, 'ref', d.meta.confFloor), refInvisible)
-    if (!soloOn && wideVoice.length > 0) {
-      paint(vf, 'voice', C.voice, 1.8, (f) => voiceStyleOf(f as VoiceFrame, d.meta.confFloor))
-    }
     // Фон: квантованные ноты-кирпичи с пониженной прозрачностью. Учёт (N1/N3/N5)
     // и self-test продолжают читать notesOut — логика приёмки не меняется.
     if (!soloOn) {
@@ -1399,9 +1493,6 @@ function draw(
       // В чистом канвасе жёлтые кирпичи эталона не рисуем, но учёт (notesOut) сохраняем.
       paintNotes(ctx, { W, H, X, Y }, buildNotes(toSeg(wideRef)),
         clean ? 'rgba(0,0,0,0)' : C.ref, 'ref', null, notesOut, spanSec, clip)
-      if (wideVoice.length > 0) {
-        paintNotes(ctx, { W, H, X, Y }, buildNotes(toSeg(wideVoice)), C.voice, 'voice', null, notesOut, spanSec, clip)
-      }
       ctx.restore()
     }
     if (a8On && a8RawFrames.length > 0) {
@@ -1461,6 +1552,7 @@ function draw(
     }
     if (rawOn && !clean) { paint(rfRaw, 'ref', C.ref, 1, (f) => styleOf(f, 'ref', d.meta.confFloor)) }
   }
+  if (showVoice) paintVoiceLayer()
   if (tMaxNow <= now + 0.5) {
     ctx.fillStyle = C.text2
     drawText('контур вперёд: жду 902', Math.max(8, W - 150), 12)
@@ -1470,7 +1562,7 @@ function draw(
   if (d.meta.live === true && d.ref.length > 5
     && !d.ref.some((f) => f.f0Cents !== null && f.tContent / sr >= view.w0 && f.tContent / sr <= view.w1)) {
     ctx.fillStyle = C.text2
-    drawText('кадры есть, но вне окна — клок', 10, H - 20)
+    drawText('кадры есть, но вне окна — клок', 10, splitMode ? H / 2 - 8 : H - 20)
   }
   // Диагностика для приёмки: видно, ЧЕЙ это конец — данных, окна или квантования.
   // В консоли: __pvizDraw · рядом __pvizFeed (движок эталона и голоса).
@@ -1503,14 +1595,14 @@ function draw(
   const cx = X(now)
   if (cx >= 0 && cx <= W) {
     ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = 1.4; ctx.setLineDash([5, 5])
-    ctx.beginPath(); ctx.moveTo(cx, 4); ctx.lineTo(cx, H - 4); ctx.stroke(); ctx.setLineDash([])
+    ctx.beginPath(); ctx.moveTo(cx, 4); ctx.lineTo(cx, splitMode ? H / 2 - 4 : H - 4); ctx.stroke(); ctx.setLineDash([])
     ctx.fillStyle = C.text2
     drawText(fmt(now), Math.min(W - 34, cx + 6), 12)
   }
   if (hover) {
     const t = view.w0 + hover.x / W * (view.w1 - view.w0)
     ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 1
-    ctx.beginPath(); ctx.moveTo(hover.x, 0); ctx.lineTo(hover.x, H); ctx.stroke()
+    ctx.beginPath(); ctx.moveTo(hover.x, 0); ctx.lineTo(hover.x, splitMode ? H / 2 : H); ctx.stroke()
     const r = frameAt(refIdx.times, refIdx.by, t, sr, st)
     const v = frameAt(voiceIdx.times, voiceIdx.by, t, sr, st)
     const lines = [

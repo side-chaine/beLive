@@ -41,6 +41,30 @@ export interface PublishMeta extends Meta {
   writer?: 'bridge' | 'tab';
 }
 
+/** C-03a: identity источника. trackId обязателен; 'track'-fallback запрещён. */
+export function sessionIdentity(input: {
+  trackId: string | null | undefined
+  mountId: string
+  generation: number
+}): { sessionId: string; stemSha: string } | null {
+  if (!input.trackId) return null
+  return {
+    sessionId: `live:${input.trackId}:${input.mountId}:${input.generation}`,
+    stemSha: `live:${input.trackId}`,
+  }
+}
+
+/** C-03a: кадры другого поколения не попадают в публикацию. */
+export function filterByGeneration<T extends { generation?: number }>(frames: readonly T[], generation: number): T[] {
+  return frames.filter((f) => f.generation === undefined || f.generation === generation)
+}
+
+/** C-03a: монотонность по tContent; вызывать ОТДЕЛЬНО для ref и voice. */
+export function isMonotonic(frames: readonly { tContent: number }[]): boolean {
+  for (let i = 1; i < frames.length; i += 1) { if (!(frames[i].tContent > frames[i - 1].tContent)) return false }
+  return true
+}
+
 /** Агрегат по фразе для обзора всей партии (39 записей вместо 8444 кадров). */
 export interface OverviewPhrase {
   t0: number;
@@ -105,6 +129,11 @@ export const pitchVizPublish = {
       usePitchVizStore.setState({ errors, publishedAt: Date.now() });
       return errors;
     }
+    if (!isMonotonic(input.voice ?? [])) {
+      const msg = 'voice не монотонен по tContent';
+      usePitchVizStore.setState({ errors: [msg], publishedAt: Date.now() });
+      return [msg];
+    }
     usePitchVizStore.setState({
       contract: 'v1',
       meta: input.meta as PublishMeta,
@@ -156,6 +185,11 @@ export const pitchVizPublish = {
 
   publishVoice(frames: VoiceFrame[]): void {
     usePitchVizStore.setState({ voice: frames, publishedAt: Date.now() });
+  },
+
+  /** C-03a: атомарно чистит ОБЕ дорожки одним обновлением стора. */
+  clearTracks(): void {
+    usePitchVizStore.setState({ ref: [], voice: [], publishedAt: Date.now() })
   },
 
   reset(): void {

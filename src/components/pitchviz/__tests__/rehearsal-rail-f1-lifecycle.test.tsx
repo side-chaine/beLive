@@ -121,4 +121,69 @@ describe('F1-P4-REPAIR-01 vocals URL reactivity', () => {
     const { result } = renderHook(() => useActiveVocalsUrl('A'))
     expect(result.current).toBeNull()
   })
+
+  it('rejects a reference whose URL differs from the active vocals URL', () => {
+    setSnapshot({ trackId: 'A', generation: 2, instrumentalUrl: null, vocalsUrl: 'blob:NEW' })
+    mocks.useF1Precompute.mockReturnValue(preState({
+      trackId: 'A', generation: 2, status: 'ready',
+      reference: { contour: { points: [], segments: [], notes: [] },
+        identity: { trackId: 'A', url: 'blob:OLD', optionsKey: 'k', sampleRateHz: 48000, hopSamples: 1024, frameSize: 2048, generation: 2 } },
+    }))
+    const { result } = renderHook(() => useF1Reference('A', 'blob:NEW'))
+    expect(result.current.f1Reference).toBeNull()
+  })
+
+  it('rejects a reference of an older generation than the snapshot', () => {
+    setSnapshot({ trackId: 'A', generation: 3, instrumentalUrl: null, vocalsUrl: 'blob:A' })
+    mocks.useF1Precompute.mockReturnValue(preState({
+      trackId: 'A', generation: 2, status: 'ready',
+      reference: { contour: { points: [], segments: [], notes: [] },
+        identity: { trackId: 'A', url: 'blob:A', optionsKey: 'k', sampleRateHz: 48000, hopSamples: 1024, frameSize: 2048, generation: 2 } },
+    }))
+    const { result } = renderHook(() => useF1Reference('A', 'blob:A'))
+    expect(result.current.f1Reference).toBeNull()
+  })
+
+  it('clears the URL when the next ready event has no vocals', () => {
+    const { result } = renderHook(() => useActiveVocalsUrl('A'))
+    emitReady({ trackId: 'A', generation: 1, instrumentalUrl: null, vocalsUrl: 'blob:A' })
+    expect(result.current).toBe('blob:A')
+    emitReady({ trackId: 'A', generation: 2, instrumentalUrl: null, vocalsUrl: null })
+    expect(result.current).toBeNull()
+  })
+
+  it('an older generation cannot clear a newer URL', () => {
+    const { result } = renderHook(() => useActiveVocalsUrl('A'))
+    emitReady({ trackId: 'A', generation: 2, instrumentalUrl: null, vocalsUrl: 'blob:A' })
+    emitReady({ trackId: 'A', generation: 1, instrumentalUrl: null, vocalsUrl: null })
+    expect(result.current).toBe('blob:A')
+  })
+
+  it('regression: gen 2 null cannot be overwritten by gen 1 URL', () => {
+    const { result } = renderHook(() => useActiveVocalsUrl('A'))
+    emitReady({ trackId: 'A', generation: 2, instrumentalUrl: null, vocalsUrl: null })
+    emitReady({ trackId: 'A', generation: 1, instrumentalUrl: null, vocalsUrl: 'blob:A' })
+    expect(result.current).toBeNull()
+  })
+
+  it('equal generation with a new URL replaces the null state', () => {
+    const { result } = renderHook(() => useActiveVocalsUrl('A'))
+    emitReady({ trackId: 'A', generation: 2, instrumentalUrl: null, vocalsUrl: null })
+    emitReady({ trackId: 'A', generation: 2, instrumentalUrl: null, vocalsUrl: 'blob:A' })
+    expect(result.current).toBe('blob:A')
+  })
+
+  it('an older null event cannot clear a newer URL', () => {
+    const { result } = renderHook(() => useActiveVocalsUrl('A'))
+    emitReady({ trackId: 'A', generation: 3, instrumentalUrl: null, vocalsUrl: 'blob:A' })
+    emitReady({ trackId: 'A', generation: 2, instrumentalUrl: null, vocalsUrl: null })
+    expect(result.current).toBe('blob:A')
+  })
+
+  it('a same-generation null clears the active URL', () => {
+    const { result } = renderHook(() => useActiveVocalsUrl('A'))
+    emitReady({ trackId: 'A', generation: 3, instrumentalUrl: null, vocalsUrl: 'blob:A' })
+    emitReady({ trackId: 'A', generation: 3, instrumentalUrl: null, vocalsUrl: null })
+    expect(result.current).toBeNull()
+  })
 })

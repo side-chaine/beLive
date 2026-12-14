@@ -69,6 +69,19 @@ export function isValidF1PersistentRecord(value: unknown): value is F1Persistent
   if (!isFiniteNumber(identity.hopSamples)) return false
   if (!isFiniteNumber(identity.frameSize)) return false
 
+  if (identity.optionsKey !== value.optionsKey) return false
+  if (identity.sampleRateHz !== value.params.sampleRateHz) return false
+  if (identity.hopSamples !== value.params.hopSamples) return false
+  // C-06: запись обязана быть самосогласованной: её cacheKey выводится из её же полей.
+  const expectedKey = buildF1CacheKey({
+    trackId: value.trackId,
+    vocalsSha256: value.vocalsSha256,
+    optionsKey: value.optionsKey,
+    algorithmVersion: value.algorithmVersion,
+    params: value.params,
+  })
+  if (value.cacheKey !== expectedKey) return false
+
   const contour = value.contour
   if (!isRecord(contour)) return false
   return Array.isArray(contour.points)
@@ -103,6 +116,7 @@ export function buildF1CacheKey(input: {
 export function toF1PersistentRecord(
   source: Pick<F1Source, 'identity' | 'contour'>,
   vocalsSha256: string,
+  params: Params = f1Params(source.identity.sampleRateHz, source.identity.hopSamples),
 ): F1PersistentRecord {
   const identity: F1CachedIdentity = {
     trackId: source.identity.trackId,
@@ -118,13 +132,13 @@ export function toF1PersistentRecord(
       vocalsSha256,
       optionsKey: source.identity.optionsKey,
       algorithmVersion: F1_ALGORITHM_VERSION,
-      params: f1Params(source.identity.sampleRateHz, source.identity.hopSamples),
+      params,
     }),
     trackId: source.identity.trackId,
     vocalsSha256,
     algorithmVersion: F1_ALGORITHM_VERSION,
     optionsKey: source.identity.optionsKey,
-    params: f1Params(source.identity.sampleRateHz, source.identity.hopSamples),
+    params,
     identity,
     contour: source.contour,
     createdAt: Date.now(),
@@ -145,13 +159,17 @@ export function f1ReferenceFromRecord(
       hopSamples: record.identity.hopSamples,
       frameSize: record.identity.frameSize,
       generation: runtime.generation,
+      contentHash: record.vocalsSha256,
+      algorithmVersion: record.algorithmVersion,
     },
   }
 }
 
 export async function loadF1PersistentRecord(cacheKey: string): Promise<F1PersistentRecord | null> {
   const value = await loadAppStateValue<unknown>(KEY_PREFIX + cacheKey)
-  return isValidF1PersistentRecord(value) ? value : null
+  if (!isValidF1PersistentRecord(value)) return null
+  // C-06: запись должна лежать под тем ключом, который сама заявляет.
+  return value.cacheKey === cacheKey ? value : null
 }
 
 export async function saveF1PersistentRecord(

@@ -3,6 +3,10 @@
 // units и окна зума — транспортный клок. Пороги детектора приходят в meta, не хардкодятся.
 export type Source = 'ref' | 'blind' | 'none'
 export type ZoomLevel = 'word' | 'line' | 'block'
+/** T2.3: что показать, когда эталон и голос сходятся в одной картинке. */
+export type PresentationMode = 'shared' | 'split' | 'reference-only' | 'voice-only' | 'empty'
+/** T2.3: можно ли свести эталон и голос в одно время. VERIFIED заблокирован до протокола (MTA §5). */
+export type TemporalCompatibility = 'VERIFIED' | 'PROVISIONAL' | 'UNAVAILABLE' | 'INVALID'
 export interface ClockMap {
   tContent0: number; offsetSec: number; sr: number; fwd: string; inv: string
 }
@@ -24,6 +28,10 @@ export interface Frame {
 export interface VoiceFrame {
   tContent: number; f0Cents: number | null; conf: number; octUp: boolean
   kStar: -1 | 0 | 1 | null; vetoReason: string | null; rms: number
+  /** 007 T1.3: экземпляр источника голоса; кадры другого экземпляра отбрасываются */
+  sourceInstance?: number
+  /** C-03a: поколение сессии; кадры другого поколения не публикуются */
+  generation?: number
 }
 export interface Seam { t0: number; t1: number; reason: string }
 export type Span = [number, number]
@@ -70,7 +78,12 @@ export interface BridgeStatus {
   generation?: number
   at: number
 }
-export interface PitchVizData { meta: Meta; ref: Frame[]; voice: VoiceFrame[]; seams: Seam[]; units: Units | null; bridge?: BridgeStatus | null }
+export interface PitchVizData {
+  meta: Meta; ref: Frame[]; voice: VoiceFrame[]; seams: Seam[]; units: Units | null
+  bridge?: BridgeStatus | null
+  /** T2.4: presentation-модель; legacy ref/voice не меняются */
+  presentation?: { ref: Frame[]; voice: VoiceFrame[] }
+}
 export interface Plaque { kind: 'amber' | 'red'; text: string }
 export const DRAW_DEFAULT: DrawRules = { jumpCents: 300, confirm: 2, nMin: 6, shareMax: 0.2 }
 

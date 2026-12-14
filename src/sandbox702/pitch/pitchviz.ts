@@ -355,7 +355,8 @@ export function validatePublish(input: PublishInput): string[] {
   if (m.unitsSha && m.analyzerSha && m.unitsSha !== m.analyzerSha && input.units) {
     errs.push('unitsSha ≠ analyzerSha: границы единиц рисовать нельзя');
   }
-  if (input.ref.length === 0) {errs.push('ref пуст: полотно останется мёртвым');}
+  // T1.4 (CEO): Reference-only, Voice-only и обе дорожки разрешены.
+  // Пустая публикация обеих дорожек = явная очистка состояния (см. тест стора).
   let prev = -Infinity;
   for (const f of input.ref) {
     if (!(f.tContent > prev)) {errs.push('ref не монотонен по tContent'); break;}

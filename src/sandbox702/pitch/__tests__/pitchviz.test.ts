@@ -151,7 +151,7 @@ describe('publish · валидация и стор', () => {
     expect(usePitchVizStore.getState().bridge?.status).toBe('running');
   });
 
-  it('R-2b: publishRef([]) с ВАЛИДНОЙ meta даёт «ref пуст» и не убивает bridge state', () => {
+  it('R-2b: publishRef([]) с ВАЛИДНОЙ meta очищает ref и не убивает bridge state', () => {
     const cm = buildClockMap({ sr: 44100, tContent0: 0 });
     const meta = {
       contract: 'v1' as const, stemSha: 's', analyzerSha: 'a', sr: 44100,
@@ -161,7 +161,8 @@ describe('publish · валидация и стор', () => {
     };
     pitchVizPublish.publishBridgeState({ status: 'mic-only', message: 'микрофон подключён', generation: 9, at: 2 });
     const errs = pitchVizPublish.publishRef([], meta);
-    expect(errs).toContain('ref пуст: полотно останется мёртвым');
+    expect(errs).toEqual([]);
+    expect(usePitchVizStore.getState().ref).toEqual([]);
     expect(usePitchVizStore.getState().bridge?.status).toBe('mic-only');
   });
 

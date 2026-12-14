@@ -19,7 +19,9 @@
  */
 import { useEffect, useRef } from 'react';
 import { useAudioStore } from '../stores/audio.store';
-import { pitchVizPublish } from '../stores/pitchViz.store';
+import { useTrackStore } from '../stores/track.store';
+import { filterByGeneration, pitchVizPublish, sessionIdentity } from '../stores/pitchViz.store';
+import type { PublishMeta } from '../stores/pitchViz.store';
 import { createPitchEngine } from './pitch/createPitchEngine';
 import { createPitchV2Context } from './pitch/context';
 import { PITCH_V2_CONFIG } from './pitch/config';
@@ -37,7 +39,10 @@ const CONTEXT_WAIT_MS = 20_000;
 
 type BridgeState = LiveBridgeState;
 
-function pushWindowed(buf: RefFrame[], f: RefFrame): void {
+/** T1.3 (007): кадр голоса несёт экземпляр источника; кадры чужого экземпляра отбрасываются. */
+type VoiceBufFrame = RefFrame & { sourceInstance?: number };
+
+function pushWindowed(buf: RefFrame[], f: VoiceBufFrame): void {
   buf.push(f);
   const t1 = f.tContent;
   while (buf.length > 1 && t1 - buf[0].tContent > BUFFER_MS) {buf.shift();}
@@ -149,6 +154,19 @@ function toFrame(m: LiveMsg, cm: LiveClockMap, source: 'ref' | 'blind'): RefFram
   };
 }
 
+/** C-03a: единая сборка публикации бриджа. null = identity неизвестна. */
+export function bridgePublication(input: {
+  trackId: string | null | undefined
+  mountId: string
+  generation: number
+  refBuf: readonly RefFrame[]
+  voiceBuf: readonly { tContent: number; generation?: number }[]
+}): { sessionId: string; stemSha: string; ref: RefFrame[]; voice: { tContent: number; generation?: number }[] } | null {
+  const ident = sessionIdentity({ trackId: input.trackId, mountId: input.mountId, generation: input.generation })
+  if (!ident) return null
+  return { ...ident, ref: filterByGeneration(input.refBuf, input.generation), voice: filterByGeneration(input.voiceBuf, input.generation) }
+}
+
 const LIVE_CLOCK = {
   tContent0: 0, offsetSec: 0, sr: 1000,
   fwd: 'transportSec = tContent / 1000',
@@ -170,6 +188,7 @@ export function PitchVizBridge(): null {
     started.current = true;
 
     let stopped = false;
+    const mountId = Date.now().toString(36);
     let micEngine: PitchEngineLike | null = null;
     let vocalEngine: PitchEngineLike | null = null;
     let vocalTap: AudioNode | null = null;
@@ -177,6 +196,8 @@ export function PitchVizBridge(): null {
     let state: BridgeState = 'waiting-audio';
     let detail = 'ждём аудио-контекст';
     let generation = 1;
+    // T1.3 (007): экземпляр mic-движка; инкремент при создании и уничтожении, НЕ при смене tap.
+    let voiceSourceInstance = 1;
 
     // 51 Q6: S2-log — честная пара часов двух AudioContext.
     const s2Lines: string[] = [];
@@ -220,7 +241,7 @@ export function PitchVizBridge(): null {
     };
 
     const refBuf: RefFrame[] = [];
-    const voiceBuf: RefFrame[] = [];
+    const voiceBuf: VoiceBufFrame[] = [];
     const rawRef = makeRawTally();
     const rawVoice = makeRawTally();
     const wRaw = w as unknown as Record<string, unknown>;
@@ -244,36 +265,42 @@ export function PitchVizBridge(): null {
     const publish = (force = false): void => {
       if (stopped) {return;}
       if (!force && !refBuf.length && !voiceBuf.length) {return;}
-      const trackKey = String((useAudioStore.getState() as { trackId?: string | number }).trackId ?? 'track');
-      const errs = pitchVizPublish.publishRef(refBuf.slice(), {
+      const trackId = useTrackStore.getState().currentTrack?.id;
+      const pub = bridgePublication({ trackId, mountId, generation, refBuf, voiceBuf });
+      if (!pub) { setState('waiting-audio', 'трек не выбран: identity неизвестна'); return; }
+      const errs = pitchVizPublish.publish({
         // ПОЛНАЯ meta: живой поток живёт в миллисекундах транспорта (clockMap.sr = 1000),
         // поэтому и sr/hop/frame = 1000 — иначе читатель возьмёт 44100 и уедет в 44 раза (B1).
-        contract: 'v1',
-        sessionId: 'live:' + trackKey + ':' + generation,
-        stemSha: 'live:' + trackKey,
-        analyzerSha: 'bridge@v2',
-        unitsSha: null,
-        sr: 1000, hopSamples: 1000, frameSamples: 1000,
-        confFloor: PITCH_V2_CONFIG.octConfFloor,
-        lagFrames: PITCH_V2_CONFIG.lag,
-        seamClock: 'tContent',
-        draw: { jumpCents: 300, confirm: 2, nMin: 6, shareMax: 0.2 },
-        writer: 'bridge',
-        maskId: 'M2',
-        maskDefs: { M2: 'движок: флаги 2|4|8|16 ∨ depth ≥ 0.5 ∨ conf < 0.45' },
-        quant: { ...LIVE_QUANT },
-        precomputed: false,
-        progress: 0,
-        generation,
-        // Q2 (51): sr = 1000 — транспортный клок; физический sampleRate тракта обязан быть виден
-        deviceSr: getAudioCtx()?.sampleRate ?? null,
-        unitsClock: 'transport',
-        clockMap: { ...LIVE_CLOCK },
-        refusalRate: null,
-        ...({ bridge: { state, detail, refFrames: refBuf.length, voiceFrames: voiceBuf.length } } as object),
+        // T1.4 (007): ref и voice едут ОДНИМ обновлением стора, а не двумя публикациями.
+        meta: {
+          contract: 'v1',
+          sessionId: pub.sessionId,
+          stemSha: pub.stemSha,
+          analyzerSha: 'bridge@v2',
+          unitsSha: null,
+          sr: 1000, hopSamples: 1000, frameSamples: 1000,
+          confFloor: PITCH_V2_CONFIG.octConfFloor,
+          lagFrames: PITCH_V2_CONFIG.lag,
+          seamClock: 'tContent',
+          draw: { jumpCents: 300, confirm: 2, nMin: 6, shareMax: 0.2 },
+          writer: 'bridge',
+          maskId: 'M2',
+          maskDefs: { M2: 'движок: флаги 2|4|8|16 ∨ depth ≥ 0.5 ∨ conf < 0.45' },
+          quant: { ...LIVE_QUANT },
+          precomputed: false,
+          progress: 0,
+          generation,
+          // Q2 (51): sr = 1000 — транспортный клок; физический sampleRate тракта обязан быть виден
+          deviceSr: getAudioCtx()?.sampleRate ?? null,
+          unitsClock: 'transport',
+          clockMap: { ...LIVE_CLOCK },
+          refusalRate: null,
+          ...({ bridge: { state, detail, refFrames: refBuf.length, voiceFrames: voiceBuf.length } } as object),
+        } as PublishMeta,
+        ref: pub.ref,
+        voice: pub.voice as never,
       });
       if (!errs.length && !s2FirstPublished) {s2FirstPublished = true; logS2('first-publish');}
-      if (voiceBuf.length) {pitchVizPublish.publishVoice(voiceBuf.slice());}
     };
 
     const setState = (s: BridgeState, d: string): void => {
@@ -314,7 +341,8 @@ export function PitchVizBridge(): null {
         analyzed: m.analyzed,
       }, liveMap, src);
       if (!f) {return;}
-      pushWindowed(buf, { ...f, generation });   // K3: поколение едет в каждом кадре
+      // K3: поколение едет в каждом кадре; T1.3: экземпляр источника — только для voice.
+      pushWindowed(buf, src === 'blind' ? { ...f, generation, sourceInstance: voiceSourceInstance } : { ...f, generation });
     };
 
     /** Ждём аудио-контекст: без него движок падал и бридж сдавался. */
@@ -343,6 +371,10 @@ export function PitchVizBridge(): null {
         // Seek/pause историю НЕ трогаем — чистим только при реальной смене ноды.
         refBuf.length = 0;
         voiceBuf.length = 0;
+        generation += 1;
+        liveMap.generation = generation;
+        // C-03a: чистим ОБЕ опубликованные дорожки одним обновлением стора.
+        pitchVizPublish.clearTracks();
         resetTally(rawRef);
         resetTally(rawVoice);
         void vocalEngine.retarget(tap).then(() => {
@@ -376,7 +408,12 @@ export function PitchVizBridge(): null {
 
       const mic = createPitchEngine(true, ctx, 'mic');
       micEngine = mic;
-      unsubs.push(mic.subscribe(onMsg(voiceBuf, 'blind')));
+      voiceSourceInstance += 1;
+      const myVoiceInstance = voiceSourceInstance;
+      unsubs.push(mic.subscribe((msg: WorkletMessage) => {
+        if (myVoiceInstance !== voiceSourceInstance) {return;}
+        onMsg(voiceBuf, 'blind')(msg);
+      }));
       try {
         await mic.initFromMic();
         if (stopped) {mic.destroy(); return;}
@@ -417,7 +454,7 @@ export function PitchVizBridge(): null {
       liveMap.ctxAnchor = getAudioCtx()?.currentTime ?? liveMap.ctxAnchor;
       liveMap.transportAnchor = t;
       liveMap.generation = generation;
-      // НЕ чистим историю: tContent уже в транспортном времени, старые кадры остаются честными.
+      // старые кадры другого generation отсекаются фильтром в publish.
       // S4 (Соннет): seek/pause/rate — переякорь, а не амнезия.
     };
 
@@ -447,6 +484,7 @@ export function PitchVizBridge(): null {
       delete wRaw.__pvizBridgeRaw;
       unsubStore();
       for (const u of unsubs) {try {u();} catch { /* noop */ }}
+      voiceSourceInstance += 1;   // инвалидируем поздние callback'и уничтожаемого mic-движка
       micEngine?.destroy();
       vocalEngine?.destroy();
       ['track-stem-ready', 'track-fully-loaded', 'playback-state-changed', 'vocalmix-state-changed']

@@ -1,16 +1,17 @@
 // Пич_Визуал · обзор на весь экран: вся картина партии в одну ширину.
 // Смысл — увидеть рисунок сверху: где регистр ниже (речитатив), где выше (припев),
 // и где движок вообще не судит. Это инструмент калибровки, не «ещё один график».
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import styles from './PitchFullscreen.module.css'
 import { PitchCanvas } from './PitchCanvas'
-import { perfTick } from '../../sandbox702/pitchline/perf-probe'
-import type { PitchVizData, ZoomLevel } from './contract'
+import type { PitchVizData, Plaque, PresentationMode, ZoomLevel } from './contract'
 import type { F1ReferenceInput } from '../../sandbox702/pitchline/f1-source'
+import type { SessionViewport } from './session-viewport'
 
 interface Props {
   data: PitchVizData | null
+  explicitPayload?: { data: PitchVizData; plaques: Plaque[] } | null
   f1Reference?: F1ReferenceInput | null
   f1Loading?: boolean
   f1Error?: string | null
@@ -22,9 +23,12 @@ interface Props {
   mode?: 'whole' | 'practice'
   level?: ZoomLevel
   onLevel?: (level: ZoomLevel) => void
+  presentationMode?: PresentationMode
+  /** T4.1: общий сессионный вьюпорт с рейлом — единственный счётчик окна */
+  viewport?: SessionViewport
 }
 
-export function PitchFullscreen({ data, f1Reference, f1Loading, f1Error, getNow, getDur, onClose, onFocus, mode = 'whole', level = 'block', onLevel }: Props) {
+export function PitchFullscreen({ data, explicitPayload, f1Reference, f1Loading, f1Error, getNow, getDur, onClose, onFocus, mode = 'whole', level = 'block', onLevel, presentationMode, viewport }: Props) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
       if (e.code === 'Escape') { onClose() }
@@ -32,29 +36,6 @@ export function PitchFullscreen({ data, f1Reference, f1Loading, f1Error, getNow,
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
-
-  const [tick, setTick] = useState(0)
-  useEffect(() => {
-    if (mode !== 'practice') return
-    const id = window.setInterval(() => { perfTick(); setTick((v) => v + 1) }, 100)
-    return () => window.clearInterval(id)
-  }, [mode])
-
-  // Границы обзора: whole = весь трек; practice = окно вокруг playhead.
-  const span = useMemo((): [number, number] => {
-    const sr = data?.meta.sr ?? 44100
-    const frames = data?.ref ?? []
-    const last = frames.length > 0 ? frames[frames.length - 1].tContent / sr : 0
-    const dur = getDur()
-    const t1 = Math.max(dur, last, 1)
-    if (mode === 'practice') {
-      const width = level === 'word' ? 2 : level === 'line' ? 8 : 24
-      const center = Math.max(0, Math.min(getNow(), t1))
-      return [Math.max(-0.3, center - width / 2), Math.min(t1 + 0.3, center + width / 2)]
-    }
-    void tick
-    return [-0.3, t1 + 0.3]
-  }, [data, getDur, mode, level, tick])
 
   const refCount = data?.ref.length ?? 0
   const voiced = data ? data.ref.filter((f) => f.f0Cents !== null).length : 0
@@ -87,20 +68,24 @@ export function PitchFullscreen({ data, f1Reference, f1Loading, f1Error, getNow,
         onClick={(e) => {
           const box = e.currentTarget.getBoundingClientRect()
           const x = (e.clientX - box.left) / box.width
-          const t = span[0] + x * (span[1] - span[0])
+          const w = viewport?.getWindow()
+          if (!w) return
+          const t = w.w0 + x * (w.w1 - w.w0)
           onFocus(Math.max(0, t))
         }}
       >
         <PitchCanvas
           level={mode === 'practice' ? level : 'block'}
+          explicitPayload={explicitPayload}
           data={data ?? undefined}
           f1Reference={f1Reference}
           f1Loading={f1Loading}
           f1Error={f1Error}
-          forceWindow={span}
           getNow={getNow}
           getDur={getDur}
           perfTag={mode}
+          presentationMode={presentationMode}
+          viewport={viewport}
         />
       </div>
       <div className={styles.foot}>

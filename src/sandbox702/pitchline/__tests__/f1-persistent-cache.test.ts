@@ -1,11 +1,18 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import {
   buildF1CacheKey,
   f1ReferenceFromRecord,
   isValidF1PersistentRecord,
+  loadF1PersistentRecord,
   toF1PersistentRecord,
 } from '../f1-persistent-cache'
 import { buildF1Source, F1_ALGORITHM_VERSION, f1Params } from '../f1-source'
+import { loadAppStateValue } from '../../../services/idb.service'
+
+vi.mock('../../../services/idb.service', () => ({
+  loadAppStateValue: vi.fn(),
+  saveAppStateValue: vi.fn(),
+}))
 
 const params = f1Params(48000, 1024)
 const base = {
@@ -97,5 +104,38 @@ describe('F1 persistent cache key and validation', () => {
       trackId: 't1', vocalsSha256: 'sha256:abc', optionsKey: 'k1',
       algorithmVersion: F1_ALGORITHM_VERSION, params,
     }))
+  })
+})
+
+describe('C-06 cache provenance', () => {
+  it('C-06: read key equals write key at 44.1k', () => {
+    const params = f1Params(44100, 1024)
+    const readKey = buildF1CacheKey({ trackId: 'T', vocalsSha256: 'sha256:x', optionsKey: 'o', algorithmVersion: F1_ALGORITHM_VERSION, params })
+    const rec = toF1PersistentRecord({
+      identity: { trackId: 'T', url: 'blob:u', optionsKey: 'o', sampleRateHz: 44100, hopSamples: 1024, frameSize: 2048, generation: 1 },
+      contour: { points: [], segments: [], notes: [] },
+    }, 'sha256:x', params)
+    expect(rec.cacheKey).toBe(readKey)
+  })
+
+  it('C-06: a record whose cacheKey disagrees with its fields is rejected', () => {
+    const rec = validRecord()
+    expect(isValidF1PersistentRecord({ ...rec, params: { ...rec.params, sampleRateHz: 44100 } })).toBe(false)
+    expect(isValidF1PersistentRecord({ ...rec, cacheKey: rec.cacheKey + 'x' })).toBe(false)
+  })
+
+  it('C-06: load rejects a record stored under a different key', async () => {
+    const rec = validRecord()
+    vi.mocked(loadAppStateValue).mockResolvedValueOnce(rec)
+    expect(await loadF1PersistentRecord('other-key')).toBeNull()
+    vi.mocked(loadAppStateValue).mockResolvedValueOnce(rec)
+    expect(await loadF1PersistentRecord(rec.cacheKey)).toBe(rec)
+  })
+
+  it('C-06: runtime reference carries contentHash and algorithmVersion', () => {
+    const rec = validRecord()
+    const ref = f1ReferenceFromRecord(rec, { url: 'blob:u', generation: 1 })
+    expect(ref.identity.contentHash).toBe(rec.vocalsSha256)
+    expect(ref.identity.algorithmVersion).toBe(rec.algorithmVersion)
   })
 })

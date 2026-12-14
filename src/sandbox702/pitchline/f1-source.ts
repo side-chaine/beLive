@@ -32,6 +32,9 @@ export interface F1Identity {
   hopSamples: number
   frameSize: number
   generation: number
+  /** C-06: происхождение контура на runtime-границе. */
+  contentHash?: string
+  algorithmVersion?: string
 }
 
 export interface F1Source {

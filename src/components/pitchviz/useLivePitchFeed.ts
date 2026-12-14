@@ -281,6 +281,25 @@ function toVoice(live: Frame[]): VoiceFrame[] {
   }))
 }
 
+/** T2.4: blind-кадры из ref-буфера относятся к Voice по происхождению, не по строке source.
+ *  Bridge Voice уже в voice и не трогается. store.ref не меняется. */
+export function toPresentation(ref: Frame[], voice: VoiceFrame[]): { ref: Frame[]; voice: VoiceFrame[] } {
+  const blind = ref.filter((f) => f.source === 'blind')
+  if (blind.length === 0) return { ref, voice }
+  const keptRef = ref.filter((f) => f.source !== 'blind')
+  const moved: VoiceFrame[] = blind.map((f) => ({
+    tContent: f.tContent, f0Cents: f.f0Cents, conf: f.conf, octUp: f.octUp,
+    kStar: f.kStar, vetoReason: f.vetoReason, rms: f.rms,
+  }))
+  const merged = [...voice, ...moved].sort((a, b) => a.tContent - b.tContent)
+  return { ref: keptRef, voice: merged }
+}
+
+/** T2.4: payload с presentation-моделью для Canvas; legacy ref/voice не меняются. */
+function withPresentation(d: PitchVizData): PitchVizData {
+  return { ...d, presentation: toPresentation(d.ref, d.voice) }
+}
+
 export function useLivePitchFeed(): PitchVizData | null {
   const [data, setData] = useState<PitchVizData | null>(null)
   const framesRef = useRef<Frame[]>([])
@@ -299,10 +318,11 @@ export function useLivePitchFeed(): PitchVizData | null {
         lastSig = sig
         // Честный ноль: зонд показывает «кадров эталона нет», а не null.
         applyReferenceLine([], requireMeta(st.meta).sr)
-        setData({
-          meta: { ...requireMeta(st.meta), live: true }, ref: [], voice: [], seams: [], units: null,
+        // C-02: пустой Reference не обнуляет Voice — дорожки независимы.
+        setData(withPresentation({
+          meta: { ...requireMeta(st.meta), live: true }, ref: [], voice: st.voice, seams: [], units: null,
           bridge: st.bridge ?? null,
-        })
+        }))
         return
       }
       if (sig === lastSig) { return }
@@ -314,7 +334,7 @@ export function useLivePitchFeed(): PitchVizData | null {
       const base = _offlineFrames.length > 0 ? _offlineFrames : (st.ref as Frame[])
       const baseSr = base === _offlineFrames ? 1000 : meta.sr
       const line = applyReferenceLine(base, baseSr)
-      setData({
+      setData(withPresentation({
         // meta от бриджа: это ЖИВОЙ поток, даже если флага live в ней нет.
         // Без флага «конец данных» скачет вместе с последним кадром и окно дёргается.
         meta: {
@@ -330,7 +350,7 @@ export function useLivePitchFeed(): PitchVizData | null {
         seams: st.seams,
         units: st.units,
         bridge: st.bridge ?? null,
-      })
+      }))
       markReferenceLineFeed('bridge', t0)
     }
     pull()
@@ -516,7 +536,7 @@ export function useLivePitchFeed(): PitchVizData | null {
         const base = _offlineFrames.length > 0 ? _offlineFrames : refBuf
         const baseSr = base === _offlineFrames ? 1000 : SR
         const line = applyReferenceLine(base, baseSr)
-        setData({
+        setData(withPresentation({
           meta: {
             contract: 'v1', stemSha: 'vocal-stem-tap', analyzerSha: 'pitch-engine/YIN/med7nc',
             sr: baseSr, hopSamples: HOP, frameSamples: HOP * 2, confFloor: 0.3,
@@ -529,7 +549,7 @@ export function useLivePitchFeed(): PitchVizData | null {
           voice: voiceVoiced > 0 ? toVoice(buf) : [],
           seams: [],
           units: null,
-        })
+        }))
         markReferenceLineFeed('stem', t0)
         return
       }
@@ -539,7 +559,7 @@ export function useLivePitchFeed(): PitchVizData | null {
         const fp = `mic:${voiceVoiced}`
         if (fp === fpRef.current) { return }
         fpRef.current = fp
-        setData({
+        setData(withPresentation({
           meta: {
             contract: 'v1', stemSha: 'live-vocal-tap', analyzerSha: 'pitch.store',
             sr: SR, hopSamples: HOP, frameSamples: HOP * 2, confFloor: 0.5,
@@ -550,7 +570,7 @@ export function useLivePitchFeed(): PitchVizData | null {
           voice: [],
           seams: [],
           units: null,
-        })
+        }))
       }
     }
 
