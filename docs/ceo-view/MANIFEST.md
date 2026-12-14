@@ -20,9 +20,9 @@ TREE-ID:
 | Артефакт | SHA-256 | Размер | Строк |
 |---|---|---:|---:|
 | `team-m/reports/PITCHLINE-ARCHITECTURE.md` | `ca62d11498c1f74a6c5e0cc1f869ce6e1393485b487f62b7aa38ad342ef63e56` | 11 242 B | 112 |
-| `docs/ceo-view/CEO-VIEW.md` | `ff46b8e21d4c5d4ebab32bd74e61d089b65f081f1e55d1c89d9c3d95039cbf14` | 6 129 B | 71 |
-| `docs/ceo-view/screenshots/01-single-area-target.png` | `5ca1c97bdb271961f40f2e6403efe4a5413771555312d271b80cf361d6a2678f` | 42 596 B | 158 |
-| `docs/ceo-view/screenshots/02-fullscreen-split-current.png` | `b73a6f532e11f5d5b340de4004cd12e92f1f275a65f5233087eabcf05af2deb3` | 111 180 B | 206 |
+| `docs/ceo-view/CEO-VIEW.md` | `d3513cd2ef3a49a624a53051125da588118cf857f2acdea145b7fc21e7baf6b9` | 6 271 B | 71 |
+| `docs/ceo-view/screenshots/01-single-area-target.png` | `6ea3d82ea03a0397fbcfb8183bd47c417aa14b24ec0f5882e63f077a2a143ec4` | 191 764 B | 795 |
+| `docs/ceo-view/screenshots/02-fullscreen-split-current.png` | `edc22934455c030dc5dc0480ba2051f12d8612dec2d0c94266fdcbe52aacf243` | 1 483 748 B | 4 847 |
 | `docs/ceo-view/screenshots/03-mini-billy-current.jpg` | `d1ab8556a6f3ff390ea3366680eb77ad731c0c6c884fc7b90cb34d535492b5f2` | 159 038 B | 588 |
 | `team-m/reports/PITCHLINE-BASELINE-ALLOWLIST-2026-12-14.md` | `c8255ce953c2ff2e366521aac1407610d6f8d48d1140621ce0ca19277be93b43` | 21 184 B | 185 |
 
