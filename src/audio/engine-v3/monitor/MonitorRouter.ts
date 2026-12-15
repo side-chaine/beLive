@@ -163,14 +163,13 @@ export class MonitorRouter {
 
   }
 
-  /** TASK-014: самоконтроль микра (наушники). G14 latency-компенсация — отдельный пак F-2. */
+  /** TASK-014: самоконтроль микра (наушники). G14 снят по OWNER GO (mic-latency #1):
+   *  _micDelay по умолчанию 0 (без компенсации outputLatency). При необходимости
+   *  будущего «Headphones timing» — отдельная задача. */
   setMicMonitor(on: boolean, volume = 1.0): void {
     if (on) {
-      // G14: компенсируем latency самоконтроля (~outputLatency, ~43мс на проводе),
-      // чтобы мик в наушниках не опережал playback.
-      const compMs = ((this.programInput.context as AudioContext).outputLatency || 0) * 1000
-      this._micCompensationMs = compMs
-      this._micDelay.delayTime.value = compMs / 1000
+      this._micCompensationMs = 0
+      this._micDelay.delayTime.value = 0
     }
     this._monitorGain.gain.value = on ? Math.max(0, Math.min(1, volume)) : 0
     // E15 (SURFACE): bridge-compat — microphone-state-changed (consumers: audio.bridge.ts)
