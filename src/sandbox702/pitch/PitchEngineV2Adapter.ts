@@ -276,7 +276,7 @@ export class PitchEngineV2Adapter implements PitchEngineLike {
     // и без момента приёма сообщения. Fallback — только analyser-путь без штампа.
     const tContentSec = center
       ? center.sec
-      : performance.now() / 1000 - (lag + 0.5) * hop / sr;
+      : ctx.currentTime - (lag + 0.5) * hop / sr;
 
     const frameRms = Math.sqrt(buf.reduce((s, v) => s + v * v, 0) / buf.length);
     const { cmnd } = computeCmnd(buf, Math.floor(sr / PITCH_V2_CONFIG.fmin), 1);
@@ -299,9 +299,9 @@ export class PitchEngineV2Adapter implements PitchEngineLike {
           timestamp: tContentSec,
         });
       } else if (frameRms > PITCH_V2_CONFIG.absGate) {
-        this._emit({ type: 'no_pitch', rms: frameRms });
+        this._emit({ type: 'no_pitch', rms: frameRms, tAudible: tContentSec });
       } else {
-        this._emit({ type: 'silence', rms: frameRms });
+        this._emit({ type: 'silence', rms: frameRms, tAudible: tContentSec });
       }
       return;
     }
@@ -410,7 +410,7 @@ export class PitchEngineV2Adapter implements PitchEngineLike {
         ctx, sr, hop, lag, stamp, center,
         tContentSec, f0: 0, source, refHz, core: coreFrame, win,
       });
-      this._emit({ type: 'no_pitch', rms: frameRms });
+      this._emit({ type: 'no_pitch', rms: frameRms, tAudible: tContentSec });
       return;
     }
 

@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>beLive · Contour Studio 902 — наш контур, без моделей</title>
+<style>
+:root{
+  --bg:#07070e;--panel:#101020;--panel2:#161629;--line:rgba(140,130,255,.16);
+  --ink:#F3EFFA;--ink2:#B9B6D4;--ink3:#7C7A99;
+  --violet:#6D5DF6;--blue:#2E9BFF;--green:#3FE07A;--magenta:#FF3D9E;--amber:#FFB020;--red:#FF4D5E;--cyan:#22D3EE;
+  --ghost:#9A96C4;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Inter,system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink);overflow:hidden;font-size:13px}
+header{height:52px;display:flex;align-items:center;gap:12px;padding:0 14px;border-bottom:1px solid var(--line);background:#0b0b16}
+.brand{font-weight:800;font-size:16px;letter-spacing:-.3px}
+.brand b{background:linear-gradient(96deg,var(--amber),var(--magenta) 50%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.chip{font-size:11px;padding:4px 9px;border-radius:7px;border:1px solid var(--line);background:var(--panel2);color:var(--ink2);white-space:nowrap}
+.chip.ok{color:var(--green);border-color:rgba(63,224,122,.4)}
+.chip.warn{color:var(--amber);border-color:rgba(255,176,32,.4)}
+.chip.bad{color:var(--red);border-color:rgba(255,77,94,.4)}
+.spacer{flex:1}
+button,input,select{font:inherit}
+button{cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink2);padding:5px 10px;font-size:11.5px;transition:.15s}
+button:hover{color:#fff;border-color:var(--violet);background:rgba(109,93,246,.22)}
+button.pri{background:linear-gradient(96deg,#4338CA,var(--violet));border-color:transparent;color:#fff}
+main{display:grid;grid-template-columns:250px minmax(0,1fr) 300px;gap:10px;padding:10px;height:calc(100% - 52px)}
+.col{display:flex;flex-direction:column;gap:9px;min-height:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:0}
+.card h3{font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink3);font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between;gap:6px}
+.card h3 .hint{color:var(--violet);text-transform:none;letter-spacing:.2px;font-size:9px}
+.drop{border:1.5px dashed rgba(140,130,255,.35);border-radius:10px;padding:14px 8px;text-align:center;cursor:pointer;background:rgba(8,8,18,.5)}
+.drop:hover,.drop.hot{border-color:var(--violet);background:rgba(109,93,246,.14)}
+.drop .t{font-size:11.5px;font-weight:650;margin-top:3px}
+.drop .s{font-size:9.5px;color:var(--ink3);margin-top:2px}
+.row{display:flex;gap:6px;align-items:center}
+.row.wrap{flex-wrap:wrap}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-family:var(--mono);font-size:10.5px;color:var(--ink2)}
+.kv span{color:var(--ink3)}
+.stage{display:flex;flex-direction:column;gap:9px;min-height:0}
+.wrapc{position:relative;flex:1 1 auto;min-height:220px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:linear-gradient(168deg,#090914,#0e0e1e)}
+#cv{display:block;width:100%;height:100%;cursor:crosshair}
+.badges{position:absolute;top:8px;left:9px;display:flex;gap:5px;flex-wrap:wrap;z-index:3;pointer-events:none}
+.legend{position:absolute;left:9px;bottom:7px;display:flex;gap:10px;font-size:9.5px;color:var(--ink3);background:rgba(6,6,14,.62);padding:3px 8px;border-radius:7px;z-index:3}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:4px;vertical-align:middle}
+#tip{position:absolute;display:none;z-index:5;pointer-events:none;max-width:250px;padding:7px 9px;border-radius:9px;background:rgba(10,10,24,.97);border:1px solid rgba(140,130,255,.35);font-family:var(--mono);font-size:10px;line-height:1.5;color:var(--ink2);box-shadow:0 12px 30px rgba(0,0,0,.6)}
+.mets{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.met{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:6px 8px}
+.met .k{font-size:8.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--ink3)}
+.met .v{font-size:15px;font-weight:750;font-family:var(--mono)}
+.met .n{font-size:8.5px;color:var(--ink3);font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.met.good .v{color:var(--green)}.met.warn .v{color:var(--amber)}.met.bad .v{color:var(--red)}.met.info .v{color:var(--blue)}
+.deck{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.deck .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px 12px}
+.ctl{display:flex;flex-direction:column;gap:2px}
+.ctl label{font-size:10px;color:var(--ink2);display:flex;justify-content:space-between;gap:6px}
+.ctl .v{font-family:var(--mono);color:var(--cyan);font-size:10px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:14px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:99px;background:rgba(120,110,200,.25)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;margin-top:-4px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--blue));border:1px solid rgba(255,255,255,.6)}
+select{background:#080812;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:4px 6px;font-size:11px}
+.proof{display:flex;flex-direction:column;gap:7px;overflow:auto}
+.pf{background:rgba(8,8,18,.6);border:1px solid var(--line);border-radius:9px;padding:7px 8px}
+.pf .h{display:flex;justify-content:space-between;gap:6px;font-size:10.5px;font-weight:700;margin-bottom:4px}
+.pf .st{font-size:8.5px;font-weight:800;padding:1.5px 5px;border-radius:5px;background:rgba(124,122,153,.2);color:var(--ink3)}
+.pf .st.pass{background:rgba(63,224,122,.18);color:var(--green)}
+.pf .st.fail{background:rgba(255,77,94,.18);color:var(--red)}
+.pf .d{font-size:9.5px;color:var(--ink3);line-height:1.5}
+.pf .d em{font-style:normal;font-family:var(--mono);color:var(--cyan)}
+table{width:100%;border-collapse:collapse;font-size:9.5px;margin-top:4px}
+th{text-align:left;color:var(--ink3);font-size:8px;text-transform:uppercase;letter-spacing:.4px;padding:2px 3px;border-bottom:1px solid var(--line)}
+td{padding:2px 3px;border-bottom:1px solid rgba(140,130,255,.07);font-family:var(--mono)}
+td.g{color:var(--green)}td.r{color:var(--red)}
+.log{font-family:var(--mono);font-size:9.5px;color:var(--ink3);overflow:auto;max-height:150px;white-space:pre-wrap;line-height:1.45}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">be<span>Live</span> <b>Contour Studio 902</b></div>
+  <span class="chip ok" id="srcChip">источник: не загружен</span>
+  <span class="chip" id="rateChip">sr 44,1к · hop 23,2 мс</span>
+  <span class="spacer"></span>
+  <button id="loadBth" class="pri">BTH контур</button>
+  <button id="loadCrl">Crawling контур</button>
+  <button id="playB">▶ пуск</button>
+  <button id="prevU" title="Предыдущий паттерн">◀</button>
+  <button id="nextU" title="Следующий паттерн">▶</button>
+  <button id="loopU" class="pri" title="Повторять выбранный паттерн">🔁 повтор</button>
+  <span class="chip" id="unitChip">единица: фраза</span>
+  <span class="chip" id="patternChip">паттерн —</span>
+  <button id="modelB">модель: контур</button>
+  <span class="chip warn" id="singerChip" title="Сейчас «певец» — симулятор: эталон + шум. Числа попаданий меряют слайдер, а не человека.">певец: СИМУЛЯТОР</span>
+</header>
+
+<main>
+  <div class="col">
+    <div class="card">
+      <h3>Свои данные <span class="hint">наш экспорт</span></h3>
+      <div class="drop" id="drop">
+        <div style="font-size:19px">🎧</div>
+        <div class="t">Брось contour.json</div>
+        <div class="s">bth-contour-902.json<br>crawling-contour-902.json</div>
+      </div>
+      <input type="file" id="file" accept=".json" style="display:none">
+      <div class="row wrap" style="margin-top:7px">
+        <span class="chip" id="metaChip">кадров 0</span>
+        <span class="chip" id="voicedChip">озвучено 0</span>
+      </div>
+    </div>
+    <div class="card" style="flex:0 1 auto;min-height:120px;display:flex;flex-direction:column">
+      <h3>Паттерны <span class="hint" id="patLevel">фразы</span></h3>
+      <div class="log" id="patList" style="max-height:180px"></div>
+    </div>
+    <div class="card">
+      <h3>Кадр под курсором</h3>
+      <div class="kv" id="frameKv"><span>наведи на полотно</span></div>
+    </div>
+    <div class="card" style="flex:1 1 auto">
+      <h3>Замер 902 <span class="hint">живой вокал</span></h3>
+      <table>
+        <tr><th>трек</th><th>контур</th><th>кирпичи</th></tr>
+        <tr><td>BTH</td><td class="g">39,3 %</td><td class="r">10,9 %</td></tr>
+        <tr><td>Crawling</td><td class="g">31,9 %</td><td class="r">9,3 %</td></tr>
+        <tr><td>OSC</td><td class="g">36,7 %</td><td class="r">13,6 %</td></tr>
+      </table>
+      <div class="d" style="font-size:9.5px;color:var(--ink3);margin-top:6px;line-height:1.5">
+        Зона скольжения 10–100 ¢/кадр. У кирпичей все 9–14 % — это одна и та же граница Δ=100;
+        строго внутри у них <em style="font-family:var(--mono);color:var(--cyan)">0 %</em> по построению.
+      </div>
+    </div>
+    <div class="card">
+      <h3>Журнал</h3>
+      <div class="log" id="log"></div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="wrapc" id="wrapc">
+      <canvas id="cv"></canvas>
+      <div class="badges">
+        <span class="chip" id="bModel">КОНТУР · дробный τ</span>
+        <span class="chip" id="bSource">источник: реальный</span>
+        <span class="chip warn" id="bExcl" style="display:none">не сужу 0 %</span>
+      </div>
+      <div class="legend">
+        <span><i style="background:#9A96C4"></i>эталон (контур)</span>
+        <span><i style="background:repeating-linear-gradient(90deg,#FFB020 0 4px,transparent 4px 7px)"></i>не сужу</span>
+        <span><i style="background:#FF3D9E"></i>глайд</span>
+        <span><i style="background:#2E9BFF"></i>твой вокал</span>
+      </div>
+      <div id="tip"></div>
+    </div>
+    <div class="mets" id="mets"></div>
+    <div class="deck">
+      <div class="grid">
+        <div class="ctl"><label>Допуск ±¢ <span class="v" id="vTol">50</span></label><input type="range" id="tol" min="15" max="120" step="5" value="50"></div>
+        <div class="ctl"><label>One-euro β <span class="v" id="vBeta">0.010</span></label><input type="range" id="beta" min="0" max="0.06" step="0.001" value="0.01"></div>
+        <div class="ctl"><label>Срез фильтра, Гц <span class="v" id="vCut">0.90</span></label><input type="range" id="cut" min="0.2" max="3" step="0.05" value="0.9"></div>
+        <div class="ctl"><label>Порог отказа conf <span class="v" id="vConf">0.45</span></label><input type="range" id="conf" min="0.1" max="0.9" step="0.02" value="0.45"></div>
+        <div class="ctl"><label>Окно фрагмента, с <span class="v" id="vWin">4</span></label><input type="range" id="win" min="2" max="10" step="1" value="4"></div>
+        <div class="ctl"><label>Зум по высоте <span class="v" id="vZoom">1.00</span></label><input type="range" id="zoom" min="0.5" max="3" step="0.05" value="1"></div>
+        <div class="ctl"><label>Точность демо-певца <span class="v" id="vAcc">86</span></label><input type="range" id="acc" min="30" max="100" step="1" value="86"></div>
+        <div class="ctl"><label>Толщина линии <span class="v" id="vThick">3.0</span></label><input type="range" id="thick" min="1" max="7" step="0.1" value="3"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="card" style="flex:1 1 auto;display:flex;flex-direction:column">
+      <h3>Доказательства <span class="hint">замер, не вкус</span></h3>
+      <div class="proof" id="proof"></div>
+    </div>
+    <div class="card">
+      <h3>Паспорт метрики</h3>
+      <div class="log" id="passport" style="max-height:170px">—</div>
+    </div>
+  </div>
+</main>
+
+<script>
+"use strict";
+/* ═══ 0. утилиты ═══ */
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
+const NN=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const noteName=c=>{const m=Math.round(c/100);return NN[((m%12)+12)%12]+(Math.floor(m/12)-1)};
+const med=a=>{if(!a.length)return 0;const s=Float64Array.from(a).sort();return s[s.length>>1]};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function rng32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gauss(r){const u=Math.max(r(),1e-12),v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function log(s){const el=$('log');el.textContent+=(el.textContent?'\n':'')+s;el.scrollTop=el.scrollHeight;if(el.textContent.length>4000)el.textContent=el.textContent.slice(-3000)}
+
+/* ═══ 1. состояние ═══ */
+const S={tol:50,beta:0.010,cut:0.9,conf:0.45,win:4,zoom:1,acc:0.86,thick:3,model:'contour'};
+const A={T:null,name:'',t:0,playing:false,winA:0,winB:8,prLo:6000,prHi:7400,
+  userBuf:[],demo:true,fi:0,frags:[],scores:new Map(),unitScores:new Map(),state:null,
+  units:[],level:'phrase',unitIdx:0,loopUnit:true};
+const HOP=1024/44100;
+/* иерархия паттернов: блок → строка → фраза → слог (в приложении на те же места встанет word-sync) */
+const UNIT_NAME={block:'блок ',line:'строка ',phrase:'фраза ',syllable:'слог '};
+
+/* ═══ 2. one-euro ═══ */
+class OneEuro{
+  constructor(mc,b,dc){this.mc=mc;this.b=b;this.dc=dc;this.xp=null;this.dx=0;this.tp=null}
+  al(c,dt){return 1/(1+(1/(2*Math.PI*c))/dt)}
+  reset(){this.xp=null;this.dx=0;this.tp=null}
+  f(x,t){
+    /* защита: нефинитные значения, нулевой/отрицательный шаг времени и прыжки > 600 ¢
+       сбрасывают фильтр — иначе one-euro «разъезжается» (поймано на живом прогоне) */
+    if(!Number.isFinite(x))return x;
+    let dt=this.tp===null?0:t-this.tp;
+    if(this.tp===null||this.xp===null||!Number.isFinite(this.xp)||!(dt>0.004)||dt>0.2
+       ||Math.abs(x-this.xp)>600){
+      this.tp=t;this.xp=x;this.dx=0;return x;
+    }
+    const d=(x-this.xp)/dt, ad=this.al(this.dc,dt);
+    this.dx=ad*d+(1-ad)*this.dx;
+    const a=this.al(this.mc+this.b*Math.abs(this.dx),dt);
+    this.xp=a*x+(1-a)*this.xp;
+    this.tp=t;
+    return this.xp;
+  }
+}
+const euro=new OneEuro(S.cut,S.beta,1);
+
+/* ═══ 3. загрузка контура ═══ */
+async function loadContourAuto(name){
+  const paths=['/bth-contour-902.json','/crawling-contour-902.json','./'+'../'+name].filter(Boolean);
+  const cands=[name,...paths].filter(Boolean);
+  for(const p of cands){
+    try{
+      const r=await fetch(p,{cache:'no-store'});
+      if(!r.ok)continue;
+      const j=await r.json();
+      if(j&&j.reference&&j.reference.length){ingest(j,decodeURIComponent(p.split('/').pop()));return true}
+    }catch(e){/* file:// — fetch запрещён, это нормально */}
+  }
+  return false;
+}
+function ingest(j,name){
+  const ref=j.reference.map(f=>({
+    t:f.t, c:(f.f0Cents!==undefined?f.f0Cents:(f.c!==undefined?f.c:null)),
+    conf:f.conf??0, rms:f.rms??0, depth:f.depth??1, flags:f.flags??0,
+    rSub:f.rSub??0, r3:f.r3??0,
+  }));
+  A.T=ref; A.name=name; A.demo=true;
+  A.frags=[]; A.scores.clear();
+  const n=ref.length, dur=n*HOP;
+  for(let t=0,i=0;t<dur-0.2;t+=S.win,i++)A.frags.push({idx:i,start:t,end:Math.min(dur,t+S.win),text:'окно '+(i+1)+' · '+t.toFixed(0)+'–'+Math.min(dur,t+S.win).toFixed(0)+' с'});
+  /* старт в самом «певческом» окне: максимум озвученных кадров за 8 секунд */
+  /* лучшее окно = много озвученных кадров И мало скачков (иначе полотно рвётся) */
+  let bestStart=0,bestScore=-1e9,bestCount=0;
+  const span=Math.round(8/HOP);
+  for(let i=0;i+span<n;i+=Math.round(0.5/HOP)){
+    let k=0,jumps=0,prev=null;
+    for(let j=i;j<i+span;j++){
+      if(!(ref[j].flags&1)||refusedAt(j))continue;
+      k++;
+      if(prev!==null&&Math.abs(ref[j].c-prev)>300)jumps++;
+      prev=ref[j].c;
+    }
+    const score=k-4*jumps;
+    if(score>bestScore){bestScore=score;bestStart=i;bestCount=k}
+  }
+  A.t=bestStart*HOP; A.unitIdx=unitAt(A.t);
+  /* выбираем для старта осмысленный паттерн: ≥0.6 с, иначе первый такой */
+  const firstLong=(A.units[A.level]||[]).findIndex(u=>(u.end-u.start)>=0.6);
+  if(firstLong>=0){A.unitIdx=firstLong;A.t=A.units[A.level][firstLong].start+0.01;}
+  A.winA=Math.max(0,A.t-S.win*0.6);A.winB=A.winA+S.win*2;A.userBuf=[];euro.reset();
+  log(`певческое окно: ${(bestStart*HOP).toFixed(1)} с · озвучено ${bestCount} кадров из ${span}`);
+  markOutliers(ref);
+  A.state=classify(ref);
+  A.units=buildUnits(ref);
+  A.level='phrase';A.unitIdx=0;A.loopUnit=true;
+  $('srcChip').textContent='источник: '+(j.meta&&j.meta.source?j.meta.source.replace(/^.*\//,''):name);
+  $('srcChip').className='chip ok';
+  $('metaChip').textContent='кадров '+n;
+  $('voicedChip').textContent='озвучено '+ref.filter(f=>f.flags&1).length;
+  const meta=j.meta||{};
+  log(`загружено: ${name} · кадров ${n} · озвучено ${ref.filter(f=>f.flags&1).length} · длина ${(dur).toFixed(1)} с`);
+  if(meta.refused!==undefined)log(`экспортёр сообщил отказов: ${meta.refused} из ${meta.voiced} озвученных`);
+  rescore();renderFrags();render();
+  return true;
+}
+
+/* ═══ 4. состояния кадра: dwell / glide / uncertain / silence ═══ */
+function refusedAt(i){
+  const f=A.T[i]; if(!f)return 'нет кадра';
+  if(!(f.flags&1))return 'silence';
+  if(f.flags&16)return 'octave-outlier';
+  if(f.flags&2)return 'residue';
+  if(f.flags&8)return 'mix';
+  if(f.flags&4)return 'aperiodic';
+  if(f.depth>=0.5)return 'depth';
+  if(f.conf<S.conf)return 'lowconf';
+  return null;
+}
+function classify(ref){
+  const n=ref.length, st=new Uint8Array(n);
+  for(let i=0;i<n;i++){
+    if(!(ref[i].flags&1)){st[i]=0;continue}
+    if(refusedAt(i)){st[i]=3;continue}
+    const a=Math.max(0,i-6),b=Math.min(n-1,i+6);
+    let mn=1e9,mx=-1e9,ok=true;
+    for(let k=a;k<=b;k++){if(!(ref[k].flags&1)){ok=false;break}const v=ref[k].c;if(v<mn)mn=v;if(v>mx)mx=v}
+    st[i]=!ok?1:((mx-mn)<=42?1:(mx-mn)>=55?2:1);
+  }
+  return st;
+}
+
+/* кадр, ушедший от локальной медианы больше чем на 10 полутонов, — артефакт детектора,
+   а не пение: помечаем битом 16 (outlier) и исключаем из суждения */
+function markOutliers(ref){
+  const W=72; // ~1,7 с
+  const vals=ref.map(f=>(f.flags&1)?f.c:null);
+  for(let i=0;i<ref.length;i++){
+    if(vals[i]===null)continue;
+    const win=[];
+    for(let k=Math.max(0,i-W);k<=Math.min(ref.length-1,i+W);k++)if(vals[k]!==null)win.push(vals[k]);
+    if(win.length<8)continue;
+    const m=med(win);
+    if(Math.abs(vals[i]-m)>600)ref[i].flags|=16;
+  }
+}
+
+/* ═══ 4b · ПАТТЕРНЫ: блок → подблок → строка → слово/слог ═══
+   В экспортированном контуре нет word-sync, поэтому единицы строим ПО ЗВУКУ:
+   фраза — непрерывное пение (пауза ≥ 0.30 с делит); строка — 2–3 фразы рядом;
+   слог — атака внутри фразы (скачок высоты > 70 ¢ или подъём энергии > 1.6× за 2 кадра).
+   В приложении на эти же места встанет word-sync — структура та же. */
+/* акцент = слог, который заметно ТЯНЕТСЯ дольше соседей внутри паттерна.
+   Абсолютный порог один не годится: в быстрой строке «долгим» будет каждый слог.
+   Правило: ≥1.4× медианного слога паттерна и ≥0.18 с; не больше трёх, по убыванию. */
+function accentsOf(syls){
+  if(!syls||!syls.length)return [];
+  const ds=syls.map(s=>s.end-s.start).sort((a,b)=>a-b);
+  const m=ds[Math.floor(ds.length/2)];
+  const th=Math.max(0.18,Math.min(0.9,m*1.4));
+  let acc=syls.filter(s=>s.end-s.start>=th);
+  if(!acc.length)acc=[syls.slice().sort((a,b)=>(b.end-b.start)-(a.end-a.start))[0]];
+  const top=acc.sort((a,b)=>(b.end-b.start)-(a.end-a.start)).slice(0,3);
+  top.forEach((s,i)=>{s.accRank=i+1});   /* 1 — самый длинный */
+  return top.sort((a,b)=>a.start-b.start);
+}
+function buildUnits(ref){
+  /* озвучен = бит 1 (даже если кадр «не сужу»: пауза — это когда звука нет вообще) */
+  const voiced=i=>!!(ref[i]&&(ref[i].flags&1));
+  const raw=[]; let st=-1;
+  for(let i=0;i<ref.length;i++){
+    const v=voiced(i);
+    if(v&&st<0)st=i;
+    if(!v&&st>=0){raw.push({a:st,b:i-1}); st=-1;}
+  }
+  if(st>=0)raw.push({a:st,b:ref.length-1});
+  /* склеиваем куски, если «дырка» между ними ≤0.35 с — иначе фраза рвётся на выбросах */
+  const runs=[];
+  for(const r of raw){
+    const last=runs[runs.length-1];
+    if(last&&(r.a-last.b-1)*HOP<=0.35){last.b=r.b}
+    else runs.push({a:r.a,b:r.b});
+  }
+  /* короткие «обрывки» (<0.45 с) приклеиваем к соседу, если пауза ≤0.6 с; иначе выбрасываем */
+  const durOf=r=>(r.b-r.a+1)*HOP;
+  for(let pass=0;pass<3;pass++){
+    let changed=false;
+    for(let i=0;i<runs.length;i++){
+      if(durOf(runs[i])>=0.45)continue;
+      const prev=runs[i-1], next=runs[i+1];
+      const gp=prev?(runs[i].a-prev.b-1)*HOP:1e9;
+      const gn=next?(next.a-runs[i].b-1)*HOP:1e9;
+      if(gp<=0.6&&gp<=gn){prev.b=runs[i].b;runs.splice(i,1);i--;changed=true}
+      else if(gn<=0.6){next.a=runs[i].a;runs.splice(i,1);changed=true}
+    }
+    if(!changed)break;
+  }
+  for(let i=runs.length-1;i>=0;i--)if(durOf(runs[i])<0.12)runs.splice(i,1);
+  const phrases=runs.map(r=>{
+    const cs=[];for(let i=r.a;i<=r.b;i++)if(voiced(i)&&!refusedAt(i))cs.push(ref[i].c);
+    if(!cs.length)for(let i=r.a;i<=r.b;i++)if(voiced(i))cs.push(ref[i].c);
+    const s2=Float64Array.from(cs).sort();
+    /* «рисунок»: откуда и куда идёт фраза (по крайним четвертям, в полутонах) */
+    const q=Math.max(1,Math.round(cs.length*0.25));
+    const c0=med(cs.slice(0,q)), c1=med(cs.slice(cs.length-q));
+    return {a:r.a,b:r.b,start:r.a*HOP,end:(r.b+1)*HOP,
+      lo:s2[Math.floor(s2.length*0.05)],hi:s2[Math.floor(s2.length*0.95)],
+      med:med(cs),n:cs.length,c0,c1,net:12*Math.log2(c1/c0)};
+  });
+  /* строки: склеиваем фразы, если пауза между ними < 1.2 с (дыхание внутри строки) */
+  const lines=[]; let cur=null;
+  for(const ph of phrases){
+    const fits=cur&&ph.start-cur.end<0.7&&cur.parts.length<4&&ph.end-cur.start<=9.0;
+    if(fits){cur.b=ph.b;cur.end=ph.end;cur.hi=Math.max(cur.hi,ph.hi);cur.lo=Math.min(cur.lo,ph.lo);cur.n+=ph.n;cur.parts.push(ph)}
+    else{cur={a:ph.a,b:ph.b,start:ph.start,end:ph.end,lo:ph.lo,hi:ph.hi,med:ph.med,n:ph.n,parts:[ph]};lines.push(cur)}
+  }
+  /* блоки: строки пачками — не больше 6 строк и 40 с в блоке (в приложении это разделы песни) */
+  const blocks=[]; let cb=null;
+  for(const ln of lines){
+    const fits=cb&&cb.parts.length<6&&ln.end-cb.start<=40;
+    if(fits){cb.b=ln.b;cb.end=ln.end;cb.hi=Math.max(cb.hi,ln.hi);cb.lo=Math.min(cb.lo,ln.lo);cb.n+=ln.n;cb.parts.push(ln)}
+    else{cb={a:ln.a,b:ln.b,start:ln.start,end:ln.end,lo:ln.lo,hi:ln.hi,med:ln.med,n:ln.n,parts:[ln]};blocks.push(cb)}
+  }
+  /* слоги внутри фразы: атаки */
+  const syllables=[];
+  for(const ph of phrases){
+    const marks=[]; let prevC=null, prevR=null;
+    for(let i=ph.a;i<=ph.b;i++){
+      if(!voiced(i)){prevC=null;prevR=null;continue}
+      const c=ref[i].c, r=ref[i].rms;
+      const jump=prevC!==null&&Math.abs(c-prevC)>70;
+      const rise=prevR!==null&&prevR>1e-6&&r/prevR>1.6&&r>0.02;
+      if(jump||rise)marks.push(i);
+      prevC=c;prevR=r;
+    }
+    /* режем фразу по атакам, но не чаще 0.09 с */
+    const cuts=[ph.a,...marks.filter((m,k,arr)=>k===0||m-arr[k-1]>=0.09/HOP)];
+    for(let k=0;k<cuts.length;k++){
+      const a=cuts[k], b=(k+1<cuts.length?cuts[k+1]-1:ph.b);
+      if((b-a)*HOP<0.06)continue;
+      const cs=[];for(let i=a;i<=b;i++)if(voiced(i))cs.push(ref[i].c);
+      if(!cs.length)continue;
+      syllables.push({a,b,start:a*HOP,end:(b+1)*HOP,med:med(cs),lo:Math.min(...cs),hi:Math.max(...cs),n:cs.length});
+    }
+  }
+  /* привязка слогов к фразам/строкам: сколько слогов и сколько акцентов */
+  for(const ph of phrases){
+    const inph=syllables.filter(s=>s.start>=ph.start-0.01&&s.end<=ph.end+0.01);
+    ph.syl=inph.length;
+    ph.acc=accentsOf(inph).length;
+    ph.accTop=accentsOf(inph).reduce((m,s)=>Math.max(m,s.end-s.start),0);
+  }
+  for(const ln of lines){
+    const ins=syllables.filter(s=>s.start>=ln.start-0.01&&s.end<=ln.end+0.01);
+    ln.syl=ln.parts.reduce((n,p)=>n+(p.syl||0),0);
+    ln.acc=accentsOf(ins).length;
+    ln.accTop=accentsOf(ins).reduce((m,s)=>Math.max(m,s.end-s.start),0);
+    ln.c0=ln.parts[0].c0; ln.c1=ln.parts[ln.parts.length-1].c1;
+    ln.net=12*Math.log2(ln.c1/ln.c0);
+  }
+  for(const bl of blocks){
+    const ins=syllables.filter(s=>s.start>=bl.start-0.01&&s.end<=bl.end+0.01);
+    bl.lines=bl.parts.length;
+    bl.syl=ins.length;
+    bl.acc=accentsOf(ins).length;
+    bl.accTop=accentsOf(ins).reduce((m,s)=>Math.max(m,s.end-s.start),0);
+    bl.c0=bl.parts[0].c0; bl.c1=bl.parts[bl.parts.length-1].c1;
+    bl.net=12*Math.log2(bl.c1/bl.c0);
+  }
+  return {block:blocks,line:lines,phrase:phrases,syllable:syllables};
+}
+function unitsNow(){
+  const U=A.units; if(!U)return [];
+  return U[A.level]||U.phrase||[];
+}
+function unitAt(t){
+  const list=unitsNow();
+  for(let i=0;i<list.length;i++)if(t>=list[i].start-0.05&&t<=list[i].end+0.05)return i;
+  let bi=0,bd=1e9;
+  for(let i=0;i<list.length;i++){const d=Math.abs(t-(list[i].start+list[i].end)/2);if(d<bd){bd=d;bi=i}}
+  return bi;
+}
+
+/* ═══ 5. приёмка фрагмента ═══
+   ВАЖНО (A23 Соннета, 17.11): хит считается по КЛАССУ высоты (октаво-слепо, foldErr),
+   значит и база (Σp², дрон) обязана считаться по классу. Иначе это два разных отношения
+   и lift завышен. Ниже обе базы считаются и печатаются рядом. */
+function foldErr(u,r){let e=u-r;e=((e%1200)+1200)%1200;if(e>600)e-=1200;return e}
+function foldCents(c,c0){return c-1200*Math.round((c-c0)/1200)}
+function histOf(vals,bin){
+  const h=new Map(); let chance=0,pmax=0;
+  for(const v of vals){const k=Math.round(v/bin);h.set(k,(h.get(k)||0)+1)}
+  const n=vals.length||1;
+  for(const v of h.values()){const p=v/n;chance+=p*p;if(p>pmax)pmax=p}
+  return {chance,pmax,base:Math.max(chance,pmax),n:vals.length,bins:h.size};
+}
+function scoreFrag(fr){
+  const ref=A.T, bin=2*S.tol;
+  let voiced=0,excl=0;const reasons={},vals=[];
+  const a=Math.floor(fr.start/HOP), b=Math.min(ref.length-1,Math.ceil(fr.end/HOP));
+  for(let i=a;i<=b;i++){
+    if(!(ref[i].flags&1))continue;
+    voiced++;
+    const rr=refusedAt(i);
+    if(rr){excl++;reasons[rr]=(reasons[rr]||0)+1;continue}
+    vals.push(ref[i].c);
+  }
+  const nRef=vals.length;
+  /* база по КЛАССУ: свернуть октаву вокруг медианы фрагмента, бин = 2·допуск */
+  const c0=nRef?med(vals):0;
+  const F=histOf(vals.map(v=>foldCents(v,c0)),bin);        /* то же отношение, что и хит */
+  const Abs=histOf(vals,bin);                              /* для сравнения: старый способ */
+  const chance=F.chance, pmax=F.pmax, base=F.base;
+  let nOur=0,hits=0; const errs=[];
+  for(const u of A.userBuf){
+    if(u.t<fr.start||u.t>fr.end||!u.voiced||u.c===null)continue;
+    const i=Math.round(u.t/HOP);
+    if(i<0||i>=ref.length||!(ref[i].flags&1)||refusedAt(i))continue;
+    nOur++;
+    const e=foldErr(u.c,ref[i].c);
+    errs.push(Math.abs(e));
+    if(Math.abs(e)<=S.tol)hits++;
+  }
+  const precision=nOur?hits/nOur:null;
+  const recall=nRef?hits/nRef:0;
+  const lift=precision===null?null:precision-base;
+  const skill=precision===null?null:(precision-base)/Math.max(1e-6,1-base);
+  const exclRate=voiced?excl/voiced:0;
+  const pLow=voiced?hits/voiced:0, pHigh=voiced?(hits+excl)/voiced:0;
+  /* без своего голоса в окне судить нечего: это НЕ «OK» */
+  const verdict=nRef<8?'NOT_MEASURABLE':precision===null?'NOT_SUNG':base>=0.5?'LOW_ENTROPY':(lift<=0?'BELOW_BASELINE':'OK');
+  return {fr,nRef,nOur,hits,precision,recall,chance,pmax,base,lift,skill,
+    chanceAbs:Abs.chance,pmaxAbs:Abs.pmax,baseAbs:Abs.base,bins:F.bins,binsAbs:Abs.bins,
+    exclRate,excl,pLow,pHigh,verdict,reasons,bin,tol:S.tol,voiced,
+    medErr:errs.length?med(errs):null};
+}
+function rescoreUnitScores(){
+  if(!A.T)return;
+  A.unitScores.clear();
+  const list=unitsNow().slice(0,80);
+  for(const u of list)A.unitScores.set(unitScoreKey(u),scoreFrag(u));
+}
+function rescore(){if(!A.T)return;A.scores.clear();for(const f of A.frags)A.scores.set(f.idx,scoreFrag(f));rescoreUnitScores();renderMets();renderProof();renderPassport()}
+
+/* ═══ 6. зона скольжения (контур против кирпичей) ═══ */
+function glideZone(){
+  const ref=A.T; let still=0,gl=0,jump=0,tot=0,strict=0;
+  let bStill=0,bGl=0,bJump=0,bTot=0;
+  for(let i=1;i<ref.length;i++){
+    if(!(ref[i].flags&1)||!(ref[i-1].flags&1))continue;
+    if(refusedAt(i)||refusedAt(i-1))continue;
+    const d=Math.abs(ref[i].c-ref[i-1].c);
+    tot++;
+    if(d<10)still++;else if(d<=100){gl++;if(d<99.9)strict++}else jump++;
+    const q1=Math.round(ref[i-1].c/100)*100, q2=Math.round(ref[i].c/100)*100, db=Math.abs(q2-q1);
+    bTot++;
+    if(db<10)bStill++;else if(db<=100)bGl++;else bJump++;
+  }
+  /* НУЛЬ: та же кривая, высоты в случайном порядке (перестановка индексов, значения не меняются).
+     Если глайд — свойство формы, доля упадёт; если это просто «значения близки» — останется. */
+  const idx=[]; for(let i=0;i<ref.length;i++)if((ref[i].flags&1)&&!refusedAt(i))idx.push(i);
+  const perm=idx.slice(); const rr=rng32(31337);
+  for(let k=perm.length-1;k>0;k--){const j=Math.floor(rr()*(k+1));const t=perm[k];perm[k]=perm[j];perm[j]=t}
+  let sGl=0,sTot=0;
+  for(let k=1;k<perm.length;k++){
+    const d=Math.abs(ref[perm[k]].c-ref[perm[k-1]].c);
+    sTot++; if(d>=10&&d<=100)sGl++;
+  }
+  return {tot,still,gl,jump,strict,pct:tot?100*gl/tot:0,strictPct:tot?100*strict/tot:0,
+    bTot,bStill,bGl,bJump,bPct:bTot?100*bGl/bTot:0,
+    sTot,sGl,sPct:sTot?100*sGl/sTot:0};
+}
+
+/* G2 (честный, может упасть): база считается по тому же отношению, что и хит,
+   и это ВИДНО: по классу она не меньше, чем по абсолютной высоте, и строго больше там,
+   где в окне есть октавы. Со старым кодом (база по абсолютной высоте) гейт падал. */
+function gateSameRelation(){
+  const frs=A.frags||[]; if(!frs.length)return null;
+  let n=0,strictMore=0,violated=0,worst=null;
+  for(const f of frs){
+    const s=A.scores.get(f.idx); if(!s||!s.nRef)continue;
+    n++;
+    if(s.base+1e-9<s.baseAbs){violated++;worst=s}
+    if(s.base>s.baseAbs+1e-6)strictMore++;
+  }
+  const pass=n>0&&violated===0&&strictMore>0;
+  return {pass,n,strictMore,violated,worst};
+}
+/* G3 (честный, может упасть): отказ не зависит от высоты — только от признаков кадра.
+   Переставляем ТОЛЬКО c (флаги, depth, conf остаются на месте): набор отказов обязан совпасть.
+   Плюс причина отказа обязана быть из разрешённого списка сигнальных предикатов. */
+function gateRefusalFromSignal(){
+  const ref=A.T; if(!ref||!ref.length)return null;
+  const N=ref.length;
+  const before=new Uint8Array(N);
+  const allowed=new Set(['silence','octave-outlier','residue','mix','aperiodic','depth','lowconf']);
+  let badReason=0;
+  for(let i=0;i<N;i++){const r=refusedAt(i);before[i]=r?1:0;if(r&&!allowed.has(r))badReason++}
+  const idx=[];for(let i=0;i<N;i++)if(ref[i].flags&1)idx.push(i);
+  const saved=idx.map(i=>ref[i].c);
+  const perm=saved.slice(); const rr=rng32(7777);
+  for(let k=perm.length-1;k>0;k--){const j=Math.floor(rr()*(k+1));const t=perm[k];perm[k]=perm[j];perm[j]=t}
+  idx.forEach((i,k)=>{ref[i].c=perm[k]});
+  let changed=0;
+  for(let i=0;i<N;i++){const r=refusedAt(i)?1:0;if(r!==before[i])changed++}
+  idx.forEach((i,k)=>{ref[i].c=saved[k]});   /* вернуть как было */
+  let nRefused=0;for(let i=0;i<N;i++)if(before[i])nRefused++;
+  const pass=changed===0&&badReason===0;
+  return {pass,changed,badReason,nRefused,n:N};
+}
+
+/* ═══ 7. демо-певец ═══ */
+const sr32=rng32(9001); let walk=0;
+function singerFrame(t){
+  const i=Math.round(t/HOP), ref=A.T;
+  if(!ref||i<0||i>=ref.length||!(ref[i].flags&1))return {voiced:false,c:null,conf:0,rms:0.004};
+  if(refusedAt(i)||isJump(i))return {voiced:false,c:null,conf:0.2,rms:ref[i].rms};
+  walk=walk*0.94+gauss(sr32)*3.2;
+  const err=gauss(sr32)*(1-S.acc)*150+walk*(1-S.acc*0.7);
+  const c=ref[i].c+err+12*Math.sin(2*Math.PI*5.6*t);
+  return {voiced:true,c,conf:clamp(0.55+S.acc*0.42-Math.abs(err)/900,0,1),rms:ref[i].rms};
+}
+
+/* ═══ 8. рендер ═══ */
+const cv=$('cv'), cx=cv.getContext('2d'), wrapc=$('wrapc');
+let CW=0,CH=0,DPR=1;
+const PL=42,PR=12,PT=22,PB=34;
+function resize(){
+  const r=wrapc.getBoundingClientRect();
+  DPR=Math.min(window.devicePixelRatio||1,2);
+  CW=Math.max(240,Math.floor(r.width)); CH=Math.max(160,Math.floor(r.height));
+  cv.width=Math.floor(CW*DPR); cv.height=Math.floor(CH*DPR);
+  cv.style.width=CW+'px'; cv.style.height=CH+'px';
+  cx.setTransform(DPR,0,0,DPR,0,0);
+}
+const xOf=t=>PL+(t-A.winA)/Math.max(.001,A.winB-A.winA)*(CW-PL-PR);
+const yOf=c=>PT+(A.prHi-c)/Math.max(1,A.prHi-A.prLo)*(CH-PT-PB);
+function targetRange(){
+  const ref=A.T;
+  const a=Math.max(0,Math.floor(A.winA/HOP)), b=Math.min(ref.length-1,Math.ceil(A.winB/HOP));
+  const vals=[];
+  for(let i=a;i<=b;i++){if(!(ref[i].flags&1)||refusedAt(i))continue;vals.push(ref[i].c)}
+  let mn=1e9,mx=-1e9;
+  if(vals.length>=8){const s2=Float64Array.from(vals).sort();
+    mn=s2[Math.floor(s2.length*0.05)];mx=s2[Math.floor(s2.length*0.95)];}
+  else {for(const v of vals){if(v<mn)mn=v;if(v>mx)mx=v}}
+  for(const u of A.userBuf){if(u.t<A.winA||u.t>A.winB||!u.voiced||u.c===null)continue;
+    let c=u.c; if(mn<1e9){const mid=(mn+mx)/2;while(c-mid>600)c-=1200;while(mid-c>600)c+=1200}
+    if(c<mn)mn=c;if(c>mx)mx=c}
+  if(mn>mx){mn=6000;mx=7200}
+  const pad=Math.max(220,(mx-mn)*0.30), mid=(mn+mx)/2;
+  const half=Math.max(400,(mx-mn)/2+pad)/S.zoom;
+  return [mid-half,mid+half];
+}
+function drawGrid(){
+  const lo=Math.floor(A.prLo/100), hi=Math.ceil(A.prHi/100);
+  const step=(hi-lo)>26?3:((hi-lo)>15?2:1);
+  cx.save(); cx.font='500 9px ui-monospace,monospace'; cx.textAlign='right'; cx.textBaseline='middle';
+  for(let m=lo;m<=hi;m++){
+    if(m%step)continue;
+    const y=yOf(m*100); if(y<PT-6||y>CH-PB+6)continue;
+    const isC=((m%12)+12)%12===0;
+    cx.strokeStyle=isC?'rgba(140,130,255,.20)':'rgba(140,130,255,.07)';
+    cx.beginPath();cx.moveTo(PL,y+.5);cx.lineTo(CW-PR,y+.5);cx.stroke();
+    cx.fillStyle=isC?'rgba(185,182,212,.85)':'rgba(124,122,153,.6)';
+    cx.fillText(noteName(m*100),PL-6,y);
+  }
+  cx.restore();
+}
+function isJump(i){
+  if(i<=0)return false;
+  const a=A.T[i-1], b=A.T[i];
+  if(!a||!b||!(a.flags&1)||!(b.flags&1))return false;
+  return Math.abs(b.c-a.c)>300;   // 3 полутона за 23 мс — не глайд, а срыв трекинга
+}
+function strokeSeg(pred){
+  const ref=A.T; let started=false;
+  cx.beginPath();
+  const a=Math.max(0,Math.floor(A.winA/HOP)-1), b=Math.min(ref.length-1,Math.ceil(A.winB/HOP)+1);
+  for(let i=a;i<=b;i++){
+    if(!(ref[i].flags&1)||!pred(i)||isJump(i)){started=false;continue}
+    const x=xOf(i*HOP), y=yOf(ref[i].c);
+    if(!started){cx.moveTo(x,y);started=true}else cx.lineTo(x,y);
+  }
+  cx.stroke();
+}
+function drawRef(){
+  cx.save(); cx.lineJoin='round'; cx.lineCap='round';
+  if(S.model==='bricks'){
+    const ref=A.T;
+    const a=Math.max(0,Math.floor(A.winA/HOP)), b=Math.min(ref.length-1,Math.ceil(A.winB/HOP));
+    let i=a;
+    while(i<=b){
+      if(!(ref[i].flags&1)){i++;continue}
+      const q=Math.round(ref[i].c/100);
+      let j=i+1;
+      while(j<=b&&(ref[j].flags&1)&&Math.round(ref[j].c/100)===q)j++;
+      const un=!!refusedAt(i);
+      const x1=xOf(i*HOP), x2=xOf(j*HOP), y=yOf(q*100);
+      const h=Math.max(7,10*S.thick/3);
+      cx.fillStyle=un?'rgba(255,176,32,.16)':'rgba(154,150,196,.22)';
+      cx.strokeStyle=un?'rgba(255,176,32,.55)':'rgba(154,150,196,.55)';
+      cx.lineWidth=1; cx.setLineDash(un?[4,3]:[]);
+      const w=Math.max(2,x2-x1-2);
+      cx.beginPath(); cx.rect(x1+1,y-h/2,w,h); cx.fill(); cx.stroke(); cx.setLineDash([]);
+      i=j;
+    }
+  }else{
+    cx.strokeStyle='rgba(154,150,196,.16)'; cx.lineWidth=S.thick*3.2;
+    strokeSeg(i=>!refusedAt(i));
+    cx.strokeStyle='#9A96C4'; cx.lineWidth=S.thick*0.92;
+    strokeSeg(i=>!refusedAt(i));
+    cx.strokeStyle='rgba(255,176,32,.8)'; cx.lineWidth=Math.max(1.4,S.thick*0.6);
+    cx.setLineDash([5,4]); strokeSeg(i=>!!refusedAt(i)); cx.setLineDash([]);
+    cx.strokeStyle='rgba(255,61,158,.85)'; cx.lineWidth=S.thick*1.05;
+    strokeSeg(i=>!refusedAt(i)&&A.state[i]===2);
+    const ref=A.T;
+    const a=Math.max(0,Math.floor(A.winA/HOP)), b=Math.min(ref.length-1,Math.ceil(A.winB/HOP));
+    for(let i=a;i<=b;i+=3){
+      if(!(ref[i].flags&1)||refusedAt(i)||A.state[i]!==1)continue;
+      const p=i-1,n2=i+1;
+      if(p<0||n2>=ref.length||!(ref[p].flags&1)||!(ref[n2].flags&1))continue;
+      if(Math.abs(ref[i].c-ref[p].c)>14||Math.abs(ref[n2].c-ref[i].c)>14)continue;
+      const x=xOf(i*HOP), y=yOf(ref[i].c);
+      cx.beginPath(); cx.arc(x,y,S.thick*0.95+1.3,0,6.2832);
+      cx.fillStyle='rgba(12,12,26,.96)'; cx.fill();
+      cx.lineWidth=1.5; cx.strokeStyle='#9A96C4'; cx.stroke();
+    }
+  }
+  cx.restore();
+}
+function mixHex(a,b,t){
+  const pa=parseInt(a.slice(1),16),pb=parseInt(b.slice(1),16);
+  return 'rgb('+Math.round(lerp(pa>>16,pb>>16,t))+','+Math.round(lerp((pa>>8)&255,(pb>>8)&255,t))+','+Math.round(lerp(pa&255,pb&255,t))+')';
+}
+function drawUser(){
+  if(A.userBuf.length<2)return;
+  cx.save(); cx.lineJoin='round'; cx.lineCap='round';
+  const pts=[];
+  for(const u of A.userBuf){
+    if(u.t<A.winA-HOP||u.t>A.winB+HOP||!u.voiced||u.c===null)continue;
+    let c=u.c; const i=Math.round(u.t/HOP);
+    if(i>=0&&i<A.T.length&&(A.T[i].flags&1)){while(c-A.T[i].c>600)c-=1200;while(A.T[i].c-c>600)c+=1200}
+    pts.push({x:xOf(u.t),y:yOf(c),u});
+  }
+  if(pts.length<2){cx.restore();return}
+  cx.lineWidth=S.thick;
+  for(let i=1;i<pts.length;i++){
+    const p=pts[i-1],q=pts[i];
+    if(q.x-p.x>60)continue;
+    if(q.u.c!==null&&p.u.c!==null&&Math.abs(q.u.c-p.u.c)>300)continue;
+    const e=q.u.err; let col='rgba(124,122,153,.55)';
+    if(e!==null&&e!==undefined){
+      const t=clamp(Math.abs(e)/(S.tol*2.4),0,1);
+      col=t<0.42?mixHex('#3FE07A','#2E9BFF',t/0.42):t<0.72?mixHex('#2E9BFF','#FFB020',(t-0.42)/0.3):mixHex('#FFB020','#FF4D5E',(t-0.72)/0.28);
+    }
+    cx.strokeStyle=col; cx.beginPath(); cx.moveTo(p.x,p.y); cx.lineTo(q.x,q.y); cx.stroke();
+  }
+  cx.restore();
+}
+function drawHead(){
+  const x=xOf(A.t); if(x<PL-2||x>CW-PR+2)return;
+  cx.save();
+  const g=cx.createLinearGradient(x,PT,x,CH-PB);
+  g.addColorStop(0,'rgba(255,233,199,0)');g.addColorStop(.35,'rgba(255,233,199,.55)');g.addColorStop(1,'rgba(255,233,199,0)');
+  cx.strokeStyle=g; cx.lineWidth=1.6;
+  cx.beginPath(); cx.moveTo(x,PT); cx.lineTo(x,CH-PB); cx.stroke();
+  cx.fillStyle='#FFE9C7';
+  cx.beginPath(); cx.moveTo(x-4,PT-4); cx.lineTo(x+4,PT-4); cx.lineTo(x,PT+2); cx.closePath(); cx.fill();
+  cx.restore();
+}
+/* линейка блоков сверху: показывает, в каком блоке песни мы находимся,
+   даже когда единица детализации — фраза или слог */
+function drawBlocks(){
+  const bl=(A.units&&A.units.block)||[];
+  if(!bl.length)return;
+  cx.save();
+  for(let i=0;i<bl.length;i++){
+    const u=bl[i];
+    if(u.end<A.winA-0.3||u.start>A.winB+0.3)continue;
+    const x1=Math.max(PL,xOf(u.start))+1, x2=Math.min(CW-PR,xOf(u.end))-1;
+    if(x2-x1<10)continue;
+    const active=A.level==='block'&&i===A.unitIdx;
+    cx.fillStyle=active?'rgba(168,85,247,.28)':'rgba(140,130,255,.13)';
+    cx.fillRect(x1,5,x2-x1,11);
+    cx.strokeStyle=active?'rgba(196,181,253,.9)':'rgba(140,130,255,.35)';
+    cx.lineWidth=1; cx.strokeRect(x1+.5,5.5,x2-x1-1,10);
+    cx.font='600 8px ui-monospace,monospace';
+    cx.fillStyle=active?'#EDE9FE':'rgba(150,145,190,.85)';
+    cx.textAlign='center'; cx.textBaseline='middle';
+    const txt='блок '+(i+1)+' · '+(u.end-u.start).toFixed(0)+' с'+(u.lines?' · строк '+u.lines:'');
+    if(cx.measureText(txt).width<x2-x1-6)cx.fillText(txt,(x1+x2)/2,11.5);
+  }
+  cx.restore();
+}
+/* боксы паттернов: каждый — рамка с подписью, активный подсвечен.
+   Внутри активного — акценты: атака (треугольник), тянущаяся нота (жирная крыша), глайд (маджента). */
+function drawPatterns(){
+  const list=unitsNow();
+  if(!list.length)return;
+  const act=list[clamp(A.unitIdx,0,list.length-1)];
+  for(let i=0;i<list.length;i++){
+    const u=list[i];
+    if(u.end<A.winA-0.3||u.start>A.winB+0.3)continue;
+    const x1=Math.max(PL,xOf(u.start)), x2=Math.min(CW-PR,xOf(u.end));
+    if(x2-x1<2)continue;
+    const isAct=i===A.unitIdx;
+    const yTop=Math.max(PT+2,yOf(u.hi)-8), yBot=Math.min(CH-PB-2,yOf(u.lo)+8);
+    const h=Math.max(18,yBot-yTop);
+    cx.save();
+    cx.beginPath();
+    const r=7, w=x2-x1;
+    cx.moveTo(x1+r,yTop); cx.lineTo(x1+w-r,yTop);
+    cx.quadraticCurveTo(x1+w,yTop,x1+w,yTop+r);
+    cx.lineTo(x1+w,yTop+h-r);
+    cx.quadraticCurveTo(x1+w,yTop+h,x1+w-r,yTop+h);
+    cx.lineTo(x1+r,yTop+h);
+    cx.quadraticCurveTo(x1,yTop+h,x1,yTop+h-r);
+    cx.lineTo(x1,yTop+r);
+    cx.quadraticCurveTo(x1,yTop,x1+r,yTop);
+    cx.closePath();
+    cx.fillStyle=isAct?'rgba(109,93,246,.10)':'rgba(109,93,246,.035)';
+    cx.fill();
+    cx.lineWidth=isAct?1.6:1;
+    cx.strokeStyle=isAct?'rgba(168,85,247,.85)':'rgba(140,130,255,.28)';
+    cx.stroke();
+    /* подпись: у активного — полная (рисунок+акценты), у соседей — только номер и длина,
+       иначе подписи наезжают друг на друга */
+    const arrow=u.net===undefined?'':' '+(Math.abs(u.net)<0.5?'ровно':(u.net>0?'↑':'↓')+Math.abs(u.net).toFixed(0));
+    const fig=u.c0===undefined?'':(noteName(u.c0)===noteName(u.c1)?noteName(u.c0):noteName(u.c0)+'→'+noteName(u.c1))+arrow;
+    const accN=u.acc?' · ⋀'+(u.acc>9?'9+':u.acc):'';
+    const full=(UNIT_NAME[A.level]||'')+(i+1)+' · '+(u.end-u.start).toFixed(1)+' с'+(fig?' · '+fig:'')+accN;
+    const short='#'+(i+1)+' · '+(u.end-u.start).toFixed(1)+'с';
+    cx.font='700 9px ui-monospace,monospace';
+    let lbl=isAct?full:short;
+    const maxW=Math.max(40,x2-x1-4);
+    while(lbl.length>4&&cx.measureText(lbl).width>maxW)lbl=lbl.slice(0,-2)+'…';
+    const tw=cx.measureText(lbl).width+8;
+    cx.fillStyle=isAct?'rgba(24,16,48,.95)':'rgba(12,12,24,.85)';
+    cx.fillRect(x1+3,yTop-13,tw,12);
+    cx.fillStyle=isAct?'#C4B5FD':'rgba(124,122,153,.8)';
+    cx.textAlign='left'; cx.textBaseline='bottom';
+    cx.fillText(lbl,x1+7,yTop-2);
+    cx.restore();
+  }
+  /* акценты внутри активного паттерна: слог-границы — насечки, акценты — плашки ПОД фигурой */
+  if(act){
+    const syl=(A.units&&A.units.syllable)||[];
+    const inside=syl.filter(u=>u.start>=act.start-0.02&&u.end<=act.end+0.02);
+    cx.save();
+    cx.strokeStyle='rgba(46,155,255,.28)'; cx.lineWidth=1;
+    for(const u of inside){
+      const x=xOf(u.start);
+      cx.beginPath(); cx.moveTo(x,yOf(u.hi)-5); cx.lineTo(x,yOf(u.lo)+8); cx.stroke();
+    }
+    const acc=accentsOf(inside);
+    /* плашка ставится ПОД своей нотой — акцент читается как подчёркивание слога,
+       при пересечении по X вторую плашку опускаем ниже */
+    const used=[];
+    acc.forEach((u,rank)=>{
+      const x1=xOf(u.start)+2, x2=Math.max(x1+6,xOf(u.end)-2);
+      let y=Math.min(CH-PB-10,yOf(u.lo)+15);
+      for(const p of used)if(x1<p.b+8&&x2>p.a-8&&Math.abs(y-p.y)<10)y=p.y+10;
+      y=Math.min(CH-PB-8,y);
+      used.push({a:x1,b:x2,y});
+      const strong=u.accRank===1;
+      /* стойка от ноты к плашке */
+      cx.strokeStyle=strong?'rgba(63,224,122,.35)':'rgba(63,224,122,.2)';
+      cx.lineWidth=1;
+      cx.beginPath(); cx.moveTo((x1+x2)/2,y-4); cx.lineTo((x1+x2)/2,y-8); cx.stroke();
+      cx.strokeStyle=strong?'rgba(63,224,122,.95)':'rgba(63,224,122,.45)';
+      cx.lineWidth=strong?3:1.8; cx.lineCap='round';
+      cx.beginPath(); cx.moveTo(x1,y); cx.lineTo(x2,y); cx.stroke();
+      cx.font=(strong?'700 8.5px':'600 8px')+' ui-monospace,monospace';
+      cx.fillStyle=strong?'rgba(63,224,122,.95)':'rgba(63,224,122,.6)';
+      cx.textAlign='left'; cx.textBaseline='top';
+      cx.fillText((strong?'АКЦЕНТ ':'')+u.accRank+' · '+(u.end-u.start).toFixed(2)+' с',x1,y+3);
+    });
+    cx.restore();
+  }
+}
+function render(dt){
+  cx.clearRect(0,0,CW,CH);
+  cx.fillStyle='rgba(9,9,20,.6)'; cx.fillRect(0,0,CW,CH);
+  if(!A.T){cx.fillStyle='rgba(185,182,212,.6)';cx.font='13px Inter,sans-serif';cx.textAlign='center';
+    cx.fillText('Загрузи контур: кнопки «BTH контур» / «Crawling контур» или брось JSON',CW/2,CH/2);return}
+  const tr=targetRange(), k=1-Math.exp(-(dt||0.016)*6);
+  A.prLo=lerp(A.prLo,tr[0],k); A.prHi=lerp(A.prHi,tr[1],k);
+  drawBlocks(); drawPatterns(); drawGrid(); drawRef(); drawUser(); drawHead();
+}
+
+/* ═══ 9. цикл ═══ */
+let raf=null,last=performance.now(),lastScore=0;
+function loop(now){
+  raf=requestAnimationFrame(loop);
+  const dt=Math.min(0.05,(now-last)/1000); last=now;
+  if(!A.T){render(dt);return}
+  const dur=A.T.length*HOP;
+  if(A.playing){
+    A.t+=dt;
+    if(A.t>=dur){A.t=0;A.userBuf=[];euro.reset();}
+  }
+  if(A.playing){
+    const target=Math.floor(A.t/HOP);
+    while(A.userBuf.length&&A.userBuf[A.userBuf.length-1].t<A.t-HOP*2)A.userBuf.shift();
+    if(!A.userBuf.some(u=>Math.abs(u.t-A.t)<HOP*0.5)){
+      const raw=A.demo?singerFrame(A.t):{voiced:false,c:null,conf:0,rms:0};
+      let c=(raw.voiced&&raw.c!==null)?euro.f(raw.c,A.t):null;
+      /* защита от расхождения one-euro: если фильтр ушёл от входа больше чем на 600 ¢ —
+         это не «сглаживание», а поломка; берём вход как есть */
+      if(c!==null&&Math.abs(c-raw.c)>600)c=raw.c;
+      let err=null;
+      const i=Math.round(A.t/HOP);
+      if(c!==null&&i>=0&&i<A.T.length&&(A.T[i].flags&1)&&!refusedAt(i))err=foldErr(c,A.T[i].c);
+      A.userBuf.push({t:A.t,c,voiced:!!raw.voiced,err,conf:raw.conf});
+      if(A.userBuf.length>4000)A.userBuf.splice(0,1000);
+    }
+    void target;
+  }
+  const uList=unitsNow();
+  if(uList.length){
+    const ui=unitAt(A.t);
+    if(ui!==A.unitIdx){A.unitIdx=ui;}
+    const u=uList[A.unitIdx];
+    const pad=(u.end-u.start)*0.25+0.4;
+    A.winA=Math.max(0,u.start-pad);
+    A.winB=Math.min(A.T.length*HOP,u.end+pad);
+    if(A.playing&&A.loopUnit&&A.t>=u.end-0.01){A.t=u.start+0.01;A.userBuf=[];euro.reset();}
+  }else{
+    A.winA=Math.max(0,A.t-S.win*0.6);
+    A.winB=A.winA+S.win*2;
+  }
+  A.fi=Math.floor(A.t/S.win);
+  render(dt);
+  /* пересчёт текущего фрагмента по живому вводу — иначе метрики «замерзают» после загрузки */
+  if(now-lastScore>250){
+    lastScore=now;
+    const f=A.frags[A.fi];
+    if(f){A.scores.set(f.idx,scoreFrag(f));}
+    renderMets();renderProof();renderPassport();renderChip();
+  }
+}
+
+/* ═══ 10. UI ═══ */
+function curScore(){return A.scores.get(A.fi)||null}
+function renderMets(){
+  const s=curScore();
+  const src=A.demo?'симулятор ref+шум':'запись';
+  const rows=[
+    {k:'Попадания ±'+S.tol+'¢ (кадры певца)',v:s&&s.precision!==null?(s.precision*100).toFixed(1)+'%':'—',n:s?s.hits+'/'+s.nOur+' · источник: '+src:'нет данных',c:s&&A.demo?'warn':(s&&s.precision!==null?(s.precision>=0.8?'good':s.precision>=0.5?'warn':'bad'):'')},
+    {k:'Охват (кадры эталона)',v:s?(s.recall*100).toFixed(1)+'%':'—',n:s?s.hits+'/'+s.nRef+' · это recall, а не точность':'',c:'info'},
+    {k:'База ПО КЛАССУ = max(Σp²,дрон)',v:s?(s.base*100).toFixed(1)+'%':'—',n:s?'Σp² '+(s.chance*100).toFixed(1)+' · дрон '+(s.pmax*100).toFixed(1)+' · бин '+(2*S.tol)+'¢':'',c:'info'},
+    {k:'Lift над классом',v:s&&s.lift!==null?((s.lift>=0?'+':'')+(s.lift*100).toFixed(1))+' пп':'—',n:s?(s.base>1e-9?'skill '+(s.skill!==null?(s.skill*100).toFixed(0)+'%':'—'):'база ~100 % — lift не считается'):'',c:s&&s.lift!==null?(s.lift>0.2?'good':s.lift>0?'warn':'bad'):''},
+    {k:'Не сужу',v:s?(s.exclRate*100).toFixed(1)+'%':'—',n:s?'['+(s.pLow*100).toFixed(0)+';'+(s.pHigh*100).toFixed(0)+']% · '+s.excl+' кадр.':'',c:s&&s.exclRate>0.3?'warn':''},
+    {k:'Вердикт',v:s?(s.verdict+(A.demo?'*':'')):'—',n:s?('кадров истины '+s.nRef+(A.demo?' · * «певец» — симулятор, число меряет слайдер, не человека':'')):'',c:s?(s.verdict==='OK'?(A.demo?'warn':'good'):s.verdict==='BELOW_BASELINE'?'bad':'warn'):''},
+  ];
+  $('mets').innerHTML=rows.map(r=>`<div class="met ${r.c}"><div class="k">${esc(r.k)}</div><div class="v">${esc(String(r.v))}</div><div class="n">${esc(r.n)}</div></div>`).join('');
+  const s2=curScore(), be=$('bExcl');
+  if(s2&&s2.exclRate>0.005){be.style.display='';be.textContent='не сужу '+(s2.exclRate*100).toFixed(0)+' %';}
+  else be.style.display='none';
+}
+const ST=x=>x?'PASS':'FAIL';
+const STC=x=>x?'pass':'fail';
+function renderProof(){
+  if(!A.T)return;
+  const gz=glideZone();
+  const s=curScore();
+  const g1=gz.pct>gz.bPct&&gz.pct>gz.sPct+5;                 /* должен быть выше кирпичей И выше перестановки */
+  const g2=gateSameRelation();
+  const g3=gateRefusalFromSignal();
+  const keptInfo='one-euro β='+S.beta.toFixed(3)+' · срез '+S.cut.toFixed(2)+' Гц';
+  const voicedN=A.T.reduce((n,f)=>n+(f.flags&1?1:0),0);
+  let refusedN=0;for(let i=0;i<A.T.length;i++)if((A.T[i].flags&1)&&refusedAt(i))refusedN++;
+  $('proof').innerHTML=`
+    <div class="pf"><div class="h">G1 · контур против кирпичей и против нуля <span class="st ${STC(g1)}">${ST(g1)}</span></div>
+      <div class="d">Зона скольжения 10–100 ¢/кадр, знаменатель один — <em>${gz.tot}</em> переходов, отказы исключены у обоих.<br>
+      контур <em>${gz.pct.toFixed(1)}%</em> · кирпичи <em>${gz.bPct.toFixed(1)}%</em> · <strong>перестановка высот</strong> <em>${gz.sPct.toFixed(1)}%</em> (нуль, ${gz.sTot} пар).<br>
+      Строго внутри (10&lt;Δ&lt;100): контур <em>${gz.strictPct.toFixed(1)}%</em>, кирпичи <em>0.0%</em> — это <em>тождество</em>, а не замер:
+      у ступеньки Δ либо 0, либо ≥100. Доказан только «контур не ступенька».</div></div>
+    <div class="pf"><div class="h">G2 · база в одном отношении с хитом <span class="st ${STC(g2&&g2.pass)}">${g2?ST(g2.pass):'—'}</span></div>
+      <div class="d">Хит октаво-слепой (fold в класс), значит и база — по классу. Проверка: по классу база не может быть
+      меньше, чем по абсолютной высоте, и строго больше там, где в окне есть октавы.<br>
+      ${g2?('окон <em>'+g2.n+'</em> · где база по классу строго выше: <em>'+g2.strictMore+'</em> · нарушений: <em>'+g2.violated+'</em>'):'—'}
+      ${s?('· сейчас: класс <em>'+(s.base*100).toFixed(1)+'%</em> (Σp² '+(s.chance*100).toFixed(1)+' · дрон '+(s.pmax*100).toFixed(1)+
+        ') против абсолютной <em>'+(s.baseAbs*100).toFixed(1)+'%</em> (дрон '+(s.pmaxAbs*100).toFixed(1)+')'):''}</div></div>
+    <div class="pf"><div class="h">G3 · отказ из сигнала, а не из истины <span class="st ${STC(g3&&g3.pass)}">${g3?ST(g3.pass):'—'}</span></div>
+      <div class="d">Тест: переставляем <em>только</em> высоту кадра (флаги, depth, conf остаются на месте) —
+      набор отказов обязан совпасть. Плюс причина обязана быть из разрешённого списка.<br>
+      ${g3?('кадров <em>'+g3.n+'</em> · сменилось отказов: <em>'+g3.changed+'</em> · чужих причин: <em>'+g3.badReason+'</em> · отказов '+(g3.nRefused)):'—'}
+      ${s?('· причины здесь: '+(Object.entries(s.reasons).map(([k,v])=>k+' '+v).join(' · ')||'нет')):''}</div></div>
+    <div class="pf"><div class="h">G4 · сглаживание <span class="st">${keptInfo}</span></div>
+      <div class="d">Ложным считается сдвиг &gt;50 ¢ там, где эталон стоял.
+      Отказов от озвученных кадров: <em>${voicedN?(100*refusedN/voicedN).toFixed(1):'0'}%</em> (${refusedN}/${voicedN}).</div></div>`;
+}
+function renderPassport(){
+  const s=curScore();
+  $('passport').textContent=s?JSON.stringify({
+    metric:'precision_over_singer_frames',value:s.precision,
+    numerator:{what:'кадры певца, |наш − эталон| ≤ '+S.tol+'¢ (по классу)',n:s.hits},
+    denominator:{what:'наши кадры в окне',n:s.nOur},pair:{recall:s.recall,nTruthFrames:s.nRef},
+    abstention:{excluded:s.excl,rate:s.exclRate,bounds:[s.pLow,s.pHigh],byReason:s.reasons},
+    grid:{hopSec:HOP,frameLabel:'content-center'},tol:{semis:S.tol/100,chanceBinCents:s.bin},
+    baselineOctaveClass:{aggregation:'fragment·octave-folded·bin=2·tol',chance:s.chance,pMax:s.pmax,base:s.base,
+      why:'то же отношение, что и хит (октаво-слепое сравнение по классу)'},
+    baselineAbsolute:{aggregation:'fragment·absolute·bin=2·tol',chance:s.chanceAbs,pMax:s.pmaxAbs,base:s.baseAbs,
+      why:'оставлено для сравнения: именно так база считалась до правки — lift был завышен'},
+    effect:{liftPP:s.lift*100,skill:s.skill},verdict:s.verdict,
+    sangBy:A.demo?'simulator ref+noise (слайдер точности)':'live recording',
+    source:A.name,model:S.model,
+  },null,1):'—';
+}
+function renderFrags(){}
+
+/* ═══ 11. события ═══ */
+$('prevU').onclick=()=>{const l=unitsNow();if(!l.length)return;A.unitIdx=clamp(A.unitIdx-1,0,l.length-1);A.t=l[A.unitIdx].start+0.01;A.userBuf=[];euro.reset();renderChip()};
+$('nextU').onclick=()=>{const l=unitsNow();if(!l.length)return;A.unitIdx=clamp(A.unitIdx+1,0,l.length-1);A.t=l[A.unitIdx].start+0.01;A.userBuf=[];euro.reset();renderChip()};
+$('loopU').onclick=()=>{A.loopUnit=!A.loopUnit;$('loopU').className='pri'+(A.loopUnit?' on':'');$('loopU').style.opacity=A.loopUnit?'1':'.55';renderChip()};
+$('unitChip').onclick=()=>{
+  const order=['block','phrase','line','syllable'];
+  A.level=order[(order.indexOf(A.level)+1)%order.length];
+  $('unitChip').textContent='единица: '+({block:'блок',line:'строка',phrase:'фраза',syllable:'слог'})[A.level];
+  A.unitIdx=unitAt(A.t);rescoreUnitScores();renderChip();
+};
+function unitScoreKey(u){return A.level+':'+u.start.toFixed(2)}
+function renderPatList(){
+  const list=unitsNow();
+  const el=$('patList');
+  if(!list.length){el.textContent='—';return}
+  el.textContent='';
+  list.slice(0,60).forEach((u,i)=>{
+    const row=document.createElement('div');
+    row.style.cssText='display:flex;gap:6px;align-items:center;padding:2px 4px;border-radius:5px;cursor:pointer;'+
+      (i===A.unitIdx?'background:rgba(109,93,246,.22);color:#fff':'');
+    const dur=(u.end-u.start).toFixed(1);
+    const sc=A.unitScores.get(unitScoreKey(u));
+    const sang=sc&&sc.nOur>=4;
+    const pct=sang?Math.round(Math.max(0,Math.min(1,sc.skill===null?0:sc.skill))*100)+'%':'—';
+    const figTxt=u.net===undefined?'':Math.abs(u.net)<0.5?'ровно':(u.net>0?'↑':'↓')+Math.abs(u.net).toFixed(0);
+    const figName=u.c0===undefined?noteName(u.med):(noteName(u.c0)===noteName(u.c1)?noteName(u.c0):noteName(u.c0)+'→'+noteName(u.c1));
+    const accTxt=u.acc?' · ⋀'+(u.acc>9?'9+':u.acc):'';
+    row.innerHTML='<span style="color:#A855F7;font-weight:700">'+String(i+1).padStart(2,'0')+'</span>'+
+      '<span>'+dur+' с</span>'+
+      '<span style="color:#7C7A99">'+figName+' '+figTxt+'</span>'+
+      '<span style="margin-left:auto;color:#8B7FE8">'+accTxt+'</span>'+
+      '<span style="width:34px;text-align:right;color:#3FE07A">'+pct+'</span>';
+    row.title=sang?('свой голос · попаданий '+sc.hits+' из '+sc.nOur+' ≤'+sc.tol.toFixed(0)+' ¢ · база '+Math.round(sc.base*100)+'%'):('ещё не пел этот паттерн · опорных кадров '+((sc&&sc.nRef)||0));
+    row.onclick=()=>{A.unitIdx=i;A.t=u.start+0.01;A.userBuf=[];euro.reset();renderChip();};
+    el.appendChild(row);
+  });
+  $('patLevel').textContent=({block:'блоки',line:'строки',phrase:'фразы',syllable:'слоги'})[A.level]+' · '+list.length;
+}
+function renderChip(){
+  const l=unitsNow(),u=l[A.unitIdx];
+  renderPatList();
+  $('patternChip').textContent=u?('паттерн '+(UNIT_NAME[A.level]+' ')+(A.unitIdx+1)+'/'+l.length+' · '+(u.end-u.start).toFixed(1)+' с'+(A.loopUnit?' · повтор':'')):'паттерн —';
+}
+$('playB').onclick=()=>{A.playing=!A.playing;$('playB').textContent=A.playing?'⏸ пауза':'▶ пуск';if(!A.playing)euro.reset()};
+$('modelB').onclick=()=>{S.model=S.model==='contour'?'bricks':'contour';
+  $('modelB').textContent='модель: '+(S.model==='contour'?'контур':'кирпичи');
+  $('bModel').textContent=S.model==='contour'?'КОНТУР · дробный τ':'КИРПИЧИ · квант 100 ¢';
+  $('bModel').className='chip '+(S.model==='contour'?'':'warn'); renderProof();};
+$('loadBth').onclick=()=>loadContourAuto('bth-contour-902.json').then(ok=>{if(!ok)dropHint()});
+$('loadCrl').onclick=()=>loadContourAuto('crawling-contour-902.json').then(ok=>{if(!ok)dropHint()});
+function dropHint(){log('fetch недоступен (file://) — перетащи JSON в зону «Свои данные» или открой страницу по http://localhost:3999/contour-studio-902.html')}
+const drop=$('drop'), file=$('file');
+drop.onclick=()=>file.click();
+file.onchange=async()=>{const f=file.files[0];file.value='';if(!f)return;try{ingest(await f.json(),f.name)}catch(e){log('JSON не разобран: '+e.message)}};
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('hot')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('hot')}));
+drop.addEventListener('drop',async e=>{const f=e.dataTransfer.files[0];if(!f)return;try{ingest(await f.json(),f.name)}catch(x){log('JSON не разобран: '+x.message)}});
+window.addEventListener('dragover',e=>e.preventDefault());
+window.addEventListener('drop',e=>{e.preventDefault()});
+
+function bindRange(id,key,fmt,after){
+  const el=$(id), out=$('v'+id.charAt(0).toUpperCase()+id.slice(1));
+  const upd=()=>{const v=parseFloat(el.value);S[key]=v;if(out)out.textContent=fmt(v);if(after)after(v)};
+  el.oninput=upd; upd();
+}
+bindRange('tol','tol',v=>v,()=>{rescore()});
+bindRange('beta','beta',v=>v.toFixed(3),v=>{euro.b=v});
+bindRange('cut','cut',v=>v.toFixed(2),v=>{euro.mc=v});
+bindRange('conf','conf',v=>v.toFixed(2),()=>{if(A.T)A.state=classify(A.T);rescore()});
+bindRange('win','win',v=>v,()=>{if(A.T)ingest({reference:A.T.map(f=>({t:f.t,f0Cents:f.c,conf:f.conf,rms:f.rms,depth:f.depth,flags:f.flags,rSub:f.rSub,r3:f.r3})),meta:{}},A.name)});
+bindRange('zoom','zoom',v=>v.toFixed(2));
+bindRange('acc','acc',v=>Math.round(v)+' %',v=>{S.acc=v/100});
+bindRange('thick','thick',v=>v.toFixed(1));
+
+cv.addEventListener('pointermove',e=>{
+  if(!A.T)return;
+  const r=cv.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+  const tip=$('tip');
+  if(x<PL||x>CW-PR){tip.style.display='none';return}
+  const t=A.winA+(x-PL)/(CW-PL-PR)*(A.winB-A.winA);
+  const i=Math.round(t/HOP);
+  if(i<0||i>=A.T.length){tip.style.display='none';return}
+  const f=A.T[i], rr=refusedAt(i);
+  const st=A.state?A.state[i]:0;
+  tip.innerHTML='<b>кадр '+i+'</b> · t='+(i*HOP).toFixed(3)+' с<br>'+
+    (f.flags&1?('f0Cents <span style="color:#22D3EE">'+f.c.toFixed(1)+'</span> ('+noteName(f.c)+')<br>'+
+      'depth <span style="color:#22D3EE">'+f.depth.toFixed(4)+'</span> · conf '+f.conf.toFixed(2)+' · rms '+f.rms.toFixed(3)+'<br>'+
+      'E(f/2)/E(f) '+(100*f.rSub).toFixed(2)+'% · E(1.5f)/E(f) '+(100*f.r3).toFixed(2)+'%<br>'+
+      'флаги '+f.flags+' · состояние '+['silence','dwell','glide','uncertain'][st]+'<br>'+
+      (rr?'<span style="color:#FFB020">отказ: '+rr+' ⇒ не сужу</span>':'судится: да'))
+     :'не озвучен · depth '+f.depth.toFixed(3));
+  tip.style.display='block';
+  const tw=tip.offsetWidth, th=tip.offsetHeight;
+  tip.style.left=Math.min(CW-tw-8,Math.max(8,x+14))+'px';
+  tip.style.top=Math.min(CH-th-8,Math.max(8,y-th-12))+'px';
+  $('frameKv').innerHTML='<span>t</span>'+(i*HOP).toFixed(3)+' с<span>высота</span>'+((f.flags&1)?noteName(f.c)+' ('+f.c.toFixed(0)+'¢)':'—')+
+    '<span>состояние</span>'+['тишина','dwell','глайд','не сужу'][st]+'<span>отказ</span>'+(rr||'нет');
+});
+cv.addEventListener('pointerleave',()=>{$('tip').style.display='none'});
+cv.addEventListener('pointerdown',e=>{
+  if(!A.T)return;
+  const r=cv.getBoundingClientRect(), x=e.clientX-r.left;
+  if(x<PL)return;
+  A.t=clamp(A.winA+(x-PL)/(CW-PL-PR)*(A.winB-A.winA),0,A.T.length*HOP-0.05);
+  A.userBuf=[]; euro.reset(); rescore();
+});
+window.addEventListener('keydown',e=>{
+  if(e.code==='Space'){e.preventDefault();$('playB').click()}
+});
+new ResizeObserver(()=>resize()).observe(wrapc);
+window.addEventListener('resize',resize);
+
+/* ═══ 12. старт ═══ */
+resize(); render();
+log('старт · кадр 23,2 мс · один-euro β='+S.beta+' · допуск ±'+S.tol+'¢ · бин '+(2*S.tol)+'¢');
+loadContourAuto('bth-contour-902.json').then(ok=>{if(!ok){log('контур не найден по fetch — брось JSON вручную');dropHint()}});
+window.__CS={A,S,scoreFrag,glideZone,refusedAt,singerFrame,foldErr};
+raf=requestAnimationFrame(loop);
+</script>
+</body>
+</html>

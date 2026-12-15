@@ -1,0 +1,17 @@
+{
+  "v": 2,
+  "idem": "dba55ec516138dbb980cfb1d047f7274b9cdc5044e9a3719f6346302e5056fdd",
+  "kind": "chat",
+  "agent": "CEO",
+  "task": "chat",
+  "session": "ses_eab464f19ffeuUF5xz2M3OLv1z",
+  "text": "бро",
+  "createdAt": "2026-10-20T11:11:30.520Z",
+  "updatedAt": "2026-10-20T11:11:30.654Z",
+  "status": "sent",
+  "attempts": 1,
+  "sentAt": "2026-10-20T11:11:30.654Z",
+  "deliveredAt": null,
+  "lastError": null,
+  "sessionAgent": "ceo"
+}

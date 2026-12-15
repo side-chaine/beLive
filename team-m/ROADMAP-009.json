@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "updated": "2026-10-18",
+  "bricks": [
+    {
+      "id": "009-01",
+      "title": "R-5 + namespace claim-ключей",
+      "desc": "P0 до M0. Дубль R-5 (pre-existing, второй внесён 2026-09-17) → R-5G/R-8; claim key = <agent>:<taskId>; sanitize taskId/stepId. Impact: roadmap.ts:20-21 COLLISION, глобальный claim key [закрыто addendum v2.1 003 2026-10-18]",
+      "owner": "001",
+      "status": "done",
+      "due": "M0",
+      "trigger": "VERIFY-AGENT-TEAM §4.1"
+    },
+    {
+      "id": "009-02",
+      "title": "Atomic publish claim/queue/done",
+      "desc": "P0 до M1. mkdir атомарен, но JSON пишется после: читатель видит пустой каталог. Писать tmp-dir + rename; done только по result.json status=applied [M1 сдан 2026-10-18: atomic publish, binary/glob reject, node:test 10/10 без новых deps]",
+      "owner": "001",
+      "status": "done",
+      "due": "M1",
+      "trigger": "VERIFY-AGENT-TEAM §4.2"
+    },
+    {
+      "id": "009-03",
+      "title": "verify: binary/glob/sanitize",
+      "desc": "P0 до M1. Reject --numstat '-' (binary); зафиксировать glob-matcher (filepath.Match semantics); sanitize путей/идентификаторов [M1 сдан 2026-10-18: atomic publish, binary/glob reject, node:test 10/10 без новых deps]",
+      "owner": "001",
+      "status": "done",
+      "due": "M1",
+      "trigger": "VERIFY-AGENT-TEAM §4.3"
+    },
+    {
+      "id": "009-04",
+      "title": "HB/AGT dedupe",
+      "desc": "P1. HB-05..08 дублируют AGT-02..17 — два владельца одной работы. Пометить HB-05..08 dropped с указателем на AGT [закрыто addendum v2.1 003 2026-10-18]",
+      "owner": "003",
+      "status": "done",
+      "due": "M0",
+      "trigger": "VERIFY-AGENT-TEAM §3.4"
+    },
+    {
+      "id": "009-05",
+      "title": "Граница M0: fixtures или перенос",
+      "desc": "P1. M0 читает claim/done, которых не создаёт. Либо фикстуры claim/done для карточки, либо перенести ST-12/13/14/16 в M1 (рекомендация 009: M0 = plan+journal+live) [закрыто addendum v2.1 003 2026-10-18]",
+      "owner": "001",
+      "status": "done",
+      "due": "M0",
+      "trigger": "VERIFY-AGENT-TEAM §5"
+    },
+    {
+      "id": "009-06",
+      "title": "001 author без write + resolve-inflight",
+      "desc": "P1. 001 — автор shared-пакета, но без write-tool: зафиксировать «001 авторит, координатор сохраняет»; описать resolve-inflight для P2 [закрыто addendum v2.1 003 2026-10-18]",
+      "owner": "003",
+      "status": "done",
+      "due": "M1",
+      "trigger": "VERIFY-AGENT-TEAM §3.5"
+    },
+    {
+      "id": "009-07",
+      "title": "Тест-раннер PULSE",
+      "desc": "P1. В PULSE нет vitest/тест-раннера; критерий 009 §9-2 «проверяется автотестом» закрыт одноразовым esbuild-скриптом. Решить: добавить vitest (dev-dep) или закрепить node:test — до M1-приёмки. [M1 сдан 2026-10-18: atomic publish, binary/glob reject, node:test 10/10 без новых deps]",
+      "owner": "001",
+      "status": "done",
+      "due": "M1",
+      "trigger": "VERIFY §9 / M0 report"
+    },
+    {
+      "id": "009-08",
+      "title": "PULSE2 gate/evidence writer",
+      "desc": "PS-01/10: 005/009 edit:deny — gate/evidence физически не пишут. deterministic tool gate.write (agent/sid из context), PULSE/gates/<bundle>/<task>.json {bundle,task,phase,planRev,pass,evidence[{kind,ref,sha256}],by,callerSid,ts}; rev=brick.planRev. 005/009 остаются read-only по продукту.",
+      "owner": "001",
+      "status": "planned",
+      "due": "M3",
+      "trigger": "PS-01/PS-10"
+    },
+    {
+      "id": "009-09",
+      "title": "PULSE2 idem под lock + dedupe сессии",
+      "desc": "PS-02/03/04/06: idem до lock → N сессий. Lock/O_EXCL inbox до lookup; один Dispatch=одна сессия; PULSE_DISPATCH header; reconcile/grace; тест 100×idem → 1 сессия/1 done.",
+      "owner": "001",
+      "status": "planned",
+      "due": "M2",
+      "trigger": "PS-02/04/06"
+    },
+    {
+      "id": "009-10",
+      "title": "PULSE2 данные: BUNDLES/INDEX + контракты",
+      "desc": "PS-03/07/20: нет BUNDLES/INDEX; Bundle/SessionLink/Dispatch/Step/RoadmapCEO не сведены; ROADMAP-CEO=0; crew=6. Схемы, CLI-генератор, dynamic crew (16/20?), UNASSIGNED; активировать pulse.md; M1 shadow-link source:title|header. [M1 сдан 2026-10-19: реализовано/сохранено]",
+      "owner": "001/003",
+      "status": "done",
+      "due": "M1/M2",
+      "trigger": "PS-03/07/20"
+    },
+    {
+      "id": "009-11",
+      "title": "PULSE2 delete-list/MC collision",
+      "desc": "§5 v2 не называет PreflightStrip/CrewColumn/NowColumn/WaitingColumn/TaskCard/ChatDrawer/missionData, AppShell монтирует; chatMode/nav=visual живы. Решить reuse/delete, дополнить delete-list, DOM-пробы. [M1 сдан 2026-10-19: реализовано/сохранено]",
+      "owner": "001",
+      "status": "done",
+      "due": "M1",
+      "trigger": "§5 v2"
+    },
+    {
+      "id": "009-12",
+      "title": "PULSE2 claim WIP/overlap",
+      "desc": "PS-12: claim ключ agent:task; один агент берёт вторую задачу; проверка только queue. Same-agent → held; active-overlap → conflict; verify surface.",
+      "owner": "003",
+      "status": "planned",
+      "due": "M3",
+      "trigger": "PS-12"
+    },
+    {
+      "id": "009-13",
+      "title": "009 delivery path (read-only)",
+      "desc": "009 не может сохранить verify-отчёт (edit:deny/bash:deny); формализовать coordinator-save или scoped write team-m/zones/009/drafts/**. [M1 сдан 2026-10-19: реализовано/сохранено]",
+      "owner": "003",
+      "status": "done",
+      "due": "now",
+      "trigger": "PULSE2-VERIFY-v1"
+    },
+    {
+      "id": "009-14",
+      "title": "Сохранить SPEC v2.1 + переключить PULSE2-SPEC",
+      "desc": "Артефакт v2.1 отсутствовал на диске; сохранён 003. ROADMAP-001 PULSE2-SPEC trigger → v2.1. [M1 сдан 2026-10-19: реализовано/сохранено]",
+      "owner": "003",
+      "status": "done",
+      "due": "now",
+      "trigger": "PULSE2-VERIFY-v2.1"
+    },
+    {
+      "id": "009-15",
+      "title": "Evidence: string→object миграция",
+      "desc": "runJournal.ts:24 evidence:string; RUNS events строки; v2.1 требует {kind,ref,sha256,verifiedBy}. Мигрировать тип+данные+README, тест.",
+      "owner": "001",
+      "status": "planned",
+      "due": "M2",
+      "trigger": "PULSE2-VERIFY-v2.1 R1"
+    }
+  ]
+}

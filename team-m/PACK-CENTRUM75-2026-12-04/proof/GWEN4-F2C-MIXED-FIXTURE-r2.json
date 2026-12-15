@@ -1,0 +1,162 @@
+{
+  "file": "GWEN4-F2C-MIXED-FIXTURE.json",
+  "kind": "mixed-sync-fixture",
+  "phase": "Ф2c",
+  "revision": "r2",
+  "version": "2026-12-04",
+  "assembledBy": "Гвен4",
+  "writtenBy": "приёмщик 702 для тела r1; тело r2 уходит текстом",
+  "contract": "GWEN4-F3-FIXTURE-CONTRACT.json r9",
+  "source": "ai-aligner",
+  "sourceSha256": "25f9b460a3ae897b808d84da77b6c0f738f38ea9e87771341c86d4a155d4424a",
+  "sourcePath": "research/artifacts/packA-real-alignment-mms-real.json",
+  "fixtureSha256": null,
+  "fixtureSha256Justification": "self-хеш в теле только null; тело r2 изменено маркером и Units, поэтому хеш r1 к нему не относится; значение проставляет приёмщик после записи",
+  "previousBody": {
+    "revision": "r1",
+    "bytes": 5642,
+    "sha256": "737a31f7cc564f7febd107ee8b5d3892239559ec7bfe4b3dc5c3d349731955a9",
+    "measuredBy": "702",
+    "note": "записан приёмщиком, не мной; delivery в r8 ошибочно заявлял путь на диске"
+  },
+  "provider": "mms_fa",
+  "providerVersion": "torchaudio-2.7.0+cpu-MMS_FA",
+  "mode": "anchored",
+  "trackId": "stand-mixed-01",
+  "trackIdNote": "идентификатор стенда; реальный trackId в переданном деривате отсутствует, боевой ID не выдумываю",
+  "audioSource": "vocal-stem",
+  "lyricsHash": "fnv1a:SANITIZED",
+  "markers": [
+    { "lineIndex": 0, "time": 20.877, "kind": "VOC" }
+  ],
+  "markersNote": "K21 — маркер даёт delta = 20.877 − 20.107 = 0.770, |delta| ≤ 3, принимается; offsetPerLine [0.770, 0, 0, 0]. Строки 1–3 без слов или без маркера → offset 0. Значение совпадает с известным Papercut +0.770 s",
+  "units": {
+    "clock": "transport",
+    "conversion": "identity — транспортный сдвиг не задан, секунды аудио-базы равны транспортным",
+    "converter": "src/sandbox702/pitch/pitchviz.ts@unitsToTransport",
+    "derivative": true,
+    "provenance": "K22 — спаны построены из тех же чисел фикстура, границы не интерполированы; боевое наполнение Units.words остаётся открытым",
+    "offsetRule": "offset из транспортного времени НЕ вычитается; вычитается только из WordTiming",
+    "words": [
+      { "lineIndex": 0, "wordIndex": 0, "startMs": 20.107, "endMs": 21.19 },
+      { "lineIndex": 0, "wordIndex": 1, "startMs": 21.27, "endMs": 22.353 }
+    ],
+    "phrases": [],
+    "lines": [
+      { "lineIndex": 0, "startMs": 20.107, "endMs": 24.819 },
+      { "lineIndex": 1, "startMs": 25.32, "endMs": 28.371 },
+      { "lineIndex": 2, "startMs": 29.716, "endMs": 34.294 }
+    ],
+    "blocks": [],
+    "excluded": "строка 3 не даёт спан: start/end null"
+  },
+  "timeBase": "секунды аудио-базы; query-time для WordTiming нормализуется вычитом getLineTimeOffset, границы не сдвигаются; Units уже в транспорте",
+  "provenance": {
+    "lines0to2": "числа взяты из санитизированного mixed-деривата реального артефакта, приведённого в брифе SyncWord (SHA ac86e0ba…)",
+    "line3": "сконструирована по K14: нулевой тайминг строки как единственный свидетель none",
+    "markers": "сконструирован по K21 для проверяемости C-G6; значение delta воспроизводит известный VOC-сдвиг",
+    "units": "производные спаны из чисел фикстура по K22",
+    "texts": "L0…L3 и w0_0/w0_1 — санитизированные метки из брифа, не текст песни",
+    "notCorpusFact": "ни одна строка не выдаётся за факт распределения продукта"
+  },
+  "lines": [
+    {
+      "trackId": "stand-mixed-01",
+      "rawLineIndex": 0,
+      "contentLineIndex": 0,
+      "text": "L0",
+      "start": 20.107,
+      "end": 24.819,
+      "confidence": 0.92,
+      "derivative": true,
+      "provenance": "санитизированный mixed-дериват, строка 0",
+      "expectedSync": "word",
+      "expectedBand": "high",
+      "expectedHasUsable": true,
+      "expectedOffsetSec": 0.77,
+      "words": [
+        { "id": "w0-0", "text": "w0_0", "start": 20.107, "end": 21.19, "confidence": 1.0, "wordIndex": 0, "rawLineIndex": 0, "contentLineIndex": 0 },
+        { "id": "w0-1", "text": "w0_1", "start": 21.27, "end": 22.353, "confidence": 1.0, "wordIndex": 1, "rawLineIndex": 0, "contentLineIndex": 0 }
+      ]
+    },
+    {
+      "trackId": "stand-mixed-01",
+      "rawLineIndex": 1,
+      "contentLineIndex": 1,
+      "text": "L1",
+      "start": 25.32,
+      "end": 28.371,
+      "confidence": 0.72,
+      "derivative": true,
+      "provenance": "санитизированный mixed-дериват, строка 1",
+      "expectedSync": "line",
+      "expectedBand": "medium",
+      "expectedHasUsable": true,
+      "expectedOffsetSec": 0,
+      "words": []
+    },
+    {
+      "trackId": "stand-mixed-01",
+      "rawLineIndex": 2,
+      "contentLineIndex": 2,
+      "text": "L2",
+      "start": 29.716,
+      "end": 34.294,
+      "confidence": 0.4,
+      "derivative": true,
+      "provenance": "санитизированный mixed-дериват, строка 2; по erratum 702 это line, а не none",
+      "expectedSync": "line",
+      "expectedBand": "low",
+      "expectedHasUsable": false,
+      "expectedOffsetSec": 0,
+      "words": []
+    },
+    {
+      "trackId": "stand-mixed-01",
+      "rawLineIndex": 3,
+      "contentLineIndex": 3,
+      "text": "L3",
+      "start": null,
+      "end": null,
+      "confidence": 0.92,
+      "derivative": true,
+      "provenance": "сконструирована по K14; нулевой тайминг строки при высоком confidence — второй контрпример к hasUsable как word-флагу",
+      "expectedSync": "none",
+      "expectedBand": "high",
+      "expectedHasUsable": true,
+      "expectedOffsetSec": 0,
+      "words": []
+    }
+  ],
+  "expectedGateInputs": {
+    "syncOf": "words.length > 0 && band(confidence) !== 'low' ? 'word' : (start !== null && end !== null ? 'line' : 'none')",
+    "modes": ["word", "line", "line", "none"],
+    "noneWitness": 3,
+    "trapWitnesses": [1, 3],
+    "lowConfidenceWitness": 2,
+    "wordBoundaries": { "starts": [20.107, 21.27], "ends": [21.19, 22.353] },
+    "boundaryMatch": "двусторонняя биекция с допуском 1e-3; пропавшая, лишняя и чужая граница — нарушения",
+    "offsetPerLine": [0.77, 0, 0, 0],
+    "cG6wordProbes": [
+      { "lineIndex": 0, "wordIndex": 0, "queryTime": 21.4185, "expectedLiveWordIndex": 0, "withoutOffsetWouldGive": 1 },
+      { "lineIndex": 0, "wordIndex": 1, "queryTime": 22.5815, "expectedLiveWordIndex": 1, "withoutOffsetWouldGive": null }
+    ],
+    "cG6unitsProbes": [
+      { "queryTime": 25.5, "expectedActiveLineIndex": 1, "withWrongOffsetWouldGive": 0 },
+      { "queryTime": 22.463, "expectedActiveLineIndex": 0 },
+      { "queryTime": 26.8455, "expectedActiveLineIndex": 1 },
+      { "queryTime": 32.005, "expectedActiveLineIndex": 2 }
+    ],
+    "cG6note": "word-пробы ставят время в середину слова плюс offset; units-пробы ставят транспортное время внутри спана без вычета offset. Оба набора различают приведённое и сырое время",
+    "cG7note": "без текста патча not-verifiable",
+    "cG8note": "provider mms_fa, не lrclib-word-timed → not-verifiable; для PASS нужен реальный LRCLIB-артефакт, U29",
+    "phaseAggregate": "not-verifiable · C-G7 и C-G8"
+  },
+  "notVerified": [
+    "SHA тела r2 не посчитан: песочница не сохранила файл",
+    "прогон в браузере не выполнялся",
+    "реальный LRCLIB-артефакт не подключён — строки остаются MMS-дериватом",
+    "маркер сконструирован для проверяемости, не считан из боевого markers.store",
+    "Units — производные спаны, не боевое наполнение"
+  ]
+}

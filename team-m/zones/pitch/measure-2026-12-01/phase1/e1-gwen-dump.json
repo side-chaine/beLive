@@ -1,0 +1,107 @@
+{
+ "windows": {
+  "BTH": {
+   "A_base": {
+    "n": 68,
+    "raw": 0.706,
+    "stab": 0.721,
+    "cls": 0.721,
+    "display": 0,
+    "marked": 0
+   },
+   "B_both": {
+    "n": 68,
+    "raw": 0,
+    "stab": 0,
+    "cls": 0,
+    "display": 0,
+    "marked": 0
+   },
+   "C_both_sub": {
+    "n": 68,
+    "raw": 0,
+    "stab": 0,
+    "cls": 0,
+    "display": 0,
+    "marked": 68
+   },
+   "D_both_sub_nomark": {
+    "n": 68,
+    "raw": 0,
+    "stab": 0,
+    "cls": 0,
+    "display": 0,
+    "marked": 0
+   }
+  },
+  "BTH-V1": {
+   "A_base": {
+    "n": 211,
+    "raw": 0.384,
+    "stab": 0.346,
+    "cls": 0.308,
+    "display": 0,
+    "marked": 0
+   },
+   "B_both": {
+    "n": 211,
+    "raw": 0.009,
+    "stab": 0,
+    "cls": 0,
+    "display": 0,
+    "marked": 0
+   },
+   "C_both_sub": {
+    "n": 211,
+    "raw": 0.009,
+    "stab": 0,
+    "cls": 0,
+    "display": 0,
+    "marked": 181
+   },
+   "D_both_sub_nomark": {
+    "n": 211,
+    "raw": 0.009,
+    "stab": 0,
+    "cls": 0,
+    "display": 0,
+    "marked": 0
+   }
+  },
+  "CRAWL": {
+   "A_base": {
+    "n": 74,
+    "raw": 0.014,
+    "stab": 0,
+    "cls": 0,
+    "display": 0.784,
+    "marked": 0
+   },
+   "B_both": {
+    "n": 74,
+    "raw": 0.014,
+    "stab": 0,
+    "cls": 0,
+    "display": 0.784,
+    "marked": 0
+   },
+   "C_both_sub": {
+    "n": 74,
+    "raw": 0.014,
+    "stab": 0,
+    "cls": 0,
+    "display": 0.041,
+    "marked": 66
+   },
+   "D_both_sub_nomark": {
+    "n": 74,
+    "raw": 0.014,
+    "stab": 0,
+    "cls": 0,
+    "display": 0.784,
+    "marked": 0
+   }
+  }
+ },
+ "branches": {}
+}

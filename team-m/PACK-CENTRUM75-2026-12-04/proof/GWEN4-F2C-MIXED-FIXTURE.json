@@ -1,0 +1,115 @@
+{
+  "file": "GWEN4-F2C-MIXED-FIXTURE.json",
+  "kind": "mixed-sync-fixture",
+  "phase": "Ф2c",
+  "version": "2026-12-04",
+  "assembledBy": "Гвен4 по K14",
+  "contract": "GWEN4-F3-FIXTURE-CONTRACT.json r8",
+  "source": "ai-aligner",
+  "sourceSha256": "25f9b460a3ae897b808d84da77b6c0f738f38ea9e87771341c86d4a155d4424a",
+  "sourcePath": "research/artifacts/packA-real-alignment-mms-real.json",
+  "fixtureSha256": null,
+  "fixtureSha256Justification": "self-хеш в теле только null; значение проставляет приёмщик в паспорт после записи тела",
+  "provider": "mms_fa",
+  "providerVersion": "torchaudio-2.7.0+cpu-MMS_FA",
+  "mode": "anchored",
+  "trackId": "stand-mixed-01",
+  "trackIdNote": "идентификатор стенда; реальный trackId в переданном деривате отсутствует, боевой ID не выдумываю",
+  "audioSource": "vocal-stem",
+  "lyricsHash": "fnv1a:SANITIZED",
+  "markers": [],
+  "markersNote": "маркеров нет, getLineTimeOffset вернёт 0 для всех строк; стенд обязан вызывать селектор, а не подставлять ноль литералом",
+  "timeBase": "секунды аудио-базы; query-time нормализуется вычитом getLineTimeOffset, границы не сдвигаются",
+  "provenance": {
+    "lines0to2": "числа взяты из санитизированного mixed-деривата реального артефакта, приведённого в брифе SyncWord (SHA ac86e0ba…)",
+    "line3": "сконструирована по K14: нулевой тайминг строки как единственный свидетель none",
+    "texts": "L0…L3 и w0_0/w0_1 — санитизированные метки из брифа, не текст песни",
+    "notCorpusFact": "ни одна строка не выдаётся за факт распределения продукта"
+  },
+  "lines": [
+    {
+      "trackId": "stand-mixed-01",
+      "rawLineIndex": 0,
+      "contentLineIndex": 0,
+      "text": "L0",
+      "start": 20.107,
+      "end": 24.819,
+      "confidence": 0.92,
+      "derivative": true,
+      "provenance": "санитизированный mixed-дериват, строка 0",
+      "expectedSync": "word",
+      "expectedBand": "high",
+      "expectedHasUsable": true,
+      "words": [
+        { "id": "w0-0", "text": "w0_0", "start": 20.107, "end": 21.19, "confidence": 1.0, "wordIndex": 0, "rawLineIndex": 0, "contentLineIndex": 0 },
+        { "id": "w0-1", "text": "w0_1", "start": 21.27, "end": 22.353, "confidence": 1.0, "wordIndex": 1, "rawLineIndex": 0, "contentLineIndex": 0 }
+      ]
+    },
+    {
+      "trackId": "stand-mixed-01",
+      "rawLineIndex": 1,
+      "contentLineIndex": 1,
+      "text": "L1",
+      "start": 25.32,
+      "end": 28.371,
+      "confidence": 0.72,
+      "derivative": true,
+      "provenance": "санитизированный mixed-дериват, строка 1",
+      "expectedSync": "line",
+      "expectedBand": "medium",
+      "expectedHasUsable": true,
+      "words": []
+    },
+    {
+      "trackId": "stand-mixed-01",
+      "rawLineIndex": 2,
+      "contentLineIndex": 2,
+      "text": "L2",
+      "start": 29.716,
+      "end": 34.294,
+      "confidence": 0.4,
+      "derivative": true,
+      "provenance": "санитизированный mixed-дериват, строка 2; по erratum 702 это line, а не none",
+      "expectedSync": "line",
+      "expectedBand": "low",
+      "expectedHasUsable": false,
+      "words": []
+    },
+    {
+      "trackId": "stand-mixed-01",
+      "rawLineIndex": 3,
+      "contentLineIndex": 3,
+      "text": "L3",
+      "start": null,
+      "end": null,
+      "confidence": 0.92,
+      "derivative": true,
+      "provenance": "сконструирована по K14; нулевой тайминг строки, высокий confidence — доказывает, что none даёт отсутствие тайминга, а не низкий confidence",
+      "expectedSync": "none",
+      "expectedBand": "high",
+      "expectedHasUsable": true,
+      "words": []
+    }
+  ],
+  "expectedGateInputs": {
+    "syncOf": "words.length > 0 && band(confidence) !== 'low' ? 'word' : (start !== null && end !== null ? 'line' : 'none')",
+    "modes": ["word", "line", "line", "none"],
+    "noneWitness": 3,
+    "trapWitness": 1,
+    "lowConfidenceWitness": 2,
+    "wordBoundaries": { "starts": [20.107, 21.27], "ends": [21.19, 22.353] },
+    "offsetPerLine": [0, 0, 0, 0],
+    "cG6probeTimes": [
+      { "lineIndex": 0, "wordIndex": 0, "queryTime": 20.6485, "expectedLiveWordIndex": 0 },
+      { "lineIndex": 0, "wordIndex": 1, "queryTime": 21.8115, "expectedLiveWordIndex": 1 }
+    ],
+    "cG6note": "пробы ставятся в середину слова плюс offset; при всех offset = 0 клауза offset-discrimination возвращает not-verifiable, containment измеряется",
+    "cG8note": "provider mms_fa, не lrclib-word-timed → C-G8 not-verifiable; для PASS нужен реальный LRCLIB-артефакт, U29"
+  },
+  "notVerified": [
+    "SHA тела не посчитан: песочница не сохранила файл",
+    "прогон в браузере не выполнялся",
+    "реальный LRCLIB-артефакт не подключён — строки остаются MMS-дериватом",
+    "маркеры VOC не проверялись: список пуст, offset 0"
+  ]
+}

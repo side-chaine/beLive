@@ -1,0 +1,106 @@
+{
+  "transport": {
+    "state": "paused",
+    "playbackRate": 1,
+    "currentTime": 103.5,
+    "duration": 396.4614739229025,
+    "isAudioContextRunning": true,
+    "isV3Active": true
+  },
+  "micSource": {
+    "type": "object",
+    "keys": [
+      "_stream",
+      "_refCount",
+      "_inflight",
+      "_deviceId"
+    ],
+    "proto": [
+      "constructor",
+      "deviceId",
+      "isActive",
+      "acquire",
+      "release",
+      "setDevice",
+      "_stop",
+      "_open",
+      "_classify"
+    ]
+  },
+  "deviceManager": {
+    "type": "object",
+    "keys": [
+      "_monitorEl",
+      "_mainEl",
+      "_devices",
+      "_changeHandler",
+      "_inflight",
+      "_playing",
+      "_appliedSink",
+      "onLocalRouteChange",
+      "monitorStream",
+      "mainStream"
+    ],
+    "proto": [
+      "constructor",
+      "devices",
+      "listOutputs",
+      "ensureMonitorPlaying",
+      "ensureMainPlaying",
+      "monitorElementLive",
+      "_ensureAudio",
+      "_pushLocalRoute",
+      "setOutputDevice",
+      "enableChangeListener",
+      "dispose"
+    ]
+  },
+  "monitorRouter": {
+    "type": "object",
+    "keys": [
+      "programInput",
+      "vocalHallInput",
+      "micInput",
+      "vmixCenterIn",
+      "vmixVocalIn",
+      "vmixMicIn",
+      "_vmixMerger",
+      "_vmixMaster",
+      "captureStream",
+      "monitorStream",
+      "mainStream",
+      "_defaultBranch",
+      "_mainBranch",
+      "_mainDelay",
+      "_micDelay",
+      "_monitorGain",
+      "_vmixMicGate",
+      "_monitorMaster",
+      "_localTap",
+      "_hallMaster",
+      "_musicGain",
+      "_vocalHallGain",
+      "_captureGain",
+      "_micCompensationMs",
+      "_mainCompensationMs"
+    ],
+    "proto": [
+      "constructor",
+      "setMicMonitor",
+      "setRouteMain",
+      "setVMix",
+      "isVMixOn",
+      "setLocalTapEnabled",
+      "setMicVolume",
+      "setMusicLevel",
+      "setVocalHallLevel",
+      "setVocalToMain",
+      "setMonitorVolume",
+      "setHallVolume",
+      "setDelayMs",
+      "setCompensateTarget",
+      "connectCalibrationPulse"
+    ]
+  },
+  "routeCheckIsFn": "function"
+}

@@ -1,0 +1,45 @@
+=== CI-гейт на каноне v1r13 (2026-11-19 19:49)
+── verify-902.py
+  widths: {'rail': 930, 'fullscreen': 1900}
+  octUnreadable: 0.5
+  px_per_s: {'median_phrase_930': 360.0, 'max_phrase_930': 56.0, 'track_1900': 9.1}
+── invariant-audit-902.py
+  нарушений: 1 · мутационный поймал: 2
+── invariant-audit-902-r2.py
+  нарушений: 1 · мутационный поймал: 2
+РЕЗУЛЬТАТ: чисто (единственное известное отклонение: I4b 3/498 — граница, записана в KNOWN-DEVIATIONS.md)
+
+=== CI-гейт на v2r1 (2026-11-19 19:49)
+── verify-902.py
+  widths: {'rail': 930, 'fullscreen': 1900}
+  octUnreadable: 0.5
+  px_per_s: {'median_phrase_930': 360.0, 'max_phrase_930': 56.0, 'track_1900': 9.1}
+── invariant-audit-902.py
+  нарушений: 2 · мутационный поймал: 2
+  (информационно) I8: refused не совпадает с residue/mix'
+I8: refused не совпадает с residue/mix' — r1, старый I8
+── invariant-audit-902-r2.py
+  нарушений: 1 · мутационный поймал: 2
+РЕЗУЛЬТАТ: чисто (единственное известное отклонение: I4b 3/498 — граница, записана в KNOWN-DEVIATIONS.md)
+
+=== verify-902.py (наш канон, пути Downloads)
+  judge_ge0.25: 28
+  settled_ge0.25: 23
+  judge_ge0.5: 24
+  settled_ge0.5: 9
+  judge_ge0.75: 5
+  settled_ge0.75: 5
+  oct_mode: 9
+  oct_spread_gt0: 22
+  oct_spread_ge02_nopairs: 9
+  gap_max: 0.367
+  gap_median: 0.086
+  cents_median: 6890.8
+  cents_p10: 5591.2
+  cents_p90: 8060.6
+  voice_len: 0
+  octUp_true: 0
+  kStar_nonzero: 0
+  widths: {'rail': 930, 'fullscreen': 1900}
+  octUnreadable: 0.5
+  px_per_s: {'median_phrase_930': 360.0, 'max_phrase_930': 56.0, 'track_1900': 9.1}

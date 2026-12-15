@@ -1,0 +1,84 @@
+# STEP 10 · MATERIAL + ALIGNMENT · отчёт 007 (operator)
+
+## Files (только разрешённые из MICRO-PACK)
+- src/layout/AppShell.tsx        EDIT — import REFERENCE_FIXTURE; `data-fixture` на `.shell`; `<div className="pulse-grain" aria-hidden="true" />` сразу после `.pulse-aurora`
+- src/panels/AgentNavigator.tsx  EDIT — подпись в строке штаба: `REFERENCE_FIXTURE ? 'сессия' : (st === 'busy' || st === 'retry' ? 'работает' : 'сессия')`
+  (REFERENCE_FIXTURE уже был импортирован — строка 29, проверерено; импорт НЕ дублировал)
+- src/panels/MessageRenderer.tsx EDIT — `.report-meta`: `· 29.10.2026 18:42` только для id `ref-report-mo-release`
+- src/styles/pulse-skin.css      EDIT — блок «STEP 10 · MATERIAL + ALIGNMENT» в конце файла (4 правила, см. ниже)
+Коммит НЕ делал. Остальные изменённые файлы в git status — незакоммиченная работа шагов 1–9, не моя.
+
+## Exit
+- npm run typecheck → exit 0
+- npm run build     → exit 0
+  esbuild WARNING "Unexpected }" (`<stdin>:663`) — pre-existing: тот же warning и та же строка в билде
+  ДО шага 10 (/tmp/opencode/build.log), не мой.
+
+## CSS (4 правила, ровно по пакету)
+1. `.shell[data-fixture="reference"] .stage .viewport { padding-top: 36px; }`  (было 16)
+2. `.pulse-grain { position:fixed; inset:0; z-index:60; pointer-events:none; opacity:.035;
+     background-image: radial-gradient(vignette) + svg feTurbulence; background-size: cover, 220px 220px;
+     mix-blend-mode: soft-light; }`
+3. `.shell[data-fixture="reference"] .an-active { margin-top: 28px; }`  (было 16)
+4. `.shell[data-fixture="reference"] .report-card { margin-top: 0; }`  (опциональный micro из пакета)
+Правила 1/3/4 — только под data-fixture="reference"; прод-режим не сдвигается (проверено замером без query).
+Зерно оставлено на opacity .035 — целевой вид «очень мягкий», шум не читается; снижать до .025 не потребовалось.
+
+## ВЕРИФИКАЦИЯ · 1672×941, ?fixture=reference, chromium 1243 --no-sandbox, wait 5000ms
+
+### Boxes — БЕЗ ИЗМЕНЕНИЙ ✓
+- topbar   x16  y16  w1640 h60  (right 1656, bottom 76)   ✓
+- left     x16  y92  w300  h833 (right 316,  bottom 925)  ✓
+- roadmap  x334 y92  w1312 h106 (right 1646, bottom 198)  ✓
+- center   x334 y214 w940  h711 (right 1274, bottom 925)  ✓
+- right    x1290 y214 w356 h711 (right 1646, bottom 925)  ✓
+- overflow страницы: X 0, Y 0 ✓   · pageerror 0 ✓ (console: только 404 на внешний ресурс — pre-existing)
+
+### ReportCard
+- .report-card top = **315** ✓ (было 295; цель ~315 ±2 — попали ровно), bottom 631, w906
+- .report-title font-size **24px** ✓  · .report-row **14px** ✓ · .report-row count **4** ✓
+- .report-meta = «**003_Dock · отчёт готов · 29.10.2026 18:42**» ✓ (дата есть, font-size 11px)
+- .stage .viewport padding-top = 36px ✓ (было 16)
+
+### Staff row
+- .an-group.staff .an-row = 2; .an-live = [«сессия», «**сессия**»] ✓ — «работает» в fixture НЕТ
+
+### Grain / material
+- .pulse-grain в DOM: 1 ✓ · computed: opacity **0.035** ✓ · pointer-events **none** ✓
+  · z-index 60 · position fixed · mix-blend-mode soft-light · box 0/0/1672×941 (на весь вьюпорт)
+- Клики не перехвачены (проверено живым кликом):
+  · elementFromPoint(836,470) → «report-v» (то есть контент, а не зерно)
+  · elementFromPoint над полем поиска → «an-q»; клик + ввод «MO» отработали, каталог контактов открылся (3 группы)
+- Виньетка очень мягкая: углы чуть темнее центра, шум не читается — как в reference.
+
+### Left
+- .an-active margin-top = **28px** ✓ (было 16; блок «АКТИВНЫЕ ЗАДАЧИ» y308, было 296 — +12px)
+- Левая колонка/roadmap/шапка/grid не тронуты.
+
+## Без query (прод-режим) — 1672×941 и 1920×912
+- .shell[data-fixture] = **null** ✓ (атрибут не выставляется)
+- .pulse-grain есть (визуальный слой во всех режимах) ✓ opacity .035, pointer-events none
+- .report-meta = «007 · отчёт готов» — даты НЕТ ✓ (прод не тронут)
+- staff .an-live = [«сессия», «**работает**»] — нормальная живая подпись ✓
+- .stage .viewport padding-top = 16px ✓ · .an-active margin-top = 16px ✓ (без fixture сдвигов нет)
+- overflow 0/0 ✓ · pageerror 0 ✓ (1920×912: topbar/left/roadmap/center/right = 16/16, 16/92, 334/92, 334/214, 1538/214)
+- Штаб/roadmap/левая структура/правое действие — не менялись.
+
+## Screenshot
+- beLive/team-m/zones/006/artifacts/reference-step10-1672x941.png  (130495 B)
+- продублирован: pulse-harness/team-m/zones/006/artifacts/reference-step10-1672x941.png
+- live без query: live-step10-1672x941.png, live-step10-1920x912.png (оба репо)
+- замеры: step10-fixture-measure.json, step10-live-measure.json, step10-live-1920x912-measure.json
+
+## Deviations / notes
+1. Отступ ленты сделан РОВНО по пакету (padding-top 36px на `.stage .viewport` под data-fixture) —
+   это единственный способ поднять карточку на +20px без правки grid/структуры.
+2. `.pulse-grain` — слой с z-index 60 и mix-blend-mode: soft-light: он лежит НАД контентом,
+   но клики проходят (pointer-events:none) и текст не тонится (soft-light).
+   Побочный эффект: виньетка слегка касается и верхней правой пилюли-«док» — так же, как в reference.
+3. В CSS-блок добавлены комментарии-пояснения (в стиле файла). Ничего сверх четырёх правил не добавлено.
+4. `REFERENCE_FIXTURE` в AgentNavigator уже был импортирован (строка 29) — импорт не дублировал.
+5. Остальные изменённые файлы в `git status` — незакоммиченная работа шагов 1–9, не моя; коммит не делал.
+
+## Следующий шаг
+Свободен по этому MICRO-PACK. Ручку дальше — за CEO.

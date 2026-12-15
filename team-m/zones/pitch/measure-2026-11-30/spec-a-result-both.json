@@ -1,0 +1,270 @@
+{
+ "id": "spec-a-2026-12-01",
+ "harnessSha": "aa6a2b6ea3d07d5fa52dafeae5c93f3887c0166b7d358e19b537017a855e0224",
+ "nEff": 7,
+ "exactCount": 7,
+ "exact": 1,
+ "p95AbsCents": 43.54701419969729,
+ "octaveShifts": 0,
+ "canaryE": [
+  {
+   "midi": 55,
+   "note": "G3",
+   "t0": 0.023219954648526078,
+   "t1": 1.1609977324263039
+  }
+ ],
+ "perFile": {
+  "D-pattern-79-67-55-79.wav": {
+   "refNotes": 4,
+   "matched": 4,
+   "exact": 4,
+   "pairs": [
+    {
+     "ref": 79,
+     "ours": 79,
+     "delta": 0,
+     "overlap": 0.1393
+    },
+    {
+     "ref": 67,
+     "ours": 67,
+     "delta": 0,
+     "overlap": 0.1161
+    },
+    {
+     "ref": 55,
+     "ours": 55,
+     "delta": 0,
+     "overlap": 0.1393
+    },
+    {
+     "ref": 79,
+     "ours": 79,
+     "delta": 0,
+     "overlap": 0.1393
+    }
+   ],
+   "notes": [
+    {
+     "midi": 79,
+     "note": "G5",
+     "t0": 0.023219954648526078,
+     "t1": 0.16253968253968254
+    },
+    {
+     "midi": 67,
+     "note": "G4",
+     "t0": 0.18575963718820862,
+     "t1": 0.301859410430839
+    },
+    {
+     "midi": 55,
+     "note": "G3",
+     "t0": 0.3250793650793651,
+     "t1": 0.46439909297052157
+    },
+    {
+     "midi": 79,
+     "note": "G5",
+     "t0": 0.4876190476190476,
+     "t1": 0.626938775510204
+    }
+   ],
+   "p95AbsCents": 1.1218200987329396
+  },
+  "F-bth-8-2-6-8.wav": {
+   "refNotes": 3,
+   "matched": 3,
+   "exact": 3,
+   "pairs": [
+    {
+     "ref": 79,
+     "ours": 79,
+     "delta": 0,
+     "overlap": 0.1393
+    },
+    {
+     "ref": 55,
+     "ours": 55,
+     "delta": 0,
+     "overlap": 0.1393
+    },
+    {
+     "ref": 79,
+     "ours": 79,
+     "delta": 0,
+     "overlap": 0.1393
+    }
+   ],
+   "notes": [
+    {
+     "midi": 79,
+     "note": "G5",
+     "t0": 0.023219954648526078,
+     "t1": 0.16253968253968254
+    },
+    {
+     "midi": 55,
+     "note": "G3",
+     "t0": 0.23219954648526078,
+     "t1": 0.37151927437641724
+    },
+    {
+     "midi": 79,
+     "note": "G5",
+     "t0": 0.3947392290249433,
+     "t1": 0.5340589569160997
+    }
+   ],
+   "p95AbsCents": 1.1218200987329396
+  },
+  "A-near-octave-1900c.wav": {
+   "refNotes": 2,
+   "matched": 2,
+   "exact": 2,
+   "pairs": [
+    {
+     "ref": 60,
+     "ours": 60,
+     "delta": 0,
+     "overlap": 0.9752
+    },
+    {
+     "ref": 79,
+     "ours": 79,
+     "delta": 0,
+     "overlap": 0.952
+    }
+   ],
+   "notes": [
+    {
+     "midi": 60,
+     "note": "C4",
+     "t0": 0.023219954648526078,
+     "t1": 0.9984580498866213
+    },
+    {
+     "midi": 79,
+     "note": "G5",
+     "t0": 1.0216780045351475,
+     "t1": 1.9736961451247166
+    }
+   ],
+   "p95AbsCents": 0.2620563964242706
+  },
+  "B-lock-79-67.wav": {
+   "refNotes": 2,
+   "matched": 2,
+   "exact": 2,
+   "pairs": [
+    {
+     "ref": 79,
+     "ours": 79,
+     "delta": 0,
+     "overlap": 0.8591
+    },
+    {
+     "ref": 67,
+     "ours": 67,
+     "delta": 0,
+     "overlap": 0.8591
+    }
+   ],
+   "notes": [
+    {
+     "midi": 79,
+     "note": "G5",
+     "t0": 0.023219954648526078,
+     "t1": 0.8823582766439909
+    },
+    {
+     "midi": 67,
+     "note": "G4",
+     "t0": 0.905578231292517,
+     "t1": 1.7647165532879818
+    }
+   ],
+   "p95AbsCents": 0.26089415814283257
+  },
+  "C-gliss-05stps.wav": {
+   "refNotes": 3,
+   "matched": 3,
+   "exact": 3,
+   "pairs": [
+    {
+     "ref": 60,
+     "ours": 60,
+     "delta": 0,
+     "overlap": 0.9752
+    },
+    {
+     "ref": 61,
+     "ours": 61,
+     "delta": 0,
+     "overlap": 1.3333
+    },
+    {
+     "ref": 62,
+     "ours": 62,
+     "delta": 0,
+     "overlap": 0.952
+    }
+   ],
+   "notes": [
+    {
+     "midi": 60,
+     "note": "C4",
+     "t0": 0.023219954648526078,
+     "t1": 0.9984580498866213
+    },
+    {
+     "midi": 61,
+     "note": "C#4",
+     "t0": 1.0216780045351475,
+     "t1": 2.995374149659864
+    },
+    {
+     "midi": 62,
+     "note": "D4",
+     "t0": 3.01859410430839,
+     "t1": 3.9706122448979593
+    }
+   ],
+   "p95AbsCents": 47.167838082555136
+  },
+  "E-subharmonic-soup.wav": {
+   "refNotes": 1,
+   "matched": 1,
+   "exact": 1,
+   "pairs": [
+    {
+     "ref": 55,
+     "ours": 55,
+     "delta": 0,
+     "overlap": 1.1378
+    }
+   ],
+   "notes": [
+    {
+     "midi": 55,
+     "note": "G3",
+     "t0": 0.023219954648526078,
+     "t1": 1.1609977324263039
+    }
+   ],
+   "p95AbsCents": 0.020067472151197308
+  }
+ },
+ "holdoutNoteSha": {
+  "crawling": "3aadb9f83b7147aa6a39a2e2b9e7f7e9b2c9f71ae8c6def912f833448f94570b",
+  "points-of-authority": "d3345614f62bdb8917f1abb58c84b4e5ac0bbbf5cea559d89993d4253e55ded5",
+  "unforgiven-ii": "85c190efeace10d08066b0acd7ba4da4b5d8fb0a7f44d314e9d3d6962367b832"
+ },
+ "gates": {
+  "exact": true,
+  "p95": true,
+  "shift": true,
+  "canaryE": true
+ }
+}

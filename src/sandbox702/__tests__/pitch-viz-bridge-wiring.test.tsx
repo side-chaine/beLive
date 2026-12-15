@@ -149,7 +149,20 @@ describe('PitchVizBridge · C-03a wiring', () => {
 
   it('non-monotonic voice is rejected by the real publish path', async () => {
     await sendMic(micFrame(0.3))
+    // Мост не пускает инверсию в буфер (монотонный guard в onMsg): кадр «назад» отбрасывается.
     await sendMic(micFrame(0.1))
+    expect(usePitchVizStore.getState().errors).toEqual([])
+    expect(usePitchVizStore.getState().voice.length).toBe(1)
+    // Сам стор по-прежнему отклоняет немонотонный voice (isMonotonic).
+    const errs = pitchVizPublish.publish({
+      meta: usePitchVizStore.getState().meta as never,
+      ref: [],
+      voice: [
+        { tContent: 2000, f0Cents: 7000, conf: 0.9, octUp: false, kStar: null, vetoReason: null, rms: 0.2 },
+        { tContent: 1000, f0Cents: 7000, conf: 0.9, octUp: false, kStar: null, vetoReason: null, rms: 0.2 },
+      ],
+    } as never)
+    expect(errs.length).toBeGreaterThan(0)
     expect(usePitchVizStore.getState().errors).toContain('voice не монотонен по tContent')
   })
 })

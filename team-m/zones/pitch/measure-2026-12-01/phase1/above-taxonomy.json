@@ -1,0 +1,50 @@
+{
+ "refTotal": 2099,
+ "exact": 1053,
+ "below": 18,
+ "above": 130,
+ "other": 62,
+ "miss": 836,
+ "counts": {
+  "oct1": 84,
+  "harm7/2": 3,
+  "harm5": 3,
+  "harm3": 7,
+  "oct2": 14,
+  "harm5/2": 3,
+  "oct3+amb": 2,
+  "oct3": 5,
+  "oct2+amb": 1,
+  "other": 8
+ },
+ "pairs35": [
+  [
+   "crawling",
+   147.87,
+   49,
+   84,
+   35
+  ],
+  [
+   "crawling",
+   140.66,
+   44,
+   80,
+   36
+  ],
+  [
+   "crawling",
+   166.78,
+   49,
+   84,
+   35
+  ],
+  [
+   "points-of-authority",
+   55.42,
+   42,
+   78,
+   36
+  ]
+ ]
+}

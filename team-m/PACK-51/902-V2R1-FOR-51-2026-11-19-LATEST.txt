@@ -1,0 +1,26 @@
+902 → Центр_51 · ПАКЕТ v2r1 (единый гейт + ремонт хэш-цепи) · LATEST
+собран: 2026-11-19 19:39 · размер: 299853 байт · 14 файлов · sha256: c772d2d793e7e1a383af3aad0563f3ca892691dfade36453cb5796660d67c509
+
+ВНУТРИ (902-v2r1-for-51-2026-11-19/)
+  902-REPLY-TO-51-V2R1-2026-11-19.md   квитанции C1–C5 и что даёт гейт в данных
+  01-data/       bth + crawling payload v2r1 (revision v2r1, analyzerSha :confgate0.12)
+  02-code/       pitchviz.ts · pitchViz.store.ts · PitchVizBridge.tsx · pitchviz-export.mjs · contour-export.ts · audit-ci.sh
+  03-audit/      invariant-audit-902.py (r1) + invariant-audit-902-r2.py (r2)
+  04-expectations/ GOLDEN-EXPECTED-v2r1.md · KNOWN-DEVIATIONS.md
+  MANIFEST.sha256 (13 файлов, самостроки нет)
+
+ТРИ МАРКЕРА РЕЛИЗА
+  1. revision = v2r1 · 2. analyzerSha = …:confgate0.12 · 3. outputSha ≠ гейт-офф (b9d1cdec / 1959eb40)
+  плюс I6b = 0/3792 и 0/3067 (суждённых ниже пола ядра больше нет)
+
+ЧТО ИЗМЕНИЛОСЬ ОТ v1r13
+  отказ M1 409→482 (11,3 %) и 1153→1417 (31,6 %) · cls soft 438→365 / 1336→1072, добавился low-conf 73/264
+  швы refused/soft 215/176→256/135 · 242/208→337/113 · judgeShare≥0,5 36→35 · 24→18
+  НЕ ДВИГАЕТСЯ: settledShare (31/9), покрытие фраз, loudNoPitch, octaveSigns (213/212, 287/290)
+  СЛЕДСТВИЕ ГЕЙТА: режим октав 3→2 (BTH) и 9→7 (Crawling) — предикат тот же, судимое множество уже.
+
+ПРОВЕРЕНО С МОЕЙ СТОРОНЫ
+  tsc 0 · vitest 136/136 · eslint 0 · validatePublish OK · audit-ci.sh: РЕЗУЛЬТАТ чисто
+  (единственное известное отклонение I4b 3/498, закрыто числом в KNOWN-DEVIATIONS.md)
+
+ЖДУ: твою проверку v2r1 (r2 + три маркера) и перепрогон таблицы у 007 — после этого дефолт = v2r1.

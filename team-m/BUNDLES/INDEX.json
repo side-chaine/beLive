@@ -1,0 +1,245 @@
+{
+  "version": 2,
+  "generatedAt": "2026-10-19T11:01:45+03:00",
+  "note": "Контакты = 17 MO-агентов (16 реестровых + Каталог). Субагенты 001-009 — исполнители внутри задач, не контакты. CEO закреплён сверху. staff — не MO: это штаб (CEO + координатор), в счёт 17 контактов НЕ входит.",
+  "moInRegistry": 17,
+  "moContacts": 17,
+  "bundlesSeeded": 3,
+  "unassigned": {
+    "visible": false,
+    "policy": "subagent sessions live inside tasks; not contacts"
+  },
+  "bundles": [
+    {
+      "id": "mo-live",
+      "title": "MO · live",
+      "mission": "Живые MO: провели погружение/прогон, ждут плана.",
+      "agents": [
+        "MO-dock",
+        "MO-loop",
+        "MO-mode-switch",
+        "MO-stem",
+        "MO-practice"
+      ],
+      "contacts": [
+        {
+          "id": "MO-dock",
+          "family": "deck-surface",
+          "status": "live",
+          "born": "10.09",
+          "handoff": "team-m/HANDOFFS/HANDOFF-MO-dock.md",
+          "zone": "MO · deck-surface",
+          "session": "ses_f77ecd0fdffenpUr6Ub0Fk4L6i"
+        },
+        {
+          "id": "MO-loop",
+          "family": "loop",
+          "status": "live",
+          "born": "10.09",
+          "handoff": "team-m/HANDOFFS/HANDOFF-MO-loop.md",
+          "zone": "MO · loop",
+          "session": "ses_f7630452cffean1EwFC5FNWwpt"
+        },
+        {
+          "id": "MO-mode-switch",
+          "family": "mode-switch",
+          "status": "live",
+          "born": "10.09",
+          "handoff": "team-m/HANDOFFS/HANDOFF-MO-mode-switch.md",
+          "zone": "MO · mode-switch"
+        },
+        {
+          "id": "MO-stem",
+          "family": "stem",
+          "status": "live",
+          "born": "10.09",
+          "handoff": "team-m/HANDOFFS/HANDOFF-MO-stem.md",
+          "zone": "MO · stem",
+          "session": "ses_eab49d9cbffeeRY1hDB4AzxX4M"
+        },
+        {
+          "id": "MO-practice",
+          "family": "practice",
+          "status": "live",
+          "born": "10.09",
+          "handoff": "team-m/HANDOFFS/HANDOFF-MO-practice.md",
+          "zone": "MO · practice"
+        }
+      ],
+      "zones": [
+        "MO · созвездие"
+      ],
+      "roadmapId": "ROADMAP-CEO.json",
+      "stage": "live",
+      "tasks": []
+    },
+    {
+      "id": "mo-formed",
+      "title": "MO · formed",
+      "mission": "Сформированы, хендоф собран, ждут входа.",
+      "agents": [
+        "MO-engine-v3",
+        "MO-upload",
+        "MO-transport",
+        "MO-sync-word",
+        "MO-lyrics",
+        "MO-welcome",
+        "MO-user-room",
+        "MO-session-SP",
+        "MO-usage",
+        "MO-track-loader",
+        "MO-v3-interceptor"
+      ],
+      "contacts": [
+        {
+          "id": "MO-engine-v3",
+          "family": "engine-v3",
+          "status": "formed",
+          "born": "12.09",
+          "handoff": "team-m/HANDOFFS/HANDOFF-MO-engine-v3.md",
+          "zone": "MO · engine-v3"
+        },
+        {
+          "id": "MO-upload",
+          "family": "upload",
+          "status": "formed",
+          "born": "12.09",
+          "handoff": "team-m/HANDOFFS/HANDOFF-MO-upload.md",
+          "zone": "MO · upload"
+        },
+        {
+          "id": "MO-transport",
+          "family": "transport",
+          "status": "formed",
+          "born": "12.09",
+          "handoff": "team-m/HANDOFFS/HANDOFF-MO-transport.md",
+          "zone": "MO · transport"
+        },
+        {
+          "id": "MO-sync-word",
+          "family": "sync-word",
+          "status": "formed",
+          "born": "12.09",
+          "handoff": "team-m/HANDOFFS/HANDOFF-MO-sync-word.md",
+          "zone": "MO · sync-word"
+        },
+        {
+          "id": "MO-lyrics",
+          "family": "lyrics",
+          "status": "formed",
+          "born": "12.09",
+          "handoff": "team-m/HANDOFFS/HANDOFF-MO-lyrics.md",
+          "zone": "MO · lyrics"
+        },
+        {
+          "id": "MO-welcome",
+          "family": "welcome",
+          "status": "formed",
+          "born": "12.09",
+          "handoff": "team-m/HANDOFFS/HANDOFF-MO-welcome.md",
+          "zone": "MO · welcome"
+        },
+        {
+          "id": "MO-user-room",
+          "family": "user-room",
+          "status": "formed",
+          "born": "12.09",
+          "handoff": "team-m/HANDOFFS/HANDOFF-MO-user-room.md",
+          "zone": "MO · user-room"
+        },
+        {
+          "id": "MO-session-SP",
+          "family": "session-SP",
+          "status": "formed",
+          "born": "12.09",
+          "handoff": "team-m/HANDOFFS/HANDOFF-MO-session-SP.md",
+          "zone": "MO · session-SP"
+        },
+        {
+          "id": "MO-usage",
+          "family": "usage",
+          "status": "formed",
+          "born": "12.09",
+          "handoff": "team-m/HANDOFFS/HANDOFF-MO-usage.md",
+          "zone": "MO · usage"
+        },
+        {
+          "id": "MO-track-loader",
+          "family": "track-loader",
+          "status": "formed",
+          "born": "17.09",
+          "handoff": "team-m/HANDOFFS/HANDOFF-MO-track-loader.md",
+          "zone": "MO · track-loader"
+        },
+        {
+          "id": "MO-v3-interceptor",
+          "family": "v3-interceptor",
+          "status": "formed",
+          "born": "17.09",
+          "handoff": "team-m/HANDOFFS/HANDOFF-MO-v3-interceptor.md",
+          "zone": "MO · v3-interceptor"
+        }
+      ],
+      "zones": [
+        "MO · созвездие"
+      ],
+      "roadmapId": "ROADMAP-CEO.json",
+      "stage": "formed",
+      "tasks": []
+    },
+    {
+      "id": "mo-new",
+      "title": "MO · new",
+      "mission": "Новый MO: Каталог (05.10).",
+      "agents": [
+        "MO-catalog"
+      ],
+      "contacts": [
+        {
+          "id": "MO-catalog",
+          "family": "catalog",
+          "status": "new",
+          "born": "05.10",
+          "handoff": "team-m/HANDOFFS/HANDOFF-MO-CATALOG.md",
+          "zone": "MO · catalog"
+        }
+      ],
+      "zones": [
+        "MO · созвездие"
+      ],
+      "roadmapId": "ROADMAP-CEO.json",
+      "stage": "new",
+      "tasks": []
+    }
+  ],
+  "staff": [
+    {
+      "id": "CEO",
+      "label": "CEO · Стратег",
+      "role": "CEO",
+      "match": [
+        "CEO"
+      ],
+      "session": "ses_eab464f19ffeuUF5xz2M3OLv1z",
+      "knownSession": "ses_eab464f19ffeuUF5xz2M3OLv1z",
+      "pinned": true,
+      "health": "ok",
+      "note": "CEO-агент ceo (DeepSeek), ОРИГИНАЛЬНАЯ сессия с контекстом A-3; notify не обязателен — ответ забирает tg-control"
+    },
+    {
+      "id": "003_Dock",
+      "label": "003_Dock · хранитель порядка",
+      "role": "coordinator",
+      "match": [
+        "003_Dock"
+      ],
+      "session": null,
+      "pinned": true,
+      "resolveBy": "title",
+      "sessionTitle": "003_Dock",
+      "knownSession": "ses_fad20d300ffekmPjBboevSxExD",
+      "note": "сессия OpenCode ↔ PULSE связь установлена",
+      "health": "ok"
+    }
+  ]
+}

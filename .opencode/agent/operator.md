@@ -1,7 +1,7 @@
 ---
 description: "Operator — Blind Executor. Only apply, typecheck, test, report. Does exactly what MICRO-PACK says."
 mode: all
-model: opencode/big-pickle
+model: opencode-go/subq-savant-1.4-free
 steps: 150
 permission:
   read: allow

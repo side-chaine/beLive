@@ -1,0 +1,45 @@
+# Консоль Босса (№): Metallica — The Unforgiven, ?s702=1 (V1), Mic выключен.
+# Оставлено только значимое; повторы `vocal tryInit tap= NULL` свёрнуты.
+
+[PlaybackVisualScheduler] started
+[AETHER] ✅ MonitorRouter + MonitorEngine active — Static Output Bus
+[StretchPool] ✅ 7/7 instances active
+[HybridPipeline] ✅ Init. Stretch: 7/7
+[AETHER] ✅ HybridPipelineService Phase F — ACTIVE
+[AETHER] ⚡ __belive.pipeline — diagnostics API
+
+# ── песочный слой (наш) ──
+[s702] auto-direct wired: 🎤 ON → low-latency monitor
+[s702] low-latency monitor ON · micDelayMs= 0
+[s702] probe ready → __s702.log() · lowLatency() · directMonitor() · monitorVolume()
+
+# ── питч-таб ──
+[PitchTab] Mic engine useEffect, micActive: false
+[PitchTab][s702] vocal tryInit tap= NULL        (× ~200 повторов за ~3.5 с)
+... позже:
+[PitchTab.tsx:298] [PitchTab][s702] vocal tryInit tap= OK
+
+# ── загрузка трека ──
+[VOC] Track: 396.5s, 67 markers, 12 blocks
+[VOC] L2 APPLIED: linear offset (range=0.07s < 999s)
+[StretchInstance] ✅ Load complete (396.5s, 19030150 samples)
+[V3DataInterceptor] ✅ Pipeline: 6/6 stems in WASM
+[RouteCheck] ✅ 6 routes, active=stretch
+[HybridPipeline] ▶️ Play at 0.00s × 1.000 (067-D)
+[V3DataInterceptor] 🎯 Auto-play V3 at 0.0s
+[M2-latency] load-to-first-audio: 3614ms (samples=1)
+
+# ── слово-синхрон (важно для будущего X-квадрата) ──
+[WordSync] input sizes: displayLyrics=1994, hashSource=2177
+[WordSync] getAlignmentCacheVerdict: ok=false status=missing   ← выравнивания нет
+[WordSync] setState(missing)
+
+# ── seek'и (35–60 с) ──
+[RECON-SEEK] seek(time=37.68 ...) → [HybridPipeline] ▶️ Play at 37.68s
+[RECON-SEEK] seek(time=55.03 ...) → ▶️ Play at 55.03s
+[RECON-SEEK] seek(time=58.29 ...) → ▶️ Play at 58.29s
+[PS Travel] Trigger fired tt=51.28 ct=51.29 v2clock=51.29 nbFMT=81.33 nsFMT=52.08
+
+# ── посторонний шум (не наш) ──
+auth.mybelive.com/auth/refresh 401 (× много) · [auth] refreshSession failed: AbortError
+[StemEngineSync] stem pan not supported by any engine (FR-007) — fader is inert

@@ -1,0 +1,17 @@
+{
+  "v": 2,
+  "idem": "dd8dcb086fdaf7f991d8db21a5d0940b216d21b3812c7841b567c700b3a548d3",
+  "kind": "dispatch",
+  "agent": "MO-dock",
+  "task": "M2.5-светофор",
+  "session": "ses_f77ecd0fdffenpUr6Ub0Fk4L6i",
+  "text": "Проверь свой узел и подтверди готовность к брифингу. [door retry 2]",
+  "createdAt": "2026-10-19T10:25:38.680Z",
+  "updatedAt": "2026-10-19T15:10:20.350Z",
+  "status": "done",
+  "attempts": 1,
+  "sentAt": "2026-10-19T10:25:38.723Z",
+  "deliveredAt": "2026-10-19T15:10:20.336Z",
+  "lastError": null,
+  "sessionAgent": "007"
+}

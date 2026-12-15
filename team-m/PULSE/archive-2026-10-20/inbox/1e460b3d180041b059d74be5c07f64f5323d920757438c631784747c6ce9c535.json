@@ -1,0 +1,17 @@
+{
+  "v": 2,
+  "idem": "1e460b3d180041b059d74be5c07f64f5323d920757438c631784747c6ce9c535",
+  "kind": "chat",
+  "agent": "003_Dock",
+  "task": "chat",
+  "session": "ses_fad20d300ffekmPjBboevSxExD",
+  "text": "[mirror-ui-check] отправка из композера PULSE",
+  "createdAt": "2026-10-19T12:06:18.135Z",
+  "updatedAt": "2026-10-19T15:10:21.013Z",
+  "status": "running",
+  "attempts": 1,
+  "sentAt": "2026-10-19T12:06:18.173Z",
+  "deliveredAt": null,
+  "lastError": null,
+  "sessionAgent": "007"
+}

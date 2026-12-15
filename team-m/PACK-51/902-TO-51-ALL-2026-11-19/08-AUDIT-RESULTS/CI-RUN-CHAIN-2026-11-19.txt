@@ -1,0 +1,32 @@
+=== CI по КАЖДОМУ файлу цепи (r2.1), канон + gateoff + v2r1 (2026-11-19 21:25)
+── verify-902.py
+  widths: {'rail': 930, 'fullscreen': 1900}
+  octUnreadable: 0.5
+  px_per_s: {'median_phrase_930': 360.0, 'max_phrase_930': 56.0, 'track_1900': 9.1}
+── r2.1 файлом: bth-pitchviz-gateoff.json
+    revision: v1r13
+    нарушения: НЕТ
+    мутационный_тест: ПОЙМАЛ ✅ ['I3: cls=null ⟺ acoustic≠voiced нарушено на 20 кадрах', 'I18: denominators.judged 3865 ≠ пересчёту 3885']
+── r2.1 файлом: bth-pitchviz-v1.json
+    revision: v1r13
+    нарушения: НЕТ
+    мутационный_тест: ПОЙМАЛ ✅ ['I3: cls=null ⟺ acoustic≠voiced нарушено на 20 кадрах', 'I18: denominators.judged 3865 ≠ пересчёту 3885']
+── r2.1 файлом: bth-pitchviz-v2r1.json
+    revision: v2r1
+    нарушения: НЕТ
+    мутационный_тест: ПОЙМАЛ ✅ ['I3: cls=null ⟺ acoustic≠voiced нарушено на 20 кадрах', 'I18: denominators.judged 3792 ≠ пересчёту 3812']
+── r2.1 файлом: crawling-pitchviz-gateoff.json
+    revision: v1r13
+    нарушения: ['I4b: loudNoPitch с depth<0.5: 3/498 (граница ≥99 %)']
+    мутационный_тест: ПОЙМАЛ ✅ ['I3: cls=null ⟺ acoustic≠voiced нарушено на 20 кадрах', 'I4b: loudNoPitch с depth<0.5: 3/498 (граница ≥99 %)']
+── r2.1 файлом: crawling-pitchviz-v1.json
+    revision: v1r13
+    нарушения: ['I4b: loudNoPitch с depth<0.5: 3/498 (граница ≥99 %)']
+    мутационный_тест: ПОЙМАЛ ✅ ['I3: cls=null ⟺ acoustic≠voiced нарушено на 20 кадрах', 'I4b: loudNoPitch с depth<0.5: 3/498 (граница ≥99 %)']
+── r2.1 файлом: crawling-pitchviz-v2r1.json
+    revision: v2r1
+    нарушения: ['I4b: loudNoPitch с depth<0.5: 3/498 (граница ≥99 %)']
+    мутационный_тест: ПОЙМАЛ ✅ ['I3: cls=null ⟺ acoustic≠voiced нарушено на 20 кадрах', 'I4b: loudNoPitch с depth<0.5: 3/498 (граница ≥99 %)']
+── invariant-audit-902.py (сводно по папке)
+  нарушений: 1 · мутационный поймал: 2
+РЕЗУЛЬТАТ: чисто (единственное известное отклонение: I4b 3/498 — граница, записана в KNOWN-DEVIATIONS.md)

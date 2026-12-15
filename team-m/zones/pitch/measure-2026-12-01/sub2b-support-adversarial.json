@@ -1,0 +1,1710 @@
+{
+ "id": "sub2b-support-adversarial-2026-12-01",
+ "generatedAt": "2026-12-01T06:08:32.759Z",
+ "harnessSha": "bab01a8902c34e4c847a65628c2fbc6ffc0d0a64bd6ad57315562906173321a5",
+ "th": 0.02,
+ "window": 8,
+ "eVariants": {
+  "base": {
+   "liftFrames": 0,
+   "notes": [
+    {
+     "midi": 43,
+     "t0": 0.0697,
+     "t1": 0.1625
+    },
+    {
+     "midi": 43,
+     "t0": 0.2554,
+     "t1": 0.418
+    },
+    {
+     "midi": 43,
+     "t0": 0.5108,
+     "t1": 0.6269
+    },
+    {
+     "midi": 43,
+     "t0": 0.7198,
+     "t1": 0.8824
+    },
+    {
+     "midi": 43,
+     "t0": 0.9752,
+     "t1": 1.0913
+    }
+   ],
+   "g3": 0
+  },
+  "plain": {
+   "liftFrames": 29,
+   "notes": [
+    {
+     "midi": 55,
+     "t0": 0.0232,
+     "t1": 1.161
+    }
+   ],
+   "g3": 1
+  },
+  "time": {
+   "liftFrames": 29,
+   "notes": [
+    {
+     "midi": 55,
+     "t0": 0.0232,
+     "t1": 1.161
+    }
+   ],
+   "g3": 1
+  },
+  "octOutput": {
+   "liftFrames": 29,
+   "notes": [
+    {
+     "midi": 55,
+     "t0": 0.0232,
+     "t1": 1.161
+    }
+   ],
+   "g3": 1
+  },
+  "octRawBlock": {
+   "liftFrames": 0,
+   "notes": [
+    {
+     "midi": 43,
+     "t0": 0.0697,
+     "t1": 0.1625
+    },
+    {
+     "midi": 43,
+     "t0": 0.2554,
+     "t1": 0.418
+    },
+    {
+     "midi": 43,
+     "t0": 0.5108,
+     "t1": 0.6269
+    },
+    {
+     "midi": 43,
+     "t0": 0.7198,
+     "t1": 0.8824
+    },
+    {
+     "midi": 43,
+     "t0": 0.9752,
+     "t1": 1.0913
+    }
+   ],
+   "g3": 0
+  }
+ },
+ "dSweep": [
+  {
+   "delayMs": 0,
+   "per": {
+    "base": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "plain": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "time": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octOutput": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octRawBlock": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    }
+   }
+  },
+  {
+   "delayMs": 1,
+   "per": {
+    "base": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "plain": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "time": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octOutput": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octRawBlock": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    }
+   }
+  },
+  {
+   "delayMs": 2,
+   "per": {
+    "base": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "plain": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "time": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octOutput": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octRawBlock": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    }
+   }
+  },
+  {
+   "delayMs": 3,
+   "per": {
+    "base": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "plain": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "time": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octOutput": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octRawBlock": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    }
+   }
+  },
+  {
+   "delayMs": 4,
+   "per": {
+    "base": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "plain": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "time": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octOutput": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octRawBlock": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    }
+   }
+  },
+  {
+   "delayMs": 5,
+   "per": {
+    "base": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "plain": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "time": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octOutput": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octRawBlock": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    }
+   }
+  },
+  {
+   "delayMs": 6,
+   "per": {
+    "base": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "plain": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "time": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octOutput": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octRawBlock": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    }
+   }
+  },
+  {
+   "delayMs": 7,
+   "per": {
+    "base": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "plain": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "time": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octOutput": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octRawBlock": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    }
+   }
+  },
+  {
+   "delayMs": 8,
+   "per": {
+    "base": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "plain": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "time": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octOutput": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octRawBlock": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    }
+   }
+  },
+  {
+   "delayMs": 9,
+   "per": {
+    "base": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "plain": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "time": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octOutput": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octRawBlock": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    }
+   }
+  },
+  {
+   "delayMs": 10,
+   "per": {
+    "base": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "plain": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "time": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octOutput": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octRawBlock": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    }
+   }
+  },
+  {
+   "delayMs": 11,
+   "per": {
+    "base": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "plain": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "time": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octOutput": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octRawBlock": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    }
+   }
+  },
+  {
+   "delayMs": 12,
+   "per": {
+    "base": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "plain": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "time": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octOutput": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octRawBlock": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    }
+   }
+  },
+  {
+   "delayMs": 13,
+   "per": {
+    "base": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "plain": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "time": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octOutput": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octRawBlock": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    }
+   }
+  },
+  {
+   "delayMs": 14,
+   "per": {
+    "base": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "plain": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "time": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octOutput": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octRawBlock": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    }
+   }
+  },
+  {
+   "delayMs": 15,
+   "per": {
+    "base": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "plain": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "time": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octOutput": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octRawBlock": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    }
+   }
+  },
+  {
+   "delayMs": 16,
+   "per": {
+    "base": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "plain": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "time": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octOutput": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octRawBlock": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    }
+   }
+  },
+  {
+   "delayMs": 17,
+   "per": {
+    "base": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "plain": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "time": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octOutput": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octRawBlock": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    }
+   }
+  },
+  {
+   "delayMs": 18,
+   "per": {
+    "base": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "plain": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "time": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octOutput": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octRawBlock": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    }
+   }
+  },
+  {
+   "delayMs": 19,
+   "per": {
+    "base": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "plain": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "time": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octOutput": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octRawBlock": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    }
+   }
+  },
+  {
+   "delayMs": 20,
+   "per": {
+    "base": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "plain": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "time": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octOutput": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octRawBlock": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    }
+   }
+  },
+  {
+   "delayMs": 21,
+   "per": {
+    "base": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "plain": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "time": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octOutput": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octRawBlock": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    }
+   }
+  },
+  {
+   "delayMs": 22,
+   "per": {
+    "base": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "plain": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "time": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octOutput": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    },
+    "octRawBlock": {
+     "n": 4,
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "g4": 1
+    }
+   }
+  }
+ ],
+ "verdict": {
+  "eRawMidis": {
+   "midi43": 29,
+   "midi55": 21
+  },
+  "eCanaryG3": {
+   "base": 0,
+   "plain": 1,
+   "time": 1,
+   "octOutput": 1,
+   "octRawBlock": 0
+  },
+  "dG4ByDelay": {
+   "0": {
+    "base": 1,
+    "plain": 1,
+    "time": 1,
+    "octOutput": 1,
+    "octRawBlock": 1
+   },
+   "1": {
+    "base": 1,
+    "plain": 1,
+    "time": 1,
+    "octOutput": 1,
+    "octRawBlock": 1
+   },
+   "2": {
+    "base": 1,
+    "plain": 1,
+    "time": 1,
+    "octOutput": 1,
+    "octRawBlock": 1
+   },
+   "3": {
+    "base": 1,
+    "plain": 1,
+    "time": 1,
+    "octOutput": 1,
+    "octRawBlock": 1
+   },
+   "4": {
+    "base": 1,
+    "plain": 1,
+    "time": 1,
+    "octOutput": 1,
+    "octRawBlock": 1
+   },
+   "5": {
+    "base": 1,
+    "plain": 1,
+    "time": 1,
+    "octOutput": 1,
+    "octRawBlock": 1
+   },
+   "6": {
+    "base": 1,
+    "plain": 1,
+    "time": 1,
+    "octOutput": 1,
+    "octRawBlock": 1
+   },
+   "7": {
+    "base": 1,
+    "plain": 1,
+    "time": 1,
+    "octOutput": 1,
+    "octRawBlock": 1
+   },
+   "8": {
+    "base": 1,
+    "plain": 1,
+    "time": 1,
+    "octOutput": 1,
+    "octRawBlock": 1
+   },
+   "9": {
+    "base": 1,
+    "plain": 1,
+    "time": 1,
+    "octOutput": 1,
+    "octRawBlock": 1
+   },
+   "10": {
+    "base": 1,
+    "plain": 1,
+    "time": 1,
+    "octOutput": 1,
+    "octRawBlock": 1
+   },
+   "11": {
+    "base": 1,
+    "plain": 1,
+    "time": 1,
+    "octOutput": 1,
+    "octRawBlock": 1
+   },
+   "12": {
+    "base": 1,
+    "plain": 1,
+    "time": 1,
+    "octOutput": 1,
+    "octRawBlock": 1
+   },
+   "13": {
+    "base": 1,
+    "plain": 1,
+    "time": 1,
+    "octOutput": 1,
+    "octRawBlock": 1
+   },
+   "14": {
+    "base": 1,
+    "plain": 1,
+    "time": 1,
+    "octOutput": 1,
+    "octRawBlock": 1
+   },
+   "15": {
+    "base": 1,
+    "plain": 1,
+    "time": 1,
+    "octOutput": 1,
+    "octRawBlock": 1
+   },
+   "16": {
+    "base": 1,
+    "plain": 1,
+    "time": 1,
+    "octOutput": 1,
+    "octRawBlock": 1
+   },
+   "17": {
+    "base": 1,
+    "plain": 1,
+    "time": 1,
+    "octOutput": 1,
+    "octRawBlock": 1
+   },
+   "18": {
+    "base": 1,
+    "plain": 1,
+    "time": 1,
+    "octOutput": 1,
+    "octRawBlock": 1
+   },
+   "19": {
+    "base": 1,
+    "plain": 1,
+    "time": 1,
+    "octOutput": 1,
+    "octRawBlock": 1
+   },
+   "20": {
+    "base": 1,
+    "plain": 1,
+    "time": 1,
+    "octOutput": 1,
+    "octRawBlock": 1
+   },
+   "21": {
+    "base": 1,
+    "plain": 1,
+    "time": 1,
+    "octOutput": 1,
+    "octRawBlock": 1
+   },
+   "22": {
+    "base": 1,
+    "plain": 1,
+    "time": 1,
+    "octOutput": 1,
+    "octRawBlock": 1
+   }
+  },
+  "dFull4ByDelay": {
+   "0": {
+    "base": true,
+    "plain": true,
+    "time": true,
+    "octOutput": true,
+    "octRawBlock": true
+   },
+   "1": {
+    "base": true,
+    "plain": true,
+    "time": true,
+    "octOutput": true,
+    "octRawBlock": true
+   },
+   "2": {
+    "base": true,
+    "plain": true,
+    "time": true,
+    "octOutput": true,
+    "octRawBlock": true
+   },
+   "3": {
+    "base": true,
+    "plain": true,
+    "time": true,
+    "octOutput": true,
+    "octRawBlock": true
+   },
+   "4": {
+    "base": true,
+    "plain": true,
+    "time": true,
+    "octOutput": true,
+    "octRawBlock": true
+   },
+   "5": {
+    "base": true,
+    "plain": true,
+    "time": true,
+    "octOutput": true,
+    "octRawBlock": true
+   },
+   "6": {
+    "base": true,
+    "plain": true,
+    "time": true,
+    "octOutput": true,
+    "octRawBlock": true
+   },
+   "7": {
+    "base": true,
+    "plain": true,
+    "time": true,
+    "octOutput": true,
+    "octRawBlock": true
+   },
+   "8": {
+    "base": true,
+    "plain": true,
+    "time": true,
+    "octOutput": true,
+    "octRawBlock": true
+   },
+   "9": {
+    "base": true,
+    "plain": true,
+    "time": true,
+    "octOutput": true,
+    "octRawBlock": true
+   },
+   "10": {
+    "base": true,
+    "plain": true,
+    "time": true,
+    "octOutput": true,
+    "octRawBlock": true
+   },
+   "11": {
+    "base": true,
+    "plain": true,
+    "time": true,
+    "octOutput": true,
+    "octRawBlock": true
+   },
+   "12": {
+    "base": true,
+    "plain": true,
+    "time": true,
+    "octOutput": true,
+    "octRawBlock": true
+   },
+   "13": {
+    "base": true,
+    "plain": true,
+    "time": true,
+    "octOutput": true,
+    "octRawBlock": true
+   },
+   "14": {
+    "base": true,
+    "plain": true,
+    "time": true,
+    "octOutput": true,
+    "octRawBlock": true
+   },
+   "15": {
+    "base": true,
+    "plain": true,
+    "time": true,
+    "octOutput": true,
+    "octRawBlock": true
+   },
+   "16": {
+    "base": true,
+    "plain": true,
+    "time": true,
+    "octOutput": true,
+    "octRawBlock": true
+   },
+   "17": {
+    "base": true,
+    "plain": true,
+    "time": true,
+    "octOutput": true,
+    "octRawBlock": true
+   },
+   "18": {
+    "base": true,
+    "plain": true,
+    "time": true,
+    "octOutput": true,
+    "octRawBlock": true
+   },
+   "19": {
+    "base": true,
+    "plain": true,
+    "time": true,
+    "octOutput": true,
+    "octRawBlock": true
+   },
+   "20": {
+    "base": true,
+    "plain": true,
+    "time": true,
+    "octOutput": true,
+    "octRawBlock": true
+   },
+   "21": {
+    "base": true,
+    "plain": true,
+    "time": true,
+    "octOutput": true,
+    "octRawBlock": true
+   },
+   "22": {
+    "base": true,
+    "plain": true,
+    "time": true,
+    "octOutput": true,
+    "octRawBlock": true
+   }
+  }
+ }
+}

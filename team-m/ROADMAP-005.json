@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "updated": "2026-10-18",
+  "bricks": [
+    {
+      "id": "HB-01",
+      "title": "Вердикт задумке и слабые места",
+      "desc": "Задумка жизнеспособна при одном писателе; 8 слабых мест с лечением",
+      "owner": "005",
+      "status": "done",
+      "due": null,
+      "trigger": "HARNESS-BOOST-2026-10-18.md"
+    },
+    {
+      "id": "HB-02",
+      "title": "10 паттернов с источниками",
+      "desc": "ownership/claim/lease/CAS/event sourcing/queue+idem/DAG/HITL/Kanban/A2A/OTel/worktrees",
+      "owner": "005",
+      "status": "done",
+      "due": null,
+      "trigger": "HARNESS-BOOST-2026-10-18.md §2"
+    },
+    {
+      "id": "HB-03",
+      "title": "Контракты task/claim/pack/run/event",
+      "desc": "Минимальные JSON-схемы и ключи идемпотентности",
+      "owner": "005",
+      "status": "done",
+      "due": null,
+      "trigger": "HARNESS-BOOST-2026-10-18.md §4"
+    },
+    {
+      "id": "HB-04",
+      "title": "Карточка шага и глобальная карта",
+      "desc": "Поля, источники, поведение при отсутствии данных",
+      "owner": "005",
+      "status": "done",
+      "due": null,
+      "trigger": "HARNESS-BOOST-2026-10-18.md §5"
+    },
+    {
+      "id": "HB-05",
+      "title": "M0: ROADMAP v2 + RUNS + карточка",
+      "desc": "Схема, журнал, read-only карточка/карта в PULSE; без нового сервиса [dedupe 009/003 2026-10-18: дублирует AGT-02…AGT-17 в ROADMAP-001; единственный владелец — 001/Оператор]",
+      "owner": "001",
+      "status": "dropped",
+      "due": null,
+      "trigger": "после синтеза 001"
+    },
+    {
+      "id": "HB-06",
+      "title": "M1: claim/lease + очередь + idem",
+      "desc": "Атомарный claim, operator queue, done/active, verify:claims/ownership [dedupe 009/003 2026-10-18: дублирует AGT-02…AGT-17 в ROADMAP-001; единственный владелец — 001/Оператор]",
+      "owner": "001",
+      "status": "dropped",
+      "due": null,
+      "trigger": "HB-05"
+    },
+    {
+      "id": "HB-07",
+      "title": "M2: одна полоса Оператора + stale-takeover",
+      "desc": "Диспетчер будит по непустой очереди; WIP=1; STALE-48Ч [dedupe 009/003 2026-10-18: дублирует AGT-02…AGT-17 в ROADMAP-001; единственный владелец — 001/Оператор]",
+      "owner": "001",
+      "status": "dropped",
+      "due": null,
+      "trigger": "HB-06"
+    },
+    {
+      "id": "HB-08",
+      "title": "M3: OTel-поля + A2A AgentCard",
+      "desc": "trace/span в журнале, карточка агента; экспортёр позже [dedupe 009/003 2026-10-18: дублирует AGT-02…AGT-17 в ROADMAP-001; единственный владелец — 001/Оператор]",
+      "owner": "001",
+      "status": "dropped",
+      "due": null,
+      "trigger": "HB-07"
+    },
+    {
+      "id": "HB-09",
+      "title": "Решение: пишут ли зонные агенты прод-код",
+      "desc": "Определяет worktrees/пакеты и жёсткость одного писателя",
+      "owner": "Никита",
+      "status": "waiting-owner",
+      "due": null,
+      "trigger": "слово Босса"
+    },
+    {
+      "id": "HB-10",
+      "title": "Поправка канона: параллель зон vs последовательность цепи",
+      "desc": "Параллель между задачами, цепь внутри задачи последовательна",
+      "owner": "CEO_1",
+      "status": "waiting-owner",
+      "due": null,
+      "trigger": "после 001"
+    }
+  ]
+}

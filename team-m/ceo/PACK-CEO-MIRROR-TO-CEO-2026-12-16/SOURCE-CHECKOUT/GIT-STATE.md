@@ -1,0 +1,96 @@
+# GIT-STATE · source pack 2026-12-16 (canonical dirty tree)
+path: /home/nikit/projects/beLive
+branch: pitch-solutions-2026-12-10
+HEAD: e0476d6bd2ea10a3fa47ed276543b593f01b807a
+main: 2206273caf3aea8e10beb864e008b6c29aecf48f
+origin/main: 2206273caf3aea8e10beb864e008b6c29aecf48f
+dirty_count: 459
+
+## key SHAs
+d436405f1eca4960b1eb151769494e49530c61fb257011ae306beb20d83a7a33  src/components/pitchviz/PitchCanvas.tsx
+c892a372f1422430a6f16f2cec8a274c8e7918815585f857ef5fe8daf3e8d443  src/sandbox702/PitchVizBridge.tsx
+c997d79d03d229d3481bc80471a151ff0890493776f358088aa88018ac9023e7  src/sandbox702/pitch/PitchEngineV2Adapter.ts
+19043292f2da9103bf154b435c301fc00beed7b2281d3683902dff9770715322  src/components/pitchviz/__tests__/canvas-split-temporal-safety.test.tsx
+d17df106831ddc7eea0fb33a45109a3e719066d5ad321019ee4d348acffb2834  src/sandbox702/__tests__/pitch-viz-bridge-wiring.test.tsx
+
+## git status short
+ M .gitignore
+ M .opencode/agent/001.md
+ M .opencode/agent/002.md
+ M .opencode/agent/003.md
+ M .opencode/agent/003_2.md
+ M .opencode/agent/004.md
+ M .opencode/agent/005.md
+ M .opencode/agent/006.md
+ M .opencode/agent/007.md
+ M .opencode/agent/008.md
+ M .opencode/agent/009.md
+ M .opencode/agent/CEO_1.md
+ M .opencode/agent/agent-phone-audit.md
+ M .opencode/agent/agent-pitch.md
+ M .opencode/agent/agent-port.md
+ M .opencode/agent/agent-quest.md
+ M .opencode/agent/agent-rehearsal.md
+ M .opencode/agent/agent-show.md
+ M .opencode/agent/agent-split.md
+ M .opencode/agent/agent-studio.md
+ M .opencode/agent/agent-styles.md
+ M .opencode/agent/agent-sync.md
+ M .opencode/agent/agent-visual-fx.md
+ M .opencode/agent/arch-scout.md
+ M .opencode/agent/gateway-scout.md
+ M .opencode/agent/operator.md
+ M .opencode/agent/sync-scout.md
+ D docs/007-SPEC-STATUS.md
+ D docs/AUDIO-BEHAVIOR-SPEC.md
+ D docs/BELIVEBASE-CHARTER.md
+ D docs/BILI-CONTEXT.md
+ D docs/HISTORY-MAP-V2-V3-MIGRATION.md
+ D docs/INDEX.md
+ D docs/MAC-PC-BRIDGE-SPEC.md
+ D docs/MACRO-PACK-DUO-PHASE1.md
+ D docs/PLAN-v3.3-CANONICAL.md
+ D docs/SCOUT-REPORT-gateway-audio-deps.md
+ D docs/SONNET-REPORT-13-DUO-STRATEGY.md
+ D docs/STRATEGY-V3-DUO-FIRST.md
+ D docs/SYNC-PROTOCOL.md
+ D docs/SYSTEM-REPORT-V007.md
+ D docs/TC-094-095-BATCH-REPORT.md
+ M docs/architecture/README.md
+ M docs/architecture/track-loading-pipeline.md
+ D docs/audit/00-INDEX.md
+ D docs/audit/04-REQUEST-ALPHA-REPORT.md
+ D docs/audit/04-SECRETS.md
+ D docs/audit/06-MVSEP-REMEDIATION.md
+ D docs/audit/07-SECRETS-FULL-SWEEP.md
+ D docs/auth-system-freeze.md
+ D docs/auto-lyrics/CONTINUOUS-TESTING-REGISTRY.md
+ D docs/auto-lyrics/MASTER-ARCHITECTURE.md
+ D docs/auto-lyrics/METHODOLOGY.md
+ D docs/auto-lyrics/ONBOARDING-PATH.md
+ D docs/auto-lyrics/OPEN-ITEMS.md
+ D docs/character-ai/RESEARCH-REPORT.md
+ D docs/domain/feed.md
+ D docs/glossary-owner.md
+ D docs/governance/DOMAIN-OWNERSHIP.yaml
+ D docs/governance/GOVERNANCE-FINAL-FREEZE-01.md
+ D docs/governance/GOVERNANCE-VALIDATION-REPORT-01.md
+ D docs/governance/agent-governance-map.md
+ D "docs/guides/Onboarding Route 2.1.md"
+ D docs/modernization/00-ALERT.md
+ D docs/modernization/00-BASE-DIAGNOSIS.md
+ D docs/modernization/00-INDEX.md
+ D docs/modernization/00-ROADMAP.md
+ D docs/modernization/01-ANSWERS-TO-007.md
+ D docs/modernization/01-BASELINE.md
+ D docs/modernization/02-ANSWERS-TO-007.md
+ D docs/modernization/03-CITY-AUDIT-BRIEF.md
+ D docs/modernization/03-bLb-BRIEFING.md
+ D docs/modernization/04-bLb-BRIEFING.md
+ D docs/modernization/05-INITIATIVES-LEDGER.md
+ D docs/modernization/06-GPT-REFS.md
+ D docs/modernization/06-VISUAL-MAP-TO-bLb.md
+ D docs/modernization/07-INITIATIVES-SUMMARY.md
+ D docs/modernization/08-PITCH-COUNTERCHECK.md
+ D docs/modernization/09-BLB17-RETRACTED-SYNCED-CHECK.md
+ D docs/modernization/10-TSC-RECONCILE-296.md

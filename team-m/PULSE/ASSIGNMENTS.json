@@ -1,0 +1,80 @@
+{
+  "v": 1,
+  "updatedAt": "2026-10-23T20:08:33.670Z",
+  "assignments": [
+    {
+      "id": "A-2",
+      "title": "BRO · луп-линия Rehearsal: разведка",
+      "task": "loop-overlap-recon",
+      "stage": "РАЗВЕДКА",
+      "agents": [
+        "MO-loop",
+        "MO-session-SP"
+      ],
+      "bundleId": null,
+      "status": "done",
+      "briefing": "БОЕВАЯ ЗАДАЧА · баг нижней луп-линии в Rehearsal. КОД НЕ ПРАВИТЬ. Только READ-ONLY разведка + карта.\n\nСИМПТОМ (BRO, живой репродукт): нижняя оранжевая линия лупа лежит НА последней строке блока. Плохой кейс — Verse 1 «Points Of Authority», 5 строк, линия на «My life, my pride is broken». Хороший — Chorus 1, 4 строки, линия ниже текста с зазором. Аудио лупа верное — врёт только отрисовка/хит-зона.\n\nШАГ 0 · СКРИНЫ (делает MO-loop первым):\nmkdir -p team-m/BUGS/loop-overlap\ncp \"/mnt/c/Users/nikit/OneDrive/Изображения/Screenshots/chrome_Ar7Kf7KhuV.jpg\" team-m/BUGS/loop-overlap/bad-verse1.jpg\ncp \"/mnt/c/Users/nikit/OneDrive/Изображения/Screenshots/chrome_GDZck4nNz0.jpg\" team-m/BUGS/loop-overlap/good-chorus1.jpg\nПроверить: file, размеры, что это те самые кадры. Дальше ссылаться только на копии.\n\nШАГ 1 · MO-session-SP — карта рендера:\n- src/components/RehearsalLyrics.tsx:897-921 — grid path отрисовки границ; :915 `top: lastLoopSlot.y + lastLoopSlot.height - 2`.\n- src/components/RehearsalLyrics.module.css:311-323 — `.slotContainer > .loopBoundary` absolute, height 4px.\n- src/slot-matrix/compute-slot-matrix.ts:88-107 — slot.y/height; src/slot-matrix/slot-matrix.utils.ts:50-65 — lineHeight = fontSize*1.25*fontScale, y = i*(lineHeight+gap).\n- src/slot-matrix/use-slot-matrix.ts:14-15,85 — GRID_GAP=16; CSS .slotMatrixActive .slotContainer gap 16.\n- src/utils/block-utils.ts:34-40 — 5 строк → 2.0rem, 4 строки → 2.6rem. Это единственное очевидное различие bad/good.\nНужно: таблица bad vs good с реальными computed-числами (fontSize, lineHeight, rect последней строки, rect линии, slot.y/slot.height, fontScale, gridTemplateRows). Не пересказ — числа.\n\nШАГ 2 · MO-loop — карта хит-зоны и loop-семантики:\n- src/components/RehearsalLyrics.tsx:673-709 — handleBoundaryDrag: pointerdown на .loopBoundary, ближайшая строка по centerY.\n- CSS :311-323 — отдельной хит-зоны нет; визуальная линия = хит-зона. Подтвердить, что это один элемент.\n- src/stores/loop.store.ts:215-240 — setBoundaryLines, loopEndLine inclusive.\n- Проверить, не равен ли loopEndLine не последней видимой строке; сравнить slot.lineIndex и data-line-index.\n\nШАГ 3 · ГИПОТЕЗЫ (проверить, не выбирать вслепую):\n1) BUG-fontScale-inline: fontScale входит в lineHeight/height, но не в inline fontSize — docs/architecture/slot-matrix-system-v2.2.md:636, measure-next-block.ts:43-45.\n2) lastLoopSlot.height — высота line-box, а глифы/строка выходят за неё; для 5 строк 2.0rem эффект сильнее.\n3) lastLoopSlot — не та строка (lineIndex mismatch) или loopEndLine указывает на соседнюю.\n4) grid row вырос (wrap), а slot.y посчитан по фиксированной lineHeight.\n\nDELIVERABLE: team-m/BUGS/loop-overlap/RECON.md — file:line, таблица bad/good, 1 главная причина + 1 запасная, минимальный фикс (описание, без кода), что проверить после фикса. Скрины — копии.\n\nЗАПРЕТЫ: не менять src/, не пушить, не трогать аудио-движок, не «чинить» по пути. Если сессия уже в active assignment — СТОП и скажи.\n\nФИНАЛЬНЫЙ ОТЧЁТ начинается строкой «ОТЧЁТ:» — только он доставляется BRO. В отчёте: копии скринов, file:line, числа, причина, следующий шаг.",
+      "createdAt": "2026-10-23T06:15:38.287Z",
+      "updatedAt": "2026-10-23T20:08:33.600Z",
+      "agentState": {
+        "MO-loop": {
+          "session": "ses_f7630452cffean1EwFC5FNWwpt",
+          "source": "contact-title",
+          "idem": "dc60d275c11f0d4965e90d656f09d3e0c04015cc4422d767e0e2187207be476e",
+          "status": "sent"
+        },
+        "MO-session-SP": {
+          "session": "ses_f4ccf5c0affeGmqyEmY3EG9ghM",
+          "source": "contact-title",
+          "idem": "424fbbb674f99f4e30494d2afab71d53a04b680c9666b16cdbbd64043407c2ce",
+          "status": "sent"
+        }
+      }
+    },
+    {
+      "id": "A-1",
+      "title": "OPS · дверь на systemd + гейты харнесса + закрыть хвосты",
+      "task": "ops-door-systemd",
+      "stage": "OPS",
+      "agents": [
+        "007"
+      ],
+      "bundleId": null,
+      "status": "done",
+      "briefing": "OPS · финальная подготовка к боевому прогону. Продукт НЕ трогать, код НЕ править (только гейты).\n\nЦЕЛЬ: дверь должна жить под systemd и крутить СВЕЖИЙ код (в нём автовкладка опенкода при assign).\n\n1) cd /home/nikit/projects/beLive\n2) NODE=$(command -v node) — покажи путь (nvm v24.x). systemd не знает nvm → в юнит пишем АБСОЛЮТНЫЙ путь.\n3) Убей старый setsid-процесс, чтобы освободить порт: pkill -f 'pulse-door.mjs serve' || true; sleep 1; ss -ltnp | grep 4100 (должно быть пусто)\n4) Создай юнит: ~/.config/systemd/user/pulse-door.service\n[Unit]\nDescription=PULSE door (:4100)\nAfter=network.target\n[Service]\nWorkingDirectory=/home/nikit/projects/beLive\nEnvironment=PULSE_DOOR_PORT=4100\nExecStart=<NODE_ABS> /home/nikit/projects/beLive/team-m/tools/pulse-door.mjs serve\nRestart=always\nRestartSec=2\n[Install]\nWantedBy=default.target\n5) systemctl --user daemon-reload && systemctl --user enable --now pulse-door.service\n6) sleep 2; curl -s http://127.0.0.1:4100/health ; sleep 6; curl -s http://127.0.0.1:4100/health ; systemctl --user is-active pulse-door.service\n7) Докажи, что крутится свежий код: grep -c 'openAgentTabOnce' team-m/tools/pulse-door.mjs (должно быть ≥3) + ss -ltnp | grep 4100 (pid процесса).\n8) Гейты харнесса (другой репозиторий): cd /home/nikit/projects/pulse-harness && npm run typecheck && npm run build — оба exit 0. ФЕЙЛ → покажи ошибки дословно, НЕ правь, СТОП.\n9) Закрой висящие назначения (последним — своё): node team-m/tools/pulse-door.mjs unassign --id A-2 ; node team-m/tools/pulse-door.mjs unassign --id A-1\n\nФинальный отчёт начни строкой «ОТЧЁТ:» (health ×2, is-active, NODE-путь, pid на 4100, typecheck/build exit, вывод unassign).",
+      "createdAt": "2026-10-22T06:31:47.681Z",
+      "updatedAt": "2026-10-23T20:08:33.670Z",
+      "agentState": {
+        "007": {
+          "session": "ses_f8e3a9e56ffehIQqasKriWhgxD",
+          "source": "title",
+          "idem": "3f9a40a6821ea71dbf2257edbc53eb84a011c2bf517cb45deaef8d770224a658",
+          "status": "sent",
+          "tabOpened": true
+        }
+      }
+    },
+    {
+      "id": "A-3",
+      "title": "Фикс луп-линии",
+      "task": "loop-overlap-fix",
+      "stage": "ФИКС",
+      "agents": [
+        "MO-session-SP"
+      ],
+      "bundleId": null,
+      "status": "active",
+      "briefing": "БОЕВАЯ ЗАДАЧА · фикс нижней луп-линии Rehearsal. Патч варианта А.\n\nПРИЧИНА (RECON, числа): grid-ряд растёт при переносе (52→104px), слот-модель про перенос не знает → top нижней границы на 1 lineHeight выше. Промах 54px.\n\nЧТО МЕНЯТЬ (1 точка):\n- src/components/RehearsalLyrics.tsx:915 — сейчас top: lastLoopSlot.y + lastLoopSlot.height - 2 (граница в .slotContainer). Перенести границу ВНУТРЬ loop-end строки: .line[data-loop-end] position:relative + абсолютный элемент (или ::after) с bottom: -2px. Позиция следует за фактической высотой строки.\n- RehearsalLyrics.module.css:311-323 — .slotContainer > .loopBoundary absolute height 4px (hit-зона = линия, cursor ns-resize). Граница остаётся 4px, привязывается к строке.\n\nНЕ ТРОГАТЬ: слот-матрицу — compute-slot-matrix.ts:88-107, slot-matrix.utils.ts:50-65, use-slot-matrix.ts:85. Верхнюю границу (top: firstLoopSlot.y − 2) не трогать.\n\nЧЕМ СДАТЬ: tsc (без ошибок) + vitest (проходит) + скрин Verse1 до/после. Финальный отчёт строкой «ОТЧЁТ:».\n\n[GO · BRO approved · nonce 1]",
+      "createdAt": "2026-10-23T17:08:50.773Z",
+      "updatedAt": "2026-10-23T17:12:39.821Z",
+      "agentState": {
+        "MO-session-SP": {
+          "session": "ses_f4ccf5c0affeGmqyEmY3EG9ghM",
+          "source": "contact-title",
+          "idem": "2191a349745db9e2cdb4308814e0cba11dc20318b437306df3a7fd2155e12700",
+          "status": "sent"
+        }
+      }
+    }
+  ]
+}

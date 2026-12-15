@@ -1,0 +1,17 @@
+{
+  "v": 2,
+  "idem": "2912c4b0870ab14bf637196219d9268bcc550a905a451601369568b85453a022",
+  "kind": "dispatch",
+  "agent": "007",
+  "task": "first-flight-reset",
+  "session": "ses_f8e3a9e56ffehIQqasKriWhgxD",
+  "text": "ПЕРВЫЙ ПОЛЁТ · ПОЛНЫЙ СБРОС PULSE. Сохрани архив, затем очисти рабочее состояние. НИЧЕГО в продукте/src не менять, не коммитить, не деплоить. CEO-сессию и BUNDLES не трогать.\n\nВыполни по шагам, с проверкой после каждого:\n\n1) cd /home/nikit/projects/beLive\n2) mkdir -p team-m/PULSE/archive-2026-10-20\n3) cp team-m/ROADMAP-CEO.json team-m/ROADMAP-CEO.archive-2026-10-20.json\n4) cp team-m/PULSE/ASSIGNMENTS.json team-m/PULSE/archive-2026-10-20/ASSIGNMENTS.json\n5) Останови ТОЛЬКО дверь на :4098: `fuser -k 4098/tcp` (или `lsof -ti tcp:4098 | xargs -r kill`). Не убивай OpenCode :4097 и не убивай свою сессию.\n6) Перенеси runtime-состояние в архив:\n   - team-m/PULSE/inbox → archive-2026-10-20/inbox\n   - team-m/PULSE/journal.jsonl → archive-2026-10-20/journal.jsonl (если есть)\n   - team-m/PULSE/journal.lock → archive-2026-10-20/journal.lock (если есть)\n   - team-m/PULSE/.tmp → archive-2026-10-20/tmp (если есть)\n   Затем создай пустые team-m/PULSE/inbox и team-m/PULSE/.tmp.\n7) Запиши чистое состояние:\n   ROADMAP-CEO.json = {\"id\":\"roadmap-ceo\",\"rev\":0,\"status\":\"waiting\",\"updatedAt\":\"<now ISO>\",\"phases\":[],\"progress\":0}\n   PULSE/ASSIGNMENTS.json = {\"v\":1,\"updatedAt\":\"<now ISO>\",\"assignments\":[]}\n8) Подними дверь: `nohup node team-m/tools/pulse-door.mjs serve > /tmp/pulse-door.log 2>&1 &`\n9) Проверь: `curl -s http://127.0.0.1:4098/health` → queue:0, inflight:0; `node team-m/tools/pulse-door.mjs status` → total:0; `ROADMAP-CEO.json` phases.length=0.\n10) Ответь коротко: health JSON, pid, archive path, размеры archive/inbox (кол-во файлов), phases.length, assignments total. Если что-то не получилось — СТОП и точная ошибка, не форсируй.\n\nЭто операционный reset, не продуктовая задача.",
+  "createdAt": "2026-10-20T11:15:38.544Z",
+  "updatedAt": "2026-10-20T11:15:38.582Z",
+  "status": "sent",
+  "attempts": 1,
+  "sentAt": "2026-10-20T11:15:38.582Z",
+  "deliveredAt": null,
+  "lastError": null,
+  "sessionAgent": "007"
+}

@@ -1,0 +1,6 @@
+HELD-OUT MUTANT POOL COMMITMENT (006, 2026-12-15)
+N=8
+rule: CEO names position k in [1..8]; 006 runs mutant H_k on runner excerpt path; reveals description+result after execution.
+sha256(canonical JSON pool) = ef56c77e6df774fe42cce5971006cb1d0a67586538d61a1029f228653268d334
+canonical bytes = JSON.stringify(array) UTF-8 compact (separators ',' ':')
+pool contents CLOSED until reveal.

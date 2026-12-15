@@ -1,0 +1,21 @@
+=== CI на 02-DATA/v2r1 (glob-ревью, из папки пакета)
+── verify-902.py
+  widths: {'rail': 930, 'fullscreen': 1900}
+  octUnreadable: 0.5
+  px_per_s: {'median_phrase_930': 360.0, 'max_phrase_930': 56.0, 'track_1900': 9.1}
+── invariant-audit-902.py
+  нарушений: 0 · мутационный поймал: 0
+── invariant-audit-902-r2.py
+  нарушений: 1 · мутационный поймал: 2
+РЕЗУЛЬТАТ: чисто (единственное известное отклонение: I4b 3/498 — граница, записана в KNOWN-DEVIATIONS.md)
+
+=== CI на 02-DATA/canon-v1r13 (вкл. gateoff-пару — glob берёт bth-pitchviz-v1)
+── verify-902.py
+  widths: {'rail': 930, 'fullscreen': 1900}
+  octUnreadable: 0.5
+  px_per_s: {'median_phrase_930': 360.0, 'max_phrase_930': 56.0, 'track_1900': 9.1}
+── invariant-audit-902.py
+  нарушений: 1 · мутационный поймал: 2
+── invariant-audit-902-r2.py
+  нарушений: 1 · мутационный поймал: 2
+РЕЗУЛЬТАТ: чисто (единственное известное отклонение: I4b 3/498 — граница, записана в KNOWN-DEVIATIONS.md)

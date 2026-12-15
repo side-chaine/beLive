@@ -262,6 +262,34 @@ export function PitchVizBridge(): null {
       generation,
     });
 
+    /** OWNER 2026-12-15: якорь клока едет за каждым тиком транспорта (без смены generation).
+     *  Раньше якорь ставился один раз на старте бриджа — до старта воспроизведения — и
+     *  голос уезжал в будущее на весь этот разрыв (не виден, пока seek не переякорит). */
+    const anchorClock = (t: number): void => {
+      liveMap.ctxAnchor = getAudioCtx()?.currentTime ?? liveMap.ctxAnchor;
+      liveMap.transportAnchor = t;
+      liveMap.generation = generation;
+    };
+
+    /** Глушим/будим движки на паузе транспорта: иначе кадры паузы штампуются в будущее
+     *  и ломают монотонность (F-06). Моки в тестах могут не иметь pause/resume. */
+    const engineCall = (eng: PitchEngineLike | null, method: 'pause' | 'resume'): void => {
+      const e = eng as unknown as Record<string, unknown> | null;
+      const fn = e ? e[method] : null;
+      if (typeof fn === 'function') { (fn as () => void).call(eng); }
+    };
+
+    const rateOf = (v: number | undefined): number =>
+      Number.isFinite(v) && (v as number) > 0 ? (v as number) : 1;
+
+    /** Правда о воспроизведении — у транспорта, а не у store.isPlaying (в autoplay он бывает false).
+     *  Без транспорта (unit-тесты) — fallback на store. */
+    const isTransportPlaying = (): boolean => {
+      const w = window as unknown as { __belive?: { transport?: { state?: string } } };
+      const st = w.__belive?.transport?.state;
+      return typeof st === 'string' ? st === 'playing' : useAudioStore.getState().isPlaying;
+    };
+
     const publish = (force = false): void => {
       if (stopped) {return;}
       if (!force && !refBuf.length && !voiceBuf.length) {return;}
@@ -342,7 +370,15 @@ export function PitchVizBridge(): null {
       }, liveMap, src);
       if (!f) {return;}
       // K3: поколение едет в каждом кадре; T1.3: экземпляр источника — только для voice.
-      pushWindowed(buf, src === 'blind' ? { ...f, generation, sourceInstance: voiceSourceInstance } : { ...f, generation });
+      const frame: VoiceBufFrame = src === 'blind'
+        ? { ...f, generation, sourceInstance: voiceSourceInstance }
+        : { ...f, generation };
+      // Контракт публикации требует строгой монотонности tContent (validatePublish/isMonotonic).
+      // Смена якоря между тиками может дать кадр «назад»; одна такая пара валила publish
+      // навсегда до seek. Кадр назад в пределах той же генерации отбрасываем.
+      const last = buf[buf.length - 1];
+      if (last && last.generation === frame.generation && frame.tContent <= last.tContent) {return;}
+      pushWindowed(buf, frame);
     };
 
     /** Ждём аудио-контекст: без него движок падал и бридж сдавался. */
@@ -380,6 +416,7 @@ export function PitchVizBridge(): null {
         void vocalEngine.retarget(tap).then(() => {
           if (stopped) {return;}
           setState(micEngine ? 'both' : 'waiting-tap', 'эталон перецепен на новый тап стема');
+          if (!isTransportPlaying()) {engineCall(vocalEngine, 'pause');}
         }).catch((e: unknown) => {
           setState('error', 'эталон не перецепился: ' + String(e).slice(0, 120));
         });
@@ -392,6 +429,7 @@ export function PitchVizBridge(): null {
       void eng.initFromNode(tap).then(() => {
         if (stopped) {eng.destroy(); return;}
         setState(micEngine ? 'both' : 'waiting-tap', 'эталон подключён (живой тап стема)');
+        if (!isTransportPlaying()) {engineCall(eng, 'pause');}
       }).catch((e: unknown) => {
         setState('error', 'эталон не стартовал: ' + String(e).slice(0, 120));
       });
@@ -426,6 +464,7 @@ export function PitchVizBridge(): null {
         liveMap.latencySec = aligned.machineAlignmentSec ?? 0;
         liveMap.measured = aligned.inputLatencyKnown ?? false;
         setState('mic-only', 'микрофон подключён · эталона ещё нет');
+        if (!isTransportPlaying()) {engineCall(mic, 'pause');}
         logS2('mic-init');
         for (const ms of S2_TIMES_MS) {
           s2Timers.push(window.setTimeout(() => logS2(ms >= 60_000 ? 't+60s' : `t+${ms / 1000}s`), ms));
@@ -458,21 +497,131 @@ export function PitchVizBridge(): null {
       // S4 (Соннет): seek/pause/rate — переякорь, а не амнезия.
     };
 
-    const unsubStore = useAudioStore.subscribe((s, prev) => {
-      if (s.currentTime !== prev.currentTime && Math.abs(s.currentTime - prev.currentTime) > 0.35) {
-        logS2('seek');
-        reanchor(s.currentTime);
+    // Последнее наблюдение тика стора: по нему отличаем настоящий seek от ступора
+    // главного потока (rAF-тик редеет, но транспорт и ctx идут 1:1) и держим якорь свежим.
+    let lastClock: { t: number; ctx: number } | null = null;
+    {
+      const ac0 = getAudioCtx();
+      if (ac0) {lastClock = { t: useAudioStore.getState().currentTime, ctx: ac0.currentTime };}
+    }
+
+    // Настоящий seek ловим событием транспорта ('seek' из TransportV3.seek).
+    // Вывод seek по расхождению тиков стор↔ctx давал ложные срабатывания и рвал generation.
+    type SeekTarget = EventTarget & { currentTime?: number };
+    const getSeekTarget = (): SeekTarget | null => {
+      const w = window as unknown as { __belive?: { transport?: SeekTarget } };
+      const tr = w.__belive?.transport;
+      return tr && typeof tr.addEventListener === 'function' ? tr : null;
+    };
+    let seekTarget: SeekTarget | null = null;
+    const onTransportSeek = (e: Event): void => {
+      const d = (e as CustomEvent<{ time?: number }>).detail;
+      const t = typeof d?.time === 'number' ? d.time : useAudioStore.getState().currentTime;
+      console.info(`[pviz] seek[transport] t=${t.toFixed(2)}`);
+      logS2('seek');
+      reanchor(t);
+      const acSeek = getAudioCtx();
+      if (acSeek) {lastClock = { t: useAudioStore.getState().currentTime, ctx: acSeek.currentTime };}
+    };
+    const onTransportState = (e: Event): void => {
+      const detail = (e as CustomEvent<{ state?: string }>).detail;
+      const playing = detail?.state === 'playing';
+      if (playing) {
+        anchorClock(useAudioStore.getState().currentTime);
+        engineCall(micEngine, 'resume');
+        engineCall(vocalEngine, 'resume');
+      } else {
+        engineCall(micEngine, 'pause');
+        engineCall(vocalEngine, 'pause');
       }
+    };
+    const attachTransport = (): SeekTarget | null => {
+      const tr = getSeekTarget();
+      if (tr !== seekTarget) {
+        seekTarget?.removeEventListener('seek', onTransportSeek);
+        seekTarget?.removeEventListener('statechange', onTransportState);
+        tr?.addEventListener('seek', onTransportSeek);
+        tr?.addEventListener('statechange', onTransportState);
+        seekTarget = tr;
+      }
+      return seekTarget;
+    };
+    attachTransport();
+
+    (wRaw.__pvizBridgeRaw as Record<string, unknown>).clock = () => ({
+      mode: seekTarget ? 'transport' : 'fallback',
+      playing: useAudioStore.getState().isPlaying,
+      ct: useAudioStore.getState().currentTime,
+      ctxNow: getAudioCtx()?.currentTime ?? null,
+      ctxAnchor: liveMap.ctxAnchor,
+      transportAnchor: liveMap.transportAnchor,
+      latencySec: liveMap.latencySec,
+      generation,
+    });
+    (wRaw.__pvizBridgeRaw as Record<string, unknown>).inv = () => {
+      const scan = (b: readonly RefFrame[]) => {
+        for (let i = 1; i < b.length; i++) {
+          if (!(b[i].tContent > b[i - 1].tContent)) {
+            return {
+              i, dMs: b[i].tContent - b[i - 1].tContent,
+              prev: b[i - 1].tContent, cur: b[i].tContent,
+              prevGen: b[i - 1].generation ?? null, curGen: b[i].generation ?? null,
+            };
+          }
+        }
+        return null;
+      };
+      return { ref: scan(refBuf), voice: scan(voiceBuf), refN: refBuf.length, voiceN: voiceBuf.length };
+    };
+
+    const unsubStore = useAudioStore.subscribe((s, prev) => {
+      const ac = getAudioCtx();
+      const ctxNow = ac ? ac.currentTime : null;
+      const rate = rateOf(s.playbackRate);
+      const realTransport = attachTransport();
+
+      // Пауза/возобновление: БЕЗ смены generation — история голоса остаётся на полотне.
+      // Движки глушим/будим, чтобы кадры паузы не уезжали в будущее (F-06).
+      // logS2('pause'|'resume') уже пишется слушателем playback-state-changed — не дублируем.
+      if (s.isPlaying !== prev.isPlaying && state !== 'error') {
+        if (s.isPlaying) {
+          anchorClock(s.currentTime);
+          engineCall(micEngine, 'resume');
+          engineCall(vocalEngine, 'resume');
+        } else {
+          engineCall(micEngine, 'pause');
+          engineCall(vocalEngine, 'pause');
+        }
+        if (ctxNow !== null) {lastClock = { t: s.currentTime, ctx: ctxNow };}
+        setState(s.isPlaying ? (micEngine ? 'both' : 'mic-only') : 'paused',
+          s.isPlaying ? 'воспроизведение продолжено' : 'пауза');
+        return;
+      }
+
       if (s.playbackRate !== prev.playbackRate) {
         logS2('seek');
         reanchor(s.currentTime);
+        if (ctxNow !== null) {lastClock = { t: s.currentTime, ctx: ctxNow };}
+        return;
       }
-      // 51 CORRECTIONS №2: пауза/возобновление тоже меняют якорь, иначе tContent уезжает на длину паузы.
-      // logS2('pause'|'resume') уже пишется слушателем playback-state-changed — не дублируем.
-      if (s.isPlaying !== prev.isPlaying && state !== 'error') {
-        reanchor(s.currentTime);
-        setState(s.isPlaying ? (micEngine ? 'both' : 'mic-only') : 'paused',
-          s.isPlaying ? 'воспроизведение продолжено' : 'пауза');
+
+      if (s.currentTime !== prev.currentTime) {
+        if (realTransport) {
+          // Реальный seek приходит событием транспорта (onTransportSeek); тик — только свежий якорь.
+          anchorClock(s.currentTime);
+        } else {
+          const dt = lastClock ? s.currentTime - lastClock.t : s.currentTime - prev.currentTime;
+          const dctx = lastClock && ctxNow !== null ? ctxNow - lastClock.ctx : 0;
+          const expected = prev.isPlaying ? dctx * rate : 0;
+          if (Math.abs(dt - expected) > 0.25) {
+            console.info(`[pviz] seek[mismatch] ct=${s.currentTime.toFixed(2)} dt=${dt.toFixed(3)} dctx=${dctx.toFixed(3)} playing=${String(prev.isPlaying)} rate=${rate}`);
+            logS2('seek');
+            reanchor(s.currentTime);
+          } else {
+            anchorClock(s.currentTime);
+          }
+        }
+        if (ctxNow !== null) {lastClock = { t: s.currentTime, ctx: ctxNow };}
       }
     });
 
@@ -483,6 +632,8 @@ export function PitchVizBridge(): null {
       delete (window as unknown as Record<string, unknown>).__s702S2Log;
       delete wRaw.__pvizBridgeRaw;
       unsubStore();
+      seekTarget?.removeEventListener('seek', onTransportSeek);
+      seekTarget?.removeEventListener('statechange', onTransportState);
       for (const u of unsubs) {try {u();} catch { /* noop */ }}
       voiceSourceInstance += 1;   // инвалидируем поздние callback'и уничтожаемого mic-движка
       micEngine?.destroy();

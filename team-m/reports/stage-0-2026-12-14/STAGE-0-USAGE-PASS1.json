@@ -1,0 +1,81 @@
+{
+ "session": "ses_d8c5ba4c9ffeHHRQ8ZcQg5Vg2J",
+ "pass": "PASS 1 · 001",
+ "model": {
+  "id": "qwen4-max",
+  "providerID": "opencode-go",
+  "variant": "default"
+ },
+ "cost": 0,
+ "tokens": {
+  "input": 69,
+  "output": 10955,
+  "reasoning": 0,
+  "cache": {
+   "read": 328622,
+   "write": 58021
+  }
+ },
+ "messages": [
+  {
+   "role": null,
+   "tokens": null,
+   "cost": null
+  },
+  {
+   "role": null,
+   "tokens": null,
+   "cost": null
+  },
+  {
+   "role": null,
+   "tokens": null,
+   "cost": null
+  },
+  {
+   "role": null,
+   "tokens": null,
+   "cost": null
+  },
+  {
+   "role": null,
+   "tokens": null,
+   "cost": null
+  },
+  {
+   "role": null,
+   "tokens": null,
+   "cost": null
+  },
+  {
+   "role": null,
+   "tokens": null,
+   "cost": null
+  },
+  {
+   "role": null,
+   "tokens": null,
+   "cost": null
+  },
+  {
+   "role": null,
+   "tokens": null,
+   "cost": null
+  },
+  {
+   "role": null,
+   "tokens": null,
+   "cost": null
+  },
+  {
+   "role": null,
+   "tokens": null,
+   "cost": null
+  },
+  {
+   "role": null,
+   "tokens": null,
+   "cost": null
+  }
+ ]
+}

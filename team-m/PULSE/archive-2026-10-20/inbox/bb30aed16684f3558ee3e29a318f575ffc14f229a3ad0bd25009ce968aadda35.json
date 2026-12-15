@@ -1,0 +1,17 @@
+{
+  "v": 2,
+  "idem": "bb30aed16684f3558ee3e29a318f575ffc14f229a3ad0bd25009ce968aadda35",
+  "kind": "chat",
+  "agent": "003_Dock",
+  "task": "mirror-ui-check",
+  "session": "ses_fad20d300ffekmPjBboevSxExD",
+  "text": "[mirror-ui-check] door → PULSE: реплика должна появиться в ленте",
+  "createdAt": "2026-10-19T12:11:35.126Z",
+  "updatedAt": "2026-10-19T15:10:21.085Z",
+  "status": "running",
+  "attempts": 1,
+  "sentAt": "2026-10-19T12:11:35.160Z",
+  "deliveredAt": null,
+  "lastError": null,
+  "sessionAgent": "007"
+}

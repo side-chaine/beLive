@@ -1,0 +1,217 @@
+{
+  "v": 1,
+  "updatedAt": "2026-10-20T11:15:38.591Z",
+  "assignments": [
+    {
+      "id": "A-1",
+      "title": "PULSE 2.0 · M2.5 светофор",
+      "task": "M2.5-светофор",
+      "stage": "БРИФИНГ",
+      "agents": [
+        "MO-dock",
+        "MO-loop"
+      ],
+      "bundleId": null,
+      "status": "done",
+      "briefing": "Проверь свой узел и подтверди готовность к брифингу. [door retry 2]",
+      "createdAt": "2026-10-19T09:55:28.345Z",
+      "updatedAt": "2026-10-19T13:30:39.084Z",
+      "agentState": {
+        "MO-dock": {
+          "session": "ses_f77ecd0fdffenpUr6Ub0Fk4L6i",
+          "source": "contact-title",
+          "idem": "dd8dcb086fdaf7f991d8db21a5d0940b216d21b3812c7841b567c700b3a548d3",
+          "status": "sent"
+        },
+        "MO-loop": {
+          "session": "ses_f7630452cffean1EwFC5FNWwpt",
+          "source": "contact-title",
+          "idem": "8e9e1a15beba538ad0df580c36ee4916b7f3190e925941c0c3746445d820d26d",
+          "status": "sent"
+        }
+      }
+    },
+    {
+      "id": "A-2",
+      "title": "B08 · исследование месяца",
+      "task": "B08-research",
+      "stage": "ИССЛЕДОВАНИЕ",
+      "agents": [
+        "MO-track-loader",
+        "MO-upload",
+        "MO-stem"
+      ],
+      "bundleId": null,
+      "status": "done",
+      "briefing": "Проверьте свой узел по отчёту CEO: B08 D1–D4, грязные файлы, живой баг upload×stem. Дайте evidence: file:line, SHA, тест.",
+      "createdAt": "2026-10-19T14:09:55.557Z",
+      "updatedAt": "2026-10-19T15:10:02.126Z",
+      "agentState": {
+        "MO-track-loader": {
+          "session": "ses_eab557178ffexGD0YobHebz0l3",
+          "source": "created",
+          "idem": "9feec2722d6c38fd436c2abbe753ccf9b7468c471e9b2efaa1ca429de9294c8d",
+          "status": "sent"
+        },
+        "MO-upload": {
+          "session": "ses_eab55d453ffeJkHmtmSH0XG9J2",
+          "source": "title",
+          "idem": "7cfe0510cbb48b4e4b165d30a80d9717c40232cd3a7eaf4dccc7ef2ed3532072",
+          "status": "sent"
+        },
+        "MO-stem": {
+          "session": "ses_f75cbc36fffewfvi8A1cJLK1GK",
+          "source": "contact-title",
+          "idem": "3076acadf2ae527cbc2055f13b2f8128b86ac312cfaf38607b6c61817f9b9dda",
+          "status": "sent"
+        }
+      }
+    },
+    {
+      "id": "A-3",
+      "title": "B08 · боевая фиксация (Ф0)",
+      "task": "f0-b08-battle",
+      "stage": "БРИФИНГ",
+      "agents": [
+        "MO-sync-word",
+        "MO-upload",
+        "MO-stem"
+      ],
+      "bundleId": null,
+      "status": "active",
+      "briefing": "A-3 · f0-b08-battle · Ф0 — зафиксировать B08 и дать честный срез. Режим: только чтение и замеры. НЕ править src, НЕ коммитить, НЕ трогать сайт/прод. Работать только в своей зоне ниже.\n\nЖЁСТКОЕ ТРЕБОВАНИЕ К EVIDENCE (без него отчёт не принимается):\n1) каждый вывод = file:line;\n2) blob-SHA каждого файла: `git hash-object <path>`;\n3) SHA дерева/коммита: `git rev-parse HEAD` + `git log -1 --format='%h %ad %s' --date=short -- <path>`;\n4) тест = точная команда + точный результат (`N/N, файлов K, exit 0/1`);\n5) если не доказано — писать «НЕ ПРОВЕРЕНО: <причина>».\nОбщие слова («всё зелёное», «работает», «примерно») = провал.\n\nКОНТЕКСТ (проверить, не доверять): HEAD 8fec57a (docs); последний кодовый коммит 67e5e92 (05.10); B08 D1–D4 + P0 + A+B только в рабочем дереве; срез 164 dirty (в SHARED-REGISTRY 19.10 — 165: 40 M + 14 D + 111 ??), Δ1 сверить; канон гейтов tsc=181, vitest=886/74; у D4 нет нового теста; живой баг upload×stem: upload.service.ts:1161 пишет {stemId,label}, stemTypes.ts:258-259 ждёт position, stem.store.ts:317 читает o.position.\n\nРОЛИ:\n• MO-sync-word — карта D1–D4 по файлам и хункам. Доказать/опровергнуть неделимость бандла 10 файлов: blockEditor.service.ts = A+B+D2; paragraph-blocks.ts = D2+D3; UploadPanel.tsx = D1+D3+D4; upload.service.ts = A+B+D3+D4. Показать `git diff --stat`, file:line каждого дельта-хунка, blob-SHA каждого файла, `git log -1 -- <path>` (доказать, что НЕ закоммичено). Найти тесты, покрывающие D1–D4; отдельно доказать отсутствие теста D4 (`rg` по useWaveformData / catalog-close / 6000 / poll). Прогнать релевантный набор (sync/word-sync/event-bus) и полный `npx vitest run`; дать точные N/N и число файлов. Наследуй SYNC-DISSECTION-B08, но проверь grep'ом.\n• MO-upload — D1/D3/D4 в upload.service.ts и UploadPanel.tsx: точные строки openPostUploadFlow / openSync / dispatch catalog-close; blob-SHA; git-статус M/??; отделить от P0 и A+B. Замерить полную цепь бага upload×stem по трём якорям: orderMap.get()=undefined для всех? какие тесты это ловят/не ловят (точный прогон). Подтвердить, что upload.service.ts:1161 входит в B08-бандл (D3/D4) и что фикс не сделан. Дать список файлов, которые нельзя коммитить вместе, и почему.\n• MO-stem — сторона стема: stemTypes.ts:258-259, stem.store.ts:317, где строится orderMap и почему position=undefined; read-only repro/трассировка без правок. Прогнать `npx vitest run src/stem` (или точные пути) + тест, который должен ловить порядок; N/N. Blob-SHA stemTypes/stem.store. Проверить, не задели ли D3/D4 stem-словарь. Если repro нельзя — «НЕ ПРОВЕРЕНО» + что нужно.\n\nФОРМАТ ОТВЕТА (строго):\n1) таблица: файл | git-статус | blob SHA | якоря file:line | что доказывает;\n2) SHA HEAD + последний коммит по каждому файлу;\n3) тесты: команда → N/N, файлов, exit;\n4) вердикт по своему участку: ГОТОВО К КОММИТУ / НЕ ГОТОВО: <причина> / НЕ ПРОВЕРЕНО;\n5) риски и блокеры — по одной строке каждый.\nАртефакт — в `team-m/zones/<твой-id>/drafts/`, ответ — в сессию. После отчёта СТОП: код не менять, коммит не делать.",
+      "createdAt": "2026-10-19T15:14:58.185Z",
+      "updatedAt": "2026-10-19T15:14:58.488Z",
+      "agentState": {
+        "MO-sync-word": {
+          "session": "ses_f6aee1f13ffeReeiXjYWDjCgje",
+          "source": "contact-title",
+          "idem": "9c52860f8613fc3ece92db9efb6606795ac8beec0faed5fe4907cfa061a7352c",
+          "status": "sent"
+        },
+        "MO-upload": {
+          "session": "ses_eab55d453ffeJkHmtmSH0XG9J2",
+          "source": "title",
+          "idem": "c8d11440777a87ba6d6f31dfa5ac525af48fdfc1adb5ab247fdac2d27bccee37",
+          "status": "sent"
+        },
+        "MO-stem": {
+          "session": "ses_eab49d9cbffeeRY1hDB4AzxX4M",
+          "source": "title",
+          "idem": "69214a2ac7ce43d3141f187577ee83aaba9a22746e4763354777d5d5f784d408",
+          "status": "sent"
+        }
+      }
+    },
+    {
+      "id": "A-4",
+      "title": "B08 · маркеры: статус P0",
+      "task": "b08-markers-status",
+      "stage": "БРИФИНГ",
+      "agents": [
+        "Sync"
+      ],
+      "bundleId": null,
+      "status": "active",
+      "briefing": "A-4 · b08-markers-status · READ-ONLY. Синк, нужен точный статус маркеров 1/2 после P0-фикса. НЕ править код, НЕ коммитить, НЕ деплоить.\n\nОтвет строго с evidence:\n1) P0-файлы: `src/foundation/event-bus/wrappers/markers-events.ts` и `src/foundation/event-bus/__tests__/markers-events.realtime.test.ts` — git-статус (M/??), blob-SHA (`git hash-object`), последний коммит по каждому (`git log -1 --format='%h %ad %s' --date=short -- <path>`).\n2) Живой мост: `rg \"mm.subscribe\\(\" src` — точное число и file:line; `MM_EVENTS`/`bindRealtime` — file:line рабочего дерева.\n3) Тесты: точная команда и результат `N/N, файлов K, exit 0/1`; отдельно P0-targeted и полный `npx vitest run`. Подтвердить, что 10 новых кейсов реально исполняются.\n4) Состояние: P0 в дереве / закоммичен / задеплоен на прод? По каждому — да/нет + пруф. Если live-смоук клавиш 1/2 не проводился — так и написать «НЕ ПРОВЕРЕНО».\n5) Что осталось до закрытия инцидента: коммит P0 отдельным пакетом? деплой? живой тест? условия 009 — какие выполнены, какие нет.\n6) Риски/блокеры — по одной строке, с file:line.\n\nБез общих слов. Недоказанное = «НЕ ПРОВЕРЕНО: причина».",
+      "createdAt": "2026-10-19T16:37:00.831Z",
+      "updatedAt": "2026-10-19T16:37:00.931Z",
+      "agentState": {
+        "Sync": {
+          "session": "ses_f8a0629d8ffew4puyEKPdgflcO",
+          "source": "title",
+          "idem": "c408de8807fbb9e609fab4c361ad9ba494edf620ff9bdc858d6c4b098df4175d",
+          "status": "sent"
+        }
+      }
+    },
+    {
+      "id": "A-5",
+      "title": "MO-release · первый аудит контура",
+      "task": "release-audit-01",
+      "stage": "БРИФИНГ",
+      "agents": [
+        "MO-release"
+      ],
+      "bundleId": null,
+      "status": "active",
+      "briefing": "A-5 · release-audit-01 · Ты — MO-release, новый агент релизного контура beLive. Владелец: фиксация рабочего дерева, коммит-пакеты, CI-гейты, деплой и живой смоук. Первый прогон — READ-ONLY аудит. НЕ править код, НЕ коммитить, НЕ деплоить, НЕ трогать сайт.\n\nПричина создания: месяц работы лежит только на диске; последний кодовый коммит 67e5e92 (05.10); 164 грязных файла; CI-гейты неполные. Твоя задача — дать CEO точную картину и один безопасный план фиксации.\n\nАУДИТ 1 — ДЕРЕВО:\n• `git rev-parse HEAD`, `git log -5 --format='%h %ad %s' --date=short`.\n• `git status --porcelain` → точные counts: M / D / ??, отдельно код vs docs. Сверить 164 (живой срез) vs 165 (SHARED-REGISTRY 19.10): найти Δ1 или честно «НЕ ПРОВЕРЕНО».\n• Список 15 кодовых файлов: path | git-статус | blob-SHA (`git hash-object`) | последний коммит (`git log -1 --format='%h %ad %s' --date=short -- <path>`) | пакет (B08-бандл / P0 / D3-clean / D4-hook / вне бандла).\n• Проверить неделимость бандла 10 файлов по хункам и что P0 (2), D3-clean (2), D4-hook (1) отделимы. Ссылайся на `git diff -U0` и file:line.\n\nАУДИТ 2 — ГЕЙТЫ И CI:\n• `npx tsc --noEmit` → число ошибок, exit. `npx vitest run` → N/N, файлов, exit.\n• Чем покрыты B08 D1–D4: точные тест-файлы; подтвердить 0 тестов у D1 и D4.\n• `verify:ci` / package.json scripts / CI workflow: какие гейты реально запускаются, какие декларативны. `check-secrets` есть, но не подключён — пруф file:line.\n• Отдельно: живой смоук B08 и маркеров 1/2 — проводился или «НЕ ПРОВЕРЕНО».\n\nАУДИТ 3 — РИСКИ И ПЛАН:\n• Риски: потеря дерева, незакоммиченный P0, D1/D4 без тестов, upload×stem (upload.service.ts:1161 vs stemTypes.ts:257-259 vs stem.store.ts:317), BOT_TOKEN в истории, CF-junction.\n• Предложи ОДИН безопасный порядок коммитов: пакет → файлы → точная команда гейта → что доказывает. Без выполнения.\n• Вердикт: что можно коммитить сейчас, что нельзя и почему.\n\nТРЕБОВАНИЕ К EVIDENCE: каждый вывод = file:line + SHA + точная команда и результат (N/N, exit). Общие слова запрещены. Недоказанное = «НЕ ПРОВЕРЕНО: причина».\nАртефакт: `team-m/zones/mo-release/drafts/RELEASE-AUDIT-2026-10-19.md`. Ответ — в сессию, коротко: counts, HEAD, гейты, 3 главных риска, план. После отчёта СТОП: ничего не менять.",
+      "createdAt": "2026-10-19T17:20:18.602Z",
+      "updatedAt": "2026-10-19T17:20:18.703Z",
+      "agentState": {
+        "MO-release": {
+          "session": "ses_eaad2551affeysapEF6zchXk0Z",
+          "source": "created",
+          "idem": "cb278569138c93d623a4acdfc4bf409809068d9acb885fe08cd2515d3eb26bda",
+          "status": "sent"
+        }
+      }
+    },
+    {
+      "id": "A-6",
+      "title": "MO-release · доложи вывод",
+      "task": "release-audit-01-report",
+      "stage": "ДОКЛАД",
+      "agents": [
+        "MO-release"
+      ],
+      "bundleId": null,
+      "status": "done",
+      "briefing": "A-6 · Пни по A-5. Ты уже провёл аудит — пришли CEO финальный вывод обратно в сессию, коротко и с evidence.\n\nНужно ровно это:\n1) HEAD SHA + последний кодовый коммит (дата).\n2) Точные dirty counts: M / D / ??; сошлось ли 164 vs 165 — если Δ1 найден, назови файл.\n3) Гейты: tsc (число, exit), vitest (N/N, файлов, exit); покрытие D1 и D4 (0 тестов?).\n4) Три главных риска — file:line.\n5) План фиксации по пакетам: пакет → файлы → гейт. Что можно коммитить сейчас, что нельзя.\n6) Путь артефакта. Если `team-m/zones/mo-release/drafts/RELEASE-AUDIT-2026-10-19.md` не записан — запиши его сейчас.\n\nНичего в коде не меняй, не коммить, не деплой. Ответ — в эту сессию. Если чего-то не доказал — «НЕ ПРОВЕРЕНО: причина».",
+      "createdAt": "2026-10-19T17:32:29.858Z",
+      "updatedAt": "2026-10-19T17:57:30.410Z",
+      "agentState": {
+        "MO-release": {
+          "session": "ses_eaad2551affeysapEF6zchXk0Z",
+          "source": "title",
+          "idem": "10d31799e6e5e450db915397e3815769196d31df9018c64491efa92f083935d1",
+          "status": "sent"
+        }
+      }
+    },
+    {
+      "id": "A-8",
+      "title": "CEO · приём новой задачи BRO",
+      "task": "ceo-intake",
+      "stage": "ПРИЁМ",
+      "agents": [
+        "CEO"
+      ],
+      "bundleId": null,
+      "status": "active",
+      "briefing": "BRO переходит в новую боевую задачу. Он спрашивает: «братан! ты готов к новой задаче?»\n\nСейчас НЕ начинай реализацию, не меняй ROADMAP, не назначай MO. Сначала подтверди готовность слушать: ответь коротко — канал открыт, ждёшь формулировку задачи. Это handshake.\n\nПосле того как BRO пришлёт задачу в эту сессию:\n1) разбери её и задай только те уточнения, без которых нельзя строить план;\n2) сформируй ROADMAP-CEO.json через pulse roadmap: phases → bricks с owner/status/desc; никаких выдуманных процентов и шагов;\n3) назначь исполнителей через pulse assign;\n4) веди задачу до проверяемого результата и короткого отчёта BRO.\n\nСтарые B08/P0-вопросы не переоткрывай без отдельного слова BRO. Код не коммить, не деплоить. Ты CEO, а не исполнитель.",
+      "createdAt": "2026-10-20T11:07:41.447Z",
+      "updatedAt": "2026-10-20T11:07:41.611Z",
+      "agentState": {
+        "CEO": {
+          "session": "ses_eab464f19ffeuUF5xz2M3OLv1z",
+          "source": "title",
+          "idem": "3a8e448b8dbc3c7e08108262f1eaba23fc5b8633f9da297298819e1d8e15d6a5",
+          "status": "sent"
+        }
+      }
+    },
+    {
+      "id": "A-7",
+      "title": "PULSE · first flight reset",
+      "task": "first-flight-reset",
+      "stage": "RESET",
+      "agents": [
+        "007"
+      ],
+      "bundleId": null,
+      "status": "active",
+      "briefing": "ПЕРВЫЙ ПОЛЁТ · ПОЛНЫЙ СБРОС PULSE. Сохрани архив, затем очисти рабочее состояние. НИЧЕГО в продукте/src не менять, не коммитить, не деплоить. CEO-сессию и BUNDLES не трогать.\n\nВыполни по шагам, с проверкой после каждого:\n\n1) cd /home/nikit/projects/beLive\n2) mkdir -p team-m/PULSE/archive-2026-10-20\n3) cp team-m/ROADMAP-CEO.json team-m/ROADMAP-CEO.archive-2026-10-20.json\n4) cp team-m/PULSE/ASSIGNMENTS.json team-m/PULSE/archive-2026-10-20/ASSIGNMENTS.json\n5) Останови ТОЛЬКО дверь на :4098: `fuser -k 4098/tcp` (или `lsof -ti tcp:4098 | xargs -r kill`). Не убивай OpenCode :4097 и не убивай свою сессию.\n6) Перенеси runtime-состояние в архив:\n   - team-m/PULSE/inbox → archive-2026-10-20/inbox\n   - team-m/PULSE/journal.jsonl → archive-2026-10-20/journal.jsonl (если есть)\n   - team-m/PULSE/journal.lock → archive-2026-10-20/journal.lock (если есть)\n   - team-m/PULSE/.tmp → archive-2026-10-20/tmp (если есть)\n   Затем создай пустые team-m/PULSE/inbox и team-m/PULSE/.tmp.\n7) Запиши чистое состояние:\n   ROADMAP-CEO.json = {\"id\":\"roadmap-ceo\",\"rev\":0,\"status\":\"waiting\",\"updatedAt\":\"<now ISO>\",\"phases\":[],\"progress\":0}\n   PULSE/ASSIGNMENTS.json = {\"v\":1,\"updatedAt\":\"<now ISO>\",\"assignments\":[]}\n8) Подними дверь: `nohup node team-m/tools/pulse-door.mjs serve > /tmp/pulse-door.log 2>&1 &`\n9) Проверь: `curl -s http://127.0.0.1:4098/health` → queue:0, inflight:0; `node team-m/tools/pulse-door.mjs status` → total:0; `ROADMAP-CEO.json` phases.length=0.\n10) Ответь коротко: health JSON, pid, archive path, размеры archive/inbox (кол-во файлов), phases.length, assignments total. Если что-то не получилось — СТОП и точная ошибка, не форсируй.\n\nЭто операционный reset, не продуктовая задача.",
+      "createdAt": "2026-10-20T11:07:29.095Z",
+      "updatedAt": "2026-10-20T11:15:38.591Z",
+      "agentState": {
+        "007": {
+          "session": "ses_f8e3a9e56ffehIQqasKriWhgxD",
+          "source": "title",
+          "idem": "2912c4b0870ab14bf637196219d9268bcc550a905a451601369568b85453a022",
+          "status": "sent"
+        }
+      }
+    }
+  ]
+}

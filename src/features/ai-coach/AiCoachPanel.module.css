@@ -33,6 +33,27 @@
   animation: panel-in 180ms ease-out;
 }
 
+/* MP-01: сторона области инструментов — только desktop.
+   На мобильной ширине раскладка остаётся текущей (см. @media max-width: 900px). */
+@media (min-width: 901px) {
+  .panel[data-tool-side="left"] {
+    right: auto;
+    left: 12px;
+    animation-name: panel-in-left;
+  }
+}
+
+@keyframes panel-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
 @keyframes panel-in {
   from {
     opacity: 0;
@@ -422,7 +443,13 @@
   height: calc(var(--col-h) * 0.54);
   bottom: auto;
   right: 0;
-  width: var(--s702-col-right, clamp(360px, 34vw, 420px));
+  width: var(--s702-col-width, var(--s702-col-right, clamp(360px, 34vw, 420px)));
+}
+
+/* MP-02: в песке колонка инструментов тоже зеркалится. */
+:global(html[data-s702='on']) .panel[data-tool-side='left'] {
+  left: 0;
+  right: auto;
 }
 
 /* Пич_Визуал · чат живёт в НИЖНЕЙ половине правой колонки, высоты мало.

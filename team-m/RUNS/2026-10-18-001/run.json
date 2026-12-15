@@ -1,0 +1,15 @@
+{
+  "v": 2,
+  "runId": "2026-10-18-001",
+  "taskId": "AGT-04",
+  "agent": "003",
+  "zone": "harness",
+  "sid": "fixture-sid",
+  "baseCommit": "8fec57a",
+  "planRev": 1,
+  "startedAt": "2026-10-18T18:20:00+03:00",
+  "chain": [
+    "003",
+    "009"
+  ]
+}

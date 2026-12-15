@@ -1,0 +1,425 @@
+{
+  "runner": "006",
+  "startedAt": "2026-12-15T06:02:53.672Z",
+  "checks": {
+    "sha256sums": {
+      "files": 9,
+      "bad": [],
+      "ok": true
+    },
+    "envelope": {
+      "sha": "0417a74fb6922811c21e9db432eaca5bfd8f141fae3df6452c26a67b040244fd",
+      "canonicalRoundTrip": true,
+      "noInlineLayers": true,
+      "frameCounts": {
+        "R": 18583,
+        "C": 18583,
+        "L": 18583
+      },
+      "schema": "beLive/parity-04-offline/v2",
+      "goldenId": "g-20261215-001",
+      "contractNote": "contractSha: bdd4407fd0738379b00c3417002a5493e724c86fe7cd85011ec607162b33de7c (rev 3.3)",
+      "preflight": {
+        "F1": {
+          "status": "PASS",
+          "strictEq": true,
+          "decSampleRate": 48000,
+          "frameStreamSampleRate": 48000
+        },
+        "F2": {
+          "status": "PASS",
+          "firstOk": true,
+          "lastOk": true,
+          "S0": 10032128,
+          "S1": 11328512,
+          "i0": 9797,
+          "nLocal": 1265
+        },
+        "F3": {
+          "status": "PASS",
+          "fieldBad": 0,
+          "lEq": true,
+          "statsDetEq": true
+        },
+        "M4": {
+          "preRegisteredExpected": "FAIL",
+          "result": null
+        }
+      },
+      "calibration": {
+        "epsilonPolicy": "zero-default",
+        "measured": null
+      }
+    },
+    "treeId": {
+      "goldenHead": "334538dae2347b649ee4e947a2b45f2fd31686d4",
+      "runnerHead": "e0476d6bd2ea10a3fa47ed276543b593f01b807a",
+      "dirtyGolden": 455,
+      "dirtyRunner": 455,
+      "moduleChecks": 11,
+      "moduleBad": [],
+      "diffFilesSinceGoldenHead": [
+        "team-m/HANDOFFS/HANDOFF-CURRENT.md"
+      ],
+      "headDiffDocOnly": true,
+      "waiver": "OWNER waiver 2026-12-15 (chat: «если это по нашему плану с 007 и seo то GOOO»): doc-only _h HEAD drift != TREE-ID change при moduleBad=0 и DIRTY равном (455); см. RUNNER-REPORT"
+    },
+    "layers": {
+      "R": {
+        "lines": 18583,
+        "lastLf": true,
+        "canonicalOk": true,
+        "sha": "74dbf93827502f8be984d354e8ceada4d11f5cec111965c05e919455d647ace8"
+      },
+      "C": {
+        "lines": 18583,
+        "lastLf": true,
+        "canonicalOk": true,
+        "sha": "7558eb6fe188f421a010a1ec971b05639e6b6951e22a598c771b68057bec204a"
+      },
+      "L": {
+        "lines": 18583,
+        "lastLf": true,
+        "canonicalOk": true,
+        "sha": "dd5e37e933a38024ab0a4679238e2eed2ed54a4003a0aa7b2fa777f86cffc768"
+      },
+      "shaMatchEnvelope": true,
+      "statsDetSha": true
+    },
+    "pcm": {
+      "bytes": 5185536,
+      "samples": 1296384,
+      "sha": "65f4683c929912e51136feb01a00a4f243b633b9413504c3b106c0042266273d",
+      "shaInSums": true,
+      "S0": 10032128,
+      "S1": 11328512,
+      "exclusiveLenOk": true,
+      "S0modHop": 0,
+      "i0": 9797,
+      "i0Ok": true,
+      "nLocal": 1265,
+      "nLocalOk": true,
+      "nFull": 18583,
+      "nFullOk": true,
+      "lastInBounds": true,
+      "sliceSha": "65f4683c929912e51136feb01a00a4f243b633b9413504c3b106c0042266273d",
+      "sliceShaOk": true
+    },
+    "d2Golden": {
+      "frames": 18583,
+      "bad": 0,
+      "first": null
+    },
+    "boundary": {
+      "voicedInExcerpt": 927,
+      "skippedLocal": [
+        0,
+        1,
+        2,
+        1059,
+        1060,
+        1061
+      ],
+      "skippedGlobal": [
+        9797,
+        9798,
+        9799,
+        10856,
+        10857,
+        10858
+      ],
+      "skippedCount": 6,
+      "goldenSkippedSha": "20422d23256637b3c8b7a1e6549e23423d74317dec2f6e8625dd49ef237809f5",
+      "skipShaCandidates": {
+        "global-json": "20422d23256637b3c8b7a1e6549e23423d74317dec2f6e8625dd49ef237809f5",
+        "local-json": "f462314bccdef637f89543437476668ed11d5df511e818de7d68492e779421fc",
+        "global-lines": "96ad7b07249340d7a143437f7b76f4e77d99d2c2f15786fd33ab433ee6ddde51",
+        "global-csv": "80eeb93de3be2bc97cf9678e10d1d30621779e69a11aa5462e3810f7699e5343"
+      },
+      "skipShaMatch": true
+    },
+    "gapTransition": {
+      "interiorCount": 4,
+      "goldenCount": 4,
+      "violations": [],
+      "pass": true
+    },
+    "stats": {
+      "excerptStats": {
+        "mode": "med7",
+        "jumpCents": 600,
+        "gapMs": 200,
+        "markerThresholdCents": 180,
+        "framesIn": 1265,
+        "framesOut": 1265,
+        "voicedIn": 927,
+        "voicedOut": 923,
+        "points": 927,
+        "jumpsBefore": 156,
+        "jumpsAfter": 3,
+        "rejected": 0,
+        "gaps": 4,
+        "elapsedMs": 5.244,
+        "appliedAt": 1797314575215,
+        "source": "med7nc"
+      },
+      "gapTimes": [
+        1.344,
+        4.885,
+        7.381,
+        17.429
+      ],
+      "goldenFullStatsDet": {
+        "mode": "med7",
+        "jumpCents": 600,
+        "gapMs": 200,
+        "markerThresholdCents": 180,
+        "framesIn": 18583,
+        "framesOut": 18583,
+        "voicedIn": 11355,
+        "voicedOut": 11315,
+        "points": 11355,
+        "jumpsBefore": 1943,
+        "jumpsAfter": 186,
+        "rejected": 0,
+        "gaps": 40,
+        "source": "med7nc"
+      },
+      "note": "golden stats.det is full-stem; runner excerpt stats not comparable 1:1; full-stem stats.det parity = NOT-VERIFIABLE from excerpt PCM"
+    }
+  },
+  "parity": {
+    "R": {
+      "n": 1265,
+      "lenRunner": 1265,
+      "lenGolden": 1265,
+      "perField": {
+        "i": 0,
+        "timeSec": 0,
+        "midiF": 5,
+        "midi": 0,
+        "rms": 0,
+        "depth": 0,
+        "amb": 0,
+        "octFlag": 0,
+        "octProven": 0
+      },
+      "firstDiff": {
+        "i": 105,
+        "field": "midiF",
+        "runner": 63.13186496890871,
+        "golden": 63.131864968908715
+      },
+      "diffs": [
+        {
+          "i": 105,
+          "field": "midiF",
+          "runner": 63.13186496890871,
+          "golden": 63.131864968908715,
+          "delta": 7.105427357601002e-15
+        },
+        {
+          "i": 142,
+          "field": "midiF",
+          "runner": 50.92987206797373,
+          "golden": 50.929872067973726,
+          "delta": 7.105427357601002e-15
+        },
+        {
+          "i": 508,
+          "field": "midiF",
+          "runner": 61.199995489822534,
+          "golden": 61.19999548982253,
+          "delta": 7.105427357601002e-15
+        },
+        {
+          "i": 623,
+          "field": "midiF",
+          "runner": 62.884451331171945,
+          "golden": 62.88445133117194,
+          "delta": 7.105427357601002e-15
+        },
+        {
+          "i": 658,
+          "field": "midiF",
+          "runner": 62.84434495246165,
+          "golden": 62.84434495246164,
+          "delta": 7.105427357601002e-15
+        }
+      ],
+      "total": 5,
+      "maxAbs": {
+        "midiF": 7.105427357601002e-15
+      },
+      "pass": false
+    },
+    "C": {
+      "n": 1265,
+      "lenRunner": 1265,
+      "lenGolden": 1265,
+      "perField": {
+        "i": 0,
+        "tContent": 0,
+        "f0Cents": 0,
+        "source": 0,
+        "unconfirmed": 0,
+        "conf": 0,
+        "depth": 0,
+        "rms": 0,
+        "octUp": 0,
+        "kStar": 0,
+        "vetoReason": 0,
+        "creak": 0,
+        "residue": 0,
+        "voiced": 0
+      },
+      "firstDiff": null,
+      "diffs": [],
+      "total": 0,
+      "maxAbs": {},
+      "pass": true
+    },
+    "L": {
+      "framesCompared": 1259,
+      "skipped": 6,
+      "diffs": 0,
+      "perField": {
+        "i": 0,
+        "tContent": 0,
+        "f0Cents": 0,
+        "source": 0,
+        "unconfirmed": 0,
+        "conf": 0,
+        "depth": 0,
+        "rms": 0,
+        "octUp": 0,
+        "kStar": 0,
+        "vetoReason": 0,
+        "creak": 0,
+        "residue": 0,
+        "voiced": 0
+      },
+      "first": null,
+      "pass": true
+    }
+  },
+  "determinism": {
+    "pass1": {
+      "R": "b87553b60ddfb145c3f4a769271e736e7fa50808ee350d1ffd3a30067dfe1e97",
+      "C": "799a73a874f2f09e6565387777c17d41513182a793a15855cec264ee0f4b45a5",
+      "L": "cbf0801264140e75fa0cfd6274aa097fda8d4919da9ab6b906426d1755ba48af"
+    },
+    "pass2": {
+      "R": "b87553b60ddfb145c3f4a769271e736e7fa50808ee350d1ffd3a30067dfe1e97",
+      "C": "799a73a874f2f09e6565387777c17d41513182a793a15855cec264ee0f4b45a5",
+      "L": "cbf0801264140e75fa0cfd6274aa097fda8d4919da9ab6b906426d1755ba48af"
+    },
+    "pass": true
+  },
+  "mutants": {
+    "M1_hop512": {
+      "len": 2529,
+      "totalDiffs": 8690,
+      "pass": false,
+      "expected": "FAIL",
+      "killed": true,
+      "first": {
+        "i": 0,
+        "field": "timeSec",
+        "runner": 104.52266666666667,
+        "golden": 209.024
+      }
+    },
+    "M2_frameSize1024": {
+      "len": 1266,
+      "totalDiffs": 4459,
+      "pass": false,
+      "expected": "FAIL",
+      "killed": true,
+      "first": {
+        "i": 0,
+        "field": "midiF",
+        "runner": 56.37979244919416,
+        "golden": 72.67961404886572
+      }
+    },
+    "M3_midiF_quantized": {
+      "totalDiffs": 927,
+      "pass": false,
+      "expected": "FAIL",
+      "killed": true,
+      "first": {
+        "i": 0,
+        "field": "midiF",
+        "runner": 73,
+        "golden": 72.67961404886572
+      }
+    },
+    "M4_16k_at_48k": {
+      "decSampleRate": 16000,
+      "frameStreamSampleRate": 48000,
+      "checks": {
+        "decSr===frameStreamSr": {
+          "expected": "FAIL",
+          "result": "DIFF",
+          "pass": true
+        },
+        "pcmLength===golden.pcmLength(full)": {
+          "expected": "FAIL",
+          "result": "DIFF",
+          "pass": true,
+          "mutantFullLenApprox": 6343383,
+          "goldenFullLen": 19030150
+        },
+        "pcmSha256===golden.pcmSha256": {
+          "expected": "FAIL",
+          "result": "DIFF",
+          "pass": true
+        },
+        "rows.length===golden.frameCounts.R": {
+          "expected": "FAIL",
+          "result": "DIFF",
+          "pass": true,
+          "mutantRows": 421,
+          "goldenRows": 18583
+        },
+        "last timeSec===golden_R[last].timeSec": {
+          "expected": "FAIL",
+          "result": "DIFF",
+          "pass": true,
+          "mutantLast": 8.981333333333334,
+          "goldenLast": 396.43733333333336
+        },
+        "first timeSec===golden_R[0].timeSec (control)": {
+          "expected": "SAME",
+          "result": "SAME",
+          "pass": true,
+          "mutantFirst": 0.021333333333333333,
+          "goldenFirst": 0.021333333333333333
+        }
+      },
+      "note": "Node runner: 16k decode via OfflineAudioContext недоступен; мутант применён как 1/3-децимация excerpt PCM (та же семантика N/3) + harness явно sr=48000",
+      "killed": true
+    }
+  },
+  "verdict": {
+    "integrity": true,
+    "parity_REL": {
+      "R": false,
+      "C": true,
+      "L": true
+    },
+    "determinism": true,
+    "mutants": true,
+    "P0": true,
+    "P1": false,
+    "P2": true,
+    "P3": true,
+    "phase3a": "FAIL",
+    "P4": "OPEN/NOT-TESTED",
+    "heldOut": "PENDING-AUDITOR",
+    "reactCommit": "NOT-VERIFIED",
+    "displayDelivery": "NOT-VERIFIED"
+  },
+  "finishedAt": "2026-12-15T06:03:00.588Z"
+}

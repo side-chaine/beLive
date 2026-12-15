@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "updated": "2026-10-18",
+  "bricks": [
+    {
+      "id": "ST-01",
+      "title": "pack: зона производит change.patch",
+      "desc": "P0. M1: pack — work/ скретч в zones/<zone>/packs/<task>-<step>/, diff против блоба baseCommit, заголовки a/ b/, самопроверка git apply --numstat, meta+idem; повтор после reject тем же pack [M1 сдан 2026-10-18: pack/verify/queue/atomic/custom tool]",
+      "owner": "operator",
+      "status": "done",
+      "due": "M1",
+      "trigger": "STRESS-AGENT-TEAM §ST-01"
+    },
+    {
+      "id": "ST-02",
+      "title": "verify по обеим сторонам diff",
+      "desc": "P0. verify парсит только git apply --summary --numstat: diff --git + rename/copy from|to + delete/create ∈ claim∪zone; +++ b/ больше не единственный источник [M1 сдан 2026-10-18: pack/verify/queue/atomic/custom tool]",
+      "owner": "operator",
+      "status": "done",
+      "due": "M1",
+      "trigger": "STRESS-AGENT-TEAM §ST-02"
+    },
+    {
+      "id": "ST-03",
+      "title": "Пересечение путей: verify, не claim",
+      "desc": "P0. claim: пересечение glob — warn; отказ только verify по конкретным путям патча; критерий AGT-09 «пересечение paths → отказ» снят [M1 сдан 2026-10-18: pack/verify/queue/atomic/custom tool]",
+      "owner": "001",
+      "status": "done",
+      "due": "M1",
+      "trigger": "STRESS-AGENT-TEAM §ST-03"
+    },
+    {
+      "id": "ST-04",
+      "title": "inflight + pathspec commit + --index",
+      "desc": "P0. inflight/<idem>.json до apply; старт с inflight → waiting-owner; commit -- <paths>; apply --index; git apply --reverse --check = уже применено; reconcile при старте [dry-run часть сдана; реальный apply/commit — до GO] [ПЕРВЫЙ РЕАЛЬНЫЙ APPLY: inflight до apply, apply --index, commit -- paths, reverse-check recovery, done/result — доказано]",
+      "owner": "operator",
+      "status": "done",
+      "due": "P2",
+      "trigger": "STRESS-AGENT-TEAM §ST-04"
+    },
+    {
+      "id": "ST-05",
+      "title": "Зонам bash deny без allowlist",
+      "desc": "P1. bash: deny без allowlist; один custom tool team (action enum claim|renew|release|enqueue|pack|verify) in-process; apply только CLI Оператора [M1 сдан 2026-10-18: pack/verify/queue/atomic/custom tool]",
+      "owner": "001",
+      "status": "done",
+      "due": "M1",
+      "trigger": "STRESS-AGENT-TEAM §ST-05"
+    },
+    {
+      "id": "ST-06",
+      "title": "Liveness Оператора в карточке",
+      "desc": "P1. lock-каталог RUNS/operator.lock + phase.json через rename; карточка «Оператор молчит N мин»; --break-lock только без inflight и при path-scoped clean [P2 dry-run: lock-status/phase/break-lock проверены]",
+      "owner": "operator",
+      "status": "done",
+      "due": "P2",
+      "trigger": "STRESS-AGENT-TEAM §ST-06"
+    },
+    {
+      "id": "ST-07",
+      "title": "Terminal queue: queue→done",
+      "desc": "P1. Любой терминальный исход (applied|rejected) переносит queue/<idem> в done/<idem>; waiting-owner живёт в claim/журнале, не в очереди; head-of-line исключён [M1 сдан 2026-10-18: pack/verify/queue/atomic/custom tool]",
+      "owner": "operator",
+      "status": "done",
+      "due": "M1",
+      "trigger": "STRESS §ST-07"
+    },
+    {
+      "id": "ST-08",
+      "title": "Base path-scoped",
+      "desc": "P1. git diff --quiet <base>..HEAD -- <paths>; 412 только если paths тронуты; HEAD equality снято; + apply --index [M1 сдан 2026-10-18: pack/verify/queue/atomic/custom tool]",
+      "owner": "operator",
+      "status": "done",
+      "due": "M1",
+      "trigger": "STRESS §ST-08"
+    },
+    {
+      "id": "ST-09",
+      "title": "git apply --index",
+      "desc": "P1. --check --index → apply --index; чужой грязный worktree по этим paths не проезжает [M1 сдан 2026-10-18: pack/verify/queue/atomic/custom tool]",
+      "owner": "operator",
+      "status": "done",
+      "due": "M1",
+      "trigger": "STRESS §ST-09"
+    },
+    {
+      "id": "ST-10",
+      "title": "Shared-пакет: автор 001",
+      "desc": "P1. Автор shared-пакета (types.ts, package.json, ROADMAP.json) — 001; применяет Оператор; meta.author [M1 сдан 2026-10-18: pack/verify/queue/atomic/custom tool]",
+      "owner": "001",
+      "status": "done",
+      "due": "M1",
+      "trigger": "STRESS §ST-10"
+    },
+    {
+      "id": "ST-11",
+      "title": "RUNS в коммит",
+      "desc": "P1. Commit pathspec включает RUNS/<runId> + done/<idem> на любом исходе; недельный snapshot team-m; контракт M1, исполнение P2 [M1 сдан 2026-10-18: pack/verify/queue/atomic/custom tool]",
+      "owner": "operator",
+      "status": "done",
+      "due": "M1",
+      "trigger": "STRESS §ST-11"
+    },
+    {
+      "id": "ST-12",
+      "title": "claim.sid в карточке",
+      "desc": "P1. claim.sid приоритет для live-оси при активной задаче; sid_src; расхождение = «сессия сменилась», не offline [M0 сдан 2026-10-18: реализовано в StepCard/GlobalMap/roadmap.ts]",
+      "owner": "operator",
+      "status": "done",
+      "due": "M0",
+      "trigger": "STRESS §ST-12"
+    },
+    {
+      "id": "ST-13",
+      "title": "done > journal > live",
+      "desc": "P1. Для «применено» done/<idem> > журнал > live; idle + открытый шаг = «молчит, шаг не закрыт»; idle никогда не даёт done [M0 сдан 2026-10-18: реализовано в StepCard/GlobalMap/roadmap.ts]",
+      "owner": "operator",
+      "status": "done",
+      "due": "M0",
+      "trigger": "STRESS §ST-13"
+    },
+    {
+      "id": "ST-14",
+      "title": "GlobalMap: typed error + 30 чтений",
+      "desc": "P1. 30 параллельных чтений ROADMAP-<agent>.json + claims, кэш 30с; errorKind missing|parse|http|network; пустая матрица только missing; критерий «1 запрос» снят [M0 сдан 2026-10-18: реализовано в StepCard/GlobalMap/roadmap.ts]",
+      "owner": "operator",
+      "status": "done",
+      "due": "M0",
+      "trigger": "STRESS §ST-14"
+    },
+    {
+      "id": "ST-15",
+      "title": "Reason enum + waiting-owner на base",
+      "desc": "P1. Base-reject пишет waiting-owner; reason enum {base,gate,conflict,dirty,crash}; карточка ветвит по причине [M1 сдан 2026-10-18: pack/verify/queue/atomic/custom tool]",
+      "owner": "operator",
+      "status": "done",
+      "due": "M1",
+      "trigger": "STRESS §ST-15"
+    },
+    {
+      "id": "ST-16",
+      "title": "planRev + orphans",
+      "desc": "P1. planRev в step.*; счёт только по текущему rev; чип orphans: N; orphan-события не исчезают молча [M0 сдан 2026-10-18: реализовано в StepCard/GlobalMap/roadmap.ts]",
+      "owner": "operator",
+      "status": "done",
+      "due": "M0",
+      "trigger": "STRESS §ST-16"
+    },
+    {
+      "id": "ST-17",
+      "title": "Mode-политика",
+      "desc": "P2. Mode allowlist 100644|100755 по --summary; symlink 120000 и submodule 160000 reject",
+      "owner": "operator",
+      "status": "planned",
+      "due": "P2",
+      "trigger": "STRESS §ST-17"
+    },
+    {
+      "id": "ST-18",
+      "title": ".git/** deny",
+      "desc": "P2. Явный deny .git/** и абсолютных путей; --index (git verify_path); на bare apply не полагаться",
+      "owner": "operator",
+      "status": "planned",
+      "due": "P2",
+      "trigger": "STRESS §ST-18"
+    },
+    {
+      "id": "ST-19",
+      "title": "mtime-очередь",
+      "desc": "P2. Порядок очереди = mtime каталога queue/<idem> (один ext4-клок), tie-break idem; ISO только в UI",
+      "owner": "operator",
+      "status": "planned",
+      "due": "P2",
+      "trigger": "STRESS §ST-19"
+    },
+    {
+      "id": "ST-20",
+      "title": "WSL renew fail-closed",
+      "desc": "P2. WSL resume: renew — первое действие; token-каталог ENOENT → hard fail (fail-closed), не takeover",
+      "owner": "operator",
+      "status": "planned",
+      "due": "P2",
+      "trigger": "STRESS §ST-20"
+    },
+    {
+      "id": "ST-21",
+      "title": "Ротация журнала",
+      "desc": "P2. Месячная ротация operator-YYYY-MM.jsonl; карточка читает done/<idem>/result.json по ключу, без readdir done/",
+      "owner": "operator",
+      "status": "planned",
+      "due": "P2",
+      "trigger": "STRESS §ST-21"
+    },
+    {
+      "id": "ST-22",
+      "title": "Возраст осей",
+      "desc": "P2. Каждая ось подписана возрастом («план · 24с», «live · 3с»); оси не смешиваются в один статус; stale явен",
+      "owner": "operator",
+      "status": "planned",
+      "due": "P2",
+      "trigger": "STRESS §ST-22"
+    }
+  ]
+}

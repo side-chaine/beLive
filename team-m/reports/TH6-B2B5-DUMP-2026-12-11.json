@@ -1,0 +1,314 @@
+{
+  "generatedAt": "2026-12-15T13:52:12.466Z",
+  "head": "not-set",
+  "sr": 48000,
+  "hop": 1024,
+  "frameSize": 2048,
+  "params": {
+    "base": {
+      "jumpCents": 300,
+      "confirmFrames": 2,
+      "gapBreakMs": 32,
+      "minNoteMs": 128
+    },
+    "cells": [
+      {
+        "label": "70/2/6",
+        "jumpCents": 70,
+        "confirmFrames": 2,
+        "gapBreakMs": 42.6667,
+        "minNoteMs": 128
+      },
+      {
+        "label": "70/4/6",
+        "jumpCents": 70,
+        "confirmFrames": 2,
+        "gapBreakMs": 85.3333,
+        "minNoteMs": 128
+      }
+    ]
+  },
+  "stems": [
+    {
+      "id": "BTH",
+      "wav": "team-m/pitch-audio/bth_vocals_48k.wav",
+      "sha256": "adff3dad86274edfe385d28f865f4c1f4416f38aa063644c6b6ca5d2d8db127c"
+    },
+    {
+      "id": "FTI",
+      "wav": "team-m/pitch-audio/fti_vocals_48k.wav",
+      "sha256": "8eb1ad9aeea91836b0832fbf70ab2b5e8272a828c494d2530668133598ee6db5"
+    },
+    {
+      "id": "BTH_BROWSER",
+      "wav": "MISSING",
+      "sha256": "MISSING"
+    }
+  ],
+  "rows": [
+    {
+      "stem": "BTH",
+      "cell": "70/2/6",
+      "b": 15,
+      "c": 43,
+      "n": 58,
+      "p_gain": 0.000153,
+      "p_worse": 0.99995,
+      "one_minus_p_worse": 0.00005,
+      "flip_distance": 8,
+      "b_solid": 0,
+      "b_marginal": 15,
+      "N_covered_base": 250,
+      "N_any_base": 260,
+      "N_gap": 10,
+      "loss_time": {
+        "0": {
+          "<-0.5": 10,
+          "[-0.5,-0.1)": 22,
+          "[-0.1,0.1]": 153,
+          "(0.1,0.5]": 55,
+          ">0.5": 106,
+          "null": 22
+        },
+        "1": {
+          "<-0.5": 0,
+          "[-0.5,-0.1)": 0,
+          "[-0.1,0.1]": 0,
+          "(0.1,0.5]": 0,
+          ">0.5": 0,
+          "null": 6
+        },
+        "N_covered_base": 250,
+        "N_any_base": 260
+      },
+      "loss_time_pitch_regression": {
+        "0": {
+          "0": 368,
+          "1": 0
+        },
+        "1": {
+          "0": 6,
+          "1": 0
+        }
+      },
+      "pitch_regression_all": 25,
+      "pitch_regression_excl": 6,
+      "metrics_source": "ffmpeg_research_control",
+      "octave": {
+        "source": "MISSING"
+      },
+      "octave_ffmpeg_control": {
+        "source": "ffmpeg_research_control",
+        "new_oct": 3,
+        "fixed_oct": 2,
+        "n_oct": 5,
+        "delta_oct": 1,
+        "p_worse_oct": 0.5
+      },
+      "D_stem": "MISSING",
+      "semantics": {
+        "b_solid": "OPEN/NOT-SET (не gate)",
+        "pitch_regression_all": "OPEN/NOT-SET (не gate)",
+        "pitch_regression_excl": "OPEN/NOT-SET (не gate)"
+      }
+    },
+    {
+      "stem": "BTH",
+      "cell": "70/4/6",
+      "b": 14,
+      "c": 50,
+      "n": 64,
+      "p_gain": 0.000004,
+      "p_worse": 0.999999,
+      "one_minus_p_worse": 0.000001,
+      "flip_distance": 11,
+      "b_solid": 0,
+      "b_marginal": 14,
+      "N_covered_base": 250,
+      "N_any_base": 260,
+      "N_gap": 10,
+      "loss_time": {
+        "0": {
+          "<-0.5": 20,
+          "[-0.5,-0.1)": 44,
+          "[-0.1,0.1]": 136,
+          "(0.1,0.5]": 45,
+          ">0.5": 104,
+          "null": 21
+        },
+        "1": {
+          "<-0.5": 0,
+          "[-0.5,-0.1)": 0,
+          "[-0.1,0.1]": 0,
+          "(0.1,0.5]": 0,
+          ">0.5": 0,
+          "null": 4
+        },
+        "N_covered_base": 250,
+        "N_any_base": 260
+      },
+      "loss_time_pitch_regression": {
+        "0": {
+          "0": 370,
+          "1": 0
+        },
+        "1": {
+          "0": 4,
+          "1": 0
+        }
+      },
+      "pitch_regression_all": 27,
+      "pitch_regression_excl": 7,
+      "metrics_source": "ffmpeg_research_control",
+      "octave": {
+        "source": "MISSING"
+      },
+      "octave_ffmpeg_control": {
+        "source": "ffmpeg_research_control",
+        "new_oct": 3,
+        "fixed_oct": 1,
+        "n_oct": 4,
+        "delta_oct": 2,
+        "p_worse_oct": 0.3125
+      },
+      "D_stem": "MISSING",
+      "semantics": {
+        "b_solid": "OPEN/NOT-SET (не gate)",
+        "pitch_regression_all": "OPEN/NOT-SET (не gate)",
+        "pitch_regression_excl": "OPEN/NOT-SET (не gate)"
+      }
+    },
+    {
+      "stem": "FTI",
+      "cell": "70/2/6",
+      "b": 11,
+      "c": 19,
+      "n": 30,
+      "p_gain": 0.100244,
+      "p_worse": 0.950631,
+      "one_minus_p_worse": 0.049369,
+      "flip_distance": 1,
+      "b_solid": 1,
+      "b_marginal": 10,
+      "N_covered_base": 180,
+      "N_any_base": 197,
+      "N_gap": 17,
+      "loss_time": {
+        "0": {
+          "<-0.5": 14,
+          "[-0.5,-0.1)": 18,
+          "[-0.1,0.1]": 120,
+          "(0.1,0.5]": 40,
+          ">0.5": 56,
+          "null": 13
+        },
+        "1": {
+          "<-0.5": 0,
+          "[-0.5,-0.1)": 0,
+          "[-0.1,0.1]": 0,
+          "(0.1,0.5]": 0,
+          ">0.5": 0,
+          "null": 7
+        },
+        "N_covered_base": 180,
+        "N_any_base": 197
+      },
+      "loss_time_pitch_regression": {
+        "0": {
+          "0": 258,
+          "1": 3
+        },
+        "1": {
+          "0": 7,
+          "1": 0
+        }
+      },
+      "pitch_regression_all": 33,
+      "pitch_regression_excl": 7,
+      "metrics_source": "ffmpeg_research_control",
+      "octave": {
+        "source": "MISSING"
+      },
+      "octave_ffmpeg_control": {
+        "source": "ffmpeg_research_control",
+        "new_oct": 3,
+        "fixed_oct": 1,
+        "n_oct": 4,
+        "delta_oct": 2,
+        "p_worse_oct": 0.3125
+      },
+      "D_stem": "MISSING",
+      "semantics": {
+        "b_solid": "OPEN/NOT-SET (не gate)",
+        "pitch_regression_all": "OPEN/NOT-SET (не gate)",
+        "pitch_regression_excl": "OPEN/NOT-SET (не gate)"
+      }
+    },
+    {
+      "stem": "FTI",
+      "cell": "70/4/6",
+      "b": 11,
+      "c": 22,
+      "n": 33,
+      "p_gain": 0.040072,
+      "p_worse": 0.982459,
+      "one_minus_p_worse": 0.017541,
+      "flip_distance": 1,
+      "b_solid": 1,
+      "b_marginal": 10,
+      "N_covered_base": 180,
+      "N_any_base": 197,
+      "N_gap": 17,
+      "loss_time": {
+        "0": {
+          "<-0.5": 32,
+          "[-0.5,-0.1)": 36,
+          "[-0.1,0.1]": 93,
+          "(0.1,0.5]": 33,
+          ">0.5": 55,
+          "null": 13
+        },
+        "1": {
+          "<-0.5": 0,
+          "[-0.5,-0.1)": 0,
+          "[-0.1,0.1]": 0,
+          "(0.1,0.5]": 0,
+          ">0.5": 0,
+          "null": 6
+        },
+        "N_covered_base": 180,
+        "N_any_base": 197
+      },
+      "loss_time_pitch_regression": {
+        "0": {
+          "0": 259,
+          "1": 3
+        },
+        "1": {
+          "0": 6,
+          "1": 0
+        }
+      },
+      "pitch_regression_all": 35,
+      "pitch_regression_excl": 8,
+      "metrics_source": "ffmpeg_research_control",
+      "octave": {
+        "source": "MISSING"
+      },
+      "octave_ffmpeg_control": {
+        "source": "ffmpeg_research_control",
+        "new_oct": 3,
+        "fixed_oct": 0,
+        "n_oct": 3,
+        "delta_oct": 3,
+        "p_worse_oct": 0.125
+      },
+      "D_stem": "MISSING",
+      "semantics": {
+        "b_solid": "OPEN/NOT-SET (не gate)",
+        "pitch_regression_all": "OPEN/NOT-SET (не gate)",
+        "pitch_regression_excl": "OPEN/NOT-SET (не gate)"
+      }
+    }
+  ]
+}

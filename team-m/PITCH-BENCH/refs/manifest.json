@@ -1,0 +1,105 @@
+{
+  "generatedAt": "2026-11-29T19:57:01.651Z",
+  "contractSha256": "47d1f47ace2f229228892f5d2f5b25d022268ac0ae6ae821aad2205d4f23de6f",
+  "refs": [
+    {
+      "slug": "from-the-inside",
+      "sourceFile": "10-from-the-inside._bs6stem_mt_0_vocals Melody - 10-from-the-inside._bs6stem_mt_0_vocals Melody.mid",
+      "sourceSha256": "63ba6ccc46e91ed4ab1110a1abe8507ab42b6fd55b11461a9cffe22cbc619c31",
+      "notesSha256": "20730265683be618bb8d454d31f0c0995379515fa1f468389308776c9787d34c",
+      "noteCount": 287,
+      "startSec": 25.0083,
+      "endSec": 171.8646,
+      "midiMin": 40,
+      "midiMax": 84
+    },
+    {
+      "slug": "breaking-the-habit",
+      "sourceFile": "Linkin Park - Breaking the Habit_vocals Melody - Linkin Park - Breaking the Habit_vocals Melody.mid",
+      "sourceSha256": "938050d28d34add696aba48e54b134c658bc57042035f1b2402f96bc606477b1",
+      "notesSha256": "482cf045e85595d77aa23f4ffc640565e6e46d105169b6cc67bb5527b07c3fe0",
+      "noteCount": 388,
+      "startSec": 20.1396,
+      "endSec": 183.3781,
+      "midiMin": 35,
+      "midiMax": 82
+    },
+    {
+      "slug": "crawling",
+      "sourceFile": "Linkin Park - Crawling_vocals Melody - Linkin Park - Crawling_vocals Melody.mid",
+      "sourceSha256": "d01420940fd1edc269a17d3a0b3481388f9f00b7f1de947a8ee4f29e625a3016",
+      "notesSha256": "4a900b929a8720e10092d3dfe2b749db919da707817ea73333869eeb564aec27",
+      "noteCount": 409,
+      "startSec": 23.7115,
+      "endSec": 202.2854,
+      "midiMin": 44,
+      "midiMax": 81
+    },
+    {
+      "slug": "unforgiven-ii",
+      "sourceFile": "Metallica - The Unforgiven II_vocals Melody - Metallica - The Unforgiven II_vocals Melody.mid",
+      "sourceSha256": "878993026ef79ecdaaaba9013ce42ce95156fdc8330b73df8718fb09b727ed0b",
+      "notesSha256": "372cfabb724c2d158d5f029dad905d40aaa701b718e696d125c08ea00ae56771",
+      "noteCount": 569,
+      "startSec": 38.0281,
+      "endSec": 383.2344,
+      "midiMin": 37,
+      "midiMax": 83
+    },
+    {
+      "slug": "in-the-end",
+      "sourceFile": "in-the-end._bs6stem_mt_0_vocals_[mvsep.com] Melody.mid",
+      "sourceSha256": "2da9f63d6cafd10150b50fe08dd97c7f02c5c0eff8a4dfbed5f8784c888df13c",
+      "notesSha256": "2d11dea3b4aefa9d6f2dd372d1659cc88b01e2b61a3da01f59c50f3ef4c87c52",
+      "noteCount": 361,
+      "startSec": 17.775,
+      "endSec": 186.6406,
+      "midiMin": 37,
+      "midiMax": 80
+    },
+    {
+      "slug": "one-step-closer",
+      "sourceFile": "one-step-closer._bs6stem_mt_0_vocals_[mvsep.com] Melody - one-step-closer._bs6stem_mt_0_vocals_[mvsep.com] Melody.mid",
+      "sourceSha256": "1b38cc4ebca5b65756503cd5114f6c95b10e24b8ca79aabfd53a2ce72df86682",
+      "notesSha256": "cc9beebef409beb81fb371e92af325fe06d30e263eea2dbfdd74808b98319693",
+      "noteCount": 198,
+      "startSec": 21.0667,
+      "endSec": 150.2937,
+      "midiMin": 45,
+      "midiMax": 85
+    },
+    {
+      "slug": "papercut",
+      "sourceFile": "papercut._bs6stem_mt_0_vocals_[mvsep.com] Melody - papercut._bs6stem_mt_0_vocals_[mvsep.com] Melody.mid",
+      "sourceSha256": "6ce840382df644f7e19b1668589e1bbaf42b3bc07cece6fe83880a1ca969310c",
+      "notesSha256": "fcdaea116b87904352bc7192f806200489b6250ec740af99ee2217701a94e68a",
+      "noteCount": 233,
+      "startSec": 23.551,
+      "endSec": 184.426,
+      "midiMin": 38,
+      "midiMax": 76
+    },
+    {
+      "slug": "points-of-authority",
+      "sourceFile": "points-of-authority._bs6stem_mt_0_vocals_[mvsep.com] Melody - points-of-authority._bs6stem_mt_0_vocals_[mvsep.com] Melody.mid",
+      "sourceSha256": "177da5ee56eccb0087186a427b16042f57a00dbac38708ef34d433616d97bb7d",
+      "notesSha256": "6fd3e8f7e35725068bc9bd4a4dbf87e96e4bff62ed6959d1a7bea7c80d43378a",
+      "noteCount": 372,
+      "startSec": 10.2917,
+      "endSec": 197.2073,
+      "midiMin": 37,
+      "midiMax": 83
+    },
+    {
+      "slug": "with-you",
+      "sourceFile": "with-you._bs6stem_mt_0_vocals_ Melody - with-you._bs6stem_mt_0_vocals_ Melody.mid",
+      "sourceSha256": "1e74be099749cccc735be5f723a8ef7c7bf80b728fe05cf059a6e10301c39872",
+      "notesSha256": "0fb340ec3fa18bded98ec980d1b021bd39e4d2e6c38799baa257347db86a8c1b",
+      "noteCount": 306,
+      "startSec": 31.0448,
+      "endSec": 188.5167,
+      "midiMin": 42,
+      "midiMax": 83
+    }
+  ]
+}

@@ -1,0 +1,1476 @@
+{
+  "viewport": [
+    1672,
+    941
+  ],
+  "key": {
+    "workspace": {
+      "tag": "div",
+      "cls": "workspace",
+      "text": "КОНТАКТЫ 17 ‹ ШТАБ 2 EO CEO CEO CEO · Стратег сессия ck 003_",
+      "box": [
+        16,
+        214,
+        1640,
+        711
+      ],
+      "pad": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mar": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0
+      ],
+      "radius": 0,
+      "font": 13,
+      "lh": "normal"
+    },
+    "topbar": {
+      "tag": "header",
+      "cls": "topbar",
+      "text": "Pulse Harness opencode контакт: 003_Dock мо Atria-Dawn-Previ",
+      "box": [
+        16,
+        16,
+        1640,
+        60
+      ],
+      "pad": [
+        0,
+        20,
+        0,
+        20
+      ],
+      "mar": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        12,
+        12
+      ],
+      "radius": 12,
+      "font": 13,
+      "lh": "normal"
+    },
+    "roadmap": {
+      "tag": "div",
+      "cls": "pulse-skin rstrip ",
+      "text": "CEO Дорожная карта Ф0 · Фиксация месяца 4/8 164 dirty — срез",
+      "box": [
+        16,
+        92,
+        1640,
+        106
+      ],
+      "pad": [
+        8,
+        16,
+        8,
+        16
+      ],
+      "mar": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        16,
+        16
+      ],
+      "radius": 12,
+      "font": 13,
+      "lh": "normal"
+    },
+    "left": {
+      "tag": "div",
+      "cls": "pulse-skin an",
+      "text": "КОНТАКТЫ 17 ‹ ШТАБ 2 EO CEO CEO CEO · Стратег сессия ck 003_",
+      "box": [
+        17,
+        215,
+        298,
+        709
+      ],
+      "pad": [
+        10,
+        12,
+        20,
+        12
+      ],
+      "mar": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        null,
+        null
+      ],
+      "radius": 12,
+      "font": 13,
+      "lh": "normal"
+    },
+    "right": {
+      "tag": "div",
+      "cls": "pulse-skin sp",
+      "text": "СОСТОЯНИЕ Назначение не привязано Карта не прочитана Шаги не",
+      "box": [
+        1291,
+        215,
+        354,
+        709
+      ],
+      "pad": [
+        16,
+        18,
+        20,
+        18
+      ],
+      "mar": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        null,
+        null
+      ],
+      "radius": 12,
+      "font": 13,
+      "lh": "normal"
+    },
+    "stage": {
+      "tag": "main",
+      "cls": "stage",
+      "text": "003_Dock Свободен ▤ Аудит MO-release 003_Dock · отчёт готов ",
+      "box": [
+        334,
+        214,
+        940,
+        711
+      ],
+      "pad": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mar": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        null,
+        null
+      ],
+      "radius": 12,
+      "font": 13,
+      "lh": "normal"
+    },
+    "anGroup": {
+      "tag": "section",
+      "cls": "an-group staff",
+      "text": "ШТАБ 2 EO CEO CEO CEO · Стратег сессия ck 003_Dock coordinat",
+      "box": [
+        29,
+        254,
+        264,
+        111
+      ],
+      "pad": [
+        10,
+        12,
+        10,
+        12
+      ],
+      "mar": [
+        0,
+        0,
+        12,
+        0
+      ],
+      "gap": [
+        null,
+        null
+      ],
+      "radius": 12,
+      "font": 13,
+      "lh": "normal"
+    },
+    "anRow": {
+      "tag": "button",
+      "cls": "an-row  st-idle",
+      "text": "EO CEO CEO CEO · Стратег сессия",
+      "box": [
+        42,
+        282,
+        238,
+        36
+      ],
+      "pad": [
+        5,
+        2,
+        5,
+        2
+      ],
+      "mar": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        7,
+        7
+      ],
+      "radius": 8,
+      "font": 12,
+      "lh": "normal"
+    },
+    "report": {
+      "tag": "article",
+      "cls": "report-card",
+      "text": "▤ Аудит MO-release 003_Dock · отчёт готов ● Отчёт готов Выво",
+      "box": [
+        351,
+        295,
+        906,
+        283
+      ],
+      "pad": [
+        18,
+        20,
+        18,
+        20
+      ],
+      "mar": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        null,
+        null
+      ],
+      "radius": 12,
+      "font": 13,
+      "lh": "normal"
+    },
+    "reportRow": {
+      "tag": "div",
+      "cls": "report-row",
+      "text": "Вывод Текущий MO-agent не умеет запускать git/tsc/vitest.",
+      "box": [
+        372,
+        372,
+        864,
+        40
+      ],
+      "pad": [
+        10,
+        0,
+        10,
+        0
+      ],
+      "mar": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        16,
+        16
+      ],
+      "radius": 0,
+      "font": 13,
+      "lh": "18.85px"
+    },
+    "stateCard": {
+      "tag": "div",
+      "cls": "sp-state-card",
+      "text": "СОСТОЯНИЕ Назначение не привязано Карта не прочитана Шаги не",
+      "box": [
+        1310,
+        232,
+        316,
+        162
+      ],
+      "pad": [
+        12,
+        14,
+        12,
+        14
+      ],
+      "mar": [
+        0,
+        0,
+        12,
+        0
+      ],
+      "gap": [
+        null,
+        null
+      ],
+      "radius": 12,
+      "font": 13,
+      "lh": "normal"
+    },
+    "stateRow": {
+      "tag": "div",
+      "cls": "sp-state-row",
+      "text": "Назначение не привязано",
+      "box": [
+        1325,
+        264,
+        286,
+        25
+      ],
+      "pad": [
+        5,
+        0,
+        5,
+        0
+      ],
+      "mar": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        12,
+        12
+      ],
+      "radius": 0,
+      "font": 12,
+      "lh": "normal"
+    },
+    "composer": {
+      "tag": "div",
+      "cls": "composer",
+      "text": "00 АГЕНТ Enter — отправить idle · можно писать door down",
+      "box": [
+        335,
+        826,
+        938,
+        98
+      ],
+      "pad": [
+        10,
+        16,
+        14,
+        16
+      ],
+      "mar": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        8,
+        8
+      ],
+      "radius": 0,
+      "font": 13,
+      "lh": "normal"
+    },
+    "textarea": {
+      "tag": "textarea",
+      "cls": "",
+      "text": "",
+      "box": [
+        383,
+        837,
+        690,
+        52
+      ],
+      "pad": [
+        10,
+        12,
+        10,
+        12
+      ],
+      "mar": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        null,
+        null
+      ],
+      "radius": 10,
+      "font": 14,
+      "lh": "normal"
+    }
+  },
+  "groups": {
+    "anGroups": [
+      {
+        "tag": "section",
+        "cls": "an-group staff",
+        "text": "ШТАБ 2 EO CEO CEO CEO · Стратег сессия ck 003_Dock coordinat",
+        "box": [
+          29,
+          254,
+          264,
+          111
+        ],
+        "pad": [
+          10,
+          12,
+          10,
+          12
+        ],
+        "mar": [
+          0,
+          0,
+          12,
+          0
+        ],
+        "gap": [
+          null,
+          null
+        ],
+        "radius": 12,
+        "font": 13,
+        "lh": "normal"
+      },
+      {
+        "tag": "section",
+        "cls": "an-group active",
+        "text": "АКТИВНЫЕ · B08 · БОЕВАЯ ФИКСАЦИЯ (Ф0) БРИФИНГ f0-b08-battle ",
+        "box": [
+          29,
+          377,
+          264,
+          179
+        ],
+        "pad": [
+          10,
+          12,
+          10,
+          12
+        ],
+        "mar": [
+          0,
+          0,
+          12,
+          0
+        ],
+        "gap": [
+          null,
+          null
+        ],
+        "radius": 12,
+        "font": 13,
+        "lh": "normal"
+      },
+      {
+        "tag": "section",
+        "cls": "an-group active",
+        "text": "АКТИВНЫЕ · B08 · МАРКЕРЫ: СТАТУС P0 БРИФИНГ b08-markers-stat",
+        "box": [
+          29,
+          568,
+          264,
+          107
+        ],
+        "pad": [
+          10,
+          12,
+          10,
+          12
+        ],
+        "mar": [
+          0,
+          0,
+          12,
+          0
+        ],
+        "gap": [
+          null,
+          null
+        ],
+        "radius": 12,
+        "font": 13,
+        "lh": "normal"
+      },
+      {
+        "tag": "section",
+        "cls": "an-group active",
+        "text": "АКТИВНЫЕ · MO-RELEASE · ПЕРВЫЙ АУДИТ КОНТУРА БРИФИНГ release",
+        "box": [
+          29,
+          687,
+          264,
+          107
+        ],
+        "pad": [
+          10,
+          12,
+          10,
+          12
+        ],
+        "mar": [
+          0,
+          0,
+          12,
+          0
+        ],
+        "gap": [
+          null,
+          null
+        ],
+        "radius": 12,
+        "font": 13,
+        "lh": "normal"
+      },
+      {
+        "tag": "section",
+        "cls": "an-group",
+        "text": "MO · LIVE 5 DO MO-dock live — LO MO-loop live — MO MO-mode-s",
+        "box": [
+          29,
+          806,
+          264,
+          219
+        ],
+        "pad": [
+          10,
+          12,
+          10,
+          12
+        ],
+        "mar": [
+          0,
+          0,
+          12,
+          0
+        ],
+        "gap": [
+          null,
+          null
+        ],
+        "radius": 12,
+        "font": 13,
+        "lh": "normal"
+      },
+      {
+        "tag": "section",
+        "cls": "an-group",
+        "text": "MO · FORMED 11 EN MO-engine-v3 formed — UP MO-upload formed ",
+        "box": [
+          29,
+          1037,
+          264,
+          441
+        ],
+        "pad": [
+          10,
+          12,
+          10,
+          12
+        ],
+        "mar": [
+          0,
+          0,
+          12,
+          0
+        ],
+        "gap": [
+          null,
+          null
+        ],
+        "radius": 12,
+        "font": 13,
+        "lh": "normal"
+      },
+      {
+        "tag": "section",
+        "cls": "an-group",
+        "text": "MO · NEW 1 CA MO-catalog new — нет сессии",
+        "box": [
+          29,
+          1490,
+          264,
+          75
+        ],
+        "pad": [
+          10,
+          12,
+          10,
+          12
+        ],
+        "mar": [
+          0,
+          0,
+          12,
+          0
+        ],
+        "gap": [
+          null,
+          null
+        ],
+        "radius": 12,
+        "font": 13,
+        "lh": "normal"
+      }
+    ],
+    "reportRows": [
+      {
+        "tag": "div",
+        "cls": "report-row",
+        "text": "Вывод Текущий MO-agent не умеет запускать git/tsc/vitest.",
+        "box": [
+          372,
+          372,
+          864,
+          40
+        ],
+        "pad": [
+          10,
+          0,
+          10,
+          0
+        ],
+        "mar": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gap": [
+          16,
+          16
+        ],
+        "radius": 0,
+        "font": 13,
+        "lh": "18.85px"
+      },
+      {
+        "tag": "div",
+        "cls": "report-row",
+        "text": "Проверено 3 harness-варианта · 1 стенд",
+        "box": [
+          372,
+          412,
+          864,
+          40
+        ],
+        "pad": [
+          10,
+          0,
+          10,
+          0
+        ],
+        "mar": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gap": [
+          16,
+          16
+        ],
+        "radius": 0,
+        "font": 13,
+        "lh": "18.85px"
+      },
+      {
+        "tag": "div",
+        "cls": "report-row",
+        "text": "Риск PASS может быть ложным, если нет реального запуска.",
+        "box": [
+          372,
+          452,
+          864,
+          40
+        ],
+        "pad": [
+          10,
+          0,
+          10,
+          0
+        ],
+        "mar": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gap": [
+          16,
+          16
+        ],
+        "radius": 0,
+        "font": 13,
+        "lh": "18.85px"
+      },
+      {
+        "tag": "div",
+        "cls": "report-row",
+        "text": "Следующий шаг Запустить BL-001: boot → Catalog → 4 трека.",
+        "box": [
+          372,
+          492,
+          864,
+          39
+        ],
+        "pad": [
+          10,
+          0,
+          10,
+          0
+        ],
+        "mar": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gap": [
+          16,
+          16
+        ],
+        "radius": 0,
+        "font": 13,
+        "lh": "18.85px"
+      }
+    ],
+    "stateRows": [
+      {
+        "tag": "div",
+        "cls": "sp-state-row",
+        "text": "Назначение не привязано",
+        "box": [
+          1325,
+          264,
+          286,
+          25
+        ],
+        "pad": [
+          5,
+          0,
+          5,
+          0
+        ],
+        "mar": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gap": [
+          12,
+          12
+        ],
+        "radius": 0,
+        "font": 12,
+        "lh": "normal"
+      },
+      {
+        "tag": "div",
+        "cls": "sp-state-row",
+        "text": "Карта не прочитана",
+        "box": [
+          1325,
+          289,
+          286,
+          25
+        ],
+        "pad": [
+          5,
+          0,
+          5,
+          0
+        ],
+        "mar": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gap": [
+          12,
+          12
+        ],
+        "radius": 0,
+        "font": 12,
+        "lh": "normal"
+      },
+      {
+        "tag": "div",
+        "cls": "sp-state-row",
+        "text": "Шаги не заданы",
+        "box": [
+          1325,
+          314,
+          286,
+          25
+        ],
+        "pad": [
+          5,
+          0,
+          5,
+          0
+        ],
+        "mar": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gap": [
+          12,
+          12
+        ],
+        "radius": 0,
+        "font": 12,
+        "lh": "normal"
+      }
+    ],
+    "bricks": [
+      {
+        "tag": "span",
+        "cls": "rs-brick active",
+        "text": "164 dirty — срез дерева",
+        "box": [
+          208,
+          113,
+          140,
+          15
+        ],
+        "pad": [
+          1,
+          6,
+          1,
+          6
+        ],
+        "mar": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gap": [
+          null,
+          null
+        ],
+        "radius": 99,
+        "font": 10,
+        "lh": "normal"
+      },
+      {
+        "tag": "span",
+        "cls": "rs-brick done",
+        "text": "B08 D1 — paste → Sync",
+        "box": [
+          351,
+          113,
+          134,
+          15
+        ],
+        "pad": [
+          1,
+          6,
+          1,
+          6
+        ],
+        "mar": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gap": [
+          null,
+          null
+        ],
+        "radius": 99,
+        "font": 10,
+        "lh": "normal"
+      },
+      {
+        "tag": "span",
+        "cls": "rs-brick done",
+        "text": "B08 D2 — абзацы → блоки",
+        "box": [
+          208,
+          132,
+          152,
+          15
+        ],
+        "pad": [
+          1,
+          6,
+          1,
+          6
+        ],
+        "mar": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gap": [
+          null,
+          null
+        ],
+        "radius": 99,
+        "font": 10,
+        "lh": "normal"
+      },
+      {
+        "tag": "span",
+        "cls": "rs-brick done",
+        "text": "B08 D3 — авто-блоки",
+        "box": [
+          363,
+          132,
+          126,
+          15
+        ],
+        "pad": [
+          1,
+          6,
+          1,
+          6
+        ],
+        "mar": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gap": [
+          null,
+          null
+        ],
+        "radius": 99,
+        "font": 10,
+        "lh": "normal"
+      },
+      {
+        "tag": "span",
+        "cls": "rs-brick done",
+        "text": "B08 D4 — catalog-close + V3 URL retry",
+        "box": [
+          208,
+          151,
+          212,
+          15
+        ],
+        "pad": [
+          1,
+          6,
+          1,
+          6
+        ],
+        "mar": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gap": [
+          null,
+          null
+        ],
+        "radius": 99,
+        "font": 10,
+        "lh": "normal"
+      },
+      {
+        "tag": "span",
+        "cls": "rs-brick active",
+        "text": "Коммита нет",
+        "box": [
+          423,
+          151,
+          82,
+          15
+        ],
+        "pad": [
+          1,
+          6,
+          1,
+          6
+        ],
+        "mar": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gap": [
+          null,
+          null
+        ],
+        "radius": 99,
+        "font": 10,
+        "lh": "normal"
+      },
+      {
+        "tag": "span",
+        "cls": "rs-brick planned",
+        "text": "Живой баг upload×stem",
+        "box": [
+          208,
+          170,
+          141,
+          15
+        ],
+        "pad": [
+          1,
+          6,
+          1,
+          6
+        ],
+        "mar": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gap": [
+          null,
+          null
+        ],
+        "radius": 99,
+        "font": 10,
+        "lh": "normal"
+      },
+      {
+        "tag": "span",
+        "cls": "rs-brick planned",
+        "text": "Живой смоук B08",
+        "box": [
+          353,
+          170,
+          107,
+          15
+        ],
+        "pad": [
+          1,
+          6,
+          1,
+          6
+        ],
+        "mar": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gap": [
+          null,
+          null
+        ],
+        "radius": 99,
+        "font": 10,
+        "lh": "normal"
+      },
+      {
+        "tag": "span",
+        "cls": "rs-brick planned",
+        "text": "D4-тест до коммита",
+        "box": [
+          544,
+          113,
+          120,
+          15
+        ],
+        "pad": [
+          1,
+          6,
+          1,
+          6
+        ],
+        "mar": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gap": [
+          null,
+          null
+        ],
+        "radius": 99,
+        "font": 10,
+        "lh": "normal"
+      },
+      {
+        "tag": "span",
+        "cls": "rs-brick planned",
+        "text": "Ротация BOT_TOKEN",
+        "box": [
+          734,
+          113,
+          121,
+          15
+        ],
+        "pad": [
+          1,
+          6,
+          1,
+          6
+        ],
+        "mar": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gap": [
+          null,
+          null
+        ],
+        "radius": 99,
+        "font": 10,
+        "lh": "normal"
+      },
+      {
+        "tag": "span",
+        "cls": "rs-brick planned",
+        "text": "CF-junction 3 violations",
+        "box": [
+          734,
+          132,
+          131,
+          15
+        ],
+        "pad": [
+          1,
+          6,
+          1,
+          6
+        ],
+        "mar": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gap": [
+          null,
+          null
+        ],
+        "radius": 99,
+        "font": 10,
+        "lh": "normal"
+      },
+      {
+        "tag": "span",
+        "cls": "rs-brick planned",
+        "text": "Пилот после Ф0",
+        "box": [
+          924,
+          126,
+          98,
+          15
+        ],
+        "pad": [
+          1,
+          6,
+          1,
+          6
+        ],
+        "mar": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gap": [
+          null,
+          null
+        ],
+        "radius": 99,
+        "font": 10,
+        "lh": "normal"
+      },
+      {
+        "tag": "span",
+        "cls": "rs-brick planned",
+        "text": "Живой баг {label} vs {position}",
+        "box": [
+          1114,
+          113,
+          158,
+          26
+        ],
+        "pad": [
+          1,
+          6,
+          1,
+          6
+        ],
+        "mar": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gap": [
+          null,
+          null
+        ],
+        "radius": 99,
+        "font": 10,
+        "lh": "normal"
+      },
+      {
+        "tag": "span",
+        "cls": "rs-brick planned",
+        "text": "check-secrets в verify:ci",
+        "box": [
+          1304,
+          113,
+          134,
+          15
+        ],
+        "pad": [
+          1,
+          6,
+          1,
+          6
+        ],
+        "mar": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gap": [
+          null,
+          null
+        ],
+        "radius": 99,
+        "font": 10,
+        "lh": "normal"
+      }
+    ]
+  },
+  "spacingTop": [
+    [
+      "paddingTop:5",
+      27
+    ],
+    [
+      "paddingBottom:5",
+      27
+    ],
+    [
+      "rowGap:7",
+      25
+    ],
+    [
+      "columnGap:7",
+      25
+    ],
+    [
+      "paddingRight:2",
+      24
+    ],
+    [
+      "paddingLeft:2",
+      24
+    ],
+    [
+      "paddingRight:4",
+      22
+    ],
+    [
+      "paddingLeft:4",
+      22
+    ],
+    [
+      "paddingRight:6",
+      15
+    ],
+    [
+      "paddingLeft:6",
+      15
+    ],
+    [
+      "paddingTop:10",
+      15
+    ],
+    [
+      "paddingTop:1",
+      14
+    ],
+    [
+      "paddingBottom:1",
+      14
+    ],
+    [
+      "paddingBottom:10",
+      13
+    ],
+    [
+      "rowGap:8",
+      12
+    ],
+    [
+      "columnGap:8",
+      12
+    ],
+    [
+      "paddingRight:12",
+      12
+    ],
+    [
+      "paddingLeft:12",
+      12
+    ],
+    [
+      "paddingRight:10",
+      9
+    ],
+    [
+      "paddingBottom:6",
+      9
+    ],
+    [
+      "paddingLeft:10",
+      9
+    ],
+    [
+      "marginBottom:12",
+      9
+    ],
+    [
+      "rowGap:12",
+      7
+    ],
+    [
+      "columnGap:12",
+      7
+    ],
+    [
+      "paddingTop:4",
+      7
+    ],
+    [
+      "paddingRight:8",
+      7
+    ],
+    [
+      "paddingBottom:4",
+      7
+    ],
+    [
+      "paddingLeft:8",
+      7
+    ],
+    [
+      "paddingTop:6",
+      7
+    ],
+    [
+      "marginBottom:4",
+      7
+    ],
+    [
+      "rowGap:16",
+      6
+    ],
+    [
+      "columnGap:16",
+      6
+    ],
+    [
+      "paddingTop:2",
+      6
+    ],
+    [
+      "marginBottom:10",
+      6
+    ],
+    [
+      "marginTop:4",
+      6
+    ],
+    [
+      "rowGap:4",
+      6
+    ],
+    [
+      "columnGap:4",
+      6
+    ],
+    [
+      "paddingRight:16",
+      5
+    ],
+    [
+      "paddingLeft:16",
+      5
+    ],
+    [
+      "rowGap:10",
+      4
+    ]
+  ],
+  "uniqueSpacing": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14,
+    16,
+    18,
+    20,
+    574.83,
+    1097.28
+  ],
+  "offGrid": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    14,
+    18,
+    574.83,
+    1097.28
+  ],
+  "countVisible": 348
+}

@@ -429,12 +429,37 @@ export async function loadTrack(index: number, opts: LoadTrackOptions = {}): Pro
 
     // Step 11b: word-sync hydration
     try {
+      let cachedAlignment = track.alignmentData;
+      // Repair legacy lrclib artifacts that mapped words by index: lrclib and
+      // the chosen LRC version can split/merge lines, so old artifacts shift
+      // every later line and stop highlighting after the last lrclib line.
+      if (
+        cachedAlignment?.provider === 'lrclib-word-timed'
+        && !String(cachedAlignment.providerVersion ?? '').includes('remap2')
+        && typeof lyrics === 'string'
+        && cachedAlignment.lines?.length
+      ) {
+        const displayLines = lyrics.split(/\r?\n/);
+        const shifted = cachedAlignment.lines.length !== displayLines.length
+          || cachedAlignment.lines.some(
+            (l: any) => l.text !== displayLines[l.rawLineIndex ?? -1],
+          );
+        if (shifted) {
+          const { remapLrclibArtifact } = await import('../services/lrclib-word-alignment.service');
+          const remapped = remapLrclibArtifact(cachedAlignment, lyrics);
+          if (remapped) {
+            cachedAlignment = remapped;
+            const { updateTrackField } = await import('./idb.service');
+            await updateTrackField(track.id, { alignmentData: cachedAlignment });
+          }
+        }
+      }
       const wsInput = {
         displayLyrics: typeof lyrics === 'string' ? lyrics : '',
         hashSourceLyrics: typeof raw === 'string' ? raw : '',
         audioSource: track.vocalsData ? 'vocal-stem' as const : 'instrumental' as const,
         cachedLineMap: track.lineMap,
-        cachedAlignmentData: track.alignmentData,
+        cachedAlignmentData: cachedAlignment,
       };
       _mark('Step 11b: word-sync input ready');
       prepareWordSyncLayer(wsInput);

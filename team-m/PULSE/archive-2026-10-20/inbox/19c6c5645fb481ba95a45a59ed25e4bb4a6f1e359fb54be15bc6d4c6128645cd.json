@@ -1,0 +1,17 @@
+{
+  "v": 2,
+  "idem": "19c6c5645fb481ba95a45a59ed25e4bb4a6f1e359fb54be15bc6d4c6128645cd",
+  "kind": "chat",
+  "agent": "CEO",
+  "task": "connect3",
+  "session": "ses_f4c9be6a0ffeqQDVIE9AxbwNeV",
+  "text": "PULSE: связь после рестарта. Это пинг через дверь, отвечать не обязательно.",
+  "createdAt": "2026-10-19T13:07:03.506Z",
+  "updatedAt": "2026-10-19T15:10:22.500Z",
+  "status": "done",
+  "attempts": 1,
+  "sentAt": "2026-10-19T13:07:03.616Z",
+  "deliveredAt": "2026-10-19T15:10:22.490Z",
+  "lastError": null,
+  "sessionAgent": "007"
+}

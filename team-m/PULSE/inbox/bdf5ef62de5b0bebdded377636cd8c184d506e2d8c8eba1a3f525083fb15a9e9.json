@@ -1,0 +1,17 @@
+{
+  "v": 2,
+  "idem": "bdf5ef62de5b0bebdded377636cd8c184d506e2d8c8eba1a3f525083fb15a9e9",
+  "kind": "chat",
+  "agent": "CEO",
+  "task": "chat",
+  "session": "ses_e9648b7dcffeaDInCI6d9JFPcq",
+  "text": "ТЕСТ ИНСТРУМЕНТА, ничего не читай и не рассуждай. Вызови инструмент pulse с параметрами {action:\"status\"}. Если такого инструмента у тебя нет — ответь ровно: НЕТ ТУЛА. Больше ничего не делай.",
+  "createdAt": "2026-10-23T17:06:16.820Z",
+  "updatedAt": "2026-10-23T17:06:16.836Z",
+  "status": "sent",
+  "attempts": 1,
+  "sentAt": "2026-10-23T17:06:16.836Z",
+  "deliveredAt": null,
+  "lastError": null,
+  "sessionAgent": "ceo"
+}

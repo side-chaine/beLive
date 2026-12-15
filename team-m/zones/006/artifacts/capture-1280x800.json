@@ -1,0 +1,1012 @@
+{
+  "capturedAt": "2026-10-19T20:22:20.305Z",
+  "url": "http://localhost:5173",
+  "viewport": {
+    "w": 1280,
+    "h": 800,
+    "checkTarget": false
+  },
+  "reference": null,
+  "measured": {
+    "url": "http://localhost:5173/",
+    "title": "Pulse Harness",
+    "viewport": {
+      "w": 1280,
+      "h": 800,
+      "dpr": 1.0000000149011612
+    },
+    "overflow": {
+      "doc": 1280,
+      "body": 1280,
+      "inner": 1280
+    },
+    "boxes": {
+      "shell": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 800,
+        "bg": "rgb(5, 13, 22)",
+        "border": "rgb(230, 237, 243)",
+        "radius": "0px",
+        "font": "\"JetBrains Mono\", \"Cascadia Code\", ui-monospace, monospace",
+        "size": "13px",
+        "weight": "400",
+        "color": "rgb(230, 237, 243)",
+        "padding": "16px"
+      },
+      "topbar": {
+        "x": 16,
+        "y": 16,
+        "w": 1248,
+        "h": 60,
+        "bg": "rgb(11, 23, 29)",
+        "border": "rgb(27, 42, 47)",
+        "radius": "12px",
+        "font": "\"JetBrains Mono\", \"Cascadia Code\", ui-monospace, monospace",
+        "size": "13px",
+        "weight": "400",
+        "color": "rgb(230, 237, 243)",
+        "padding": "0px 20px"
+      },
+      "roadmap": {
+        "x": 16,
+        "y": 92,
+        "w": 1248,
+        "h": 106,
+        "bg": "rgb(11, 23, 29)",
+        "border": "rgb(27, 42, 47)",
+        "radius": "12px",
+        "font": "Inter, \"Segoe UI\", system-ui, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "color": "rgb(230, 237, 243)",
+        "padding": "8px 16px"
+      },
+      "left": {
+        "x": 17,
+        "y": 215,
+        "w": 259,
+        "h": 568,
+        "bg": "rgba(0, 0, 0, 0)",
+        "border": "rgb(230, 237, 243)",
+        "radius": "12px",
+        "font": "Inter, \"Segoe UI\", system-ui, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "color": "rgb(230, 237, 243)",
+        "padding": "10px 12px 20px"
+      },
+      "stage": {
+        "x": 276,
+        "y": 214,
+        "w": 688,
+        "h": 570,
+        "bg": "rgb(12, 23, 29)",
+        "border": "rgb(27, 42, 47)",
+        "radius": "12px",
+        "font": "\"JetBrains Mono\", \"Cascadia Code\", ui-monospace, monospace",
+        "size": "13px",
+        "weight": "400",
+        "color": "rgb(230, 237, 243)",
+        "padding": "0px"
+      },
+      "right": {
+        "x": 965,
+        "y": 215,
+        "w": 299,
+        "h": 568,
+        "bg": "rgb(11, 23, 29)",
+        "border": "rgb(27, 42, 47)",
+        "radius": "12px",
+        "font": "Inter, \"Segoe UI\", system-ui, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "color": "rgb(230, 237, 243)",
+        "padding": "16px 18px 20px"
+      },
+      "group": {
+        "x": 3,
+        "y": 58,
+        "w": 225,
+        "h": 183,
+        "bg": "rgba(122, 224, 160, 0.05)",
+        "border": "rgba(122, 224, 160, 0.35)",
+        "radius": "12px",
+        "font": "Inter, \"Segoe UI\", system-ui, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "color": "rgb(230, 237, 243)",
+        "padding": "10px 12px"
+      },
+      "row": {
+        "x": 16,
+        "y": 122,
+        "w": 199,
+        "h": 36,
+        "bg": "rgba(0, 0, 0, 0)",
+        "border": "rgb(27, 42, 47) rgb(230, 237, 243) rgb(230, 237, 243)",
+        "radius": "8px",
+        "font": "Inter, \"Segoe UI\", system-ui, sans-serif",
+        "size": "12px",
+        "weight": "400",
+        "color": "rgb(230, 237, 243)",
+        "padding": "5px 2px"
+      },
+      "staffRow": {
+        "x": 16,
+        "y": -37,
+        "w": 199,
+        "h": 36,
+        "bg": "rgba(0, 0, 0, 0)",
+        "border": "rgb(27, 42, 47) rgb(230, 237, 243) rgb(230, 237, 243)",
+        "radius": "8px",
+        "font": "Inter, \"Segoe UI\", system-ui, sans-serif",
+        "size": "12px",
+        "weight": "400",
+        "color": "rgb(230, 237, 243)",
+        "padding": "5px 2px"
+      },
+      "taskCard": null,
+      "stepCard": null,
+      "statusStrip": {
+        "x": 277,
+        "y": 279,
+        "w": 686,
+        "h": 26,
+        "bg": "rgba(0, 0, 0, 0)",
+        "border": "rgba(255, 255, 255, 0.32) rgba(255, 255, 255, 0.32) rgb(27, 42, 47)",
+        "radius": "0px",
+        "font": "\"JetBrains Mono\", \"Cascadia Code\", ui-monospace, monospace",
+        "size": "11px",
+        "weight": "400",
+        "color": "rgba(255, 255, 255, 0.32)",
+        "padding": "4px 14px 6px"
+      },
+      "statusRow": null,
+      "primaryButton": {
+        "x": 907,
+        "y": 708,
+        "w": 40,
+        "h": 40,
+        "bg": "rgb(152, 224, 80)",
+        "border": "rgb(7, 16, 8)",
+        "radius": "10px",
+        "font": "\"JetBrains Mono\", \"Cascadia Code\", ui-monospace, monospace",
+        "size": "13px",
+        "weight": "400",
+        "color": "rgb(7, 16, 8)",
+        "padding": "2px 8px"
+      },
+      "brick": {
+        "x": 192,
+        "y": 59,
+        "w": 123,
+        "h": 16,
+        "bg": "rgba(0, 0, 0, 0)",
+        "border": "rgb(152, 224, 80)",
+        "radius": "99px",
+        "font": "Inter, \"Segoe UI\", system-ui, sans-serif",
+        "size": "10px",
+        "weight": "400",
+        "color": "rgb(152, 224, 80)",
+        "padding": "1px 6px"
+      },
+      "lamp": {
+        "x": 18,
+        "y": 137,
+        "w": 8,
+        "h": 8,
+        "bg": "rgb(152, 224, 80)",
+        "border": "rgb(152, 224, 80)",
+        "radius": "50%",
+        "font": "Inter, \"Segoe UI\", system-ui, sans-serif",
+        "size": "12px",
+        "weight": "400",
+        "color": "rgb(230, 237, 243)",
+        "padding": "0px"
+      },
+      "sigil": {
+        "x": 33,
+        "y": -29,
+        "w": 22,
+        "h": 22,
+        "bg": "rgb(123, 56, 50)",
+        "border": "rgb(230, 237, 243)",
+        "radius": "50%",
+        "font": "\"Cascadia Code\", Consolas, monospace",
+        "size": "10px",
+        "weight": "400",
+        "color": "rgb(230, 237, 243)",
+        "padding": "0px"
+      }
+    },
+    "typography": {
+      "headings": [
+        {
+          "text": "Pulse Harness — панель управления агентами",
+          "font": "\"JetBrains Mono\", \"Cascadia Code\", ui-monospace, monospace",
+          "size": "26px",
+          "weight": "700",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(230, 237, 243)",
+          "tag": "h1",
+          "cls": "sr-only"
+        },
+        {
+          "text": "Контакты и активные задачи",
+          "font": "\"JetBrains Mono\", \"Cascadia Code\", ui-monospace, monospace",
+          "size": "19.5px",
+          "weight": "700",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(230, 237, 243)",
+          "tag": "h2",
+          "cls": "sr-only"
+        },
+        {
+          "text": "Чат агента",
+          "font": "\"JetBrains Mono\", \"Cascadia Code\", ui-monospace, monospace",
+          "size": "19.5px",
+          "weight": "700",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(230, 237, 243)",
+          "tag": "h2",
+          "cls": "sr-only"
+        },
+        {
+          "text": "Шаги и состояние",
+          "font": "\"JetBrains Mono\", \"Cascadia Code\", ui-monospace, monospace",
+          "size": "19.5px",
+          "weight": "700",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(230, 237, 243)",
+          "tag": "h2",
+          "cls": "sr-only"
+        },
+        {
+          "text": "P14 — сдан, БРО. TaskCard и StepCard теперь живые на MO-sync-word.",
+          "font": "\"JetBrains Mono\", \"Cascadia Code\", ui-monospace, monospace",
+          "size": "18px",
+          "weight": "700",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(230, 237, 243)",
+          "tag": "h3",
+          "cls": "report-title"
+        },
+        {
+          "text": "P15 — частично, БРО. Не буду говорить «готово», потому что StepCard всё ещё чест",
+          "font": "\"JetBrains Mono\", \"Cascadia Code\", ui-monospace, monospace",
+          "size": "18px",
+          "weight": "700",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(230, 237, 243)",
+          "tag": "h3",
+          "cls": "report-title"
+        },
+        {
+          "text": "P16 — СРАБОТАЛО, БРО! StepCard теперь live и показывает реальные шаги.",
+          "font": "\"JetBrains Mono\", \"Cascadia Code\", ui-monospace, monospace",
+          "size": "18px",
+          "weight": "700",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(230, 237, 243)",
+          "tag": "h3",
+          "cls": "report-title"
+        },
+        {
+          "text": "P17 — сдан, БРО. Хорошая точка: оболочка reference, TaskCard и StepCard live.",
+          "font": "\"JetBrains Mono\", \"Cascadia Code\", ui-monospace, monospace",
+          "size": "18px",
+          "weight": "700",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(230, 237, 243)",
+          "tag": "h3",
+          "cls": "report-title"
+        },
+        {
+          "text": "P18 — сдан, БРО. Report-ready теперь live, AX-tree получен, fixture закрыт от бо",
+          "font": "\"JetBrains Mono\", \"Cascadia Code\", ui-monospace, monospace",
+          "size": "18px",
+          "weight": "700",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(230, 237, 243)",
+          "tag": "h3",
+          "cls": "report-title"
+        },
+        {
+          "text": "P19 — сдан, БРО. Визуальный контур закрыт, остались только честные synthetic-сос",
+          "font": "\"JetBrains Mono\", \"Cascadia Code\", ui-monospace, monospace",
+          "size": "18px",
+          "weight": "700",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(230, 237, 243)",
+          "tag": "h3",
+          "cls": "report-title"
+        },
+        {
+          "text": "Готово, БРО. h сдан.",
+          "font": "\"JetBrains Mono\", \"Cascadia Code\", ui-monospace, monospace",
+          "size": "18px",
+          "weight": "700",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(230, 237, 243)",
+          "tag": "h3",
+          "cls": "report-title"
+        },
+        {
+          "text": "Objective",
+          "font": "\"JetBrains Mono\", \"Cascadia Code\", ui-monospace, monospace",
+          "size": "18px",
+          "weight": "700",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(230, 237, 243)",
+          "tag": "h3",
+          "cls": "report-title"
+        }
+      ],
+      "labels": [
+        {
+          "text": "Atria-Dawn-Preview",
+          "font": "\"JetBrains Mono\", \"Cascadia Code\", ui-monospace, monospace",
+          "size": "11px",
+          "weight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgba(230, 237, 243, 0.44)",
+          "tag": "button",
+          "cls": "pill model-pill"
+        },
+        {
+          "text": "‹",
+          "font": "Inter, \"Segoe UI\", system-ui, sans-serif",
+          "size": "11px",
+          "weight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(135, 149, 127)",
+          "tag": "button",
+          "cls": "an-x"
+        },
+        {
+          "text": "ШТАБ",
+          "font": "Inter, \"Segoe UI\", system-ui, sans-serif",
+          "size": "11px",
+          "weight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "0.88px",
+          "color": "rgb(125, 138, 143)",
+          "tag": "span",
+          "cls": "an-gtitle"
+        },
+        {
+          "text": "EO CEO CEO CEO · Стратег сессия",
+          "font": "Inter, \"Segoe UI\", system-ui, sans-serif",
+          "size": "12px",
+          "weight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(230, 237, 243)",
+          "tag": "button",
+          "cls": "an-row  st-idle"
+        },
+        {
+          "text": "CEO",
+          "font": "\"Cascadia Code\", Consolas, monospace",
+          "size": "12px",
+          "weight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(125, 138, 143)",
+          "tag": "span",
+          "cls": "an-agent"
+        },
+        {
+          "text": "CEO",
+          "font": "\"Cascadia Code\", Consolas, monospace",
+          "size": "9px",
+          "weight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(152, 224, 80)",
+          "tag": "span",
+          "cls": "an-status st-CEO"
+        },
+        {
+          "text": "CEO · Стратег",
+          "font": "Inter, \"Segoe UI\", system-ui, sans-serif",
+          "size": "12px",
+          "weight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(230, 237, 243)",
+          "tag": "span",
+          "cls": "an-task"
+        },
+        {
+          "text": "ck 003_Dock coordinator 003_Dock · хранитель порядка работает",
+          "font": "Inter, \"Segoe UI\", system-ui, sans-serif",
+          "size": "12px",
+          "weight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(230, 237, 243)",
+          "tag": "button",
+          "cls": "an-row on st-busy"
+        },
+        {
+          "text": "003_Dock",
+          "font": "\"Cascadia Code\", Consolas, monospace",
+          "size": "12px",
+          "weight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(125, 138, 143)",
+          "tag": "span",
+          "cls": "an-agent"
+        },
+        {
+          "text": "coordinator",
+          "font": "\"Cascadia Code\", Consolas, monospace",
+          "size": "9px",
+          "weight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(92, 200, 255)",
+          "tag": "span",
+          "cls": "an-status st-coordinator"
+        },
+        {
+          "text": "003_Dock · хранитель порядка",
+          "font": "Inter, \"Segoe UI\", system-ui, sans-serif",
+          "size": "12px",
+          "weight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(230, 237, 243)",
+          "tag": "span",
+          "cls": "an-task"
+        },
+        {
+          "text": "АКТИВНЫЕ · B08 · БОЕВАЯ ФИКСАЦИЯ (Ф0)",
+          "font": "Inter, \"Segoe UI\", system-ui, sans-serif",
+          "size": "11px",
+          "weight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "0.88px",
+          "color": "rgb(152, 224, 80)",
+          "tag": "span",
+          "cls": "an-gtitle"
+        },
+        {
+          "text": "SY MO-sync-word сессия",
+          "font": "Inter, \"Segoe UI\", system-ui, sans-serif",
+          "size": "12px",
+          "weight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(230, 237, 243)",
+          "tag": "button",
+          "cls": "an-row  "
+        },
+        {
+          "text": "MO-sync-word",
+          "font": "\"Cascadia Code\", Consolas, monospace",
+          "size": "12px",
+          "weight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(125, 138, 143)",
+          "tag": "span",
+          "cls": "an-agent"
+        },
+        {
+          "text": "сессия",
+          "font": "Inter, \"Segoe UI\", system-ui, sans-serif",
+          "size": "12px",
+          "weight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(230, 237, 243)",
+          "tag": "span",
+          "cls": "an-task"
+        },
+        {
+          "text": "UP MO-upload сессия",
+          "font": "Inter, \"Segoe UI\", system-ui, sans-serif",
+          "size": "12px",
+          "weight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(230, 237, 243)",
+          "tag": "button",
+          "cls": "an-row  "
+        },
+        {
+          "text": "MO-upload",
+          "font": "\"Cascadia Code\", Consolas, monospace",
+          "size": "12px",
+          "weight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(125, 138, 143)",
+          "tag": "span",
+          "cls": "an-agent"
+        },
+        {
+          "text": "сессия",
+          "font": "Inter, \"Segoe UI\", system-ui, sans-serif",
+          "size": "12px",
+          "weight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(230, 237, 243)",
+          "tag": "span",
+          "cls": "an-task"
+        },
+        {
+          "text": "ST MO-stem сессия",
+          "font": "Inter, \"Segoe UI\", system-ui, sans-serif",
+          "size": "12px",
+          "weight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(230, 237, 243)",
+          "tag": "button",
+          "cls": "an-row  "
+        },
+        {
+          "text": "MO-stem",
+          "font": "\"Cascadia Code\", Consolas, monospace",
+          "size": "12px",
+          "weight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(125, 138, 143)",
+          "tag": "span",
+          "cls": "an-agent"
+        },
+        {
+          "text": "сессия",
+          "font": "Inter, \"Segoe UI\", system-ui, sans-serif",
+          "size": "12px",
+          "weight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(230, 237, 243)",
+          "tag": "span",
+          "cls": "an-task"
+        },
+        {
+          "text": "АКТИВНЫЕ · B08 · МАРКЕРЫ: СТАТУС P0",
+          "font": "Inter, \"Segoe UI\", system-ui, sans-serif",
+          "size": "11px",
+          "weight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "0.88px",
+          "color": "rgb(152, 224, 80)",
+          "tag": "span",
+          "cls": "an-gtitle"
+        },
+        {
+          "text": "SY Sync сессия",
+          "font": "Inter, \"Segoe UI\", system-ui, sans-serif",
+          "size": "12px",
+          "weight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(230, 237, 243)",
+          "tag": "button",
+          "cls": "an-row  "
+        },
+        {
+          "text": "Sync",
+          "font": "\"Cascadia Code\", Consolas, monospace",
+          "size": "12px",
+          "weight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(125, 138, 143)",
+          "tag": "span",
+          "cls": "an-agent"
+        },
+        {
+          "text": "сессия",
+          "font": "Inter, \"Segoe UI\", system-ui, sans-serif",
+          "size": "12px",
+          "weight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(230, 237, 243)",
+          "tag": "span",
+          "cls": "an-task"
+        },
+        {
+          "text": "АКТИВНЫЕ · MO-RELEASE · ПЕРВЫЙ АУДИТ КОНТУРА",
+          "font": "Inter, \"Segoe UI\", system-ui, sans-serif",
+          "size": "11px",
+          "weight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "0.88px",
+          "color": "rgb(152, 224, 80)",
+          "tag": "span",
+          "cls": "an-gtitle"
+        },
+        {
+          "text": "RE MO-release сессия",
+          "font": "Inter, \"Segoe UI\", system-ui, sans-serif",
+          "size": "12px",
+          "weight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(230, 237, 243)",
+          "tag": "button",
+          "cls": "an-row  "
+        },
+        {
+          "text": "MO-release",
+          "font": "\"Cascadia Code\", Consolas, monospace",
+          "size": "12px",
+          "weight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(125, 138, 143)",
+          "tag": "span",
+          "cls": "an-agent"
+        },
+        {
+          "text": "сессия",
+          "font": "Inter, \"Segoe UI\", system-ui, sans-serif",
+          "size": "12px",
+          "weight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "color": "rgb(230, 237, 243)",
+          "tag": "span",
+          "cls": "an-task"
+        },
+        {
+          "text": "MO · LIVE",
+          "font": "Inter, \"Segoe UI\", system-ui, sans-serif",
+          "size": "11px",
+          "weight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "0.88px",
+          "color": "rgb(125, 138, 143)",
+          "tag": "span",
+          "cls": "an-gtitle"
+        }
+      ]
+    },
+    "focusables": [
+      {
+        "tag": "button",
+        "text": "Atria-Dawn-Preview",
+        "tabindex": null
+      },
+      {
+        "tag": "input",
+        "text": "поиск…",
+        "tabindex": null
+      },
+      {
+        "tag": "button",
+        "text": "‹",
+        "tabindex": null
+      },
+      {
+        "tag": "button",
+        "text": "EO CEO CEO CEO · Стратег сессия",
+        "tabindex": null
+      },
+      {
+        "tag": "button",
+        "text": "ck 003_Dock coordinator 003_Dock · хранитель порядка работае",
+        "tabindex": null
+      },
+      {
+        "tag": "button",
+        "text": "SY MO-sync-word сессия",
+        "tabindex": null
+      },
+      {
+        "tag": "button",
+        "text": "UP MO-upload сессия",
+        "tabindex": null
+      },
+      {
+        "tag": "button",
+        "text": "ST MO-stem сессия",
+        "tabindex": null
+      },
+      {
+        "tag": "button",
+        "text": "SY Sync сессия",
+        "tabindex": null
+      },
+      {
+        "tag": "button",
+        "text": "RE MO-release сессия",
+        "tabindex": null
+      },
+      {
+        "tag": "button",
+        "text": "DO MO-dock live —",
+        "tabindex": null
+      },
+      {
+        "tag": "button",
+        "text": "LO MO-loop live —",
+        "tabindex": null
+      },
+      {
+        "tag": "button",
+        "text": "MO MO-mode-switch live —",
+        "tabindex": null
+      },
+      {
+        "tag": "button",
+        "text": "ST MO-stem live —",
+        "tabindex": null
+      },
+      {
+        "tag": "button",
+        "text": "PR MO-practice live — нет сессии",
+        "tabindex": null
+      },
+      {
+        "tag": "button",
+        "text": "EN MO-engine-v3 formed —",
+        "tabindex": null
+      },
+      {
+        "tag": "button",
+        "text": "UP MO-upload formed —",
+        "tabindex": null
+      },
+      {
+        "tag": "button",
+        "text": "TR MO-transport formed — нет сессии",
+        "tabindex": null
+      },
+      {
+        "tag": "button",
+        "text": "SY MO-sync-word formed —",
+        "tabindex": null
+      },
+      {
+        "tag": "button",
+        "text": "LY MO-lyrics formed — нет сессии",
+        "tabindex": null
+      },
+      {
+        "tag": "button",
+        "text": "WE MO-welcome formed — нет сессии",
+        "tabindex": null
+      },
+      {
+        "tag": "button",
+        "text": "US MO-user-room formed —",
+        "tabindex": null
+      },
+      {
+        "tag": "button",
+        "text": "SE MO-session-SP formed —",
+        "tabindex": null
+      },
+      {
+        "tag": "button",
+        "text": "US MO-usage formed — нет сессии",
+        "tabindex": null
+      },
+      {
+        "tag": "button",
+        "text": "TR MO-track-loader formed —",
+        "tabindex": null
+      },
+      {
+        "tag": "button",
+        "text": "V3 MO-v3-interceptor formed — нет сессии",
+        "tabindex": null
+      },
+      {
+        "tag": "button",
+        "text": "CA MO-catalog new — нет сессии",
+        "tabindex": null
+      },
+      {
+        "tag": "button",
+        "text": "Ещё",
+        "tabindex": null
+      },
+      {
+        "tag": "article",
+        "text": "▤ P14 — сдан, БРО. TaskCard и StepCard теперь живые на MO-sy",
+        "tabindex": "0"
+      },
+      {
+        "tag": "article",
+        "text": "▤ P15 — частично, БРО. Не буду говорить «готово», потому что",
+        "tabindex": "0"
+      },
+      {
+        "tag": "article",
+        "text": "▤ P16 — СРАБОТАЛО, БРО! StepCard теперь live и показывает ре",
+        "tabindex": "0"
+      },
+      {
+        "tag": "article",
+        "text": "▤ P17 — сдан, БРО. Хорошая точка: оболочка reference, TaskCa",
+        "tabindex": "0"
+      },
+      {
+        "tag": "article",
+        "text": "▤ P18 — сдан, БРО. Report-ready теперь live, AX-tree получен",
+        "tabindex": "0"
+      },
+      {
+        "tag": "article",
+        "text": "▤ P19 — сдан, БРО. Визуальный контур закрыт, остались только",
+        "tabindex": "0"
+      },
+      {
+        "tag": "article",
+        "text": "▤ Готово, БРО. h сдан. 007 · отчёт готов ● Отчёт готов Сводк",
+        "tabindex": "0"
+      },
+      {
+        "tag": "article",
+        "text": "▤ Objective compaction · отчёт готов ● Отчёт готов Сводка Ob",
+        "tabindex": "0"
+      },
+      {
+        "tag": "button",
+        "text": "Прикрепить файл",
+        "tabindex": null
+      },
+      {
+        "tag": "textarea",
+        "text": "Написать 003_Dock через дверь…",
+        "tabindex": null
+      },
+      {
+        "tag": "button",
+        "text": "Голосовой ввод",
+        "tabindex": null
+      },
+      {
+        "tag": "button",
+        "text": "АГЕНТ",
+        "tabindex": null
+      }
+    ],
+    "lowContrast": [],
+    "a11y": {
+      "focusableCount": 40,
+      "ariaLabelCount": 20,
+      "roleCount": 17,
+      "headingCount": 12,
+      "imagesWithoutAlt": 0
+    },
+    "tokens": {
+      "bg": "#050d16",
+      "bg2": "#071019",
+      "panel": "#0b171d",
+      "panel2": "#0c171d",
+      "ink": "#e6edf3",
+      "mut": "#7d8a8f",
+      "dim": "#87957f",
+      "acc": "#98e050",
+      "line": "#1b2a2f",
+      "gold": "#e0a45a",
+      "red": "#f06a5a",
+      "font": "Inter, \"Segoe UI\", system-ui, sans-serif"
+    },
+    "bodyText": "Pulse Harness — панель управления агентами\nКонтакты и активные задачи\nЧат агента\nШаги и состояние\nPulse\nHarness\nopencode\nконтакт: 003_Dock\nмо\nAtria-Dawn-Preview\nCEO\nДорожная карта\nФ0 · Фиксация месяца\n4/8\n164 dirty — срез дерева\nB08 D1 — paste → Sync\nB08 D2 — абзацы → блоки\nB08 D3 — авто-блоки\nB08 D4 — catalog-close + V3 URL retry\nКоммита нет\nЖивой баг upload×stem\nЖивой смоук B08\nФ0.5 · Тест D4\n0/1\nD4-тест до коммита\nФ1 · CF-батч\n0/2\nРотация BOT_TOKEN\nCF-junction 3 violations\nФ2 · Пилот MO-track-loader\n0/1\nПилот после Ф0\nФ3 · upload × stem\n0/1\nЖивой баг {label} vs {position}\nФ4 · Гигиена реестра\n0/1\ncheck-secrets в verify:ci\n29%\nКОНТАКТЫ\n17\n‹\nШТАБ\n2\nEO\nCEO\nCEO\nCEO · Стратег\nсессия\nck\n003_Dock\ncoordinator\n003_Dock · хранитель порядка\nработает\nАКТИВНЫЕ · B08 · БОЕВАЯ ФИКСАЦИЯ (Ф0)\nБРИФИНГ\nf0-b08-battle · брифинг отправлен\nSY\nMO-sync-word\nсессия\nUP\nMO-upload\nсессия\nST\nMO-stem\nсессия\nАКТИВНЫЕ · B08 · МАРКЕРЫ: СТАТУС P0\nБРИФИНГ\nb08-markers-status · брифинг отправлен\nSY\nSync\nсессия\nАКТИВНЫЕ · MO-RELEASE · ПЕРВЫЙ АУДИТ КОНТУРА\nБРИФИНГ\nrelease-audit-01 · брифинг отправлен\nRE\nMO-release\nсессия\nMO · LIVE\n5\nDO\nMO-dock\nlive\n—\nLO\nMO-loop\nlive\n—\nMO\nMO-mode-switch\nlive\n—\nST\nMO-stem\nlive\n—\nPR\nMO-p"
+  },
+  "checks": [],
+  "diffs": [],
+  "a11y": null,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "focusOrder": [
+    {
+      "tag": "button",
+      "text": "Atria-Dawn-Preview"
+    },
+    {
+      "tag": "input",
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "text": "‹"
+    },
+    {
+      "tag": "button",
+      "text": "EO CEO CEO CEO · Стратег сессия"
+    },
+    {
+      "tag": "button",
+      "text": "ck 003_Dock coordinator 003_Dock · хранитель порядка работае"
+    },
+    {
+      "tag": "button",
+      "text": "SY MO-sync-word сессия"
+    },
+    {
+      "tag": "button",
+      "text": "UP MO-upload сессия"
+    },
+    {
+      "tag": "button",
+      "text": "ST MO-stem сессия"
+    },
+    {
+      "tag": "button",
+      "text": "SY Sync сессия"
+    },
+    {
+      "tag": "button",
+      "text": "RE MO-release сессия"
+    },
+    {
+      "tag": "button",
+      "text": "DO MO-dock live —"
+    },
+    {
+      "tag": "button",
+      "text": "LO MO-loop live —"
+    }
+  ],
+  "axTree": {
+    "nodes": 1852,
+    "roles": {
+      "RootWebArea": 1,
+      "none": 489,
+      "generic": 151,
+      "heading": 12,
+      "banner": 1,
+      "region": 14,
+      "StaticText": 509,
+      "button": 32,
+      "separator": 2,
+      "InlineTextBox": 596,
+      "sectionheader": 14,
+      "navigation": 1,
+      "main": 1,
+      "complementary": 1,
+      "textbox": 2,
+      "status": 1,
+      "log": 1,
+      "article": 8,
+      "group": 8,
+      "DisclosureTriangle": 8
+    }
+  },
+  "states": {
+    "captured": [
+      "default"
+    ],
+    "notCaptured": [
+      "free",
+      "working",
+      "waiting",
+      "blocked",
+      "report-ready",
+      "error",
+      "empty"
+    ]
+  }
+}

@@ -76,7 +76,7 @@ interface Props {
 
 // Палитра md1 §6. Токены src/theme не сверены («не установлено»).
 const C = {
-  ref: '#FFB020', voice: '#60A5FA', creak: '#C084FC',
+  ref: '#60A5FA', voice: '#FFB020', creak: '#C084FC',
   seam: 'rgba(255,140,0,.07)', seamEdge: 'rgba(255,140,0,.30)',
   text2: 'rgba(255,255,255,.62)', grid: 'rgba(255,255,255,.06)',
 }
@@ -736,7 +736,7 @@ function draw(
   const layerVoice = d.presentation?.voice ?? d.voice
   const sr = d.meta.sr
   const st = stepSec(d)
-  const mode = presentationMode ?? 'split'
+  const mode = presentationMode ?? 'shared'
   const splitMode = mode === 'split'
   const refBandBottom = splitMode ? H / 2 : H
   const X = (t: number): number => (t - view.w0) / (view.w1 - view.w0) * W
@@ -826,6 +826,12 @@ function draw(
   let octRawDebug: OctDebug | null = null
   let rf = rfRaw
   const vf = inWin(layerVoice)
+  // OWNER 2026-12-15: оранжевый контур голоса в shared идёт от плейхэда назад до края окна —
+  // показываем всю спетую историю в пределах вьюпорта; вперёд плейхэда не рисуем (F-06:
+  // кадры на паузе штампуются в будущее). split остаётся диагностическим и не режется.
+  const FUTURE_EPS_SEC = 0.05
+  const fromNow = <T extends { tContent: number }>(fr: T[]): T[] =>
+    splitMode ? fr : fr.filter((f) => f.tContent / sr <= now + FUTURE_EPS_SEC)
   // A8 raw-слой: не меняет канон и не пишет в стор, только рисует сравнение.
   let a8RawFrames: Frame[] = []
   let a8RawSmoothed: Frame[] = []
@@ -1239,12 +1245,12 @@ function draw(
     // и не имеет права утверждать высоту наравне с кривой (ответ Гвен4 на Q2).
     const f1Notes = input.contour.notes
     const ny = (c: number): number => Math.min(H - 2, Math.max(2, Yv(c)))
-    ctx.strokeStyle = '#FFB020'
+    ctx.strokeStyle = '#60A5FA'
     ctx.lineCap = 'round'
     ctx.lineJoin = 'round'
     // 1) Плашки нот — фон. Плашка не создаёт второго объекта: объект = нота (Б12).
     ctx.setLineDash([])
-    ctx.fillStyle = 'rgba(255,176,32,0.13)'
+    ctx.fillStyle = 'rgba(96,165,250,0.13)'
     for (let ni = 0; ni < f1Notes.length; ni += 1) {
       const n = f1Notes[ni]
       if (!n) continue
@@ -1256,7 +1262,7 @@ function draw(
     }
     // 2) Кривая питча внутри ноты — живая линия по кадрам. Медиана-3 по Y снимает
     // одиночные спайки и сохраняет вибрато. Кадр здесь даёт форму, объект — нота (R1).
-    ctx.strokeStyle = '#FFB020'
+    ctx.strokeStyle = '#60A5FA'
     ctx.lineWidth = 2.4
     ctx.lineCap = 'round'
     ctx.lineJoin = 'round'
@@ -1447,11 +1453,13 @@ function draw(
     const spanSec = splitMode ? vModel.w1 - vModel.w0 : view.w1 - view.w0
     const clip: [number, number] = splitMode ? [vModel.w0, vModel.w1] : [view.w0, view.w1]
     const geom = splitMode ? { xf: Xv, yf: Yv, yMin: H / 2 + 2, yMax: H - 2 } : undefined
-    if (wideVoice.length > 0) {
-      paint(vf, 'voice', C.voice, 1.8, (f) => voiceStyleOf(f as VoiceFrame, d.meta.confFloor), false, geom)
+    const voiced = fromNow(vf)
+    const wide = fromNow(wideVoice)
+    if (wide.length > 0) {
+      paint(voiced, 'voice', C.voice, 1.8, (f) => voiceStyleOf(f as VoiceFrame, d.meta.confFloor), false, geom)
       ctx.save()
       ctx.globalAlpha = 0.16
-      paintNotes(ctx, { W, H, X: geom?.xf ?? X, Y: geom?.yf ?? Y }, buildNotes(toSeg(wideVoice)), C.voice, 'voice', null, notesOut, spanSec, clip)
+      paintNotes(ctx, { W, H, X: geom?.xf ?? X, Y: geom?.yf ?? Y }, buildNotes(toSeg(wide)), C.voice, 'voice', null, notesOut, spanSec, clip)
       ctx.restore()
     }
   }

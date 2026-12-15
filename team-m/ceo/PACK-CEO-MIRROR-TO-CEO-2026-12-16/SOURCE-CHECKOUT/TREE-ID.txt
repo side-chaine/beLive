@@ -1,0 +1,65 @@
+beLive SRC SNAPSHOT · 2026-12-16 (рабочее дерево, DIRTY 459)
+branch: pitch-solutions-2026-12-10
+HEAD: e0476d6bd2ea10a3fa47ed276543b593f01b807a  (_h: снимок 2026-12-15 08:53 · 007/Пич_о · Phase 3a OWNER GO )
+main: 2206273caf3aea8e10beb864e008b6c29aecf48f
+origin/main: 2206273caf3aea8e10beb864e008b6c29aecf48f
+dirty_count: 459
+dev: http://localhost:3000/beLive/
+
+KEY FILE SHA-256 (working tree, = 16.12 00:07 recheck):
+d436405f1eca4960b1eb151769494e49530c61fb257011ae306beb20d83a7a33  src/components/pitchviz/PitchCanvas.tsx
+c892a372f1422430a6f16f2cec8a274c8e7918815585f857ef5fe8daf3e8d443  src/sandbox702/PitchVizBridge.tsx
+c997d79d03d229d3481bc80471a151ff0890493776f358088aa88018ac9023e7  src/sandbox702/pitch/PitchEngineV2Adapter.ts
+e9bf3e15902de250293d0937d82e455bc7dd57176ae0af87429111e0c4842b0b  src/components/pitchviz/PitchFullscreen.tsx
+7ffb56690dd4a890a5ee2df22e1aa9dca3e42289c1928ef22ebfc6c805406a90  src/components/RehearsalRail.tsx
+c8777aeccab6109b2152823c7c111be086d92c236085e4ee79823a067d638f14  src/components/pitchviz/useLivePitchFeed.ts
+
+git status --porcelain | head -40:
+ M .gitignore
+ M .opencode/agent/001.md
+ M .opencode/agent/002.md
+ M .opencode/agent/003.md
+ M .opencode/agent/003_2.md
+ M .opencode/agent/004.md
+ M .opencode/agent/005.md
+ M .opencode/agent/006.md
+ M .opencode/agent/007.md
+ M .opencode/agent/008.md
+ M .opencode/agent/009.md
+ M .opencode/agent/CEO_1.md
+ M .opencode/agent/agent-phone-audit.md
+ M .opencode/agent/agent-pitch.md
+ M .opencode/agent/agent-port.md
+ M .opencode/agent/agent-quest.md
+ M .opencode/agent/agent-rehearsal.md
+ M .opencode/agent/agent-show.md
+ M .opencode/agent/agent-split.md
+ M .opencode/agent/agent-studio.md
+ M .opencode/agent/agent-styles.md
+ M .opencode/agent/agent-sync.md
+ M .opencode/agent/agent-visual-fx.md
+ M .opencode/agent/arch-scout.md
+ M .opencode/agent/gateway-scout.md
+ M .opencode/agent/operator.md
+ M .opencode/agent/sync-scout.md
+ D docs/007-SPEC-STATUS.md
+ D docs/AUDIO-BEHAVIOR-SPEC.md
+ D docs/BELIVEBASE-CHARTER.md
+ D docs/BILI-CONTEXT.md
+ D docs/HISTORY-MAP-V2-V3-MIGRATION.md
+ D docs/INDEX.md
+ D docs/MAC-PC-BRIDGE-SPEC.md
+ D docs/MACRO-PACK-DUO-PHASE1.md
+ D docs/PLAN-v3.3-CANONICAL.md
+ D docs/SCOUT-REPORT-gateway-audio-deps.md
+ D docs/SONNET-REPORT-13-DUO-STRATEGY.md
+ D docs/STRATEGY-V3-DUO-FIRST.md
+ D docs/SYNC-PROTOCOL.md
+... (total 459)
+
+git diff --stat (tail):
+ src/sync/components/SyncLyrics.tsx                 |    4 +-
+ src/sync/word-sync/types.ts                        |    4 +-
+ src/triggers/detectors/word-line.detector.ts       |    7 +-
+ src/types/user.types.ts                            |   38 +
+ 256 files changed, 1992 insertions(+), 27151 deletions(-)

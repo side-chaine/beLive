@@ -1,7 +1,7 @@
 ---
 description: "ПУЛЬС · зонный патруль [B05] agent-styles — Ателье: темы, палитры, MODE_COLORS vs цветовая ДНК be/LiVE. Волна-2."
 mode: all
-model: opencode/big-pickle
+model: opencode-go/deepseek-v4.1-flash
 steps: 80
 maxSteps: 100
 permission:

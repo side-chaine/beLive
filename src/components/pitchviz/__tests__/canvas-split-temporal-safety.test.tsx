@@ -1,6 +1,6 @@
 // C-04 · Real split / Temporal Safety.
-// MTA §5: только VERIFIED разрешает shared synchronized overlay. В split Voice живёт
-// в своей полосе и со своей шкалой, без общей X/Y-функции эталона и без сравнительных подписей.
+// OWNER product decision (2026-12-14 19:25): одна область по умолчанию (blue Reference +
+// orange user), split — явный диагностический режим (?pvizSplit) в своей полосе и шкале.
 import { act, cleanup, render } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { PitchCanvas, voicePanelModel } from '../PitchCanvas'
@@ -121,11 +121,11 @@ async function flushFrames(n = 3): Promise<void> {
   }
 }
 
-async function collect(mode: PresentationMode): Promise<Op[]> {
+async function collect(mode?: PresentationMode, now = 1): Promise<Op[]> {
   ops.length = 0
   rafQueue = []
   const r = render(
-    <PitchCanvas level="line" data={payload()} presentationMode={mode} getNow={() => 1} getDur={() => 10} />,
+    <PitchCanvas level="line" data={payload()} presentationMode={mode} getNow={() => now} getDur={() => 10} />,
   )
   await flushFrames(3)
   const out = ops.slice()
@@ -136,8 +136,8 @@ async function collect(mode: PresentationMode): Promise<Op[]> {
 describe('C-04 · split / temporal safety', () => {
   it('1. split keeps reference and voice in separate diagnostic bands', async () => {
     const o = await collect('split')
-    const refYs = ys(o, '#FFB020')
-    const voiceYs = ys(o, '#60A5FA')
+    const refYs = ys(o, '#60A5FA')
+    const voiceYs = ys(o, '#FFB020')
     expect(refYs.length).toBeGreaterThan(0)
     expect(voiceYs.length).toBeGreaterThan(0)
     expect(refYs.every((y) => y <= 120)).toBe(true)
@@ -146,10 +146,10 @@ describe('C-04 · split / temporal safety', () => {
 
   it('2. split gives voice its own time scale (not the shared overlay)', async () => {
     const split = await collect('split')
-    const splitX = xs(split, '#60A5FA')
+    const splitX = xs(split, '#FFB020')
     expect(Math.max(...splitX) - Math.min(...splitX)).toBeGreaterThan(700)
-    const shared = await collect('shared')
-    const sharedX = xs(shared, '#60A5FA')
+    const shared = await collect('shared', 3.2)
+    const sharedX = xs(shared, '#FFB020')
     expect(Math.max(...sharedX) - Math.min(...sharedX)).toBeLessThan(200)
   })
 
@@ -167,15 +167,41 @@ describe('C-04 · split / temporal safety', () => {
   })
 
   it('5. shared remains the single overlay path', async () => {
-    const o = await collect('shared')
-    const refX = xs(o, '#FFB020')
-    const voiceX = xs(o, '#60A5FA')
+    const o = await collect('shared', 3.2)
+    const refX = xs(o, '#60A5FA')
+    const voiceX = xs(o, '#FFB020')
     expect(refX.length).toBeGreaterThan(0)
     expect(voiceX.length).toBeGreaterThan(0)
     const min = Math.min(...refX)
     const max = Math.max(...refX)
     expect(voiceX.every((x) => x >= min && x <= max)).toBe(true)
     expect(Math.max(...voiceX) - Math.min(...voiceX)).toBeLessThan(200)
+  })
+
+  it('6. default both-ready draws one area (no lower band)', async () => {
+    const o = await collect(undefined, 3.2)
+    const voiceYs = ys(o, '#FFB020')
+    expect(voiceYs.length).toBeGreaterThan(0)
+    expect(voiceYs.some((y) => y < 120)).toBe(true)
+  })
+
+  it('7. Reference is drawn on both sides of the playhead', async () => {
+    const o = await collect('shared')
+    const refX = xs(o, '#60A5FA')
+    expect(Math.min(...refX)).toBeLessThan(320)
+    expect(Math.max(...refX)).toBeGreaterThan(320)
+  })
+
+  it('8. shared shows voice history behind the playhead and hides future voice; split keeps all', async () => {
+    // now=3.2 → голос (2..3 c) позади плейхэда → история видна (вся, до края окна)
+    const past = await collect('shared', 3.2)
+    expect(xs(past, '#FFB020').length).toBeGreaterThan(0)
+    // now=1.5 → голос впереди плейхэда → не рисуем
+    const future = await collect('shared', 1.5)
+    expect(xs(future, '#FFB020').length).toBe(0)
+    // split по-прежнему показывает voice независимо от playhead
+    const split = await collect('split', 1.5)
+    expect(xs(split, '#FFB020').length).toBeGreaterThan(0)
   })
 
   it('6. voice panel is independent of the reference view', () => {

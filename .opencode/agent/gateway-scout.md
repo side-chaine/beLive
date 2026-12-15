@@ -1,7 +1,7 @@
 ---
 description: beLive Gateway & Auth Scout. Читает auth-system docs, анализирует Workers и AI flow.
 mode: all
-model: opencode/big-pickle
+model: opencode-go/subq-savant-1.4-free
 steps: 60
 maxSteps: 80
 permission:

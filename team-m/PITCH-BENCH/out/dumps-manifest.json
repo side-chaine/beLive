@@ -1,0 +1,92 @@
+[
+  {
+    "slug": "breaking-the-habit",
+    "sha256": "91605dbb9d0f4516277ea13ff95259c5d5d1a9cb19b8240579a74a49a561f878",
+    "bytes": 343041,
+    "frames": 9191,
+    "stepMs": 21.3,
+    "voiced": 7279,
+    "voicedShare": 0.792,
+    "exists": true
+  },
+  {
+    "slug": "crawling",
+    "sha256": "fdd7522d9738905517c51f3ed7f31ec085f5ef79db2dac001452811eb4b9e492",
+    "bytes": 364343,
+    "frames": 9795,
+    "stepMs": 21.3,
+    "voiced": 7494,
+    "voicedShare": 0.765,
+    "exists": true
+  },
+  {
+    "slug": "from-the-inside",
+    "sha256": "02cbf5171c4b98e236a42448c83c385e0e4efb5c5f234df8ee76a376ab7cc0d4",
+    "bytes": 306701,
+    "frames": 8227,
+    "stepMs": 21.3,
+    "voiced": 6549,
+    "voicedShare": 0.796,
+    "exists": true
+  },
+  {
+    "slug": "in-the-end",
+    "sha256": "e2e0990e23176aed409ccc0f47a47db11928ca7646f205b73524244506663c59",
+    "bytes": 375614,
+    "frames": 10137,
+    "stepMs": 21.3,
+    "voiced": 7530,
+    "voicedShare": 0.743,
+    "exists": true
+  },
+  {
+    "slug": "one-step-closer",
+    "sha256": "c96ad1540082d273d043fe0aef18b6f77c23e2db35e4b173e22c7b0497c84d26",
+    "bytes": 265784,
+    "frames": 7297,
+    "stepMs": 21.3,
+    "voiced": 4973,
+    "voicedShare": 0.682,
+    "exists": true
+  },
+  {
+    "slug": "papercut",
+    "sha256": "1e295f3dcc2a58e3a975117508497d60e7b3822c37284f55f88182eaed79082d",
+    "bytes": 323247,
+    "frames": 8695,
+    "stepMs": 21.3,
+    "voiced": 6785,
+    "voicedShare": 0.78,
+    "exists": true
+  },
+  {
+    "slug": "points-of-authority",
+    "sha256": "e7d16cee9b5c0a68b81af55bccbe378ba9e560dca1ed74482c9a623b83d2b259",
+    "bytes": 351788,
+    "frames": 9386,
+    "stepMs": 21.3,
+    "voiced": 7654,
+    "voicedShare": 0.815,
+    "exists": true
+  },
+  {
+    "slug": "unforgiven-ii",
+    "sha256": "3345229037f7d2530f3abef861b8a1227e5bb479698c355f6ee2d0da23fb6633",
+    "bytes": 678235,
+    "frames": 18583,
+    "stepMs": 21.3,
+    "voiced": 11636,
+    "voicedShare": 0.626,
+    "exists": true
+  },
+  {
+    "slug": "with-you",
+    "sha256": "8e2d7feefca22e57576f0ecf5420b2b764fa77bc26820b928facae93bea28e5b",
+    "bytes": 352268,
+    "frames": 9525,
+    "stepMs": 21.3,
+    "voiced": 7015,
+    "voicedShare": 0.736,
+    "exists": true
+  }
+]

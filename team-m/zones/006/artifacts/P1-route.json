@@ -1,0 +1,31 @@
+{
+  "case": "P1-beLive-local-route",
+  "status": "PASS",
+  "date": "2026-10-19",
+  "url": "http://localhost:3000/beLive/",
+  "chrome": {
+    "cdp": "http://127.0.0.1:9222",
+    "profile": "C:\\Users\\nikit\\AppData\\Local\\Temp\\chrome-belive-real",
+    "source": "clone of real Default IndexedDB http_localhost_3000 + Local Storage + Session Storage"
+  },
+  "steps": [
+    { "step": 1, "action": "open URL", "result": "title=beLive - Трансляции для музыкантов; readyState=complete" },
+    { "step": 2, "action": "open Catalog", "result": "CATALOG visible; ВСЕ ТРЕКИ (4)" },
+    { "step": 3, "action": "click track", "result": "Linkin Park - From the Inside loaded; Rehearsal; 0:05 / 2:55" },
+    { "step": 4, "action": "open Sync", "result": "Sync panel visible: Back/Loop/Follow/Markers/Blocks/Add/Align/ZIP" }
+  ],
+  "evidence": [
+    "team-m/zones/006/artifacts/P0-beLive-boot.png",
+    "team-m/zones/006/artifacts/P1-real-catalog.png",
+    "team-m/zones/006/artifacts/P1-track-loaded2.png",
+    "team-m/zones/006/artifacts/P1-sync.png"
+  ],
+  "console": {
+    "known_error": "CORS: belive-feed-bot.../tracks blocked; Access-Control-Allow-Origin is https://app.mybelive.com",
+    "impact": "TG catalog unavailable; local IndexedDB tracks unaffected"
+  },
+  "known_issues": [
+    "blank profile chrome-belive-cdp has no tracks (empty IndexedDB)",
+    "legacy #instrumental-input upload path hangs renderer; do not use"
+  ]
+}

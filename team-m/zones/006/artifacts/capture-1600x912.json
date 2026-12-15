@@ -1,0 +1,167 @@
+{
+  "capturedAt": "2026-10-19T18:51:40.573Z",
+  "url": "http://localhost:5173",
+  "reference": {
+    "source": "team-m/zones/006/reference/pulse-2.0-reference.png (1672x941)",
+    "canvas": {
+      "width": 1672,
+      "height": 941,
+      "dpr": 1
+    },
+    "layout": {
+      "outer": 16,
+      "header": 60,
+      "gap": 16,
+      "left": 300,
+      "center": 940,
+      "right": 356,
+      "roadmapHeight": 106,
+      "cardRadius": 12
+    },
+    "color": {
+      "bg": "#050d16",
+      "surface": "#0b171d",
+      "surface2": "#0c171d",
+      "border": "#1b2a2f",
+      "accent": "#98e050",
+      "text": "#e6edf3",
+      "muted": "#7d8a8f",
+      "warning": "#e0a45a",
+      "danger": "#f06a5a"
+    },
+    "type": {
+      "h1": {
+        "size": 30,
+        "weight": 700
+      },
+      "h2": {
+        "size": 24,
+        "weight": 700
+      },
+      "body": {
+        "size": 14,
+        "weight": 400
+      },
+      "label": {
+        "size": 10,
+        "weight": 600
+      }
+    },
+    "notes": [
+      "Exact canvas and dominant palette sampled from PNG.",
+      "Layout values are measured from the reference geometry; final per-pixel tolerance after selectors are added."
+    ]
+  },
+  "measured": {
+    "url": "http://localhost:5173/",
+    "title": "Pulse Harness",
+    "viewport": {
+      "w": 1672,
+      "h": 942,
+      "dpr": 1.0000000149011612
+    },
+    "boxes": {
+      "shell": {
+        "x": 0,
+        "y": 0,
+        "w": 1672,
+        "h": 942,
+        "bg": "rgba(0, 0, 0, 0)",
+        "border": "rgb(232, 236, 242)",
+        "radius": "0px",
+        "font": "\"JetBrains Mono\", \"Cascadia Code\", ui-monospace, monospace",
+        "size": "13px",
+        "weight": "400",
+        "color": "rgb(232, 236, 242)",
+        "padding": "0px"
+      },
+      "topbar": {
+        "x": 0,
+        "y": 0,
+        "w": 1672,
+        "h": 46,
+        "bg": "rgb(16, 16, 18)",
+        "border": "rgb(232, 236, 242) rgb(232, 236, 242) rgb(35, 35, 40)",
+        "radius": "0px",
+        "font": "\"JetBrains Mono\", \"Cascadia Code\", ui-monospace, monospace",
+        "size": "13px",
+        "weight": "400",
+        "color": "rgb(232, 236, 242)",
+        "padding": "6px 12px"
+      },
+      "roadmap": {
+        "x": 0,
+        "y": 46,
+        "w": 1672,
+        "h": 136,
+        "bg": "rgb(16, 21, 15)",
+        "border": "rgb(238, 244, 230) rgb(238, 244, 230) rgb(32, 40, 26)",
+        "radius": "0px",
+        "font": "\"Segoe UI\", system-ui, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "color": "rgb(238, 244, 230)",
+        "padding": "8px 16px"
+      },
+      "left": {
+        "x": 0,
+        "y": 182,
+        "w": 260,
+        "h": 759,
+        "bg": "rgb(12, 17, 11)",
+        "border": "rgb(238, 244, 230)",
+        "radius": "0px",
+        "font": "\"Segoe UI\", system-ui, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "color": "rgb(238, 244, 230)",
+        "padding": "10px 12px 20px"
+      },
+      "stage": {
+        "x": 261,
+        "y": 182,
+        "w": 1110,
+        "h": 759,
+        "bg": "rgb(10, 10, 11)",
+        "border": "rgb(232, 236, 242)",
+        "radius": "0px",
+        "font": "\"JetBrains Mono\", \"Cascadia Code\", ui-monospace, monospace",
+        "size": "13px",
+        "weight": "400",
+        "color": "rgb(232, 236, 242)",
+        "padding": "0px"
+      },
+      "right": {
+        "x": 1372,
+        "y": 182,
+        "w": 300,
+        "h": 759,
+        "bg": "rgb(12, 17, 11)",
+        "border": "rgb(238, 244, 230)",
+        "radius": "0px",
+        "font": "\"Segoe UI\", system-ui, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "color": "rgb(238, 244, 230)",
+        "padding": "12px 14px 20px"
+      }
+    },
+    "tokens": {
+      "bg": "#080b08",
+      "bg2": "#0c110b",
+      "panel": "#10150f",
+      "panel2": "#141a11",
+      "ink": "#eef4e6",
+      "mut": "#9aa98c",
+      "dim": "#6b7a5f",
+      "acc": "#c8f542",
+      "line": "#20281a",
+      "gold": "#f5c451",
+      "red": "#ff6b7a",
+      "font": "\"Segoe UI\", system-ui, sans-serif"
+    },
+    "bodyText": "Pulse\nHarness\nopencode\nконтакт: 003_Dock\nмо\nAtria-Dawn-Preview\nCEO\nДорожная карта\nФ0 · Фиксация месяца\n4/8\n164 dirty — срез дерева\nB08 D1 — paste → Sync\nB08 D2 — абзацы → блоки\nB08 D3 — авто-блоки\nB08 D4 — catalog-close + V3 URL retry\nКоммита нет\nЖивой баг upload×stem\nЖивой смоук B08\nФ0.5 · Тест D4\n0/1\nD4-тест до коммита\nФ1 · CF-батч\n0/2\nРотация BOT_TOKEN\nCF-junction 3 violations\nФ2 · Пилот MO-track-loader\n0/1\nПилот после Ф0\nФ3 · upload × stem\n0/1\nЖивой баг {label} vs {position}\nФ4 · Гигиена реестра\n0/1\ncheck-secrets в verify:ci\n29%\nКОНТАКТЫ\n17\n‹\nШТАБ\n2\nEO\nCEO\nCEO\nCEO · Стратег\nсессия\nck\n003_Dock\ncoordinator\n003_Dock · хранитель порядка\nработает\nАКТИВНЫЕ · B08 · боевая фиксация (Ф0)\nБРИФИНГ\nf0-b08-battle · брифинг отправлен\nSY\nMO-sync-word\nсессия\nUP\nMO-upload\nсессия\nST\nMO-stem\nсессия\nАКТИВНЫЕ · B08 · маркеры: статус P0\nБРИФИНГ\nb08-markers-status · брифинг отправлен\nSY\nSync\nсессия\nАКТИВНЫЕ · MO-release · первый аудит контура\nБРИФИНГ\nrelease-audit-01 · брифинг отправлен\nRE\nMO-release\nсессия\nMO · live\n5\nDO\nMO-dock\nlive\n—\nLO\nMO-loop\nlive\n—\nMO\nMO-mode-switch\nlive\n—\nST\nMO-stem\nlive\n—\nPR\nMO-practice\nlive\n—\nнет сессии\nMO · formed\n11\nEN\nMO-engine-v3\nformed\n—\nUP\nMO-upload\nformed\n—\nTR\nMO-tran"
+  },
+  "consoleErrors": [],
+  "pageErrors": []
+}

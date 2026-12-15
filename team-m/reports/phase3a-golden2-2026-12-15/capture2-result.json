@@ -1,0 +1,78 @@
+{
+ "capture": 2,
+ "role": "producer",
+ "producer": "007",
+ "time": "2026-12-15T10:48+03:00",
+ "treeId": {
+  "head": "e0476d6",
+  "dirty": 455,
+  "modulesMatch": "11/11",
+  "branch": "pitch-solutions-2026-12-10"
+ },
+ "browser": "HeadlessChrome/160.0.0.0 (Playwright MCP, separate page)",
+ "url": "http://localhost:3000/beLive/?rehearseTrack=1797320042798",
+ "trackId": 1797320042798,
+ "stemSha256": "875b92756902bdbc76cb2d977c153f643f2e2f7f581ee0be61d8cf784f6780a2",
+ "method": "CDP debugger breakpoints B0/B1/B2/B3 (actual call values), same points as capture #1",
+ "B0": {
+  "opts": {
+   "chunkSec": 0.25
+  },
+  "sampleRate": 48000,
+  "pcmLen": 19030150,
+  "decSr": 48000,
+  "byteOffset": 0,
+  "byteLength": 76120600
+ },
+ "B1": {
+  "rows": 18583,
+  "firstTimeSec": 0.021333333333333333,
+  "lastTimeSec": 396.43733333333336
+ },
+ "B3": {
+  "baseLen": 18583,
+  "lineLen": 18583,
+  "baseSr": 1000,
+  "isOffline": true
+ },
+ "rawSha256": {
+  "R.json": "9fcb9f569bc845ce09add0a73d53c42f187f6cf994bb930f0efb9a2025e3e401",
+  "C.json": "d76bc470337e9727ad17de31d01db7db63dd584eeab89af53e10c62ed29a6ecc",
+  "L.json": "b6a71ed02e64b333143ffc852a53c336c36ca2c394e2a77a0c6d09b7fcde729e",
+  "B2-out.json": "b6a71ed02e64b333143ffc852a53c336c36ca2c394e2a77a0c6d09b7fcde729e",
+  "B2-stats.json": "bce926357f9f646dda588a7dc4a5837b2b274195e92dbc61da6781fa10d9d33b",
+  "B1-meta.json": "5da1f356dc6a4fa0c2497d6b250d1170b9d471613f301958cd7c3d76ca1ca373",
+  "B3-meta.json": "34c93d9eaa095d2943ae925ce6e79fa9e5fdd0a9bbcb09eebffb962a7a3f92b6",
+  "B0-meta.json": "0b5e8587a672c20a042d4bdff3a2370225b22970bccac63df8694fccb04ab757",
+  "B0-caller.json": "c849f2b081931dcf413eedd95947d2fb2af3851d3f0b00cbf2490f7f9982176a"
+ },
+ "layerSha256": {
+  "layer-R.ndjson": "74dbf93827502f8be984d354e8ceada4d11f5cec111965c05e919455d647ace8",
+  "layer-C.ndjson": "7558eb6fe188f421a010a1ec971b05639e6b6951e22a598c771b68057bec204a",
+  "layer-L.ndjson": "dd5e37e933a38024ab0a4679238e2eed2ed54a4003a0aa7b2fa777f86cffc768",
+  "layer-L-stats.det.json": "9a5759654b9164200d02f5a9292b1daff00dc7081fff4a4d214bb44dc4a18773"
+ },
+ "golden1LayerSha256": {
+  "layer-R.ndjson": "74dbf93827502f8be984d354e8ceada4d11f5cec111965c05e919455d647ace8",
+  "layer-C.ndjson": "7558eb6fe188f421a010a1ec971b05639e6b6951e22a598c771b68057bec204a",
+  "layer-L.ndjson": "dd5e37e933a38024ab0a4679238e2eed2ed54a4003a0aa7b2fa777f86cffc768",
+  "layer-L-stats.det.json": "9a5759654b9164200d02f5a9292b1daff00dc7081fff4a4d214bb44dc4a18773"
+ },
+ "rawSha256Golden1": {
+  "R.json": "9fcb9f569bc845ce09add0a73d53c42f187f6cf994bb930f0efb9a2025e3e401",
+  "C.json": "d76bc470337e9727ad17de31d01db7db63dd584eeab89af53e10c62ed29a6ecc",
+  "L.json": "b6a71ed02e64b333143ffc852a53c336c36ca2c394e2a77a0c6d09b7fcde729e"
+ },
+ "verdict": "REPEATABILITY PASS (2 captures, identical layer SHA)",
+ "layerSameAsGolden1": {
+  "layer-R.ndjson": true,
+  "layer-C.ndjson": true,
+  "layer-L.ndjson": true,
+  "layer-L-stats.det.json": true
+ },
+ "rawSameAsGolden1": {
+  "R.json": true,
+  "C.json": true,
+  "L.json": true
+ }
+}

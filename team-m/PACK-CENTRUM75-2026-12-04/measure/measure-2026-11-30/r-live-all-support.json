@@ -1,0 +1,161 @@
+{
+ "id": "r-live-all-support-2026-12-01",
+ "threshold": 0.02,
+ "window": 8,
+ "harnessSha": "de20244a16f02e35659f6e8dee16ee96340f11c9c22909e199fc276adb9712c9",
+ "tracks": {
+  "breaking-the-habit": {
+   "offset": -0.0436,
+   "baseline": {
+    "notes": 494,
+    "folds": 154,
+    "matched": 219,
+    "octaveResidual": 62
+   },
+   "lifted": {
+    "notes": 455,
+    "folds": 22,
+    "matched": 289,
+    "octaveResidual": 11
+   },
+   "fixed": 98,
+   "broken": 28
+  },
+  "crawling": {
+   "offset": -0.0603,
+   "baseline": {
+    "notes": 516,
+    "folds": 110,
+    "matched": 175,
+    "octaveResidual": 73
+   },
+   "lifted": {
+    "notes": 450,
+    "folds": 49,
+    "matched": 221,
+    "octaveResidual": 19
+   },
+   "fixed": 95,
+   "broken": 49
+  },
+  "from-the-inside": {
+   "offset": -0.0342,
+   "baseline": {
+    "notes": 450,
+    "folds": 77,
+    "matched": 176,
+    "octaveResidual": 48
+   },
+   "lifted": {
+    "notes": 391,
+    "folds": 48,
+    "matched": 199,
+    "octaveResidual": 15
+   },
+   "fixed": 52,
+   "broken": 29
+  },
+  "in-the-end": {
+   "offset": -0.0561,
+   "baseline": {
+    "notes": 501,
+    "folds": 95,
+    "matched": 202,
+    "octaveResidual": 55
+   },
+   "lifted": {
+    "notes": 444,
+    "folds": 43,
+    "matched": 232,
+    "octaveResidual": 19
+   },
+   "fixed": 75,
+   "broken": 45
+  },
+  "one-step-closer": {
+   "offset": -0.0292,
+   "baseline": {
+    "notes": 358,
+    "folds": 33,
+    "matched": 98,
+    "octaveResidual": 34
+   },
+   "lifted": {
+    "notes": 323,
+    "folds": 29,
+    "matched": 130,
+    "octaveResidual": 6
+   },
+   "fixed": 56,
+   "broken": 24
+  },
+  "papercut": {
+   "offset": -0.0268,
+   "baseline": {
+    "notes": 411,
+    "folds": 33,
+    "matched": 142,
+    "octaveResidual": 23
+   },
+   "lifted": {
+    "notes": 440,
+    "folds": 22,
+    "matched": 142,
+    "octaveResidual": 23
+   },
+   "fixed": 29,
+   "broken": 29
+  },
+  "points-of-authority": {
+   "offset": -0.0172,
+   "baseline": {
+    "notes": 500,
+    "folds": 53,
+    "matched": 155,
+    "octaveResidual": 48
+   },
+   "lifted": {
+    "notes": 519,
+    "folds": 53,
+    "matched": 201,
+    "octaveResidual": 24
+   },
+   "fixed": 81,
+   "broken": 35
+  },
+  "unforgiven-ii": {
+   "offset": -0.0382,
+   "baseline": {
+    "notes": 736,
+    "folds": 115,
+    "matched": 350,
+    "octaveResidual": 57
+   },
+   "lifted": {
+    "notes": 687,
+    "folds": 63,
+    "matched": 390,
+    "octaveResidual": 21
+   },
+   "fixed": 97,
+   "broken": 57
+  },
+  "with-you": {
+   "offset": -0.0285,
+   "baseline": {
+    "notes": 479,
+    "folds": 97,
+    "matched": 147,
+    "octaveResidual": 38
+   },
+   "lifted": {
+    "notes": 478,
+    "folds": 31,
+    "matched": 173,
+    "octaveResidual": 23
+   },
+   "fixed": 67,
+   "broken": 41
+  }
+ }
+}

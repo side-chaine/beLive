@@ -1,0 +1,288 @@
+{
+ "perTrack": {
+  "breaking-the-habit": {
+   "slug": "breaking-the-habit",
+   "base": {
+    "matched": 219,
+    "oct": 75
+   },
+   "pi6.6": {
+    "matched": 292,
+    "oct": 8,
+    "lifts": 2090,
+    "fixed": 98,
+    "broken": 25
+   },
+   "pi20": {
+    "matched": 290,
+    "oct": 11,
+    "lifts": 1834,
+    "fixed": 94,
+    "broken": 23
+   },
+   "pi50": {
+    "matched": 273,
+    "oct": 33,
+    "lifts": 1295,
+    "fixed": 71,
+    "broken": 17
+   }
+  },
+  "crawling": {
+   "slug": "crawling",
+   "base": {
+    "matched": 175,
+    "oct": 89
+   },
+   "pi6.6": {
+    "matched": 227,
+    "oct": 48,
+    "lifts": 1661,
+    "fixed": 77,
+    "broken": 25
+   },
+   "pi20": {
+    "matched": 235,
+    "oct": 48,
+    "lifts": 1598,
+    "fixed": 82,
+    "broken": 22
+   },
+   "pi50": {
+    "matched": 227,
+    "oct": 52,
+    "lifts": 1311,
+    "fixed": 75,
+    "broken": 23
+   }
+  },
+  "from-the-inside": {
+   "slug": "from-the-inside",
+   "base": {
+    "matched": 176,
+    "oct": 48
+   },
+   "pi6.6": {
+    "matched": 206,
+    "oct": 16,
+    "lifts": 1395,
+    "fixed": 47,
+    "broken": 17
+   },
+   "pi20": {
+    "matched": 211,
+    "oct": 17,
+    "lifts": 1240,
+    "fixed": 50,
+    "broken": 15
+   },
+   "pi50": {
+    "matched": 207,
+    "oct": 20,
+    "lifts": 951,
+    "fixed": 43,
+    "broken": 12
+   }
+  },
+  "in-the-end": {
+   "slug": "in-the-end",
+   "base": {
+    "matched": 202,
+    "oct": 53
+   },
+   "pi6.6": {
+    "matched": 229,
+    "oct": 19,
+    "lifts": 2021,
+    "fixed": 75,
+    "broken": 48
+   },
+   "pi20": {
+    "matched": 226,
+    "oct": 18,
+    "lifts": 1744,
+    "fixed": 70,
+    "broken": 46
+   },
+   "pi50": {
+    "matched": 225,
+    "oct": 27,
+    "lifts": 1289,
+    "fixed": 63,
+    "broken": 40
+   }
+  },
+  "one-step-closer": {
+   "slug": "one-step-closer",
+   "base": {
+    "matched": 98,
+    "oct": 50
+   },
+   "pi6.6": {
+    "matched": 125,
+    "oct": 26,
+    "lifts": 1164,
+    "fixed": 49,
+    "broken": 22
+   },
+   "pi20": {
+    "matched": 121,
+    "oct": 30,
+    "lifts": 956,
+    "fixed": 46,
+    "broken": 23
+   },
+   "pi50": {
+    "matched": 119,
+    "oct": 30,
+    "lifts": 721,
+    "fixed": 36,
+    "broken": 15
+   }
+  },
+  "papercut": {
+   "slug": "papercut",
+   "base": {
+    "matched": 142,
+    "oct": 17
+   },
+   "pi6.6": {
+    "matched": 147,
+    "oct": 13,
+    "lifts": 906,
+    "fixed": 29,
+    "broken": 24
+   },
+   "pi20": {
+    "matched": 148,
+    "oct": 15,
+    "lifts": 612,
+    "fixed": 26,
+    "broken": 20
+   },
+   "pi50": {
+    "matched": 143,
+    "oct": 14,
+    "lifts": 323,
+    "fixed": 14,
+    "broken": 13
+   }
+  },
+  "points-of-authority": {
+   "slug": "points-of-authority",
+   "base": {
+    "matched": 155,
+    "oct": 74
+   },
+   "pi6.6": {
+    "matched": 196,
+    "oct": 40,
+    "lifts": 1655,
+    "fixed": 74,
+    "broken": 33
+   },
+   "pi20": {
+    "matched": 196,
+    "oct": 38,
+    "lifts": 1399,
+    "fixed": 74,
+    "broken": 33
+   },
+   "pi50": {
+    "matched": 183,
+    "oct": 46,
+    "lifts": 983,
+    "fixed": 56,
+    "broken": 28
+   }
+  },
+  "unforgiven-ii": {
+   "slug": "unforgiven-ii",
+   "base": {
+    "matched": 350,
+    "oct": 82
+   },
+   "pi6.6": {
+    "matched": 380,
+    "oct": 41,
+    "lifts": 2334,
+    "fixed": 80,
+    "broken": 50
+   },
+   "pi20": {
+    "matched": 381,
+    "oct": 46,
+    "lifts": 1992,
+    "fixed": 72,
+    "broken": 41
+   },
+   "pi50": {
+    "matched": 375,
+    "oct": 51,
+    "lifts": 1555,
+    "fixed": 62,
+    "broken": 37
+   }
+  },
+  "with-you": {
+   "slug": "with-you",
+   "base": {
+    "matched": 147,
+    "oct": 50
+   },
+   "pi6.6": {
+    "matched": 167,
+    "oct": 29,
+    "lifts": 1627,
+    "fixed": 61,
+    "broken": 41
+   },
+   "pi20": {
+    "matched": 166,
+    "oct": 30,
+    "lifts": 1264,
+    "fixed": 56,
+    "broken": 37
+   },
+   "pi50": {
+    "matched": 167,
+    "oct": 28,
+    "lifts": 752,
+    "fixed": 43,
+    "broken": 23
+   }
+  }
+ },
+ "totals": {
+  "base": {
+   "matched": 1664,
+   "oct": 538,
+   "oct1": 530,
+   "oct2": 8
+  },
+  "pi6.6": {
+   "matched": 1969,
+   "oct": 240,
+   "oct1": 223,
+   "oct2": 17,
+   "fixed": 590,
+   "broken": 285
+  },
+  "pi20": {
+   "matched": 1974,
+   "oct": 253,
+   "oct1": 234,
+   "oct2": 19,
+   "fixed": 570,
+   "broken": 260
+  },
+  "pi50": {
+   "matched": 1919,
+   "oct": 301,
+   "oct1": 285,
+   "oct2": 16,
+   "fixed": 463,
+   "broken": 208
+  }
+ }
+}

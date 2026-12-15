@@ -1,0 +1,44 @@
+{
+  "stateBefore": {
+    "hash": "cf89b045",
+    "state": "playing",
+    "durationMs": 396461,
+    "dom": 690,
+    "bodyLen": 653
+  },
+  "baseline": {
+    "collectorOn": false,
+    "nDelay": 100,
+    "delayMeanMs": 3.502,
+    "delayP95Ms": 9.4,
+    "rafN": 122,
+    "rafMeanMs": 40.7082,
+    "rafP95Ms": 50.1,
+    "cbN": 0,
+    "cbP95Ms": null,
+    "transportCadence": 1.00307
+  },
+  "withCollector": {
+    "collectorOn": true,
+    "nDelay": 100,
+    "delayMeanMs": 2.623,
+    "delayP95Ms": 12.9,
+    "rafN": 120,
+    "rafMeanMs": 41.1092,
+    "rafP95Ms": 50.1,
+    "cbN": 494,
+    "cbP95Ms": 0.1,
+    "transportCadence": 0.99695
+  },
+  "stateAfter": {
+    "hash": "abd86a3a",
+    "state": "playing",
+    "durationMs": 396461,
+    "dom": 690,
+    "bodyLen": 654
+  },
+  "sameStateHash": false,
+  "raw": {
+    "note": "aggregates only; raw arrays omitted to keep file small - delays summary above"
+  }
+}

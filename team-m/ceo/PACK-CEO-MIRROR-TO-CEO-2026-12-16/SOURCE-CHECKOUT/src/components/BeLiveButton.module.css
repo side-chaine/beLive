@@ -1,0 +1,189 @@
+/* ─── beLive Button v5 — matte rim ───
+   Resting state is deliberately quiet: no halo, no saturated conic, no glow.
+   Colour exists only for ~620 ms after a click, when the rim flashes and a
+   specular highlight travels across the glass. See utils/roundel-pulse.ts:
+   the same pulse fires on the deck play/pause twin 90 ms later. */
+
+.bl-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  /* кнопка — это div, а не <button>: без этого по клику в тексте
+     остаётся текстовый каретка (I-beam) и выделение */
+  user-select: none;
+  -webkit-user-select: none;
+  caret-color: transparent;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: 28px;   /* circle at 56px, pill at 122px — one value fits both */
+}
+
+/* ── Matte rim: the original five hue stops, desaturated + knocked down.
+   The soft-light overlay gives it a dusty, anodised finish instead of neon. ── */
+.bl-border {
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.24)),
+    conic-gradient(
+      from 0deg,
+      #6b5232 0deg,
+      #51425f 120deg,
+      #36495e 200deg,
+      #51425f 280deg,
+      #6b5232 360deg
+    );
+  background-blend-mode: soft-light, normal;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 1px 2px rgba(0, 0, 0, 0.55);
+  z-index: 0;
+  transition: border-radius 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+              filter 0.25s ease;
+}
+
+.bl-wrap:hover .bl-border { filter: brightness(1.22); }
+.bl-wrap:active .bl-border { filter: brightness(0.9); }
+.bl-wrap:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.42); outline-offset: 5px; }
+
+.bl-inner {
+  position: relative;
+  z-index: 1;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #0e0e18;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    width         0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-radius 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* ── Pulse layer (mounted only while pulsing; key=pulseKey restarts it) ── */
+.bl-pulse {
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  z-index: 2;              /* above the glass: the highlight is specular */
+  pointer-events: none;
+  animation: bl-pulse-fade 0.62s ease-out forwards;
+}
+
+/* Colour returns on the RIM only — never floods the dark core.
+   padding + mask XOR = a clean 3px ring that works on a circle AND a pill. */
+.bl-pulse-lit {
+  position: absolute;
+  inset: 0;
+  padding: 3px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from 0deg,
+    #FF8C00 0deg,
+    #c44dff 120deg,
+    #4d8fff 200deg,
+    #c44dff 280deg,
+    #FF8C00 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0.9;
+}
+
+/* Specular sweep across the glass — a lens flare, not a glow. */
+.bl-pulse-sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    108deg,
+    rgba(255, 255, 255, 0) 34%,
+    rgba(255, 255, 255, 0.10) 45%,
+    rgba(255, 255, 255, 0.52) 50%,
+    rgba(255, 255, 255, 0.10) 55%,
+    rgba(255, 255, 255, 0) 66%
+  );
+  background-size: 260% 100%;
+  background-position: 190% 0;
+  animation: bl-specular 0.62s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+
+/* ── Буквы ── */
+.letter {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* Letters are muted too; only the pulse is allowed to be colourful. */
+.letter-b   { color: #b08a55; }
+.letter-L   { color: #9a7fb8; }
+
+.letter-e {
+  color: #b08a55;
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  display: inline-block;
+  transition:
+    max-width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.05s,
+    opacity   0.3s ease 0.05s;
+}
+
+.letter-ive {
+  color: #9a7fb8;
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  display: inline-block;
+  transition:
+    max-width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.08s,
+    opacity   0.3s ease 0.08s;
+}
+
+/* ══ OPEN ══ */
+.open .bl-inner        { width: 118px; border-radius: 26px; }
+.open .bl-border       { border-radius: 28px; }
+.open .letter-e        { max-width: 18px; opacity: 1; }
+.open .letter-ive      { max-width: 46px; opacity: 1; }
+
+/* ── Анимации вращения (уникальные имена — без коллизий) ── */
+@keyframes bl-spin-fwd {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes bl-spin-bwd {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
+}
+.bl-spin-open  { animation: bl-spin-fwd 0.55s cubic-bezier(0.4,0,0.2,1) forwards; }
+.bl-spin-close { animation: bl-spin-bwd 0.55s cubic-bezier(0.4,0,0.2,1) forwards; }
+
+@keyframes bl-pulse-fade {
+  0%   { opacity: 0; }
+  9%   { opacity: 1; }
+  58%  { opacity: 0.92; }
+  100% { opacity: 0; }
+}
+
+@keyframes bl-specular {
+  from { background-position: 190% 0; }
+  to   { background-position: -90% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bl-pulse-sweep { animation: none; opacity: 0.28; background-position: 50% 0; }
+  .bl-pulse { animation-duration: 0.3s; }
+  .bl-spin-open, .bl-spin-close { animation: none; }
+}

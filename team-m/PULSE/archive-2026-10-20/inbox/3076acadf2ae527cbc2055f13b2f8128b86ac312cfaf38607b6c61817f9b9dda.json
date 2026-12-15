@@ -1,0 +1,17 @@
+{
+  "v": 2,
+  "idem": "3076acadf2ae527cbc2055f13b2f8128b86ac312cfaf38607b6c61817f9b9dda",
+  "kind": "dispatch",
+  "agent": "MO-stem",
+  "task": "B08-research",
+  "session": "ses_f75cbc36fffewfvi8A1cJLK1GK",
+  "text": "Проверьте свой узел по отчёту CEO: B08 D1–D4, грязные файлы, живой баг upload×stem. Дайте evidence: file:line, SHA, тест.",
+  "createdAt": "2026-10-19T14:09:55.666Z",
+  "updatedAt": "2026-10-19T15:10:22.823Z",
+  "status": "done",
+  "attempts": 1,
+  "sentAt": "2026-10-19T14:09:55.697Z",
+  "deliveredAt": "2026-10-19T15:10:22.812Z",
+  "lastError": null,
+  "sessionAgent": "build"
+}

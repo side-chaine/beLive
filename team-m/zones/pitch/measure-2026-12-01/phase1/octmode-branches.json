@@ -1,0 +1,256 @@
+{
+ "perTrack": {
+  "breaking-the-habit": {
+   "off": {
+    "exact": 204,
+    "below": 2,
+    "above": 6,
+    "other": 7,
+    "miss": 169,
+    "flag1": 0,
+    "flag2": 0,
+    "voiced": 7105
+   },
+   "shorten": {
+    "exact": 202,
+    "below": 0,
+    "above": 11,
+    "other": 5,
+    "miss": 170,
+    "flag1": 280,
+    "flag2": 8,
+    "voiced": 7105
+   },
+   "lengthen": {
+    "exact": 203,
+    "below": 5,
+    "above": 5,
+    "other": 7,
+    "miss": 168,
+    "flag1": 111,
+    "flag2": 89,
+    "voiced": 7105
+   },
+   "both": {
+    "exact": 204,
+    "below": 5,
+    "above": 5,
+    "other": 5,
+    "miss": 169,
+    "flag1": 385,
+    "flag2": 95,
+    "voiced": 7105
+   }
+  },
+  "crawling": {
+   "off": {
+    "exact": 178,
+    "below": 1,
+    "above": 37,
+    "other": 6,
+    "miss": 187,
+    "flag1": 0,
+    "flag2": 0,
+    "voiced": 7369
+   },
+   "shorten": {
+    "exact": 168,
+    "below": 0,
+    "above": 37,
+    "other": 4,
+    "miss": 200,
+    "flag1": 411,
+    "flag2": 23,
+    "voiced": 7369
+   },
+   "lengthen": {
+    "exact": 162,
+    "below": 34,
+    "above": 40,
+    "other": 5,
+    "miss": 168,
+    "flag1": 254,
+    "flag2": 558,
+    "voiced": 7369
+   },
+   "both": {
+    "exact": 163,
+    "below": 35,
+    "above": 38,
+    "other": 4,
+    "miss": 169,
+    "flag1": 661,
+    "flag2": 577,
+    "voiced": 7369
+   }
+  },
+  "in-the-end": {
+   "off": {
+    "exact": 166,
+    "below": 1,
+    "above": 17,
+    "other": 9,
+    "miss": 168,
+    "flag1": 0,
+    "flag2": 0,
+    "voiced": 7395
+   },
+   "shorten": {
+    "exact": 165,
+    "below": 0,
+    "above": 25,
+    "other": 8,
+    "miss": 163,
+    "flag1": 356,
+    "flag2": 24,
+    "voiced": 7395
+   },
+   "lengthen": {
+    "exact": 168,
+    "below": 3,
+    "above": 19,
+    "other": 9,
+    "miss": 162,
+    "flag1": 124,
+    "flag2": 99,
+    "voiced": 7395
+   },
+   "both": {
+    "exact": 164,
+    "below": 2,
+    "above": 21,
+    "other": 6,
+    "miss": 168,
+    "flag1": 474,
+    "flag2": 123,
+    "voiced": 7395
+   }
+  },
+  "points-of-authority": {
+   "off": {
+    "exact": 169,
+    "below": 6,
+    "above": 33,
+    "other": 11,
+    "miss": 153,
+    "flag1": 0,
+    "flag2": 0,
+    "voiced": 7440
+   },
+   "shorten": {
+    "exact": 161,
+    "below": 3,
+    "above": 39,
+    "other": 10,
+    "miss": 159,
+    "flag1": 434,
+    "flag2": 38,
+    "voiced": 7440
+   },
+   "lengthen": {
+    "exact": 173,
+    "below": 9,
+    "above": 31,
+    "other": 10,
+    "miss": 149,
+    "flag1": 161,
+    "flag2": 206,
+    "voiced": 7440
+   },
+   "both": {
+    "exact": 166,
+    "below": 8,
+    "above": 34,
+    "other": 8,
+    "miss": 156,
+    "flag1": 581,
+    "flag2": 237,
+    "voiced": 7440
+   }
+  },
+  "unforgiven-ii": {
+   "off": {
+    "exact": 280,
+    "below": 4,
+    "above": 16,
+    "other": 23,
+    "miss": 246,
+    "flag1": 0,
+    "flag2": 0,
+    "voiced": 11384
+   },
+   "shorten": {
+    "exact": 292,
+    "below": 2,
+    "above": 27,
+    "other": 19,
+    "miss": 229,
+    "flag1": 573,
+    "flag2": 28,
+    "voiced": 11384
+   },
+   "lengthen": {
+    "exact": 271,
+    "below": 15,
+    "above": 15,
+    "other": 21,
+    "miss": 247,
+    "flag1": 274,
+    "flag2": 189,
+    "voiced": 11384
+   },
+   "both": {
+    "exact": 277,
+    "below": 13,
+    "above": 22,
+    "other": 20,
+    "miss": 237,
+    "flag1": 836,
+    "flag2": 211,
+    "voiced": 11384
+   }
+  }
+ },
+ "totals": {
+  "off": {
+   "exact": 997,
+   "below": 14,
+   "above": 109,
+   "other": 56,
+   "miss": 923,
+   "flag1": 0,
+   "flag2": 0,
+   "voiced": 40693
+  },
+  "shorten": {
+   "exact": 988,
+   "below": 5,
+   "above": 139,
+   "other": 46,
+   "miss": 921,
+   "flag1": 2054,
+   "flag2": 121,
+   "voiced": 40693
+  },
+  "lengthen": {
+   "exact": 977,
+   "below": 66,
+   "above": 110,
+   "other": 52,
+   "miss": 894,
+   "flag1": 924,
+   "flag2": 1141,
+   "voiced": 40693
+  },
+  "both": {
+   "exact": 974,
+   "below": 63,
+   "above": 120,
+   "other": 43,
+   "miss": 899,
+   "flag1": 2937,
+   "flag2": 1243,
+   "voiced": 40693
+  }
+ }
+}

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>beLive · запись голосовых тейков</title>
+<style>
+  :root{--bg:#0b0b12;--card:#14141d;--ink:#e8e6f2;--ink2:#a9a5c0;--ink3:#6f6b8a;--acc:#e3a24a;--ok:#3FE07A;--bad:#FF4D5E;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 700px at 20% -10%,#1d1830,#0b0b12 60%);color:var(--ink);
+       font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;padding:18px}
+  h1{font-size:18px;margin:0 0 2px}
+  .sub{color:var(--ink3);font-size:12px;margin-bottom:14px}
+  .wrap{display:grid;grid-template-columns:minmax(340px,1fr) minmax(320px,1fr);gap:14px;max-width:1180px}
+  .card{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:14px}
+  .task{font-size:15px;font-weight:650;margin-bottom:6px}
+  .hint{color:var(--ink2);font-size:12.5px}
+  button{border:0;border-radius:10px;padding:11px 16px;font:600 13px Inter,sans-serif;cursor:pointer;background:#232334;color:var(--ink)}
+  button:hover{background:#2c2c40}
+  button.rec{background:linear-gradient(180deg,#ff4d5e,#c22b3c);color:#fff}
+  button.next{background:linear-gradient(180deg,#e3a24a,#c2802a);color:#20160a}
+  button:disabled{opacity:.4;cursor:not-allowed}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+  .meter{height:10px;background:#1e1e2b;border-radius:6px;overflow:hidden;flex:1;min-width:120px;position:relative}
+  .meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3FE07A,#e3a24a 70%,#FF4D5E);transition:width .05s}
+  .list{max-height:420px;overflow:auto;font-family:var(--mono);font-size:11.5px}
+  .item{display:flex;gap:8px;align-items:center;padding:5px 6px;border-radius:7px}
+  .item:nth-child(odd){background:rgba(255,255,255,.03)}
+  .item.done{color:var(--ok)}
+  .item a{color:var(--acc);text-decoration:none}
+  .pill{font-family:var(--mono);font-size:10px;padding:2px 6px;border-radius:20px;background:#26263a;color:var(--ink2)}
+  .warn{margin-top:10px;font-size:12px;color:#ffd08a;background:rgba(227,162,74,.1);border:1px solid rgba(227,162,74,.25);border-radius:10px;padding:9px 11px}
+  .bad{margin-top:10px;font-size:12.5px;color:#ffb4bb;background:rgba(255,77,94,.12);border:1px solid rgba(255,77,94,.35);border-radius:10px;padding:9px 11px;display:none}
+  select{background:#1d1d2b;color:var(--ink);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:8px 10px;font:12px Inter,sans-serif;max-width:100%}
+  .big{font:700 13px var(--mono);min-width:150px}
+  label.chk{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--ink2);cursor:pointer}
+</style>
+</head>
+<body>
+<h1>beLive · голосовые тейки для приёмки</h1>
+<div class="sub">Наушники. Выбери микрофон, проверь уровень голосом, потом иди по заданиям. Каждый тейк сам скачивается.</div>
+
+<div class="wrap">
+  <div class="card">
+    <div class="pill" id="step">задание 1</div>
+    <div class="task" id="ttl">A1 · спой правильно</div>
+    <div class="hint" id="hint"></div>
+
+    <div class="row">
+      <button class="rec" id="rec">● начать запись</button>
+      <button id="stop" disabled>■ стоп</button>
+      <button class="next" id="next">следующее задание →</button>
+    </div>
+
+    <div class="row">
+      <span class="hint">уровень</span>
+      <div class="meter"><i id="lv"></i></div>
+      <span class="big" id="db" style="min-width:210px">—</span>
+    </div>
+
+    <div class="row">
+      <span class="hint">микрофон</span>
+      <select id="dev"><option value="default">по умолчанию (как в системе)</option></select>
+      <button id="cyc" title="Переключает вход по кругу">не слышит? другой вход →</button>
+      <button id="on">включить микрофон</button>
+      <button id="probe">проверить: записать 3 с и послушать</button>
+      <button id="noise">шум 10 с + что включено в тракте</button>
+    </div>
+
+    <div class="row">
+      <label class="chk"><input type="checkbox" id="mon"> слышать себя в наушниках</label>
+      <label class="chk"><input type="checkbox" id="auto" checked> прослушивать тейк сразу</label>
+      <span class="hint">громкость</span>
+      <input type="range" id="monv" min="0" max="1" step="0.01" value="0.5" style="width:110px">
+    </div>
+
+    <div class="bad" id="silent"><b>Микрофон молчит.</b> Скажи «ааа» и смотри на цифру rms:
+      должна быть <b>больше 0.02</b>. Если стоит на 0.000 — нажми синюю кнопку <b>«не слышит? другой вход →»</b>
+      (она перебирает входы) и проверь, не выключен ли микрофон кнопкой на самом корпусе.</div>
+
+    <pre id="diag" style="display:none;white-space:pre-wrap;font-family:var(--mono);font-size:10.5px;color:#9fe0b8;background:rgba(63,224,122,.07);border:1px solid rgba(63,224,122,.25);border-radius:10px;padding:9px 11px;margin-top:10px"></pre>
+    <div class="warn">Мониторинг «слышать себя» — <b>только в наушниках</b>: через колонки получится свист.
+      Микрофон — тот же, которым будешь петь в приложении. Шумодав/автогромкость выключены принудительно.</div>
+  </div>
+
+  <div class="card">
+    <h3 style="font-size:13px;margin:0 0 8px">Эталон: спой под тон (интервал задаёт тон, а не память)</h3>
+    <div class="row" style="margin-top:0">
+      <span class="hint">опора</span>
+      <select id="gBase">
+        <option value="220.00">A3 (220 Гц)</option>
+        <option value="233.08">A#3 (233 Гц)</option>
+        <option value="207.65">G#3 (208 Гц)</option>
+        <option value="261.63">C4 (262 Гц)</option>
+        <option value="293.66">D4 (294 Гц)</option>
+        <option value="329.63">E4 (330 Гц)</option>
+      </select>
+      <span class="hint">интервал</span>
+      <select id="gInt">
+        <option value="0">0 (та же нота)</option>
+        <option value="1">+1 полутон</option>
+        <option value="-1">−1 полутон</option>
+        <option value="12">+1 октава</option>
+        <option value="-12">−1 октава</option>
+        <option value="7">+5 полутонов (кварта)</option>
+      </select>
+      <button class="next" id="guide">▶ A · эталон заранее, пою в тишине</button>
+      <button class="next" id="guideB">▶ B · пою ВМЕСТЕ с эталоном</button>
+      <span class="hint">громкость</span>
+      <input type="range" id="gVol" min="0.02" max="0.3" step="0.01" value="0.10" style="width:90px">
+    </div>
+    <div class="hint" style="margin-top:8px"><b>A</b> (режим «заранее»): 1,5 с опора → <b>1,5 с цель</b> (слышишь полутон нормально)
+      → <b>2,5 с тишины</b>, вот тут поёшь ты → 1,5 с опора.<br>
+      <b>B</b> (режим «вместе»): 1,5 с опора → 3 с цель <b>тихо под пение</b> — поёшь одновременно с ней.<br>
+      Файл: <b>GUIDE-&lt;опора&gt;-&lt;интервал&gt;-A|B.webm</b></div>
+  </div>
+
+  <div class="card">
+    <div class="hint" style="margin-bottom:6px">тейки (скачались в Загрузки · можно послушать)</div>
+    <div class="list" id="list">пока ничего</div>
+  </div>
+</div>
+
+<script>
+const TASKS = [
+  {id:'A1', t:'A1 · спой правильно', h:'Одна знакомая мелодичная фраза. Спой так, как должна звучать.'},
+  {id:'A2', t:'A2 · намеренно на полутон выше', h:'Та же фраза, осознанно на 1 полутон выше.'},
+  {id:'A3', t:'A3 · намеренно на полутон ниже', h:'Та же фраза, на 1 полутон ниже.'},
+  {id:'A4', t:'A4 · намеренно на октаву выше', h:'Та же фраза, на октаву выше (если получается).'},
+  {id:'A5', t:'A5 · намеренно на октаву ниже', h:'Та же фраза, на октаву ниже — спокойно, своим голосом.'},
+  {id:'B1', t:'B1 · нормальная громкость', h:'Фраза как обычно.'},
+  {id:'B2', t:'B2 · вполголоса, «дома»', h:'Та же фраза вполголоса, как дома вечером. Не шёпот.'},
+  {id:'B3', t:'B3 · совсем тихо', h:'Та же фраза почти шёпотом. Микрофон близко.'},
+  {id:'C1', t:'C1 · высокая фраза как написано', h:'Самая высокая фраза (Crawling). Спой как есть, если сможешь.'},
+  {id:'C2', t:'C2 · та же фраза на октаву ниже', h:'Ту же высокую фразу — на октаву ниже, обычным голосом.'},
+  {id:'C3', t:'C3 · она же на октаву ниже и тихо', h:'Домашний вариант: на октаву ниже и вполголоса.'},
+  {id:'D1', t:'D1 · фраза №1 (для опознания)', h:'Любая фраза трека. Дальше D2–D6 — ДРУГИЕ фразы того же трека.'},
+  {id:'D2', t:'D2 · другая фраза', h:'Другая фраза того же трека, не повторяй D1.'},
+  {id:'D3', t:'D3 · третья фраза', h:'Ещё одна другая фраза.'},
+  {id:'D4', t:'D4 · четвёртая фраза', h:'Ещё одна.'},
+  {id:'D5', t:'D5 · пятая фраза', h:'Ещё одна.'},
+  {id:'D6', t:'D6 · шестая фраза', h:'Последняя из набора опознания.'},
+  {id:'E1', t:'E1 · тишина комнаты, 5 секунд', h:'Ничего не пой. Постой 5 секунд молча — нужен шум комнаты.'}
+];
+
+const $ = id => document.getElementById(id);
+let idx = 0, stream = null, rec = null, chunks = [], t0 = 0, an = null, ac = null, raf = null, tick = null;
+let srcNode = null, monGain = null, silentSince = 0, maxRms = 0;
+
+function paint() {
+  const t = TASKS[idx];
+  $('step').textContent = `задание ${idx + 1} из ${TASKS.length}`;
+  $('ttl').textContent = t.t;
+  $('hint').textContent = t.h;
+  $('rec').disabled = !!rec;
+  $('stop').disabled = !rec;
+  $('next').disabled = !!rec;
+}
+
+async function listDevices() {
+  const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'audioinput');
+  const sel = $('dev');
+  sel.textContent = '';
+  devs.forEach((d, i) => {
+    const o = document.createElement('option');
+    o.value = d.deviceId;
+    o.textContent = (d.label || `микрофон ${i + 1}`) + (d.deviceId === 'default' ? ' (по умолчанию)' : '');
+    sel.appendChild(o);
+  });
+  return devs;
+}
+
+async function startMic(deviceId) {
+  if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+  const audio = {
+    echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1
+  };
+  if (deviceId && deviceId !== 'default' && deviceId.length > 8) audio.deviceId = { exact: deviceId };  // 'default' = как в системе
+  stream = await navigator.mediaDevices.getUserMedia({ audio });
+  await listDevices();
+  const tr = stream.getAudioTracks()[0];
+  const settings = tr.getSettings ? tr.getSettings() : {};
+  if (settings.deviceId) $('dev').value = settings.deviceId;
+
+  ac = ac || new AudioContext();
+  if (ac.state === 'suspended') await ac.resume();
+  if (srcNode) { try { srcNode.disconnect(); } catch (e) {} }
+  srcNode = ac.createMediaStreamSource(stream);
+  an = ac.createAnalyser(); an.fftSize = 1024;
+  srcNode.connect(an);
+  monGain = monGain || ac.createGain();
+  monGain.gain.value = parseFloat($('monv').value);
+  if ($('mon').checked) srcNode.connect(monGain), monGain.connect(ac.destination);
+  meterLoop();
+}
+
+function meterLoop() {
+  cancelAnimationFrame(raf);
+  const buf = new Float32Array(an.fftSize);
+  let peak = 0;
+  const loop = () => {
+    raf = requestAnimationFrame(loop);
+    an.getFloatTimeDomainData(buf);
+    let s = 0, pk = 0;
+    for (let i = 0; i < buf.length; i++) { const v = buf[i]; s += v * v; const a = Math.abs(v); if (a > pk) pk = a; }
+    const rms = Math.sqrt(s / buf.length);
+    peak = Math.max(pk, peak * 0.92);
+    const db = rms > 0 ? 20 * Math.log10(rms) : -100;
+    $('lv').style.width = Math.max(0, Math.min(100, (db + 60) / 60 * 100)) + '%';
+    $('db').textContent = db.toFixed(0) + ' dBFS · rms ' + rms.toFixed(3) + ' · peak ' + peak.toFixed(3);
+    if (rms > maxRms) maxRms = rms;
+    if (rms < 0.002) { if (!silentSince) silentSince = performance.now(); }
+    else silentSince = 0;
+    $('silent').style.display = (performance.now() - silentSince > 1500) ? 'block' : 'none';
+  };
+  loop();
+}
+
+$('on').onclick = async () => {
+  try { await startMic($('dev').value); }
+  catch (e) { alert('Микрофон не открылся: ' + e.message); }
+};
+$('dev').onchange = async () => {
+  try { await startMic($('dev').value); } catch (e) { alert('Не переключился: ' + e.message); }
+};
+$('mon').onchange = () => {
+  if (!srcNode || !monGain) return;
+  try { srcNode.disconnect(monGain); } catch (e) {}
+  try { monGain.disconnect(ac.destination); } catch (e) {}
+  if ($('mon').checked) { srcNode.connect(monGain); monGain.connect(ac.destination); }
+};
+$('monv').oninput = () => { if (monGain) monGain.gain.value = parseFloat($('monv').value); };
+
+async function start() {
+  if (!stream) { try { await startMic($('dev').value); } catch (e) { alert('Микрофон не открылся: ' + e.message); return; } }
+  const mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'].find(m => MediaRecorder.isTypeSupported(m));
+  rec = new MediaRecorder(stream, mime ? { mimeType: mime, audioBitsPerSecond: 128000 } : undefined);
+  chunks = [];
+  rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  rec.onstop = () => {
+    const type = rec.mimeType || 'audio/webm';
+    const blob = new Blob(chunks, { type });
+    const ext = type.includes('mp4') ? 'm4a' : 'webm';
+    const id = TASKS[idx].id;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `${id}.${ext}`;
+    document.body.appendChild(a); a.click(); a.remove();
+    if ($('list').textContent.trim() === 'пока ничего') $('list').textContent = '';
+    const item = document.createElement('div');
+    item.className = 'item done';
+    item.innerHTML = `<span>✔</span><b>${id}.${ext}</b><span class="hint">${(blob.size / 1024).toFixed(0)} КБ</span>`;
+    if (maxRms < 0.01) { item.style.color = '#FFB4BB'; const w = document.createElement('span'); w.className='hint'; w.textContent = '⚠ пусто/тихо'; item.appendChild(w); }
+    if ($('auto').checked) { const au = new Audio(url); au.volume = 0.9; au.play().catch(()=>{}); }
+    const play = document.createElement('button');
+    play.textContent = '▶ послушать';
+    play.style.cssText = 'padding:4px 8px;font-size:11px';
+    play.onclick = () => { const au = new Audio(url); au.play(); };
+    item.appendChild(play);
+    const link = document.createElement('a');
+    link.href = url; link.download = `${id}.${ext}`; link.textContent = 'скачать';
+    item.appendChild(link);
+    $('list').appendChild(item);
+    $('rec').textContent = '● начать запись';
+    rec = null; clearInterval(tick); paint();
+  };
+  rec.start(250);
+  maxRms = 0;
+  t0 = performance.now();
+  clearInterval(tick);
+  tick = setInterval(() => {
+    const s = (performance.now() - t0) / 1000;
+    $('rec').textContent = '● идёт запись ' + s.toFixed(1) + ' с';
+    if (s > 20 && !$('rec').dataset.warned) {
+      $('rec').dataset.warned = '1';
+      $('hint').textContent = 'Запись идёт уже ' + s.toFixed(0) + ' с — если ты не поёшь, жми стоп.';
+    }
+  }, 100);
+  paint();
+}
+function stop() { if (rec) rec.stop(); }
+$('cyc').onclick = async () => {
+  const opts = [...document.querySelectorAll('#dev option')];
+  if (!opts.length) return;
+  const cur = opts.findIndex(o => o.value === $('dev').value);
+  const next = opts[(cur + 1) % opts.length];
+  $('dev').value = next.value;
+  try { await startMic(next.value); } catch (e) { alert('Не открылся: ' + e.message); }
+};
+$('probe').onclick = async () => {
+  if (!stream) { try { await startMic($('dev').value); } catch (e) { alert('Микрофон не открылся: ' + e.message); return; } }
+  const mime = ['audio/webm;codecs=opus', 'audio/webm'].find(m => MediaRecorder.isTypeSupported(m));
+  const r = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+  const parts = [];
+  r.ondataavailable = e => { if (e.data.size) parts.push(e.data); };
+  r.onstop = () => {
+    const url = URL.createObjectURL(new Blob(parts, { type: r.mimeType || 'audio/webm' }));
+    const au = new Audio(url); au.volume = 1; au.play();
+    $('probe').textContent = 'проверить: записать 3 с и послушать';
+  };
+  r.start();
+  $('probe').textContent = 'пишу 3 сек — скажи «ааа»…';
+  setTimeout(() => r.stop(), 3000);
+};
+async function guideRun(mode) {
+  if (!stream) { try { await startMic($('dev').value); } catch (e) { alert('Микрофон не открылся: ' + e.message); return; } }
+  const base = parseFloat($('gBase').value), semis = parseInt($('gInt').value, 10);
+  const target = base * Math.pow(2, semis / 12);
+  const ctx = ac || new AudioContext();
+  if (ctx.state === 'suspended') await ctx.resume();
+  const vol = parseFloat($('gVol').value);
+  const tone = (hz, t0, dur, gain) => {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine'; o.frequency.value = hz;
+    g.gain.setValueAtTime(0, t0);
+    g.gain.linearRampToValueAtTime(gain, t0 + 0.04);
+    g.gain.setValueAtTime(gain, t0 + Math.max(0.06, dur - 0.06));
+    g.gain.linearRampToValueAtTime(0, t0 + dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(t0); o.stop(t0 + dur + 0.02);
+  };
+  const t = ctx.currentTime + 0.12;
+  let total = 0;
+  const btn = mode === 'A' ? $('guide') : $('guideB');
+  if (mode === 'A') {
+    tone(base, t, 1.5, vol);                 /* опора */
+    tone(target, t + 1.5, 1.5, vol);         /* ЦЕЛЬ — полтора секунды, слышно как ноту */
+    /* 3.0–5.5 тишина: поёт человек */
+    tone(base, t + 5.5, 1.5, vol);           /* опора на память */
+    total = 7200;
+    btn.textContent = '● опора…'; 
+    setTimeout(() => { btn.textContent = '● ЦЕЛЬ ' + (semis > 0 ? '+' : '') + semis + ' — слушай ноту'; }, 1600);
+    setTimeout(() => { btn.textContent = '🎤 ПОЙ СЕЙЧАС (2,5 с)'; }, 3150);
+    setTimeout(() => { btn.textContent = '● опора для проверки'; }, 5600);
+  } else {
+    tone(base, t, 1.5, vol);                 /* опора */
+    tone(target, t + 1.5, 3.0, vol * 0.45);  /* цель тихо и долго — поёшь вместе */
+    total = 4700;
+    btn.textContent = '● опора…';
+    setTimeout(() => { btn.textContent = '🎤 ПОЙ ВМЕСТЕ с целью'; }, 1600);
+  }
+
+  const mime = ['audio/webm;codecs=opus', 'audio/webm'].find(m => MediaRecorder.isTypeSupported(m));
+  const r = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+  const parts = [];
+  r.ondataavailable = e => { if (e.data.size) parts.push(e.data); };
+  r.onstop = () => {
+    const nm = 'GUIDE-' + $('gBase').selectedOptions[0].textContent.split(' ')[0] + '-' +
+      (semis > 0 ? 'p' : 'm') + Math.abs(semis) + '-' + mode + '.webm';
+    const url = URL.createObjectURL(new Blob(parts, { type: r.mimeType || 'audio/webm' }));
+    const a = document.createElement('a'); a.href = url; a.download = nm;
+    document.body.appendChild(a); a.click(); a.remove();
+    if ($('list').textContent.trim() === 'пока ничего') $('list').textContent = '';
+    const item = document.createElement('div'); item.className = 'item done';
+    item.innerHTML = `<span>✔</span><b>${nm}</b>`;
+    const play = document.createElement('button');
+    play.textContent = '▶ послушать'; play.style.cssText = 'padding:4px 8px;font-size:11px';
+    play.onclick = () => new Audio(url).play();
+    item.appendChild(play);
+    $('list').appendChild(item);
+    btn.textContent = mode === 'A' ? '▶ A · эталон заранее, пою в тишине' : '▶ B · пою ВМЕСТЕ с эталоном';
+  };
+  r.start();
+  setTimeout(() => r.stop(), total);
+}
+$('guide').onclick = () => guideRun('A');
+$('guideB').onclick = () => guideRun('B');
+$('noise').onclick = async () => {
+  if (!stream) { try { await startMic($('dev').value); } catch (e) { alert('Микрофон не открылся: ' + e.message); return; } }
+  const tr = stream.getAudioTracks()[0];
+  const st = tr.getSettings ? tr.getSettings() : {};
+  const caps = tr.getCapabilities ? tr.getCapabilities() : {};
+  const line = (k) => k + ': ' + (st[k] === undefined ? '—' : st[k]) + (caps[k] ? ' (можно: ' + JSON.stringify(caps[k]) + ')' : '');
+  const mime = ['audio/webm;codecs=opus', 'audio/webm'].find(m => MediaRecorder.isTypeSupported(m));
+  const r = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+  const parts = [];
+  r.ondataavailable = e => { if (e.data.size) parts.push(e.data); };
+  let peakNoise = 0, sumSq = 0, cnt = 0;
+  const buf = new Float32Array(an.fftSize);
+  const watch = setInterval(() => {
+    an.getFloatTimeDomainData(buf);
+    for (let i = 0; i < buf.length; i++) { const v = buf[i]; sumSq += v * v; cnt++; if (Math.abs(v) > peakNoise) peakNoise = Math.abs(v); }
+  }, 50);
+  r.onstop = () => {
+    clearInterval(watch);
+    const rms = Math.sqrt(sumSq / Math.max(1, cnt));
+    const db = rms > 0 ? 20 * Math.log10(rms) : -100;
+    const el = $('diag');
+    el.style.display = 'block';
+    el.textContent = 'ТРАКТ (getSettings):\n' +
+      [ 'deviceId', 'sampleRate', 'channelCount', 'echoCancellation', 'noiseSuppression', 'autoGainControl', 'latency' ].map(line).join('\n') +
+      '\n\nШУМ 10 с: rms ' + rms.toFixed(5) + ' (' + db.toFixed(1) + ' dBFS) · peak ' + peakNoise.toFixed(4) +
+      '\nВывод: ' + (db < -60 ? 'пол очень низкий ⇒ вероятно шумодав в тракте' : 'пол живой ⇒ комната/микрофон так и звучат');
+    const url = URL.createObjectURL(new Blob(parts, { type: r.mimeType || 'audio/webm' }));
+    const a = document.createElement('a'); a.href = url; a.download = 'NOISE-10s.webm';
+    document.body.appendChild(a); a.click(); a.remove();
+    $('noise').textContent = 'шум 10 с + что включено в тракте';
+  };
+  r.start();
+  $('noise').textContent = 'записываю 10 с шума…';
+  setTimeout(() => r.stop(), 10000);
+};
+$('rec').onclick = start;
+$('stop').onclick = stop;
+$('next').onclick = () => { idx = Math.min(TASKS.length - 1, idx + 1); paint(); };
+paint();
+</script>
+</body>
+</html>

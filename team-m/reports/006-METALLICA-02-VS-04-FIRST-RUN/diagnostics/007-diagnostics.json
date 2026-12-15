@@ -1,0 +1,110 @@
+{
+  "present": true,
+  "keys": [
+    "transport",
+    "routeCheck",
+    "pipeline",
+    "micSource",
+    "monitorRouter",
+    "stemOrchestrator",
+    "deviceManager",
+    "currentTime",
+    "trackUrls",
+    "trackUrlsReady"
+  ],
+  "transport": {
+    "state": "playing",
+    "rate": 1,
+    "loopEnabled": false,
+    "loopStart": 0,
+    "loopEnd": 0,
+    "duration": 396.4614739229025,
+    "pos": 58.9125
+  },
+  "backendState": {
+    "rate": 1,
+    "position": 58.87419501133787,
+    "activeBackend": "stretch",
+    "intendedBackend": "direct",
+    "isCrossfading": false,
+    "audibleBusCount": 1,
+    "busA": {
+      "audible": true
+    },
+    "busB": {
+      "audible": false
+    },
+    "stemCountA": 6,
+    "stemCountB": 0,
+    "switchGeneration": 0
+  },
+  "routeCheck": {
+    "ok": true,
+    "activeBackend": "stretch",
+    "routes": [
+      {
+        "stem": "vocals",
+        "bus": "A",
+        "audible": true,
+        "hasBuffer": true
+      },
+      {
+        "stem": "drums",
+        "bus": "A",
+        "audible": true,
+        "hasBuffer": true
+      },
+      {
+        "stem": "bass",
+        "bus": "A",
+        "audible": true,
+        "hasBuffer": true
+      },
+      {
+        "stem": "keys",
+        "bus": "A",
+        "audible": true,
+        "hasBuffer": true
+      },
+      {
+        "stem": "guitar",
+        "bus": "A",
+        "audible": true,
+        "hasBuffer": true
+      },
+      {
+        "stem": "other",
+        "bus": "A",
+        "audible": true,
+        "hasBuffer": true
+      }
+    ]
+  },
+  "liveStems": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+  ],
+  "trackUrlsReady": {
+    "trackId": "1797083606958",
+    "generation": 1
+  },
+  "pitchGlobals": [
+    "__beliveBridgeFacade",
+    "beLiveSwitchMode",
+    "__belive",
+    "__BELIVE_BOOTED__",
+    "__pvizJitter",
+    "__pvizA8",
+    "__pvizSolo",
+    "__pvizOct",
+    "__pvizDraw",
+    "__pitchOwner",
+    "__pvizBridgeRaw",
+    "__pviz",
+    "__pvizR43"
+  ]
+}

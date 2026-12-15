@@ -1,0 +1,46 @@
+{
+  "oursFile": "team-m/PITCH-BENCH/out/with-you.json",
+  "oursSha256": "8e2d7feefca22e57576f0ecf5420b2b764fa77bc26820b928facae93bea28e5b",
+  "refFile": "team-m/PITCH-BENCH/refs/with-you.json",
+  "refSha256": "0fb340ec3fa18bded98ec980d1b021bd39e4d2e6c38799baa257347db86a8c1b",
+  "frames": 9525,
+  "hopMs": 21.3,
+  "oursNotes": 303,
+  "refNotes": 306,
+  "offset": {
+    "coarseSec": -0.02,
+    "fineSec": -0.0131,
+    "offsetSec": -0.0331,
+    "anchorPairs": 163
+  },
+  "match": {
+    "matched": 210,
+    "oursOnly": 93,
+    "theirsOnly": 96,
+    "noteCountRatio": 0.9902,
+    "matchRate": 0.6863,
+    "startMedianMs": 33.6,
+    "startP95AbsMs": 204.4,
+    "endMedianMs": 56.65,
+    "endP95AbsMs": 305.9,
+    "centsMedian": -0.97,
+    "centsP95Abs": 1262.26
+  },
+  "metrics": {
+    "jitterCentsPerSec": 17914.232,
+    "breaksPerSec": 6.211,
+    "jumpShare": 0.4482,
+    "inflectionsPerPhrase": 4.079,
+    "octaveOutlierShare": 0.0495,
+    "maxBandCount": 1
+  },
+  "flags": {
+    "matchRate": true,
+    "noteCountRatio": true,
+    "startP95AbsMs": true,
+    "centsP95Abs": false,
+    "octaveOutlierShare": true,
+    "timeOffset": true
+  },
+  "allGates": false
+}

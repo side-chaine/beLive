@@ -635,6 +635,35 @@ export function UploadPanel({ onClose, onSaved, autoOpenLyrics, pendingTrackId, 
                       }
                     }
 
+                    // ── lrclib word sync: ZIP flow receives its final lyrics here,
+                    // not in saveTrack(); hash the exact raw source the loader uses ──
+                    if (pendingTrackTitle) {
+                      try {
+                        const autoLyrics = await import('../services/auto-lyrics.service');
+                        const { fetchLrclibWordAlignment } = await import('../services/lrclib-word-alignment.service');
+                        const { buildLineMap } = await import('../sync/word-sync/line-map.builder');
+                        const { artist, track } = autoLyrics.parseTitleToArtistTrack(pendingTrackTitle);
+                        if (artist && track) {
+                          const current = w.trackCatalog?.tracks?.find((t: any) => t.id === pendingTrackId);
+                          const artifact = await fetchLrclibWordAlignment({
+                            artist,
+                            title: track,
+                            hashSourceLyrics: idbFields.lyricsOriginalContent as string,
+                            audioSource: current?.vocalsData ? 'vocal-stem' : 'instrumental',
+                            displayLyrics: idbFields.lyrics as string,
+                          });
+                          if (artifact) {
+                            const { lineMap } = buildLineMap(idbFields.lyrics as string);
+                            idbFields.alignmentData = artifact;
+                            idbFields.lyricsHash = artifact.lyricsHash;
+                            idbFields.lineMap = lineMap;
+                          }
+                        }
+                      } catch (err) {
+                        console.warn('[Upload] lrclib word alignment skipped:', (err as Error)?.message);
+                      }
+                    }
+
                     await w.idbService?.updateTrackField(pendingTrackId, idbFields);
                     if (import.meta.env.DEV) {
                       if (import.meta.env.DEV) {console.log(`[LyricsPaste] IDB save (single): ${(performance.now() - _t0).toFixed(1)}ms`);}

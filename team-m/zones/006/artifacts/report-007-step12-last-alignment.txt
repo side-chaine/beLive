@@ -1,0 +1,92 @@
+# STEP 12 · LAST ALIGNMENT · отчёт 007 (operator)
+
+## Files (только разрешённые из MICRO-PACK)
+- src/styles/pulse-skin.css — EDIT. В конец файла добавлен блок «STEP 12 · LAST ALIGNMENT»
+  (два правила, см. ниже). Больше ничего: ни JSX, ни данные, ни fixture, ни package, ни конфиги.
+- Новых/изменённых продуктовых файлов НЕТ. Артефакты (png/json/отчёт) — в team-m/zones/006/artifacts.
+- Коммит НЕ делал.
+
+## Exit
+- npm run typecheck → exit 0
+- npm run build     → exit 0
+  esbuild WARNING «Unexpected "}"» (<stdin>:663) — pre-existing, тот же warning и та же строка
+  в билде ДО шага 12 (/tmp/opencode/build.log), не мой.
+
+## CSS (добавлено в конец pulse-skin.css, 1 файл)
+A. CENTER · inset карточки отчёта
+   .shell[data-fixture="reference"] .stage .viewport { padding: 36px 9px 16px 25px; }
+   (было: padding-top 36px из шага 10 + базовые 16/16 по бокам → теперь 25 слева / 9 справа)
+B. RIGHT · зазор action → info
+   .shell[data-fixture="reference"] .sp-info { margin-top: 70px; }
+   (было 16px из шага 11; margin-top:auto НЕ возвращал — остаётся снятым)
+
+## ВЕРИФИКАЦИЯ · 1672×941, ?fixture=reference, chromium 1243 --no-sandbox, wait 5000ms
+
+### A · ReportCard — цель достигнута точно, без отклонений ✓
+- .report-card  x **360** (цель 360±2) · right **1264** (цель 1264±2) · width **904** (цель 904±2)
+  · top **315** (цель 315±2) · bottom 631
+- БЫЛО (до шага 12): x351 / right 1257 / width 906 / top 315
+- .stage .viewport computed padding = **«36px 9px 16px 25px»** ✓ (было «16px» + padding-top 36)
+  · viewport box x335 w938 · scrollH 564 = clientH 564, overflow 0/0 ✓ (скролла в ленте нет)
+- Сдвиг: карточка уехала на +9px влево (351→360) и стала на 2px уже (906→904) — ровно
+  «stage inner 938 − 25 − 9 = 904», как в пакете.
+
+### B · Правый рельс, .sp-info — цель достигнута ✓
+- .sp-info  top **685** (цель 680–690) · bottom **769** (цель ≤925) · x1309 w318 h84
+  · margin-top = **70px** ✓
+- БЫЛО: top 631 / bottom 715 / margin-top 16px. Сдвиг ровно +54px (16 → 70) ✓
+- Прижимание к низу НЕ возвращено: margin-top:auto отсутствует, info идёт сразу за
+  action-карточкой (зазор 70px), а не прижат к низу рельса ✓
+- Рельс не переполняется: .sp scrollH 709 = clientH 709, overflow X/Y 0/0 ✓
+- Второй вариант пакета (margin-top 54px) НЕ потребовался — info bottom 769 ≤ 925.
+
+### Boxes — БЕЗ ИЗМЕНЕНИЙ ✓ (побайтово как на шаге 11)
+- topbar   x16  y16  w1640 h60  (right 1656, bottom 76)   ✓
+- left     x16  y92  w300  h833 (right 316,  bottom 925)  ✓
+- roadmap  x334 y92  w1312 h106 (right 1646, bottom 198)  ✓
+- center   x334 y214 w940  h711 (right 1274, bottom 925)  ✓
+- right    x1290 y214 w356 h711 (right 1646, bottom 925)  ✓
+- overflow страницы: X 0, Y 0 ✓ · pageerror 0 ✓
+- Левая колонка: .an scrollH 831 = clientH 831, overflow 0/0 ✓ (не тронута)
+
+### Fixture facts ✓
+- .report-card в DOM: **1** · .report-row: **4** ✓
+- .report-meta = «003_Dock · отчёт готов · 29.10.2026 18:42» — дата есть ✓
+- .stage .agent-sub = «**Свободен**» ✓
+- .report-title «Аудит MO-release», title 24px, .sp-info в DOM 1 ✓
+
+## Без query (прод-режим) — 1672×941
+- .shell[data-fixture] = **null** ✓ (атрибут не выставляется)
+- .stage .viewport padding = **16px 16px 16px 16px** ✓ (фикстурный inset не протёк в прод)
+- .sp-info margin-top = **16px** ✓ · top 631 · bottom 715 — как до шага 12 ✓
+- Boxes те же: 16/16 1640×60, 16/92 300×833, 334/92 1312×106, 334/214 940×711, 1290/214 356×711 ✓
+- overflow 0/0 ✓ · pageerror 0 ✓
+- staff .an-live = [«сессия», «**работает**»] — живая подпись нормальная ✓
+- .report-meta = «007 · отчёт готов» — даты НЕТ ✓ (прод не тронут)
+
+## Screenshot
+- beLive/team-m/zones/006/artifacts/reference-step12-1672x941.png (131399 B) — ?fixture=reference, 1672×941
+- продублирован: pulse-harness/team-m/zones/006/artifacts/reference-step12-1672x941.png
+- live без query: live-step12-1672x941.png (в beLive/…/artifacts)
+- замеры: step12-fixture-measure.json, step12-live-measure.json (в обоих репо)
+
+## Deviations / notes
+1. Отклонений от MICRO-PACK нет — оба правила применены ровно как заданы, оба целевых
+   измерения попали в допуск с первого раза (корректировка margin-top 54px не потребовалась).
+2. Правило A сформулировано как `padding: 36px 9px 16px 25px` — оно целиком перекрывает
+   прежнее `.shell[data-fixture="reference"] .stage .viewport { padding-top: 36px }` (шаг 10):
+   та же специфичность (0,4,0), правило ниже по файлу → побеждает. В браузере computed padding
+   = «36px 9px 16px 25px» ✓.
+3. Правило B фикстурное, поэтому прод-режим сохраняет margin-top 16px из шага 11 — это и
+   требовалось («info margin normal (16 or existing)»).
+4. Консоль: единственная ошибка в прогоне фикстуры — 404 на /favicon.ico (pre-existing).
+   В прогоне без query дополнительно «net::ERR_NETWORK_CHANGED» ×N — это локальные
+   127.0.0.1:4097 (SSE event) и 127.0.0.1:4098 (health), не CSS. Проверено контрольным
+   прогоном: с временно снятым блоком STEP 12 те же 17 сетевых ошибок и 0 pageerror —
+   то есть pre-existing, к правке отношения не имеют.
+5. Ничего кроме CSS не менял: git status до и после шага 12 совпадает по составу
+   (изменённые .tsx — незакоммиченная работа шагов 1–11, не моя).
+6. Коммит не делал.
+
+## Следующий шаг
+Свободен по этому MICRO-PACK. Ручку дальше — за CEO.

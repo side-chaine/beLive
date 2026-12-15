@@ -1,0 +1,152 @@
+# PUSH-GATE PLAYBOOK — 2026-12-15 (007Git)
+
+Памятка-протокол для команды: **каждый push / PR / прод-выход идёт через 007Git**. Ничего не пушится из канона, ничего не пушится без прямого слова OWNER.
+
+- **Роль 007Git:** единственные ворота наружу (код/PR/прод). Rear-архитектор перед прод.
+- **GO OWNER:** дословная цитата/дата/scope/база («пушим X» ≠ «продолжаем»). CEO/007/702_1/релей — не GO.
+- **OWNER может изменить правило** — тогда фиксируем в отчёте дату и новую роль.
+- Все PR-тексты (Title/Body/коммиты) — **English** (кроме обязательной секции `## frozen-ok reason` — она русская по требованию гейта).
+
+---
+
+## Чек-лист (0 → 9)
+
+### 0. GO OWNER (зафиксировать)
+- Кто: OWNER (Никита/BRO). Что: scope (файлы/коммиты/ветка/база/срок). Куда: `origin` feature-ветка → PR в `main`.
+- Без дословного GO — **STOP**. Не пушить «на всякий случай».
+
+### 1. Сверка (read-only)
+```bash
+cd /home/nikit/projects/beLive
+git fetch origin --prune
+git ls-remote origin refs/heads/main          # живой SHA main
+git log --oneline -1 origin/main
+```
+- Проверить, нет ли уже этого изменения в `origin/main` (дубль), совпадает ли база, не задеты ли чужие worktree/канон.
+- Канон-дерево `/home/nikit/projects/beLive` **не использовать для пуша** (там DIRTY 458 и protected-пути).
+
+### 2. Чистый worktree от базы
+```bash
+git worktree add -b <type>/<scope>-<YYYY-MM-DD> /home/nikit/wt-push-<scope>-<date> origin/main
+cd /home/nikit/wt-push-<scope>-<date>
+```
+- Перенести только заявленное (patch / `git cherry-pick` / apply). Без ручного копирования «всего дерева».
+- Контроль diff: `git status --porcelain=v1` и `git diff --stat` = ровно ожидаемые файлы.
+- Проверить, что `golden #1` / `contract rev 3.4` / артефакты Phase 3a не затронуты (если это не их PR).
+
+### 3. Pregate (локально, как в PR Gate)
+```bash
+npm ci --ignore-scripts
+node scripts/check-secrets.mjs
+node scripts/check-manifest.mjs
+npm run verify:typecheck
+npm run verify:lint-baseline
+npm run verify:asany
+npm test -- --run
+npm run verify:ci
+npm run build
+```
+- Авторитет — CI GitHub; но красное локально = **STOP** (не «пронесём»).
+- Если `npm run verify-*` подхватывает не тот cwd (Windows-наследие) — запускать `node scripts/verify-*.mjs` напрямую; CI всё равно главный.
+- Зафиксировать числа/вывод в отчёте.
+
+### 4. Frozen-check
+Защищённые пути (regex из `.github/workflows/frozen-guard.yml`):
+`src/audio/engine-v3/**`, `src/Rehearsal/bridge/**`, `src/audio/compat/patchV1.ts`, `src/bridges/**`, `src/services/track.orchestrator.ts`, `vendor/**`, `.github/**`, `scripts/check-*.mjs|sh`, `scripts/verify-*.mjs`, `scripts/lint-baseline.json`, `scripts/ts-allowlist.json`, `scripts/reach-holdlist.json`, `inert-allowlist.json`, `bridge-manifest.json`, `eslint.config.*`, `vitest.config.*`, `tsconfig*.json`, `package.json` (блок `scripts`).
+- Проверить: `git diff --name-only origin/main...HEAD | grep -E '<protected-regex>'`.
+- Если защищённый путь задет:
+  1. **OWNER OVERRIDE** (явный, дословный) — иначе STOP.
+  2. Подготовить `FROZEN-REQUEST` (файл с одобренным запросом OWNER), в нём **точные пути файлов токенами** (каждый путь дословно; директория не покрывает вложенный файл).
+  3. Коммит: `FROZEN_REQUEST=<abs путь> git commit -m "<type>(scope): ..."`.
+  4. В PR — секция `## frozen-ok reason` (см. ниже) + просьба OWNER поставить метку **`frozen-ok`**.
+- Никаких `--no-verify` (обход хуков запрещён; блокировку устраняем законным путём).
+
+### 5. Commit / push
+- Коммит: conventional English (`fix(monitor): ...`, `docs(ci): ...`), один смысловой scope.
+- При protected: `FROZEN_REQUEST=<abs> git commit ...` → pre-commit проверит `check-secrets --staged` + покрытие путей запросом; пишет `FROZEN ALLOW` в `team-m/decisions.log` (в этом worktree).
+- Маркер pre-push (один на SHA):
+```bash
+SHA=$(git rev-parse HEAD)
+printf 'task=%s frozen-request=%s\n' "<id>" "<abs путь к FROZEN-request или пусто>" > "/tmp/belive-push-ok/$SHA"
+git push -u origin <branch>        # ТОЛЬКО feature-ветка, НИКОГДА не main
+```
+- `pre-push` требует `/tmp/belive-push-ok/<local_sha>`; без него — DENY (хук пишет в `team-m/decisions.log`).
+- **Никогда не push в `main`.** `main` защищён; merge — только OWNER в GitHub UI.
+- Не делать force-push / rewrite history / удаление веток без отдельного GO и бэкапа.
+
+### 6. PR (готовые блоки OWNER'у)
+`gh` CLI нет — OWNER создаёт PR в GitHub UI (или даёт явное полномочие/токен). 007Git отдаёт **готовые English Title + Body** и ссылку:
+
+**Title (English):**
+```
+<type>(<scope>): <short English summary>
+```
+**Body (English):**
+```markdown
+## What
+- <что изменено, 2–4 пункта>
+
+## Why
+<зачем, опора на факт/проверку OWNER, ссылка на отчёт>
+
+## Files
+- `path/one.ts`
+- `path/two.test.ts`
+
+## Checks
+- PR Gate / Frozen Guard / Roadmap: см. Actions
+- Local pregate: secrets / manifest / typecheck / lint-baseline / as-any / test / verify:ci / build — OK
+- Prod check (после merge): <не проверялось / проверено>
+
+## Authority
+GO OWNER: «<дословная цитата>» (<дата/время>)
+
+## frozen-ok reason
+- Зона: <какая защищённая зона>
+- Что изменено: <коротко>
+- Почему безопасно: <почему не ломает гейты/зоны>
+- Ссылка: <ссылка на FROZEN-request / отчёт>
+```
+> Секцию `## frozen-ok reason` добавлять **только** при protected-путях; поля — русские, как требует гейт. `frozen-ok` метку ставит OWNER.
+
+### 7. Надзор за CI (после создания PR)
+- Смотреть `PR Gate` (check-secrets → check-manifest → verify:typecheck → verify:lint-baseline → verify:asany → test → verify:ci → build), `Frozen Guard` (при protected — метка + секция), `Roadmap graph freshness`.
+- Красный хоть один — **PR не мержится**; разбор причины, фикс отдельным коммитом (снова с pregate), либо `Re-run all jobs` по решению OWNER.
+- Merged PR #105 как эталон: 3 файла monitor + тесты, финальные `f1ff28e`/PR Gate success, label `frozen-ok`, merge `2206273c`.
+
+### 8. Merge → Deploy → Prod verify
+- Merge делает **OWNER** (GitHub UI) или по его явному указанию; 007Git сам не мержит и в `main` не пушит без отдельного полномочия.
+- После merge:
+  1. `git fetch origin --prune` и проверить `origin/main` SHA = merge commit.
+  2. Actions: `Deploy PWA` (push main) — success; при `seo/**` — `Deploy SEO`; `Roadmap graph freshness`.
+  3. Прод живьём: `curl -sI https://app.mybelive.com/` (HTTP 200, server cloudflare) + визуальная проверка OWNER'ом по фиче; точный SHA сборки на проде, если маркера нет, — «не установлено».
+- Красный deploy — разбор, не «готово». Не отчитываться «задеплоено» без run URL + статуса + проверки прода.
+
+### 9. Журнал
+- Отчёт в `team-m/reports/007git/<дата>-<scope>.md`: repo / PR / коммиты / SHA / файлы / gates (PR Gate, Frozen Guard, Roadmap) / Actions run URL / deploy / прод / остатки / что не проверено.
+- **Правило журнала:** pre-push пишет `team-m/decisions.log` в корень **своего** worktree (не канона). После каждого пуша перенести/продублировать строку `PUSH ALLOW …` в канон-журнал `/home/nikit/projects/beLive/team-m/decisions.log`, иначе аудит-след теряется.
+- Хук pre-push подписан «007Git» (обновлено 2026-12-15; бэкап старого текста — в бэкапе Phase 0).
+- Короткий доклад OWNER/007. В буфер (clipboard) — только если это одно сообщение наружу и по правилам; внутренние отчёты — не в буфер.
+- `team-m/HANDOFFS/HANDOFF-CURRENT.md` / `team-m/decisions.log` — обновлять по правилам.
+
+---
+
+## Быстрые запреты (красные линии)
+
+- ❌ push из канон-дерева (`/home/nikit/projects/beLive`, DIRTY 458, protected в dirty) — никогда.
+- ❌ force-push / rewrite history / `reset --hard` / `git clean` / удаление веток/тегов/worktree без прямого GO + бэкап.
+- ❌ `--no-verify`, обход check-secrets, публикация/чтение секретов (только имена переменных).
+- ❌ push в `main`; merge без OWNER; «проталкивание» при красном CI.
+- ❌ трогать `golden #1`, `contract rev 3.4`, артефакты Phase 3a без отдельного решения.
+- ❌ править прод-код самому 007Git'ом (только согласованный контент от команды/оператора; отчёты — в `team-m/reports/007git/`).
+- ❌ заявлять «запушено/задеплоено/зелёно» без SHA/run URL/HTTP-подтверждения; нет доказательства → «не установлено».
+
+---
+
+## Шпаргалка «frozen-процедура» (пример #105)
+
+- Запрос: `team-m/reports/mic-latency/FROZEN-REQUEST-MIC-LATENCY-2026-12-15.md` (существует, 1458 байт).
+- Маркеры: `/tmp/belive-push-ok/9615050c...`, `5cd0604c...`, `f1ff28ee...` — `task=mic-latency-prod-2026-12-15 frozen-request=...`.
+- PR #105: label `frozen-ok`, 3 файла (`DeviceManager.ts`, `MonitorRouter.ts`, `__tests__/MonitorAwaken.test.ts`), финальный head `f1ff28e`, merge `2206273c`, Deploy PWA `49536491248` success, прод проверен OWNER.
+
+> Примечание: локальный `.git/hooks/pre-push` всё ещё пишет в сообщении «push только через 007_c» — это устаревший текст; текущие ворота — 007Git по решению OWNER. Правка текста хука — отдельным решением OWNER (хук локальный, не в репо).

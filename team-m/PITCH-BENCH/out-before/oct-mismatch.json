@@ -1,0 +1,77 @@
+{
+  "note": "diagnostic only; not a contract gate",
+  "rows": [
+    {
+      "track": "from-the-inside",
+      "matched": 211,
+      "octaveMismatch": 77,
+      "mismatchShare": 0.3649,
+      "oursLower": 61,
+      "oursHigher": 16
+    },
+    {
+      "track": "breaking-the-habit",
+      "matched": 294,
+      "octaveMismatch": 118,
+      "mismatchShare": 0.4014,
+      "oursLower": 106,
+      "oursHigher": 12
+    },
+    {
+      "track": "crawling",
+      "matched": 279,
+      "octaveMismatch": 133,
+      "mismatchShare": 0.4767,
+      "oursLower": 98,
+      "oursHigher": 35
+    },
+    {
+      "track": "unforgiven-ii",
+      "matched": 398,
+      "octaveMismatch": 140,
+      "mismatchShare": 0.3518,
+      "oursLower": 121,
+      "oursHigher": 19
+    },
+    {
+      "track": "in-the-end",
+      "matched": 240,
+      "octaveMismatch": 85,
+      "mismatchShare": 0.3542,
+      "oursLower": 70,
+      "oursHigher": 15
+    },
+    {
+      "track": "one-step-closer",
+      "matched": 138,
+      "octaveMismatch": 60,
+      "mismatchShare": 0.4348,
+      "oursLower": 54,
+      "oursHigher": 6
+    },
+    {
+      "track": "papercut",
+      "matched": 147,
+      "octaveMismatch": 24,
+      "mismatchShare": 0.1633,
+      "oursLower": 15,
+      "oursHigher": 9
+    },
+    {
+      "track": "points-of-authority",
+      "matched": 245,
+      "octaveMismatch": 112,
+      "mismatchShare": 0.4571,
+      "oursLower": 72,
+      "oursHigher": 40
+    },
+    {
+      "track": "with-you",
+      "matched": 210,
+      "octaveMismatch": 77,
+      "mismatchShare": 0.3667,
+      "oursLower": 53,
+      "oursHigher": 24
+    }
+  ]
+}

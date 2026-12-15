@@ -1,0 +1,225 @@
+{
+  "1672x941": {
+    "measured": {
+      "url": "http://localhost:5173/?fixture=reference",
+      "viewport": {
+        "w": 1672,
+        "h": 941
+      },
+      "group": {
+        "x": 16,
+        "y": 214,
+        "w": 1630,
+        "h": 711
+      },
+      "left": {
+        "x": 16,
+        "y": 214,
+        "w": 300,
+        "h": 711
+      },
+      "center": {
+        "x": 334,
+        "y": 214,
+        "w": 940,
+        "h": 711
+      },
+      "right": {
+        "x": 1290,
+        "y": 214,
+        "w": 356,
+        "h": 711
+      },
+      "sepL": {
+        "x": 316,
+        "y": 214,
+        "w": 18,
+        "h": 711
+      },
+      "sepR": {
+        "x": 1274,
+        "y": 214,
+        "w": 16,
+        "h": 711
+      },
+      "stage": {
+        "x": 334,
+        "y": 214,
+        "w": 940,
+        "h": 711
+      },
+      "stageInner": {
+        "x": 335,
+        "y": 215,
+        "w": 938,
+        "h": 64
+      },
+      "overflow": {
+        "docScrollW": 1672,
+        "bodyScrollW": 1672,
+        "innerW": 1672,
+        "hasHOverflow": false
+      },
+      "counts": {
+        "reportCard": 1,
+        "reportRow": 4,
+        "agentSub": [
+          "Свободен"
+        ],
+        "rail": 2,
+        "splitter": 2
+      }
+    },
+    "errors": [
+      "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "screenshot": "/home/nikit/projects/beLive/team-m/zones/006/artifacts/reference-grid-1672x941.png",
+    "screenshotBytes": 171103
+  },
+  "1920x941": {
+    "measured": {
+      "url": "http://localhost:5173/?fixture=reference",
+      "viewport": {
+        "w": 1920,
+        "h": 941
+      },
+      "group": {
+        "x": 16,
+        "y": 214,
+        "w": 1878,
+        "h": 711
+      },
+      "left": {
+        "x": 16,
+        "y": 214,
+        "w": 300,
+        "h": 711
+      },
+      "center": {
+        "x": 334,
+        "y": 214,
+        "w": 1188,
+        "h": 711
+      },
+      "right": {
+        "x": 1538,
+        "y": 214,
+        "w": 356,
+        "h": 711
+      },
+      "sepL": {
+        "x": 316,
+        "y": 214,
+        "w": 18,
+        "h": 711
+      },
+      "sepR": {
+        "x": 1522,
+        "y": 214,
+        "w": 16,
+        "h": 711
+      },
+      "stage": {
+        "x": 334,
+        "y": 214,
+        "w": 1188,
+        "h": 711
+      },
+      "stageInner": {
+        "x": 335,
+        "y": 215,
+        "w": 1186,
+        "h": 64
+      },
+      "overflow": {
+        "docScrollW": 1920,
+        "bodyScrollW": 1920,
+        "innerW": 1920,
+        "hasHOverflow": false
+      },
+      "counts": {
+        "reportCard": 1,
+        "reportRow": 4,
+        "agentSub": [
+          "Свободен"
+        ],
+        "rail": 2,
+        "splitter": 2
+      }
+    },
+    "errors": []
+  },
+  "prod-1672x941": {
+    "measured": {
+      "url": "http://localhost:5173/",
+      "viewport": {
+        "w": 1672,
+        "h": 941
+      },
+      "group": {
+        "x": 16,
+        "y": 214,
+        "w": 1630,
+        "h": 711
+      },
+      "left": {
+        "x": 16,
+        "y": 214,
+        "w": 300,
+        "h": 711
+      },
+      "center": {
+        "x": 334,
+        "y": 214,
+        "w": 940,
+        "h": 711
+      },
+      "right": {
+        "x": 1290,
+        "y": 214,
+        "w": 356,
+        "h": 711
+      },
+      "sepL": {
+        "x": 316,
+        "y": 214,
+        "w": 18,
+        "h": 711
+      },
+      "sepR": {
+        "x": 1274,
+        "y": 214,
+        "w": 16,
+        "h": 711
+      },
+      "stage": {
+        "x": 334,
+        "y": 214,
+        "w": 940,
+        "h": 711
+      },
+      "stageInner": {
+        "x": 335,
+        "y": 215,
+        "w": 938,
+        "h": 64
+      },
+      "overflow": {
+        "docScrollW": 1672,
+        "bodyScrollW": 1672,
+        "innerW": 1672,
+        "hasHOverflow": false
+      },
+      "counts": {
+        "reportCard": 0,
+        "reportRow": 0,
+        "agentSub": [
+          "003_Dock · live"
+        ],
+        "rail": 2,
+        "splitter": 2
+      }
+    },
+    "errors": []
+  }
+}

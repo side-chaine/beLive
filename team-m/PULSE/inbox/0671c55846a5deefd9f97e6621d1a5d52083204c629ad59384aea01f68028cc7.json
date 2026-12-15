@@ -1,0 +1,17 @@
+{
+  "v": 2,
+  "idem": "0671c55846a5deefd9f97e6621d1a5d52083204c629ad59384aea01f68028cc7",
+  "kind": "dispatch",
+  "agent": "007",
+  "task": "door-up",
+  "session": "ses_f8e3a9e56ffehIQqasKriWhgxD",
+  "text": "ОПЕРАЦИОНКА · поднять PULSE-дверь, она упала (502 на /health).\n\nФакт: curl http://127.0.0.1:4098/health → 502. opencode :4097 живой (1.19.3), whisper :8080 живой, PULSE :5173 живой. Дверь — единственный мёртвый слой.\n\nСделай ТОЛЬКО это (никакого продукта, никаких коммитов):\n1) cd /home/nikit/projects/beLive\n2) Проверь, что порт свободен: `ss -ltnp | grep 4098` — если слушает чужое, НЕ убивай, покажи и остановись.\n3) Подними ОТДЕЛЯЮЩИМСЯ процессом, чтобы он пережил конец сессии:\n   `setsid nohup node team-m/tools/pulse-door.mjs serve > /tmp/pulse-door.log 2>&1 < /dev/null &`\n4) sleep 2; curl -s http://127.0.0.1:4098/health\n5) sleep 5; curl -s http://127.0.0.1:4098/health   ← проверка, что процесс НЕ умер вместе с сессией\n6) Покажи pid (ss -ltnp | grep 4098), tail -5 /tmp/pulse-door.log, и оба ответа curl.\n\nЕсли после setsid процесс всё равно умирает — НЕ придумывай: напиши «не держится», приложи лог. Следующий шаг (systemd-юнит) обсудим отдельно.\n\nОтветь коротко: health ×2, pid, лог.",
+  "createdAt": "2026-10-22T06:31:47.753Z",
+  "updatedAt": "2026-10-23T16:15:54.293Z",
+  "status": "running",
+  "attempts": 1,
+  "sentAt": "2026-10-22T06:31:47.788Z",
+  "deliveredAt": null,
+  "lastError": null,
+  "sessionAgent": "007"
+}

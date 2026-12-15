@@ -1,0 +1,20 @@
+{
+ "session": "ses_d8bf78fb4ffez3Nvp4QY43KwzE",
+ "pass": "Run A · PASS 1 + PASS 3 (кумулятив)",
+ "model": {
+  "id": "qwen4-max",
+  "providerID": "opencode-go",
+  "variant": "default"
+ },
+ "cost": 0,
+ "tokens": {
+  "input": 54,
+  "output": 25094,
+  "reasoning": 0,
+  "cache": {
+   "read": 295857,
+   "write": 206399
+  }
+ },
+ "note": "per-pass split NOT-VERIFIABLE"
+}

@@ -1,0 +1,842 @@
+{
+ "id": "phase3-verify-2026-12-01",
+ "harnessSha": "a88e6d395eeaa17083de8ef309e81e65515bc659845ad058d7be9340cc78e4b9",
+ "patchedDetectorSha": "4f0581fde2b1a67644b70431435e633a97e7d8a82666ff729b5106a832b6c719",
+ "srcSha": "7578135cb976f6ba7bb41077716f3285773c0841f350bf6e3ca6cd28138b9a96",
+ "refSha": "5f5b9b9ab19b1ab8d07ee8d8627107bca93946ebff40f06846344afa17bfdfc7",
+ "pcmSha": "077ca241c2a2485066327bfd4f7b4d9316cd9f9ef6630aacc544d5875235def0",
+ "rows": {
+  "legacy": 7105,
+  "both": 7105
+ },
+ "branches": {
+  "base": {
+   "rows": [
+    {
+     "section": "Verse 1",
+     "ref": 36,
+     "ours": 20,
+     "exact": 15,
+     "up": 0,
+     "down": 0,
+     "other": 5,
+     "missed": 16
+    },
+    {
+     "section": "Pre-Chorus 1",
+     "ref": 22,
+     "ours": 16,
+     "exact": 11,
+     "up": 0,
+     "down": 1,
+     "other": 2,
+     "missed": 8
+    },
+    {
+     "section": "Chorus 1",
+     "ref": 68,
+     "ours": 39,
+     "exact": 6,
+     "up": 0,
+     "down": 19,
+     "other": 10,
+     "missed": 33
+    },
+    {
+     "section": "Verse 2",
+     "ref": 40,
+     "ours": 34,
+     "exact": 22,
+     "up": 4,
+     "down": 1,
+     "other": 2,
+     "missed": 11
+    },
+    {
+     "section": "Pre-Chorus 2",
+     "ref": 24,
+     "ours": 16,
+     "exact": 6,
+     "up": 0,
+     "down": 8,
+     "other": 1,
+     "missed": 9
+    },
+    {
+     "section": "Chorus 2",
+     "ref": 70,
+     "ours": 40,
+     "exact": 6,
+     "up": 0,
+     "down": 18,
+     "other": 12,
+     "missed": 34
+    },
+    {
+     "section": "Bridge",
+     "ref": 55,
+     "ours": 19,
+     "exact": 9,
+     "up": 0,
+     "down": 5,
+     "other": 1,
+     "missed": 40
+    },
+    {
+     "section": "Chorus 3",
+     "ref": 77,
+     "ours": 49,
+     "exact": 25,
+     "up": 9,
+     "down": 0,
+     "other": 9,
+     "missed": 34
+    }
+   ],
+   "total": {
+    "ref": 392,
+    "ours": 233,
+    "exact": 100,
+    "up": 13,
+    "down": 52,
+    "other": 42,
+    "missed": 185
+   },
+   "blobs": 232,
+   "segments": 421,
+   "folds": 157,
+   "telemetry": null
+  },
+  "legacySub": {
+   "rows": [
+    {
+     "section": "Verse 1",
+     "ref": 36,
+     "ours": 19,
+     "exact": 15,
+     "up": 0,
+     "down": 0,
+     "other": 4,
+     "missed": 17
+    },
+    {
+     "section": "Pre-Chorus 1",
+     "ref": 22,
+     "ours": 16,
+     "exact": 13,
+     "up": 0,
+     "down": 0,
+     "other": 1,
+     "missed": 8
+    },
+    {
+     "section": "Chorus 1",
+     "ref": 68,
+     "ours": 50,
+     "exact": 37,
+     "up": 1,
+     "down": 1,
+     "other": 4,
+     "missed": 25
+    },
+    {
+     "section": "Verse 2",
+     "ref": 40,
+     "ours": 32,
+     "exact": 26,
+     "up": 2,
+     "down": 0,
+     "other": 0,
+     "missed": 12
+    },
+    {
+     "section": "Pre-Chorus 2",
+     "ref": 24,
+     "ours": 17,
+     "exact": 15,
+     "up": 0,
+     "down": 0,
+     "other": 0,
+     "missed": 9
+    },
+    {
+     "section": "Chorus 2",
+     "ref": 70,
+     "ours": 44,
+     "exact": 30,
+     "up": 1,
+     "down": 2,
+     "other": 6,
+     "missed": 31
+    },
+    {
+     "section": "Bridge",
+     "ref": 55,
+     "ours": 22,
+     "exact": 14,
+     "up": 0,
+     "down": 2,
+     "other": 1,
+     "missed": 38
+    },
+    {
+     "section": "Chorus 3",
+     "ref": 77,
+     "ours": 53,
+     "exact": 43,
+     "up": 2,
+     "down": 0,
+     "other": 3,
+     "missed": 29
+    }
+   ],
+   "total": {
+    "ref": 392,
+    "ours": 253,
+    "exact": 193,
+    "up": 6,
+    "down": 5,
+    "other": 19,
+    "missed": 169
+   },
+   "blobs": 252,
+   "segments": 455,
+   "folds": 32,
+   "telemetry": {
+    "lifted": 2179,
+    "abstained": 1085,
+    "reasons": {
+     "aperiodic": 1085,
+     "odd-series-present": 3841,
+     "odd-series-absent": 2179,
+     "despiked": 704
+    }
+   }
+  },
+  "both": {
+   "rows": [
+    {
+     "section": "Verse 1",
+     "ref": 36,
+     "ours": 20,
+     "exact": 15,
+     "up": 0,
+     "down": 0,
+     "other": 5,
+     "missed": 16
+    },
+    {
+     "section": "Pre-Chorus 1",
+     "ref": 22,
+     "ours": 16,
+     "exact": 11,
+     "up": 0,
+     "down": 1,
+     "other": 2,
+     "missed": 8
+    },
+    {
+     "section": "Chorus 1",
+     "ref": 68,
+     "ours": 37,
+     "exact": 4,
+     "up": 0,
+     "down": 18,
+     "other": 10,
+     "missed": 36
+    },
+    {
+     "section": "Verse 2",
+     "ref": 40,
+     "ours": 33,
+     "exact": 22,
+     "up": 4,
+     "down": 1,
+     "other": 2,
+     "missed": 11
+    },
+    {
+     "section": "Pre-Chorus 2",
+     "ref": 24,
+     "ours": 17,
+     "exact": 6,
+     "up": 0,
+     "down": 8,
+     "other": 1,
+     "missed": 9
+    },
+    {
+     "section": "Chorus 2",
+     "ref": 70,
+     "ours": 36,
+     "exact": 4,
+     "up": 0,
+     "down": 17,
+     "other": 11,
+     "missed": 38
+    },
+    {
+     "section": "Bridge",
+     "ref": 55,
+     "ours": 21,
+     "exact": 9,
+     "up": 0,
+     "down": 6,
+     "other": 1,
+     "missed": 39
+    },
+    {
+     "section": "Chorus 3",
+     "ref": 77,
+     "ours": 48,
+     "exact": 25,
+     "up": 9,
+     "down": 0,
+     "other": 9,
+     "missed": 34
+    }
+   ],
+   "total": {
+    "ref": 392,
+    "ours": 228,
+    "exact": 96,
+    "up": 13,
+    "down": 51,
+    "other": 41,
+    "missed": 191
+   },
+   "blobs": 226,
+   "segments": 411,
+   "folds": 44,
+   "telemetry": null
+  },
+  "bothSub": {
+   "rows": [
+    {
+     "section": "Verse 1",
+     "ref": 36,
+     "ours": 19,
+     "exact": 15,
+     "up": 0,
+     "down": 0,
+     "other": 4,
+     "missed": 17
+    },
+    {
+     "section": "Pre-Chorus 1",
+     "ref": 22,
+     "ours": 17,
+     "exact": 13,
+     "up": 0,
+     "down": 0,
+     "other": 1,
+     "missed": 8
+    },
+    {
+     "section": "Chorus 1",
+     "ref": 68,
+     "ours": 47,
+     "exact": 36,
+     "up": 1,
+     "down": 0,
+     "other": 4,
+     "missed": 27
+    },
+    {
+     "section": "Verse 2",
+     "ref": 40,
+     "ours": 33,
+     "exact": 27,
+     "up": 1,
+     "down": 0,
+     "other": 1,
+     "missed": 11
+    },
+    {
+     "section": "Pre-Chorus 2",
+     "ref": 24,
+     "ours": 17,
+     "exact": 15,
+     "up": 0,
+     "down": 0,
+     "other": 0,
+     "missed": 9
+    },
+    {
+     "section": "Chorus 2",
+     "ref": 70,
+     "ours": 41,
+     "exact": 31,
+     "up": 1,
+     "down": 0,
+     "other": 4,
+     "missed": 34
+    },
+    {
+     "section": "Bridge",
+     "ref": 55,
+     "ours": 26,
+     "exact": 15,
+     "up": 4,
+     "down": 2,
+     "other": 0,
+     "missed": 34
+    },
+    {
+     "section": "Chorus 3",
+     "ref": 77,
+     "ours": 58,
+     "exact": 46,
+     "up": 2,
+     "down": 0,
+     "other": 2,
+     "missed": 27
+    }
+   ],
+   "total": {
+    "ref": 392,
+    "ours": 258,
+    "exact": 198,
+    "up": 9,
+    "down": 2,
+    "other": 16,
+    "missed": 167
+   },
+   "blobs": 256,
+   "segments": 455,
+   "folds": 38,
+   "telemetry": {
+    "lifted": 103,
+    "abstained": 1066,
+    "reasons": {
+     "aperiodic": 1066,
+     "odd-series-present": 5936,
+     "odd-series-absent": 103,
+     "despiked": 722
+    }
+   }
+  },
+  "bothSubDesc": {
+   "rows": [
+    {
+     "section": "Verse 1",
+     "ref": 36,
+     "ours": 19,
+     "exact": 15,
+     "up": 0,
+     "down": 0,
+     "other": 4,
+     "missed": 17
+    },
+    {
+     "section": "Pre-Chorus 1",
+     "ref": 22,
+     "ours": 17,
+     "exact": 13,
+     "up": 0,
+     "down": 0,
+     "other": 1,
+     "missed": 8
+    },
+    {
+     "section": "Chorus 1",
+     "ref": 68,
+     "ours": 47,
+     "exact": 36,
+     "up": 1,
+     "down": 0,
+     "other": 4,
+     "missed": 27
+    },
+    {
+     "section": "Verse 2",
+     "ref": 40,
+     "ours": 34,
+     "exact": 27,
+     "up": 1,
+     "down": 0,
+     "other": 1,
+     "missed": 11
+    },
+    {
+     "section": "Pre-Chorus 2",
+     "ref": 24,
+     "ours": 17,
+     "exact": 15,
+     "up": 0,
+     "down": 0,
+     "other": 0,
+     "missed": 9
+    },
+    {
+     "section": "Chorus 2",
+     "ref": 70,
+     "ours": 41,
+     "exact": 31,
+     "up": 1,
+     "down": 0,
+     "other": 4,
+     "missed": 34
+    },
+    {
+     "section": "Bridge",
+     "ref": 55,
+     "ours": 25,
+     "exact": 14,
+     "up": 4,
+     "down": 2,
+     "other": 0,
+     "missed": 35
+    },
+    {
+     "section": "Chorus 3",
+     "ref": 77,
+     "ours": 58,
+     "exact": 46,
+     "up": 2,
+     "down": 0,
+     "other": 2,
+     "missed": 27
+    }
+   ],
+   "total": {
+    "ref": 392,
+    "ours": 258,
+    "exact": 197,
+    "up": 9,
+    "down": 2,
+    "other": 16,
+    "missed": 168
+   },
+   "blobs": 256,
+   "segments": 455,
+   "folds": 35,
+   "telemetry": {
+    "dropped": 28,
+    "lifted": 116,
+    "abstained": 1066
+   }
+  }
+ },
+ "scream": {
+  "frames": 59,
+  "rC": {
+   "n": 59,
+   "min": 0.0006203632861416871,
+   "p10": 0.014581913170499517,
+   "med": 0.05273914111742101,
+   "p90": 274.2705218108024,
+   "max": 1740.4456680113333
+  },
+  "maxP": {
+   "n": 59,
+   "min": 2.0943094880156656,
+   "p10": 14.833593465276586,
+   "med": 66.66172719659455,
+   "p90": 121.7060517612968,
+   "max": 328.52674512217266
+  },
+  "minPLower": {
+   "n": 59,
+   "min": 0.012365704451574427,
+   "p10": 0.05130671026935265,
+   "med": 0.6795367975290174,
+   "p90": 22.597097308652312,
+   "max": 39.208271258219945
+  }
+ },
+ "bridge": {
+  "frames": 728,
+  "rC": {
+   "n": 728,
+   "min": 0.000035609658880508154,
+   "p10": 0.004151119734529296,
+   "med": 0.12083756350912343,
+   "p90": 335.79758507921304,
+   "max": 158825.52398208156
+  },
+  "maxP": {
+   "n": 728,
+   "min": 0.03197214509699016,
+   "p10": 0.6539084090020288,
+   "med": 12.943903626287815,
+   "p90": 82.82678437051705,
+   "max": 363.85909684537904
+  },
+  "minPLower": {
+   "n": 723,
+   "min": 0.0011178095149107822,
+   "p10": 0.04254955660541894,
+   "med": 0.3229302697241563,
+   "p90": 3.3202907473158794,
+   "max": 75.85114293460492
+  }
+ },
+ "pi": {
+  "classCounts": {
+   "exact": 4178,
+   "down": 141,
+   "up": 350,
+   "other": 411,
+   "noref": 2025
+  },
+  "descentUp": {
+   "n": 350,
+   "min": 0.003238153080927471,
+   "p10": 0.08419471783830343,
+   "med": 1.3419078235532986,
+   "p90": 10.213606346804438,
+   "max": 76.24335716368343
+  },
+  "descentRest": {
+   "n": 4319,
+   "min": 0,
+   "p10": 0.0129653738276728,
+   "med": 0.16212869126421608,
+   "p90": 1.2925562059797382,
+   "max": 93.5484167889295
+  },
+  "liftGhost": {
+   "n": 141,
+   "min": 0.06546599592866417,
+   "p10": 3.401678895893172,
+   "med": 24.751407923476986,
+   "p90": 86.26059733939987,
+   "max": 350.00835400364485
+  },
+  "liftCorrect": {
+   "n": 4178,
+   "min": 0.03192243317247729,
+   "p10": 8.155518880405237,
+   "med": 63.157118267516566,
+   "p90": 221.04420141049482,
+   "max": 534.1011099916725
+  }
+ },
+ "synthetic": {
+  "A-near-octave-1900c.wav": {
+   "legacy": {
+    "frames": 85,
+    "notes": [
+     "C4",
+     "G5"
+    ],
+    "counts": {
+     "C4": 1,
+     "G5": 1
+    },
+    "folds": 0
+   },
+   "both": {
+    "frames": 85,
+    "notes": [
+     "C4",
+     "G5"
+    ],
+    "counts": {
+     "C4": 1,
+     "G5": 1
+    },
+    "folds": 0
+   }
+  },
+  "B-lock-79-67.wav": {
+   "legacy": {
+    "frames": 76,
+    "notes": [
+     "G5",
+     "G4"
+    ],
+    "counts": {
+     "G5": 1,
+     "G4": 1
+    },
+    "folds": 0
+   },
+   "both": {
+    "frames": 76,
+    "notes": [
+     "G5",
+     "G4"
+    ],
+    "counts": {
+     "G5": 1,
+     "G4": 1
+    },
+    "folds": 0
+   }
+  },
+  "C-gliss-05stps.wav": {
+   "legacy": {
+    "frames": 171,
+    "notes": [
+     "C4",
+     "C#4",
+     "D4"
+    ],
+    "counts": {
+     "C4": 1,
+     "C#4": 1,
+     "D4": 1
+    },
+    "folds": 0
+   },
+   "both": {
+    "frames": 171,
+    "notes": [
+     "C4",
+     "C#4",
+     "D4"
+    ],
+    "counts": {
+     "C4": 1,
+     "C#4": 1,
+     "D4": 1
+    },
+    "folds": 0
+   }
+  },
+  "D-pattern-79-67-55-79.wav": {
+   "legacy": {
+    "frames": 27,
+    "notes": [
+     "G5",
+     "G4",
+     "G3",
+     "G5"
+    ],
+    "counts": {
+     "G5": 2,
+     "G4": 1,
+     "G3": 1
+    },
+    "folds": 0
+   },
+   "both": {
+    "frames": 27,
+    "notes": [
+     "G5",
+     "G4",
+     "G3",
+     "G5"
+    ],
+    "counts": {
+     "G5": 2,
+     "G4": 1,
+     "G3": 1
+    },
+    "folds": 0
+   }
+  },
+  "E-subharmonic-soup.wav": {
+   "legacy": {
+    "frames": 50,
+    "notes": [
+     "G2",
+     "G2",
+     "G2",
+     "G2",
+     "G2"
+    ],
+    "counts": {
+     "G2": 5
+    },
+    "folds": 0
+   },
+   "both": {
+    "frames": 50,
+    "notes": [
+     "G3"
+    ],
+    "counts": {
+     "G3": 1
+    },
+    "folds": 0
+   }
+  },
+  "F-bth-8-2-6-8.wav": {
+   "legacy": {
+    "frames": 23,
+    "notes": [
+     "G5",
+     "G3",
+     "G5"
+    ],
+    "counts": {
+     "G5": 2,
+     "G3": 1
+    },
+    "folds": 0
+   },
+   "both": {
+    "frames": 23,
+    "notes": [
+     "G5",
+     "G3",
+     "G5"
+    ],
+    "counts": {
+     "G5": 2,
+     "G3": 1
+    },
+    "folds": 0
+   }
+  }
+ },
+ "thetaGate": {
+  "base": {
+   "matched": 1664,
+   "oct1": 534,
+   "oct2": 9
+  },
+  "t0.005": {
+   "matched": 1976,
+   "oct1": 219,
+   "oct2": 15,
+   "fixed": 565,
+   "broken": 253
+  },
+  "t0.01": {
+   "matched": 1977,
+   "oct1": 200,
+   "oct2": 16,
+   "fixed": 588,
+   "broken": 275
+  },
+  "t0.02": {
+   "matched": 1982,
+   "oct1": 184,
+   "oct2": 16,
+   "fixed": 613,
+   "broken": 295
+  },
+  "t0.03": {
+   "matched": 1993,
+   "oct1": 159,
+   "oct2": 17,
+   "fixed": 643,
+   "broken": 314
+  },
+  "t0.05": {
+   "matched": 1971,
+   "oct1": 160,
+   "oct2": 24,
+   "fixed": 652,
+   "broken": 345
+  },
+  "t0.1": {
+   "matched": 1929,
+   "oct1": 173,
+   "oct2": 31,
+   "fixed": 650,
+   "broken": 385
+  },
+  "t0.2": {
+   "matched": 1857,
+   "oct1": 231,
+   "oct2": 37,
+   "fixed": 643,
+   "broken": 450
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "v": 2,
+  "idem": "3c58a5ad118a4c5444ed67b640d2e4f3bb42ab3e47033e49e784e679f36eca9b",
+  "kind": "chat",
+  "agent": "003_Dock",
+  "task": "chat",
+  "session": "ses_fad20d300ffekmPjBboevSxExD",
+  "text": "пишу из Хареса!",
+  "createdAt": "2026-10-19T12:32:48.182Z",
+  "updatedAt": "2026-10-19T15:10:21.237Z",
+  "status": "running",
+  "attempts": 1,
+  "sentAt": "2026-10-19T12:32:48.231Z",
+  "deliveredAt": null,
+  "lastError": null,
+  "sessionAgent": "007"
+}

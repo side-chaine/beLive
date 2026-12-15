@@ -1,0 +1,132 @@
+/**
+ * CatalogLayout — Smart Cell Styles
+ */
+
+/* ─── Animations ─────────────────────────────────────────── */
+
+@keyframes bl-zip-slide {
+  0% { transform: translateX(-200%); }
+  100% { transform: translateX(350%); }
+}
+
+@keyframes bl-chev-pull {
+  0%   { color: rgba(255,140,0,0.12); }
+  40%  { color: rgba(255,140,0,0.95); }
+  100% { color: rgba(255,140,0,0.12); }
+}
+
+@keyframes bl-ghost-shimmer {
+  0% { opacity: 0.4; }
+  50% { opacity: 1; }
+  100% { opacity: 0.4; }
+}
+@keyframes bl-ghost-fade {
+  0% { opacity: 0.7; }
+  50% { opacity: 1; }
+  100% { opacity: 0.7; }
+}
+
+@keyframes bl-tg-pulse {
+  0%   { background-position: 200% 0%; }
+  100% { background-position: -200% 0%; }
+}
+
+.bl-catalog-grid {
+  display: grid;
+  grid-template-columns: 22% 1fr 28%;
+  gap: 12px;
+}
+
+@media (max-width: 1024px) {
+  .bl-catalog-grid { grid-template-columns: 0 1fr 32%; }
+}
+
+@media (max-width: 767px) {
+  .bl-catalog-grid {
+    grid-template-columns: 1fr;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .bl-catalog-grid::-webkit-scrollbar { display: none; }
+  .bl-catalog-col { min-width: 100vw; scroll-snap-align: center; }
+}
+
+/* ── Строка трека в каталоге ──────────────────────────────────────────────
+   Строка — div (не <button>), поэтому каретку и выделение гасим явно.
+   Кликабельна ВСЯ строка: обложка, название, пустые зоны. */
+.bl-track-row {
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+  caret-color: transparent;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .16s ease, border-color .16s ease, transform .12s ease;
+}
+.bl-track-row:hover {
+  background-color: rgba(245, 158, 11, .10) !important;
+  border-color: rgba(245, 158, 11, .40) !important;
+}
+.bl-track-row:active { transform: scale(.996); }
+.bl-track-row:focus-visible {
+  outline: 2px solid #F59E0B;
+  outline-offset: 2px;
+}
+
+/* обложка: затемнение + play по ховеру */
+.bl-track-cover {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.bl-track-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 8, 14, .55);
+  opacity: 0;
+  transition: opacity .16s ease;
+  pointer-events: none;
+}
+.bl-track-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  color: #fff;
+  opacity: 0;
+  transform: translateX(1px);
+  transition: opacity .16s ease, transform .16s ease;
+  pointer-events: none;
+}
+.bl-track-row:hover .bl-track-cover::after,
+.bl-track-row:hover .bl-track-play { opacity: 1; }
+.bl-track-row:hover .bl-track-play { transform: translateX(0); }
+
+/* экшены в строке — над ними курсор и они не запускают трек */
+.bl-track-actions { display: flex; gap: 1px; flex-shrink: 0; }
+.bl-track-actions button:hover { opacity: 1 !important; transform: scale(1.12); }
+.bl-track-actions button { transition: opacity .15s ease, transform .12s ease; }
+
+/* ─── Порт + Пульт (A2.2) ───────────────────────────────────
+   Только transform/opacity — колонка узкая, box-shadow и width дают дёрганье. */
+
+@keyframes bl-port-chev   { 0%,100% { transform: translateX(0);   opacity: .55; } 50% { transform: translateX(3px);  opacity: 1; } }
+@keyframes bl-port-chev-r { 0%,100% { transform: translateX(0);   opacity: .55; } 50% { transform: translateX(-3px); opacity: 1; } }
+@keyframes bl-port-breathe{ 0%,100% { opacity: .45; } 50% { opacity: 1; } }
+@keyframes bl-port-caret  { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+@keyframes bl-port-tile   { 0% { transform: scale(.96); opacity: .4; } 60% { transform: scale(1.015); } 100% { transform: scale(1); opacity: 1; } }
+@keyframes bl-port-ghost  {
+  0%   { opacity: 0; transform: translate(-38px, 24px) scale(.9); }
+  12%  { opacity: 1; transform: translate(0, 0) scale(1); }
+  55%  { opacity: 1; transform: translate(76px, -10px) scale(1); }
+  70%  { opacity: 0; transform: translate(94px, -16px) scale(.94); }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bl-port-anim, .bl-port-anim * { animation: none !important; transition: none !important; }
+}

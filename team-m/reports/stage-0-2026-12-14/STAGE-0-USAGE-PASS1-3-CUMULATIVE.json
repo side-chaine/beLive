@@ -1,0 +1,20 @@
+{
+ "session": "ses_d8c5ba4c9ffeHHRQ8ZcQg5Vg2J",
+ "pass": "PASS 1 + PASS 3 (одна сессия, кумулятив)",
+ "model": {
+  "id": "qwen4-max",
+  "providerID": "opencode-go",
+  "variant": "default"
+ },
+ "cost": 0,
+ "tokens": {
+  "input": 159,
+  "output": 25023,
+  "reasoning": 0,
+  "cache": {
+   "read": 1375020,
+   "write": 157648
+  }
+ },
+ "note": "per-pass split NOT-VERIFIABLE: провайдер не отдаёт tokens по сообщениям; PASS1 export снят до PASS3"
+}

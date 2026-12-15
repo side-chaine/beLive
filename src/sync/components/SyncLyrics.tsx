@@ -150,8 +150,10 @@ export function SyncLyrics() {
         const isPast = idx < activeLineIndex;
         const hasWordSync = hasUsableWordSyncForLine(idx);
         const words = hasWordSync ? getWordsForLine(idx) : [];
+        // Markers carry the runtime VOC offset; lrclib words do not.
+        const wordTime = currentTime - useWordSyncStore.getState().getLineTimeOffset(idx);
         const activeWord = isActive && hasWordSync
-          ? getHoldWordForLine(words, currentTime)
+          ? getHoldWordForLine(words, wordTime)
           : null;
 
         return (

@@ -1,0 +1,19 @@
+{
+ "session": "ses_d8bf78fb4ffez3Nvp4QY43KwzE",
+ "pass": "Run A · PASS 1 · 001",
+ "model": {
+  "id": "qwen4-max",
+  "providerID": "opencode-go",
+  "variant": "default"
+ },
+ "cost": 0,
+ "tokens": {
+  "input": 41,
+  "output": 13915,
+  "reasoning": 0,
+  "cache": {
+   "read": 191056,
+   "write": 91119
+  }
+ }
+}

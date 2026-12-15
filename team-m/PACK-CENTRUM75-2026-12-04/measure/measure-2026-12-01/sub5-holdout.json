@@ -1,0 +1,50 @@
+{
+ "id": "sub5-holdout-2026-12-01",
+ "lambda": 2,
+ "thetas": [
+  0.01,
+  0.02,
+  0.03,
+  0.05,
+  0.08,
+  0.1,
+  0.12,
+  0.25
+ ],
+ "train": [
+  "breaking-the-habit",
+  "crawling",
+  "from-the-inside",
+  "in-the-end",
+  "points-of-authority",
+  "unforgiven-ii"
+ ],
+ "holdout": [
+  "one-step-closer",
+  "with-you"
+ ],
+ "selectedTheta": 0.01,
+ "trainChoice": [
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {}
+ ],
+ "holdoutChoice": [
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {}
+ ],
+ "holdoutAtSelected": {},
+ "directionConfirmed": true,
+ "perTrackSha": {}
+}

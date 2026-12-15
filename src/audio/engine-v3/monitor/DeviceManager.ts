@@ -53,7 +53,18 @@ export class DeviceManager {
     return !!el && el.isConnected && this._playing.monitor
   }
 
-  private async _ensureAudio(target: 'monitor' | 'main'): Promise<{ el: HTMLAudioElement; sinkId: string } | null> {
+  private async _ensureAudio(target: 'monitor' | 'main', force = false): Promise<{ el: HTMLAudioElement; sinkId: string } | null> {
+    // Локальный дефолт монитора: без явного sink monitor-элемент не создаётся (живёт _localTap).
+    if (target === 'monitor' && force !== true) {
+      let saved: string | null = null
+      try { saved = localStorage.getItem('monitor:deviceId') } catch (e) { console.warn('[DeviceManager] monitor restore sinkId read failed', e) }
+      const hasExplicitSink = (!!saved && saved !== 'default')
+        || (this._appliedSink.monitor !== '' && this._appliedSink.monitor !== 'default')
+      if (!hasExplicitSink) {
+        if (saved === 'default') { try { localStorage.removeItem('monitor:deviceId') } catch (e) { console.warn('[DeviceManager] monitor persist sinkId failed', e) } }
+        return null
+      }
+    }
     const key = target === 'monitor' ? '_monitorEl' : '_mainEl'
     const cached = this[key]
     if (cached) {
@@ -87,8 +98,35 @@ export class DeviceManager {
       }
       try {
         const savedId = localStorage.getItem(target === 'monitor' ? 'monitor:deviceId' : 'monitor:mainDeviceId')
+        if (target === 'monitor' && savedId === 'default') {
+          // литерал 'default' — не явный sink: локальный дефолт, элемент не нужен
+          el.srcObject = null
+          el.remove()
+          if (this._monitorEl === el) { this._monitorEl = null }
+          this._playing.monitor = false
+          this._appliedSink.monitor = ''
+          try { localStorage.removeItem('monitor:deviceId') } catch (e) { console.warn('[DeviceManager] monitor persist sinkId failed', e) }
+          this._pushLocalRoute(false)
+          return null
+        }
         if (savedId && 'setSinkId' in el) {
-          try { await el.setSinkId(savedId); this._appliedSink[target] = savedId } catch (e) { console.warn(`[DeviceManager] ${target} restore sinkId failed`, e) }
+          try {
+            await el.setSinkId(savedId)
+            this._appliedSink[target] = savedId
+          } catch (e) {
+            if (target === 'monitor') {
+              // failover на локальный путь: не оставляем элемент живым на дефолтном выходе
+              el.srcObject = null
+              el.remove()
+              if (this._monitorEl === el) { this._monitorEl = null }
+              this._playing.monitor = false
+              this._appliedSink.monitor = ''
+              try { localStorage.removeItem('monitor:deviceId') } catch (e) { console.warn('[DeviceManager] monitor persist sinkId failed', e) }
+              this._pushLocalRoute(false)
+              return null
+            }
+            console.warn(`[DeviceManager] ${target} restore sinkId failed`, e)
+          }
         }
       } catch (e) { console.warn(`[DeviceManager] ${target} restore sinkId read failed`, e) }
       return { el, sinkId: this._appliedSink[target] }
@@ -102,7 +140,18 @@ export class DeviceManager {
   }
 
   async setOutputDevice(deviceId: string, target: 'monitor' | 'main'): Promise<boolean> {
-    const r = await this._ensureAudio(target)
+    // UI Default для monitor: снять monitor-элемент и вернуться на локальный путь (_localTap ВКЛ)
+    if (target === 'monitor' && (deviceId === '' || deviceId === 'default')) {
+      const el = this._monitorEl
+      if (el) { el.srcObject = null; el.remove() }
+      this._monitorEl = null
+      this._playing.monitor = false
+      this._appliedSink.monitor = ''
+      try { localStorage.removeItem('monitor:deviceId') } catch (e) { console.warn('[DeviceManager] monitor persist sinkId failed', e) }
+      this._pushLocalRoute(false)
+      return true
+    }
+    const r = await this._ensureAudio(target, target === 'monitor')
     if (!r) return false
     // Chromium-only (iOS Safari не имеет setSinkId)
     if (!('setSinkId' in r.el)) return false
@@ -114,7 +163,20 @@ export class DeviceManager {
       await r.el.setSinkId(deviceId)
       this._appliedSink[target] = deviceId
       return true
-    } catch (e) { console.warn('[DeviceManager] setSinkId FAILED', target, deviceId, e); return false }
+    } catch (e) {
+      console.warn('[DeviceManager] setSinkId FAILED', target, deviceId, e)
+      if (target === 'monitor') {
+        // failover: не оставлять медленный элемент на дефолтном выходе
+        const el = this._monitorEl
+        if (el) { el.srcObject = null; el.remove() }
+        this._monitorEl = null
+        this._playing.monitor = false
+        this._appliedSink.monitor = ''
+        try { localStorage.removeItem('monitor:deviceId') } catch (e) { console.warn('[DeviceManager] monitor persist sinkId failed', e) }
+        this._pushLocalRoute(false)
+      }
+      return false
+    }
   }
 
   /** Lazy devicechange listener — при первом enable */

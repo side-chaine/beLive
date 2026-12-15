@@ -1,0 +1,25 @@
+PHASE 1 ENVIRONMENT (document-only record; no new runs requested)
+-----------------------------------------------------------------
+uv 0.13.1 (x86_64-unknown-linux-gnu)
+python (pYIN env)   : 3.x system python (uv-managed libs)
+python (CREPE env)  : 3.12.15 (uv-managed)
+librosa             : 1.0.1
+numpy               : 2.5.5
+praat-parselmouth   : 0.4.7 (parselmouth 0.4.7)
+torch               : 2.6.0+cpu (from https://download.pytorch.org/whl/cpu)
+torchaudio          : 2.6.0+cpu
+torchcrepe          : 0.0.24
+ffmpeg              : system ffmpeg (decode to 16 kHz mono s16le)
+
+INPUT AUDIO:
+  vocals.mp3 SHA-256 875b92756902bdbc76cb2d977c153f643f2e2f7f581ee0be61d8cf784f6780a2
+  vocals-16k-mono.flac (packaged in data/) decode sha == full16k.raw sha 30e85f264e09cef3a3d5ac8f0d237af7fd225e34b9d358e479a93f4db0bf4705
+  peak decode: ffmpeg -i vocals.mp3 -ac 1 -ar 16000 -f s16le full16k.raw (6 343 384 samples = 396.46 s)
+
+COMMANDS:
+  pYIN:   uv run --with numpy --with librosa python run_pyin_synth.py  (synthetic)
+          pyin_track.py (see 02-AUDIO-REF)
+  Praat:  uv run --with numpy --with praat-parselmouth python praat_track.py full16k.raw 16000 0 9999 praat-full-10ms.csv
+  CREPE:  uv run --python 3.12 --with "torch @ <cpu wheel>" --with "torchaudio @ <cpu wheel>" \
+          --with torchcrepe --with numpy python run_crepe.py 210 235 crepe-win-210-235.csv
+          NOTE: decoder=torchcrepe.decode.argmax (viterbi портит длинные окна тишины)

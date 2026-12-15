@@ -1,0 +1,508 @@
+{
+ "perTrack": [
+  {
+   "slug": "breaking-the-habit",
+   "frames": 7105,
+   "baseMatched": 295,
+   "baseOct1": 14,
+   "baseOct2": 2,
+   "perTheta": {
+    "t0.005": {
+     "matched": 287,
+     "oct1": 9,
+     "oct2": 2
+    },
+    "t0.01": {
+     "matched": 288,
+     "oct1": 9,
+     "oct2": 2
+    },
+    "t0.02": {
+     "matched": 291,
+     "oct1": 9,
+     "oct2": 2
+    },
+    "t0.03": {
+     "matched": 290,
+     "oct1": 8,
+     "oct2": 2
+    },
+    "t0.05": {
+     "matched": 293,
+     "oct1": 11,
+     "oct2": 2
+    },
+    "t0.1": {
+     "matched": 287,
+     "oct1": 19,
+     "oct2": 2
+    },
+    "t0.2": {
+     "matched": 262,
+     "oct1": 32,
+     "oct2": 2
+    }
+   }
+  },
+  {
+   "slug": "crawling",
+   "frames": 7369,
+   "baseMatched": 230,
+   "baseOct1": 47,
+   "baseOct2": 4,
+   "perTheta": {
+    "t0.005": {
+     "matched": 215,
+     "oct1": 30,
+     "oct2": 3
+    },
+    "t0.01": {
+     "matched": 215,
+     "oct1": 30,
+     "oct2": 3
+    },
+    "t0.02": {
+     "matched": 220,
+     "oct1": 30,
+     "oct2": 3
+    },
+    "t0.03": {
+     "matched": 222,
+     "oct1": 29,
+     "oct2": 3
+    },
+    "t0.05": {
+     "matched": 215,
+     "oct1": 19,
+     "oct2": 4
+    },
+    "t0.1": {
+     "matched": 209,
+     "oct1": 20,
+     "oct2": 2
+    },
+    "t0.2": {
+     "matched": 200,
+     "oct1": 27,
+     "oct2": 3
+    }
+   }
+  },
+  {
+   "slug": "from-the-inside",
+   "frames": 6375,
+   "baseMatched": 200,
+   "baseOct1": 18,
+   "baseOct2": 0,
+   "perTheta": {
+    "t0.005": {
+     "matched": 194,
+     "oct1": 13,
+     "oct2": 1
+    },
+    "t0.01": {
+     "matched": 194,
+     "oct1": 13,
+     "oct2": 1
+    },
+    "t0.02": {
+     "matched": 193,
+     "oct1": 9,
+     "oct2": 1
+    },
+    "t0.03": {
+     "matched": 190,
+     "oct1": 10,
+     "oct2": 1
+    },
+    "t0.05": {
+     "matched": 186,
+     "oct1": 13,
+     "oct2": 1
+    },
+    "t0.1": {
+     "matched": 183,
+     "oct1": 21,
+     "oct2": 2
+    },
+    "t0.2": {
+     "matched": 178,
+     "oct1": 22,
+     "oct2": 2
+    }
+   }
+  },
+  {
+   "slug": "in-the-end",
+   "frames": 7395,
+   "baseMatched": 231,
+   "baseOct1": 14,
+   "baseOct2": 1,
+   "perTheta": {
+    "t0.005": {
+     "matched": 218,
+     "oct1": 14,
+     "oct2": 1
+    },
+    "t0.01": {
+     "matched": 218,
+     "oct1": 14,
+     "oct2": 1
+    },
+    "t0.02": {
+     "matched": 216,
+     "oct1": 14,
+     "oct2": 1
+    },
+    "t0.03": {
+     "matched": 218,
+     "oct1": 14,
+     "oct2": 1
+    },
+    "t0.05": {
+     "matched": 217,
+     "oct1": 16,
+     "oct2": 1
+    },
+    "t0.1": {
+     "matched": 211,
+     "oct1": 20,
+     "oct2": 2
+    },
+    "t0.2": {
+     "matched": 202,
+     "oct1": 33,
+     "oct2": 2
+    }
+   }
+  },
+  {
+   "slug": "one-step-closer",
+   "frames": 4814,
+   "baseMatched": 128,
+   "baseOct1": 10,
+   "baseOct2": 1,
+   "perTheta": {
+    "t0.005": {
+     "matched": 115,
+     "oct1": 10,
+     "oct2": 1
+    },
+    "t0.01": {
+     "matched": 115,
+     "oct1": 11,
+     "oct2": 1
+    },
+    "t0.02": {
+     "matched": 115,
+     "oct1": 10,
+     "oct2": 1
+    },
+    "t0.03": {
+     "matched": 115,
+     "oct1": 10,
+     "oct2": 1
+    },
+    "t0.05": {
+     "matched": 116,
+     "oct1": 10,
+     "oct2": 1
+    },
+    "t0.1": {
+     "matched": 118,
+     "oct1": 10,
+     "oct2": 2
+    },
+    "t0.2": {
+     "matched": 106,
+     "oct1": 24,
+     "oct2": 4
+    }
+   }
+  },
+  {
+   "slug": "papercut",
+   "frames": 6507,
+   "baseMatched": 141,
+   "baseOct1": 15,
+   "baseOct2": 4,
+   "perTheta": {
+    "t0.005": {
+     "matched": 143,
+     "oct1": 13,
+     "oct2": 5
+    },
+    "t0.01": {
+     "matched": 143,
+     "oct1": 12,
+     "oct2": 5
+    },
+    "t0.02": {
+     "matched": 142,
+     "oct1": 12,
+     "oct2": 5
+    },
+    "t0.03": {
+     "matched": 143,
+     "oct1": 11,
+     "oct2": 5
+    },
+    "t0.05": {
+     "matched": 139,
+     "oct1": 12,
+     "oct2": 6
+    },
+    "t0.1": {
+     "matched": 137,
+     "oct1": 15,
+     "oct2": 6
+    },
+    "t0.2": {
+     "matched": 129,
+     "oct1": 20,
+     "oct2": 6
+    }
+   }
+  },
+  {
+   "slug": "points-of-authority",
+   "frames": 7440,
+   "baseMatched": 214,
+   "baseOct1": 27,
+   "baseOct2": 4,
+   "perTheta": {
+    "t0.005": {
+     "matched": 207,
+     "oct1": 28,
+     "oct2": 8
+    },
+    "t0.01": {
+     "matched": 207,
+     "oct1": 27,
+     "oct2": 9
+    },
+    "t0.02": {
+     "matched": 209,
+     "oct1": 28,
+     "oct2": 9
+    },
+    "t0.03": {
+     "matched": 209,
+     "oct1": 31,
+     "oct2": 11
+    },
+    "t0.05": {
+     "matched": 202,
+     "oct1": 34,
+     "oct2": 12
+    },
+    "t0.1": {
+     "matched": 195,
+     "oct1": 32,
+     "oct2": 15
+    },
+    "t0.2": {
+     "matched": 167,
+     "oct1": 53,
+     "oct2": 19
+    }
+   }
+  },
+  {
+   "slug": "unforgiven-ii",
+   "frames": 11384,
+   "baseMatched": 401,
+   "baseOct1": 28,
+   "baseOct2": 1,
+   "perTheta": {
+    "t0.005": {
+     "matched": 388,
+     "oct1": 31,
+     "oct2": 1
+    },
+    "t0.01": {
+     "matched": 385,
+     "oct1": 33,
+     "oct2": 1
+    },
+    "t0.02": {
+     "matched": 384,
+     "oct1": 36,
+     "oct2": 1
+    },
+    "t0.03": {
+     "matched": 381,
+     "oct1": 34,
+     "oct2": 1
+    },
+    "t0.05": {
+     "matched": 372,
+     "oct1": 39,
+     "oct2": 2
+    },
+    "t0.1": {
+     "matched": 355,
+     "oct1": 54,
+     "oct2": 4
+    },
+    "t0.2": {
+     "matched": 334,
+     "oct1": 77,
+     "oct2": 8
+    }
+   }
+  },
+  {
+   "slug": "with-you",
+   "frames": 6873,
+   "baseMatched": 176,
+   "baseOct1": 23,
+   "baseOct2": 5,
+   "perTheta": {
+    "t0.005": {
+     "matched": 180,
+     "oct1": 24,
+     "oct2": 4
+    },
+    "t0.01": {
+     "matched": 180,
+     "oct1": 23,
+     "oct2": 4
+    },
+    "t0.02": {
+     "matched": 182,
+     "oct1": 23,
+     "oct2": 4
+    },
+    "t0.03": {
+     "matched": 180,
+     "oct1": 28,
+     "oct2": 4
+    },
+    "t0.05": {
+     "matched": 179,
+     "oct1": 28,
+     "oct2": 5
+    },
+    "t0.1": {
+     "matched": 177,
+     "oct1": 27,
+     "oct2": 9
+    },
+    "t0.2": {
+     "matched": 165,
+     "oct1": 46,
+     "oct2": 11
+    }
+   }
+  }
+ ],
+ "gate": {
+  "base": {
+   "matched": 2016,
+   "oct1": 196,
+   "oct2": 22
+  },
+  "t0.005": {
+   "matched": 1947,
+   "oct1": 172,
+   "oct2": 26,
+   "fixed": 102,
+   "broken": 171
+  },
+  "t0.01": {
+   "matched": 1945,
+   "oct1": 172,
+   "oct2": 27,
+   "fixed": 102,
+   "broken": 173
+  },
+  "t0.02": {
+   "matched": 1952,
+   "oct1": 171,
+   "oct2": 27,
+   "fixed": 117,
+   "broken": 181
+  },
+  "t0.03": {
+   "matched": 1948,
+   "oct1": 175,
+   "oct2": 29,
+   "fixed": 123,
+   "broken": 191
+  },
+  "t0.05": {
+   "matched": 1919,
+   "oct1": 182,
+   "oct2": 34,
+   "fixed": 132,
+   "broken": 229
+  },
+  "t0.1": {
+   "matched": 1872,
+   "oct1": 218,
+   "oct2": 44,
+   "fixed": 143,
+   "broken": 287
+  },
+  "t0.2": {
+   "matched": 1743,
+   "oct1": 334,
+   "oct2": 57,
+   "fixed": 140,
+   "broken": 413
+  }
+ },
+ "sweep": {
+  "t0.005": {
+   "lifted": 1999,
+   "fixed": 758,
+   "broken": 1288,
+   "worsened": 1192,
+   "touched": 11123
+  },
+  "t0.01": {
+   "lifted": 2155,
+   "fixed": 784,
+   "broken": 1335,
+   "worsened": 1171,
+   "touched": 11191
+  },
+  "t0.02": {
+   "lifted": 2681,
+   "fixed": 1004,
+   "broken": 1423,
+   "worsened": 1142,
+   "touched": 11493
+  },
+  "t0.03": {
+   "lifted": 3314,
+   "fixed": 1363,
+   "broken": 1492,
+   "worsened": 1131,
+   "touched": 11968
+  },
+  "t0.05": {
+   "lifted": 4217,
+   "fixed": 1762,
+   "broken": 1741,
+   "worsened": 1083,
+   "touched": 12646
+  },
+  "t0.1": {
+   "lifted": 5706,
+   "fixed": 1976,
+   "broken": 2697,
+   "worsened": 950,
+   "touched": 13950
+  },
+  "t0.2": {
+   "lifted": 8105,
+   "fixed": 2022,
+   "broken": 4653,
+   "worsened": 836,
+   "touched": 16493
+  }
+ },
+ "note": "кадровые fixed/broken/worsened считаны по ref-меткам кадра (допуск ±1пт: классы 0 / −12 / +12)"
+}

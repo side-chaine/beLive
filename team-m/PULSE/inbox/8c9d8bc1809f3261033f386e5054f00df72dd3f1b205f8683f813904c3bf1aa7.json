@@ -1,0 +1,17 @@
+{
+  "v": 2,
+  "idem": "8c9d8bc1809f3261033f386e5054f00df72dd3f1b205f8683f813904c3bf1aa7",
+  "kind": "chat",
+  "agent": "general",
+  "task": "smoke",
+  "session": "ses_e96744507ffeSfdYxIEuvjj3Pd",
+  "text": "Ответь ровно одним словом: ЖИВ",
+  "createdAt": "2026-10-23T16:15:29.254Z",
+  "updatedAt": "2026-10-23T16:15:55.195Z",
+  "status": "delivered",
+  "attempts": 1,
+  "sentAt": "2026-10-23T16:15:29.274Z",
+  "deliveredAt": "2026-10-23T16:15:55.195Z",
+  "lastError": null,
+  "sessionAgent": "general"
+}

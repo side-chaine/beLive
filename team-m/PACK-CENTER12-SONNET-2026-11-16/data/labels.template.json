@@ -1,0 +1,19 @@
+{
+ "trackId": "example-rasp-24s",
+ "author": "<никто>",
+ "createdAt": "2026-11-16T10:57:55.397Z",
+ "labels": [
+  {
+   "atSec": 2.5,
+   "note": "C#4",
+   "split": 0,
+   "kind": "clean"
+  },
+  {
+   "atSec": 13,
+   "note": null,
+   "split": 1,
+   "kind": "full-split"
+  }
+ ]
+}

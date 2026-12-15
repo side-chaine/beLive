@@ -1,0 +1,68 @@
+{
+  "ok": true,
+  "checkedAt": 2411487.4000000004,
+  "activeBackend": "stretch",
+  "audibleRoutes": [
+    {
+      "stemId": "vocals",
+      "bus": "A",
+      "audible": true,
+      "hasStretchInstance": true,
+      "hasBuffer": true,
+      "gain": 1,
+      "masterGain": 1,
+      "sourceTag": "stretch"
+    },
+    {
+      "stemId": "drums",
+      "bus": "A",
+      "audible": true,
+      "hasStretchInstance": true,
+      "hasBuffer": true,
+      "gain": 1,
+      "masterGain": 1,
+      "sourceTag": "stretch"
+    },
+    {
+      "stemId": "bass",
+      "bus": "A",
+      "audible": true,
+      "hasStretchInstance": true,
+      "hasBuffer": true,
+      "gain": 1,
+      "masterGain": 1,
+      "sourceTag": "stretch"
+    },
+    {
+      "stemId": "keys",
+      "bus": "A",
+      "audible": true,
+      "hasStretchInstance": true,
+      "hasBuffer": true,
+      "gain": 1,
+      "masterGain": 1,
+      "sourceTag": "stretch"
+    },
+    {
+      "stemId": "guitar",
+      "bus": "A",
+      "audible": true,
+      "hasStretchInstance": true,
+      "hasBuffer": true,
+      "gain": 1,
+      "masterGain": 1,
+      "sourceTag": "stretch"
+    },
+    {
+      "stemId": "other",
+      "bus": "A",
+      "audible": true,
+      "hasStretchInstance": true,
+      "hasBuffer": true,
+      "gain": 1,
+      "masterGain": 1,
+      "sourceTag": "stretch"
+    }
+  ],
+  "issues": []
+}

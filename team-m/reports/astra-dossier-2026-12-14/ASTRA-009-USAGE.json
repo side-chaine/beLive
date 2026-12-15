@@ -1,0 +1,26 @@
+{
+ "session": "ses_d8c13685fffeaars5Ed2JxQ9uZ",
+ "pass": "PHASE B · 009 · единственный вызов",
+ "model": {
+  "id": "gpt-6.3-astra",
+  "providerID": "openai",
+  "variant": "default"
+ },
+ "cost_usd": 0.8231532,
+ "tokens": {
+  "input": 12,
+  "output": 10785,
+  "reasoning": 28,
+  "cache": {
+   "read": 44893,
+   "write": 37258
+  }
+ },
+ "input_package": {
+  "ASTRA-DOSSIER.md": "c23128abb994fae37082d8d28cd9a4fc215ec480c434ef47a4d880a6d11700b9",
+  "ASTRA-MANIFEST.md": "8bf3d24ee1efb2a451e6fd086d01af05472aa84a1450fa46bf3dec2dd5825c65",
+  "702_1-VERIFICATION.md": "0bc9b780488b035522c96486f40b1cf6114509b08a1f6ed3169de15392f80a91"
+ },
+ "status": "COMPLETE",
+ "note": "один вызов; повтор без нового OWNER GO запрещён"
+}

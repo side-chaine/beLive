@@ -1,0 +1,313 @@
+{
+ "id": "r-live-all-support-v2-fixed-matcher-2026-12-01",
+ "threshold": 0.02,
+ "window": 8,
+ "harnessSha": "fe2f1da0790d4e656533f88619f3366eecfed4abd8c16c07994c51feddf83440",
+ "note": "fixed: second pass uses correct.has(i) instead of used.has(i); octaveResidual = oct1+oct2; legacy column reproduces old bug",
+ "totals": {
+  "base": {
+   "matched": 1664,
+   "oct": 538,
+   "oct1": 530,
+   "oct2": 8,
+   "notes": 4445
+  },
+  "lift": {
+   "matched": 1977,
+   "oct": 233,
+   "oct1": 207,
+   "oct2": 26,
+   "notes": 4187
+  }
+ },
+ "tracks": {
+  "breaking-the-habit": {
+   "offset": -0.0436,
+   "refNotes": 388,
+   "baseline": {
+    "notes": 494,
+    "folds": 154,
+    "matched": 219,
+    "octaveResidual": 75,
+    "oct1": 75,
+    "oct2": 0,
+    "harmAlias": 2,
+    "other": 7,
+    "unpairedRef": 85,
+    "oct1Legacy": 62,
+    "oursOnly": 191
+   },
+   "lifted": {
+    "notes": 455,
+    "folds": 22,
+    "matched": 289,
+    "octaveResidual": 20,
+    "oct1": 20,
+    "oct2": 0,
+    "harmAlias": 1,
+    "other": 3,
+    "unpairedRef": 75,
+    "oct1Legacy": 11,
+    "oursOnly": 142
+   },
+   "fixed": 98,
+   "broken": 28
+  },
+  "crawling": {
+   "offset": -0.0603,
+   "refNotes": 409,
+   "baseline": {
+    "notes": 516,
+    "folds": 110,
+    "matched": 175,
+    "octaveResidual": 89,
+    "oct1": 87,
+    "oct2": 2,
+    "harmAlias": 4,
+    "other": 18,
+    "unpairedRef": 123,
+    "oct1Legacy": 73,
+    "oursOnly": 230
+   },
+   "lifted": {
+    "notes": 450,
+    "folds": 49,
+    "matched": 221,
+    "octaveResidual": 27,
+    "oct1": 26,
+    "oct2": 1,
+    "harmAlias": 10,
+    "other": 11,
+    "unpairedRef": 140,
+    "oct1Legacy": 19,
+    "oursOnly": 181
+   },
+   "fixed": 95,
+   "broken": 49
+  },
+  "from-the-inside": {
+   "offset": -0.0342,
+   "refNotes": 287,
+   "baseline": {
+    "notes": 450,
+    "folds": 77,
+    "matched": 176,
+    "octaveResidual": 48,
+    "oct1": 48,
+    "oct2": 0,
+    "harmAlias": 0,
+    "other": 5,
+    "unpairedRef": 58,
+    "oct1Legacy": 48,
+    "oursOnly": 221
+   },
+   "lifted": {
+    "notes": 391,
+    "folds": 48,
+    "matched": 199,
+    "octaveResidual": 22,
+    "oct1": 22,
+    "oct2": 0,
+    "harmAlias": 0,
+    "other": 3,
+    "unpairedRef": 63,
+    "oct1Legacy": 15,
+    "oursOnly": 167
+   },
+   "fixed": 52,
+   "broken": 29
+  },
+  "in-the-end": {
+   "offset": -0.0561,
+   "refNotes": 361,
+   "baseline": {
+    "notes": 501,
+    "folds": 95,
+    "matched": 202,
+    "octaveResidual": 53,
+    "oct1": 52,
+    "oct2": 1,
+    "harmAlias": 0,
+    "other": 11,
+    "unpairedRef": 95,
+    "oct1Legacy": 55,
+    "oursOnly": 235
+   },
+   "lifted": {
+    "notes": 444,
+    "folds": 43,
+    "matched": 232,
+    "octaveResidual": 20,
+    "oct1": 20,
+    "oct2": 0,
+    "harmAlias": 3,
+    "other": 9,
+    "unpairedRef": 97,
+    "oct1Legacy": 19,
+    "oursOnly": 180
+   },
+   "fixed": 75,
+   "broken": 45
+  },
+  "one-step-closer": {
+   "offset": -0.0292,
+   "refNotes": 198,
+   "baseline": {
+    "notes": 358,
+    "folds": 33,
+    "matched": 98,
+    "octaveResidual": 50,
+    "oct1": 48,
+    "oct2": 2,
+    "harmAlias": 2,
+    "other": 3,
+    "unpairedRef": 45,
+    "oct1Legacy": 34,
+    "oursOnly": 205
+   },
+   "lifted": {
+    "notes": 323,
+    "folds": 29,
+    "matched": 130,
+    "octaveResidual": 14,
+    "oct1": 14,
+    "oct2": 0,
+    "harmAlias": 3,
+    "other": 4,
+    "unpairedRef": 47,
+    "oct1Legacy": 6,
+    "oursOnly": 172
+   },
+   "fixed": 56,
+   "broken": 24
+  },
+  "papercut": {
+   "offset": -0.0268,
+   "refNotes": 233,
+   "baseline": {
+    "notes": 411,
+    "folds": 33,
+    "matched": 142,
+    "octaveResidual": 17,
+    "oct1": 17,
+    "oct2": 0,
+    "harmAlias": 0,
+    "other": 1,
+    "unpairedRef": 73,
+    "oct1Legacy": 23,
+    "oursOnly": 251
+   },
+   "lifted": {
+    "notes": 440,
+    "folds": 22,
+    "matched": 142,
+    "octaveResidual": 21,
+    "oct1": 18,
+    "oct2": 3,
+    "harmAlias": 1,
+    "other": 3,
+    "unpairedRef": 66,
+    "oct1Legacy": 23,
+    "oursOnly": 273
+   },
+   "fixed": 29,
+   "broken": 29
+  },
+  "points-of-authority": {
+   "offset": -0.0172,
+   "refNotes": 372,
+   "baseline": {
+    "notes": 500,
+    "folds": 53,
+    "matched": 155,
+    "octaveResidual": 74,
+    "oct1": 71,
+    "oct2": 3,
+    "harmAlias": 1,
+    "other": 11,
+    "unpairedRef": 131,
+    "oct1Legacy": 48,
+    "oursOnly": 259
+   },
+   "lifted": {
+    "notes": 519,
+    "folds": 53,
+    "matched": 201,
+    "octaveResidual": 39,
+    "oct1": 26,
+    "oct2": 13,
+    "harmAlias": 2,
+    "other": 14,
+    "unpairedRef": 116,
+    "oct1Legacy": 24,
+    "oursOnly": 263
+   },
+   "fixed": 81,
+   "broken": 35
+  },
+  "unforgiven-ii": {
+   "offset": -0.0382,
+   "refNotes": 569,
+   "baseline": {
+    "notes": 736,
+    "folds": 115,
+    "matched": 350,
+    "octaveResidual": 82,
+    "oct1": 82,
+    "oct2": 0,
+    "harmAlias": 1,
+    "other": 21,
+    "unpairedRef": 115,
+    "oct1Legacy": 57,
+    "oursOnly": 282
+   },
+   "lifted": {
+    "notes": 687,
+    "folds": 63,
+    "matched": 390,
+    "octaveResidual": 34,
+    "oct1": 32,
+    "oct2": 2,
+    "harmAlias": 2,
+    "other": 11,
+    "unpairedRef": 132,
+    "oct1Legacy": 21,
+    "oursOnly": 250
+   },
+   "fixed": 97,
+   "broken": 57
+  },
+  "with-you": {
+   "offset": -0.0285,
+   "refNotes": 306,
+   "baseline": {
+    "notes": 479,
+    "folds": 97,
+    "matched": 147,
+    "octaveResidual": 50,
+    "oct1": 50,
+    "oct2": 0,
+    "harmAlias": 3,
+    "other": 10,
+    "unpairedRef": 96,
+    "oct1Legacy": 38,
+    "oursOnly": 269
+   },
+   "lifted": {
+    "notes": 478,
+    "folds": 31,
+    "matched": 173,
+    "octaveResidual": 36,
+    "oct1": 29,
+    "oct2": 7,
+    "harmAlias": 7,
+    "other": 6,
+    "unpairedRef": 84,
+    "oct1Legacy": 23,
+    "oursOnly": 256
+   },
+   "fixed": 67,
+   "broken": 41
+  }
+ }
+}

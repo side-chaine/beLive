@@ -1,0 +1,98 @@
+# DECISIONS · журнал решений OWNER / CEO
+
+> as_of 2026-12-15 · CEO-MIRROR. Только дословно зафиксированные решения с источником; ничего не додумываю.
+> Формат: дата/время MSK · кто · суть · источник/SHA · что изменилось.
+
+## 2026-12-14
+
+- **14.12 ~18:10–18:27 · OWNER** · GO на публикацию PitchLine baseline-ветки + CEO View pack; addendum принят 18:27.
+  → `007-TO-CEO-CEO-VIEW-BASELINE-FULL-REPORT-2026-12-14.md` §2. Создана ветка `pitchline-baseline-2026-12-14` (tip `0a5570a7`).
+- **14.12 · OWNER** · RE-CENTER принят: P1 F1/Reference quality и P2 Performance — PRIMARY; P3 color/geometry — DEFERRED (implementation-only).
+  → `HANDOFF-CURRENT §2`. Приоритеты P1/P2/P3 установлены.
+- **14.12 · CEO** · CEO View ACCEPT; published baseline composition REJECT (D1–D5: node_modules, idb.service allowlist, восемь тестов отсутствуют).
+  → `702-CEO-CONTEXT-HANDOFF-2026-12-15-0826.md` §3. Baseline = архивный снимок, не запускаемое приложение.
+- **14.12 · CEO** · R2 package ACCEPT PRELIMINARY; Source System 01–06 ACCEPT; L3 PRELIMINARY; L4 ACCEPT 8/8.
+  → тот же handoff §3, §4.
+
+## 2026-12-15
+
+- **15.12 ~01:18 · OWNER** · **GO на Phase 3a**: дословно «`00` / `даю GO !`». Scope: producer 007 (CDP golden) + runner 006.
+  Вне scope: P4, Phase 3b, mic/vocals, A/B, GO-1, T3.3, Astra, code/config/frozen/Git, commit/push/merge/deploy.
+  → `team-m/reports/PHASE3A-OWNER-GO-2026-12-15.md` SHA `86e3072e…`. Единственное разрешение такого рода; остальное запрещено.
+- **15.12 ~01:11 · CEO** · contract v3.1.1 **ACCEPT as documentary contract** (с обязательными preflight F1–F4; не OWNER GO).
+  → `007-CEO-VERDICT-v3.1.1-2026-12-15.md` (v3.1.1 SHA `fd72acad…`). Затем preflight rev 3.2 → F4 correction → rev 3.3.
+- **15.12 · OWNER (waiver)** · TREE-ID waiver: HEAD drift doc-only `_h` между producer (`334538d`) и runner (`e0476d6`) при module 11/11 = golden и DIRTY 455: «если это по нашему плану с 007 и seo то GOOO».
+  → `SWODNY-REPORT §основание`; `RUNNER-STOP-REPORT`. Runner стартовал.
+- **15.12 ~09:18 · CEO** · verdict #1 по Node-runner FAIL: **PASS не присваивать**; устранить причину пути A (Chrome-runner, тот же runtime);
+  **ε=2⁻⁴⁷ не утверждается**; held-out аудитор = CEO (commitment→pick→run→reveal); §4 D нужен 2-й producer capture; S1 → rev 3.4.
+  → `PHASE3A-CEO-VERDICT-2026-12-15.md:7-28`. Принято: P0/C/L/P3/M1–M4 PASS; R FAIL строго ε=0.
+- **15.12 ~10:10 · CEO** · verdict #2: **Chrome-runner parity R/C/L ACCEPT (exact PASS, ε=0)**; held-out pick **k=6**;
+  **Phase 3a целиком NOT YET ACCEPTED** (остались H6, capture #2, rev 3.4/S1); golden не менять.
+  → `PHASE3A-CEO-VERDICT-2026-12-15.md:46-56`. Это последний CEO-вердикт на момент скана.
+- **15.12 ~10:30 · 007 (не CEO/OWNER)** · rev 3.4 errata подготовлена 006, 007 ACK; golden #1 не менялся.
+  → `007-TO-CEO-PHASE3A-UPDATE-2` §1; contract `d4876082…`. Это документ, не вердикт: ACCEPT rev 3.4 ждёт CEO.
+- **15.12 · OWNER** · задача 702_1 ретро-аудита цепочки 14.12 поставлена через 007 (11:14).
+  → `team-m/reports/702_1-CHAIN-AB-RETRO-PROMPT-2026-12-15.md` (`4add255c…`); ответ 702_1 11:22 `Downloads/702_1-CHAIN-AB-RESULTS-REGISTER-2026-12-15.md` (`d2017de3…`) — «Пригодились — ЧАСТИЧНО».
+
+## 2026-12-15 · день/вечер (EOD-дополнение)
+
+- **15.12 ~11:30 · OWNER** · «технические нюансы прорабатывайте сами с 702_1, исходите из лучших современных паттернов и нашей общей концепции; браузер/продуктовые вопросы — через OWNER» → `007-702_1-CHAIN-AB-TECHNICAL-ANSWERS-2026-12-15.md` (`52bef3ee…`). Техвопросы по Chain A/B — 007↔702_1; продуктовые — через OWNER.
+- **15.12 · OWNER (живые наблюдения/подтверждения)** · 6 живых октавных ошибок (5 вверх / 1 вниз) — source `702_1-OWNER-EAR-EVIDENCE-2026-12-15.md` (12:31) + bridge 12:32 `OWNER-CONFIRMED-OCTAVE-ERRORS` (reported).
+- **15.12 ~13:58 · OWNER** · **Приоритет №1: полностью решить задержку микрофона**; «если нужен мой Go на Frozen зоны то он у вас есть», поручить 006 разведку, 007 проверка, оператор по MICRO-PACK.
+  → `team-m/reports/OWNER-GO-MIC-LATENCY-2026-12-15.md` (`edfa1512…`). Phase 3a ACCEPT остаётся без отмены/на паузе; golden #1/rev 3.4 не трогаем.
+- **15.12 ~14:42 · OWNER** · **Mic-latency #1 ЗАКРЫТ**: «1 и 2 все сделано! работает! закрывайте! красавчики!» → `mic-latency/MIC-LATENCY-FINAL-REPORT-2026-12-15.md` (`9980cf9e…`). PR #105 в `main` → `2206273c`.
+- **15.12 ~15:45 · OWNER** · **GO «на все» на 007Git-реформу** (Фазы 0→8): «сначала по Git. на все даю GO ! … там нужно навести полный порядок!»
+  → `team-m/reports/007git/OWNER-GO-CLEANUP-2026-12-15.md` (`09373d1a…`). Инварианты: бэкап до destructive, golden/Phase3a не трогать, пуши — только через 007Git.
+- **15.12 ~20:14–20:16 · OWNER** · **Voice / user contour (оранжевая) заработала в компакте** — подтверждение живым прогоном: «есть! в самом начале! … в мини еще норм» (reported в EOD 007; прямой чат в репо не отдельным файлом). Открыт баг fullscreen/wholeSong (обрывы/фрагменты) — не чинили.
+- **15.12 ~23:1x · OWNER** · поручение: «сделать отчёт CEO-MIRROR, он сформирует полное понимание к CEO! … упаковал итоги прогонов цепочек с Qwen4max в фазе A и фазе B Astra … и то, что идут реформы по Git!»
+  → `team-m/reports/007-EOD-STATUS-FOR-CEO-MIRROR-2026-12-15.md` (`fb5f17e4…`). Результат — `team-m/ceo/CEO-HANDOFF-2026-12-15-EOD.md`.
+- **15.12 EOD · 007 (документ, не вердикт)** · позиция: в оптимизацию кода рано (сначала fullscreen-Voice-фикс и стабильная база); допустим read-only perf-baseline. Quality-gate F1 draft принят как DRAFT; повтор цепочки A/B не нужен. → `007-EOD-STATUS-FOR-CEO-MIRROR §4`.
+
+## 2026-12-16
+
+- **16.12 · OWNER CONFIRMED · адаптер Voice post-3a** — `PitchEngineV2Adapter.ts`: `7957719a…` → `c997d79d03d229d3481bc80471a151ff0890493776f358088aa88018ac9023e7`.
+  Основание: OWNER-authorized Voice fix (унификация меток времени unvoiced-кадров + vocal-fallback на `ctx.currentTime`).
+  Golden #1 и contract rev 3.4 не менялись; Phase 3a ACCEPT — только для исходного сертифицированного снимка; новый SHA не сертифицируется задним числом.
+  → запись 007: `team-m/reports/007-TO-CEO-NEXT-STEPS-BRIEF-2026-12-16.md` (`c46f1343…`) §1; предлагаемый ID `OWNER-CONFIRMED-VOICE-ADAPTER-POST-3A`.
+- **16.12 · CEO (GPT-11), передан через OWNER** · **Phase 3a P0–P3 — ACCEPT** (только для исходного сертифицированного снимка модулей и проверенного offline-пути);
+  **contract rev 3.4 §4 S1 — ACCEPT** (в узком нормативном смысле); golden #1 не менять; rev 3.4 не редактировать задним числом;
+  историческую строку «GO не выдан; запусков нет» править **отдельной errata** (напр. `PHASE-3A-CONTRACT-v2-rev3.4-ERRATA-2026-12-16.md`), с датой и ссылкой на исходный SHA.
+  → текст CEO (через OWNER, 16.12); фиксация в 007-брифе §1; отдельного файла-вердикта в `team-m/reports/` на момент 00:15 MSK не найдено (reported).
+- **16.12 · CEO · Quality Gate F1** · v0.1 — **DRAFT ACCEPTED AS DESIGN INPUT** (не утверждённый gate); R — основная метрика, C — контроль, L — вторично;
+  pYIN не единственный источник истины (triple: synthetic known-truth / real adjudicated truth / pYIN comparator); frame-level и event-level раздельно;
+  6 OWNER-ошибок — regression controls, не цель оптимизации; held-out закрытый (train/dev/held-out).
+  N-01/N-02/N-03 — **OPEN / NOT-VERIFIED**, проверять отдельно (порядок P0: N-03, N-02; P1: N-01); правки детектора этим решением **не разрешены**.
+- **16.12 · CEO · приоритеты широкого фронта** · P0: Voice whole/fullscreen + Quality Gate F1; P1: Phase 3a остатки (P4, Phase 3b, reactCommit/displayDelivery, stats.det) + Mic Phase 2 (research only);
+  P2: Optimus (read-only perf baseline, большую оптимизацию не начинать) + 007Git-хвосты (без массовых операций) + звук (сбор корреляции, без кручения gain).
+- **16.12 · CEO · 6 TASK для цепочки 001→002→001→009 (READ-ONLY, вся цепочка DeepSeek V4.1 Flash 1214)**:
+  TASK-01 WHOLE-VOICE-RENDER-TRACE · TASK-02 VOICE-RENDER-REFERENCE-DESIGN · TASK-03 QG-F1-V0.2-REVIEW ·
+  TASK-04 YIN-N01-N02-N03-CAUSAL-REVIEW · TASK-05 PHASE3A-REMAINDER-CLOSURE · TASK-06 SYSTEM-WIDE-ROADMAP-AND-RISK-REVIEW.
+  Каждый с отдельным вердиктом PASS/PARTIAL/FAIL/NOT-VERIFIABLE; 001 → 002 → 001 → 009. **Запуск — по OWNER GO.**
+- **16.12 · CEO · запрос исходников** · EOD ZIP не содержал исходников; GitHub blob `7f465e25…` ≠ заявленный `d436405f…` (разные вещи: git blob SHA1 закоммиченного HEAD vs sha256 dirty working tree — проверено: `git rev-parse HEAD:src/components/pitchviz/PitchCanvas.tsx` = `7f465e25398aba334092427b6b925e34169004eb`).
+  CEO просит актуальный checkout/архив исходников. → CEO-MIRROR собрал `CEO-MIRROR-TO-CEO-SRC-SNAPSHOT-2026-12-16.zip` (`a840714d…`) в Downloads.
+
+- **16.12 ~00:09 · 007 (по слову OWNER «идём широким фронтом; брифинг → потом цепочка»)** · цепочка **001→002→001→009 ЗАПУЩЕНА**: 6 TASK (READ-ONLY; DeepSeek V4.1 Flash 1214) → `team-m/reports/chain/2026-12-16/` (CHAIN-BRIEF-NEXT-STEPS `9dc8f2c3…`, run-chain.sh). STAGE1-001.md 00:16 (`15e853d1…`), STAGE2-002.md 00:26 (`27ee860f…`), STAGE3-001-RECONCILE идёт (00:28); ждём STAGE4-009.md.
+- **16.12 ~00:2x · OWNER** · **единый сборщик пакетов для CEO/наружу — CEO-MIRROR** (убрать рассинхрон: CEO и 007 оба собрали source-пакеты). Слово OWNER: «сверь пакеты и собери один! остальное удали! … нужно чтобы сбором занимался только ты! я скажу об этом Пич007!» → 007 отдаёт материалы в `team-m/ceo/`/указывает пути, сам пакеты в Downloads не собирает; CEO-MIRROR — единственный, кто собирает пакеты для CEO; канон пакета — `team-m/ceo/` + витрина `Downloads/`.
+
+
+- **16.12 · CEO (GPT-11) · REPLY 01** · подтвердил целостность пакета (`c105651c…`: 989 файлов, 988/988 OK, src 934, overlap 269/269) и stateSha `f2c416fb…`;
+  восстановил модель управления и техсостояние (совпадает); указал на устаревшую строку `02-CEO-VIEW.md` («6 TASK ждут OWNER GO») и отсутствие STAGE1..4 в zip;
+  pre-verdict наблюдение по коду: `core.ts:49–75` splitSegments рвёт на null, `PitchCanvas.tsx:1377–1411` линия только при `run.length>1`, `1359–1375` колонки по сегментам.
+  Зарегистрирован дословно: `team-m/ceo/CEO-OUTPUTS/2026-12-16_CEO-REPLY-01.md` SHA `8bfd88c3…` (источник `team-m/reports/ceo-outputs/2026-12-16_CEO-REPLY-01.md`, 007, 00:32).
+- **16.12 · 007 (по OWNER «широким фронтом»)** · цепочка 6 TASK ЗАВЕРШЕНА: STAGE3-001-RECONCILE.md 00:30 (`99eaa4f2…`), STAGE4-009.md 00:33 (`2fa3973d…`). Итог 009 (reported, не вердикт CEO): TASK-01 PASS · 02 PASS(усл.) · 03 PARTIAL · 04 PARTIAL · 05 PASS(усл.) · 06 PASS(усл.). Ждём единый CEO-вердикт.
+
+
+- **16.12 ~00:50 · OWNER CONFIRMED · PitchVizBridge.tsx post-3a** · `5d242130668c8294f75296d6d5f9029f07c6ba776a7b6fecdd92b7713d29669b` → `c892a372f1422430a6f16f2cec8a274c8e7918815585f857ef5fe8daf3e8d443` («принято!»; Voice/clock fix: anchorClock, real seek, statechange pause/resume, monotonic guard, probes). Golden #1/rev 3.4 не тронуты; ретро-сертификата нет. → `007-OWNER-DECISIONS-2026-12-16.md` (`f8e857d7…`) §1; `POST-3A-DRIFT-REGISTRY-2026-12-16.md` (`3458f754…`). Следствие: ≥2/11 модулей Phase 3a дрейфуют (adapter + bridge) — «10/11 = golden» неверно.
+- **16.12 ~00:50 · OWNER GO на минимальный замер Voice (whole/fullscreen)** · исполнитель **006**, read-only через существующие DEV-зонды (`?s702=1`: `__pviz.selfTest()`, `__pvizDraw`, `__pviz.geometry()`, `__pvizStore`, `__pvizFeed`); без правок кода/конфигов/Git. Отчёт: `team-m/reports/chain/2026-12-16/PROBE-006-VOICE-2026-12-16.md` (на 01:02 ещё не появился). → `007-OWNER-DECISIONS` §2.
+- **16.12 ~00:50 · OWNER: FROZEN официально больше нет** · «рудимент от Легаси»; в документах помечать как легаси, НЕ как запрет; до отдельного разбора правки в бывших frozen-зонах этим решением не инициируются (замер 006 — read-only). → `007-OWNER-DECISIONS` §3.
+- **16.12 ~01:00 · OWNER делегировал регистрацию 007** → 007: **эталон SHA golden = source tree** (не served; served = Vite-трансформ, `META.md:6`); post-3a реестр дрейфа — отдельным файлом; golden #1/rev 3.4 не трогать. → `007-OWNER-DECISIONS` §4-5; `POST-3A-DRIFT-REGISTRY` §1. (У OWNER ранее — «не понятно»; отдельного OWNER CONFIRMED по source-tree в файлах нет — решение 007 по делегированию.)
+- **16.12 ~01:00 · OWNER курс** · «идём как идём; убрать лишние ветки, которые формировали для CEO — выбрать одну, Mirror зеркалит в неё всё, что обновляем; разберёмся с ветками/коммитами/пушами; 007Git работает — чекать прогресс; выкинуть лишнее/мусор; чёткое взаимодействие ключевых агентов». → 007Git делает read-only инвентарь + предложение канонической ветки/плана зеркалирования (без удаления/пушей до подтверждения списка). → `007-OWNER-DECISIONS` §5.
+- **16.12 ~01:00 · OWNER: «можешь дать решение цепочки CEO … и GO дальше!»** → 007 передаёт STAGE1–4 + сводку + решения в CEO-MIRROR; **GO на (0)–(1-prep)**: read-only baseline/замер (006), sha256-инвентарь 11 модулей (read-only), подготовка контракта/спеки Voice-фикса (док, без кода); правки кода Voice — после единого CEO-вердикта, только в не-golden; если причина в golden-модулях — отдельный OWNER GO. → `007-OWNER-DECISIONS` §5.
+
+## Ожидается (не решение, вопрос)
+
+- **OWNER** — утвердить errata к rev 3.4 (CEO готовит отдельный документ; rev 3.4 не трогать).
+- **OWNER** — GO на запуск 6 TASK цепочке 001→002→001→009 (READ-ONLY; после передачи src-snapshot `a840714d…`).
+- **OWNER** — 6 решений 007Git (CLEANUP-FINAL-REPORT): 178 удалений tracked-доков; `package.json` prebuild; 46 dirty-worktree; 14 dependabot PR; статус `pitch-solutions`/`pitchline-baseline`; дальнейшие пуши — через 007Git по GO.
+- **OWNER** — видео COMPACT + FULL для Оптимуса; GO на патч Voice whole/fullscreen (только после TASK-01/02); GO на quality-gate v0.2 (после adversarial review); решения по звуку; P4 / Phase 3b / D3–D5 / OWNER annotation Source 04.
+- **007** — формализовать вердикт CEO 16.12 отдельным файлом-записью в `team-m/reports/` (сейчас — бриф `c46f1343…` + чат).

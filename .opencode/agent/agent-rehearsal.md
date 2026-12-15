@@ -1,7 +1,7 @@
 ---
 description: "ПУЛЬС · зонный агент [B01-HUB] agent-rehearsal — Репетиция: ГЛАВНЫЙ ХАБ. Дизайн нового Репетиции прорабатывается с 007_2 в песочнице (отказ от нижнего ДОК). Формула: погружение → доклад → план Никиты."
 mode: all
-model: opencode/big-pickle
+model: opencode-go/deepseek-v4.1-flash
 steps: 100
 maxSteps: 130
 permission:

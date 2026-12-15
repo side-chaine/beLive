@@ -1,0 +1,52 @@
+{
+  "id": "roadmap-ceo",
+  "rev": 8,
+  "status": "active",
+  "updatedAt": "2026-10-23T17:10:00.284Z",
+  "phases": [
+    {
+      "id": "P-1",
+      "title": "Фикс",
+      "bricks": [
+        {
+          "id": "P-1.1",
+          "title": "Вариант А — граница внутри .line",
+          "owner": "MO-session-SP",
+          "status": "planned",
+          "desc": "grid-ряд растёт 52→104px при переносе; слот-модель считает y по lineHeight → top нижней границы на 1 lineHeight выше (промах 54px). Фикс: граница внутри .line[data-loop-end] (position:relative, bottom:-2px), слот-матрицу не трогать. Сдать tsc + vitest.",
+          "shots": [
+            "team-m/BUGS/loop-overlap/bad-verse1.jpg",
+            "team-m/BUGS/loop-overlap/good-chorus1.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P-2",
+      "title": "Регресс",
+      "bricks": [
+        {
+          "id": "P-2.1",
+          "title": "Регресс-прогон",
+          "owner": "009",
+          "status": "planned",
+          "desc": "Чеклист RECON §5: Verse1 зазор, Chorus1 эталон, перенос первой строки, 2/6 строк, fontScale 0.8/1.0/1.2, сужение окна, drag границы. Верификатор ≠ автор патча."
+        }
+      ]
+    },
+    {
+      "id": "P-3",
+      "title": "Приёмка BRO",
+      "bricks": [
+        {
+          "id": "P-3.1",
+          "title": "Приёмка BRO",
+          "owner": "BRO",
+          "status": "planned",
+          "desc": "Бро тестирует живой репродукт; done = факт (тест/замер/скрин), не самоотчёт."
+        }
+      ]
+    }
+  ],
+  "progress": 0
+}

@@ -1,0 +1,105 @@
+{
+  "generatedAt": "2026-12-01T23:33:12.132Z",
+  "mode": "offline-worklet-cadence-replay",
+  "note": "tPerformanceNow/crossContextOffset are ideal by construction; live browser dump still required",
+  "spec": {
+    "frameSamples": 2048,
+    "captureHopSamples": 2048,
+    "sampleRate": 48000,
+    "lagFrames": 3
+  },
+  "commitLatency": {
+    "stepSec": 0.042666666666666665,
+    "frameHalfSec": 0.021333333333333333,
+    "lagSec": 0.128,
+    "commitLatencySec": 0.14933333333333335
+  },
+  "clockStatus": {
+    "rank": 2,
+    "label": "unanchored",
+    "reason": "нет якоря playhead или второго AudioContext",
+    "showMilliseconds": false
+  },
+  "stems": [
+    {
+      "name": "Breaking the Habit — vocals",
+      "path": "/home/nikit/projects/beLive/.tmp-m4/Linkin Park - Breaking the Habit_vocals.mp3",
+      "durationSec": 196.107,
+      "frames": 600,
+      "voicedFrames": 100,
+      "commitLatencyMs": 149.333,
+      "actualHopSamples": 2048,
+      "hopParamPassed": 2048,
+      "hopMismatchCount": 0,
+      "committedIndexOk": true,
+      "centerErrorMedianMs": 0,
+      "centerErrorMaxMs": 0,
+      "f0Min": 133.1,
+      "f0Max": 248.3
+    },
+    {
+      "name": "A Place for My Head — vocals",
+      "path": "/home/nikit/projects/beLive/.tmp-song/Linkin Park - A Place for My Head_vocals.mp3",
+      "durationSec": 184.6,
+      "frames": 600,
+      "voicedFrames": 0,
+      "commitLatencyMs": 149.333,
+      "actualHopSamples": 2048,
+      "hopParamPassed": 2048,
+      "hopMismatchCount": 0,
+      "committedIndexOk": true,
+      "centerErrorMedianMs": 0,
+      "centerErrorMaxMs": 0,
+      "f0Min": null,
+      "f0Max": null
+    },
+    {
+      "name": "stem.vocals",
+      "path": "/home/nikit/projects/beLive/team-m/PACK-CENTER12-SONNET-2026-11-16/data/real/stem.vocals.mp3",
+      "durationSec": 175.533,
+      "frames": 600,
+      "voicedFrames": 11,
+      "commitLatencyMs": 149.333,
+      "actualHopSamples": 2048,
+      "hopParamPassed": 2048,
+      "hopMismatchCount": 0,
+      "committedIndexOk": true,
+      "centerErrorMedianMs": 0,
+      "centerErrorMaxMs": 0,
+      "f0Min": 272.4,
+      "f0Max": 314.7
+    },
+    {
+      "name": "stem-7",
+      "path": "/home/nikit/projects/beLive/.tmp-dry/stem-7.wav",
+      "durationSec": 24,
+      "frames": 561,
+      "voicedFrames": 541,
+      "commitLatencyMs": 149.333,
+      "actualHopSamples": 2048,
+      "hopParamPassed": 2048,
+      "hopMismatchCount": 0,
+      "committedIndexOk": true,
+      "centerErrorMedianMs": 0,
+      "centerErrorMaxMs": 0,
+      "f0Min": 158.3,
+      "f0Max": 320.2
+    },
+    {
+      "name": "stem-11",
+      "path": "/home/nikit/projects/beLive/.tmp-dry/stem-11.wav",
+      "durationSec": 24,
+      "frames": 561,
+      "voicedFrames": 527,
+      "commitLatencyMs": 149.333,
+      "actualHopSamples": 2048,
+      "hopParamPassed": 2048,
+      "hopMismatchCount": 0,
+      "committedIndexOk": true,
+      "centerErrorMedianMs": 0,
+      "centerErrorMaxMs": 0,
+      "f0Min": 174.6,
+      "f0Max": 295.3
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "v": 2,
+  "runId": "_template",
+  "taskId": "AGT-XX",
+  "agent": "000",
+  "zone": "harness",
+  "sid": "ses_replace_me",
+  "baseCommit": "0000000",
+  "planRev": 1,
+  "startedAt": "2026-01-01T00:00:00+03:00",
+  "chain": ["005", "001", "002", "001", "009", "operator"]
+}

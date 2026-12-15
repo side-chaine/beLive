@@ -1,0 +1,102 @@
+.bl-welcome {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bl-bg, #0a0a0a);
+  z-index: 9999998;
+  /* iOS safe areas */
+  padding:
+    env(safe-area-inset-top, 0)
+    env(safe-area-inset-right, 0)
+    env(safe-area-inset-bottom, 0)
+    env(safe-area-inset-left, 0);
+}
+.bl-welcome__content {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 1.25rem; padding: 2rem; max-width: 400px; width: 100%;
+}
+.bl-welcome__brand {
+  text-align: center; margin-bottom: 1rem;
+}
+.bl-welcome__title,
+.bl-welcome__name {
+  background: linear-gradient(90deg, #a855f7, #6366f1, #3b82f6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.bl-welcome__title {
+  font-size: 1rem; font-weight: 400;
+  margin: 0; letter-spacing: 0.05em;
+}
+.bl-welcome__name {
+  font-size: 2.5rem; font-weight: 700;
+  margin: 0.25rem 0 0; letter-spacing: 0.02em;
+}
+.bl-welcome__subtitle {
+  color: rgba(255,255,255,0.35); font-size: 0.95rem;
+  margin: 0.25rem 0 0;
+}
+
+.bl-welcome__google-btn {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 32px;
+  border: 1px solid rgba(255,255,255,0.2); border-radius: 12px;
+  background: rgba(255,255,255,0.08); color: #fff;
+  font-size: 1rem; font-weight: 500; cursor: pointer;
+  transition: all 0.2s ease; width: 100%; justify-content: center;
+}
+.bl-welcome__google-btn:hover {
+  background: rgba(255,255,255,0.15);
+  border-color: rgba(255,255,255,0.3);
+  transform: translateY(-1px);
+}
+.bl-welcome__google-btn:active { transform: translateY(0); }
+
+.bl-welcome__vk-btn {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 32px;
+  border: 1px solid rgba(255,255,255,0.2); border-radius: 12px;
+  background: rgba(255,255,255,0.08); color: #fff;
+  font-size: 1rem; font-weight: 500;
+  width: 100%; justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
+}
+
+.bl-welcome__vk-btn:hover {
+  background: rgba(0, 119, 255, 0.18);
+  border-color: rgba(0, 119, 255, 0.55);
+}
+
+.bl-welcome__vk-btn:active { transform: scale(0.99); }
+
+.bl-welcome__tg {
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 4px;
+}
+
+.bl-welcome__skip-btn {
+  background: none; border: none;
+  color: rgba(255,255,255,0.4);
+  font-size: 0.9rem; cursor: pointer;
+  padding: 8px 16px; transition: color 0.2s;
+}
+.bl-welcome__skip-btn:hover { color: rgba(255,255,255,0.7); }
+
+.bl-welcome__hint {
+  font-size: 0.75rem; color: rgba(255,255,255,0.25);
+  text-align: center; max-width: 280px;
+}
+
+.bl-welcome__version { color: rgba(255,255,255,0.3); font-size: 0.85rem; margin-top: 1rem; }
+
+@media (max-width: 480px) {
+  .bl-welcome__content { padding: 1.5rem; }
+  .bl-welcome__google-btn,
+  .bl-welcome__vk-btn { padding: 16px 24px; font-size: 1.05rem; }
+}
+@media (max-height: 420px) {
+  .bl-welcome__content { gap: 1rem; }
+}

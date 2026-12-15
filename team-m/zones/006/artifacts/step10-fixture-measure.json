@@ -1,0 +1,140 @@
+{
+  "url": "http://localhost:5173/?fixture=reference",
+  "shellFixtureAttr": "reference",
+  "boxes": {
+    "topbar": {
+      "x": 16,
+      "y": 16,
+      "w": 1640,
+      "h": 60,
+      "right": 1656,
+      "bottom": 76
+    },
+    "left": {
+      "x": 16,
+      "y": 92,
+      "w": 300,
+      "h": 833,
+      "right": 316,
+      "bottom": 925
+    },
+    "roadmap": {
+      "x": 334,
+      "y": 92,
+      "w": 1312,
+      "h": 106,
+      "right": 1646,
+      "bottom": 198
+    },
+    "center": {
+      "x": 334,
+      "y": 214,
+      "w": 940,
+      "h": 711,
+      "right": 1274,
+      "bottom": 925
+    },
+    "right": {
+      "x": 1290,
+      "y": 214,
+      "w": 356,
+      "h": 711,
+      "right": 1646,
+      "bottom": 925
+    }
+  },
+  "doc": {
+    "scrollW": 1672,
+    "clientW": 1672,
+    "scrollH": 941,
+    "clientH": 941,
+    "overflowX": 0,
+    "overflowY": 0
+  },
+  "grain": {
+    "count": 1,
+    "style": {
+      "opacity": "0.035",
+      "pointer-events": "none",
+      "z-index": "60",
+      "position": "fixed",
+      "mix-blend-mode": "soft-light"
+    },
+    "box": {
+      "x": 0,
+      "y": 0,
+      "w": 1672,
+      "h": 941,
+      "right": 1672,
+      "bottom": 941
+    }
+  },
+  "report": {
+    "cardCount": 1,
+    "cardBox": {
+      "x": 351,
+      "y": 315,
+      "w": 906,
+      "h": 316,
+      "right": 1257,
+      "bottom": 631
+    },
+    "cardMarginTop": {
+      "margin-top": "0px"
+    },
+    "titleSize": {
+      "font-size": "24px"
+    },
+    "titleText": "Аудит MO-release",
+    "rowCount": 4,
+    "rowSize": {
+      "font-size": "14px"
+    },
+    "metaText": "003_Dock · отчёт готов · 29.10.2026 18:42",
+    "metaSize": {
+      "font-size": "11px"
+    }
+  },
+  "viewport": {
+    "padTop": {
+      "padding-top": "36px"
+    },
+    "box": {
+      "x": 335,
+      "y": 279,
+      "w": 938,
+      "h": 564,
+      "right": 1273,
+      "bottom": 843
+    }
+  },
+  "staff": {
+    "count": 2,
+    "texts": [
+      "EOCEOCEOCEO · Стратегсессия",
+      "ck003_Dockcoordinator003_Dock · хранитель порядкасессия"
+    ],
+    "liveTexts": [
+      "сессия",
+      "сессия"
+    ]
+  },
+  "anActive": {
+    "count": 1,
+    "box": {
+      "x": 33,
+      "y": 308,
+      "w": 266,
+      "h": 235,
+      "right": 299,
+      "bottom": 543
+    },
+    "marginTop": {
+      "margin-top": "28px"
+    }
+  },
+  "pageerrors": [],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

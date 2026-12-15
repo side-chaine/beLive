@@ -1,0 +1,180 @@
+{
+  "id": "ROADMAP-CEO",
+  "rev": 1,
+  "title": "Дорожная карта CEO · beLive",
+  "owner": "CEO",
+  "updatedAt": "2026-10-19T00:20:00+03:00",
+  "note": "Прогресс НЕ задан числом: он считается по статусам кирпичей. 100% = победа пульсирует (M1, RoadmapStrip).",
+  "phases": [
+    {
+      "id": "phase-0",
+      "title": "Фундамент",
+      "status": "done",
+      "bricks": [
+        {
+          "id": "F0-m0",
+          "title": "Карточка шага и карта",
+          "desc": "StepCard + GlobalMap на данных team-m; три оси не смешаны.",
+          "owner": "001",
+          "status": "done",
+          "due": "2026-10-18",
+          "trigger": null
+        },
+        {
+          "id": "F0-m1",
+          "title": "Claim · pack · queue · verify",
+          "desc": "CLI team.mjs, идемпотентность, гонки 20×20, surface патча.",
+          "owner": "001",
+          "status": "done",
+          "due": "2026-10-18",
+          "trigger": null
+        },
+        {
+          "id": "F0-p2-dry",
+          "title": "Лейн Оператора dry-run",
+          "desc": "lock/inflight/history/dryruns/operator.jsonl, реальный apply закрыт до GO.",
+          "owner": "001",
+          "status": "done",
+          "due": "2026-10-18",
+          "trigger": null
+        },
+        {
+          "id": "F0-p2-apply",
+          "title": "Первый реальный apply",
+          "desc": "AGT-19: docs-пакет применён, два коммита, resolve/release, гейты в журнале.",
+          "owner": "001",
+          "status": "done",
+          "due": "2026-10-19",
+          "trigger": null
+        }
+      ]
+    },
+    {
+      "id": "phase-1",
+      "title": "Команда",
+      "status": "active",
+      "bricks": [
+        {
+          "id": "T1-pulse2",
+          "title": "PULSE 2.0 shell (M1)",
+          "desc": "Пульт сессий: CEO+roadmap сверху, агенты слева, чат в центре, шаги справа.",
+          "owner": "001",
+          "status": "done",
+          "due": "2026-10-19",
+          "trigger": null
+        },
+        {
+          "id": "T1-bundles",
+          "title": "BUNDLES/INDEX.json",
+          "desc": "Группы-бандлы как истина; факт 16 MO / 14 контактов; остальное UNASSIGNED.",
+          "owner": "001",
+          "status": "done",
+          "due": "2026-10-19",
+          "trigger": null
+        },
+        {
+          "id": "T1-dispatch",
+          "title": "Dispatch (M2)",
+          "desc": "Одна дверь: inbox под lock, idem, одна сессия на dispatch. M1 — только зеркало.",
+          "owner": "001",
+          "status": "done",
+          "due": null,
+          "trigger": "GO Никиты на M2"
+        },
+        {
+          "id": "T1-mo-brief",
+          "title": "MO-брифинг",
+          "desc": "CEO ведёт группу: постановка → исполнение → верификация → доклад.",
+          "owner": "CEO",
+          "status": "planned",
+          "due": null,
+          "trigger": "BUNDLES наполнены задачами"
+        },
+        {
+          "id": "T1-gate",
+          "title": "gate.write + evidence",
+          "desc": "Детерминированный гейт для 005/009, evidence как массив объектов, verifiedBy ≠ producer.",
+          "owner": "009",
+          "status": "active",
+          "due": null,
+          "trigger": "M3"
+        }
+      ]
+    },
+    {
+      "id": "phase-2",
+      "title": "Архитектура beLive",
+      "status": "planned",
+      "bricks": [
+        {
+          "id": "A2-stores",
+          "title": "Хранилища",
+          "desc": "Разбор store-границы: session/app/live; один источник факта на ось.",
+          "owner": "001",
+          "status": "planned",
+          "due": null,
+          "trigger": "MO-инвентаризация"
+        },
+        {
+          "id": "A2-ui",
+          "title": "UI-поверхности",
+          "desc": "Стенды и сцены; плотность, контраст, reduced-motion.",
+          "owner": "001",
+          "status": "planned",
+          "due": null,
+          "trigger": "A2-stores"
+        },
+        {
+          "id": "A2-gateway",
+          "title": "Gateway",
+          "desc": "Границы транспорта: один writer на файл, docvis/junction как гейты.",
+          "owner": "001",
+          "status": "planned",
+          "due": null,
+          "trigger": "A2-stores"
+        }
+      ]
+    },
+    {
+      "id": "phase-3",
+      "title": "Локальный зелёный",
+      "status": "planned",
+      "bricks": [
+        {
+          "id": "L3-runs",
+          "title": "Прогоны без сети",
+          "desc": "Локальные прогоны beLive, гейты зелёные без внешнего serve.",
+          "owner": "009",
+          "status": "planned",
+          "due": null,
+          "trigger": "GO Никиты на локальный режим"
+        },
+        {
+          "id": "L3-parity",
+          "title": "PARITY + docvis + junction",
+          "desc": "Канон гейтов держится на каждом прогоне, числа не сдвигаются.",
+          "owner": "009",
+          "status": "planned",
+          "due": null,
+          "trigger": "L3-runs"
+        }
+      ]
+    },
+    {
+      "id": "phase-4",
+      "title": "Запуск",
+      "status": "planned",
+      "bricks": [
+        {
+          "id": "Z4-victory",
+          "title": "Победа",
+          "desc": "Прогон от BRO до теста BRO: команда сама доводит кирпич до принятия.",
+          "owner": "CEO",
+          "status": "planned",
+          "due": null,
+          "trigger": "L3-parity"
+        }
+      ]
+    }
+  ]
+}

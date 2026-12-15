@@ -1,0 +1,17 @@
+{
+  "v": 2,
+  "idem": "9c63d0e2851b06718e979b275aff88f6a2edfc9384f8e0e3e3a98eeff2af507a",
+  "kind": "chat",
+  "agent": "CEO",
+  "task": "chat",
+  "session": "ses_f4c9be6a0ffeqQDVIE9AxbwNeV",
+  "text": "бро\nдавай сделаем тестовую реализацию! выбери сам трех агентов! и дай им задачу на исследование! посмотрим как все начнет работать тут в Харнессе! не забудь сформировать дорожную карту!",
+  "createdAt": "2026-10-19T13:56:42.578Z",
+  "updatedAt": "2026-10-19T15:10:22.690Z",
+  "status": "done",
+  "attempts": 1,
+  "sentAt": "2026-10-19T13:56:42.617Z",
+  "deliveredAt": "2026-10-19T15:10:22.679Z",
+  "lastError": null,
+  "sessionAgent": "007"
+}

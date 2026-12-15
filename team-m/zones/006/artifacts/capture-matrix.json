@@ -1,0 +1,132 @@
+{
+  "reference": {
+    "source": "team-m/zones/006/reference/pulse-2.0-reference.png (1672x941)",
+    "canvas": {
+      "width": 1672,
+      "height": 941,
+      "dpr": 1
+    },
+    "layout": {
+      "outer": 16,
+      "header": 60,
+      "gap": 16,
+      "left": 300,
+      "center": 940,
+      "right": 356,
+      "roadmapHeight": 106,
+      "cardRadius": 12
+    },
+    "color": {
+      "bg": "#050d16",
+      "surface": "#0b171d",
+      "surface2": "#0c171d",
+      "border": "#1b2a2f",
+      "accent": "#98e050",
+      "text": "#e6edf3",
+      "muted": "#7d8a8f",
+      "warning": "#e0a45a",
+      "danger": "#f06a5a"
+    },
+    "type": {
+      "h1": {
+        "size": 30,
+        "weight": 700
+      },
+      "h2": {
+        "size": 24,
+        "weight": 700
+      },
+      "body": {
+        "size": 14,
+        "weight": 400
+      },
+      "label": {
+        "size": 10,
+        "weight": 600
+      }
+    },
+    "notes": [
+      "Exact canvas and dominant palette sampled from PNG.",
+      "Layout values are measured from the reference geometry; final per-pixel tolerance after selectors are added."
+    ]
+  },
+  "matrix": [
+    {
+      "viewport": "1672x941",
+      "shot": "/home/nikit/projects/beLive/team-m/zones/006/artifacts/current-1672x941.png",
+      "captured": "/home/nikit/projects/beLive/team-m/zones/006/artifacts/capture-1672x941.json",
+      "checks": [
+        {
+          "name": "left.width",
+          "got": 300,
+          "want": 300,
+          "tol": 2,
+          "ok": true
+        },
+        {
+          "name": "right.width",
+          "got": 354,
+          "want": 356,
+          "tol": 2,
+          "ok": true
+        },
+        {
+          "name": "stage.width",
+          "got": 940,
+          "want": 940,
+          "tol": 2,
+          "ok": true
+        },
+        {
+          "name": "topbar.height",
+          "got": 60,
+          "want": 60,
+          "tol": 2,
+          "ok": true
+        },
+        {
+          "name": "roadmap.height",
+          "got": 106,
+          "want": 106,
+          "tol": 4,
+          "ok": true
+        }
+      ],
+      "diffs": [],
+      "overflow": {
+        "doc": 1672,
+        "body": 1672,
+        "inner": 1672
+      },
+      "lowContrast": 0
+    },
+    {
+      "viewport": "1440x900",
+      "shot": "/home/nikit/projects/beLive/team-m/zones/006/artifacts/current-1440x900.png",
+      "captured": "/home/nikit/projects/beLive/team-m/zones/006/artifacts/capture-1440x900.json",
+      "checks": [],
+      "diffs": [],
+      "overflow": {
+        "doc": 1440,
+        "body": 1440,
+        "inner": 1440
+      },
+      "lowContrast": 0
+    },
+    {
+      "viewport": "1280x800",
+      "shot": "/home/nikit/projects/beLive/team-m/zones/006/artifacts/current-1280x800.png",
+      "captured": "/home/nikit/projects/beLive/team-m/zones/006/artifacts/capture-1280x800.json",
+      "checks": [],
+      "diffs": [],
+      "overflow": {
+        "doc": 1280,
+        "body": 1280,
+        "inner": 1280
+      },
+      "lowContrast": 0
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": []
+}

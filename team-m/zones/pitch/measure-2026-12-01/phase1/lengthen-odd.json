@@ -1,0 +1,46 @@
+{
+ "perTrack": {
+  "breaking-the-habit": {
+   "good": 73,
+   "bad": 82,
+   "neutral": 45,
+   "goodBlocked": 45,
+   "badBlocked": 61
+  },
+  "crawling": {
+   "good": 122,
+   "bad": 585,
+   "neutral": 105,
+   "goodBlocked": 67,
+   "badBlocked": 236
+  },
+  "in-the-end": {
+   "good": 51,
+   "bad": 103,
+   "neutral": 69,
+   "goodBlocked": 34,
+   "badBlocked": 87
+  },
+  "points-of-authority": {
+   "good": 103,
+   "bad": 142,
+   "neutral": 122,
+   "goodBlocked": 66,
+   "badBlocked": 93
+  },
+  "unforgiven-ii": {
+   "good": 59,
+   "bad": 310,
+   "neutral": 94,
+   "goodBlocked": 28,
+   "badBlocked": 129
+  }
+ },
+ "total": {
+  "good": 408,
+  "bad": 1222,
+  "neutral": 435,
+  "goodBlocked": 240,
+  "badBlocked": 606
+ }
+}

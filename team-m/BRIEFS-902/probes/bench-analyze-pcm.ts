@@ -1,0 +1,11 @@
+import { analyzePcm } from '../../../src/sandbox702/upcoming-notes';
+const sr = 44100;
+const sec = 180;
+const n = Math.floor(sr * sec);
+const b = new Float32Array(n);
+for (let i = 0; i < n; i++) b[i] = 0.3 * Math.sin(2 * Math.PI * 220 * i / sr);
+const t0 = performance.now();
+const notes = analyzePcm(b, sr, { frameSize: 2048, hopSize: 1024 });
+const dt = performance.now() - t0;
+const frames = Math.floor((n - 2048) / 1024) + 1;
+console.log(`180s: frames=${frames} notes=${notes.length} ms=${dt.toFixed(0)} perFrame=${(dt/frames).toFixed(3)}ms`);

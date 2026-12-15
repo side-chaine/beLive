@@ -38,10 +38,11 @@ export function resolvePresentation(input: {
   voiceReady: boolean
   voiceFailed: boolean
   temporalCompatibility: TemporalCompatibility
+  splitExplicit?: boolean
 }): PresentationMode {
   const ref = input.referenceReady ? 'ready' : input.referenceFailed ? 'failed' : 'missing'
   const voice = input.voiceReady ? 'ready' : input.voiceFailed ? 'failed' : 'missing'
-  if (ref === 'ready' && voice === 'ready') return input.temporalCompatibility === 'VERIFIED' ? 'shared' : 'split'
+  if (ref === 'ready' && voice === 'ready') return input.splitExplicit === true ? 'split' : 'shared'
   if (ref === 'ready') return 'reference-only'
   if (voice === 'ready') return 'voice-only'
   return 'empty'
@@ -78,6 +79,7 @@ export function presentationFromData(input: {
   f1Error: string | null
   temporalCompatibility: TemporalCompatibility
   explicitReferenceReady?: boolean
+  splitExplicit?: boolean
 }): PresentationMode {
   const pRef = input.live?.presentation?.ref ?? input.live?.ref ?? []
   const pVoice = input.live?.presentation?.voice ?? input.live?.voice ?? []
@@ -87,6 +89,7 @@ export function presentationFromData(input: {
     voiceReady: pVoice.length > 0,
     voiceFailed: false,
     temporalCompatibility: input.temporalCompatibility,
+    splitExplicit: input.splitExplicit,
   })
 }
 
@@ -247,6 +250,7 @@ export interface SessionPitchModelInput {
   f1Reference: F1ReferenceInput | null
   f1Error: string | null
   temporalCompatibility: TemporalCompatibility
+  splitExplicit?: boolean
 }
 
 export interface SurfacePitchModel {
@@ -274,6 +278,7 @@ export function sessionPitchModel(input: SessionPitchModelInput): { compact: Sur
     f1Error,
     temporalCompatibility: input.temporalCompatibility,
     explicitReferenceReady: arb.referenceReady,
+    splitExplicit: input.splitExplicit,
   })
   const base = surfaceModels({ explicit: input.explicit, explicitPayload: input.explicitPayload, live: input.live })
   return {
@@ -417,6 +422,7 @@ export function RehearsalRail() {
   const temporalCompatibility: TemporalCompatibility = 'PROVISIONAL'
   const models = sessionPitchModel({
     explicit, explicitPayload, explicitLoad, live, f1Reference, f1Error, temporalCompatibility,
+    splitExplicit: q.has('pvizSplit'),
   })
 
   return (

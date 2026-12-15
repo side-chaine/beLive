@@ -1,0 +1,430 @@
+{
+ "id": "sub4-notelevel-2026-12-01",
+ "generatedAt": "2026-12-01T06:12:21.804Z",
+ "harnessSha": "b8c7ec802e2e5382016ca67697741f21edb5cce5a460662c5f37250e2f60acc8",
+ "sr": 44100,
+ "frame": 2048,
+ "hop": 1024,
+ "window": 8,
+ "modes": [
+  "baseline",
+  "lift01",
+  "lift02",
+  "support-frame"
+ ],
+ "files": {
+  "E-subharmonic-soup.wav": {
+   "frames": 50,
+   "ref": [
+    55,
+    55,
+    55,
+    55,
+    55
+   ],
+   "modes": {
+    "baseline": {
+     "liftedFrames": 0,
+     "notes": [
+      {
+       "midi": 43,
+       "note": "G2",
+       "t0": 0.07,
+       "t1": 0.163
+      },
+      {
+       "midi": 43,
+       "note": "G2",
+       "t0": 0.255,
+       "t1": 0.418
+      },
+      {
+       "midi": 43,
+       "note": "G2",
+       "t0": 0.511,
+       "t1": 0.627
+      },
+      {
+       "midi": 43,
+       "note": "G2",
+       "t0": 0.72,
+       "t1": 0.882
+      },
+      {
+       "midi": 43,
+       "note": "G2",
+       "t0": 0.975,
+       "t1": 1.091
+      }
+     ],
+     "midis": [
+      43,
+      43,
+      43,
+      43,
+      43
+     ],
+     "exactOrdered": false,
+     "canary55": 0
+    },
+    "lift01": {
+     "liftedFrames": 29,
+     "notes": [
+      {
+       "midi": 55,
+       "note": "G3",
+       "t0": 0.023,
+       "t1": 1.161
+      }
+     ],
+     "midis": [
+      55
+     ],
+     "exactOrdered": false,
+     "canary55": 1
+    },
+    "lift02": {
+     "liftedFrames": 29,
+     "notes": [
+      {
+       "midi": 55,
+       "note": "G3",
+       "t0": 0.023,
+       "t1": 1.161
+      }
+     ],
+     "midis": [
+      55
+     ],
+     "exactOrdered": false,
+     "canary55": 1
+    },
+    "support-frame": {
+     "liftedFrames": 29,
+     "notes": [
+      {
+       "midi": 55,
+       "note": "G3",
+       "t0": 0.023,
+       "t1": 1.161
+      }
+     ],
+     "midis": [
+      55
+     ],
+     "exactOrdered": false,
+     "canary55": 1
+    }
+   }
+  },
+  "F-bth-8-2-6-8.wav": {
+   "frames": 23,
+   "ref": [
+    79,
+    55,
+    79
+   ],
+   "modes": {
+    "baseline": {
+     "liftedFrames": 0,
+     "notes": [
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.023,
+       "t1": 0.163
+      },
+      {
+       "midi": 55,
+       "note": "G3",
+       "t0": 0.232,
+       "t1": 0.372
+      },
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.395,
+       "t1": 0.534
+      }
+     ],
+     "midis": [
+      79,
+      55,
+      79
+     ],
+     "exactOrdered": true,
+     "canary55": 1
+    },
+    "lift01": {
+     "liftedFrames": 0,
+     "notes": [
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.023,
+       "t1": 0.163
+      },
+      {
+       "midi": 55,
+       "note": "G3",
+       "t0": 0.232,
+       "t1": 0.372
+      },
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.395,
+       "t1": 0.534
+      }
+     ],
+     "midis": [
+      79,
+      55,
+      79
+     ],
+     "exactOrdered": true,
+     "canary55": 1
+    },
+    "lift02": {
+     "liftedFrames": 1,
+     "notes": [
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.023,
+       "t1": 0.163
+      },
+      {
+       "midi": 55,
+       "note": "G3",
+       "t0": 0.232,
+       "t1": 0.372
+      },
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.395,
+       "t1": 0.534
+      }
+     ],
+     "midis": [
+      79,
+      55,
+      79
+     ],
+     "exactOrdered": true,
+     "canary55": 1
+    },
+    "support-frame": {
+     "liftedFrames": 1,
+     "notes": [
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.023,
+       "t1": 0.163
+      },
+      {
+       "midi": 55,
+       "note": "G3",
+       "t0": 0.232,
+       "t1": 0.372
+      },
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.395,
+       "t1": 0.534
+      }
+     ],
+     "midis": [
+      79,
+      55,
+      79
+     ],
+     "exactOrdered": true,
+     "canary55": 1
+    }
+   }
+  },
+  "D-pattern-79-67-55-79.wav": {
+   "frames": 27,
+   "ref": [
+    79,
+    67,
+    55,
+    79
+   ],
+   "modes": {
+    "baseline": {
+     "liftedFrames": 0,
+     "notes": [
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.023,
+       "t1": 0.163
+      },
+      {
+       "midi": 67,
+       "note": "G4",
+       "t0": 0.186,
+       "t1": 0.302
+      },
+      {
+       "midi": 55,
+       "note": "G3",
+       "t0": 0.325,
+       "t1": 0.464
+      },
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.488,
+       "t1": 0.627
+      }
+     ],
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "exactOrdered": true,
+     "canary55": 1
+    },
+    "lift01": {
+     "liftedFrames": 0,
+     "notes": [
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.023,
+       "t1": 0.163
+      },
+      {
+       "midi": 67,
+       "note": "G4",
+       "t0": 0.186,
+       "t1": 0.302
+      },
+      {
+       "midi": 55,
+       "note": "G3",
+       "t0": 0.325,
+       "t1": 0.464
+      },
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.488,
+       "t1": 0.627
+      }
+     ],
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "exactOrdered": true,
+     "canary55": 1
+    },
+    "lift02": {
+     "liftedFrames": 0,
+     "notes": [
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.023,
+       "t1": 0.163
+      },
+      {
+       "midi": 67,
+       "note": "G4",
+       "t0": 0.186,
+       "t1": 0.302
+      },
+      {
+       "midi": 55,
+       "note": "G3",
+       "t0": 0.325,
+       "t1": 0.464
+      },
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.488,
+       "t1": 0.627
+      }
+     ],
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "exactOrdered": true,
+     "canary55": 1
+    },
+    "support-frame": {
+     "liftedFrames": 0,
+     "notes": [
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.023,
+       "t1": 0.163
+      },
+      {
+       "midi": 67,
+       "note": "G4",
+       "t0": 0.186,
+       "t1": 0.302
+      },
+      {
+       "midi": 55,
+       "note": "G3",
+       "t0": 0.325,
+       "t1": 0.464
+      },
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.488,
+       "t1": 0.627
+      }
+     ],
+     "midis": [
+      79,
+      67,
+      55,
+      79
+     ],
+     "exactOrdered": true,
+     "canary55": 1
+    }
+   }
+  }
+ },
+ "verdict": {
+  "E_canaryG3": {
+   "baseline": 0,
+   "lift01": 1,
+   "lift02": 1,
+   "support-frame": 1
+  },
+  "F_has55": {
+   "baseline": true,
+   "lift01": true,
+   "lift02": true,
+   "support-frame": true
+  },
+  "D_exact": {
+   "baseline": true,
+   "lift01": true,
+   "lift02": true,
+   "support-frame": true
+  }
+ }
+}

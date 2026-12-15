@@ -1,0 +1,154 @@
+# EVIDENCE · карта «утверждение → артефакт/SHA → статус»
+
+> as_of 2026-12-15 EOD (~23:45 MSK) · CEO-MIRROR. Статусы: **verified** (SHA/факт сверен лично CEO-MIRROR командой),
+> **reported** (есть в документе, лично не перепроверено), **NOT-VERIFIED**, **NOT-VERIFIABLE**, **открыто**.
+
+## Живой TREE-ID на 23:30 MSK (verified командами)
+
+| Факт | Значение | Статус |
+|---|---|---|
+| ветка / HEAD / DIRTY | `pitch-solutions-2026-12-10` · `e0476d6` · **DIRTY 459** | **verified** |
+| `main` = `origin/main` | `2206273caf3aea8e10beb864e008b6c29aecf48f` (merge PR #105, 15:08 MSK) | **verified** |
+| расхождение с origin/main | `origin/main...HEAD` = `62 51` (ветка впереди 51, отстаёт на 62) | **verified** |
+| dev `:3000/beLive/` | HTTP 200 | **verified** |
+| прод `https://app.mybelive.com/` | HTTP 200 (после редиректов) | **verified** |
+| worktrees / лок. ветки / origin heads / теги | 48 / 36 / 32 / 26 | **verified** (git) |
+| `git fsck --no-dangling` | exit 0 | **verified** |
+| бэкап `/home/nikit/belive-backups/2026-12-15/` | существует (~996 МБ на диске); `bundle.bundle` 122 МБ OK | **verified**; но `sha256sum -c SHA256SUMS` → **112 OK, 3 FAILED** (см. наблюдение ниже) |
+
+## 2026-12-15 EOD · новые артефакты (verified SHA)
+
+| Что | Файл | SHA-256 (verified) |
+|---|---|---|
+| EOD-сводка 007 | `team-m/reports/007-EOD-STATUS-FOR-CEO-MIRROR-2026-12-15.md` | `fb5f17e4a4228178814fba4ae400ec03aed525d2ee323bb43da7e7ace5841d1c` |
+| Chain A/B канонический регистр | `team-m/reports/CHAIN-AB-CANONICAL-REGISTER-2026-12-15.md` | `d2017de3f34269304526c2f355c33ea4555daf5347b5c4b039e7c24d94a602ec` |
+| 007→702_1 техответы Chain A/B | `team-m/reports/007-702_1-CHAIN-AB-TECHNICAL-ANSWERS-2026-12-15.md` | `52bef3ee7b8cd4d71208c2172148c77036328721ae28e2fba78772cca80f4d78` |
+| mic-latency FINAL (PIN #1 closed) | `team-m/reports/mic-latency/MIC-LATENCY-FINAL-REPORT-2026-12-15.md` | `9980cf9e224783d4c0fc1bda961a97aa975a320b6518d53e796c9d64c28baeb5` |
+| mic Phase 2 research (read-only) | `team-m/reports/mic-latency/MIC-LATENCY-PHASE2-RESEARCH-2026-12-15.md` | `24018f1d8124f98861f36c5e0a97ae8d8083f1e03fd2d0857cf22b7976ab2150` |
+| 006 оранжевая: диагноз+verify | `team-m/reports/006-ORANGE-LINE-DIAGNOSIS-AND-VERIFY-2026-12-15.md` | `54b9cb9d66b8933a009a6ddddddb78adfba9fcd4785fbfd48ecaa95a989f9330` |
+| OWNER GO mic-latency | `team-m/reports/OWNER-GO-MIC-LATENCY-2026-12-15.md` | `edfa1512d9df804057dcc40d9113de1695d1f59e52c3060b38d9256933fb9675` |
+| quality-gate F1 draft v0.1 | `team-m/reports/quality-gate/702_1-QUALITY-GATE-F1-DRAFT-2026-12-15.md` | `4031f3e74ce1da264430d59c99a247751076584b17b751985a995b49e5d6f4f9` |
+| passive runtime protocol | `team-m/reports/quality-gate/702_1-RUNTIME-PASSIVE-PROTOCOL-2026-12-15.md` | `98d0967cad50dec7dbfae337e309c118aeb62b1f3b12a4e030c1bf08e8eb04ce` |
+| 702_1 review Optimus O-01..O-03 | `team-m/reports/quality-gate/702_1-REVIEW-OPTIMUS-O01-O03-SWODNY-2026-12-15.md` | `c6b49d3a2f4554d42546608087ed1e306ea68c1712e5b814c6679ed483f5df47` |
+| Optimus O-01 / O-02 / O-03 | `team-m/reports/optimus/OPTIMUS-0{1,2,3}-*` | `5374e300…` / `0198c538…` / `9bc1f109…` |
+| 007Git: OWNER GO cleanup | `team-m/reports/007git/OWNER-GO-CLEANUP-2026-12-15.md` | `09373d1ac59fbfc8…` |
+| 007Git: FINAL REPORT | `team-m/reports/007git/CLEANUP-FINAL-REPORT-2026-12-15.md` | `061876b993d13a05…` |
+| 007Git: PUSH-GATE-PLAYBOOK | `team-m/reports/007git/PUSH-GATE-PLAYBOOK-2026-12-15.md` | `9f8708a9320ab954…` |
+| 007Git: REPO-STATE-AUDIT | `team-m/reports/007git/REPO-STATE-AUDIT-2026-12-15.md` | `a59071ae09266124…` |
+| Voice-фикс: `PitchCanvas.tsx` | `src/components/pitchviz/PitchCanvas.tsx` | `d436405f1eca4960b1eb151769494e49530c61fb257011ae306beb20d83a7a33` |
+| Voice-фикс: `PitchVizBridge.tsx` | `src/sandbox702/PitchVizBridge.tsx` | `c892a372f1422430a6f16f2cec8a274c8e7918815585f857ef5fe8daf3e8d443` |
+| Voice-фикс: `PitchEngineV2Adapter.ts` | `src/sandbox702/pitch/PitchEngineV2Adapter.ts` | `c997d79d03d229d3481bc80471a151ff0890493776f358088aa88018ac9023e7` — **был `7957719a…` в golden META** ⚠️ |
+| Voice-тест 1 / тест 2 (untracked) | `src/components/pitchviz/__tests__/canvas-split-temporal-safety.test.tsx` / `src/sandbox702/__tests__/pitch-viz-bridge-wiring.test.tsx` | `19043292…` / `d17df106…` |
+| MICRO-PACK оранжевой (6 шт.) | `MICRO-PACK-ORANGE-LINE*`, `-CLOCK`, `-BRIDGE-SEEK-REAL`, `-BRIDGE-TRANSPORT-STATE`, `-MONOTONIC-GUARD` | `1ac9e840…`, `d5c0739a…`, `1402f6b6…`, `fbad4cb8…`, `0d110db9…`, `-TIMESTAMPS eced7bab…` |
+
+## Phase 3a · golden #1 (producer 007) — не тронут
+
+| Утверждение | Артефакт/путь | SHA-256 | Статус |
+|---|---|---|---|
+| envelope golden | `phase3a-golden-2026-12-15/golden-04-offline-v2.json` | `0417a74fb6922811c21e9db432eaca5bfd8f141fae3df6452c26a67b040244fd` | **verified** (EOD recheck) |
+| layer-R / C / L | `layer-R.ndjson` / `layer-C.ndjson` / `layer-L.ndjson` | `74dbf938…` / `7558eb6f…` / `dd5e37e9…` | **verified** |
+| stats.det | `layer-L-stats.det.json` | `9a575965…` | **verified** |
+| PCM excerpt | `golden-04-offline-pcm.f32` | `65f4683c…` | **verified** |
+| SHA256SUMS 9/9 | `sha256sum -c` (EOD) | OK | **verified** |
+| golden ZIP | `phase3a-golden-2026-12-15.zip` | `4bf4117b…` | **verified** (11:2x) |
+| VALIDATION-REPORT envelope | `VALIDATION-REPORT.md:10` говорит `5d6ae68e…` | ≠ `0417a74f…` | **несостыковка (устарел)** |
+| Full PCM sha (полный буфер) | golden notes | `b95a18c0…` (len 19 030 150) | **reported** |
+
+## Phase 3a · producer capture #2 (§4 D)
+
+| Утверждение | Артефакт | SHA | Статус |
+|---|---|---|---|
+| 17/17 SHA OK | `phase3a-golden2-2026-12-15/SHA256SUMS.txt` | `ce464745…`; 17/17 OK | **verified** |
+| слои = golden #1 байт-в-байт | layer-*.ndjson / stats | SAME | **verified** |
+| capture report / result | `CAPTURE-2-REPORT.md` / `capture2-result.json` | `9f87496e…` / `e4d09f5d…` | **verified** |
+| `pcm.sha256` не перехеширован | оговорка SWODNY §5 | — | **открыто (граница)** |
+
+## Phase 3a · runner (006)
+
+| Утверждение | Артефакт | SHA | Статус |
+|---|---|---|---|
+| Node-runner R FAIL строго ε=0: 5×midiF 1 ULP | `RUNNER-REPORT-2026-12-15.md` §P1 | файл `c8940351…` | **verified** (файл), **reported** (результат) |
+| Chrome-runner exact PASS ε=0 | `chrome-runner-result.json`; доп. 09:20 | `54560663…` | **verified** (файл); результат **reported** |
+| H6 killed, 12 diffs, baseline 0 | `h6-result.json` | `d4695574…` | **verified** (файл) |
+| commitment = sha пула; позиция 6 = H6 | `HELDOUT-COMMITMENT.txt` `4877b125…`; `heldout-pool-REVEALED.json` | `ef56c77e…` | **verified** |
+| M1–M4 killed; M4 = 5 FAIL + 1 SAME | `RUNNER-REPORT.md` §P3 | — | **reported** |
+| RUNNER-REPORT SHA в документах | 4 разных значения (DEEP-SCAN N-2) | актуальный `c8940351…` | **несостыковка** |
+| stats.det полного стема из excerpt | RUNNER-REPORT:48 | — | **NOT-VERIFIABLE** |
+| reactCommit / displayDelivery | B3 = preCallSourceObserved | — | **NOT-VERIFIED** |
+| P4 | — | — | **открыто** |
+
+## Контракт Phase 3a
+
+| Утверждение | Артефакт | SHA | Статус |
+|---|---|---|---|
+| rev 3.3 | `…/CHAIN-001-002-001-009-2026-12-14/PHASE-3A-CONTRACT-v2.md` (до errata) | `bdd4407f…` | **reported** (historical) |
+| rev 3.4 (S1 errata) | тот же файл сейчас + копия в Downloads | `d4876082…` (EOD recheck) | **verified** |
+| rev 3.4 ACCEPT CEO | — | — | **открыто** |
+| Golden META modules 11/11 vs текущие | `META.md` | `PitchEngineV2Adapter.ts` изменился `7957719a…`→`c997d79d…` (Voice-фикс 18:41) | ⚠️ **изменение модуля Phase 3a; нужно «принято» OWNER** (golden #1 не тронут) |
+
+## Цепочки Chain A/B — Qwen4max (фаза A) + Astra 6.3 (фаза B) · «что дало»
+
+| Что | Состав / факт | Артефакт | Статус |
+|---|---|---|---|
+| **Фаза A · Qwen4max** (001/002 = `opencode-go/qwen4-max`) | Stage 0 (+A2 adversarial), Run A static supplement, Run B browser-QA protocol | `stage-0-2026-12-14/`, `run-a-static-supplement-2026-12-14/`, `run-a-wave1-expansion-2026-12-14/`, `run-b-browser-qa-2026-12-14/` | **reported** (выполнены 14.12) |
+| **Фаза B · Astra 6.3** (009 = `openai/gpt-6.3-astra`) | dossier 009; **один вызов** 14.12: `$0.8231532`, session `ses_d8c13685fffeaars5Ed2JxQ9uZ`, ответ `ASTRA-009-RESPONSE-RAW-2026-12-14.md` `7291cf7a…`; RESERVE `$1.96` не тронут | `astra-dossier-2026-12-14/` | **verified** (usage JSON, SHA `7291cf7a…`); вердикт 009 — **reported** |
+| Вердикт 702_1 | **«Пригодились — ЧАСТИЧНО»** | `CHAIN-AB-CANONICAL-REGISTER-2026-12-15.md` (`d2017de3…`) | **verified** (SHA) |
+| 3 находки впервые | **R2-03/RC-02** (unvoiced без timestamp у V2 → два клока → инверсия `tContent` → `isMonotonic` ложно → публикация отклоняется навсегда → голос замирает до 600 с) — **сегодня подтверждена живым прогоном Voice и исправлена** (adapter timestamps + bridge monotonic guard); **N-01** (YIN медиана: timestamp текущего блока, высота прошлого наблюдения ≈85–93 мс); **N-02/N-03** (медианный буфер YIN переживает тишину; PCM-процессор не сбрасывает `_filled/_blockStartFrame`) | `CHAIN-AB-CANONICAL-REGISTER` §A; `007-702_1-CHAIN-AB-TECHNICAL-ANSWERS` (`52bef3ee…`) | **reported**; R2-03 fix — подтверждён 006-диагнозом (`54b9cb9d…`) и SHA адаптера |
+| Чего НЕ дала | ни одной правки/исправления в коде самой цепочкой; ни одного измеренного факта о качестве PitchLine; большинство находок не дошло до runtime; часть переоткрыта позже под новыми именами; INV-05 отменён решением OWNER (shared по умолчанию); Astra — document-level (не code-verification); повторов не было | `CHAIN-AB-CANONICAL-REGISTER` §0; EOD §3 | **reported** |
+| N-01/N-02/N-03 → | ушли в заготовку quality-gate F1 (600-й gate), не в код | `007-702_1-CHAIN-AB-TECHNICAL-ANSWERS` §1 | **reported** |
+
+## Прочие нити (reported, не перепроверены лично)
+
+| Утверждение | Артефакт | Статус |
+|---|---|---|
+| OWNER GO Phase 3a `86e3072e…` | `PHASE3A-OWNER-GO-2026-12-15.md` | **verified** |
+| CEO verdict v3.1.1 ACCEPT documentary; verdict #1/#2 | `007-CEO-VERDICT-v3.1.1-2026-12-15.md`; `PHASE3A-CEO-VERDICT-2026-12-15.md` | **reported** |
+| R2 пакет `463fbb21…`, аудит 51/51+24/24, output `cc9bccaa…` | `007-006-R2-INDEPENDENT-AUDIT-2026-12-14.md` | **reported** |
+| baseline tip `0a5570a7`; CEO View ACCEPT; composition REJECT | `007-TO-CEO-CEO-VIEW-BASELINE-FULL-REPORT-2026-12-14.md` | **reported** |
+| Controlled Run 01 `744f3ad4…` PASS4/PARTIAL3/FAIL0/NOT-REACHABLE2 | `controlled-run-2026-12-14/` | **reported** |
+| Run-B: PASS 3 · FAIL 0 · NOT-REACHABLE 9 | `run-b-browser-qa-2026-12-14/` | **reported** |
+| Y-геометрия REV02 `344ab5e7…` | `007-Y-GEOMETRY-INDEPENDENT-CHECK-REV02-2026-12-15.md` | **reported** |
+| 702_1 chain A/B retro prompt/ответ | `702_1-CHAIN-AB-RETRO-PROMPT-2026-12-15.md` (`4add255c…`); `Downloads/702_1-CHAIN-AB-RESULTS-REGISTER-2026-12-15.md` (`d2017de3…`) | **verified** SHA |
+| Voice заработала в компакте (OWNER 20:14–20:16) | EOD 007 §2 (живой прогон OWNER, цитата в EOD) | **reported** (прямой чат не в репо) |
+| mic-latency закрыт (OWNER 14:42 «работает! закрывайте!») | `MIC-LATENCY-FINAL-REPORT` | **reported** (EOD/отчёт) |
+| 6 живых октавных ошибок OWNER (5↑/1↓) | `702_1-OWNER-EAR-EVIDENCE-2026-12-15.md` (12:31), bridge 12:32 | **reported** |
+| 007Git работы (бэкап, worktrees, ветки, fsck, прод) | `007git/*` | **verified** выборочно (git-числа, fsck, прод, бэкап-каталог); детали — **reported** |
+
+## Наблюдение (EOD, без правок) — бэкап 007Git: `sha256sum -c` даёт 3 FAILED
+
+- `/home/nikit/belive-backups/2026-12-15/SHA256SUMS` (mtime 15:52) → `sha256sum -c`: **112 OK, 3 FAILED**:
+  `worktree-dirty.txt`, `worktree-patches/home__nikit__projects__beLive.patch`, `worktree-untracked/home__nikit__projects__beLive.untracked.tgz`.
+  Эти 3 файла имеют mtime **22:26–22:27** (позже SHA256SUMS 15:52) — вероятно, обновлены позднее (канон-дерево),
+  без пересборки SHA256SUMS. Ядро бэкапа (`bundle.bundle`, `canon-dirty.patch`) — OK. **Не правлю; пометить 007.**
+
+## 2026-12-16 · верификация CEO-MIRROR (00:06–00:10 MSK)
+
+| Утверждение | Артефакт/команда | Значение | Статус |
+|---|---|---|---|
+| Код после 23:45 не менялся | `git status --porcelain \| wc -l`, `git rev-parse --short HEAD` | branch `pitch-solutions-2026-12-10` · HEAD `e0476d6` · **DIRTY 459** | **verified** |
+| 007-бриф next steps | `team-m/reports/007-TO-CEO-NEXT-STEPS-BRIEF-2026-12-16.md` | `c46f1343c5aa620dbfeffb9d115c659f77975a40ca25fff23e676cd13678f7c9` | **verified** |
+| CEO verdict 16.12 (ACCEPT Phase 3a P0–P3; rev 3.4 S1 ACCEPT; QG draft design input; 6 TASK) | текст CEO via OWNER (чат) + 007-бриф §1; отдельного файла-вердикта в reports на 00:15 не найдено | — | **reported** (не файл в repo) |
+| OWNER CONFIRMED adapter post-3a | 007-бриф §1 | `c997d79d…` (было `7957719a…`) | **reported** (цитата OWNER в брифе) |
+| GitHub blob ≠ sha256 рабочего дерева | `git rev-parse HEAD:src/components/pitchviz/PitchCanvas.tsx` | **`7f465e25398aba334092427b6b925e34169004eb`** = ровно тот blob, что видел CEO; sha256 рабочего дерева `d436405f…` | **verified** (объяснение расхождения) |
+| Адаптер сейчас | `sha256sum src/sandbox702/pitch/PitchEngineV2Adapter.ts` | `c997d79d…` | **verified** |
+| src-snapshot для CEO | `team-m/ceo/PACK-SRC-SNAPSHOT-2026-12-16/SRC-SNAPSHOT/` → `CEO-MIRROR-TO-CEO-SRC-SNAPSHOT-2026-12-16.zip` | zip 4 043 281 B SHA `a840714dab6cb7d7692e35203960cb05ea9ed2d1cd2ad8b332fcff2d7af6b146`; 937 записей (934 src-файла + README + TREE-ID + SOURCE-SHA256SUMS); LATEST `c63e8344…`; скопировано в Downloads 00:08 | **verified** |
+| Ключевые SHA (16.12 00:07) | `sha256sum` | PitchCanvas `d436405f…` · PitchVizBridge `c892a372…` · PitchFullscreen `e9bf3e15…` · RehearsalRail `7ffb5669…` · useLivePitchFeed `c8777aec…` | **verified** |
+| EOD-пакет без исходников | CEO прав: EOD zip = отчёты/contract/golden/manifest, 42 файла, src нет | — | **verified** |
+| Новое в мосту/Downloads после 23:45 | `find -newermt` | только `007-TO-CEO-NEXT-STEPS-BRIEF-2026-12-16.md` (repo 00:03; Downloads 00:02) | **verified** |
+| Цепочка 6 TASK — запуск | `team-m/reports/chain/2026-12-16/` | `CHAIN-BRIEF-NEXT-STEPS.md` `9dc8f2c3…`; `run-chain.sh`; STAGE1-001.md `15e853d1…` (00:16, 29 524 B); STAGE2-002.md `27ee860f…` (00:26, 32 848 B); STAGE3 raw идёт (00:28) | **verified** (наличие/файлы/SHA); содержание — в работе |
+| CEO 16.12: проверка пакета | OWNER chat (CEO ответ) | ZIP `c105651c…` OK; stateSha `f2c416fb…` OK; 989 файлов / 988 записей MANIFEST / 988/988 OK; src 934; overlap 269/269; кодовые SHA совпали (PitchCanvas `d436405f…` и др.) | **reported** (подтверждено CEO; наши значения те же) |
+| CEO 16.12: замечание о расхождении | OWNER chat | `02-CEO-VIEW.md` в пакете говорил «6 TASK ждут OWNER GO», а актуально — запущены 00:09; в zip нет STAGE1..4 (снимок 00:15) | **подтверждено CEO; исправлено 00:30** (новый stateSha; `CEO-DELTA-2026-12-16-0030.md`) |
+
+| CEO REPLY 01 зарегистрирован | `team-m/reports/ceo-outputs/2026-12-16_CEO-REPLY-01.md` → `team-m/ceo/CEO-OUTPUTS/2026-12-16_CEO-REPLY-01.md` | `8bfd88c3a2d406f758880013c96b7e0672258d51fe19f8fd712ed53f412af3d` (137 строк, 10 359 B; `cmp` identical) | **verified** |
+| Цепочка: STAGE3 / STAGE4 | `team-m/reports/chain/2026-12-16/` | `STAGE3-001-RECONCILE.md` `99eaa4f28b130335c5657dad428feadf8a56db901f3491d72d5c90d76b6e1f3a` (00:30) · `STAGE4-009.md` `2fa3973d13ecbc9b91719c8f0e3ad01009eb0e19cfdbffb6a332e55dfcdc969c` (00:33) | **verified** (файлы/SHA); вердикты 009 — **reported** |
+| Итог 009 (цепочка) | `STAGE4-009.md` (последняя строка) | TASK-01 PASS · TASK-02 PASS(усл.) · TASK-03 PARTIAL · TASK-04 PARTIAL · TASK-05 PASS(усл.) · TASK-06 PASS(усл.) | **reported** (не вердикт CEO/OWNER) |
+| 2-й дрейф модуля Phase 3a: PitchVizBridge | `golden META.md:16` `5d242130…` vs текущий `c892a372…` | расхождение подтверждено (наряду с adapter, OWNER CONFIRMED) | **verified факт; OWNER CONFIRMED 16.12** (`007-OWNER-DECISIONS` §1, `POST-3A-DRIFT-REGISTRY` `3458f754…`) |
+| SHA-база golden: served vs tree | `META.md:6` (served) vs `META.md:9,18` (tree) | 007: эталон = **source tree** (served = Vite-трансформ артефакт); решение 007 по делегированию OWNER | **reported** (`OWNER-DECISIONS` §4-5; `POST-3A-DRIFT-REGISTRY` §1) |
+| CHAIN-FINAL-SUMMARY (007) | `team-m/reports/chain/2026-12-16/CHAIN-FINAL-SUMMARY-2026-12-16.md` | `d73c1c8db21c2f6f62cdfd5daec40471e68a9c75b83d5acbaa38e6dc1da12ec7` (00:35) — сводка вердиктов 009; 007: served SHA = Vite-трансформ (не source), эталон — source-tree SHA; нужен OWNER CONFIRMED по дрейфу PitchVizBridge | **verified** (файл/SHA); содержание — **reported** |
+| OWNER DECISIONS 16.12 (файл) | `team-m/reports/007-OWNER-DECISIONS-2026-12-16.md` | `f8e857d7404004772713eba793ad5037951f4eba827beb7525773b7e23d73902` | **verified** |
+| POST-3A DRIFT REGISTRY | `team-m/reports/POST-3A-DRIFT-REGISTRY-2026-12-16.md` | `3458f754a09dbe9d45d938fb76223b19a41c36d6c3b5f24cba0b5064a60361b8` (2 записи: adapter, bridge; эталон source tree) | **verified** |
+| OWNER: FROZEN снят (легаси) | `007-OWNER-DECISIONS` §3 | «Frozen официально больше нет! это рудимент от Легаси» | **reported** (файл verified) |
+| Замер 006 Voice (PROBE-006) | `team-m/reports/chain/2026-12-16/PROBE-006-VOICE-2026-12-16.md` (`1533e7ff…`, 01:05) + `.json` (`9f4e03d9…`, 01:05) | выполнен 006 (OWNER GO): whole@0 now=0.81 → fromNow режет 1301/1313 → orangePx 0; whole@56.46: 187 сегментов (56 len1+41 len2), drawn 583/1313 (44.4%), notesDrawn 196, styleChanges 12 | **verified** (файлы/SHA); выводы — **reported** |
+| BRANCHES-FOR-CEO-INVENTORY (007Git) | `team-m/reports/007git/BRANCHES-FOR-CEO-INVENTORY-2026-12-16.md` | `735834d7e9daca717666773329faa05f0953d277a7c3595a59d9f4b8cd3bdc36` (01:03) — инвентарь CEO-веток + предложение `ceo-view`; ждёт OWNER | **verified** (файл/SHA); предложение — **reported** |
+
+

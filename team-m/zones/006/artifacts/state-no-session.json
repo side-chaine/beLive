@@ -1,0 +1,10 @@
+{
+  "name": "no-session",
+  "status": "captured",
+  "data": {
+    "body": "Pulse Harness — панель управления агентами\nКонтакты и активные задачи\nЧат агента\nШаги и состояние\nPulse\nHarness\nopencode\nконтакт: MO-dock\nмо\nAtria-Dawn-Preview\nCEO\nДорожная карта\nФ0 · Фиксация месяца\n4/8\n164 dirty — срез дерева\nB08 D1 — paste → Sync\nB08 D2 — абзацы → блоки\nB08 D3 — авто-блоки\nB08 D4 — catalog-close + V3 URL retry\nКоммита нет\nЖивой баг upload×stem\nЖивой смоук B08\nФ0.5 · Тест D4\n0/1\nD4-тест до коммита\nФ1 · CF-батч\n0/2\nРотация BOT_TOKEN\nCF-junction 3 violations\nФ2 · Пилот MO-track-loader\n0/1\nПилот после Ф0\nФ3 · upload × stem\n0/1\nЖивой баг {label} vs {position}\nФ4 · Гигиена реестра\n0/1\ncheck-secrets в verify:ci\n29%\nКОНТАКТЫ\n17\n‹\nШТАБ\n2\nEO\nCEO\nCEO\nCEO · Стратег\nсессия\nck\n003_Dock\ncoordinator\n003_Dock · хранитель порядка\nработает\nАКТИВНЫЕ · B08 · БОЕВАЯ ФИКСАЦИЯ (Ф0)\nБРИФИНГ\nf0-b08-battle · брифинг отправлен\nSY\nMO-sync-word\nсессия\nUP\nMO-upload\nсессия\nST\nMO-stem\nсессия\nАКТИВНЫЕ · B08 · МАРКЕРЫ: СТАТУС P0\nБРИФИНГ\nb08-markers-status · брифинг отправлен\nSY\nSync\nсессия\nАКТИВНЫЕ · MO-RELEASE · ПЕРВЫЙ АУДИТ КОНТУРА\nБРИФИНГ\nrelease-audit-01 · брифинг отправлен\nRE\nMO-release\nсессия\nMO · LIVE\n5\nDO\nMO-dock\nlive\n—\nLO\nMO-loop\nlive\n—\nMO\nMO-mode-switch\nlive\n—\nST\nMO-stem\nlive\n—\nPR\nMO-practice\nlive\n—\nнет сессии\nMO · FORMED\n11\nEN\nMO-engine-v3\nformed\n—\nUP\nMO-upload\nformed\n—\nTR\nMO-transport\nformed\n—\nнет сессии\nSY\nMO-sync-word\nformed\n—\nLY\nMO-lyrics\nformed\n—\nнет сессии\nWE\nMO-welcome\nformed\n—\nнет сессии\nUS\nMO-user-room\nformed\n—\nSE\nMO-session-SP\nformed\n—\nUS\nMO-usage\nformed\n—\nнет сессии\nTR",
+    "active": "MO-dock",
+    "link": "ДОК · idle",
+    "rows": 24
+  }
+}

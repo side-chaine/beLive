@@ -6,11 +6,15 @@ import { RoundelFace } from '../RoundelFace';
 /**
  * Animated startup splash.
  *
- * Plays `src/assets/welcome-splash.mp4` (the "Welcome to beLIVE / Art Platform"
- * intro with the neon red/blue wings) full-screen while the app boots. Rendered
- * as a STABLE overlay by `App.tsx`: the app is mounted *underneath* it, so when
- * the splash fades there is no hard cut — the already-present UI is simply
- * revealed with a soft crossfade.
+ * Plays `src/assets/welcome-splash.mp4` (the "Welcome to beLIVE / Art
+ * Platform" neon wings intro) full-screen while the app boots. C61-V2
+ * (erratum 17.10): the splash ANIMATION is not the target — the baked-in
+ * caption STAYS in the frames and in the poster, byte-identical to
+ * origin/main; only the start screen *underneath* loses the legacy
+ * Welcome text (its centre is taken by StartCarousel). Rendered as a
+ * STABLE overlay by `App.tsx`: the app is mounted *underneath* it, so
+ * when the splash fades there is no hard cut — the already-present UI
+ * is simply revealed with a soft crossfade.
  *
  * Design goals (iteration 6 — the wings BECOME the two tools):
  *  - The reveal is STAGED, not simultaneous:

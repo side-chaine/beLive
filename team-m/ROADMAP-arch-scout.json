@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "updated": "2026-09-17",
+  "owner": "arch-scout",
+  "source": "repo: /home/nikit/projects/beLive; только read-only вердикты (файл не меняет src/docs)",
+  "bricks": [
+    {
+      "id": "doc-check-transport-v3",
+      "title": "DOC-CHECK: transport-v3.md против engine-v3 кода",
+      "desc": "Док говорит «V2Adapter — мост к frozen V2» / «5 042 строки TransportV3» / «error state». Код: V2Adapter отсутствует (Волна B), TransportV3 = 323 строки, TransportState=idle|ready|playing|paused|ended, error-rate нет. Кандидат: конвой-правка док-фактов + перенос «В1-движок»-записи из хвоста в основной модульный состав.",
+      "owner": "ДОК-ЦЕПЬ (003/007 по конвой-протоколу)",
+      "status": "planned",
+      "due": null,
+      "trigger": "GO Босса на DOC-CHECK"
+    },
+    {
+      "id": "doc-index-reconcile-40",
+      "title": "DOC-CHECK: README-индекс (40 доков) vs ERA-CARCASS (38)",
+      "desc": "CARCASS на HEAD a0028b7 считал 38 доков — в дереве 40 (не учтены slot-matrix.md и track-meta-pipeline.md). README:12-16 не содержит slot-matrix.md; надо переписать индекс v3-набора машино-верифицируемо.",
+      "owner": "ДОК-ЦЕПЬ (003/007)",
+      "status": "planned",
+      "due": null,
+      "trigger": "GO Босса на DOC-CHECK"
+    },
+    {
+      "id": "doc-v2-era-verdict",
+      "title": "Док-решение: родословная vs снос для V2-эры (100 эра-якорей)",
+      "desc": "CARCASS §E маршрут: класс-1 топ-2 (interaction-schema 64 якоря, architecture-map 36 якорей) = 100 якорей чистого долга. Решение политики за Боссом; вариант каркаса — баннер-родословная по шаблону Ш2 + Related строки.",
+      "owner": "Никита (политика), далее ДОК-ЦЕПЬ",
+      "status": "waiting-owner",
+      "due": null,
+      "trigger": "REGISTRY-REVISION-2026-09-17"
+    },
+    {
+      "id": "doc-stale-frozen-tails",
+      "title": "Гигиена: central-bridge.md:58 и init-registry.md:72 хвосты «src/bridges ❄️ FROZEN»",
+      "desc": "Оба дока несут мёртвую таблицу «bridges = FROZEN», при этом src/bridges снесён (Волна C 01.09-10.09, eventbus-v2.md:86). 2 точечные конвой-пометки, шаблон каркаса §B.",
+      "owner": "ДОК-ЦЕПЬ (003/007)",
+      "status": "planned",
+      "due": null,
+      "trigger": "GO Босса на DOC-CHECK"
+    },
+    {
+      "id": "mo-usage-core-honest-zero",
+      "title": "MO-usage: зафиксировать honest-scope ядра Usage",
+      "desc": "Скаут: в src реально живут 2 usage-механизма — mvsep.service.ts:103-155 (MVSEP_DAILY_LIMIT + getDailyUsageInfo) и mvsep.store.ts:39-55. HANDOFF-MO-usage.md:5 утверждает «ядро НЕ СУЩЕСТВУЕТ в коде» — несовместимо: поиск по 'usage|subscri' не было проведено. Дописать факт для DRAFT-журнала зоны.",
+      "owner": "MO-usage",
+      "status": "active",
+      "due": null,
+      "trigger": "TRIGGERS/MO-usage.md"
+    },
+    {
+      "id": "scout-catalog-tg-2026-09-17",
+      "title": "SCOUT: где живёт каталог треков и откуда грузятся байты",
+      "desc": "Факты: байты лежат в Telegram (belive-feed-bot/src/index.ts:83-87 /download/<fileId> → TG getFile → стрим TG-файла). Метаданные каталога — 3 источника, склеенных в рантайме (index.ts:45-77): KV track_data:t:* + KV track_data:catalog + хардкод-массив TRACKS (data/tracks.ts:14 — это и есть подборка Linkin Park, но как статик в коде воркера). R2 в репо НЕТ ни в одном wrangler.toml; belive-feed-bot/wrangler.toml:22 прямо пишет «D1 и R2 — убраны для MVP». ВЫВОД: каталога вне TG не существует; точка врезки для агента-Каталога = belive-feed-bot (уже CF Worker, уже CORS, уже /tracks+ /download), а не клиент.",
+      "owner": "arch-scout",
+      "status": "done",
+      "due": null,
+      "trigger": "DISPATCH 2026-09-17 «Агент-Каталог» разведка"
+    },
+    {
+      "id": "catalog-store-choice",
+      "title": "Решение Центра: где хранить каталог — R2 (байты+D1 метаданные) или D1-only",
+      "desc": "Вводные разведки: (1) D1 уже есть в gateway (FEED_DB=belive-feed, a826002d), R2-бакета нет нигде — нулевые Moving Parts под R2; (2) EPHEMERAL_KV ОДНИ И ТОТ ЖЕ id в belive-feed-bot:20 и gateway:25 — трековые метаданные уже делят namespace с gateway, изоляции нет; (3) KV list() с префиксом на каждый /tracks (index.ts:46) — каталог не индексируется и не фильтруется, тянет всё; (4) хардкод TRACKS + normSlug/titleCore merge (index.ts:53-73) — 40 строк рантайм-слияния, которые исчезнут при нормальном сторе. Вопросы Боссу: R2 поднимать или стартовать с D1+KV; файл-в-TG оставлять как есть.",
+      "owner": "Центр (007) / Босс",
+      "status": "waiting-owner",
+      "due": null,
+      "trigger": "GO Босса на «Агент-Каталог»"
+    },
+    {
+      "id": "feed-bot-r2-vestige",
+      "title": "Мёртвая R2-ветка в feed-bot (commands.ts:362) + Env без R2-биндинга",
+      "desc": "commands.ts:362-364 ветвится на track.r2Key и печатает ctx.env.R2_PUBLIC_URL || 'https://belive-feed-media.r2.dev' — но (а) r2Key объявлен в data/tracks.ts:11 и НИ РАЗУ не присвоен в массиве, (б) Env (index.ts:13-21) не объявляет ни R2_PUBLIC_URL, ни R2-биндинга, (в) [[r2_buckets]] нет ни в одном из 4 wrangler.toml. Ветка всегда даёт «📦 (скоро будет загружено)» — визуально обещает R2, которого нет. Гибридно с решением catalog-store-choice: если R2 поднимаем — ветка оживает, если нет — удалить.",
+      "owner": "Центр (007)",
+      "status": "planned",
+      "due": null,
+      "trigger": "каталог-store-choice"
+    },
+    {
+      "id": "mo-blind-zone-docs",
+      "title": "Слепая зона DOC-АРХИТЕКТУРЫ для 7 MO-семей",
+      "desc": "welcome / user-room / session-SP / usage / lyrics / mode-switch / v3-interceptor не имеют профильной страницы в docs/architecture/. MAP-волна-4: кандидаты-паспорта по шаблону character-layer.md.",
+      "owner": "ДОК-ЦЕПЬ + MO-зоны",
+      "status": "planned",
+      "due": null,
+      "trigger": "MAP-волна-4"
+    }
+  ]
+}

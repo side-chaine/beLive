@@ -1,0 +1,342 @@
+{
+ "probe": "006 · Voice whole/fullscreen · minimal measurement (read-only DEV probes, OWNER GO 2026-12-16)",
+ "capturedAt": "2026-12-15T22:00:29.219Z (UTC) / 2026-12-16 ~01:00 MSK",
+ "environment": {
+  "url": "http://localhost:3000/beLive/?s702=1",
+  "head": "e0476d6",
+  "dirty": 459,
+  "probeGlobals": "__pviz.selfTest(), __pviz.geometry(), __pvizDraw, __pvizStore, __pvizFeed, __pvizBridgeRaw, __pvizSolo, __probeMeasure(), __probePixels(), __probeStats(), __probeSetNow(t)",
+  "buffer": "probe-reconstructed live buffer (__probeData: voice 1313, ref 834; matches OWNER 20:14 snapshot 1313/583 voiced, 0.37..56.25)",
+  "store": {
+   "contract": "v1",
+   "errors": [],
+   "writer": "bridge",
+   "generation": 1,
+   "sr": 1000,
+   "hopSamples": 1000,
+   "frameSamples": 1000,
+   "stepSec": 1,
+   "confFloor": 0.12,
+   "draw.jumpCents": 300,
+   "voiceN": 1313,
+   "voiceVoiced": 583,
+   "voiceNull": 730,
+   "voiceNullFrac": 0.556,
+   "voiceRangeSec": [
+    0.37,
+    56.25
+   ],
+   "refN": 834,
+   "refVoiced": 773,
+   "refRangeSec": [
+    0.27,
+    56.26
+   ],
+   "cadence_medianDeltaMs": 43,
+   "firstVoicedRefSec": 0.808,
+   "firstVoicedVoiceSec": 0.37
+  },
+  "canvas": {
+   "compact": {
+    "w": 640,
+    "h": 287
+   },
+   "fullscreen": {
+    "w": 1256,
+    "h": 631
+   }
+  },
+  "geoNote": "transport.state=idle; transport.currentTime управляется проб-обёрткой __probeSetNow(t); 'now' в __pvizDraw захвачен в момент наблюдения"
+ },
+ "snapshots": [
+  {
+   "id": "compact@56.46",
+   "surface": "compact",
+   "ct": 56.46,
+   "draw": {
+    "w0": 53.26,
+    "w1": 61.26,
+    "now": 56.46,
+    "tMax": 58.46,
+    "refFrames": 120,
+    "refVoiced": 110,
+    "notesDrawn": 10,
+    "dotsDrawn": 0,
+    "byTrack": [
+     {
+      "t": "ref",
+      "n": 5,
+      "d": 0
+     },
+     {
+      "t": "voice",
+      "n": 5,
+      "d": 0
+     }
+    ],
+    "confFloor": 0.5
+   },
+   "window": {
+    "span": 8,
+    "fpp": 0.0125,
+    "winAll": 71,
+    "vis": 71,
+    "visVoiced": 31,
+    "excludedFuture": 0
+   },
+   "segments": {
+    "count": 8,
+    "dots": 0,
+    "hist": {
+     "1": 3,
+     "2": 0,
+     "3-5": 3,
+     "6-10": 2,
+     "11-30": 0,
+     "31+": 0
+    },
+    "styleRuns": 8,
+    "styleChanges": 2,
+    "solid": 30,
+    "uncertain": 1,
+    "lineRuns": 5,
+    "singleStyleRuns": 5,
+    "drawnFrames": 31
+   },
+   "pixels": {
+    "orangePx": 1424,
+    "orangeRangePx": [
+     0,
+     170
+    ],
+    "orangeFracRange": [
+     0,
+     0.266
+    ],
+    "orangeBins": [
+     451,
+     223,
+     98,
+     154,
+     374,
+     124,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "selfTest": {
+    "pass": 24,
+    "total": 24,
+    "failed": []
+   }
+  },
+  {
+   "id": "whole@56.46",
+   "surface": "fullscreen",
+   "ct": 56.46,
+   "draw": {
+    "w0": -0.3,
+    "w1": 56.56,
+    "now": 56.46,
+    "tMax": 58.46,
+    "refFrames": 834,
+    "refVoiced": 758,
+    "notesDrawn": 196,
+    "dotsDrawn": 27,
+    "byTrack": [
+     {
+      "t": "ref",
+      "n": 98,
+      "d": 4
+     },
+     {
+      "t": "voice",
+      "n": 98,
+      "d": 23
+     }
+    ],
+    "confFloor": 0.5
+   },
+   "window": {
+    "span": 56.86,
+    "fpp": 0.0453,
+    "winAll": 1313,
+    "vis": 1313,
+    "visVoiced": 583,
+    "excludedFuture": 0
+   },
+   "segments": {
+    "count": 187,
+    "dots": 0,
+    "hist": {
+     "1": 56,
+     "2": 41,
+     "3-5": 60,
+     "6-10": 30,
+     "11-30": 0,
+     "31+": 0
+    },
+    "styleRuns": 187,
+    "styleChanges": 12,
+    "solid": 575,
+    "uncertain": 8,
+    "lineRuns": 130,
+    "singleStyleRuns": 69,
+    "drawnFrames": 583,
+    "drawnFramesVsVis": 0.444
+   },
+   "pixels": {
+    "orangePx": 15178,
+    "orangeRangePx": [
+     30,
+     1230
+    ],
+    "orangeFracRange": [
+     0.024,
+     0.979
+    ],
+    "orangeBins": [
+     527,
+     713,
+     770,
+     565,
+     949,
+     937,
+     1043,
+     972,
+     578,
+     1028,
+     731,
+     684,
+     1001,
+     549,
+     627,
+     836,
+     450,
+     704,
+     931,
+     583
+    ],
+    "whitePx": 6132
+   },
+   "selfTest": {
+    "pass": 24,
+    "total": 24,
+    "failed": []
+   }
+  },
+  {
+   "id": "whole@0 (idle/до старта)",
+   "surface": "fullscreen",
+   "ct": 0,
+   "draw": {
+    "w0": -0.3,
+    "w1": 56.56,
+    "now": 0.81,
+    "tMax": 58.26,
+    "refFrames": 834,
+    "refVoiced": 758,
+    "notesDrawn": 98,
+    "dotsDrawn": 5,
+    "byTrack": [
+     {
+      "t": "ref",
+      "n": 98,
+      "d": 4
+     },
+     {
+      "t": "voice",
+      "n": 0,
+      "d": 1
+     }
+    ],
+    "confFloor": 0.5
+   },
+   "window": {
+    "span": 56.86,
+    "fpp": 0.0453,
+    "winAll": 1313,
+    "vis": 12,
+    "visVoiced": 1,
+    "excludedFuture": 1301
+   },
+   "segments": {
+    "count": 1,
+    "dots": 0,
+    "hist": {
+     "1": 1,
+     "2": 0,
+     "3-5": 0,
+     "6-10": 0,
+     "11-30": 0,
+     "31+": 0
+    },
+    "styleRuns": 1,
+    "styleChanges": 0,
+    "solid": 1,
+    "uncertain": 0,
+    "lineRuns": 0,
+    "singleStyleRuns": 1,
+    "drawnFrames": 1
+   },
+   "pixels": {
+    "fullscreen": {
+     "orangePx": 0,
+     "orangeBins": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "selfTest": {
+    "pass": 24,
+    "total": 24,
+    "failed": []
+   }
+  }
+ ],
+ "conclusions": {
+  "H_now_at_zero": "confirmed: при t<=0.001 PitchCanvas:364-366 ставит now=first voiced ref (0.81) -> fromNow <=0.86 отсекает 1301/1313 кадров Voice; fullscreen orangePx=0 (в начале ничего/максимум 1 кадр, не рисуется т.к. run.length>1)",
+  "H_null_segments": "confirmed as main contributor at playing state: 730/1313 (55.6%) null-кадров рвут контур на 187 сегментов; 56 сегментов длины 1 (0.95 px на whole) painter НЕ рисует (run.length>1); 41 сегмент длины 2 (~1.9 px); 69 single-style-runs не рисуются; lineRuns=130; в линии drawnFrames 583 (44.4% vis)",
+  "H_style_changes": "NOT primary: 12 styleChanges на 187 сегментов; uncertain 8 из 583 voiced",
+  "H_fpp": "fpp=0.0453 (stepSec=hopSamples/sr=1 c!) -> envelope fpp>1 НЕ включается; при реальном dt 43ms fpp≈1.05 >1 (ветка min/max колонок включилась бы); step=1с делает gap-порог splitSegments 1.5с вакуумным (реальные разрывы 43ms-кадров) и accept7-no-glue 1.5с вакуумным",
+  "H_notes_layer": "whole: voice notes 98 + dots 23 (confFloor QUANT_PORT=0.5 vs линия 0.12); статически: notes-render.ts:47 clobber globalAlpha=0.8 (внешний 0.16 мёртв) -> кирпичи/ступени в whole; compact 5 нот",
+  "H_selfTest": "24/24 pass во всех состояниях; фрагментация не ловится; accept7-no-glue вакуумен (edges 60/…, st=1с)",
+  "wholePxfacts": "whole@56.46: orangePx=15178, range 30..1230 px (бины все >450, не разрыв присутствия — фрагментация/ступени); compact@56.46: orangePx=1424 range 0..170px (5 нот); whole@0: orangePx=0"
+ },
+ "limits": [
+  "проба на реконструированном буфере (__probeData), не live-mic сессия; transport.state=idle; currentTime управлялся __probeSetNow",
+  "pixels: простой счётчик orange (не заменяет визуальную оценку OWNER)",
+  "никаких правок кода/конфигов/Git не делалось; HEAD e0476d6, DIRTY 459"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+  "v": 2,
+  "idem": "0a3702e3682141246c3f3ad56940825c89b29b1620a4048c9266ceca511c87b5",
+  "kind": "chat",
+  "agent": "CEO",
+  "task": "connect2",
+  "session": "ses_f4c9be6a0ffeqQDVIE9AxbwNeV",
+  "text": "PULSE: связь подтверждена после смены модели. Это пинг через дверь.",
+  "createdAt": "2026-10-19T12:37:29.458Z",
+  "updatedAt": "2026-10-19T15:10:22.291Z",
+  "status": "running",
+  "attempts": 1,
+  "sentAt": "2026-10-19T12:37:29.566Z",
+  "deliveredAt": null,
+  "lastError": null,
+  "sessionAgent": "CEO_1"
+}

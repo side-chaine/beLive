@@ -1,0 +1,9 @@
+{
+  "url": "http://localhost:3000/beLive/",
+  "title": "beLive — вокальная студия в браузере: репетиции, караоке, концерты",
+  "hasSplash": true,
+  "welcome": false,
+  "catalogBtnVisible": false,
+  "catalogNodes": 11,
+  "bodyText": "beLive\nbeLive\nBPM data by GetSongBPM"
+}

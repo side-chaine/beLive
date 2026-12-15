@@ -1,0 +1,17 @@
+{
+  "v": 2,
+  "idem": "fe90aca60be2c3ba4f506afbfe34bbe001be1640cf646ea577b55034e5a1488a",
+  "kind": "chat",
+  "agent": "CEO",
+  "task": "chat",
+  "session": "ses_e9648b7dcffeaDInCI6d9JFPcq",
+  "text": "Назначение A-3 ты уже сделал — MO-session-SP в работе, вкладка открылась. Осталась карта: предыдущий POST /roadmap упал с ECONNRESET (транзиент). Повтори ОДНИМ запросом, без второго fetch в том же блоке:\nPOST http://127.0.0.1:4100/roadmap с фазами Ф1 «Фикс» (кирпичи: вариант А, owner MO-session-SP, status planned; shots оба jpg), Ф2 «Регресс» (owner 009), Ф3 «Приёмка BRO». Затем ответь 3 строками + ⟦ACTIONS⟧ [GO — старт] [Уточнить].",
+  "createdAt": "2026-10-23T17:09:38.189Z",
+  "updatedAt": "2026-10-23T17:09:38.212Z",
+  "status": "sent",
+  "attempts": 1,
+  "sentAt": "2026-10-23T17:09:38.212Z",
+  "deliveredAt": null,
+  "lastError": null,
+  "sessionAgent": "ceo"
+}

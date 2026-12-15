@@ -1,0 +1,16 @@
+{
+  "taskId": "AGT-04",
+  "runId": "2026-10-18-001",
+  "agent": "003",
+  "sid": "fixture-sid",
+  "token": "fixture-token",
+  "claimedAt": "2026-10-18T18:20:00+03:00",
+  "heartbeat": "2026-10-18T18:28:00+03:00",
+  "leaseUntil": "2026-10-18T19:20:00+03:00",
+  "paths": [
+    "team-m/RUNS/**",
+    "src/lib/**",
+    "src/panels/StepCard.tsx"
+  ],
+  "fixture": true
+}

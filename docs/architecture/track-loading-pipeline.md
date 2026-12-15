@@ -1,8 +1,8 @@
 # Track Loading Pipeline — End-to-End
 
 **Status:** Architecture Reference  
-**Version:** 1.0  
-**Date:** 2026-04-29  
+**Version:** 1.1  
+**Date:** 2026-04-29 · обновлено 2026-11-21 (§10)  
 **Authors:** Центр16.1 + Agent 007 + Operator
 
 ---
@@ -208,6 +208,7 @@ Typical load timing from `[OrchTiming]` logs:
 | Document | What it covers |
 |----------|---------------|
 | `block-first-lyrics-sync.md` | blockFirstLineSync algorithm + matching strategy |
+| `auto-lyrics-master-architecture.md` | Genius ↔ LRC matching pipeline (карта + статус исследования) |
 | `n-stem-architecture.md` | N-stem loading + bus routing |
 | `audio-engine.md` | AudioEngineV2 transport + stem lifecycle |
 | `marker-system-spec.md` | M1/M2 marker system |
@@ -224,7 +225,88 @@ Typical load timing from `[OrchTiming]` logs:
 | VOC systematic ~-5s offset | Pending investigation | TC-VOC-01 |
 | Bridge 8/9 lines (format difference) | Accepted limitation | block-first-lyrics-sync.md §12 |
 | parseTaggedLyrics called twice | Optimization opportunity | UploadPanel + blockFirstLineSync |
+| Перекрёстный шов подблоков (интерливинг) | Исследуется, см. §10 | `gwen43-seam-gate.test.ts` |
+| Второй crossing V1/V2 на I Disappear | Исследуется (t9), не трогать заморозку | team-m/ research-backlog |
 
 ---
 
-*Track Loading Pipeline v1.0 | 2026-04-29 | Центр16.1*
+## §10. GWEN43 — оптимизация подблоков и шва (2026-11, СТАТУС: ИССЛЕДОВАНИЕ)
+
+> 🔴 **Статус реализации — ИССЛЕДОВАНИЕ** (слово владельца 21.11.2026): «реализация будет находиться в статусе исследования! будем реагировать и оптимизировать систему по получаемым данным! треков миллиарды и все сразу не учесть!»
+> Прогон на одном треке — факт прогона, **НЕ** маркер приёмки. Маркеры ПР/ЦП/ДГ/СТ/ЗГ — только по прямому слову владельца.
+
+Три волны правок в rehearsal-ветке `806/gwen43-seam-gate`, замержены PR #97 в `origin/main = 4d02283` (цепочка `8eea6a2 → c87be66 → 5169cf3`). Код живёт в `src/blocks/c36/*`, `src/utils/subblocks.ts`, `src/components/WagonTrain.tsx`.
+
+### Wave 0 — вес-кап по инструментальному зазору
+
+**Проблема:** последний подблок блока получал `NULL`-вес (не оставалось `nextStart`), из-за чего UI падал на равноширинные сегменты. Хардкод-зазора (`3.6750`) быть не должно.
+
+**Решение:** `subBlockWeights()` принимает `medianGap`, считаемый из **текущих** маркеров трека; для хвоста:
+```ts
+if (nextStart == null && from != null && medianGap != null && medianGap > 0) {
+  const tLast = markerTime(sb.lineIndices[sb.lineIndices.length - 1]);
+  if (tLast != null && (to == null || to - tLast > 4 * medianGap)) {
+    to = tLast + medianGap;
+  }
+}
+```
+`WagonTrain.tsx` считает `medianGap` через `useMemo` и передаёт в функцию. Результат (Unforgiven): Chorus2 `14/86 → 50.3/49.7` (выброс 86 убран), Outro `NULL → 27.48/35.245`.
+
+### Wave 1 — conf-gate по сплошности `lineIndices`
+
+**Проблема:** несплошные `lineIndices` (интерливинг строк) давали уверенный результат с неверной структурой.
+
+**Решение:** в `square-full.ts`:
+```ts
+if (!isContiguousLineIndices(lineIndices)) {
+  return { ...fallbackResult(n, 'non-contiguous'), conf: 0 };
+}
+```
+Покрытие сохраняется через fallback (`sum(units) === n`). Тест `gwen43-seam-gate.test.ts`: `conf=0`, `guard='non-contiguous'`, точный кейс `[38..48,50]/[49,51..56]`.
+
+### Wave 2 — repair перекрёстного шва по argmax LRC-зазора
+
+**Проблема:** старые фильтры `:99`/`:113` в `detectAttribution` отказывали на «перекрёстном» шве, когда два блока перекрываются (`Chorus3 = 38..48,50`, `Outro = 49,51..56`).
+
+**Решение:**
+- Новый `detectSeam()` в `src/blocks/c36/attribution.ts`; **не** трогает старые фильтры `detectAttribution`.
+- Предикат crossings: `minPrev < minNext && minNext < maxPrev`.
+- Окно ±3 вокруг `minNext`, выбор **argmax зазора** `gap(k) = T[k] − T[k−1]`, guards `ratio ≥ 1.2`.
+- Конструктивный сплит (гарантия: нет дыр и дублей):
+```ts
+const U = [...new Set([...B_prev, ...B_next])].sort((a, b) => a - b);
+const B_prev_ = U.filter((x) => x < best.k);
+const B_next_ = U.filter((x) => x >= best.k);
+```
+- Вызов — mode 2c в `gate.ts` **после** отказа mode 2b. Режим `repaired-seam` добавлен в whitelist `apply.ts` (`APPLY_MODES_DEFAULT`).
+- Токенайзер в доказательстве шва **не участвует** — только арифметика таймкодов (Гвен Q1).
+
+**Замер Unforgiven (№1, не Unforgiven II):**
+
+| k | gap |
+|---|-----|
+| 46 | 4.39 |
+| **47** | **12.71 ← argmax** |
+| 48 | 3.79 |
+| 49 | 9.57 ← старая граница прода |
+| 50 | 3.98 |
+| 51 | 10.14 ← второй |
+
+`ratio = 12.71 / 10.14 = 1.253`; `k=47 ≤ min(B_next)=49`. Результат: `Chorus3' = 38..46 (9)`, `Outro' = 47..56 (10)`, repair-set `{47,48,50}`.
+
+### Прод-проверка (живой прогон владельца 21.11)
+
+6 блоков / 57 маркеров / 57 строк. Шов `Chorus3 38..46 / Outro 47..56`: пересечение ∅, покрытие 19, сплошность `true`. Веса в DOM: Chorus2 `14.09/13.895` (50.3/49.7), Outro `27.48/35.245` (43.8/56.2) — пересчёт по таймкодам маркеров сошёлся. Дыр-скрипт: `[]`. Все три волны подтверждены на проде (исполняет `5169cf3`).
+
+> Note: старое ожидание Outro `56.4/43.6` считалось на до-швовом блоке `49,51..56`; после repairs блок стал `47..56`, поэтому `43.8/56.2` — корректно.
+
+### Границы (не трогать)
+
+- ❄️ Frozen-зоны и приватные `_`-поля — не изменялись.
+- Двойной oracle (I Disappear / Unforgiven II / MJ / Runaway): `repaired-seam` **не** срабатывает, AC1c byte-exact.
+- **t9:** второй crossing V1/V2 на I Disappear осознанно отложен — типовой исследовательский кейс, не «долг перед релизом».
+- Направления research: Period + accumulator; N3 — unification токенайзера `c36 words()` ↔ `block-utils normalizeText` (сдвиг ID Bridge `0.8000 → 0.6667` при podobном пересечении порога θ=0.8).
+
+---
+
+*Track Loading Pipeline v1.1 | 2026-04-29, §10 — 2026-11-21 | Центр16.1 + 806 (research)*

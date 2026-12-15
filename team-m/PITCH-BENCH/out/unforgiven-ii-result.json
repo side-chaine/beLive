@@ -1,0 +1,46 @@
+{
+  "oursFile": "team-m/PITCH-BENCH/out/unforgiven-ii.json",
+  "oursSha256": "424ea4ec5d482595cf8ce4399a9f164b1c80b35eae3657ebd803262776a7d18c",
+  "refFile": "team-m/PITCH-BENCH/refs/unforgiven-ii.json",
+  "refSha256": "372cfabb724c2d158d5f029dad905d40aaa701b718e696d125c08ea00ae56771",
+  "frames": 18583,
+  "hopMs": 21.3,
+  "oursNotes": 483,
+  "refNotes": 569,
+  "offset": {
+    "coarseSec": -0.03,
+    "fineSec": -0.0082,
+    "offsetSec": -0.0382,
+    "anchorPairs": 298
+  },
+  "match": {
+    "matched": 388,
+    "oursOnly": 95,
+    "theirsOnly": 181,
+    "noteCountRatio": 0.8489,
+    "matchRate": 0.6819,
+    "startMedianMs": 38.85,
+    "startP95AbsMs": 287,
+    "endMedianMs": 56.2,
+    "endP95AbsMs": 704.8,
+    "centsMedian": -10.9,
+    "centsP95Abs": 1241.18
+  },
+  "metrics": {
+    "jitterCentsPerSec": 2554.593,
+    "breaksPerSec": 3.163,
+    "jumpShare": 0.1792,
+    "inflectionsPerPhrase": 4.983,
+    "octaveOutlierShare": 0.029,
+    "maxBandCount": 1
+  },
+  "flags": {
+    "matchRate": true,
+    "noteCountRatio": true,
+    "startP95AbsMs": false,
+    "centsP95Abs": false,
+    "octaveOutlierShare": true,
+    "timeOffset": true
+  },
+  "allGates": false
+}

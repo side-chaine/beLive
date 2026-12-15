@@ -1,7 +1,7 @@
 ---
 description: "ПУЛЬС · зонный патруль [B08] agent-sync — Башня Sync: ПОЛНЫЙ разбор всех функций редактора (заказ Никиты). Пилот зоны."
 mode: all
-model: opencode/big-pickle
+model: opencode-go/deepseek-v4.1-flash
 steps: 100
 maxSteps: 120
 permission:

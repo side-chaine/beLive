@@ -1,0 +1,17 @@
+{
+  "rate": 1,
+  "position": 101.51073696145306,
+  "activeBackend": "stretch",
+  "intendedBackend": "direct",
+  "isCrossfading": false,
+  "audibleBusCount": 1,
+  "busA": {
+    "audible": true
+  },
+  "busB": {
+    "audible": false
+  },
+  "stemCountA": 6,
+  "stemCountB": 0,
+  "switchGeneration": 0
+}

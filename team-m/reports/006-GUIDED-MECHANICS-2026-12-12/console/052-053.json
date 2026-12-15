@@ -1,0 +1,207 @@
+Total messages: 184 (Errors: 22, Warnings: 12)
+
+[LOG] [PVO] acquire(billy) — déteneurs=3 @ http://localhost:3000/beLive/src/services/playback-orchestrator.service.ts:19
+[LOG] [BillyBridge] initialized — writer registered @ http://localhost:3000/beLive/src/billy/billy.service.ts:35
+[ERROR] Failed to load resource: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_NETWORK_IDLE_TIMEOUT @ https://auth.mybelive.com/auth/refresh:1
+[WARNING] [auth] refreshSession failed: TypeError: Failed to fetch
+    at Object.refreshSession (http://localhost:3000/beLive/src/services/auth.service.ts:41:25)
+    at http://localhost:3000/beLive/src/catalog/components/CatalogContent.tsx:35:41
+    at async http://localhost:3000/beLive/src/catalog/components/CatalogContent.tsx:159:19 @ http://localhost:3000/beLive/src/services/auth.service.ts:52
+[LOG] [Upload] W6.2: classified as instrumental (no stem keyword) ← Metallica - The Unforgiven II.mp3 @ http://localhost:3000/beLive/src/services/upload.service.ts:680
+[LOG] [Upload] TC-ZIP-06: overrideTitle from file: "Metallica - The Unforgiven II" ← "Metallica - The Unforgiven II" @ http://localhost:3000/beLive/src/services/upload.service.ts:688
+[LOG] [Upload] W6.2: classified as vocal ← Metallica - The Unforgiven II_vocals.mp3 @ http://localhost:3000/beLive/src/services/upload.service.ts:628
+[LOG] [Upload] W6.2: classified stem: drums ← drums.mp3 @ http://localhost:3000/beLive/src/services/upload.service.ts:650
+[LOG] [Upload] W6.2: classified stem: bass ← bass.mp3 @ http://localhost:3000/beLive/src/services/upload.service.ts:650
+[LOG] [Upload] W6.2: classified stem: keys ← keys.mp3 @ http://localhost:3000/beLive/src/services/upload.service.ts:650
+[LOG] [Upload] W6.2: classified stem: guitar ← guitar.mp3 @ http://localhost:3000/beLive/src/services/upload.service.ts:650
+[LOG] [Upload] W6.2: unclassified → other ← other.mp3 @ http://localhost:3000/beLive/src/services/upload.service.ts:714
+[LOG] [W11] prefetch called (2-stem), title: Metallica - The Unforgiven II @ http://localhost:3000/beLive/src/services/upload.service.ts:701
+[LOG] [Upload] lyricsHash extracted from export.json: fnv1a:807fec72... @ http://localhost:3000/beLive/src/services/upload.service.ts:230
+[LOG] [CoverArt] Extracted from ZIP: image/jpeg 70KB @ http://localhost:3000/beLive/src/services/upload.service.ts:795
+[WARNING] [LrclibWordSync] fetch failed: signal timed out @ http://localhost:3000/beLive/src/services/lrclib-word-alignment.service.ts:227
+[LOG] [Upload] W6: saved 5 additional stems to IDB @ http://localhost:3000/beLive/src/services/upload.service.ts:431
+[LOG] [CoverArt] Restored from ZIP (skip API) @ http://localhost:3000/beLive/src/services/upload.service.ts:441
+[WARNING] Недостаточно строк после обработки, применяем интеллектуальное разделение @ http://localhost:3000/beLive/src/services/lyrics.service.ts:251
+[LOG] [ZIP] finally called, timedOut= false @ http://localhost:3000/beLive/src/catalog/components/CatalogLayout.tsx:180
+[ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/68/b0/0e/68b00e47-8c5f-fd9c-9d39-fbee55a4b9d4/0093624986539.jpg/600x600bb.jpg:1
+[ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ https://lrclib.net/api/search?q=Metallica%20The%20Unforgiven%20II:1
+[WARNING] [AutoLyrics] search failed, trying fallback: Failed to fetch @ http://localhost:3000/beLive/src/services/auto-lyrics.service.ts:1450
+[ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ https://lrclib.net/api/get?artist_name=Metallica&track_name=The+Unforgiven+II:1
+[WARNING] [AutoLyrics] Fallback also failed: Failed to fetch @ http://localhost:3000/beLive/src/services/auto-lyrics.service.ts:1622
+[LOG] [Billy] rAF loop useEffect starting @ http://localhost:3000/beLive/src/hooks/useBillyLocomotion.ts:201
+[ERROR] [s702:v2] initFromMic failed: MicAcquireError: [MicSourceV3] acquire failed: permission-denied
+    at MicSourceV3._open (http://localhost:3000/beLive/src/audio/engine-v3/services/MicSourceV3.ts:70:79)
+    at async PitchEngineV2Adapter.initFromMic (http://localhost:3000/beLive/src/sandbox702/pitch/PitchEngineV2Adapter.ts:457:24)
+    at async http://localhost:3000/beLive/src/sandbox702/PitchVizBridge.tsx:376:9 @ http://localhost:3000/beLive/src/sandbox702/pitch/PitchEngineV2Adapter.ts:510
+[INFO] [pviz] bridge error · микрофон не стартовал: Error: [MicSourceV3] acquire failed: permission-denied @ http://localhost:3000/beLive/src/sandbox702/PitchVizBridge.tsx:260
+[LOG] [OrchTiming] Steps 1-2: IDB read: 589.5ms (total: 589.5ms) @ http://localhost:3000/beLive/src/services/track.loader.ts:29
+[LOG] [TRACE] 🎯 before-track-change HANDLER FIRED {fromTrackId: null, toTrackId: 1797071538439} @ http://localhost:3000/beLive/src/boot/aetherBoot.ts:133
+[LOG] [OrchTiming] Steps 3-4: Clear prev state: 5.6ms (total: 595.1ms) @ http://localhost:3000/beLive/src/services/track.loader.ts:29
+[LOG] [OrchTiming] Steps 6-7: RTF parse: 0.2ms (total: 595.3ms) @ http://localhost:3000/beLive/src/services/track.loader.ts:29
+[LOG] [ZIP-DIAG] orchestrator Step 8: {hasBlocksData: true, blocksDataLen: 12, firstBlockId: auto-block-0, firstBlockLines: 8, hasMarkers: true} @ http://localhost:3000/beLive/src/services/track.loader.ts:85
+[LOG] [OrchTiming] Step 8: Load lyrics: 23.3ms (total: 618.6ms) @ http://localhost:3000/beLive/src/services/track.loader.ts:29
+[LOG] [TC-003] INDEX CHECK: maxLine=66 < ld.lyrics.length=67 → OK @ http://localhost:3000/beLive/src/services/track.loader.ts:112
+[LOG] [OrchTiming] Step 9a: Blob URL creation (instrumental): 0.5ms (total: 619.1ms) @ http://localhost:3000/beLive/src/services/track.loader.ts:29
+[LOG] [OrchTiming] Step 9b: facade no-op (V3 loads via interceptor): 12.9ms (total: 632.0ms) @ http://localhost:3000/beLive/src/services/track.loader.ts:29
+[LOG] [OrchTiming] Step 10: facade step complete (no-op; V3 pipeline continues async): 0.2ms (total: 632.2ms) @ http://localhost:3000/beLive/src/services/track.loader.ts:29
+[LOG] [OrchTiming] Step 11a: setMarkers: 0.2ms (total: 632.4ms) @ http://localhost:3000/beLive/src/services/track.loader.ts:29
+[LOG] [OrchTiming] Step 11a: updateMarkerColors: 0.2ms (total: 632.6ms) @ http://localhost:3000/beLive/src/services/track.loader.ts:29
+[LOG] [OrchTiming] Step 11a.5: VOC async started: 0.2ms (total: 632.8ms) @ http://localhost:3000/beLive/src/services/track.loader.ts:29
+[LOG] [OrchTiming] Step 11b: word-sync input ready: 0.1ms (total: 632.9ms) @ http://localhost:3000/beLive/src/services/track.loader.ts:29
+[LOG] [WordSync] input sizes: displayLyrics=1994, hashSource=2177 @ http://localhost:3000/beLive/src/sync/word-sync/services/ai-lyrics-sync.service.ts:21
+[LOG] [WordSync] buildLineMap: 0.6ms (67 entries) @ http://localhost:3000/beLive/src/sync/word-sync/services/ai-lyrics-sync.service.ts:26
+[LOG] [WordSync] computeLyricsHash: 1.0ms → fnv1a:32e11089 @ http://localhost:3000/beLive/src/sync/word-sync/services/ai-lyrics-sync.service.ts:30
+[LOG] [WordSync] getAlignmentCacheVerdict: 1.1ms → ok=false status=missing @ http://localhost:3000/beLive/src/sync/word-sync/services/ai-lyrics-sync.service.ts:41
+[LOG] [WordSync] setState(missing): 1.2ms @ http://localhost:3000/beLive/src/sync/word-sync/services/ai-lyrics-sync.service.ts:74
+[LOG] [OrchTiming] Step 11b: prepareWordSyncLayer done: 1.4ms (total: 634.3ms) @ http://localhost:3000/beLive/src/services/track.loader.ts:29
+[LOG] [OrchTiming] Step 11: Markers + word-sync: 0.1ms (total: 634.4ms) @ http://localhost:3000/beLive/src/services/track.loader.ts:29
+[LOG] [OrchTiming] Step 11.5: Apply transition preset: 0.0ms (total: 634.4ms) @ http://localhost:3000/beLive/src/services/track.loader.ts:29
+[LOG] [OrchTiming] Steps 12-14: Autoplay + SyncEditor: 0.1ms (total: 634.5ms) @ http://localhost:3000/beLive/src/services/track.loader.ts:29
+[LOG] [TRACE] ⏳ V3 loading in background — V2 continues... @ http://localhost:3000/beLive/src/boot/aetherBoot.ts:154
+[ERROR] Failed to load resource: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_NETWORK_IDLE_TIMEOUT @ https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/68/b0/0e/68b00e47-8c5f-fd9c-9d39-fbee55a4b9d4/0093624986539.jpg/600x600bb.jpg:1
+[LOG] [HybridPipeline] 🧹 Full reset... @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/HybridPipelineService.ts:628
+[LOG] [StretchInstance:stretch-0] 🧹 Buffers cleared @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/StretchInstance.ts:238
+[LOG] [StretchInstance:stretch-1] 🧹 Buffers cleared @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/StretchInstance.ts:238
+[LOG] [StretchInstance:stretch-2] 🧹 Buffers cleared @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/StretchInstance.ts:238
+[LOG] [StretchInstance:stretch-3] 🧹 Buffers cleared @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/StretchInstance.ts:238
+[LOG] [StretchInstance:stretch-4] 🧹 Buffers cleared @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/StretchInstance.ts:238
+[LOG] [StretchInstance:stretch-5] 🧹 Buffers cleared @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/StretchInstance.ts:238
+[LOG] [StretchInstance:stretch-6] 🧹 Buffers cleared @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/StretchInstance.ts:238
+[LOG] [HybridPipeline] ✅ Reset complete — ready for new track @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/HybridPipelineService.ts:674
+[LOG] [VOC] Track: 396.5s, 67 markers, 12 blocks @ http://localhost:3000/beLive/src/services/vocal-onset.service.ts:188
+[LOG] [VOC] L2 APPLIED: linear offset (range=0.07s < 999s) @ http://localhost:3000/beLive/src/services/vocal-onset.service.ts:267
+[LOG] [VOC] Async complete (playback=0.0s, runtimeUpdate=true) @ http://localhost:3000/beLive/src/services/track.loader.ts:321
+[LOG] [StretchInstance:stretch-0] ✅ Load complete (396.5s, 17483951 samples, chunked 15s + transfer) @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/StretchInstance.ts:133
+[LOG] [HybridPipeline] 🔥 "vocals" → Single: Stretch only (067-D) @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/HybridPipelineService.ts:296
+[LOG] [StretchInstance:stretch-1] ✅ Load complete (396.5s, 17483951 samples, chunked 15s + transfer) @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/StretchInstance.ts:133
+[LOG] [HybridPipeline] 🔥 "drums" → Single: Stretch only (067-D) @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/HybridPipelineService.ts:296
+[LOG] [StretchInstance:stretch-2] ✅ Load complete (396.5s, 17483951 samples, chunked 15s + transfer) @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/StretchInstance.ts:133
+[LOG] [HybridPipeline] 🔥 "bass" → Single: Stretch only (067-D) @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/HybridPipelineService.ts:296
+[LOG] [StretchInstance:stretch-3] ✅ Load complete (396.5s, 17483951 samples, chunked 15s + transfer) @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/StretchInstance.ts:133
+[LOG] [HybridPipeline] 🔥 "keys" → Single: Stretch only (067-D) @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/HybridPipelineService.ts:296
+[LOG] [StretchInstance:stretch-4] ✅ Load complete (396.5s, 17483951 samples, chunked 15s + transfer) @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/StretchInstance.ts:133
+[LOG] [HybridPipeline] 🔥 "guitar" → Single: Stretch only (067-D) @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/HybridPipelineService.ts:296
+[LOG] [StretchInstance:stretch-5] ✅ Load complete (396.5s, 17483951 samples, chunked 15s + transfer) @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/StretchInstance.ts:133
+[LOG] [HybridPipeline] 🔥 "other" → Single: Stretch only (067-D) @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/HybridPipelineService.ts:296
+[LOG] [V3DataInterceptor] ✅ Pipeline: 6/6 stems in WASM @ http://localhost:3000/beLive/src/audio/engine-v3/integration/V3DataInterceptor.ts:135
+[WARNING] [PVO] release(trigger) — pas détenu, ignoré @ http://localhost:3000/beLive/src/services/playback-orchestrator.service.ts:25
+[LOG] [RECON-1] StretchInstance:stretch-0 | start(offset=0.00, rate=1.000) ✅ resolved | buffer=396.5s | active=true | node=true @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/StretchInstance.ts:156
+[LOG] [RECON-1] Pipeline:vocals | ... @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/HybridPipelineService.ts:359
+[LOG] [RECON-1] StretchInstance:stretch-1 | start(offset=0.00, rate=1.000) ✅ resolved | buffer=396.5s | active=true | node=true @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/StretchInstance.ts:156
+[LOG] [RECON-1] Pipeline:drums | ... @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/HybridPipelineService.ts:359
+[LOG] [RECON-1] StretchInstance:stretch-2 | start(offset=0.00, rate=1.000) ✅ resolved | buffer=396.5s | active=true | node=true @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/StretchInstance.ts:156
+[LOG] [RECON-1] Pipeline:bass | ... @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/HybridPipelineService.ts:359
+[LOG] [RECON-1] StretchInstance:stretch-3 | start(offset=0.00, rate=1.000) ✅ resolved | buffer=396.5s | active=true | node=true @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/StretchInstance.ts:156
+[LOG] [RECON-1] Pipeline:keys | ... @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/HybridPipelineService.ts:359
+[LOG] [RECON-1] StretchInstance:stretch-4 | start(offset=0.00, rate=1.000) ✅ resolved | buffer=396.5s | active=true | node=true @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/StretchInstance.ts:156
+[LOG] [RECON-1] Pipeline:guitar | ... @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/HybridPipelineService.ts:359
+[LOG] [RECON-1] StretchInstance:stretch-5 | start(offset=0.00, rate=1.000) ✅ resolved | buffer=396.5s | active=true | node=true @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/StretchInstance.ts:156
+[LOG] [RECON-1] Pipeline:other | ... @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/HybridPipelineService.ts:359
+[LOG] [RouteCheck] ✅ 6 routes, active=stretch @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/HybridPipelineService.ts:492
+[LOG] [HybridPipeline] ▶️ Play at 0.00s × 1.000 (067-D) @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/HybridPipelineService.ts:369
+[LOG] [PVO] acquire(stem-reactive) — déjà détenu, ignoré @ http://localhost:3000/beLive/src/services/playback-orchestrator.service.ts:9
+[LOG] [PVO] acquire(trigger) — déteneurs=4 @ http://localhost:3000/beLive/src/services/playback-orchestrator.service.ts:19
+[LOG] [TRACE] ✅ play() success {offset: 0, rate: 1, state: playing} @ http://localhost:3000/beLive/src/audio/engine-v3/core/TransportV3.ts:130
+[LOG] [V3DataInterceptor] 🎯 Auto-play V3 at 0.0s @ http://localhost:3000/beLive/src/audio/engine-v3/integration/V3DataInterceptor.ts:166
+[WARNING] [StemEngineSync] stem pan not supported by any engine (FR-007) — fader is inert @ http://localhost:3000/beLive/src/foundation/reactions/stem-engine-sync.ts:17
+[LOG] [M2-latency] load-to-first-audio: 3954ms (samples=1) @ http://localhost:3000/beLive/src/boot/aetherBoot.ts:164
+[LOG] [TRACE] ✅ V3 loadTrack completed {stems: 0, state: playing} @ http://localhost:3000/beLive/src/boot/aetherBoot.ts:167
+[LOG] [AETHER] ✅ V3 loaded for track 1797071538439 @ http://localhost:3000/beLive/src/boot/aetherBoot.ts:174
+[LOG] [ScenesDB] Upgrade: v0 → v1 @ http://localhost:3000/beLive/src/services/idb.service.ts:265
+[LOG] [ScenesDB] Stores: [custom_backgrounds] @ http://localhost:3000/beLive/src/services/idb.service.ts:273
+[ERROR] [s702:v2] initFromMic failed: MicAcquireError: [MicSourceV3] acquire failed: permission-denied
+    at MicSourceV3._open (http://localhost:3000/beLive/src/audio/engine-v3/services/MicSourceV3.ts:70:79)
+    at async PitchEngineV2Adapter.initFromMic (http://localhost:3000/beLive/src/sandbox702/pitch/PitchEngineV2Adapter.ts:457:24)
+    at async http://localhost:3000/beLive/src/sandbox702/PitchVizBridge.tsx:376:9 @ http://localhost:3000/beLive/src/sandbox702/pitch/PitchEngineV2Adapter.ts:510
+[INFO] [pviz] bridge error · микрофон не стартовал: Error: [MicSourceV3] acquire failed: permission-denied @ http://localhost:3000/beLive/src/sandbox702/PitchVizBridge.tsx:260
+[INFO] S2LOG iso=2026-12-12T10:34:48.838Z perf=210478.9 micCtx=- mainCtx=5.944 deltaMs=NaN micSr=- mainSr=44100 micState=- mainState=running event=seek gen=1 @ http://localhost:3000/beLive/src/sandbox702/PitchVizBridge.tsx:174
+[ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/68/b0/0e/68b00e47-8c5f-fd9c-9d39-fbee55a4b9d4/0093624986539.jpg/600x600bb.jpg:1
+[ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ https://lrclib.net/api/search?q=Metallica%20The%20Unforgiven%20II:1
+[WARNING] [AutoLyrics] search failed, trying fallback: Failed to fetch @ http://localhost:3000/beLive/src/services/auto-lyrics.service.ts:1450
+[LOG] [f1corridor] {"clampedFrames":339,"clampedNotes":46,"jumpCents":300,"smoothMode":"despike","scope":"track"} @ http://localhost:3000/beLive/src/components/pitchviz/PitchCanvas.tsx:1299
+[WARNING] [AutoLyrics] Fallback also failed: signal timed out @ http://localhost:3000/beLive/src/services/auto-lyrics.service.ts:1622
+[LOG] [PS Travel] Trigger fired tt=51.28 ct=51.32 v2clock=51.32 nbFMT=81.33 nsFMT=52.08 isLastSub=false nb=auto-block-1 {nextBlockId: auto-block-1, isLastSub: false, expectedMeasureId: auto-block-0, measuredId: auto-block-0, hasMeasurement: true} @ http://localhost:3000/beLive/src/components/RehearsalLyrics.tsx:396
+[LOG] [PS Travel] Unified L2 {transitionType: subblock→subblock, containerHeight: 319.9375, contentHeight: 255.9375, firstLineOffset: 0, targetTop: 235.03125} @ http://localhost:3000/beLive/src/components/RehearsalLyrics.tsx:438
+[LOG] [PVO] release(trigger) — déteneurs=3 @ http://localhost:3000/beLive/src/services/playback-orchestrator.service.ts:34
+[LOG] [RECON-1] StretchInstance:stretch-0 | start(offset=55.99, rate=1.000) ✅ resolved | buffer=396.5s | active=true | node=true @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/StretchInstance.ts:156
+[LOG] [RECON-1] Pipeline:vocals | ... @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/HybridPipelineService.ts:359
+[LOG] [RECON-1] StretchInstance:stretch-1 | start(offset=55.99, rate=1.000) ✅ resolved | buffer=396.5s | active=true | node=true @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/StretchInstance.ts:156
+[LOG] [RECON-1] Pipeline:drums | ... @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/HybridPipelineService.ts:359
+[LOG] [RECON-1] StretchInstance:stretch-2 | start(offset=55.99, rate=1.000) ✅ resolved | buffer=396.5s | active=true | node=true @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/StretchInstance.ts:156
+[LOG] [RECON-1] Pipeline:bass | ... @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/HybridPipelineService.ts:359
+[LOG] [RECON-1] StretchInstance:stretch-3 | start(offset=55.99, rate=1.000) ✅ resolved | buffer=396.5s | active=true | node=true @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/StretchInstance.ts:156
+[LOG] [RECON-1] Pipeline:keys | ... @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/HybridPipelineService.ts:359
+[LOG] [RECON-1] StretchInstance:stretch-4 | start(offset=55.99, rate=1.000) ✅ resolved | buffer=396.5s | active=true | node=true @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/StretchInstance.ts:156
+[LOG] [RECON-1] Pipeline:guitar | ... @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/HybridPipelineService.ts:359
+[LOG] [RECON-1] StretchInstance:stretch-5 | start(offset=55.99, rate=1.000) ✅ resolved | buffer=396.5s | active=true | node=true @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/StretchInstance.ts:156
+[LOG] [RECON-1] Pipeline:other | ... @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/HybridPipelineService.ts:359
+[LOG] [RouteCheck] ✅ 6 routes, active=stretch @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/HybridPipelineService.ts:492
+[LOG] [HybridPipeline] ▶️ Play at 55.99s × 1.000 (067-D) @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/HybridPipelineService.ts:369
+[LOG] [PVO] acquire(stem-reactive) — déjà détenu, ignoré @ http://localhost:3000/beLive/src/services/playback-orchestrator.service.ts:9
+[LOG] [PVO] acquire(trigger) — déteneurs=4 @ http://localhost:3000/beLive/src/services/playback-orchestrator.service.ts:19
+[LOG] [TRACE] ✅ play() success {offset: 55.99029999999888, rate: 1, state: playing} @ http://localhost:3000/beLive/src/audio/engine-v3/core/TransportV3.ts:130
+[LOG] [PS Travel] Trigger fired tt=80.33 ct=80.36 v2clock=80.37 nbFMT=81.33 nsFMT=Infinity isLastSub=true nb=auto-block-1 {nextBlockId: auto-block-1, isLastSub: true, expectedMeasureId: auto-block-1, measuredId: auto-block-1, hasMeasurement: true} @ http://localhost:3000/beLive/src/components/RehearsalLyrics.tsx:396
+[LOG] [PS Travel] Unified L2 {transitionType: block→block, containerHeight: 263.9375, contentHeight: 187.9375, firstLineOffset: 0, targetTop: 263.03125} @ http://localhost:3000/beLive/src/components/RehearsalLyrics.tsx:438
+[LOG] [PS Travel] Trigger fired tt=95.05 ct=95.06 v2clock=95.06 nbFMT=107.27 nsFMT=95.85 isLastSub=false nb=auto-block-2 {nextBlockId: auto-block-2, isLastSub: false, expectedMeasureId: auto-block-1, measuredId: auto-block-1, hasMeasurement: true} @ http://localhost:3000/beLive/src/components/RehearsalLyrics.tsx:396
+[LOG] [PS Travel] Unified L2 {transitionType: subblock→subblock, containerHeight: 263.9375, contentHeight: 187.9375, firstLineOffset: 0, targetTop: 263.03125} @ http://localhost:3000/beLive/src/components/RehearsalLyrics.tsx:438
+[LOG] [PS Travel] Trigger fired tt=106.27 ct=106.29 v2clock=106.29 nbFMT=107.27 nsFMT=Infinity isLastSub=true nb=auto-block-2 {nextBlockId: auto-block-2, isLastSub: true, expectedMeasureId: auto-block-2, measuredId: auto-block-2, hasMeasurement: true} @ http://localhost:3000/beLive/src/components/RehearsalLyrics.tsx:396
+[LOG] [PS Travel] Unified L2 {transitionType: block→block, containerHeight: 251.953125, contentHeight: 187.953125, firstLineOffset: 0, targetTop: 269.0234375} @ http://localhost:3000/beLive/src/components/RehearsalLyrics.tsx:438
+[LOG] [PS Travel] Trigger fired tt=117.96 ct=118.00 v2clock=118.00 nbFMT=118.96 nsFMT=Infinity isLastSub=true nb=auto-block-3 {nextBlockId: auto-block-3, isLastSub: true, expectedMeasureId: auto-block-3, measuredId: auto-block-3, hasMeasurement: true} @ http://localhost:3000/beLive/src/components/RehearsalLyrics.tsx:396
+[LOG] [PS Travel] Unified L2 {transitionType: block→block, containerHeight: 319.9375, contentHeight: 255.9375, firstLineOffset: 0, targetTop: 235.03125} @ http://localhost:3000/beLive/src/components/RehearsalLyrics.tsx:438
+[LOG] [PVO] release(trigger) — déteneurs=3 @ http://localhost:3000/beLive/src/services/playback-orchestrator.service.ts:34
+[LOG] [SyncWaveform] loaded: I=396.5s V=396.5s @ http://localhost:3000/beLive/src/sync/hooks/useWaveformData.ts:46
+[ERROR] [s702:v2] initFromMic failed: MicAcquireError: [MicSourceV3] acquire failed: permission-denied
+    at MicSourceV3._open (http://localhost:3000/beLive/src/audio/engine-v3/services/MicSourceV3.ts:70:79)
+    at async PitchEngineV2Adapter.initFromMic (http://localhost:3000/beLive/src/sandbox702/pitch/PitchEngineV2Adapter.ts:457:24)
+    at async http://localhost:3000/beLive/src/sandbox702/PitchVizBridge.tsx:376:9 @ http://localhost:3000/beLive/src/sandbox702/pitch/PitchEngineV2Adapter.ts:510
+[INFO] [pviz] bridge error · микрофон не стартовал: Error: [MicSourceV3] acquire failed: permission-denied @ http://localhost:3000/beLive/src/sandbox702/PitchVizBridge.tsx:260
+[ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/68/b0/0e/68b00e47-8c5f-fd9c-9d39-fbee55a4b9d4/0093624986539.jpg/600x600bb.jpg:1
+[LOG] [KEYBOARD] Space pressed {isTrusted: true, target: BUTTON, time: 823128} @ http://localhost:3000/beLive/src/hooks/useKeyboardShortcuts.ts:68
+[LOG] [RECON-1] StretchInstance:stretch-0 | start(offset=123.72, rate=1.000) ✅ resolved | buffer=396.5s | active=true | node=true @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/StretchInstance.ts:156
+[LOG] [RECON-1] Pipeline:vocals | ... @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/HybridPipelineService.ts:359
+[LOG] [RECON-1] StretchInstance:stretch-1 | start(offset=123.72, rate=1.000) ✅ resolved | buffer=396.5s | active=true | node=true @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/StretchInstance.ts:156
+[LOG] [RECON-1] Pipeline:drums | ... @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/HybridPipelineService.ts:359
+[LOG] [RECON-1] StretchInstance:stretch-2 | start(offset=123.72, rate=1.000) ✅ resolved | buffer=396.5s | active=true | node=true @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/StretchInstance.ts:156
+[LOG] [RECON-1] Pipeline:bass | ... @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/HybridPipelineService.ts:359
+[LOG] [RECON-1] StretchInstance:stretch-3 | start(offset=123.72, rate=1.000) ✅ resolved | buffer=396.5s | active=true | node=true @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/StretchInstance.ts:156
+[LOG] [RECON-1] Pipeline:keys | ... @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/HybridPipelineService.ts:359
+[LOG] [RECON-1] StretchInstance:stretch-4 | start(offset=123.72, rate=1.000) ✅ resolved | buffer=396.5s | active=true | node=true @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/StretchInstance.ts:156
+[LOG] [RECON-1] Pipeline:guitar | ... @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/HybridPipelineService.ts:359
+[LOG] [RECON-1] StretchInstance:stretch-5 | start(offset=123.72, rate=1.000) ✅ resolved | buffer=396.5s | active=true | node=true @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/StretchInstance.ts:156
+[LOG] [RECON-1] Pipeline:other | ... @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/HybridPipelineService.ts:359
+[LOG] [RouteCheck] ✅ 6 routes, active=stretch @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/HybridPipelineService.ts:492
+[LOG] [HybridPipeline] ▶️ Play at 123.72s × 1.000 (067-D) @ http://localhost:3000/beLive/src/audio/engine-v3/pipeline/HybridPipelineService.ts:369
+[LOG] [PVO] acquire(stem-reactive) — déjà détenu, ignoré @ http://localhost:3000/beLive/src/services/playback-orchestrator.service.ts:9
+[LOG] [PVO] acquire(trigger) — déteneurs=4 @ http://localhost:3000/beLive/src/services/playback-orchestrator.service.ts:19
+[LOG] [TRACE] ✅ play() success {offset: 123.7198999999985, rate: 1, state: playing} @ http://localhost:3000/beLive/src/audio/engine-v3/core/TransportV3.ts:130
+[LOG] [KEYBOARD] Space pressed {isTrusted: true, target: BUTTON, time: 824747} @ http://localhost:3000/beLive/src/hooks/useKeyboardShortcuts.ts:68
+[LOG] [PVO] release(trigger) — déteneurs=3 @ http://localhost:3000/beLive/src/services/playback-orchestrator.service.ts:34
+[ERROR] [s702:v2] initFromMic failed: MicAcquireError: [MicSourceV3] acquire failed: permission-denied
+    at MicSourceV3._open (http://localhost:3000/beLive/src/audio/engine-v3/services/MicSourceV3.ts:70:79)
+    at async PitchEngineV2Adapter.initFromMic (http://localhost:3000/beLive/src/sandbox702/pitch/PitchEngineV2Adapter.ts:457:24)
+    at async http://localhost:3000/beLive/src/sandbox702/PitchVizBridge.tsx:376:9 @ http://localhost:3000/beLive/src/sandbox702/pitch/PitchEngineV2Adapter.ts:510
+[INFO] [pviz] bridge error · микрофон не стартовал: Error: [MicSourceV3] acquire failed: permission-denied @ http://localhost:3000/beLive/src/sandbox702/PitchVizBridge.tsx:260
+[ERROR] Failed to load resource: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_NETWORK_IDLE_TIMEOUT @ https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/68/b0/0e/68b00e47-8c5f-fd9c-9d39-fbee55a4b9d4/0093624986539.jpg/600x600bb.jpg:1
+[LOG] [CHIP-CLICK] auto-block-1 @ http://localhost:3000/beLive/src/components/WagonTrain.tsx:174
+[INFO] S2LOG iso=2026-12-12T10:47:07.454Z perf=949095.5 micCtx=- mainCtx=744.629 deltaMs=NaN micSr=- mainSr=44100 micState=- mainState=running event=seek gen=1 @ http://localhost:3000/beLive/src/sandbox702/PitchVizBridge.tsx:174
+[WARNING] [PVO] release(trigger) — pas détenu, ignoré @ http://localhost:3000/beLive/src/services/playback-orchestrator.service.ts:25
+[INFO] S2LOG iso=2026-12-12T10:48:00.397Z perf=1002038.4 micCtx=- mainCtx=797.571 deltaMs=NaN micSr=- mainSr=44100 micState=- mainState=running event=seek gen=2 @ http://localhost:3000/beLive/src/sandbox702/PitchVizBridge.tsx:174
+[WARNING] [PVO] release(trigger) — pas détenu, ignoré @ http://localhost:3000/beLive/src/services/playback-orchestrator.service.ts:25
+[ERROR] Access to fetch at 'https://ws.audioscrobbler.com/2.0/?method=track.getInfo&api_key=396cc9b00c1e9601287f8f598bc3ea8f&artist=Metallica&track=The%20Unforgiven%20II&format=json' from origin 'http://localhost:3000' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:3000/beLive/:1
+[ERROR] Failed to load resource: net::ERR_FAILED @ https://ws.audioscrobbler.com/2.0/?method=track.getInfo&api_key=396cc9b00c1e9601287f8f598bc3ea8f&artist=Metallica&track=The%20Unforgiven%20II&format=json:1
+[ERROR] Failed to load resource: net::ERR_CONNECTION_CLOSED @ https://musicbrainz.org/ws/2/recording?query=Metallica%20AND%20The%20Unforgiven%20II&fmt=json&limit=1:1
+[ERROR] Failed to load resource: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_NETWORK_IDLE_TIMEOUT @ https://api.getsong.co/search/?api_key=4c7a9693c630d32f608f5ccbe09db806&type=both&lookup=song:The%20Unforgiven%20II+artist:Metallica:1
+[LOG] [TrackMeta] Merged result: {trackId: 1797071538439, artist: Metallica, title: The Unforgiven II, hasGenre: false, genreCount: 0} @ http://localhost:3000/beLive/src/services/track-meta.service.ts:258
+[ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:8787/auth/ephemeral:1
+[ERROR] [s702:v2] initFromMic failed: MicAcquireError: [MicSourceV3] acquire failed: permission-denied
+    at MicSourceV3._open (http://localhost:3000/beLive/src/audio/engine-v3/services/MicSourceV3.ts:70:79)
+    at async PitchEngineV2Adapter.initFromMic (http://localhost:3000/beLive/src/sandbox702/pitch/PitchEngineV2Adapter.ts:457:24)
+    at async http://localhost:3000/beLive/src/sandbox702/PitchVizBridge.tsx:376:9 @ http://localhost:3000/beLive/src/sandbox702/pitch/PitchEngineV2Adapter.ts:510
+[INFO] [pviz] bridge error · микрофон не стартовал: Error: [MicSourceV3] acquire failed: permission-denied @ http://localhost:3000/beLive/src/sandbox702/PitchVizBridge.tsx:260
+[ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/68/b0/0e/68b00e47-8c5f-fd9c-9d39-fbee55a4b9d4/0093624986539.jpg/600x600bb.jpg:1
+[ERROR] Failed to load resource: net::ERR_QUIC_PROTOCOL_ERROR.QUIC_NETWORK_IDLE_TIMEOUT @ https://auth.mybelive.com/auth/refresh:1
+[WARNING] [auth] refreshSession failed: TypeError: Failed to fetch
+    at Object.refreshSession (http://localhost:3000/beLive/src/services/auth.service.ts:41:25)
+    at http://localhost:3000/beLive/src/catalog/components/CatalogContent.tsx:35:41
+    at async http://localhost:3000/beLive/src/catalog/components/CatalogContent.tsx:159:19 @ http://localhost:3000/beLive/src/services/auth.service.ts:52
+[ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/68/b0/0e/68b00e47-8c5f-fd9c-9d39-fbee55a4b9d4/0093624986539.jpg/600x600bb.jpg:1

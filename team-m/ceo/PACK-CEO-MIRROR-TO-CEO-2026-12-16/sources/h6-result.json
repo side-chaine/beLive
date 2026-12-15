@@ -1,0 +1,80 @@
+{
+ "mutant": {
+  "diff": 12,
+  "perField": {
+   "f0Cents": 4,
+   "source": 4,
+   "vetoReason": 4
+  },
+  "samples": [
+   {
+    "l": 63,
+    "iAbs": 9860,
+    "field": "f0Cents",
+    "value": 6566.666666666667,
+    "golden": null
+   },
+   {
+    "l": 63,
+    "iAbs": 9860,
+    "field": "source",
+    "value": "ref",
+    "golden": "none"
+   },
+   {
+    "l": 63,
+    "iAbs": 9860,
+    "field": "vetoReason",
+    "value": null,
+    "golden": "line-gap"
+   },
+   {
+    "l": 229,
+    "iAbs": 10026,
+    "field": "f0Cents",
+    "value": 6600,
+    "golden": null
+   },
+   {
+    "l": 229,
+    "iAbs": 10026,
+    "field": "source",
+    "value": "ref",
+    "golden": "none"
+   },
+   {
+    "l": 229,
+    "iAbs": 10026,
+    "field": "vetoReason",
+    "value": null,
+    "golden": "line-gap"
+   },
+   {
+    "l": 346,
+    "iAbs": 10143,
+    "field": "f0Cents",
+    "value": 5900,
+    "golden": null
+   },
+   {
+    "l": 346,
+    "iAbs": 10143,
+    "field": "source",
+    "value": "ref",
+    "golden": "none"
+   }
+  ]
+ },
+ "poolPosition": 6,
+ "runtime": "HeadlessChrome/160.0.0.0 (Playwright MCP, separate page, dev :3000 /beLive/)",
+ "description": "applyReferenceLine(C, 48000, LIVE_REFERENCE_OPTIONS) — wrong sr (48000 instead of 1000 ms-timebase)",
+ "expected": "FAIL",
+ "baselineCorrect": {
+  "diff": 0,
+  "skipped": 6
+ },
+ "killed": true,
+ "interpretation": "wrong sr (48000 vs 1000) ломает gap-маркеры: 4 gap-перехода теряют line-gap (f0Cents/source/vetoReason) — детектится на interior L (12 diffs). Ожидание FAIL выполнено.",
+ "commitmentSha256": "ef56c77e6df774fe42cce5971006cb1d0a67586538d61a1029f228653268d334",
+ "executedAt": "2026-12-15T10:15+03:00"
+}

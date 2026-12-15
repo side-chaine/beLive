@@ -1,0 +1,16 @@
+{
+  "v": 2,
+  "idem": "dd04676cd7bd6d0c2708b3cf8d51023565e5b8c81aa19e11c7fa8f677eed68db",
+  "kind": "chat",
+  "agent": "003_Dock",
+  "task": "chat",
+  "session": "ses_fad20d300ffekmPjBboevSxExD",
+  "text": "бро",
+  "createdAt": "2026-10-19T09:13:07.540Z",
+  "updatedAt": "2026-10-19T15:10:20.053Z",
+  "status": "running",
+  "attempts": 1,
+  "sentAt": "2026-10-19T09:13:07.797Z",
+  "deliveredAt": null,
+  "lastError": null
+}

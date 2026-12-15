@@ -38,7 +38,7 @@ let seq = 0;
 const nextId = (): string => `ac-${Date.now().toString(36)}-${++seq}`;
 
 export const useAiCoachStore = create<AiCoachState>((set) => ({
-  open: false,
+  open: true,
   collapsed: false,
   messages: [],
   isStreaming: false,

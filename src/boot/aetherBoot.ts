@@ -18,6 +18,7 @@ import type { TrackUrlSource } from './track-urls';
 // TransportV3 singleton через getTransport()
 
 let _aetherPublisher: V3StatePublisher | undefined
+let _trackUrlsPublishGeneration = 0
 
 export function bootAether(): void {
   try {
@@ -145,6 +146,7 @@ export function bootAether(): void {
       const payload = (event as CustomEvent).detail
       const trackId = payload?.toTrackId
       if (!trackId) {return}
+      const publishGeneration = ++_trackUrlsPublishGeneration
 
       // M2 (P1-a): глушим звук СРАЗУ — не ждём IDB-фетч, старый трек не должен звучать
       try { getTransport()?.stop?.() } catch {}
@@ -165,6 +167,7 @@ export function bootAether(): void {
           // M2 (345): latency instrumentation — load-to-first-audio
           const __tLoadStart = performance.now();
           interceptor.loadTrack(record as any).then(() => {
+            if (publishGeneration !== _trackUrlsPublishGeneration) { return }
             // M2 (345): P50/P95 sampling
             try {
               const __lat = performance.now() - __tLoadStart;
@@ -190,7 +193,15 @@ export function bootAether(): void {
               // 702-F0': каждый новый трек создавал 2 blob-URL и НИКОГДА не отзывал старые.
               // Blob держит сжатую копию стема живой до revokeObjectURL ⇒ ~6-8 МиБ мусора
               // на трек, накапливается за сессию. Логика вынесена в track-urls.ts и покрыта тестом.
-              publishTrackUrls(belive, record as unknown as TrackUrlSource)
+              const published = publishTrackUrls(belive, record as unknown as TrackUrlSource)
+              const payload = {
+                trackId: String(trackId),
+                generation: publishGeneration,
+                instrumentalUrl: published.instrumentalUrl,
+                vocalsUrl: published.vocalsUrl,
+              }
+              belive.trackUrlsReady = payload
+              window.dispatchEvent(new CustomEvent('belive:track-urls-ready', { detail: payload }))
             } catch (e) {
               console.warn('[AETHER] trackUrls publish failed:', e)
             }

@@ -1,7 +1,7 @@
 ---
 description: "ПУЛЬС · горизонтальный слой [PHONE] agent-phone-audit — аудит мобильной/планшетной адаптации (read-only). Фаза-1: разведка."
 mode: all
-model: opencode/big-pickle
+model: opencode-go/deepseek-v4.1-flash
 steps: 100
 maxSteps: 120
 permission:

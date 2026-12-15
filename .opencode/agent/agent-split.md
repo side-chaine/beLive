@@ -1,7 +1,7 @@
 ---
 description: "ПУЛЬС · зонный агент [B04] agent-split — Split: отдельная разработка (важный инструмент). Формула: погружение → доклад → план Никиты. Волна-2."
 mode: all
-model: opencode/big-pickle
+model: opencode-go/deepseek-v4.1-flash
 steps: 100
 maxSteps: 130
 permission:

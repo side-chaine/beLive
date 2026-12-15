@@ -59,7 +59,7 @@ function readAudioData(): AudioData {
   }
 
   // ONE getComputedStyle call — read all vars at once
-  const cs = getComputedStyle(document.documentElement);
+  const cs = document.documentElement.style;
   const get = (name: string) => clamp01(parseFloat(cs.getPropertyValue(name)) || 0);
 
   // Try vocals-specific var, fallback to overall energy

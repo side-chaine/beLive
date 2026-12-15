@@ -1,0 +1,17 @@
+{
+  "v": 2,
+  "idem": "eef24e602d9f77dcf67b66f9f65736d18575b4b18b59d5a0773edf74ddcab68e",
+  "kind": "dispatch",
+  "agent": "007",
+  "task": "door-up-again",
+  "session": "ses_f8e3a9e56ffehIQqasKriWhgxD",
+  "text": "OPS · дверь PULSE снова лежит (:4100 не отвечает, BRO не может отправить задачу CEO — «door down» в харнессе). Подними и найди причину смерти.\n\n1) cd /home/nikit/projects/beLive\n2) ss -ltnp | grep 4100 — убедись, что порт свободен (если занят — покажи кем и СТОП)\n3) setsid nohup env PULSE_DOOR_PORT=4100 node team-m/tools/pulse-door.mjs serve > /tmp/pulse-door.log 2>&1 < /dev/null &\n4) sleep 2; curl -s http://127.0.0.1:4100/health\n5) sleep 6; curl -s http://127.0.0.1:4100/health  ← должна пережить\n\nДИАГНОСТИКА (почему умерла — важно, это уже второй раз):\n6) uptime -s — когда поднимался WSL (гипотеза: ночью WSL перезапускался и все detached-процессы умерли)\n7) tail -20 /tmp/pulse-door.log — есть ли след crash/ошибки до подъёма\n8) ps -p 1 -o comm= — systemd ли PID1 (если да — сделаем pulse-door.service с автоперезапуском, чтобы третий раз не поднимать руками)\n\nФинальный отчёт начни строкой «ОТЧЁТ:» (health ×2, pid, uptime -s, вывод ps -p 1, хвост лога).",
+  "createdAt": "2026-10-23T06:11:25.648Z",
+  "updatedAt": "2026-10-23T16:15:54.701Z",
+  "status": "done",
+  "attempts": 1,
+  "sentAt": "2026-10-23T06:11:25.682Z",
+  "deliveredAt": "2026-10-23T16:15:54.693Z",
+  "lastError": null,
+  "sessionAgent": "007"
+}

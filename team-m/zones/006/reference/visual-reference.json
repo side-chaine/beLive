@@ -1,0 +1,35 @@
+{
+  "source": "team-m/zones/006/reference/pulse-2.0-reference.png (1672x941)",
+  "canvas": { "width": 1672, "height": 941, "dpr": 1 },
+  "layout": {
+    "outer": 16,
+    "header": 60,
+    "gap": 16,
+    "left": 300,
+    "center": 940,
+    "right": 356,
+    "roadmapHeight": 106,
+    "cardRadius": 12
+  },
+  "color": {
+    "bg": "#050d16",
+    "surface": "#0b171d",
+    "surface2": "#0c171d",
+    "border": "#1b2a2f",
+    "accent": "#98e050",
+    "text": "#e6edf3",
+    "muted": "#7d8a8f",
+    "warning": "#e0a45a",
+    "danger": "#f06a5a"
+  },
+  "type": {
+    "h1": { "size": 30, "weight": 700 },
+    "h2": { "size": 24, "weight": 700 },
+    "body": { "size": 14, "weight": 400 },
+    "label": { "size": 10, "weight": 600 }
+  },
+  "notes": [
+    "Exact canvas and dominant palette sampled from PNG.",
+    "Layout values are measured from the reference geometry; final per-pixel tolerance after selectors are added."
+  ]
+}

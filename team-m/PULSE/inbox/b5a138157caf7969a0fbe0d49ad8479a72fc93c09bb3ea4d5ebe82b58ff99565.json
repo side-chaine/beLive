@@ -1,0 +1,17 @@
+{
+  "v": 2,
+  "idem": "b5a138157caf7969a0fbe0d49ad8479a72fc93c09bb3ea4d5ebe82b58ff99565",
+  "kind": "chat",
+  "agent": "MO-session-SP",
+  "task": "loop-overlap-fix",
+  "session": "ses_f4ccf5c0affeGmqyEmY3EG9ghM",
+  "text": "ПОВТОР после сбоя лимита модели. Ты — MO-session-SP. Задача: фикс нижней луп-линии Rehearsal (вариант А).\n\nПрочитай team-m/BUGS/loop-overlap/RECON.md и CONTRACTS §Кнопки-действия (не нужно). Файлы: src/components/RehearsalLyrics.tsx:897-921 (grid-путь, :915 top) и src/components/RehearsalLyrics.module.css:311-323 (.slotContainer > .loopBoundary).\n\nЧто сделать: рисовать нижнюю границу ВНУТРИ строки, без правки слот-матрицы: у .line[data-loop-end] position:relative и bottom:-2px (или ::after). Верхнюю границу — тем же механизмом при переносе первой строки. Драг не менять.\n\nПатч отдай оператору (сам код не коммить). Гейты: tsc (181 pre-existing — не ухудшать), vitest 886/886. Отчёт начни строкой ОТЧЁТ: с file:line, диффом и числами гейтов.",
+  "createdAt": "2026-10-23T17:14:05.407Z",
+  "updatedAt": "2026-10-23T17:14:05.486Z",
+  "status": "sent",
+  "attempts": 1,
+  "sentAt": "2026-10-23T17:14:05.486Z",
+  "deliveredAt": null,
+  "lastError": null,
+  "sessionAgent": "007"
+}

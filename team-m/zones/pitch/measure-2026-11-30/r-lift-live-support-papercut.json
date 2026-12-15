@@ -1,0 +1,364 @@
+{
+ "id": "r-lift-live-support-papercut-2026-12-01",
+ "threshold": 0.02,
+ "window": 8,
+ "sr": 48000,
+ "tracks": {
+  "breaking-the-habit": {
+   "offset": -0.0436,
+   "pcmSha": "077ca241c2a2485066327bfd4f7b4d9316cd9f9ef6630aacc544d5875235def0",
+   "frames": 7105,
+   "variants": {
+    "baseline": {
+     "liftedFrames": 0,
+     "notes": 494,
+     "matched": 219,
+     "oct": 62,
+     "refCount": 388
+    },
+    "unconditional": {
+     "liftedFrames": 3289,
+     "notes": 443,
+     "matched": 281,
+     "oct": 12,
+     "refCount": 388
+    },
+    "supportTime": {
+     "liftedFrames": 3215,
+     "notes": 452,
+     "matched": 283,
+     "oct": 13,
+     "refCount": 388
+    },
+    "supportOctave": {
+     "liftedFrames": 2536,
+     "notes": 455,
+     "matched": 289,
+     "oct": 11,
+     "refCount": 388
+    }
+   }
+  },
+  "crawling": {
+   "offset": -0.0603,
+   "pcmSha": "920bee43d057e4814f097292d10c64de6d8237f44f70e4e1952c1a4bc3ef9df7",
+   "frames": 7369,
+   "variants": {
+    "baseline": {
+     "liftedFrames": 0,
+     "notes": 516,
+     "matched": 175,
+     "oct": 73,
+     "refCount": 409
+    },
+    "unconditional": {
+     "liftedFrames": 3394,
+     "notes": 434,
+     "matched": 217,
+     "oct": 18,
+     "refCount": 409
+    },
+    "supportTime": {
+     "liftedFrames": 3343,
+     "notes": 441,
+     "matched": 220,
+     "oct": 14,
+     "refCount": 409
+    },
+    "supportOctave": {
+     "liftedFrames": 2662,
+     "notes": 450,
+     "matched": 221,
+     "oct": 19,
+     "refCount": 409
+    }
+   }
+  },
+  "from-the-inside": {
+   "offset": -0.0342,
+   "pcmSha": "617aa102200774dd3afb50ff80043d95d28f56ad5caf756c68a31f5eea526b12",
+   "frames": 6375,
+   "variants": {
+    "baseline": {
+     "liftedFrames": 0,
+     "notes": 450,
+     "matched": 176,
+     "oct": 48,
+     "refCount": 287
+    },
+    "unconditional": {
+     "liftedFrames": 2595,
+     "notes": 386,
+     "matched": 195,
+     "oct": 18,
+     "refCount": 287
+    },
+    "supportTime": {
+     "liftedFrames": 2541,
+     "notes": 390,
+     "matched": 196,
+     "oct": 15,
+     "refCount": 287
+    },
+    "supportOctave": {
+     "liftedFrames": 1866,
+     "notes": 391,
+     "matched": 199,
+     "oct": 15,
+     "refCount": 287
+    }
+   }
+  },
+  "in-the-end": {
+   "offset": -0.0561,
+   "pcmSha": "42a9c8e6c33f2aab731d63d9234994645f0aaa2fafd6506cf12c1ef5f0a27be3",
+   "frames": 7395,
+   "variants": {
+    "baseline": {
+     "liftedFrames": 0,
+     "notes": 501,
+     "matched": 202,
+     "oct": 55,
+     "refCount": 361
+    },
+    "unconditional": {
+     "liftedFrames": 3121,
+     "notes": 450,
+     "matched": 219,
+     "oct": 19,
+     "refCount": 361
+    },
+    "supportTime": {
+     "liftedFrames": 3000,
+     "notes": 446,
+     "matched": 217,
+     "oct": 20,
+     "refCount": 361
+    },
+    "supportOctave": {
+     "liftedFrames": 2271,
+     "notes": 444,
+     "matched": 232,
+     "oct": 19,
+     "refCount": 361
+    }
+   }
+  },
+  "one-step-closer": {
+   "offset": -0.0292,
+   "pcmSha": "53651736dad335fbac5630b89ca231d24083de1b062b4a563d1da9f74d6f787d",
+   "frames": 4814,
+   "variants": {
+    "baseline": {
+     "liftedFrames": 0,
+     "notes": 358,
+     "matched": 98,
+     "oct": 34,
+     "refCount": 198
+    },
+    "unconditional": {
+     "liftedFrames": 2134,
+     "notes": 325,
+     "matched": 129,
+     "oct": 9,
+     "refCount": 198
+    },
+    "supportTime": {
+     "liftedFrames": 2133,
+     "notes": 325,
+     "matched": 129,
+     "oct": 9,
+     "refCount": 198
+    },
+    "supportOctave": {
+     "liftedFrames": 1526,
+     "notes": 323,
+     "matched": 130,
+     "oct": 6,
+     "refCount": 198
+    }
+   }
+  },
+  "points-of-authority": {
+   "offset": -0.0172,
+   "pcmSha": "091361ac7c25bab927f03599e8c18f8b9c9dcfe8a4991766363f360c0b4df3ca",
+   "frames": 7440,
+   "variants": {
+    "baseline": {
+     "liftedFrames": 0,
+     "notes": 500,
+     "matched": 155,
+     "oct": 48,
+     "refCount": 372
+    },
+    "unconditional": {
+     "liftedFrames": 3393,
+     "notes": 486,
+     "matched": 177,
+     "oct": 23,
+     "refCount": 372
+    },
+    "supportTime": {
+     "liftedFrames": 3371,
+     "notes": 486,
+     "matched": 178,
+     "oct": 23,
+     "refCount": 372
+    },
+    "supportOctave": {
+     "liftedFrames": 2219,
+     "notes": 519,
+     "matched": 201,
+     "oct": 24,
+     "refCount": 372
+    }
+   }
+  },
+  "unforgiven-ii": {
+   "offset": -0.0382,
+   "pcmSha": "497bee327a601cd4d6c102984b58ba9b1b8fc87c0fffa9191b7e1de9ab1d68fe",
+   "frames": 11384,
+   "variants": {
+    "baseline": {
+     "liftedFrames": 0,
+     "notes": 736,
+     "matched": 350,
+     "oct": 57,
+     "refCount": 569
+    },
+    "unconditional": {
+     "liftedFrames": 3793,
+     "notes": 663,
+     "matched": 384,
+     "oct": 20,
+     "refCount": 569
+    },
+    "supportTime": {
+     "liftedFrames": 3568,
+     "notes": 671,
+     "matched": 384,
+     "oct": 19,
+     "refCount": 569
+    },
+    "supportOctave": {
+     "liftedFrames": 2788,
+     "notes": 687,
+     "matched": 390,
+     "oct": 21,
+     "refCount": 569
+    }
+   }
+  },
+  "with-you": {
+   "offset": -0.0285,
+   "pcmSha": "a1599803debbe2e72e7a9edbe4cfdb6e689567478e27596535c77f539102a65e",
+   "frames": 6873,
+   "variants": {
+    "baseline": {
+     "liftedFrames": 0,
+     "notes": 479,
+     "matched": 147,
+     "oct": 38,
+     "refCount": 306
+    },
+    "unconditional": {
+     "liftedFrames": 2746,
+     "notes": 471,
+     "matched": 166,
+     "oct": 28,
+     "refCount": 306
+    },
+    "supportTime": {
+     "liftedFrames": 2733,
+     "notes": 470,
+     "matched": 166,
+     "oct": 30,
+     "refCount": 306
+    },
+    "supportOctave": {
+     "liftedFrames": 2028,
+     "notes": 478,
+     "matched": 173,
+     "oct": 23,
+     "refCount": 306
+    }
+   }
+  },
+  "papercut": {
+   "offset": -0.0268,
+   "pcmSha": "13fe78019ddff203c4fbf5e566c6f71cc9bdd8a29f6908f5a2e78474a69381c6",
+   "frames": 6507,
+   "variants": {
+    "baseline": {
+     "liftedFrames": 0,
+     "notes": 411,
+     "matched": 142,
+     "oct": 23,
+     "refCount": 233
+    },
+    "unconditional": {
+     "liftedFrames": 2383,
+     "notes": 396,
+     "matched": 117,
+     "oct": 22,
+     "refCount": 233
+    },
+    "supportTime": {
+     "liftedFrames": 2325,
+     "notes": 401,
+     "matched": 117,
+     "oct": 23,
+     "refCount": 233
+    },
+    "supportOctave": {
+     "liftedFrames": 1257,
+     "notes": 440,
+     "matched": 142,
+     "oct": 23,
+     "refCount": 233
+    }
+   }
+  }
+ },
+ "papercut": {
+  "classes": {
+   "tp": {
+    "frames": 342,
+    "notesWithClass": 114,
+    "lenFramesMed": 8.446874999999965,
+    "sigmaWithinNoteCentsMed": 11.420519810838071,
+    "sigmaWithinNoteCentsP90": 53.676439798206815,
+    "depthMed": 0.17126184701919556,
+    "midiMed": 52,
+    "rMed": 0.0006379740893214462,
+    "rP01": 0.000006408398291707857,
+    "rP99": 0.012785572996750164
+   },
+   "fp": {
+    "frames": 422,
+    "notesWithClass": 105,
+    "lenFramesMed": 8.835937500000224,
+    "sigmaWithinNoteCentsMed": 11.997328297705106,
+    "sigmaWithinNoteCentsP90": 49.304570233921936,
+    "depthMed": 0.14267204701900482,
+    "midiMed": 52,
+    "rMed": 0.0010651053404796516,
+    "rP01": 0.00000461956979746251,
+    "rP99": 0.018473072955701574
+   },
+   "missed": {
+    "frames": 32,
+    "notesWithClass": 21,
+    "lenFramesMed": 9.375000000000133,
+    "sigmaWithinNoteCentsMed": 22.13575476490424,
+    "sigmaWithinNoteCentsP90": 67.02696805407548,
+    "depthMed": 0.14292341470718384,
+    "midiMed": 42,
+    "rMed": 0.05928721999407296,
+    "rP01": 0.021482919161711536,
+    "rP99": 2232.660210517151
+   }
+  }
+ },
+ "harnessSha": "d971ad7137c7afa6674dab7ef9129dabfd8fdc2edb9534338caf111d3c0e0d9d"
+}

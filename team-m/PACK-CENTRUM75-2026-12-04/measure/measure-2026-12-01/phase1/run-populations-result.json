@@ -1,0 +1,230 @@
+{
+ "agg": {
+  "splitNeeded": 803,
+  "reTimeable": 6,
+  "isolatedOurs": 315,
+  "droppedLowSnr": 10,
+  "droppedShort": 617,
+  "popP": 441,
+  "popC": 492,
+  "validStrata": 0,
+  "depthMax": null
+ },
+ "perTrack": {
+  "breaking-the-habit": {
+   "components": {
+    "n": 210,
+    "split": 91,
+    "reTime": 2,
+    "clean": 117,
+    "splitNeeded": 143,
+    "reTimeable": 2,
+    "isolatedOurs": 17
+   },
+   "populations": {
+    "rows": 197,
+    "popP": 91,
+    "popC": 97,
+    "byStratum": {
+     "10-14": null,
+     "15-19": null,
+     "20-29": null,
+     "30+": null
+    },
+    "counts": {
+     "10-14": {
+      "p": 46,
+      "c": 17
+     },
+     "15-19": {
+      "p": 15,
+      "c": 5
+     },
+     "20-29": {
+      "p": 21,
+      "c": 30
+     },
+     "30+": {
+      "p": 9,
+      "c": 45
+     }
+    },
+    "droppedLowSnr": 3,
+    "droppedShort": 71,
+    "depthMax": null
+   }
+  },
+  "crawling": {
+   "components": {
+    "n": 222,
+    "split": 101,
+    "reTime": 1,
+    "clean": 120,
+    "splitNeeded": 161,
+    "reTimeable": 1,
+    "isolatedOurs": 64
+   },
+   "populations": {
+    "rows": 196,
+    "popP": 77,
+    "popC": 98,
+    "byStratum": {
+     "10-14": null,
+     "15-19": null,
+     "20-29": null,
+     "30+": null
+    },
+    "counts": {
+     "10-14": {
+      "p": 43,
+      "c": 23
+     },
+     "15-19": {
+      "p": 11,
+      "c": 15
+     },
+     "20-29": {
+      "p": 14,
+      "c": 21
+     },
+     "30+": {
+      "p": 9,
+      "c": 39
+     }
+    },
+    "droppedLowSnr": 2,
+    "droppedShort": 128,
+    "depthMax": null
+   }
+  },
+  "in-the-end": {
+   "components": {
+    "n": 186,
+    "split": 79,
+    "reTime": 0,
+    "clean": 107,
+    "splitNeeded": 149,
+    "reTimeable": 0,
+    "isolatedOurs": 72
+   },
+   "populations": {
+    "rows": 188,
+    "popP": 70,
+    "popC": 90,
+    "byStratum": {
+     "10-14": null,
+     "15-19": null,
+     "20-29": null,
+     "30+": null
+    },
+    "counts": {
+     "10-14": {
+      "p": 38,
+      "c": 19
+     },
+     "15-19": {
+      "p": 18,
+      "c": 12
+     },
+     "20-29": {
+      "p": 8,
+      "c": 22
+     },
+     "30+": {
+      "p": 6,
+      "c": 37
+     }
+    },
+    "droppedLowSnr": 4,
+    "droppedShort": 104,
+    "depthMax": null
+   }
+  },
+  "points-of-authority": {
+   "components": {
+    "n": 243,
+    "split": 94,
+    "reTime": 0,
+    "clean": 149,
+    "splitNeeded": 123,
+    "reTimeable": 0,
+    "isolatedOurs": 95
+   },
+   "populations": {
+    "rows": 182,
+    "popP": 84,
+    "popC": 70,
+    "byStratum": {
+     "10-14": null,
+     "15-19": null,
+     "20-29": null,
+     "30+": null
+    },
+    "counts": {
+     "10-14": {
+      "p": 52,
+      "c": 17
+     },
+     "15-19": {
+      "p": 18,
+      "c": 24
+     },
+     "20-29": {
+      "p": 12,
+      "c": 12
+     },
+     "30+": {
+      "p": 2,
+      "c": 17
+     }
+    },
+    "droppedLowSnr": 1,
+    "droppedShort": 175,
+    "depthMax": null
+   }
+  },
+  "unforgiven-ii": {
+   "components": {
+    "n": 312,
+    "split": 146,
+    "reTime": 3,
+    "clean": 163,
+    "splitNeeded": 227,
+    "reTimeable": 3,
+    "isolatedOurs": 67
+   },
+   "populations": {
+    "rows": 288,
+    "popP": 119,
+    "popC": 137,
+    "byStratum": {
+     "10-14": null,
+     "15-19": null,
+     "20-29": null,
+     "30+": null
+    },
+    "counts": {
+     "10-14": {
+      "p": 50,
+      "c": 21
+     },
+     "15-19": {
+      "p": 30,
+      "c": 10
+     },
+     "20-29": {
+      "p": 24,
+      "c": 37
+     },
+     "30+": {
+      "p": 15,
+      "c": 69
+     }
+    },
+    "droppedLowSnr": 0,
+    "droppedShort": 139,
+    "depthMax": null
+   }
+  }
+ }
+}

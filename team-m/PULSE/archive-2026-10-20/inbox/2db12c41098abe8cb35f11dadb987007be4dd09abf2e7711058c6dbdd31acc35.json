@@ -1,0 +1,17 @@
+{
+  "v": 2,
+  "idem": "2db12c41098abe8cb35f11dadb987007be4dd09abf2e7711058c6dbdd31acc35",
+  "kind": "chat",
+  "agent": "Sync",
+  "task": "connect",
+  "session": "ses_f8a0629d8ffew4puyEKPdgflcO",
+  "text": "PULSE: связь установлена. Это пинг через дверь, отвечать не обязательно.",
+  "createdAt": "2026-10-19T12:35:27.426Z",
+  "updatedAt": "2026-10-19T15:10:21.892Z",
+  "status": "done",
+  "attempts": 1,
+  "sentAt": "2026-10-19T12:35:27.496Z",
+  "deliveredAt": "2026-10-19T15:10:21.882Z",
+  "lastError": null,
+  "sessionAgent": "007"
+}

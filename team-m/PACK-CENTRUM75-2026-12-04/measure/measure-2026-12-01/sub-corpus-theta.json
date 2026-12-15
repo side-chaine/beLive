@@ -1,0 +1,508 @@
+{
+ "perTrack": [
+  {
+   "slug": "breaking-the-habit",
+   "frames": 7105,
+   "baseMatched": 219,
+   "baseOct1": 75,
+   "baseOct2": 0,
+   "perTheta": {
+    "t0.005": {
+     "matched": 285,
+     "oct1": 9,
+     "oct2": 1
+    },
+    "t0.01": {
+     "matched": 287,
+     "oct1": 7,
+     "oct2": 1
+    },
+    "t0.02": {
+     "matched": 290,
+     "oct1": 7,
+     "oct2": 1
+    },
+    "t0.03": {
+     "matched": 289,
+     "oct1": 6,
+     "oct2": 1
+    },
+    "t0.05": {
+     "matched": 295,
+     "oct1": 10,
+     "oct2": 1
+    },
+    "t0.1": {
+     "matched": 294,
+     "oct1": 10,
+     "oct2": 2
+    },
+    "t0.2": {
+     "matched": 284,
+     "oct1": 15,
+     "oct2": 2
+    }
+   }
+  },
+  {
+   "slug": "crawling",
+   "frames": 7369,
+   "baseMatched": 175,
+   "baseOct1": 88,
+   "baseOct2": 2,
+   "perTheta": {
+    "t0.005": {
+     "matched": 218,
+     "oct1": 43,
+     "oct2": 0
+    },
+    "t0.01": {
+     "matched": 222,
+     "oct1": 41,
+     "oct2": 0
+    },
+    "t0.02": {
+     "matched": 223,
+     "oct1": 37,
+     "oct2": 1
+    },
+    "t0.03": {
+     "matched": 235,
+     "oct1": 25,
+     "oct2": 1
+    },
+    "t0.05": {
+     "matched": 227,
+     "oct1": 17,
+     "oct2": 1
+    },
+    "t0.1": {
+     "matched": 220,
+     "oct1": 17,
+     "oct2": 1
+    },
+    "t0.2": {
+     "matched": 204,
+     "oct1": 22,
+     "oct2": 2
+    }
+   }
+  },
+  {
+   "slug": "from-the-inside",
+   "frames": 6375,
+   "baseMatched": 176,
+   "baseOct1": 49,
+   "baseOct2": 0,
+   "perTheta": {
+    "t0.005": {
+     "matched": 199,
+     "oct1": 13,
+     "oct2": 1
+    },
+    "t0.01": {
+     "matched": 199,
+     "oct1": 12,
+     "oct2": 1
+    },
+    "t0.02": {
+     "matched": 198,
+     "oct1": 12,
+     "oct2": 1
+    },
+    "t0.03": {
+     "matched": 193,
+     "oct1": 11,
+     "oct2": 1
+    },
+    "t0.05": {
+     "matched": 190,
+     "oct1": 12,
+     "oct2": 1
+    },
+    "t0.1": {
+     "matched": 189,
+     "oct1": 18,
+     "oct2": 1
+    },
+    "t0.2": {
+     "matched": 187,
+     "oct1": 19,
+     "oct2": 1
+    }
+   }
+  },
+  {
+   "slug": "in-the-end",
+   "frames": 7395,
+   "baseMatched": 202,
+   "baseOct1": 52,
+   "baseOct2": 1,
+   "perTheta": {
+    "t0.005": {
+     "matched": 233,
+     "oct1": 20,
+     "oct2": 1
+    },
+    "t0.01": {
+     "matched": 222,
+     "oct1": 21,
+     "oct2": 1
+    },
+    "t0.02": {
+     "matched": 217,
+     "oct1": 19,
+     "oct2": 1
+    },
+    "t0.03": {
+     "matched": 217,
+     "oct1": 18,
+     "oct2": 1
+    },
+    "t0.05": {
+     "matched": 216,
+     "oct1": 19,
+     "oct2": 1
+    },
+    "t0.1": {
+     "matched": 214,
+     "oct1": 20,
+     "oct2": 1
+    },
+    "t0.2": {
+     "matched": 208,
+     "oct1": 25,
+     "oct2": 1
+    }
+   }
+  },
+  {
+   "slug": "one-step-closer",
+   "frames": 4814,
+   "baseMatched": 98,
+   "baseOct1": 48,
+   "baseOct2": 2,
+   "perTheta": {
+    "t0.005": {
+     "matched": 113,
+     "oct1": 19,
+     "oct2": 1
+    },
+    "t0.01": {
+     "matched": 116,
+     "oct1": 18,
+     "oct2": 1
+    },
+    "t0.02": {
+     "matched": 116,
+     "oct1": 14,
+     "oct2": 1
+    },
+    "t0.03": {
+     "matched": 112,
+     "oct1": 12,
+     "oct2": 1
+    },
+    "t0.05": {
+     "matched": 112,
+     "oct1": 11,
+     "oct2": 1
+    },
+    "t0.1": {
+     "matched": 113,
+     "oct1": 11,
+     "oct2": 1
+    },
+    "t0.2": {
+     "matched": 113,
+     "oct1": 14,
+     "oct2": 2
+    }
+   }
+  },
+  {
+   "slug": "papercut",
+   "frames": 6507,
+   "baseMatched": 142,
+   "baseOct1": 17,
+   "baseOct2": 0,
+   "perTheta": {
+    "t0.005": {
+     "matched": 151,
+     "oct1": 13,
+     "oct2": 4
+    },
+    "t0.01": {
+     "matched": 149,
+     "oct1": 13,
+     "oct2": 3
+    },
+    "t0.02": {
+     "matched": 150,
+     "oct1": 14,
+     "oct2": 2
+    },
+    "t0.03": {
+     "matched": 150,
+     "oct1": 13,
+     "oct2": 2
+    },
+    "t0.05": {
+     "matched": 145,
+     "oct1": 15,
+     "oct2": 3
+    },
+    "t0.1": {
+     "matched": 137,
+     "oct1": 17,
+     "oct2": 5
+    },
+    "t0.2": {
+     "matched": 126,
+     "oct1": 23,
+     "oct2": 5
+    }
+   }
+  },
+  {
+   "slug": "points-of-authority",
+   "frames": 7440,
+   "baseMatched": 155,
+   "baseOct1": 72,
+   "baseOct2": 4,
+   "perTheta": {
+    "t0.005": {
+     "matched": 198,
+     "oct1": 37,
+     "oct2": 6
+    },
+    "t0.01": {
+     "matched": 202,
+     "oct1": 31,
+     "oct2": 8
+    },
+    "t0.02": {
+     "matched": 205,
+     "oct1": 29,
+     "oct2": 7
+    },
+    "t0.03": {
+     "matched": 211,
+     "oct1": 23,
+     "oct2": 8
+    },
+    "t0.05": {
+     "matched": 207,
+     "oct1": 24,
+     "oct2": 11
+    },
+    "t0.1": {
+     "matched": 200,
+     "oct1": 25,
+     "oct2": 12
+    },
+    "t0.2": {
+     "matched": 181,
+     "oct1": 36,
+     "oct2": 14
+    }
+   }
+  },
+  {
+   "slug": "unforgiven-ii",
+   "frames": 11384,
+   "baseMatched": 350,
+   "baseOct1": 83,
+   "baseOct2": 0,
+   "perTheta": {
+    "t0.005": {
+     "matched": 389,
+     "oct1": 36,
+     "oct2": 1
+    },
+    "t0.01": {
+     "matched": 389,
+     "oct1": 33,
+     "oct2": 1
+    },
+    "t0.02": {
+     "matched": 388,
+     "oct1": 31,
+     "oct2": 1
+    },
+    "t0.03": {
+     "matched": 391,
+     "oct1": 26,
+     "oct2": 1
+    },
+    "t0.05": {
+     "matched": 390,
+     "oct1": 27,
+     "oct2": 2
+    },
+    "t0.1": {
+     "matched": 380,
+     "oct1": 32,
+     "oct2": 2
+    },
+    "t0.2": {
+     "matched": 374,
+     "oct1": 44,
+     "oct2": 2
+    }
+   }
+  },
+  {
+   "slug": "with-you",
+   "frames": 6873,
+   "baseMatched": 147,
+   "baseOct1": 50,
+   "baseOct2": 0,
+   "perTheta": {
+    "t0.005": {
+     "matched": 190,
+     "oct1": 29,
+     "oct2": 0
+    },
+    "t0.01": {
+     "matched": 191,
+     "oct1": 24,
+     "oct2": 0
+    },
+    "t0.02": {
+     "matched": 195,
+     "oct1": 21,
+     "oct2": 1
+    },
+    "t0.03": {
+     "matched": 195,
+     "oct1": 25,
+     "oct2": 1
+    },
+    "t0.05": {
+     "matched": 189,
+     "oct1": 25,
+     "oct2": 3
+    },
+    "t0.1": {
+     "matched": 182,
+     "oct1": 23,
+     "oct2": 6
+    },
+    "t0.2": {
+     "matched": 180,
+     "oct1": 33,
+     "oct2": 8
+    }
+   }
+  }
+ ],
+ "gate": {
+  "base": {
+   "matched": 1664,
+   "oct1": 534,
+   "oct2": 9
+  },
+  "t0.005": {
+   "matched": 1976,
+   "oct1": 219,
+   "oct2": 15,
+   "fixed": 565,
+   "broken": 253
+  },
+  "t0.01": {
+   "matched": 1977,
+   "oct1": 200,
+   "oct2": 16,
+   "fixed": 588,
+   "broken": 275
+  },
+  "t0.02": {
+   "matched": 1982,
+   "oct1": 184,
+   "oct2": 16,
+   "fixed": 613,
+   "broken": 295
+  },
+  "t0.03": {
+   "matched": 1993,
+   "oct1": 159,
+   "oct2": 17,
+   "fixed": 643,
+   "broken": 314
+  },
+  "t0.05": {
+   "matched": 1971,
+   "oct1": 160,
+   "oct2": 24,
+   "fixed": 652,
+   "broken": 345
+  },
+  "t0.1": {
+   "matched": 1929,
+   "oct1": 173,
+   "oct2": 31,
+   "fixed": 650,
+   "broken": 385
+  },
+  "t0.2": {
+   "matched": 1857,
+   "oct1": 231,
+   "oct2": 37,
+   "fixed": 643,
+   "broken": 450
+  }
+ },
+ "sweep": {
+  "t0.005": {
+   "lifted": 11804,
+   "fixed": 8744,
+   "broken": 1668,
+   "worsened": 962,
+   "touched": 21698
+  },
+  "t0.01": {
+   "lifted": 13010,
+   "fixed": 9355,
+   "broken": 1668,
+   "worsened": 923,
+   "touched": 22338
+  },
+  "t0.02": {
+   "lifted": 14126,
+   "fixed": 9867,
+   "broken": 1654,
+   "worsened": 893,
+   "touched": 22928
+  },
+  "t0.03": {
+   "lifted": 15093,
+   "fixed": 10446,
+   "broken": 1597,
+   "worsened": 889,
+   "touched": 23642
+  },
+  "t0.05": {
+   "lifted": 16284,
+   "fixed": 11040,
+   "broken": 1790,
+   "worsened": 860,
+   "touched": 24553
+  },
+  "t0.1": {
+   "lifted": 17549,
+   "fixed": 11222,
+   "broken": 2414,
+   "worsened": 832,
+   "touched": 25864
+  },
+  "t0.2": {
+   "lifted": 18505,
+   "fixed": 11089,
+   "broken": 3205,
+   "worsened": 759,
+   "touched": 27229
+  }
+ },
+ "note": "кадровые fixed/broken/worsened считаны по ref-меткам кадра (допуск ±1пт: классы 0 / −12 / +12)"
+}

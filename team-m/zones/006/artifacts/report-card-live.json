@@ -1,0 +1,26 @@
+{
+  "data": {
+    "body": "Pulse Harness — панель управления агентами\nКонтакты и активные задачи\nЧат агента\nШаги и состояние\nPulse\nHarness\nopencode\nконтакт: MO-release\nмо\nAtria-Dawn-Preview\nCEO\nДорожная карта\nФ0 · Фиксация месяца\n4/8\n164 dirty — срез дерева\nB08 D1 — paste → Sync\nB08 D2 — абзацы → блоки\nB08 D3 — авто-блоки\nB08 D4 — catalog-close + V3 URL retry\nКоммита нет\nЖивой баг upload×stem\nЖивой смоук B08\nФ0.5 · Тест D4\n0/1\nD4-тест до коммита\nФ1 · CF-батч\n0/2\nРотация BOT_TOKEN\nCF-junction 3 violations\nФ2 · Пилот MO-track-loader\n0/1\nПилот после Ф0\nФ3 · upload × stem\n0/1\nЖивой баг {label} vs {position}\nФ4 · Гигиена реестра\n0/1\ncheck-secrets в verify:ci\n29%\nКОНТАКТЫ\n17\n‹\nШТАБ\n2\nEO\nCEO\nCEO\nCEO · Стратег\nсессия\nck\n003_Dock\ncoordinator\n003_Dock · хранитель порядка\nработает\nАКТИВНЫЕ · B08 · БОЕВАЯ ФИКСАЦИЯ (Ф0)\nБРИФИНГ\nf0-b08-battle · брифинг отправлен\nSY\nMO-sync-word\nсессия\nUP\nMO-upload\nсессия\nST\nMO-stem\nсессия\nАКТИВНЫЕ · B08 · МАРКЕРЫ: СТАТУС P0\nБРИФИНГ\nb08-markers-status · брифинг отправлен\nSY\nSync\nсессия\nАКТИВНЫЕ · MO-RELEASE · ПЕРВЫЙ АУДИТ КОНТУРА\nБРИФИНГ\nrelease-audit-01 · брифинг отправлен\nRE\nMO-release\nсессия\nMO · LIVE\n5\nDO\nMO-dock\nlive\n—\nLO\nMO-loop\nlive\n—\nMO\nMO-mode-switch\nlive\n—\nST\nMO-stem\nlive\n—\nPR\nMO-practice\nlive\n—\nнет сессии\nMO · FORMED\n11\nEN\nMO-engine-v3\nformed\n—\nUP\nMO-upload\nformed\n—\nTR\nMO-transport\nformed\n—\nнет сессии\nSY\nMO-sync-word\nformed\n—\nLY\nMO-lyrics\nformed\n—\nнет сессии\nWE\nMO-welcome\nformed\n—\nнет сессии\nUS\nMO-user-room\nformed\n—\nSE\nMO-session-SP\nformed\n—\nUS\nMO-usage\nformed\n—\nнет сессии\nTR\nMO-track-loader\nformed\n—\nV3\nMO-v3-interceptor\nformed\n—\nнет сессии\nMO · NEW\n1\nCA\nMO-catalog\nnew\n—\nнет сессии\nMO-release\nMO-release · idle\n▪\nMO-release\nзакончил\nтолько статус\nA-5 · release-audit-01 · Ты — MO-release, новый агент релизного контура beLive. Владелец: фиксация рабочего дерева, коммит-пакеты, CI-гейты, деплой и живой смоук. Первый прогон — READ-ONLY аудит. НЕ править код, НЕ коммитить, НЕ деплоить, НЕ трогать сайт. Причина создания: месяц работы лежит только на диске; последний код",
+    "cards": [
+      {
+        "text": "▤\nrelease-audit-01 · READ-ONLY\nmo · отчёт готов\n● Отчёт готов\nСводка\nA-5 · release-audit-01 · READ-ONLY Блокер исполнения (сразу, честно): в сессии MO-release toolset — только read/glob/grep; edit: deny, bash: deny (.opencode/agent/mo.md:7-13, team-m/AGENT-PERMISSIONS.json:55-61). Поэтому: - git status, git hash-object, tsc, vitest я не исполнял — беру последние живые замеры с источнико\nПоказать полный лог"
+      },
+      {
+        "text": "▤\nСразу по п.6: записать файл не могу — в сессии MO-release нет write-инструмента (edit: deny, bash: deny: .opencode/agent\nmo · отчёт готов\n● Отчёт готов\nСводка\nСразу по п.6: записать файл не могу — в сессии MO-release нет write-инструмента (edit: deny, bash: deny: .opencode/agent/mo.md:7-13, team-m/AGENT-PERMISSIONS.json:55-61). team pack пишет только в team-m/.tmp/, не в drafts/. Ниже — готовое содержимое артефакта; нужен Оператор или write-право на team-m/zones/mo-release/d\nПоказать полный ло"
+      },
+      {
+        "text": "▤\nВывод: Вся волна B08 (15 кодовых файлов) и P0 маркеров существуют только в рабочем дереве: HEAD e09b4b7 (19.10, registry\nmo · отчёт готов\n● Отчёт готов\nВывод\nВся волна B08 (15 кодовых файлов) и P0 маркеров существуют только в рабочем дереве: HEAD e09b4b7 (19.10, registry), последний кодовый коммит 67e5e92 (05.10). Ни B08 D1–D4, ни P0 не закоммичены и не задеплоены, поэтому живое поведение клавиш 1/2 на сайте не подтверждено. Гейты зелёные только по регрессии: D1 и D4 не имеют тестов, CI не зап"
+      }
+    ],
+    "headings": [
+      "Pulse Harness — панель управления агентами",
+      "Контакты и активные задачи",
+      "Чат агента",
+      "Шаги и состояние",
+      "release-audit-01 · READ-ONLY",
+      "Сразу по п.6: записать файл не могу — в сессии MO-release нет write-инструмента (edit: deny, bash: deny: .opencode/agent",
+      "Вывод: Вся волна B08 (15 кодовых файлов) и P0 маркеров существуют только в рабочем дереве: HEAD e09b4b7 (19.10, registry"
+    ]
+  },
+  "errs": []
+}

@@ -1,0 +1,32 @@
+{
+  "repeatPairs": [
+    {
+      "collectorOn": false,
+      "delayMeanMs": 2.082,
+      "delayP95Ms": 9,
+      "cbP95Ms": null,
+      "cbN": 0
+    },
+    {
+      "collectorOn": true,
+      "delayMeanMs": 2.005,
+      "delayP95Ms": 8.8,
+      "cbP95Ms": 0.1,
+      "cbN": 494
+    },
+    {
+      "collectorOn": false,
+      "delayMeanMs": 2.104,
+      "delayP95Ms": 8.7,
+      "cbP95Ms": null,
+      "cbN": 0
+    },
+    {
+      "collectorOn": true,
+      "delayMeanMs": 1.674,
+      "delayP95Ms": 7.6,
+      "cbP95Ms": 0.1,
+      "cbN": 493
+    }
+  ]
+}

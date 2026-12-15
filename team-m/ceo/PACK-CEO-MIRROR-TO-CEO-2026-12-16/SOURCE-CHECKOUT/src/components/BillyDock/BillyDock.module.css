@@ -1,0 +1,986 @@
+/* ═══ BillyDock — Animated Mascot ═══ */
+
+/* ── Root container ── */
+.root {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 999996;
+  width: 64px;
+  height: 91px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  /* transform задаётся через JS: translate(pixelX, pixelY) scaleX(facing) */
+  /* INV-BILLY-INITPOS: начальная позиция = useLayoutEffect */
+}
+
+/* ═══ Billy Color System — Data-Driven Foundation ═══ */
+/* Defaults (normal mode) — door to future customization */
+.root {
+  --bl-billy-eye-bg: white;
+  --bl-billy-pupil: #0a0a0a;
+  --bl-billy-mood: #666666;
+}
+
+/* Focus Mode — плавный переход глаз через CSS vars */
+[data-billy-control="true"] .root {
+  --bl-billy-eye-bg: #ff4444;
+  --bl-billy-pupil: #ffffff;
+  --bl-billy-mood: #f97316;
+}
+
+/* will-change: transform только когда Билли в движении */
+.moving {
+  will-change: transform;
+}
+
+.root:hover {
+  opacity: 0.85;
+}
+
+.root:focus-visible {
+  outline: 2px solid var(--bl-accent, #9b59b6);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Active state when TrackInfoBoard is open ── */
+.boardOpen {
+  opacity: 1;
+}
+
+.boardOpen::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--bl-accent, #9b59b6);
+  box-shadow: 0 0 6px var(--bl-accent, #9b59b6);
+}
+
+
+/* ═══ SVG Elements ═══ */
+.billy {
+  overflow: visible;
+  display: block;
+}
+
+  /* ── Ground shadow (HTML div — independent of SVG transforms) ── */
+  .shadow {
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    width: 40px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.12);
+    transform: translateX(-50%);
+    pointer-events: none;
+    transition: transform 0.3s ease, opacity 0.3s ease, width 0.3s ease;
+  }
+
+  .jump .shadow {
+    width: 20px;
+    opacity: 0.05;
+  }
+
+  .dance .shadow {
+    width: 44px;
+    opacity: 0.15;
+  }
+
+  .sleep .shadow {
+    width: 32px;
+    opacity: 0.06;
+  }
+
+/* ── Animated groups — outer (CSS keyframes) ── */
+.legL, .legR, .armL, .armR, .head, .eyes {
+  transform-box: view-box;
+}
+
+.eyes {
+  transform-origin: 70px 68px;
+}
+
+/* Eye background transition — smooth Focus Mode */
+.eyes ellipse {
+  transition: fill 0.3s ease;
+}
+
+.armL {
+  transform-origin: 46px 114px;
+}
+
+.armR {
+  transform-origin: 94px 114px;
+}
+
+.legL {
+  transform-origin: 54px 158px;
+}
+
+.legR {
+  transform-origin: 86px 158px;
+}
+
+.head {
+  transform-origin: 70px 60px;
+}
+
+  /* ── Loop indicator dot on collar ── */
+  .loopDot {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .loopActive .loopDot {
+    opacity: 1;
+    animation: loopDotPulse 1.5s ease-in-out infinite;
+  }
+  @keyframes loopDotPulse {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.25); }
+  }
+
+  /* ── Recording indicator dot on head ── */
+  .recDot {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .recActive .recDot {
+    opacity: 1;
+    animation: recDotPulse 1s ease-in-out infinite;
+  }
+  @keyframes recDotPulse {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.3); }
+  }
+
+/* ── Inner reactive groups (JS-driven micro-transforms) ── */
+.bodyReactive,
+.armLReactive,
+.armRReactive,
+.headReactive {
+  transform-box: view-box;
+}
+
+/* ── Pupils — positioned via inline attrs (Phase 1.5: eye tracking) ── */
+.pupilL, .pupilR {
+  /* cx/cy animated via JS refs in Phase 1.5 */
+}
+
+/* ── Block color glow on eyes/head ── */
+.eyesGlow {
+  filter: drop-shadow(0 0 4px var(--bl-billy-block-color, transparent));
+}
+
+.headGlow {
+  filter: drop-shadow(0 0 8px var(--bl-billy-block-color, transparent));
+}
+
+/* ── Chorus glow — intensified (Phase 1.5) ── */
+.eyesGlowChorus {
+  filter: drop-shadow(0 0 6px var(--bl-billy-block-color, transparent))
+          drop-shadow(0 0 12px var(--bl-billy-block-color, transparent));
+}
+
+.headGlowChorus {
+  filter: drop-shadow(0 0 12px var(--bl-billy-block-color, transparent))
+          drop-shadow(0 0 20px var(--bl-billy-block-color, transparent));
+}
+
+/* ═══ State: IDLE ═══ */
+.idle .billy {
+  animation: idleBody 2.5s ease-in-out infinite;
+}
+
+.idle .head {
+  animation: headWobble 2.5s ease-in-out infinite;
+}
+
+.idle .armL {
+  animation: armLIdle 2.5s ease-in-out infinite;
+}
+
+.idle .armR {
+  animation: armRIdle 2.5s ease-in-out infinite;
+}
+
+.idle .legL {
+  animation: legLIdle 2.5s ease-in-out infinite;
+}
+
+.idle .legR {
+  animation: legRIdle 2.5s ease-in-out infinite;
+}
+
+.idle .head {
+  animation: headWobble 2.5s ease-in-out infinite;
+}
+
+.idle .eyes {
+  animation: blink 4s ease-in-out infinite;
+}
+
+.idle .armL {
+  animation: armLIdle 2.5s ease-in-out infinite;
+}
+
+.idle .armR {
+  animation: armRIdle 2.5s ease-in-out infinite;
+}
+
+.idle .legL {
+  animation: legLIdle 2.5s ease-in-out infinite;
+}
+
+.idle .legR {
+  animation: legRIdle 2.5s ease-in-out infinite;
+}
+
+@keyframes idleBody {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1px); } /* INV-BILLY-NO-IDLE-LIFT: ≤1px для grounded */
+}
+
+@keyframes headWobble {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(2.5deg); }
+  75% { transform: rotate(-2.5deg); }
+}
+
+@keyframes blink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.07); }
+}
+
+@keyframes armLIdle {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-14deg); }
+}
+
+@keyframes armRIdle {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(14deg); }
+}
+
+@keyframes legLIdle {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(5deg); }
+}
+
+@keyframes legRIdle {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-5deg); }
+}
+
+  /* ═══ State: DANCE ═══ */
+  .dance .billy {
+    animation: danceBody 1.2s ease-in-out infinite;
+  }
+
+  .dance .armL,
+  .dance .armR,
+  .dance .legL,
+  .dance .legR {
+    animation: none;
+  }
+
+  .dance .head {
+    animation: danceHead 1.2s ease-in-out infinite;
+  }
+
+  @keyframes danceBody {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+
+  /* (removed — arms/legs static in dance) */
+
+  @keyframes danceHead {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(2deg); }
+    75% { transform: rotate(-2deg); }
+  }
+
+/* ═══ State: WALK ═══ */
+.walk .billy { animation: walkBody 0.4s ease-in-out infinite; }
+.walk .armL { animation: walkArmL 0.4s ease-in-out infinite; }
+.walk .armR { animation: walkArmR 0.4s ease-in-out infinite; }
+.walk .legL { animation: walkLegL 0.4s ease-in-out infinite; }
+.walk .legR { animation: walkLegR 0.4s ease-in-out infinite; }
+.walk .head { animation: walkHead 0.8s ease-in-out infinite; }
+
+@keyframes walkBody {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes walkArmL {
+  0%, 100% { transform: rotate(8deg); }
+  50% { transform: rotate(-8deg); }
+}
+@keyframes walkArmR {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(8deg); }
+}
+@keyframes walkLegL {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(10deg); }
+}
+@keyframes walkLegR {
+  0%, 100% { transform: rotate(10deg); }
+  50% { transform: rotate(-10deg); }
+}
+@keyframes walkHead {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(1.5deg); }
+  75% { transform: rotate(-1.5deg); }
+}
+
+.walk .shadow { width: 44px; opacity: 0.13; }
+
+/* ═══ State: SOMERSAULT (one-shot) ═══ */
+.somersault .billy { animation: somersaultBody 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+.somersault .armL { animation: somersaultArmL 0.6s ease forwards; }
+.somersault .armR { animation: somersaultArmR 0.6s ease forwards; }
+.somersault .legL { animation: somersaultLegL 0.6s ease forwards; }
+.somersault .legR { animation: somersaultLegR 0.6s ease forwards; }
+
+@keyframes somersaultBody {
+  0%   { transform: translateY(0) rotate(0deg) scaleY(1); }
+  10%  { transform: translateY(4px) rotate(0deg) scaleY(0.88); }
+  35%  { transform: translateY(-35px) rotate(-360deg) scaleY(1.04); }
+  65%  { transform: translateY(-15px) rotate(-360deg) scaleY(1); }
+  85%  { transform: translateY(0) rotate(-360deg) scaleY(0.88); }
+  100% { transform: translateY(0) rotate(-360deg) scaleY(1); }
+}
+@keyframes somersaultArmL {
+  0%, 10%  { transform: rotate(0deg); }
+  35%, 65% { transform: rotate(-60deg); }
+  100%     { transform: rotate(0deg); }
+}
+@keyframes somersaultArmR {
+  0%, 10%  { transform: rotate(0deg); }
+  35%, 65% { transform: rotate(60deg); }
+  100%     { transform: rotate(0deg); }
+}
+@keyframes somersaultLegL {
+  0%, 10%  { transform: rotate(-10deg); }
+  35%, 65% { transform: rotate(15deg); }
+  100%     { transform: rotate(-10deg); }
+}
+@keyframes somersaultLegR {
+  0%, 10%  { transform: rotate(10deg); }
+  35%, 65% { transform: rotate(-15deg); }
+  100%     { transform: rotate(10deg); }
+}
+
+.somersault .shadow { width: 14px; opacity: 0.03; }
+
+/* ═══ State: THINK ═══ */
+.think .billy {
+  animation: none;
+  transform: none;
+}
+
+.think .head {
+  animation: thinkHead 2.5s ease-in-out infinite;
+}
+
+.think .armR {
+  transform: rotate(-38deg);
+  animation: none;
+}
+
+.think .eyes {
+  animation: blink 4s ease-in-out infinite;
+}
+
+@keyframes thinkHead {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-10deg); }
+}
+
+/* ═══ State: SLEEP ═══ */
+.sleep .billy {
+  animation: sleepBody 2.6s ease-in-out infinite;
+}
+
+.sleep .eyes {
+  transform: scaleY(0.1);
+  animation: none;
+}
+
+@keyframes sleepBody {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(3px) rotate(-4deg); }
+}
+
+/* ZZZ animation */
+.zzz {
+  transform-box: view-box;
+}
+
+.z1 {
+  animation: zzz1 2.2s ease-out infinite;
+}
+
+.z2 {
+  animation: zzz2 2.2s ease-out 0.7s infinite;
+}
+
+@keyframes zzz1 {
+  0%, 100% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+  25% { opacity: 1; }
+  75% { opacity: 0; transform: translate(8px, -16px) scale(1); }
+}
+
+@keyframes zzz2 {
+  0%, 35% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+  65% { opacity: 1; }
+  100% { opacity: 0; transform: translate(12px, -22px) scale(1.3); }
+}
+
+/* ═══ State: JUMP (one-shot) ═══ */
+.jump .billy {
+  animation: jumpBody 0.72s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.jump .armL {
+  animation: jumpArmL 0.72s ease forwards;
+}
+
+.jump .armR {
+  animation: jumpArmR 0.72s ease forwards;
+}
+
+@keyframes jumpBody {
+  0% { transform: translateY(0) scaleY(1); }
+  15% { transform: translateY(5px) scaleY(0.85); }
+  45% { transform: translateY(-44px) scaleY(1.06); }
+  72% { transform: translateY(-46px) scaleY(1); }
+  88% { transform: translateY(0) scaleY(0.88); }
+  100% { transform: translateY(0) scaleY(1); }
+}
+
+@keyframes jumpArmL {
+  0% { transform: rotate(0deg); }
+  35%, 68% { transform: rotate(-55deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes jumpArmR {
+  0% { transform: rotate(0deg); }
+  35%, 68% { transform: rotate(55deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* ═══ MIC GRAB — X key in Control Mode ═══ */
+.micGrab .armR {
+  animation: micGrabArmR 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+.micGrab .head {
+  animation: micGrabHead 0.8s ease forwards;
+}
+
+@keyframes micGrabArmR {
+  0%, 100% { transform: rotate(0deg); }
+  15%      { transform: rotate(-20deg); }
+  35%, 55% { transform: rotate(-85deg); }
+  75%      { transform: rotate(-40deg); }
+}
+
+@keyframes micGrabHead {
+  0%, 100% { transform: translateY(0); }
+  40%, 55% { transform: translateY(3px); }
+}
+
+/* ═══ DOUBLE JUMP ═══ */
+.doubleJump .billy {
+  animation: doubleJumpBody 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+.doubleJump .armL {
+  animation: jumpArmL 0.9s ease forwards;
+}
+.doubleJump .armR {
+  animation: jumpArmR 0.9s ease forwards;
+}
+
+@keyframes doubleJumpBody {
+  0%   { transform: translateY(0) scaleY(1); }
+  12%  { transform: translateY(6px) scaleY(0.82); }
+  35%  { transform: translateY(-65px) scaleY(1.08); }
+  55%  { transform: translateY(-68px) scaleY(1); }
+  78%  { transform: translateY(0) scaleY(0.85); }
+  85%  { transform: translateY(0) scaleY(1.05); }
+  100% { transform: translateY(0) scaleY(1); }
+}
+
+/* ═══ PUCK state — collapsed Billy (Phase 1.5, CSS ready) ═══ */
+.puck {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bl-surface-raised, #1a1a1a);
+  border: 1.5px solid var(--bl-accent, #9b59b6);
+  overflow: hidden;
+  box-shadow: 0 0 8px rgba(155, 89, 182, 0.15);
+  transition: width 0.4s ease, height 0.4s ease, border-radius 0.4s ease,
+              box-shadow 0.3s ease;
+}
+
+.puck:hover {
+  width: 64px;
+  height: 91px;
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(155, 89, 182, 0.25);
+}
+
+.puckBlockGlow {
+  box-shadow:
+    0 0 8px rgba(155, 89, 182, 0.15),
+    inset 0 0 6px var(--bl-billy-block-color, transparent);
+}
+
+.puckUnread {
+  animation: unreadPulse 2s ease-in-out infinite;
+}
+
+@keyframes unreadPulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(155, 89, 182, 0.15); }
+  50% { box-shadow: 0 0 16px rgba(155, 89, 182, 0.4); }
+}
+
+.puckBlink circle:first-child,
+.puckBlink circle:nth-child(2) {
+  transform: scaleY(0.1);
+  transform-origin: center;
+  transition: transform 0.1s ease;
+}
+
+/* ═══ Celebration SVG Elements ═══ */
+
+.terminatorGlow {
+  transform-box: view-box;
+  transition: opacity 0.3s ease;
+}
+
+/* Focus Mode → terminator glow pulse */
+[data-billy-control="true"] .terminatorGlow {
+  animation: terminatorGlowPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes terminatorGlowPulse {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.4; }
+}
+
+/* ── Scan Line — Focus Mode horizontal sweep ── */
+.scanLine {
+  transform-box: view-box;
+  transition: opacity 0.3s ease;
+}
+
+[data-billy-control="true"] .scanLine {
+  animation: scanLineSweep 1.5s linear infinite;
+}
+
+@keyframes scanLineSweep {
+  0%   { transform: translateX(-56px); opacity: 0; }
+  15%  { opacity: 0.7; }
+  85%  { opacity: 0.7; }
+  100% { transform: translateX(56px); opacity: 0; }
+}
+
+/* Scan line tier gates — override focus mode animation */
+[data-visual-tier="lite"] .scanLine,
+[data-visual-tier="balanced"] .scanLine {
+  animation: none !important;
+  opacity: 0 !important;
+}
+
+.auraRing {
+  transform-box: view-box;
+}
+
+.handFlashL, .handFlashR {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* ── Mood Dot — peripheral status indicator ── */
+.moodDot {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: fill 0.3s ease;
+  filter: drop-shadow(0 0 3px var(--bl-billy-mood, #666666));
+}
+
+/* ── 1. BACKFLIP — Сальто мажор ── */
+.celebrateBackflip .billy {
+  animation: celebBackflip 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+.celebrateBackflip .armL {
+  animation: celebBackflipArms 1.2s ease forwards;
+}
+.celebrateBackflip .armR {
+  animation: celebBackflipArms 1.2s ease forwards;
+}
+.celebrateBackflip .shadow {
+  width: 12px;
+  opacity: 0.02;
+}
+
+@keyframes celebBackflip {
+  0%   { transform: translateY(0) rotate(0deg) scaleY(1); }
+  8%   { transform: translateY(6px) rotate(0deg) scaleY(0.82); }
+  25%  { transform: translateY(-55px) rotate(-360deg) scaleY(1.05); }
+  50%  { transform: translateY(-75px) rotate(-720deg) scaleY(1); }
+  72%  { transform: translateY(-35px) rotate(-1080deg) scaleY(1); }
+  88%  { transform: translateY(0) rotate(-1080deg) scaleY(0.85); }
+  100% { transform: translateY(0) rotate(-1080deg) scaleY(1); }
+}
+
+@keyframes celebBackflipArms {
+  0%, 8%   { transform: rotate(0deg); }
+  25%, 72% { transform: rotate(-65deg); }
+  100%     { transform: rotate(0deg); }
+}
+
+/* ── 2. DUAL PISTOLS — Дабл пистол 👉👉 ── */
+.celebrateDualPistols .armL {
+  animation: celebPistolL 1.0s ease forwards;
+}
+.celebrateDualPistols .armR {
+  animation: celebPistolR 1.0s ease forwards;
+}
+.celebrateDualPistols .handFlashL {
+  animation: celebFlashL 1.0s ease forwards;
+}
+.celebrateDualPistols .handFlashR {
+  animation: celebFlashR 1.0s ease forwards;
+}
+
+@keyframes celebPistolL {
+  0%, 20%  { transform: rotate(0deg); }
+  35%, 75% { transform: rotate(-75deg); }
+  100%     { transform: rotate(0deg); }
+}
+
+@keyframes celebPistolR {
+  0%, 30%  { transform: rotate(0deg); }
+  45%, 75% { transform: rotate(75deg); }
+  100%     { transform: rotate(0deg); }
+}
+
+@keyframes celebFlashL {
+  0%, 38%  { opacity: 0; transform: scale(1); }
+  42%      { opacity: 1; transform: scale(1.8); }
+  55%      { opacity: 0; transform: scale(2.2); }
+  100%     { opacity: 0; }
+}
+
+@keyframes celebFlashR {
+  0%, 48%  { opacity: 0; transform: scale(1); }
+  52%      { opacity: 1; transform: scale(1.8); }
+  65%      { opacity: 0; transform: scale(2.2); }
+  100%     { opacity: 0; }
+}
+
+/* ── 3. MIC DROP — Микрофон дроп ── */
+.celebrateMicDrop .head {
+  animation: celebMicDropHead 1.4s ease forwards;
+}
+.celebrateMicDrop .armR {
+  animation: celebMicDropArmR 1.4s ease forwards;
+}
+
+@keyframes celebMicDropHead {
+  0%, 15%  { transform: translateY(0); }
+  30%      { transform: translateY(-30px); }
+  50%      { transform: translateY(-32px) rotate(180deg); }
+  70%      { transform: translateY(-28px) rotate(360deg); }
+  85%      { transform: translateY(0) rotate(360deg) scaleY(0.88); }
+  100%     { transform: translateY(0) rotate(360deg) scaleY(1); }
+}
+
+@keyframes celebMicDropArmR {
+  0%, 10%  { transform: rotate(0deg); }
+  20%, 45% { transform: rotate(75deg); }
+  80%      { transform: rotate(15deg); }
+  100%     { transform: rotate(0deg); }
+}
+
+/* ── 4. BOSS DEFEATED — Босс повержен ── */
+.celebrateBossDefeated .armL {
+  animation: celebBossArmL 1.4s ease forwards;
+}
+.celebrateBossDefeated .armR {
+  animation: celebBossArmR 1.4s ease forwards;
+}
+.celebrateBossDefeated .eyes ellipse:first-of-type {
+  animation: celebBossWink 1.4s ease forwards;
+}
+
+@keyframes celebBossArmL {
+  0%, 20%  { transform: rotate(0deg); }
+  40%, 75% { transform: rotate(-55deg); }
+  100%     { transform: rotate(0deg); }
+}
+
+@keyframes celebBossArmR {
+  0%, 25%  { transform: rotate(0deg); }
+  45%, 75% { transform: rotate(55deg); }
+  100%     { transform: rotate(0deg); }
+}
+
+@keyframes celebBossWink {
+  0%, 60%  { transform: scaleY(1); }
+  70%      { transform: scaleY(0.1); }
+  80%, 100% { transform: scaleY(1); }
+}
+
+/* ── 5. FATALITY — Оранжевый взрыв ── */
+.celebrateFatality .billy {
+  animation: celebFatalityBody 1.8s ease forwards;
+}
+.celebrateFatality .head {
+  animation: celebFatalityHead 1.8s ease forwards;
+}
+.celebrateFatality .auraRing {
+  animation: celebFatalityAura 1.8s ease forwards;
+}
+.celebrateFatality .armL {
+  animation: celebFatalityArms 1.8s ease forwards;
+}
+.celebrateFatality .armR {
+  animation: celebFatalityArms 1.8s ease forwards;
+}
+
+@keyframes celebFatalityBody {
+  0%       { transform: scale(1); }
+  15%      { transform: scale(1.03); }
+  30%      { transform: scale(1.03); }
+  40%      { transform: scale(1.12); }
+  55%      { transform: scale(1.0); }
+  70%      { transform: scale(1.02); }
+  100%     { transform: scale(1); }
+}
+
+@keyframes celebFatalityHead {
+  0%, 15%  { transform: rotate(0deg); }
+  30%      { transform: rotate(-6deg); }
+  40%      { transform: rotate(0deg); }
+  100%     { transform: rotate(0deg); }
+}
+
+@keyframes celebFatalityAura {
+  0%, 30%  { opacity: 0; }
+  40%      { opacity: 0.6; stroke-width: 3; }
+  60%      { opacity: 0.3; stroke-width: 2.5; }
+  100%     { opacity: 0; stroke-width: 2; }
+}
+
+@keyframes celebFatalityArms {
+  0%, 15%  { transform: rotate(0deg); }
+  40%      { transform: rotate(55deg); }
+  70%      { transform: rotate(30deg); }
+  100%     { transform: rotate(0deg); }
+}
+
+/* ── 6. SUPER SAIYAN — Тряска + аура ── */
+.celebrateSuperSaiyan .billy {
+  animation: celebSaiyanBody 1.8s ease forwards;
+}
+.celebrateSuperSaiyan .eyes ellipse {
+  fill: #ffffff;
+  animation: celebSaiyanEyes 1.8s ease forwards;
+}
+.celebrateSuperSaiyan .pupilL,
+.celebrateSuperSaiyan .pupilR {
+  fill: #ff4444;
+}
+.celebrateSuperSaiyan .auraRing {
+  animation: celebSaiyanAura 1.8s ease forwards;
+}
+
+@keyframes celebSaiyanBody {
+  0%       { transform: translateY(0) scale(1); }
+  20%      { transform: translateY(-2px) scale(1.02); }
+  25%      { transform: translateY(0) scale(1); }
+  30%      { transform: translateY(-2px) scale(1.02); }
+  35%      { transform: translateY(0) scale(1); }
+  40%      { transform: translateY(-3px) scale(1.03); }
+  45%      { transform: translateY(0) scale(1.05); }
+  55%      { transform: translateY(-8px) scale(1.08); }
+  70%      { transform: translateY(-6px) scale(1.05); }
+  85%      { transform: translateY(-2px) scale(1.02); }
+  100%     { transform: translateY(0) scale(1); }
+}
+
+@keyframes celebSaiyanEyes {
+  0%, 45%  { filter: none; }
+  55%      { filter: drop-shadow(0 0 4px #fff); }
+  85%      { filter: drop-shadow(0 0 2px #fff); }
+  100%     { filter: none; }
+}
+
+@keyframes celebSaiyanAura {
+  0%, 45%  { opacity: 0; stroke: #f97316; }
+  55%      { opacity: 0.5; stroke: #f97316; stroke-width: 3; }
+  70%      { opacity: 0.3; stroke: #f97316; stroke-width: 2.5; }
+  100%     { opacity: 0; stroke: #f97316; stroke-width: 2; }
+}
+
+
+/* ═══ Performance Tier: Billy Degradation ═══ */
+
+/* ── Lite: CSS-only Billy, zero JS overhead ── */
+[data-visual-tier="lite"] .headGlow,
+[data-visual-tier="lite"] .eyesGlow,
+[data-visual-tier="lite"] .eyesGlowChorus,
+[data-visual-tier="lite"] .headGlowChorus {
+  filter: none;
+}
+
+[data-visual-tier="lite"] .dance .billy {
+  animation: danceBodyLite 1.2s ease-in-out infinite;
+}
+
+@keyframes danceBodyLite {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+[data-visual-tier="lite"] .loopDot,
+[data-visual-tier="lite"] .recDot {
+  animation: none;
+}
+
+[data-visual-tier="lite"] .terminatorGlow {
+  animation: none !important;
+}
+
+[data-visual-tier="balanced"] .terminatorGlow {
+  animation: none !important;
+}
+
+
+
+[data-visual-tier="lite"] .walk .armL { animation: none; transform: rotate(-4deg); }
+[data-visual-tier="lite"] .walk .armR { animation: none; transform: rotate(4deg); }
+[data-visual-tier="lite"] .walk .legL,
+[data-visual-tier="lite"] .walk .legR { animation: none; }
+
+  /* ── Lite: celebrations simplified (no aura, no flash, no glow) ── */
+  [data-visual-tier="lite"] .celebrateFatality .auraRing,
+  [data-visual-tier="lite"] .celebrateSuperSaiyan .auraRing {
+    display: none;
+  }
+
+  [data-visual-tier="lite"] .celebrateDualPistols .handFlashL,
+  [data-visual-tier="lite"] .celebrateDualPistols .handFlashR {
+    display: none;
+  }
+
+  [data-visual-tier="lite"] .celebrateSuperSaiyan .eyes ellipse {
+    fill: white;
+    filter: none;
+  }
+
+  /* ── Balanced: legendary celebrations simplified ── */
+  [data-visual-tier="balanced"] .celebrateFatality .auraRing,
+  [data-visual-tier="balanced"] .celebrateSuperSaiyan .auraRing {
+    opacity: 0;
+    animation: none;
+  }
+
+  [data-visual-tier="balanced"] .celebrateSuperSaiyan .eyes ellipse {
+    filter: none;
+  }
+
+/* ── Balanced: moderate Billy ── */
+[data-visual-tier="balanced"] .headGlow,
+[data-visual-tier="balanced"] .headGlowChorus {
+  filter: none;
+}
+
+
+
+/* ═══ Accessibility: reduced motion ═══ */
+@media (prefers-reduced-motion: reduce) {
+  .idle .billy,
+  .dance .billy,
+  .sleep .billy,
+  .jump .billy {
+    animation: none !important;
+  }
+  .walk .billy, .walk .armL, .walk .armR, .walk .legL, .walk .legR, .walk .head { animation: none !important; }
+  .somersault .billy, .somersault .armL, .somersault .armR, .somersault .legL, .somersault .legR { animation: none !important; }
+  .idle .head,
+  .idle .eyes,
+  .idle .armL,
+  .idle .armR,
+  .idle .legL,
+  .idle .legR,
+  .dance .armL,
+  .dance .armR,
+  .dance .legL,
+  .dance .legR,
+  .dance .head,
+  .think .head,
+  .sleep .eyes {
+    animation: none !important;
+  }
+  .think .armR {
+    transform: rotate(-38deg) !important;
+  }
+  .sleep .eyes {
+    transform: scaleY(0.1) !important;
+  }
+  .z1, .z2 {
+    animation: none !important;
+    opacity: 0.7;
+  }
+
+  .puckUnread {
+    animation: none !important;
+    opacity: 0.7;
+  }
+
+  .celebrateBackflip .billy,
+  .celebrateBackflip .armL,
+  .celebrateBackflip .armR,
+  .celebrateDualPistols .armL,
+  .celebrateDualPistols .armR,
+  .celebrateDualPistols .handFlashL,
+  .celebrateDualPistols .handFlashR,
+  .celebrateMicDrop .head,
+  .celebrateMicDrop .armR,
+  .celebrateBossDefeated .armL,
+  .celebrateBossDefeated .armR,
+  .celebrateBossDefeated .eyes ellipse,
+  .celebrateFatality .billy,
+  .celebrateFatality .head,
+  .celebrateFatality .auraRing,
+  .celebrateFatality .armL,
+  .celebrateFatality .armR,
+  .celebrateSuperSaiyan .billy,
+  .celebrateSuperSaiyan .eyes ellipse,
+  .celebrateSuperSaiyan .auraRing {
+    animation: none !important;
+  }
+
+  .shadow {
+    transition: none;
+  }
+}

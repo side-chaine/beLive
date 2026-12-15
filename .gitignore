@@ -77,13 +77,12 @@ docs/ARCH-BASE.md
 docs/protocol-v2.1.md
 docs/sync/
 AGENTS.md
-# .opencode/ игнор целиком, НО зонные промпты ПУЛЬСа (агент-патрули agent-*.md) — прод-инструменты, в git
+# .opencode/ игнор целиком, кроме прод-инструментов tools (claim/queue/pack/verify)
 .opencode/*
-!.opencode/agent/
-.opencode/agent/*
-!.opencode/agent/agent-*.md
-!.opencode/agent/CEO.md
-!.opencode/agent/MO.md
+# Агентные промпты вынесены из репо 2026-11 — не воскресать
+.agents/
+agent-registry/
+.opencode/agent/
 # custom tools команды (claim/queue/pack/verify) — прод-инструмент, в git
 !.opencode/tools/
 !.opencode/tools/**
@@ -146,3 +145,5 @@ research-backlog.json
 *.learned-splits.json
 .team-m/learned-splits.json
 .team-m/research-backlog.json
+
+team-m/

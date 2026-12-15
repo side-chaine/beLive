@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>PULSE · Skin Concept</title>
+<style>
+:root{
+  --bg:#080b08; --bg2:#0c110b; --panel:#10150f; --panel2:#141a11;
+  --ink:#eef4e6; --mut:#9aa98c; --dim:#6b7a5f;
+  --acc:#c8f542; --grn:#4ad97f; --red:#ff6b7a; --vio:#b48cff; --gold:#f5c451; --blu:#5cc8ff;
+  --line:#20281a; --line2:#2d3822; --glass:rgba(20,28,18,.6);
+  --font:"Segoe UI",system-ui,sans-serif; --mono:"Cascadia Code",Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{
+  background:radial-gradient(1200px 700px at 70% -10%,#141d10,transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg) 60%);
+  color:var(--ink);font-family:var(--font);height:100vh;overflow:hidden;-webkit-font-smoothing:antialiased;
+}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:rgba(159,186,120,.28);border-radius:99px}
+.aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;filter:blur(90px);opacity:.34}
+.blob{position:absolute;border-radius:50%}
+.b1{width:520px;height:520px;left:-120px;top:-160px;background:radial-gradient(circle,#2c3a12,transparent 62%);animation:float1 22s ease-in-out infinite}
+.b2{width:600px;height:600px;right:-160px;top:-80px;background:radial-gradient(circle,#1c3a24,transparent 62%);animation:float2 28s ease-in-out infinite}
+.b3{width:460px;height:460px;left:40%;bottom:-220px;background:radial-gradient(circle,#243a17,transparent 62%);animation:float1 32s ease-in-out infinite reverse}
+@keyframes float1{50%{transform:translate(40px,50px) scale(1.08)}}
+@keyframes float2{50%{transform:translate(-50px,30px) scale(1.1)}}
+.app{position:relative;z-index:2;display:grid;grid-template-columns:264px minmax(0,1fr) 312px;height:100vh;animation:rise .5s cubic-bezier(.22,1,.36,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* SIDEBAR */
+.side{border-right:1px solid var(--line);background:linear-gradient(180deg,rgba(14,20,12,.72),rgba(8,11,8,.92));display:flex;flex-direction:column;padding:16px 14px;gap:14px;min-height:0}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:19px;color:#0a0f08;background:linear-gradient(135deg,var(--acc),#9ad21f);box-shadow:0 8px 24px -8px rgba(200,245,66,.6)}
+.word{font-weight:800;font-size:17px;letter-spacing:.06em}
+.word span{background:linear-gradient(120deg,var(--acc),#eaffb0 48%,var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:10.5px;color:var(--dim);letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+.search{display:flex;align-items:center;gap:8px;background:#0a0f08;border:1px solid var(--line2);border-radius:11px;padding:9px 11px;color:var(--dim);font-size:12.5px}
+.tabs{display:flex;gap:4px;background:#0a0f08;border:1px solid var(--line);border-radius:10px;padding:3px}
+.tabs div{flex:1;text-align:center;font-size:12px;font-weight:700;padding:6px 4px;border-radius:8px;color:var(--mut);cursor:pointer}
+.tabs .on{background:rgba(200,245,66,.14);color:var(--acc)}
+.grp{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);padding:8px 4px 2px}
+.agent{display:flex;align-items:center;gap:10px;padding:8px 9px;border-radius:11px;cursor:pointer;border:1px solid transparent;transition:.18s}
+.agent:hover{background:var(--glass);border-color:var(--line2)}
+.agent.on{background:linear-gradient(90deg,rgba(200,245,66,.13),transparent);border-color:rgba(200,245,66,.26)}
+.av{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:13px;font-weight:800;color:#0a0f08;flex:none}
+.a1{background:linear-gradient(135deg,#f5c451,#e79c2d)}
+.a2{background:linear-gradient(135deg,#ff6b7a,#c24358)}
+.a3{background:linear-gradient(135deg,#5cc8ff,#2f8fd0)}
+.a4{background:linear-gradient(135deg,#4ad97f,#2c9c58)}
+.a5{background:linear-gradient(135deg,#b48cff,#7d54c9)}
+.name{font-size:13px;font-weight:700;line-height:1.2}
+.role{font-size:10.5px;color:var(--dim)}
+.dot{margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--grn);box-shadow:0 0 0 0 rgba(74,217,127,.6);animation:live 2.4s ease-out infinite}
+.dot.idle{background:var(--dim);animation:none;box-shadow:none}
+@keyframes live{0%{box-shadow:0 0 0 0 rgba(74,217,127,.5)}70%{box-shadow:0 0 0 7px rgba(74,217,127,0)}100%{box-shadow:0 0 0 0 rgba(74,217,127,0)}}
+.sidefoot{margin-top:auto;border-top:1px solid var(--line);padding-top:10px;font-size:11px;color:var(--dim);display:flex;justify-content:space-between}
+.sidefoot b{color:var(--grn)}
+
+/* CENTER */
+.center{display:flex;flex-direction:column;min-width:0;min-height:0}
+.top{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line);background:rgba(10,15,8,.5);backdrop-filter:blur(12px)}
+.pill{font-size:11.5px;font-weight:700;padding:5px 12px;border-radius:99px;border:1px solid var(--line2);color:var(--mut);cursor:pointer;transition:.18s}
+.pill:hover{color:var(--ink);border-color:var(--acc)}
+.pill.on{color:#0a0f08;background:var(--acc);border-color:var(--acc)}
+.spacer{flex:1}
+.live{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;color:var(--grn)}
+.stream{display:flex;gap:6px;padding:10px 18px;overflow:hidden;border-bottom:1px solid var(--line)}
+.brick{font-size:11px;padding:5px 10px;border-radius:8px;border:1px solid var(--line2);color:var(--mut);background:#0a0f08;white-space:nowrap;transition:.18s}
+.brick.done{border-color:rgba(74,217,127,.4);color:var(--grn);background:rgba(74,217,127,.07)}
+.brick.act{border-color:rgba(200,245,66,.5);color:var(--acc);background:rgba(200,245,66,.09);animation:fresh 2.6s ease-in-out infinite}
+@keyframes fresh{50%{box-shadow:0 0 22px -6px rgba(200,245,66,.65)}}
+.feedhead{display:flex;align-items:baseline;gap:10px;padding:14px 18px 6px}
+.feedhead h1{font-size:16px;letter-spacing:.02em}
+.feedhead span{font-size:11px;color:var(--dim)}
+.feed{flex:1;overflow:auto;padding:6px 18px 12px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.card{border:1px solid var(--line);border-radius:13px;background:linear-gradient(180deg,rgba(20,26,17,.72),rgba(10,14,9,.85));padding:12px 14px;animation:in .45s cubic-bezier(.22,1,.36,1) both}
+@keyframes in{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.tool{display:flex;align-items:center;gap:9px;font-size:11.5px;color:var(--mut)}
+.tool b{color:var(--acc);font-weight:700}
+.tool .t{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+.msg{font-size:13px;line-height:1.55;color:#dce8d2}
+.msg b{color:var(--ink)}
+.badge{display:inline-block;font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:6px;margin-right:5px}
+.b-ok{background:rgba(74,217,127,.12);color:var(--grn);border:1px solid rgba(74,217,127,.3)}
+.b-w{background:rgba(245,196,81,.12);color:var(--gold);border:1px solid rgba(245,196,81,.3)}
+.b-r{background:rgba(255,107,122,.12);color:var(--red);border:1px solid rgba(255,107,122,.3)}
+.composer{margin:0 18px 16px;border:1px solid var(--line2);border-radius:14px;background:#0a0f08;padding:11px 13px;display:flex;align-items:center;gap:10px}
+.composer .ph{flex:1;color:var(--dim);font-size:12.5px}
+.send{width:34px;height:34px;border-radius:10px;border:none;background:linear-gradient(135deg,var(--acc),#9ad21f);color:#0a0f08;font-size:15px;cursor:pointer;box-shadow:0 8px 20px -8px rgba(200,245,66,.6)}
+
+/* RIGHT */
+.right{border-left:1px solid var(--line);background:linear-gradient(180deg,rgba(14,20,12,.7),rgba(8,11,8,.92));padding:14px;display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto}
+.rtitle{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);display:flex;justify-content:space-between;align-items:center}
+.kpi{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(20,28,18,.7),rgba(10,14,9,.9));padding:14px;position:relative;overflow:hidden}
+.kpi:after{content:"";position:absolute;inset:-40% -20% auto auto;width:160px;height:160px;background:radial-gradient(circle,rgba(200,245,66,.16),transparent 65%);pointer-events:none}
+.big{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.big em{font-style:normal;font-size:15px;color:var(--dim);font-weight:600}
+.klabel{font-size:11px;color:var(--mut);margin-top:5px}
+.bar{height:7px;border-radius:99px;background:#0a0f08;border:1px solid var(--line2);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:80%;border-radius:99px;background:linear-gradient(90deg,var(--acc),#8fce1a);transition:width 1s cubic-bezier(.22,1,.36,1)}
+.mini{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:7px}
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut)}
+.row b{color:var(--ink);font-weight:700}
+.row .v{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--dim)}
+.ctx{height:5px;border-radius:99px;background:#0a0f08;overflow:hidden;margin-top:4px;border:1px solid var(--line2)}
+.ctx i{display:block;height:100%;width:33%;background:linear-gradient(90deg,var(--blu),#3a9ad0)}
+.wait{border:1px solid rgba(255,107,122,.35);background:rgba(255,107,122,.07);border-radius:12px;padding:11px 12px}
+.wait .n{font-size:22px;font-weight:800;color:var(--red)}
+.evt{font-size:11.5px;color:var(--mut);border-left:2px solid var(--line2);padding-left:9px;line-height:1.45}
+.evt b{color:var(--ink)}
+.evt.now{border-color:var(--acc);animation:fresh 2.6s ease-in-out infinite}
+.foot{margin-top:auto;font-family:var(--mono);font-size:10px;color:var(--dim);display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="aurora"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+<div class="app">
+
+  <aside class="side">
+    <div class="brand">
+      <div class="logo">P</div>
+      <div><div class="word"><span>Pulse</span> Harness</div><div class="sub">opencode · live</div></div>
+    </div>
+    <div class="search">🔍 Найти контакт… <span style="margin-left:auto;font-family:var(--mono);font-size:10px">K</span></div>
+    <div class="tabs"><div class="on">Агенты</div><div>Субагенты</div><div>Прогоны</div></div>
+
+    <div class="grp">Ядро</div>
+    <div class="agent"><div class="av a1">CE</div><div><div class="name">CEO_1 · Стратег</div><div class="role">Ядро</div></div><i class="dot"></i></div>
+    <div class="agent on"><div class="av a2">00</div><div><div class="name">007 · Директор</div><div class="role">Ядро</div></div><i class="dot"></i></div>
+
+    <div class="grp">МО · созвездие</div>
+    <div class="agent"><div class="av a3">M</div><div><div class="name">MO · Session-SP</div><div class="role">⚠ ждёт</div></div><i class="dot idle"></i></div>
+    <div class="agent"><div class="av a4">M</div><div><div class="name">MO · Движок</div><div class="role">⚠ ждёт</div></div><i class="dot idle"></i></div>
+    <div class="agent"><div class="av a5">M</div><div><div class="name">MO · Sync-word</div><div class="role">⚠ ждёт</div></div><i class="dot idle"></i></div>
+    <div class="agent"><div class="av a3">M</div><div><div class="name">MO · User-room</div><div class="role">⚠ ждёт</div></div><i class="dot idle"></i></div>
+
+    <div class="sidefoot"><span>живых <b>24/30</b></span><span>лента ✓</span></div>
+  </aside>
+
+  <main class="center">
+    <div class="top">
+      <div class="pill">Текст</div><div class="pill on">Визуал</div>
+      <div class="spacer"></div>
+      <div class="live"><i class="dot"></i> live · 18:24</div>
+    </div>
+
+    <div class="stream">
+      <div class="brick done">● Фаза-4 оболочки</div>
+      <div class="brick act">◐ T4-lite · смоук</div>
+      <div class="brick">○ Z2 · stores-44</div>
+      <div class="brick">○ cron → marker</div>
+      <div class="brick">○ class-5 UI</div>
+    </div>
+
+    <div class="feedhead"><h1>007 · Ядро</h1><span>68 мыслей · свежайшая 2 мин назад</span></div>
+
+    <div class="feed">
+      <div class="card">
+        <div class="tool"><b>bash</b> · локальный сервер<span class="t">18:24 · 0.4s</span></div>
+        <div class="mini" style="margin-top:6px"><span>curl :3000/beLive/</span><span class="badge b-ok">200 OK</span></div>
+      </div>
+
+      <div class="card">
+        <div class="msg"><b>Сервер жив, БРО.</b> Поднят в фоне — переживает перезапуск OpenCode. Локальный контур: гейт пройден, оболочка рендерится.</div>
+      </div>
+
+      <div class="card">
+        <div class="tool"><b>analysis</b> · каталог<span class="t">18:25</span></div>
+        <div class="msg" style="margin-top:7px"><span class="badge b-r">CORS</span> Воркер отдаёт треки только <b>app.mybelive.com</b>, а localhost получает отказ. В репо фикс уже есть — прод отстал от кода.</div>
+      </div>
+
+      <div class="card" style="border-color:rgba(200,245,66,.35)">
+        <div class="tool"><b>decision</b> · ждёт тебя<span class="t">сейчас</span></div>
+        <div class="msg" style="margin-top:7px"><span class="badge b-w">ВЫБОР</span> Локальный прокси без сайта — или синхронизация воркера в облаке?</div>
+      </div>
+    </div>
+
+    <div class="composer">
+      <span>📎</span><div class="ph">Напиши сообщение 007…</div><button class="send">➤</button>
+    </div>
+  </main>
+
+  <aside class="right">
+    <div class="rtitle">Штаб проекта <span>K</span></div>
+
+    <div class="kpi">
+      <div class="big">24<em> / 30</em></div>
+      <div class="klabel">живых агентов · простой 6</div>
+      <div class="bar"><i style="width:80%"></i></div>
+      <div class="mini"><span>budget 11/12</span><span>80%</span></div>
+    </div>
+
+    <div class="kpi">
+      <div class="klabel" style="margin:0">Контекст собеседника</div>
+      <div class="row" style="margin-top:8px"><b>007</b><span class="v">33%</span></div>
+      <div class="ctx"><i></i></div>
+      <div class="mini"><span>сессия свободна</span><span>18:24</span></div>
+    </div>
+
+    <div class="wait">
+      <div class="rtitle" style="color:var(--mut)">Ждут тебя</div>
+      <div class="n">2</div>
+      <div class="klabel">решения по локальному контуру</div>
+    </div>
+
+    <div class="kpi" style="padding:12px">
+      <div class="rtitle" style="margin-bottom:8px">Последние события</div>
+      <div class="rows">
+        <div class="evt now"><b>007</b> · сервер поднят<br><span style="font-family:var(--mono);font-size:10px">18:24</span></div>
+        <div class="evt"><b>003</b> · блок 201 закрыт<br><span style="font-family:var(--mono);font-size:10px">18:10</span></div>
+        <div class="evt"><b>007</b> · коммит 301a541<br><span style="font-family:var(--mono);font-size:10px">18:02</span></div>
+      </div>
+    </div>
+
+    <div class="foot"><span>pulse v0.3</span><span>◈ SKIN-P1</span></div>
+  </aside>
+
+</div>
+</body>
+</html>

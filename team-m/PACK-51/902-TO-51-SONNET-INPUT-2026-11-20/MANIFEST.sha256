@@ -1,0 +1,9 @@
+b3e68c86bbc89b01d656b21a5c9e900b9490023aa681ef8bd90fbb79f78e66ed  00-README-TASK.md
+985f5c8dd448405499d487ae365dd70d171d6b5018c38a8b6792a9ed09307ed2  01-sonnet/902-ANSWER-TO-SONNET-2026-11-20.md
+de489e14a314fadaa489954eb9c301cb55b3fc6d015aaa5a8f29b8e2bd772db7  01-sonnet/SONNET-REPLY-TO-902-2026-11-20.md
+e17962a145600434be678af2cd7c9b91c5a84e7989c1e9e22a2cc1e1d6cd37d4  02-tools/audit-ci.sh
+bf36aa67e810e816fb3b65c34965083ace048429943e08e9e6ff54b11b9bd449  02-tools/diag-candidates.mjs
+7cb96e38896035851821be5e283817bd449e87ee248882cf100b55a8682fcaa3  02-tools/f0-bench3.mjs
+4da7021c1b0cba892fac2c7bc7f785f60aad20dd605dcca8cbdf0db3041fc1ba  02-tools/f0-track.mjs
+7c21d96d337e7bf56e034c439465fcd2048a64b0d6e07556cac2ceb37dca1a67  02-tools/score-vs-midi.mjs
+d8fa4f6920ff1d428aa9c8d2c146afa15fda1ccac8c77762a0ca9c4ecc54284c  03-numbers/BENCH-v1-vs-v2.md

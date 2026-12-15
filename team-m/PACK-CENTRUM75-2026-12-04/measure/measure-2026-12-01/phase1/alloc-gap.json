@@ -1,0 +1,81 @@
+{
+ "tot": {
+  "refTotal": 2099,
+  "ourTotal": 1668,
+  "balance": -431,
+  "pairedGreedy": 1263,
+  "pairedMax": 1285,
+  "allocGap": 22,
+  "covered": 1944,
+  "uncovered": 155,
+  "consumed": 681,
+  "forcedFloor": 431
+ },
+ "perTrack": {
+  "breaking-the-habit": {
+   "refTotal": 388,
+   "ourTotal": 268,
+   "balance": -120,
+   "pairedGreedy": 234,
+   "pairedMax": 240,
+   "allocGap": 6,
+   "covered": 366,
+   "uncovered": 22,
+   "consumed": 132,
+   "forcedFloor": 120,
+   "structureHolds": true
+  },
+  "crawling": {
+   "refTotal": 409,
+   "ourTotal": 324,
+   "balance": -85,
+   "pairedGreedy": 243,
+   "pairedMax": 247,
+   "allocGap": 4,
+   "covered": 377,
+   "uncovered": 32,
+   "consumed": 134,
+   "forcedFloor": 85,
+   "structureHolds": true
+  },
+  "in-the-end": {
+   "refTotal": 361,
+   "ourTotal": 292,
+   "balance": -69,
+   "pairedGreedy": 208,
+   "pairedMax": 212,
+   "allocGap": 4,
+   "covered": 344,
+   "uncovered": 17,
+   "consumed": 136,
+   "forcedFloor": 69,
+   "structureHolds": true
+  },
+  "points-of-authority": {
+   "refTotal": 372,
+   "ourTotal": 357,
+   "balance": -15,
+   "pairedGreedy": 244,
+   "pairedMax": 249,
+   "allocGap": 5,
+   "covered": 329,
+   "uncovered": 43,
+   "consumed": 85,
+   "forcedFloor": 15,
+   "structureHolds": true
+  },
+  "unforgiven-ii": {
+   "refTotal": 569,
+   "ourTotal": 427,
+   "balance": -142,
+   "pairedGreedy": 334,
+   "pairedMax": 337,
+   "allocGap": 3,
+   "covered": 528,
+   "uncovered": 41,
+   "consumed": 194,
+   "forcedFloor": 142,
+   "structureHolds": true
+  }
+ }
+}

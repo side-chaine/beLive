@@ -105,12 +105,12 @@ describe('C-05 · payload clearing', () => {
   it('C-05: исчезнувшие данные очищают модель, старый live payload не остаётся', async () => {
     const { rerender } = render(<PitchCanvas level="line" data={payload()} getNow={() => 1} getDur={() => 10} />)
     await flushFrames(3)
-    expect(ops.some((o) => o.stroke === '#FFB020' || o.fill === '#FFB020')).toBe(true)
+    expect(ops.some((o) => o.stroke === '#60A5FA' || o.fill === '#60A5FA')).toBe(true)
 
     ops.length = 0
     rerender(<PitchCanvas level="line" data={undefined} getNow={() => 1} getDur={() => 10} />)
     await flushFrames(3)
     expect(ops.some((o) => o.op === 'clearRect')).toBe(true)
-    expect(ops.some((o) => o.stroke === '#FFB020' || o.fill === '#FFB020')).toBe(false)
+    expect(ops.some((o) => o.stroke === '#60A5FA' || o.fill === '#60A5FA')).toBe(false)
   })
 })

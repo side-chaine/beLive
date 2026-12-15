@@ -1,0 +1,76 @@
+# STEP 8 · CENTER + LEFT POLISH · отчёт 007 (operator)
+
+## Files
+- src/panels/CenterStage.tsx   EDIT (чип задачи, placeholder, data-visual="composer")
+- src/styles/pulse-skin.css    EDIT (блок STEP 8 в конце файла)
+- src/panels/AgentNavigator.tsx НЕ ТРОГАЛ — вся левая колонка сделана CSS
+Коммит не делал. Прочие изменённые файлы в git status — незакоммиченная работа шагов 1–7, не моя.
+
+## Exit
+- npm run typecheck → exit 0
+- npm run build     → exit 0 (esbuild WARNING "Unexpected }" — pre-existing: проверено отдельной
+                      сборкой БЕЗ блока STEP 8, warning тот же; не мой)
+
+## Boxes (1672×941, ?fixture=reference, chromium 1243 --no-sandbox, wait 4000ms)
+- left     x16  y92  w300 h833   ✓ (right 316, bottom 925) — без изменений
+- center   x334 y214 w940 h711   ✓ (right 1274, bottom 925) — без изменений
+- roadmap  x334 y92  w1312 h106  ✓ — без изменений
+- right    x1290 y214 w356 h711  ✓ — без изменений
+- overflow страницы: X 0, Y 0 ✓   · pageerror 0 ✓
+
+## LEFT · тексты и стили
+- .an-head текст = "ШТАБ 17" ✓
+- .an-q: x33 y132 w266 h40 (width 266 ≥ 260 ✓), y132 > нижней границы строки заголовка
+  ("ШТАБ 17" bottom 124) → ПОИСК ОТДЕЛЬНОЙ СТРОКОЙ ✓
+- staff rows = 2 ✓ · в тексте строк штаба нет "00…" ✓
+- .an-task в staff: всего 2 в DOM, ВИДИМЫХ 0 (display:none) ✓
+- .an-group.staff .an-row: grid 8px 22px 1fr auto auto, min-height 48, padding 8px 0 ✓
+  (строки: 003_Dock x77–172 · coordinator x179–248 · работает x255–299 — всё в пределах 299)
+- active cards = 3 ✓ · "АКТИВНЫЕ ЗАДАЧИ · 3" (точка через ::before) ✓
+- левая панель БЕЗ скролла: scrollH 831 = clientH 831, scrollWidth 298 = clientWidth 298 ✓
+
+## CENTER · тексты и стили
+- .agent-task-chip = 1, текст "Задача не привязана" ✓ (chip x1056 y234 w159 h25,
+  между .who и кнопкой «Ещё»)
+- .report-title font-size 24px ✓ · .report-row 14px ✓ · .report-meta 11px · .report-k 12px
+  · .report-card padding 20px 24px ✓
+- композер: .icon-btn[aria-label="Голосовой ввод"] display none ✓ · .toggle none ✓
+  · .sg-avatar none ✓ · .composer-tools none ✓ · бумалка flex (видна) ✓ · send-btn flex, 44×44 ✓
+- textarea placeholder = "Написать 003_Dock..." ✓ · disabled = false (логика canWrite не тронута)
+- отладочные контролы ОСТАЛИСЬ В DOM (проверено: doorBadgeInDom / sigilInDom / toggleInDom = true),
+  логика двери, door state и canWrite не менялись ✓
+- .composer получил data-visual="composer" ✓
+
+## Fixture facts (без изменений)
+?fixture=reference: .report-card 1 · .report-row 4 · .agent-sub «Свободен» ✓
+
+## Screenshot
+- pulse-harness/team-m/zones/006/artifacts/reference-center-left-1672x941.png (114297 B)
+- продублирован: beLive/team-m/zones/006/artifacts/reference-center-left-1672x941.png
+- замер: pulse-harness/team-m/zones/006/artifacts/step8-center-left-measure.json
+- дополнительно снят живой режим (без query) и 1920×941 — pageerror 0, overflow 0,
+  placeholder тот же, скроллов нет ✓
+
+## Deviations / notes
+1. «link уже есть в компоненте» — в CenterStage переменная link это Link
+   ('checking'|'up'|'down') из harness-store, а taskId есть в SessionLink. Чтобы взять taskId
+   по пакету, в CenterStage импортирован хук useAgentLink() из AgentNavigator (он уже
+   используется в AppShell). Имя в разметке — sessionLink, чтобы не спорить с link стора.
+2. placeholder теперь `Написать ${target}...` для ВСЕХ режимов (по пакету). Переменная
+   noWriteHint из placeholder убрана — иначе tsc noUnusedLocals. Она перенесена в title
+   ("У контакта нет живой сессии · <noWriteHint>"), поэтому причина неписания не потеряна.
+   disabled/canWrite НЕ тронуты.
+3. Цвета чипа: color: var(--mut, var(--muted)) и background: var(--dim, var(--t3)) — с запасным
+   вариантом. В центре --mut/--dim не объявлены (они живут на .pulse-skin, а центр — ребёнок
+   .shell с --muted/--t3). Без запаса цвет чипа и точка были бы пустыми (invalid var).
+   Глобальный токен-мост не делал — правило файла «не сломать чужое».
+4. `.an-head .an-x { order: 2 }` добавлен по пакету («если .an-x есть — order 2»). Сам .an-x
+   не рендерится: AppShell не передаёт onToggle.
+5. useAgentLink() теперь вызывается в двух местах (AppShell + CenterStage) → два интервала
+   опроса RUNS/INDEX.json раз в 2с (файл кэшируется, дубль запроса на экране не виден).
+6. Скриншот положен в artifacts обоих репо (путь в пакете указан как «(beLive)», шаги 1–7
+   клали в pulse-harness).
+7. Pre-existing esbuild CSS-warning ("Unexpected }") — есть и без шага 8, не чинил.
+
+## Следующий шаг
+Свободен по этому MICRO-PACK. Ручку дальше — за CEO.

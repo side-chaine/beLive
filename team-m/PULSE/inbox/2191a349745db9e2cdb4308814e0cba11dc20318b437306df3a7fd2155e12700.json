@@ -1,0 +1,17 @@
+{
+  "v": 2,
+  "idem": "2191a349745db9e2cdb4308814e0cba11dc20318b437306df3a7fd2155e12700",
+  "kind": "dispatch",
+  "agent": "MO-session-SP",
+  "task": "loop-overlap-fix",
+  "session": "ses_f4ccf5c0affeGmqyEmY3EG9ghM",
+  "text": "БОЕВАЯ ЗАДАЧА · фикс нижней луп-линии Rehearsal. Патч варианта А.\n\nПРИЧИНА (RECON, числа): grid-ряд растёт при переносе (52→104px), слот-модель про перенос не знает → top нижней границы на 1 lineHeight выше. Промах 54px.\n\nЧТО МЕНЯТЬ (1 точка):\n- src/components/RehearsalLyrics.tsx:915 — сейчас top: lastLoopSlot.y + lastLoopSlot.height - 2 (граница в .slotContainer). Перенести границу ВНУТРЬ loop-end строки: .line[data-loop-end] position:relative + абсолютный элемент (или ::after) с bottom: -2px. Позиция следует за фактической высотой строки.\n- RehearsalLyrics.module.css:311-323 — .slotContainer > .loopBoundary absolute height 4px (hit-зона = линия, cursor ns-resize). Граница остаётся 4px, привязывается к строке.\n\nНЕ ТРОГАТЬ: слот-матрицу — compute-slot-matrix.ts:88-107, slot-matrix.utils.ts:50-65, use-slot-matrix.ts:85. Верхнюю границу (top: firstLoopSlot.y − 2) не трогать.\n\nЧЕМ СДАТЬ: tsc (без ошибок) + vitest (проходит) + скрин Verse1 до/после. Финальный отчёт строкой «ОТЧЁТ:».\n\n[GO · BRO approved · nonce 1]",
+  "createdAt": "2026-10-23T17:12:39.673Z",
+  "updatedAt": "2026-10-23T17:12:39.814Z",
+  "status": "sent",
+  "attempts": 1,
+  "sentAt": "2026-10-23T17:12:39.814Z",
+  "deliveredAt": null,
+  "lastError": null,
+  "sessionAgent": "007"
+}

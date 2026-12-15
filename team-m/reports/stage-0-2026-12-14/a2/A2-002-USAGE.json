@@ -1,0 +1,19 @@
+{
+ "session": "ses_d8c2e2bfaffe0FLZt5mBwdmi6q",
+ "pass": "A2 · точечный 002 · challenge epoch claim",
+ "model": {
+  "id": "qwen4-max",
+  "providerID": "opencode-go",
+  "variant": "default"
+ },
+ "cost": 0,
+ "tokens": {
+  "input": 20,
+  "output": 7297,
+  "reasoning": 0,
+  "cache": {
+   "read": 30229,
+   "write": 21579
+  }
+ }
+}

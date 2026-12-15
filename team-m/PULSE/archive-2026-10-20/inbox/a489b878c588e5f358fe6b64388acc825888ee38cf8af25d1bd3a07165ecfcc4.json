@@ -1,0 +1,17 @@
+{
+  "v": 2,
+  "idem": "a489b878c588e5f358fe6b64388acc825888ee38cf8af25d1bd3a07165ecfcc4",
+  "kind": "chat",
+  "agent": "CEO",
+  "task": "f0-b08-battle",
+  "session": "ses_eab8149acffeGRHzVTL9Vuijt8",
+  "text": "БРО дал GO на боевой прогон. Репетиция A-2 закрыта (status done), не возвращайся к ней. Новая сессия MO-stem уже создана: ses_eab49d9cbffeeRY1hDB4AzxX4M, agent mo, контакт обновлён.\n\nТвоя задача этого круга — Ф0: зафиксировать B08 и дать честный срез. Ты CEO: не используй task/скаутов, не правь код, не коммить.\n\n1) Обнови ROADMAP-CEO через pulse roadmap: Ф0 — active, Ф0.5 — waiting-owner, остальные planned. В кирпичах отрази B08 D1–D4, 164 dirty, живой баг upload×stem, отсутствие коммита.\n2) Сам выбери 2–3 MO из 17 под Ф0. Создай назначение A-3 через pulse assign (ensureSessions=true): id A-3, title, task f0-b08-battle, agents, briefing. В briefing требуй evidence: file:line, SHA, тест; никаких общих слов.\n3) Проверь статус через pulse status / activate. Верни: id, агенты, sessionId каждой сессии, что отправлено, какие вкладки нужны.\nНе открывай вкладки сам — сессии создай, 007 откроет. Сайт и product code не трогать.",
+  "createdAt": "2026-10-19T15:10:14.617Z",
+  "updatedAt": "2026-10-19T15:10:22.910Z",
+  "status": "running",
+  "attempts": 1,
+  "sentAt": "2026-10-19T15:10:14.786Z",
+  "deliveredAt": null,
+  "lastError": null,
+  "sessionAgent": "CEO"
+}

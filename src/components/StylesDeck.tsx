@@ -622,14 +622,14 @@ export function StylesDeck() {
             <div className={s.controlRow}>
               <span className={s.controlLabel}>Позиция</span>
               <div className={s.chipRow}>
-                {(['left', 'center', 'right'] as const).map(pos => (
+                {(['left', 'right'] as const).map(pos => (
                   <button
                     type="button"
                     key={pos}
                     className={`${s.chipBtn} ${platePosition === pos ? s.chipBtnActive : ''}`}
                     onClick={() => setPosition(pos)}
                   >
-                    {pos === 'left' ? '←' : pos === 'right' ? '→' : '↔'}
+                    {pos === 'left' ? '←' : '→'}
                   </button>
                 ))}
               </div>

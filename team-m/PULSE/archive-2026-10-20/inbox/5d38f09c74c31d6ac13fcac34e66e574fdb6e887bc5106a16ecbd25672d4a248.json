@@ -1,0 +1,16 @@
+{
+  "v": 2,
+  "idem": "5d38f09c74c31d6ac13fcac34e66e574fdb6e887bc5106a16ecbd25672d4a248",
+  "kind": "dispatch",
+  "agent": "MO-loop",
+  "task": "M2.5-светофор",
+  "session": "ses_f7630452cffean1EwFC5FNWwpt",
+  "text": "Проверь свой узел и подтверди готовность к брифингу.",
+  "createdAt": "2026-10-19T09:57:21.677Z",
+  "updatedAt": "2026-10-19T15:10:20.243Z",
+  "status": "running",
+  "attempts": 1,
+  "sentAt": "2026-10-19T09:57:21.713Z",
+  "deliveredAt": null,
+  "lastError": null
+}

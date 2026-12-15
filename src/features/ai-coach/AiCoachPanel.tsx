@@ -4,6 +4,7 @@ import { aiCoachService } from './ai-coach.service';
 import { AiCoachMessageList } from './AiCoachMessageList';
 import { AiCoachComposer } from './AiCoachComposer';
 import { parseFocusWord, stripTextCommands } from '../../components/TrackInfoBoard/ai-tools';
+import { usePlateStore } from '../../stores/plate.store';
 import styles from './AiCoachPanel.module.css';
 
 /** Нижняя граница панели — над доком, какой бы высоты он ни был. */
@@ -40,6 +41,8 @@ function useDockOffset(): number {
 export function AiCoachPanel() {
   const open = useAiCoachStore((s) => s.open);
   const collapsed = useAiCoachStore((s) => s.collapsed);
+  const platePosition = usePlateStore((s) => s.position);
+  const toolSide = platePosition === 'right' ? 'left' : 'right';
   const messages = useAiCoachStore((s) => s.messages);
   const isStreaming = useAiCoachStore((s) => s.isStreaming);
   const toggleCollapsed = useAiCoachStore((s) => s.toggleCollapsed);
@@ -121,12 +124,13 @@ export function AiCoachPanel() {
     <aside
       className={styles.panel}
       data-collapsed={collapsed}
+      data-tool-side={toolSide}
       style={{
         '--ai-coach-bottom': `${dockOffset}px`,
         // 902 · песок: при ?s702=1 и открытом слое ширину правой колонки задаёт
         // песочный каркас (симметрия с телеметрией, ресайз, сворачивание в 56 px).
         // Без флага переменной нет — остаётся исходный clamp(360px, 34vw, 420px).
-        ...(s702 ? { width: 'var(--s702-col-right)' } : null),
+        ...(s702 ? { width: 'var(--s702-col-width)' } : null),
       } as CSSProperties}
       role="complementary"
       aria-label="AI Coach"

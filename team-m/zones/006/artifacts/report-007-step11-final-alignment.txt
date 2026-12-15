@@ -1,0 +1,113 @@
+# STEP 11 · FINAL ALIGNMENT · отчёт 007 (operator)
+
+## Files (только разрешённые из MICRO-PACK)
+- src/styles/pulse-skin.css  EDIT — в конец файла добавлен блок «STEP 11 · FINAL ALIGNMENT»
+  (правила шапки, левого блока, правого рельса — см. ниже).
+Ни TSX, ни данные, ни fixture, ни package — не тронуты. Коммит НЕ делал.
+Остальные изменённые файлы в `git status` — незакоммиченная работа шагов 1–10, не моя
+(mtime всех .tsx — до 10:03, мой файл CSS — 10:18).
+
+## Exit
+- npm run typecheck → exit 0
+- npm run build     → exit 0
+  esbuild WARNING «Unexpected }» (`<stdin>:663`) — pre-existing: тот же warning и та же строка
+  в билде ДО шага 11 (/tmp/opencode/build.log), не мой.
+
+## CSS (блок в конце файла, 1 файл)
+A. Шапка
+   .shell .topbar { padding: 0 0 0 20px; }
+   .shell .topbar .tb-env     { min-width: 126px; }
+   .shell .topbar .tb-session { min-width: 194px; }
+   .shell .topbar .tb-mode    { min-width: 255px; }
+   .shell .topbar .tb-env::after { content: '⌄'; font-size:10px; margin-left:6px; opacity:.65; }
+   `.topbar-right` не трогал: margin-left:auto, gap:8px — на месте.
+B. Слева
+   .shell[data-fixture="reference"] .an-active { margin-top: 52px; }   (было 28 → +24)
+C. Справо
+   .sp-state-card { border:0; background:transparent; padding:0; margin-bottom:16px; }
+   .sp-state-k (+::before '⚡')  ·  .sp-state-row (grid 24px 1fr 12px / auto auto, padding 10px 12px,
+   min-height 52px, border 1px solid var(--line), radius 10px, background var(--panel2))
+   .sp-state-ico · .sp-state-row > span:nth-child(2) · .sp-state-row b · .sp-state-arrow
+   .sp-section-k (+::before '⚡')  ·  .sp-info { margin-top: 16px; }   (margin-top:auto убран)
+
+## ВЕРИФИКАЦИЯ · 1672×941, ?fixture=reference, chromium 1243 --no-sandbox, wait 5000ms
+
+### Boxes — БЕЗ ИЗМЕНЕНИЙ ✓ (побайтово как на шаге 10)
+- topbar   x16  y16  w1640 h60  (right 1656, bottom 76)   ✓
+- left     x16  y92  w300  h833 (right 316,  bottom 925)  ✓
+- roadmap  x334 y92  w1312 h106 (right 1646, bottom 198)  ✓
+- center   x334 y214 w940  h711 (right 1274, bottom 925)  ✓
+- right    x1290 y214 w356 h711 (right 1646, bottom 925)  ✓
+- overflow страницы: X 0, Y 0 ✓ · pageerror 0 ✓ (console: только 404 на внешний ресурс — pre-existing)
+
+### A · Шапка
+- .topbar-right правый край = **1655** ✓ (цель 1654–1656 ±2; был 1635)
+- Ширины пилюль: ENV **126** / Сессия **194** / AI-режим **255** ✓ (цель 126/194/255)
+- .topbar padding = «0px 0px 0px 20px» ✓ (правый отступ 0 — пилюли у края)
+- .topbar-right: margin-left auto (782px), gap 8px, display flex ✓
+- .tb-env::after content = «⌄» (U+2304), 10px, margin-left 6px, opacity .65 ✓
+- Переполнения нет: правая пилюля right 1655 ≤ 1656 ✓, документ overflow 0 ✓
+- Бренд не тронут (brand box x37 y33 w233 h26 — как было).
+
+### B · Слева
+- .an-active margin-top = **52px** ✓ (было 28) · блок «АКТИВНЫЕ ЗАДАЧИ» top = **332** ✓ (было 308;
+  цель 330–334)
+- Левая колонка БЕЗ скролла: .an scrollH 831 = clientH 831, overflow X/Y 0/0 ✓
+- Колонка left 300×833, левая кромка не сдвинулась ✓
+
+### C · Правый рельс
+- .sp-state-card: border **0px none**, background **rgba(0,0,0,0)** (transparent), padding 0 ✓
+- .sp-state-k: flex, 11px, letter-spacing .99px (.09em), uppercase, margin-bottom 10px,
+  ::before = «⚡» цвет var(--acc) ✓
+- .sp-state-row: count **3** ✓ · высоты **52 / 52 / 52** ✓ (>= 52)
+  · рамка у КАЖДОЙ: 1px solid rgb(27,42,47), border-radius 10px, background rgb(12,23,29) ✓
+  · сетка: columns 24px 236px 12px, rows 13px 14px; иконка круг 20×20 rgba(224,164,90,.14)
+  · подпись 11px --mut (grid 2/1), значение 12px --ink weight 500 align left (grid 2/2), шеврон 14px (grid 3) ✓
+- .sp-action-card: рамка 1px, radius 12px, padding 16px — БЕЗ ИЗМЕНЕНИЙ ✓
+- .sp-section-k: flex + gap 8px, ::before = «⚡» var(--acc) 12px ✓
+- .sp-info: margin-top **16px** ✓ (auto убран) · top **631** ✓ (< 800 — идёт за action, не вниз)
+  · bottom **715** ✓ (<= 925) · рамка/радиус/padding сохранены ✓
+- Рельс не переполняется: .sp scrollH 709 = clientH 709, overflow 0/0 ✓
+- Карточка отчёта не тронута: .report-card x351 y315 w906 h316, title 24px, 4 строки ✓
+
+## Без query (прод-режим) — 1672×941 и 1920×912
+- .shell[data-fixture] = **null** ✓ (атрибут не выставляется)
+- .an-active margin-top = **16px** ✓ · top 296 — фикстурного сдвига НЕТ
+- staff .an-live = [«сессия», «**работает**»] — живая подпись нормальная ✓
+- .report-meta = «007 · отчёт готов» — даты НЕТ ✓ (прод не тронут)
+- overflow 0/0 ✓ · pageerror 0 ✓
+- 1672: boxes 16/16 1640×60, 16/92 300×833, 334/92 1312×106, 334/214 940×711, 1290/214 356×711
+- 1920×912: boxes 16/16 1888×60, 16/92 300×804, 334/92 1560×106, 334/214 1188×682, 1538/214 356×682
+  · overflow 0/0 · .an-active 16px · staff [«сессия», «работает»] · pageerror 0
+- Правый рельс в проде тоже переехал на новые карточки-строки (разделы A и C по пакету НЕ под
+  data-fixture) — сдвига фикстуры это не создаёт.
+
+## Screenshot
+- beLive/team-m/zones/006/artifacts/reference-step11-1672x941.png  (131573 B) — ?fixture=reference, 1672×941
+- продублирован: pulse-harness/team-m/zones/006/artifacts/reference-step11-1672x941.png
+- live без query: live-step11-1672x941.png, live-step11-1920x912.png (в beLive/…/artifacts)
+- замеры: step11-fixture-measure.json, step11-live-measure.json, step11-live-1920x912-measure.json
+
+## Deviations / notes
+1. **Специфичность шапки.** В пакете селекторы пилюль записаны как `.tb-env/.tb-session/.tb-mode`
+   (0,1,0) — они ПРОИГРЫВАЮТ существующим `.shell .topbar .tb-*` (0,3,0), и значения 126/194/255
+   просто не применились бы. Поэтому записал с тем же путём `.shell .topbar .tb-*` — намерение
+   пакета сохранено, значения в браузере = 126/194/255 ✓.
+2. **`.sp-state-row { min-height: 52px }`** — с точным padding пакета (10px 12px) строка считалась
+   50px, т.е. ниже собственного критерия приёмки «height >= 52». Оставил padding пакета как есть и
+   добавил min-height: 52px — фактическая высота теперь ровно 52.
+3. **`.sp-state-row:last-child { border: 1px solid var(--line) }`** — старое правило шага 7
+   `.sp-state-row:last-child { border-bottom: 0 }` (специфичность 0,1,1) снимало нижнюю рамку
+   у последней строки; требование «у каждой строки есть рамка» требовало вернуть её.
+4. **`content` записан литеральными символами** «⌄» (U+2304) и «⚡» (U+26A1): в CSS нет синтаксиса
+   `\uXXXX` — такая запись отрисовала бы текст «u2318»/«u26a1». Проверено в браузере: content = «⌄»/«⚡».
+5. **Разделы A и C не под data-fixture** (так в пакете) — новые пилюли шапки и карточки-строки
+   рельса действуют и в прод-режиме; фикстурный сдвиг есть только у левого `.an-active`.
+6. Промежуток между action-карточкой и info = 32px (margin-bottom 16 у action + margin-top 16 у
+   info) — совпадает с каноном reference/pulse-2.0-reference.png, где info идёт сразу за action.
+7. Цвета подписи/значения в state-строках оставлены как в пакете (--mut / --ink), хотя в каноне
+   значения золотые — пакет задаёт цвета явно, менять не стал.
+8. Коммит не делал. Новых файлов в репозитории не создавал (замеры/скрипты — в /tmp/opencode).
+
+## Следующий шаг
+Свободен по этому MICRO-PACK. Ручку дальше — за CEO.

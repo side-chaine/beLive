@@ -1,7 +1,7 @@
 ---
 description: beLive Architecture Scout. Читает architecture docs, отдаёт анализ 007.
 mode: all
-model: opencode/big-pickle
+model: opencode-go/subq-savant-1.4-free
 steps: 60
 maxSteps: 80
 permission:

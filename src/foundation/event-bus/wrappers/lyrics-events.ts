@@ -28,6 +28,10 @@ export function initLyricsEvents(): () => void {
   // TC-10.14 guard state (persistent across frames — parity с bridge.ts:19-20)
   let _guardLogged = false
   let _guardLastCount = 0
+  // GUARD-36: race-кадр НЕ лочит _guardLogged (иначе настоящий CRITICAL не придёт),
+  // но без отдельного флага warn пишется КАЖДЫЙ rAF и топит консоль.
+  let _raceLogged = false
+let _raceAt = 0
 
   // Detector: вычисляет active line из markers по current time
   const detector: PlaybackVisualFrameDetector = {
@@ -72,11 +76,17 @@ export function initLyricsEvents(): () => void {
       // а НЕ «data migration needed». Лог Босса подтверждает: счёт = lines.length ПРЕДЫДУЩЕГО
       // трека (36/52/55 на каждом переходе). Кричащий CRITICAL на каждый переход — ложная
       // тревога; понижаем до тихого warn и не лочим _guardLogged на race-кадре.
-      if (invalidCount > 5 && invalidCount >= markers.length && !_guardLogged) {
-        // race-кадр смены трека: 100% маркеров мимо — данные в порядке, ждём track-loaded
+      const raceFrame = invalidCount > 5 && invalidCount >= markers.length
+      if (!raceFrame) { _raceLogged = false }
+      const raceThrottled = Date.now() - _raceAt < 3000
+      if (raceFrame && !_guardLogged && !_raceLogged && !raceThrottled) {
+        // race-кадр смены трека: 100% маркеров мимо — данные в порядке, ждём track-loaded.
+        // Один warn на эпизод: scheduler дёргает детектор каждый rAF.
         console.warn(`[GUARD] track-change race: ${invalidCount}/${markers.length} markers out of bounds — old markers vs new lines, skipping (no migration needed)`)
+        _raceLogged = true
+        _raceAt = Date.now()
         _guardLastCount = invalidCount
-      } else if (invalidCount > 5 && !_guardLogged) {
+      } else if (!raceFrame && invalidCount > 5 && !_guardLogged) {
         console.error(`[GUARD] CRITICAL: ${invalidCount} markers out of bounds. Data migration needed.`)
         _guardLogged = true
         _guardLastCount = invalidCount

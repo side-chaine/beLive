@@ -1,0 +1,313 @@
+/* 702 · песочный слой Ф1 · шаг 5 · design-review · 14.11.2026
+   Изолированный CSS: не переопределяет ни один существующий класс приложения.
+
+   Единая шкала: --s702-space (8px, публикует Sandbox702Layer) — все padding,
+   gap, размеры chip'ов и отступы кратны ей. Типографика — три токена
+   --s702-fs-*; цвета/радиусы/стекло — общие --s702-glass-* (их же читает
+   AiCoachPanel.module.css, поэтому обе крайние колонки идентичны).
+
+   Геометрия: внешние поля 0, швы 0. Рамка == прямоугольник сцены:
+   низ TrackMap (--react-header-height + --wagon-train-height) →
+   верх Дока (--bl-deck-height) → левый/правый край страницы.            */
+
+/* ── Состояние перетаскивания ───────────────────────────────── */
+html.s702-dragging,
+html.s702-dragging * {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+
+/* ── Общая окантовка трёх зон ────────────────────────────────
+   Один контур ровно по границе области. pointer-events:none —
+   клики уходят самим панелям. Ярлыки на нижней кромке убраны:
+   они дублировали заголовки и налезали на Док. */
+.s702-frame {
+  position: fixed;
+  left: var(--s702-gutter, 0px);
+  right: var(--s702-gutter, 0px);
+  top: var(--s702-top, calc(var(--react-header-height, 64px) + var(--wagon-train-height, 0px)));
+  bottom: var(--s702-bottom, var(--bl-deck-height, 76px));
+  z-index: 999995;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: var(--s702-glass-radius, 0px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.s702-frame[data-dragging] {
+  border-color: rgba(227, 162, 74, 0.3);
+  box-shadow: inset 0 0 0 1px rgba(227, 162, 74, 0.08);
+}
+
+/* Угловые скобки «видоискателя» — единственный декор окантовки. */
+.s702-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 0 solid var(--s702-accent, rgba(227, 162, 74, 0.65));
+  opacity: 0.6;
+}
+.s702-corner--tl { top: -1px; left: -1px; border-top-width: 1px; border-left-width: 1px; }
+.s702-corner--tr { top: -1px; right: -1px; border-top-width: 1px; border-right-width: 1px; }
+.s702-corner--bl { bottom: -1px; left: -1px; border-bottom-width: 1px; border-left-width: 1px; }
+.s702-corner--br { bottom: -1px; right: -1px; border-bottom-width: 1px; border-right-width: 1px; }
+
+/* ── Две границы ресайза ─────────────────────────────────────
+   Ручка центрирована на шве (зоны теперь встык). */
+.s702-handle {
+  position: fixed;
+  top: var(--s702-top, calc(var(--react-header-height, 64px) + var(--wagon-train-height, 0px)));
+  bottom: var(--s702-bottom, var(--bl-deck-height, 76px));
+  width: 12px;
+  z-index: 999997;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+  transform: translateX(-50%);
+}
+.s702-handle--1 { transform: translateX(50%); }
+.s702-handle::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(255, 255, 255, 0.14) 12%,
+    rgba(255, 255, 255, 0.14) 88%,
+    transparent
+  );
+}
+.s702-handle::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 3px;
+  height: 36px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+  transition: height 0.2s ease, width 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.s702-handle:hover::after,
+.s702-handle:focus-visible::after,
+.s702-handle[data-active]::after {
+  width: 4px;
+  height: 72px;
+  background: var(--s702-accent, rgba(227, 162, 74, 0.65));
+  box-shadow: 0 0 14px rgba(227, 162, 74, 0.45);
+}
+.s702-handle[data-hidden] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── Левая колонка: то же стекло, что у Билли ──────────────── */
+.s702-rail {
+  /* Локальные токены дизайн-системы песка. Один источник правды.
+     --s702-space приходит с <html> (публикует Sandbox702Layer) и
+     переопределяется ОДНИМ местом в медиазапросе на низкое окно. */
+  --s702-fs-micro: clamp(8px, 1.05vh, 10px);
+  --s702-fs-body: clamp(9px, 1.2vh, 11px);
+  --s702-fs-value: clamp(18px, 3.2vh, 30px);
+  --s702-card-radius: 10px;
+  --s702-chip-radius: 99px;
+  --s702-stroke: rgba(255, 255, 255, 0.08);
+  --s702-muted: #8a8e98;
+  --s702-good: #58a183;
+  --s702-warm: #e3a24a;
+
+  position: fixed;
+  left: var(--s702-gutter, 0px);
+  top: var(--s702-top, calc(var(--react-header-height, 64px) + var(--wagon-train-height, 0px)));
+  bottom: var(--s702-bottom, var(--bl-deck-height, 76px));
+  z-index: 999993;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s702-space);
+  padding: calc(var(--s702-space) * 1.5);
+
+  /* Никита: «ничего не надо делать со скролингом вниз».
+     Контент делит высоту, а не прокручивается → белой полосы нет. */
+  overflow: hidden;
+  scrollbar-width: none;
+  color: #eeeae3;
+  font-family: var(--bl-font-family, 'Inter', system-ui, sans-serif);
+
+  background: var(--s702-glass-bg, linear-gradient(180deg, rgba(22, 22, 30, 0.9), rgba(13, 13, 19, 0.88)));
+  border: var(--s702-glass-border, 1px solid var(--s702-stroke));
+  border-radius: var(--s702-glass-radius, 0px);
+  box-shadow: var(--s702-glass-shadow, 0 24px 64px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06));
+  backdrop-filter: blur(var(--s702-glass-blur, 18px));
+  -webkit-backdrop-filter: blur(var(--s702-glass-blur, 18px));
+  animation: s702-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.s702-rail::-webkit-scrollbar { display: none; }
+@keyframes s702-in {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.s702-head {
+  /* Горизонталь шапки едина с Билли: .header = 52px + hairline снизу. */
+  flex: 0 0 52px;
+  height: 52px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s702-space);
+  padding: 0;
+  border-bottom: 1px solid var(--s702-stroke);
+  font-size: var(--s702-fs-micro);
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--s702-muted);
+}
+.s702-head em {
+  flex: 0 0 auto;
+  font-style: normal;
+  font-size: var(--s702-fs-micro);
+  letter-spacing: 0.1em;
+  color: var(--s702-warm);
+  border: 1px solid rgba(227, 162, 74, 0.35);
+  border-radius: var(--s702-chip-radius);
+  padding: 2px 7px;
+}
+
+/* Карточки забирают всю свободную высоту: 4 строки minmax(0,1fr). */
+.s702-cards {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: var(--s702-space);
+}
+.s702-card {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--s702-space) calc(var(--s702-space) * 1.5);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: var(--s702-card-radius);
+  background: rgba(255, 255, 255, 0.03);
+}
+.s702-card > span {
+  display: block;
+  font-size: var(--s702-fs-micro);
+  line-height: 1.35;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--s702-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.s702-card > strong {
+  display: block;
+  font-size: var(--s702-fs-value);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  color: #f2efe9;
+  font-variant-numeric: tabular-nums;
+}
+.s702-card > strong small {
+  font-size: 0.5em;
+  color: var(--s702-muted);
+  margin-left: 1px;
+}
+.s702-card > i {
+  position: absolute;
+  right: calc(var(--s702-space) * 1.25);
+  top: 50%;
+  transform: translateY(-50%);
+  font-style: normal;
+  font-size: var(--s702-fs-micro);
+  color: var(--s702-good);
+}
+.s702-warm > i { color: var(--s702-warm); }
+
+/* Тонкая полоса в нижней кромке растёт вместе с цифрой при входе. */
+.s702-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: var(--s702-v, 0%);
+  height: 2px;
+  background: linear-gradient(90deg, rgba(88, 161, 131, 0.25), rgba(88, 161, 131, 0.85));
+  transition: width 60ms linear;
+}
+.s702-warm::after {
+  background: linear-gradient(90deg, rgba(227, 162, 74, 0.25), rgba(227, 162, 74, 0.9));
+}
+
+.s702-ruler {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: calc(var(--s702-space) / 2) var(--s702-space);
+  padding-top: var(--s702-space);
+  border-top: 1px solid var(--s702-stroke);
+  font-size: var(--s702-fs-micro);
+  line-height: 1.35;
+  color: var(--s702-muted);
+}
+.s702-ruler b {
+  color: var(--s702-warm);
+  font-weight: 500;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.s702-ruler b.s702-good { color: var(--s702-good); }
+.s702-ruler b.s702-warn { color: var(--s702-warm); }
+
+.s702-foot {
+  flex: 0 0 auto;
+  font-size: var(--s702-fs-micro);
+  line-height: 1.45;
+  color: #61656f;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.s702-foot code { color: #9397a1; }
+
+/* ── Низкое окно / маленький ноутбук ─────────────────────────
+   Сжимаемся в 2×2, а не превращаемся в длинную прокрутку.
+   Ритм меняется ОДНИМ токеном, а не россыпью литералов. */
+@media (max-height: 680px) {
+  .s702-rail { --s702-space: 6px; }
+  .s702-head { padding-bottom: var(--s702-space); }
+  .s702-cards {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+  .s702-card { padding: var(--s702-space) calc(var(--s702-space) * 1.5); }
+  .s702-card > strong { font-size: clamp(16px, 3vh, 23px); }
+  .s702-foot { display: none; }
+}
+@media (max-height: 520px) {
+  .s702-head { border-bottom: none; padding-bottom: 0; }
+  .s702-ruler { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s702-rail { animation: none; }
+  .s702-frame,
+  .s702-handle::after,
+  .s702-card::after { transition: none; }
+}

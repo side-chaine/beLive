@@ -1,0 +1,45 @@
+{
+  "ref": {},
+  "voice": {},
+  "windowedRef": {},
+  "windowedVoice": {},
+  "oct": {
+    "value": null
+  },
+  "a8": {
+    "value": null
+  },
+  "draw": {
+    "keys": [
+      "w0",
+      "w1",
+      "now",
+      "lo",
+      "hi",
+      "viewW0",
+      "viewW1",
+      "viewLo",
+      "viewHi",
+      "targetW0",
+      "targetW1",
+      "targetLo",
+      "targetHi",
+      "tMax",
+      "endBranch",
+      "refFrames",
+      "refVoiced",
+      "refConfMed",
+      "confFloor",
+      "notesDrawn",
+      "dotsDrawn",
+      "byTrack"
+    ],
+    "refFrames": 0,
+    "refVoiced": 0,
+    "notesDrawn": 0,
+    "tMax": 396.46
+  },
+  "r43": {
+    "snapshot": {}
+  }
+}

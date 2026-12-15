@@ -1,0 +1,182 @@
+{
+ "breaking-the-habit": {
+  "slug": "breaking-the-habit",
+  "voicedFrames": 7105,
+  "liftedTotal": 170,
+  "liftedReported": 103,
+  "byClass": {
+   "exact": {
+    "n": 48,
+    "blocked": 25,
+    "allowed": 23
+   },
+   "below": {
+    "n": 76,
+    "blocked": 40,
+    "allowed": 36
+   },
+   "above": {
+    "n": 1,
+    "blocked": 0,
+    "allowed": 1
+   },
+   "other": {
+    "n": 4,
+    "blocked": 3,
+    "allowed": 1
+   },
+   "noref": {
+    "n": 41,
+    "blocked": 31,
+    "allowed": 10
+   }
+  },
+  "vetoEffect": {
+   "blockedCorrect": 25,
+   "blockedWrong": 40,
+   "allowedCorrect": 36,
+   "allowedWrong": 24
+  },
+  "reasons": {
+   "aperiodic": 1066,
+   "odd-series-present": 5936,
+   "odd-series-absent": 103,
+   "despiked": 722
+  }
+ },
+ "crawling": {
+  "slug": "crawling",
+  "voicedFrames": 7369,
+  "liftedTotal": 421,
+  "liftedReported": 225,
+  "byClass": {
+   "exact": {
+    "n": 48,
+    "blocked": 23,
+    "allowed": 25
+   },
+   "below": {
+    "n": 230,
+    "blocked": 149,
+    "allowed": 81
+   },
+   "above": {
+    "n": 13,
+    "blocked": 9,
+    "allowed": 4
+   },
+   "other": {
+    "n": 7,
+    "blocked": 6,
+    "allowed": 1
+   },
+   "noref": {
+    "n": 123,
+    "blocked": 89,
+    "allowed": 34
+   }
+  },
+  "vetoEffect": {
+   "blockedCorrect": 32,
+   "blockedWrong": 149,
+   "allowedCorrect": 81,
+   "allowedWrong": 29
+  },
+  "reasons": {
+   "aperiodic": 875,
+   "odd-series-present": 6269,
+   "odd-series-absent": 225,
+   "despiked": 1400
+  }
+ },
+ "papercut": {
+  "slug": "papercut",
+  "voicedFrames": 6507,
+  "liftedTotal": 199,
+  "liftedReported": 184,
+  "byClass": {
+   "exact": {
+    "n": 41,
+    "blocked": 30,
+    "allowed": 11
+   },
+   "below": {
+    "n": 37,
+    "blocked": 17,
+    "allowed": 20
+   },
+   "above": {
+    "n": 9,
+    "blocked": 5,
+    "allowed": 4
+   },
+   "other": {
+    "n": 7,
+    "blocked": 4,
+    "allowed": 3
+   },
+   "noref": {
+    "n": 105,
+    "blocked": 76,
+    "allowed": 29
+   }
+  },
+  "vetoEffect": {
+   "blockedCorrect": 35,
+   "blockedWrong": 17,
+   "allowedCorrect": 20,
+   "allowedWrong": 15
+  },
+  "reasons": {
+   "aperiodic": 1853,
+   "odd-series-present": 4470,
+   "odd-series-absent": 184,
+   "despiked": 1257
+  }
+ },
+ "with-you": {
+  "slug": "with-you",
+  "voicedFrames": 6873,
+  "liftedTotal": 216,
+  "liftedReported": 134,
+  "byClass": {
+   "exact": {
+    "n": 51,
+    "blocked": 39,
+    "allowed": 12
+   },
+   "below": {
+    "n": 45,
+    "blocked": 29,
+    "allowed": 16
+   },
+   "above": {
+    "n": 5,
+    "blocked": 3,
+    "allowed": 2
+   },
+   "other": {
+    "n": 5,
+    "blocked": 4,
+    "allowed": 1
+   },
+   "noref": {
+    "n": 110,
+    "blocked": 87,
+    "allowed": 23
+   }
+  },
+  "vetoEffect": {
+   "blockedCorrect": 42,
+   "blockedWrong": 29,
+   "allowedCorrect": 16,
+   "allowedWrong": 14
+  },
+  "reasons": {
+   "aperiodic": 1354,
+   "odd-series-present": 5385,
+   "odd-series-absent": 134,
+   "despiked": 1350
+  }
+ }
+}

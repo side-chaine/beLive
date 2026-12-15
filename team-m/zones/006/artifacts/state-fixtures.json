@@ -1,0 +1,26 @@
+{
+  "fixtures": [
+    {
+      "name": "report-ready",
+      "title": "Отчёт готов",
+      "tone": "#98e050",
+      "screenshot": "/home/nikit/projects/beLive/team-m/zones/006/artifacts/fixture-report-ready.png",
+      "synthetic": true
+    },
+    {
+      "name": "error",
+      "title": "Ошибка доставки",
+      "tone": "#f06a5a",
+      "screenshot": "/home/nikit/projects/beLive/team-m/zones/006/artifacts/fixture-error.png",
+      "synthetic": true
+    },
+    {
+      "name": "waiting",
+      "title": "Ждёт подтверждения",
+      "tone": "#e0a45a",
+      "screenshot": "/home/nikit/projects/beLive/team-m/zones/006/artifacts/fixture-waiting.png",
+      "synthetic": true
+    }
+  ],
+  "note": "synthetic visual fixtures, not live data"
+}

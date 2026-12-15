@@ -1,7 +1,7 @@
 ---
 description: "ПУЛЬС · зонный патруль [B01-fx] agent-visual-fx — этаж визуала: фоны, HTML-эффекты, триггеры, audio-reactive. Волна-2."
 mode: all
-model: opencode/big-pickle
+model: opencode-go/deepseek-v4.1-flash
 steps: 80
 maxSteps: 100
 permission:

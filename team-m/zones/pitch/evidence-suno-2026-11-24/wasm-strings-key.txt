@@ -1,0 +1,335 @@
+!AudioClip::getFadeInBeats() const
+!AudioClip::getFadeInCurve() const
+!AudioClip::getWarpEnabled() const
+!AudioClip::setFadeInBeats(double)
+!AudioClip::setFadeInCurve(double)
+"AudioClip::getFadeOutBeats() const
+"AudioClip::getFadeOutCurve() const
+"AudioClip::getLoopEndBeats() const
+"AudioClip::setFadeOutBeats(double)
+"AudioClip::setFadeOutCurve(double)
+"AudioClip::setLoopEndBeats(double)
+"AudioClip::setTransposition(float)
+"FormantStage::reset(float, double)
+"PitchCorrectorKernel::pumpGrains()
+#AudioClip::getTransposition() const
+#ComplexFluxWorker::workerStart(int)
+#PitchMap::semitonesAt(double) const
+#_GLOBAL__sub_I_complexfluxworker.cc
+$AudioClip::getLoopStartBeats() const
+$AudioClip::getReadStartBeats() const
+$AudioClip::setLoopStartBeats(double)
+$AudioClip::setReadStartBeats(double)
+%ComplexFluxRequest::getStatus() const
+%ComplexFluxRequest::waitAsync() const
+%ComplexFluxWorker::workerEntrypoint()
+%TimestretchReaderPool::beginRebuild()
+&AudioClip::getTimelineEndBeats() const
+&AudioClip::getWarpedContentBps() const
+&AudioClip::setFormantCorrection(float)
+&AudioClip::setTimelineEndBeats(double)
+&AudioClip::setWarpedContentBps(double)
+&ComplexFluxRequest::getHopSize() const
+&ComplexFluxWorker::ComplexFluxWorker()
+'AudioClip::getFormantCorrection() const
+'AudioClip::getIsTimelineMutable() const
+'ComplexFluxWorker::~ComplexFluxWorker()
+'TimestretchReader::~TimestretchReader()
+(AudioClip::getReadaheadResidency() const
+(AudioClip::getTimelineStartBeats() const
+(AudioClip::setTimelineStartBeats(double)
+(DSPContext::getComplexFluxWorker() const
+(PitchCorrectorKernel::specifyNextGrain()
+)AudioClip::setBuiltWindow(double, double)
+)PitchCorrectorState::onResumeFromBypass()
+*TimestretchReaderPool::Handout::~Handout()
++ComplexFluxRequest::getOutputBuffer() const
++PitchCorrectorState::~PitchCorrectorState()
++RTBankedPtr<PitchMap const>::~RTBankedPtr()
+-ComplexFluxRequest::getFramesProduced() const
+-PitchCorrectorKernel::~PitchCorrectorKernel()
+/home/runner/work/glockenspiel/glockenspiel/dsp-engine/complexflux.cc
+/home/runner/work/glockenspiel/glockenspiel/dsp-engine/formant_stage.cc
+/home/runner/work/glockenspiel/glockenspiel/dsp-engine/nupols.cc
+/home/runner/work/glockenspiel/glockenspiel/dsp-engine/pitchcorrector_rt.cc
+/home/runner/work/glockenspiel/glockenspiel/dsp-engine/pitchmap.cc
+/home/runner/work/glockenspiel/glockenspiel/dsp-engine/pitchmap.h
+/home/runner/work/glockenspiel/glockenspiel/dsp-engine/timestretch.cc
+/home/runner/work/glockenspiel/glockenspiel/dsp-engine/upols.cc
+0NUPOLS::processSegmentRealtime(NUPOLS::Segment&)
+0PitchCorrectorState::~PitchCorrectorState()_1411
+17ComplexFluxWorker
+18ComplexFluxRequest
+19BungeeStretcherBase
+19PitchCorrectorState
+1UPOLS::UPOLS(unsigned long, Buffer<float> const&)
+23ComplexFluxOutputBuffer
+26BungeeStretcherVirtualWrapIN6Bungee3ProELi3ELi3EE
+26BungeeStretcherVirtualWrapIN6Bungee5BasicELi3ELi2EE
+2FormantStage::readOutput(Buffer<float>&, int, int)
+2TimestretchReader::getLastAnalysisPosition() const
+2js_PitchMap_fromArray(PitchBreakpointArray const&)
+3FormantStage::FormantStage(int, int, FormantWindow)
+3std::__2::__tree<std::__2::__value_type<DSPContext::createTimeline(std::__2::shared_ptr<time_transform::PiecewiseLinearTimeMap<time_units::BeatsTag, time_units::SecondsTag, double>> const&, std::__2::vector<std::__2::shared_ptr<Track>, std::__2::allocator<std::__2::shared_ptr<Track>>> const&, std::__2::vector<std::__2::shared_ptr<Plugin>, std::__2::allocator<std::__2::shared_ptr<Plugin>>> const&, std::__2::vector<TimelineEdge, std::__2::allocator<TimelineEdge>> const&, std::__2::vector<std::__2::shared_ptr<SourceProxyPlugin>, std::__2::allocator<std::__2::shared_ptr<SourceProxyPlugin>>> const&, std::__2::optional<int>, std::__2::optional<int>)::TimestretchReaderCompatKey, DSPContext::createTimeline(std::__2::shared_ptr<time_transform::PiecewiseLinearTimeMap<time_units::BeatsTag, time_units::SecondsTag, double>> const&, std::__2::vector<std::__2::shared_ptr<Track>, std::__2::allocator<std::__2::shared_ptr<Track>>> const&, std::__2::vector<std::__2::shared_ptr<Plugin>, std::__2::allocator<std::__2::shared_ptr<Plugin>>> const&, std::__2::vector<TimelineEdge, std::__2::allocator<TimelineEdge>> const&, std::__2::vector<std::__2::shared_ptr<SourceProxyPlugin>, std::__2::allocator<std::__2::shared_ptr<SourceProxyPlugin>>> const&, std::__2::optional<int>, std::__2::optional<int>)::TimestretchReaderAssignment>, std::__2::__map_value_compare<DSPContext::createTimeline(std::__2::shared_ptr<time_transform::PiecewiseLinearTimeMap<time_units::BeatsTag, time_units::SecondsTag, double>> const&, std::__2::vector<std::__2::shared_ptr<Track>, std::__2::allocator<std::__2::shared_ptr<Track>>> const&, std::__2::vector<std::__2::shared_ptr<Plugin>, std::__2::allocator<std::__2::shared_ptr<Plugin>>> const&, std::__2::vector<TimelineEdge, std::__2::allocator<TimelineEdge>> const&, std::__2::vector<std::__2::shared_ptr<SourceProxyPlugin>, std::__2::allocator<std::__2::shared_ptr<SourceProxyPlugin>>> const&, std::__2::optional<int>, std::__2::optional<int>)::TimestretchReaderCompatKey, std::__2::__value_type<DSPContext::createTimeline(std::__2::shared_ptr<time_transform::PiecewiseLinearTimeMap<time_units::BeatsTag, time_units::SecondsTag, double>> const&, std::__2::vector<std::__2::shared_ptr<Track>, std::__2::allocator<std::__2::shared_ptr<Track>>> const&, std::__2::vector<std::__2::shared_ptr<Plugin>, std::__2::allocator<std::__2::shared_ptr<Plugin>>> const&, std::__2::vector<TimelineEdge, std::__2::allocator<TimelineEdge>> const&, std::__2::vector<std::__2::shared_ptr<SourceProxyPlugin>, std::__2::allocator<std::__2::shared_ptr<SourceProxyPlugin>>> const&, std::__2::optional<int>, std::__2::optional<int>)::TimestretchReaderCompatKey, DSPContext::createTimeline(std::__2::shared_ptr<time_transform::PiecewiseLinearTimeMap<time_units::BeatsTag, time_units::SecondsTag, double>> const&, std::__2::vector<std::__2::shared_ptr<Track>, std::__2::allocator<std::__2::shared_ptr<Track>>> const&, std::__2::vector<std::__2::shared_ptr<Plugin>, std::__2::allocator<std::__2::shared_ptr<Plugin>>> const&, std::__2::vector<TimelineEdge, std::__2::allocator<TimelineEdge>> const&, std::__2::vector<std::__2::shared_ptr<SourceProxyPlugin>, std::__2::allocator<std::__2::shared_ptr<SourceProxyPlugin>>> const&, std::__2::optional<int>, std::__2::optional<int>)::TimestretchReaderAssignment>, std::__2::less<DSPContext::createTimeline(std::__2::shared_ptr<time_transform::PiecewiseLinearTimeMap<time_units::BeatsTag, time_units::SecondsTag, double>> const&, std::__2::vector<std::__2::shared_ptr<Track>, std::__2::allocator<std::__2::shared_ptr<Track>>> const&, std::__2::vector<std::__2::shared_ptr<Plugin>, std::__2::allocator<std::__2::shared_ptr<Plugin>>> const&, std::__2::vector<TimelineEdge, std::__2::allocator<TimelineEdge>> const&, std::__2::vector<std::__2::shared_ptr<SourceProxyPlugin>, std::__2::allocator<std::__2::shared_ptr<SourceProxyPlugin>>> const&, std::__2::optional<int>, std::__2::optional<int>)::TimestretchReaderCompatKey>, true>, std::__2::allocator<std::__2::__value_type<DSPContext::createTimeline(std::__2::shared_ptr<time_transform::PiecewiseLinearTimeMap<time_units::BeatsTag, time_units::SecondsTag, double>> const&, std::__2::vector<std::__2::shared_ptr<Track>, std::__2::allocator<std::__2::shared_ptr<Track>>> const&, std::__2::vector<std::__2::shared_ptr<Plugin>, std::__2::allocator<std::__2::shared_ptr<Plugin>>> const&, std::__2::vector<TimelineEdge, std::__2::allocator<TimelineEdge>> const&, std::__2::vector<std::__2::shared_ptr<SourceProxyPlugin>, std::__2::allocator<std::__2::shared_ptr<SourceProxyPlugin>>> const&, std::__2::optional<int>, std::__2::optional<int>)::TimestretchReaderCompatKey, DSPContext::createTimeline(std::__2::shared_ptr<time_transform::PiecewiseLinearTimeMap<time_units::BeatsTag, time_units::SecondsTag, double>> const&, std::__2::vector<std::__2::shared_ptr<Track>, std::__2::allocator<std::__2::shared_ptr<Track>>> const&, std::__2::vector<std::__2::shared_ptr<Plugin>, std::__2::allocator<std::__2::shared_ptr<Plugin>>> const&, std::__2::vector<TimelineEdge, std::__2::allocator<TimelineEdge>> const&, std::__2::vector<std::__2::shared_ptr<SourceProxyPlugin>, std::__2::allocator<std::__2::shared_ptr<SourceProxyPlugin>>> const&, std::__2::optional<int>, std::__2::optional<int>)::TimestretchReaderAssignment>>>::destroy(std::__2::__tree_node<std::__2::__value_type<DSPContext::createTimeline(std::__2::shared_ptr<time_transform::PiecewiseLinearTimeMap<time_units::BeatsTag, time_units::SecondsTag, double>> const&, std::__2::vector<std::__2::shared_ptr<Track>, std::__2::allocator<std::__2::shared_ptr<Track>>> const&, std::__2::vector<std::__2::shared_ptr<Plugin>, std::__2::allocator<std::__2::shared_ptr<Plugin>>> const&, std::__2::vector<TimelineEdge, std::__2::allocator<TimelineEdge>> const&, std::__2::vector<std::__2::shared_ptr<SourceProxyPlugin>, std::__2::allocator<std::__2::shared_ptr<SourceProxyPlugin>>> const&, std::__2::optional<int>, std::__2::optional<int>)::TimestretchReaderCompatKey, DSPContext::createTimeline(std::__2::shared_ptr<time_transform::PiecewiseLinearTimeMap<time_units::BeatsTag, time_units::SecondsTag, double>> const&, std::__2::vector<std::__2::shared_ptr<Track>, std::__2::allocator<std::__2::shared_ptr<Track>>> const&, std::__2::vector<std::__2::shared_ptr<Plugin>, std::__2::allocator<std::__2::shared_ptr<Plugin>>> const&, std::__2::vector<TimelineEdge, std::__2::allocator<TimelineEdge>> const&, std::__2::vector<std::__2::shared_ptr<SourceProxyPlugin>, std::__2::allocator<std::__2::shared_ptr<SourceProxyPlugin>>> const&, std::__2::optional<int>, std::__2::optional<int>)::TimestretchReaderAssignment>, void*>*)
+6AudioClip::setPitchMap(std::__2::shared_ptr<PitchMap>)
+6time_transform::WarpMap<double>::getDefaultBps() const
+8PitchMap
+9NUPOLS::NUPOLS(unsigned long, RandomAccessAudioReadable&)
+9TimestretchReader::TimestretchReader(int, int, int, bool)
+9UPOLS::processBlock(Buffer<float> const&, Buffer<float>&)
+:FormantStage::feed(Buffer<float> const&, int, int, double)
+:NUPOLS::processBlock(Buffer<float> const&, Buffer<float>&)
+<TimestretchReader::acquireForArrangement(unsigned long long)
+<UPOLS::allocate_buffer(unsigned long)::$_0::__invoke(float*)
+>void emscripten::internal::raw_destructor<PitchMap>(PitchMap*)
+@time_transform::WarpMap<double>::iterator::cache_current() const
+AFormantStage::FormantStage(int, int, FormantConfiguration const&)
+APitchCorrectorKernel::emitGrainOutput(Bungee::OutputChunk const&)
+AudioClip::AudioClip(std::__2::shared_ptr<RandomAccessAudioReadable>, std::__2::shared_ptr<time_transform::WarpMap<double>>, int, float, double, double, double, double, double, double, double, double, double, float, double, bool, Uuid const&, bool)
+AudioClip::getGain() const
+AudioClip::getPitchMap() const
+AudioClip::readSegmentWarped(std::__2::shared_ptr<TimestretchReader> const&, RenderContext const*, Buffer<float>, float, float, std::__2::shared_ptr<PitchMap const> const&, AudioClip::AdjustedReadWindow const&, AudioClip::AnalyticsResult&)
+AudioClip::setGain(float)
+AudioClip::setWarpEnabled(bool)
+Buffer not found for ComplexFluxRequest
+Bungee: %s
+Bungee: NaN detected in input audio
+ComplexFluxRequest::cancel()
+ComplexFluxWorker
+ComplexFluxWorker::getBufferCached(std::__2::basic_string<char, std::__2::char_traits<char>, std::__2::allocator<char>> const&)
+DSPContext::createAudioClip(std::__2::shared_ptr<RandomAccessAudioReadable>, std::__2::shared_ptr<time_transform::WarpMap<double>>, float, double, double, double, double, double, double, double, double, double, float, double, bool, std::__2::basic_string<char, std::__2::char_traits<char>, std::__2::allocator<char>> const&, bool)
+Dvoid const* emscripten::internal::getActualType<PitchMap>(PitchMap*)
+EPitchCorrectorState::PitchCorrectorState(int, PitchCorrectionProfile)
+FormantStage
+FormantStage::processFrame()
+FormantStage::skipOutput(int)
+FormantStage::~FormantStage()
+GPitchCorrectorKernel::PitchCorrectorKernel(int, PitchCorrectionProfile)
+Hjs_WarpMap_fromArray(WarpMarkerArray const&, std::__2::optional<double>)
+KTimestretchReaderPool::Handout::operator=(TimestretchReaderPool::Handout&&)
+LBungeeStretcherVirtualWrap<Bungee::Pro, 3, 3>::~BungeeStretcherVirtualWrap()
+MPitchCorrectorKernel::process(float const*, float*, int, float, float, float)
+Memscripten::smart_ptr_trait<std::__2::shared_ptr<PitchMap>>::construct_null()
+N10emscripten15smart_ptr_traitINSt3__210shared_ptrI17ComplexFluxWorkerEEE11val_deleterE
+N10emscripten15smart_ptr_traitINSt3__210shared_ptrI18ComplexFluxRequestEEE11val_deleterE
+N10emscripten15smart_ptr_traitINSt3__210shared_ptrI8PitchMapEEE11val_deleterE
+N10emscripten15smart_ptr_traitINSt3__210shared_ptrIN14time_transform7WarpMapIdEEEEE11val_deleterE
+N14time_transform7WarpMapIdEE
+NBungeeStretcherVirtualWrap<Bungee::Basic, 3, 2>::~BungeeStretcherVirtualWrap()
+NNUPOLS::processSegmentConcurrent(std::__2::shared_ptr<NUPOLS::Segment> const&)
+NSt3__210__function6__funcIZN6NUPOLS24processSegmentConcurrentERKNS_10shared_ptrINS2_7SegmentEEEE3$_0NS_9allocatorIS8_EEFvvEEE
+NSt3__210shared_ptrI17ComplexFluxWorkerEE
+NSt3__210shared_ptrI18ComplexFluxRequestEE
+NSt3__210shared_ptrI8PitchMapEE
+NSt3__210shared_ptrIN14time_transform7WarpMapIdEEEE
+NSt3__220__shared_ptr_emplaceI17ComplexFluxWorkerNS_9allocatorIS1_EEEE
+NSt3__220__shared_ptr_emplaceI17TimestretchReaderNS_9allocatorIS1_EEEE
+NSt3__220__shared_ptr_emplaceI18ComplexFluxRequestNS_9allocatorIS1_EEEE
+NSt3__220__shared_ptr_emplaceI8PitchMapNS_9allocatorIS1_EEEE
+NSt3__220__shared_ptr_emplaceIN14time_transform7WarpMapIdEENS_9allocatorIS3_EEEE
+NSt3__220__shared_ptr_emplaceIN6NUPOLS6SharedENS_9allocatorIS2_EEEE
+NSt3__220__shared_ptr_emplaceIN6NUPOLS7SegmentENS_9allocatorIS2_EEEE
+NSt3__220__shared_ptr_pointerIP17ComplexFluxWorkerN10emscripten15smart_ptr_traitINS_10shared_ptrIS1_EEE11val_deleterENS_9allocatorIS1_EEEE
+NSt3__220__shared_ptr_pointerIP18ComplexFluxRequestN10emscripten15smart_ptr_traitINS_10shared_ptrIS1_EEE11val_deleterENS_9allocatorIS1_EEEE
+NSt3__220__shared_ptr_pointerIP8PitchMapN10emscripten15smart_ptr_traitINS_10shared_ptrIS1_EEE11val_deleterENS_9allocatorIS1_EEEE
+NSt3__220__shared_ptr_pointerIPN14time_transform7WarpMapIdEEN10emscripten15smart_ptr_traitINS_10shared_ptrIS3_EEE11val_deleterENS_9allocatorIS3_EEEE
+NUPOLS
+NUPOLS underrun
+NUPOLS::Segment::~Segment()
+NUPOLS::~NUPOLS()
+OBungeeStretcherVirtualWrap<Bungee::Pro, 3, 3>::analyseGrain(float const*, long)
+ONUPOLS::NUPOLS(unsigned long, bool, DeadlineWorkQ&, RandomAccessAudioReadable&)
+P17ComplexFluxWorker
+P18ComplexFluxRequest
+P8PitchMap
+PK17ComplexFluxWorker
+PK18ComplexFluxRequest
+PK8PitchMap
+PKN14time_transform7WarpMapIdEE
+PN14time_transform7WarpMapIdEE
+PRTBankedPtr<PitchMap const>::swap_non_rt(std::__2::shared_ptr<PitchMap const>&&)
+PitchCorrectorKernel::reset()
+PitchMap
+PitchMap::Breakpoint* std::__2::__partial_sort_impl[abi:ne190106]<std::__2::_ClassicAlgPolicy, std::__2::__less<void, void>&, PitchMap::Breakpoint*, PitchMap::Breakpoint*>(PitchMap::Breakpoint*, PitchMap::Breakpoint*, PitchMap::Breakpoint*, std::__2::__less<void, void>&)
+Pvoid emscripten::internal::raw_destructor<ComplexFluxWorker>(ComplexFluxWorker*)
+QBungeeStretcherVirtualWrap<Bungee::Basic, 3, 2>::analyseGrain(float const*, long)
+QBungeeStretcherVirtualWrap<Bungee::Pro, 3, 3>::~BungeeStretcherVirtualWrap()_1356
+RNUPOLS::Segment::Segment(unsigned long, bool, int, int, int, Buffer<float> const&)
+Rvoid emscripten::internal::raw_destructor<ComplexFluxRequest>(ComplexFluxRequest*)
+SBungeeStretcherVirtualWrap<Bungee::Basic, 3, 2>::~BungeeStretcherVirtualWrap()_1361
+SBungeeStretcherVirtualWrap<Bungee::Pro, 3, 3>::specifyGrain(Bungee::Request const&)
+TBungeeStretcherVirtualWrap<Bungee::Pro, 3, 3>::synthesiseGrain(Bungee::OutputChunk&)
+TimestretchReader
+TimestretchReader::isBoundTo(std::__2::shared_ptr<RandomAccessAudioReadable> const&, std::__2::shared_ptr<time_transform::WarpMap<double>> const&) const
+TimestretchReader::readSegment(RenderContext const*, time_units::TypedTime<time_units::BeatsTag, double>, float, float, Buffer<float>, std::__2::shared_ptr<PitchMap const> const&)
+TimestretchReader::setUnderlying(std::__2::shared_ptr<RandomAccessAudioReadable>, std::__2::shared_ptr<time_transform::WarpMap<double>>)
+TimestretchReaderPool::acquireContinuation(unsigned long long, int, int, std::__2::shared_ptr<RandomAccessAudioReadable> const&, std::__2::shared_ptr<RandomAccessAudioReadable> const&, std::__2::shared_ptr<time_transform::WarpMap<double>> const&)
+TimestretchReaderPool::recordHandout(unsigned long long, std::__2::shared_ptr<TimestretchReader> const&, std::__2::shared_ptr<RandomAccessAudioReadable> const&, std::__2::shared_ptr<RandomAccessAudioReadable> const&, std::__2::shared_ptr<time_transform::WarpMap<double>> const&, std::__2::shared_ptr<PitchMap const> const&)
+UBungeeStretcherVirtualWrap<Bungee::Basic, 3, 2>::specifyGrain(Bungee::Request const&)
+VBungeeStretcherVirtualWrap<Bungee::Basic, 3, 2>::synthesiseGrain(Bungee::OutputChunk&)
+Vemscripten::smart_ptr_trait<std::__2::shared_ptr<ComplexFluxWorker>>::construct_null()
+Vvoid const* emscripten::internal::getActualType<ComplexFluxWorker>(ComplexFluxWorker*)
+Wemscripten::smart_ptr_trait<std::__2::shared_ptr<ComplexFluxRequest>>::construct_null()
+XAudioClip::adoptEquivalentWarpMap(std::__2::shared_ptr<time_transform::WarpMap<double>>)
+Xvoid const* emscripten::internal::getActualType<ComplexFluxRequest>(ComplexFluxRequest*)
+ZN6NUPOLS24processSegmentConcurrentERKNSt3__210shared_ptrINS_7SegmentEEEE3$_0
+ZPitchCorrectorKernel::emitGrainOutput(Bungee::OutputChunk const&)::$_0::operator()() const
+[std::__2::__shared_ptr_emplace<PitchMap, std::__2::allocator<PitchMap>>::__on_zero_shared()
+\complexflux(SpectrogramResult const&, Eigen::Matrix<float, -1, -1, 0, -1, -1> const&, float)
+]time_transform::WarpMap<double>::isEquivalentTo(time_transform::WarpMap<double> const&) const
+_GLOBAL__sub_I_pitchmap.cc
+`std::__2::__shared_ptr_emplace<PitchMap, std::__2::allocator<PitchMap>>::__on_zero_shared_weak()
+`std::__2::__shared_ptr_emplace<PitchMap, std::__2::allocator<PitchMap>>::~__shared_ptr_emplace()
+adoptEquivalentWarpMap
+aemscripten::smart_ptr_trait<std::__2::shared_ptr<PitchMap>>::val_deleter::operator()(void const*)
+analysisGrainSegment != warpMap->end()
+bool std::__2::__insertion_sort_incomplete[abi:ne190106]<std::__2::_ClassicAlgPolicy, std::__2::__less<void, void>&, PitchMap::Breakpoint*>(PitchMap::Breakpoint*, PitchMap::Breakpoint*, std::__2::__less<void, void>&)
+bool std::__2::__insertion_sort_incomplete[abi:ne190106]<std::__2::_ClassicAlgPolicy, std::__2::__less<void, void>&, time_transform::WarpMap<double>::WarpMarker*>(time_transform::WarpMap<double>::WarpMarker*, time_transform::WarpMap<double>::WarpMarker*, std::__2::__less<void, void>&)
+cTimestretchReader::reset(RenderContext const*, time_units::TypedTime<time_units::BeatsTag, double>)
+cemscripten::smart_ptr_trait<std::__2::shared_ptr<PitchMap>>::share(PitchMap*, emscripten::_EM_VAL*)
+chunkLength <= bungee->grainScratch.getFrameCount()
+complexFluxWorker
+complexfluxOnsets
+complexfluxOnsets(std::__2::shared_ptr<RandomAccessAudioReadable> const&, int, double, Eigen::Matrix<float, -1, -1, 0, -1, -1> const&, float, int, int)
+complexfluxOnsets(std::__2::shared_ptr<RandomAccessAudioReadable> const&, int, double, Eigen::Matrix<float, -1, -1, 0, -1, -1> const&, float, int, int)::$_0::operator()(int, Eigen::Matrix<float, 1, -1, 1, 1, -1>&) const
+createAudioClip(underlyingReadable, warpMap, gain, timelineStartBeats, timelineEndBeats, loopStartBeats, loopEndBeats, readStartBeats, fadeInBeats, fadeInCurve, fadeOutBeats, fadeOutCurve, transposition, warpedContentBps, warpEnabled, arrangementId, isTimelineMutable)
+current_mapped_segment_.has_value() && "Dereferencing invalid or end WarpMap iterator"
+demscripten::smart_ptr_trait<std::__2::shared_ptr<time_transform::WarpMap<double>>>::construct_null()
+double emscripten::internal::GetterPolicy<double (ComplexFluxRequest::*)() const>::get<ComplexFluxRequest, emscripten::internal::rvp::default_tag>(double (ComplexFluxRequest::* const&)() const, ComplexFluxRequest const&)
+double emscripten::internal::GetterPolicy<double (time_transform::WarpMap<double>::*)() const>::get<time_transform::WarpMap<double>, emscripten::internal::rvp::default_tag>(double (time_transform::WarpMap<double>::* const&)() const, time_transform::WarpMap<double> const&)
+embind_init_complexfluxworker()
+embind_init_pitchmap()
+emscripten::internal::Invoker<emscripten::internal::rvp::default_tag, std::__2::shared_ptr<PitchMap>, PitchBreakpointArray const&>::invoke(std::__2::shared_ptr<PitchMap> (*)(PitchBreakpointArray const&), emscripten::_EM_VAL*)
+emscripten::internal::Invoker<emscripten::internal::rvp::default_tag, std::__2::shared_ptr<time_transform::WarpMap<double>>, WarpMarkerArray const&, std::__2::optional<double>>::invoke(std::__2::shared_ptr<time_transform::WarpMap<double>> (*)(WarpMarkerArray const&, std::__2::optional<double>), emscripten::_EM_VAL*, emscripten::_EM_VAL*)
+emscripten::internal::MethodInvoker<emscripten::internal::rvp::default_tag, AsyncWaitResult (ComplexFluxRequest::*)() const, AsyncWaitResult, ComplexFluxRequest const*>::invoke(AsyncWaitResult (ComplexFluxRequest::* const&)() const, ComplexFluxRequest const*)
+emscripten::internal::MethodInvoker<emscripten::internal::rvp::default_tag, ComplexFluxOutputBuffer (ComplexFluxRequest::*)() const, ComplexFluxOutputBuffer, ComplexFluxRequest const*>::invoke(ComplexFluxOutputBuffer (ComplexFluxRequest::* const&)() const, ComplexFluxRequest const*)
+emscripten::internal::MethodInvoker<emscripten::internal::rvp::default_tag, float (PitchMap::*)(double) const, float, PitchMap const*, double>::invoke(float (PitchMap::* const&)(double) const, PitchMap const*, double)
+emscripten::internal::MethodInvoker<emscripten::internal::rvp::default_tag, std::__2::shared_ptr<AudioClip> (DSPContext::*)(std::__2::shared_ptr<RandomAccessAudioReadable>, std::__2::shared_ptr<time_transform::WarpMap<double>>, float, double, double, double, double, double, double, double, double, double, float, double, bool, std::__2::basic_string<char, std::__2::char_traits<char>, std::__2::allocator<char>> const&, bool), std::__2::shared_ptr<AudioClip>, DSPContext*, std::__2::shared_ptr<RandomAccessAudioReadable>, std::__2::shared_ptr<time_transform::WarpMap<double>>, float, double, double, double, double, double, double, double, double, double, float, double, bool, std::__2::basic_string<char, std::__2::char_traits<char>, std::__2::allocator<char>> const&, bool>::invoke(std::__2::shared_ptr<AudioClip> (DSPContext::* const&)(std::__2::shared_ptr<RandomAccessAudioReadable>, std::__2::shared_ptr<time_transform::WarpMap<double>>, float, double, double, double, double, double, double, double, double, double, float, double, bool, std::__2::basic_string<char, std::__2::char_traits<char>, std::__2::allocator<char>> const&, bool), DSPContext*, std::__2::shared_ptr<RandomAccessAudioReadable>*, std::__2::shared_ptr<time_transform::WarpMap<double>>*, float, double, double, double, double, double, double, double, double, double, float, double, bool, emscripten::internal::BindingType<std::__2::basic_string<char, std::__2::char_traits<char>, std::__2::allocator<char>>, void>::'unnamed'*, bool)
+emscripten::internal::MethodInvoker<emscripten::internal::rvp::default_tag, std::__2::shared_ptr<ComplexFluxRequest> (ComplexFluxWorker::*)(std::__2::basic_string<char, std::__2::char_traits<char>, std::__2::allocator<char>> const&), std::__2::shared_ptr<ComplexFluxRequest>, ComplexFluxWorker*, std::__2::basic_string<char, std::__2::char_traits<char>, std::__2::allocator<char>> const&>::invoke(std::__2::shared_ptr<ComplexFluxRequest> (ComplexFluxWorker::* const&)(std::__2::basic_string<char, std::__2::char_traits<char>, std::__2::allocator<char>> const&), ComplexFluxWorker*, emscripten::internal::BindingType<std::__2::basic_string<char, std::__2::char_traits<char>, std::__2::allocator<char>>, void>::'unnamed'*)
+emscripten::internal::MethodInvoker<emscripten::internal::rvp::default_tag, void (ComplexFluxRequest::*)(), void, ComplexFluxRequest*>::invoke(void (ComplexFluxRequest::* const&)(), ComplexFluxRequest*)
+emscripten::smart_ptr_trait<std::__2::shared_ptr<time_transform::WarpMap<double>>>::get(std::__2::shared_ptr<time_transform::WarpMap<double>> const&)
+emscripten::smart_ptr_trait<std::__2::shared_ptr<time_transform::WarpMap<double>>>::share(time_transform::WarpMap<double>*, emscripten::_EM_VAL*)
+eoyP::ozj::owE<oyP::ozj::oxb, &getFunctionsBungeeBasic::owD, &oyP::oz2>::owE()::'lambda'()::__invoke()
+estd::__2::__shared_ptr_emplace<PitchMap, std::__2::allocator<PitchMap>>::~__shared_ptr_emplace()_1399
+formantCorrection
+foyP::ozj::owE<oyP::ozj::oxb, &getFunctionsBungeeBasic::owD, &oyP::oz2>::owE()::'lambda0'()::__invoke()
+gPitchMap::PitchMap(std::__2::vector<PitchMap::Breakpoint, std::__2::allocator<PitchMap::Breakpoint>>&&)
+gemscripten::smart_ptr_trait<std::__2::shared_ptr<PitchMap>>::get(std::__2::shared_ptr<PitchMap> const&)
+getFunctionsBungeeBasic
+getFunctionsBungeePro
+gstd::__2::__shared_ptr_emplace<NUPOLS::Shared, std::__2::allocator<NUPOLS::Shared>>::__on_zero_shared()
+int emscripten::internal::GetterPolicy<int (ComplexFluxRequest::*)() const>::get<ComplexFluxRequest, emscripten::internal::rvp::default_tag>(int (ComplexFluxRequest::* const&)() const, ComplexFluxRequest const&)
+istd::__2::__shared_ptr_emplace<NUPOLS::Segment, std::__2::allocator<NUPOLS::Segment>>::__on_zero_shared()
+jemscripten::smart_ptr_trait<std::__2::shared_ptr<ComplexFluxWorker>>::val_deleter::operator()(void const*)
+js_PitchMap_fromArray
+js_WarpMap_fromArray
+jvoid emscripten::internal::raw_destructor<std::__2::shared_ptr<PitchMap>>(std::__2::shared_ptr<PitchMap>*)
+kemscripten::smart_ptr_trait<std::__2::shared_ptr<ComplexFluxRequest>>::val_deleter::operator()(void const*)
+lstd::__2::__shared_ptr_emplace<NUPOLS::Shared, std::__2::allocator<NUPOLS::Shared>>::__on_zero_shared_weak()
+lstd::__2::__shared_ptr_emplace<NUPOLS::Shared, std::__2::allocator<NUPOLS::Shared>>::~__shared_ptr_emplace()
+lvoid emscripten::internal::raw_destructor<time_transform::WarpMap<double>>(time_transform::WarpMap<double>*)
+map->isEquivalentTo(*warpMap)
+mstd::__2::__shared_ptr_emplace<ComplexFluxWorker, std::__2::allocator<ComplexFluxWorker>>::__on_zero_shared()
+mstd::__2::__shared_ptr_emplace<TimestretchReader, std::__2::allocator<TimestretchReader>>::__on_zero_shared()
+nTimestretchReader::synthesize(RenderContext const*, time_units::TypedTime<time_units::BeatsTag, double>, bool)
+nstd::__2::__shared_ptr_emplace<NUPOLS::Segment, std::__2::allocator<NUPOLS::Segment>>::__on_zero_shared_weak()
+nstd::__2::__shared_ptr_emplace<NUPOLS::Segment, std::__2::allocator<NUPOLS::Segment>>::~__shared_ptr_emplace()
+ooyP::ozj::owE<oyP::ozj::oxb, &getFunctionsBungeeBasic::owD, &oyP::oz2>::owE()::'lambda'(void*)::__invoke(void*)
+ostd::__2::__shared_ptr_emplace<ComplexFluxRequest, std::__2::allocator<ComplexFluxRequest>>::__on_zero_shared()
+oyP::ozj::owE<oyP::ozj::oxb, &getFunctionsBungeeBasic::owD, &oyP::oz2>::owE()::'lambda'(oyP::oyR, int, int)::__invoke(oyP::oyR, int, int)
+oyP::ozj::owE<oyP::ozj::oxb, &getFunctionsBungeeBasic::owD, &oyP::oz2>::owE()::'lambda'(void const*, oyP::ow6*)::__invoke(void const*, oyP::ow6*)
+oyP::ozj::owE<oyP::ozj::oxb, &getFunctionsBungeeBasic::owD, &oyP::oz2>::owE()::'lambda'(void*, float const*, long, int, int)::__invoke(void*, float const*, long, int, int)
+oyP::ozj::owE<oyP::ozj::oxb, &getFunctionsBungeeBasic::owD, &oyP::oz2>::owE()::'lambda'(void*, oyP::ow6 const*, double)::__invoke(void*, oyP::ow6 const*, double)
+oyP::ozj::owE<oyP::ozj::oxb, &getFunctionsBungeeBasic::owD, &oyP::oz2>::owE()::'lambda'(void*, oyP::ow7*)::__invoke(void*, oyP::ow7*)
+oyP::ozj::owE<oyP::ozj::oxb, &getFunctionsBungeeBasic::owD, &oyP::oz2>::owE()::'lambda0'(void const*, oyP::ow6*)::__invoke(void const*, oyP::ow6*)
+pitchMap
+qstd::__2::__shared_ptr_emplace<NUPOLS::Shared, std::__2::allocator<NUPOLS::Shared>>::~__shared_ptr_emplace()_3903
+rstd::__2::__shared_ptr_emplace<ComplexFluxWorker, std::__2::allocator<ComplexFluxWorker>>::__on_zero_shared_weak()
+rstd::__2::__shared_ptr_emplace<ComplexFluxWorker, std::__2::allocator<ComplexFluxWorker>>::~__shared_ptr_emplace()
+rstd::__2::__shared_ptr_emplace<TimestretchReader, std::__2::allocator<TimestretchReader>>::__on_zero_shared_weak()
+rstd::__2::__shared_ptr_emplace<TimestretchReader, std::__2::allocator<TimestretchReader>>::~__shared_ptr_emplace()
+rvoid const* emscripten::internal::getActualType<time_transform::WarpMap<double>>(time_transform::WarpMap<double>*)
+seekSegment != warpMap->end()
+sstd::__2::__shared_ptr_emplace<NUPOLS::Segment, std::__2::allocator<NUPOLS::Segment>>::~__shared_ptr_emplace()_3907
+std::__2::__function::__func<NUPOLS::processSegmentConcurrent(std::__2::shared_ptr<NUPOLS::Segment> const&)::$_0, std::__2::allocator<NUPOLS::processSegmentConcurrent(std::__2::shared_ptr<NUPOLS::Segment> const&)::$_0>, void ()>::__clone() const
+std::__2::__function::__func<NUPOLS::processSegmentConcurrent(std::__2::shared_ptr<NUPOLS::Segment> const&)::$_0, std::__2::allocator<NUPOLS::processSegmentConcurrent(std::__2::shared_ptr<NUPOLS::Segment> const&)::$_0>, void ()>::__clone(std::__2::__function::__base<void ()>*) const
+std::__2::__function::__func<NUPOLS::processSegmentConcurrent(std::__2::shared_ptr<NUPOLS::Segment> const&)::$_0, std::__2::allocator<NUPOLS::processSegmentConcurrent(std::__2::shared_ptr<NUPOLS::Segment> const&)::$_0>, void ()>::destroy()
+std::__2::__function::__func<NUPOLS::processSegmentConcurrent(std::__2::shared_ptr<NUPOLS::Segment> const&)::$_0, std::__2::allocator<NUPOLS::processSegmentConcurrent(std::__2::shared_ptr<NUPOLS::Segment> const&)::$_0>, void ()>::destroy_deallocate()
+std::__2::__function::__func<NUPOLS::processSegmentConcurrent(std::__2::shared_ptr<NUPOLS::Segment> const&)::$_0, std::__2::allocator<NUPOLS::processSegmentConcurrent(std::__2::shared_ptr<NUPOLS::Segment> const&)::$_0>, void ()>::operator()()
+std::__2::__function::__func<NUPOLS::processSegmentConcurrent(std::__2::shared_ptr<NUPOLS::Segment> const&)::$_0, std::__2::allocator<NUPOLS::processSegmentConcurrent(std::__2::shared_ptr<NUPOLS::Segment> const&)::$_0>, void ()>::target(std::type_info const&) const
+std::__2::__function::__func<NUPOLS::processSegmentConcurrent(std::__2::shared_ptr<NUPOLS::Segment> const&)::$_0, std::__2::allocator<NUPOLS::processSegmentConcurrent(std::__2::shared_ptr<NUPOLS::Segment> const&)::$_0>, void ()>::target_type() const
+std::__2::__function::__func<NUPOLS::processSegmentConcurrent(std::__2::shared_ptr<NUPOLS::Segment> const&)::$_0, std::__2::allocator<NUPOLS::processSegmentConcurrent(std::__2::shared_ptr<NUPOLS::Segment> const&)::$_0>, void ()>::~__func()
+std::__2::__function::__func<NUPOLS::processSegmentConcurrent(std::__2::shared_ptr<NUPOLS::Segment> const&)::$_0, std::__2::allocator<NUPOLS::processSegmentConcurrent(std::__2::shared_ptr<NUPOLS::Segment> const&)::$_0>, void ()>::~__func()_3912
+std::__2::__shared_ptr_emplace<time_transform::WarpMap<double>, std::__2::allocator<time_transform::WarpMap<double>>>::__on_zero_shared()
+std::__2::__shared_ptr_emplace<time_transform::WarpMap<double>, std::__2::allocator<time_transform::WarpMap<double>>>::__on_zero_shared_weak()
+std::__2::__shared_ptr_emplace<time_transform::WarpMap<double>, std::__2::allocator<time_transform::WarpMap<double>>>::~__shared_ptr_emplace()
+std::__2::__shared_ptr_emplace<time_transform::WarpMap<double>, std::__2::allocator<time_transform::WarpMap<double>>>::~__shared_ptr_emplace()_2031
+std::__2::__shared_ptr_pointer<ComplexFluxRequest*, emscripten::smart_ptr_trait<std::__2::shared_ptr<ComplexFluxRequest>>::val_deleter, std::__2::allocator<ComplexFluxRequest>>::__get_deleter(std::type_info const&) const
+std::__2::__shared_ptr_pointer<ComplexFluxRequest*, emscripten::smart_ptr_trait<std::__2::shared_ptr<ComplexFluxRequest>>::val_deleter, std::__2::allocator<ComplexFluxRequest>>::__on_zero_shared()
+std::__2::__shared_ptr_pointer<ComplexFluxRequest*, emscripten::smart_ptr_trait<std::__2::shared_ptr<ComplexFluxRequest>>::val_deleter, std::__2::allocator<ComplexFluxRequest>>::__on_zero_shared_weak()
+std::__2::__shared_ptr_pointer<ComplexFluxRequest*, emscripten::smart_ptr_trait<std::__2::shared_ptr<ComplexFluxRequest>>::val_deleter, std::__2::allocator<ComplexFluxRequest>>::~__shared_ptr_pointer()
+std::__2::__shared_ptr_pointer<ComplexFluxRequest*, emscripten::smart_ptr_trait<std::__2::shared_ptr<ComplexFluxRequest>>::val_deleter, std::__2::allocator<ComplexFluxRequest>>::~__shared_ptr_pointer()_3873
+std::__2::__shared_ptr_pointer<ComplexFluxWorker*, emscripten::smart_ptr_trait<std::__2::shared_ptr<ComplexFluxWorker>>::val_deleter, std::__2::allocator<ComplexFluxWorker>>::__get_deleter(std::type_info const&) const
+std::__2::__shared_ptr_pointer<ComplexFluxWorker*, emscripten::smart_ptr_trait<std::__2::shared_ptr<ComplexFluxWorker>>::val_deleter, std::__2::allocator<ComplexFluxWorker>>::__on_zero_shared()
+std::__2::__shared_ptr_pointer<ComplexFluxWorker*, emscripten::smart_ptr_trait<std::__2::shared_ptr<ComplexFluxWorker>>::val_deleter, std::__2::allocator<ComplexFluxWorker>>::__on_zero_shared_weak()
+std::__2::__shared_ptr_pointer<ComplexFluxWorker*, emscripten::smart_ptr_trait<std::__2::shared_ptr<ComplexFluxWorker>>::val_deleter, std::__2::allocator<ComplexFluxWorker>>::~__shared_ptr_pointer()
+std::__2::__shared_ptr_pointer<ComplexFluxWorker*, emscripten::smart_ptr_trait<std::__2::shared_ptr<ComplexFluxWorker>>::val_deleter, std::__2::allocator<ComplexFluxWorker>>::~__shared_ptr_pointer()_3879
+std::__2::__shared_ptr_pointer<PitchMap*, emscripten::smart_ptr_trait<std::__2::shared_ptr<PitchMap>>::val_deleter, std::__2::allocator<PitchMap>>::__get_deleter(std::type_info const&) const
+std::__2::__shared_ptr_pointer<PitchMap*, emscripten::smart_ptr_trait<std::__2::shared_ptr<PitchMap>>::val_deleter, std::__2::allocator<PitchMap>>::__on_zero_shared()
+std::__2::__shared_ptr_pointer<PitchMap*, emscripten::smart_ptr_trait<std::__2::shared_ptr<PitchMap>>::val_deleter, std::__2::allocator<PitchMap>>::__on_zero_shared_weak()
+std::__2::__shared_ptr_pointer<PitchMap*, emscripten::smart_ptr_trait<std::__2::shared_ptr<PitchMap>>::val_deleter, std::__2::allocator<PitchMap>>::~__shared_ptr_pointer()
+std::__2::__shared_ptr_pointer<PitchMap*, emscripten::smart_ptr_trait<std::__2::shared_ptr<PitchMap>>::val_deleter, std::__2::allocator<PitchMap>>::~__shared_ptr_pointer()_1393
+std::__2::__shared_ptr_pointer<time_transform::WarpMap<double>*, emscripten::smart_ptr_trait<std::__2::shared_ptr<time_transform::WarpMap<double>>>::val_deleter, std::__2::allocator<time_transform::WarpMap<double>>>::__get_deleter(std::type_info const&) const
+std::__2::__shared_ptr_pointer<time_transform::WarpMap<double>*, emscripten::smart_ptr_trait<std::__2::shared_ptr<time_transform::WarpMap<double>>>::val_deleter, std::__2::allocator<time_transform::WarpMap<double>>>::__on_zero_shared()
+std::__2::__shared_ptr_pointer<time_transform::WarpMap<double>*, emscripten::smart_ptr_trait<std::__2::shared_ptr<time_transform::WarpMap<double>>>::val_deleter, std::__2::allocator<time_transform::WarpMap<double>>>::__on_zero_shared_weak()
+std::__2::__shared_ptr_pointer<time_transform::WarpMap<double>*, emscripten::smart_ptr_trait<std::__2::shared_ptr<time_transform::WarpMap<double>>>::val_deleter, std::__2::allocator<time_transform::WarpMap<double>>>::~__shared_ptr_pointer()
+std::__2::__shared_ptr_pointer<time_transform::WarpMap<double>*, emscripten::smart_ptr_trait<std::__2::shared_ptr<time_transform::WarpMap<double>>>::val_deleter, std::__2::allocator<time_transform::WarpMap<double>>>::~__shared_ptr_pointer()_2009
+std::__2::__split_buffer<std::__2::shared_ptr<ComplexFluxRequest>*, std::__2::allocator<std::__2::shared_ptr<ComplexFluxRequest>*>&>::push_front(std::__2::shared_ptr<ComplexFluxRequest>* const&)
+std::__2::__split_buffer<std::__2::shared_ptr<ComplexFluxRequest>*, std::__2::allocator<std::__2::shared_ptr<ComplexFluxRequest>*>>::push_back(std::__2::shared_ptr<ComplexFluxRequest>*&&)
+std::__2::__split_buffer<std::__2::shared_ptr<ComplexFluxRequest>*, std::__2::allocator<std::__2::shared_ptr<ComplexFluxRequest>*>>::push_front(std::__2::shared_ptr<ComplexFluxRequest>*&&)
+std::__2::__tree<TimestretchReader const*, std::__2::less<TimestretchReader const*>, std::__2::allocator<TimestretchReader const*>>::destroy(std::__2::__tree_node<TimestretchReader const*, void*>*)
+std::__2::__tree<std::__2::__value_type<TimestretchReader const*, std::__2::vector<std::__2::shared_ptr<void const>, std::__2::allocator<std::__2::shared_ptr<void const>>>>, std::__2::__map_value_compare<TimestretchReader const*, std::__2::__value_type<TimestretchReader const*, std::__2::vector<std::__2::shared_ptr<void const>, std::__2::allocator<std::__2::shared_ptr<void const>>>>, std::__2::less<TimestretchReader const*>, true>, std::__2::allocator<std::__2::__value_type<TimestretchReader const*, std::__2::vector<std::__2::shared_ptr<void const>, std::__2::allocator<std::__2::shared_ptr<void const>>>>>>::destroy(std::__2::__tree_node<std::__2::__value_type<TimestretchReader const*, std::__2::vector<std::__2::shared_ptr<void const>, std::__2::allocator<std::__2::shared_ptr<void const>>>>, void*>*)
+std::__2::__tree<std::__2::__value_type<TimestretchReader const*, std::__2::vector<std::__2::shared_ptr<void const>, std::__2::allocator<std::__2::shared_ptr<void const>>>>, std::__2::__map_value_compare<TimestretchReader const*, std::__2::__value_type<TimestretchReader const*, std::__2::vector<std::__2::shared_ptr<void const>, std::__2::allocator<std::__2::shared_ptr<void const>>>>, std::__2::less<TimestretchReader const*>, true>, std::__2::allocator<std::__2::__value_type<TimestretchReader const*, std::__2::vector<std::__2::shared_ptr<void const>, std::__2::allocator<std::__2::shared_ptr<void const>>>>>>::erase(std::__2::__tree_const_iterator<std::__2::__value_type<TimestretchReader const*, std::__2::vector<std::__2::shared_ptr<void const>, std::__2::allocator<std::__2::shared_ptr<void const>>>>, std::__2::__tree_node<std::__2::__value_type<TimestretchReader const*, std::__2::vector<std::__2::shared_ptr<void const>, std::__2::allocator<std::__2::shared_ptr<void const>>>>, void*>*, long>)
+std::__2::__tree<std::__2::__value_type<unsigned long long, TimestretchReaderPool::Handout>, std::__2::__map_value_compare<unsigned long long, std::__2::__value_type<unsigned long long, TimestretchReaderPool::Handout>, std::__2::less<unsigned long long>, true>, std::__2::allocator<std::__2::__value_type<unsigned long long, TimestretchReaderPool::Handout>>>::destroy(std::__2::__tree_node<std::__2::__value_type<unsigned long long, TimestretchReaderPool::Handout>, void*>*)
+std::__2::deque<std::__2::shared_ptr<ComplexFluxRequest>, std::__2::allocator<std::__2::shared_ptr<ComplexFluxRequest>>>::__add_back_capacity()
+std::__2::deque<std::__2::shared_ptr<ComplexFluxRequest>, std::__2::allocator<std::__2::shared_ptr<ComplexFluxRequest>>>::clear()
+std::__2::map<TimestretchReader const*, std::__2::vector<std::__2::shared_ptr<void const>, std::__2::allocator<std::__2::shared_ptr<void const>>>, std::__2::less<TimestretchReader const*>, std::__2::allocator<std::__2::pair<TimestretchReader const* const, std::__2::vector<std::__2::shared_ptr<void const>, std::__2::allocator<std::__2::shared_ptr<void const>>>>>>::operator[](TimestretchReader const*&&)
+std::__2::optional<time_units::TypedTime<time_units::SecondsTag, double>> tryProjectBeatsToSeconds<time_transform::WarpMap<double>>(time_transform::WarpMap<double> const&, time_units::TypedTime<time_units::BeatsTag, double>)
+std::__2::set<TimestretchReader const*, std::__2::less<TimestretchReader const*>, std::__2::allocator<TimestretchReader const*>>::insert[abi:ne190106](TimestretchReader const*&&)
+std::__2::shared_ptr<ComplexFluxWorker>* emscripten::internal::GetterPolicy<std::__2::shared_ptr<ComplexFluxWorker> (DSPContext::*)() const>::get<DSPContext, emscripten::internal::rvp::default_tag>(std::__2::shared_ptr<ComplexFluxWorker> (DSPContext::* const&)() const, DSPContext const&)
+std::__2::shared_ptr<PitchMap>* emscripten::internal::GetterPolicy<std::__2::shared_ptr<PitchMap> (AudioClip::*)() const>::get<AudioClip, emscripten::internal::rvp::default_tag>(std::__2::shared_ptr<PitchMap> (AudioClip::* const&)() const, AudioClip const&)
+std::__2::vector<std::__2::shared_ptr<NUPOLS::Segment>, std::__2::allocator<std::__2::shared_ptr<NUPOLS::Segment>>>::__throw_length_error[abi:ne190106]() const
+std::__2::vector<time_transform::WarpMap<double>::WarpMarker, std::__2::allocator<time_transform::WarpMap<double>::WarpMarker>>::__throw_length_error[abi:ne190106]() const
+time_transform::CompositionMap<time_transform::CompositionMap<time_transform::ArrangementOffsetMap<time_units::BeatsTag, double>, time_transform::ArrangementLoopMap<time_units::BeatsTag, double>>, time_transform::WarpMap<double>>::getSegmentIteratorAt(time_units::TypedTime<time_units::BeatsTag, double> const&) const
+time_transform::CompositionMap<time_transform::CompositionMap<time_transform::ArrangementOffsetMap<time_units::BeatsTag, double>, time_transform::ArrangementLoopMap<time_units::BeatsTag, double>>, time_transform::WarpMap<double>>::iterator::cache_current() const
+time_transform::CompositionMap<time_transform::CompositionMap<time_transform::ArrangementOffsetMap<time_units::BeatsTag, double>, time_transform::ArrangementLoopMap<time_units::BeatsTag, double>>, time_transform::WarpMap<double>>::iterator::ensure_valid_state()
+time_transform::CompositionMap<time_transform::CompositionMap<time_transform::ArrangementOffsetMap<time_units::BeatsTag, double>, time_transform::ArrangementLoopMap<time_units::BeatsTag, double>>, time_transform::WarpMap<double>>::iterator::operator++()
+time_transform::WarpMap<double>::WarpMap(double, std::__2::vector<time_transform::WarpMap<double>::WarpMarker, std::__2::allocator<time_transform::WarpMap<double>::WarpMarker>>&&)
+time_transform::WarpMap<double>::WarpMarker* std::__2::__partial_sort_impl[abi:ne190106]<std::__2::_ClassicAlgPolicy, std::__2::__less<void, void>&, time_transform::WarpMap<double>::WarpMarker*, time_transform::WarpMap<double>::WarpMarker*>(time_transform::WarpMap<double>::WarpMarker*, time_transform::WarpMap<double>::WarpMarker*, time_transform::WarpMap<double>::WarpMarker*, std::__2::__less<void, void>&)
+timestretchReader->isBoundTo(backend->underlyingReadable, warpMap)
+tstd::__2::__shared_ptr_emplace<ComplexFluxRequest, std::__2::allocator<ComplexFluxRequest>>::__on_zero_shared_weak()
+tstd::__2::__shared_ptr_emplace<ComplexFluxRequest, std::__2::allocator<ComplexFluxRequest>>::~__shared_ptr_emplace()
+uemscripten::smart_ptr_trait<std::__2::shared_ptr<ComplexFluxWorker>>::share(ComplexFluxWorker*, emscripten::_EM_VAL*)
+void emscripten::internal::SetterPolicy<void (AudioClip::*)(std::__2::shared_ptr<PitchMap>)>::set<AudioClip>(void (AudioClip::* const&)(std::__2::shared_ptr<PitchMap>), AudioClip&, std::__2::shared_ptr<PitchMap>*)
+void emscripten::internal::raw_destructor<std::__2::shared_ptr<time_transform::WarpMap<double>>>(std::__2::shared_ptr<time_transform::WarpMap<double>>*)
+void readahead_policy::appendScheduleSegmentsFromMap<time_transform::CompositionMap<time_transform::CompositionMap<time_transform::ArrangementOffsetMap<time_units::BeatsTag, double>, time_transform::ArrangementLoopMap<time_units::BeatsTag, double>>, time_transform::WarpMap<double>>>(time_transform::CompositionMap<time_transform::CompositionMap<time_transform::ArrangementOffsetMap<time_units::BeatsTag, double>, time_transform::ArrangementLoopMap<time_units::BeatsTag, double>>, time_transform::WarpMap<double>> const&, time_transform::PiecewiseLinearTimeMap<time_units::BeatsTag, time_units::SecondsTag, double> const&, double, double, double, std::__2::vector<ReadaheadScheduleSegment, std::__2::allocator<ReadaheadScheduleSegment>>&)
+void std::__2::__introsort<std::__2::_ClassicAlgPolicy, std::__2::__less<void, void>&, PitchMap::Breakpoint*, false>(PitchMap::Breakpoint*, PitchMap::Breakpoint*, std::__2::__less<void, void>&, std::__2::iterator_traits<PitchMap::Breakpoint*>::difference_type, bool)
+void std::__2::__introsort<std::__2::_ClassicAlgPolicy, std::__2::__less<void, void>&, time_transform::WarpMap<double>::WarpMarker*, false>(time_transform::WarpMap<double>::WarpMarker*, time_transform::WarpMap<double>::WarpMarker*, std::__2::__less<void, void>&, std::__2::iterator_traits<time_transform::WarpMap<double>::WarpMarker*>::difference_type, bool)
+void std::__2::__sort5[abi:ne190106]<std::__2::_ClassicAlgPolicy, std::__2::__less<void, void>&, PitchMap::Breakpoint*>(PitchMap::Breakpoint*, PitchMap::Breakpoint*, PitchMap::Breakpoint*, PitchMap::Breakpoint*, PitchMap::Breakpoint*, std::__2::__less<void, void>&)
+void std::__2::__sort5[abi:ne190106]<std::__2::_ClassicAlgPolicy, std::__2::__less<void, void>&, time_transform::WarpMap<double>::WarpMarker*>(time_transform::WarpMap<double>::WarpMarker*, time_transform::WarpMap<double>::WarpMarker*, time_transform::WarpMap<double>::WarpMarker*, time_transform::WarpMap<double>::WarpMarker*, time_transform::WarpMap<double>::WarpMarker*, std::__2::__less<void, void>&)
+warpMap != nullptr
+wemscripten::smart_ptr_trait<std::__2::shared_ptr<ComplexFluxRequest>>::share(ComplexFluxRequest*, emscripten::_EM_VAL*)
+wstd::__2::__shared_ptr_emplace<ComplexFluxWorker, std::__2::allocator<ComplexFluxWorker>>::~__shared_ptr_emplace()_2609
+wstd::__2::__shared_ptr_emplace<TimestretchReader, std::__2::allocator<TimestretchReader>>::~__shared_ptr_emplace()_2613
+wtime_transform::WarpMap<double>::getSegmentIteratorAt(time_units::TypedTime<time_units::BeatsTag, double> const&) const
+xemscripten::smart_ptr_trait<std::__2::shared_ptr<time_transform::WarpMap<double>>>::val_deleter::operator()(void const*)
+yemscripten::smart_ptr_trait<std::__2::shared_ptr<ComplexFluxWorker>>::get(std::__2::shared_ptr<ComplexFluxWorker> const&)
+yoyP::ozj::owE<oyP::ozj::oxb, &getFunctionsBungeeBasic::owD, &oyP::oz2>::owE()::'lambda'(void*, int)::__invoke(void*, int)
+ystd::__2::__shared_ptr_emplace<ComplexFluxRequest, std::__2::allocator<ComplexFluxRequest>>::~__shared_ptr_emplace()_3886
+{emscripten::smart_ptr_trait<std::__2::shared_ptr<ComplexFluxRequest>>::get(std::__2::shared_ptr<ComplexFluxRequest> const&)
+{oyP::ozj::owE<oyP::ozj::oxb, &getFunctionsBungeeBasic::owD, &oyP::oz2>::owE()::'lambda'(void const*)::__invoke(void const*)
+|oyP::ozj::owE<oyP::ozj::oxb, &getFunctionsBungeeBasic::owD, &oyP::oz2>::owE()::'lambda0'(void const*)::__invoke(void const*)
+|void emscripten::internal::raw_destructor<std::__2::shared_ptr<ComplexFluxWorker>>(std::__2::shared_ptr<ComplexFluxWorker>*)
+}ComplexFluxWorker::createRequest(std::__2::basic_string<char, std::__2::char_traits<char>, std::__2::allocator<char>> const&)
+}std::__2::vector<PitchMap::Breakpoint, std::__2::allocator<PitchMap::Breakpoint>>::__throw_length_error[abi:ne190106]() const
+~void emscripten::internal::raw_destructor<std::__2::shared_ptr<ComplexFluxRequest>>(std::__2::shared_ptr<ComplexFluxRequest>*)

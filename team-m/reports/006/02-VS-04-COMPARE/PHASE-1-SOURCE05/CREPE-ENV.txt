@@ -1,0 +1,12 @@
+Source 05b — CREPE (torchcrepe) — как запускалось
+Python 3.12 (uv-managed), torch 2.6.0+cpu, torchaudio 2.6.0+cpu, torchcrepe, numpy
+uv run --python 3.12 \
+  --with "torch @ https://download.pytorch.org/whl/cpu/torch-2.6.0%2Bcpu-cp312-cp312-linux_x86_64.whl" \
+  --with "torchaudio @ https://download.pytorch.org/whl/cpu/torchaudio-2.6.0%2Bcpu-cp312-cp312-linux_x86_64.whl" \
+  --with torchcrepe --with numpy python run_crepe.py <t0> <t1> <out.csv>
+
+Параметры: model='full', hop_length=160 (10 ms @16 kHz), fmin=65.4, fmax=2093,
+decoder=torchcrepe.decode.argmax (НЕ default viterbi: viterbi «заражается» от тихих кадров
+на длинных окнах — наблюдали на 212.5–213.5 и 210–235; с argmax окно работает).
+voiced = periodicity > 0.5.
+Вход: /tmp/opencode/audio/full16k.raw (ffmpeg -ac 1 -ar 16000 -f s16le из vocals.mp3).

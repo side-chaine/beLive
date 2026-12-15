@@ -1,0 +1,16 @@
+{
+  "v": 2,
+  "idem": "196072975400385852260d667cba750ffc81db1fe6f2e02412167217692f8dce",
+  "kind": "dispatch",
+  "agent": "MO-dock",
+  "task": "M2.5-светофор",
+  "session": "ses_f77ecd0fdffenpUr6Ub0Fk4L6i",
+  "text": "Проверь свой узел и подтверди готовность к брифингу.",
+  "createdAt": "2026-10-19T09:57:21.607Z",
+  "updatedAt": "2026-10-19T15:10:20.193Z",
+  "status": "running",
+  "attempts": 1,
+  "sentAt": "2026-10-19T09:57:21.635Z",
+  "deliveredAt": null,
+  "lastError": null
+}

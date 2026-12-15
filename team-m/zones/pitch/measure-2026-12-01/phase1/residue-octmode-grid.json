@@ -1,0 +1,376 @@
+{
+ "perTrack": {
+  "breaking-the-habit": {
+   "legacy|off": {
+    "exact": 215,
+    "below": 2,
+    "above": 8,
+    "other": 9,
+    "miss": 154
+   },
+   "legacy|shorten": {
+    "exact": 211,
+    "below": 0,
+    "above": 13,
+    "other": 8,
+    "miss": 156
+   },
+   "legacy|lengthen": {
+    "exact": 156,
+    "below": 125,
+    "above": 2,
+    "other": 11,
+    "miss": 94
+   },
+   "legacy|both": {
+    "exact": 177,
+    "below": 109,
+    "above": 5,
+    "other": 9,
+    "miss": 88
+   },
+   "both|off": {
+    "exact": 215,
+    "below": 2,
+    "above": 8,
+    "other": 9,
+    "miss": 154
+   },
+   "both|shorten": {
+    "exact": 211,
+    "below": 0,
+    "above": 13,
+    "other": 8,
+    "miss": 156
+   },
+   "both|lengthen": {
+    "exact": 210,
+    "below": 5,
+    "above": 6,
+    "other": 10,
+    "miss": 157
+   },
+   "both|both": {
+    "exact": 213,
+    "below": 6,
+    "above": 6,
+    "other": 9,
+    "miss": 154
+   }
+  },
+  "crawling": {
+   "legacy|off": {
+    "exact": 189,
+    "below": 3,
+    "above": 44,
+    "other": 7,
+    "miss": 166
+   },
+   "legacy|shorten": {
+    "exact": 179,
+    "below": 0,
+    "above": 45,
+    "other": 7,
+    "miss": 178
+   },
+   "legacy|lengthen": {
+    "exact": 129,
+    "below": 109,
+    "above": 24,
+    "other": 12,
+    "miss": 135
+   },
+   "legacy|both": {
+    "exact": 132,
+    "below": 99,
+    "above": 26,
+    "other": 10,
+    "miss": 142
+   },
+   "both|off": {
+    "exact": 189,
+    "below": 3,
+    "above": 44,
+    "other": 7,
+    "miss": 166
+   },
+   "both|shorten": {
+    "exact": 179,
+    "below": 0,
+    "above": 45,
+    "other": 7,
+    "miss": 178
+   },
+   "both|lengthen": {
+    "exact": 173,
+    "below": 37,
+    "above": 46,
+    "other": 6,
+    "miss": 147
+   },
+   "both|both": {
+    "exact": 175,
+    "below": 37,
+    "above": 43,
+    "other": 7,
+    "miss": 147
+   }
+  },
+  "in-the-end": {
+   "legacy|off": {
+    "exact": 177,
+    "below": 0,
+    "above": 21,
+    "other": 10,
+    "miss": 153
+   },
+   "legacy|shorten": {
+    "exact": 176,
+    "below": 0,
+    "above": 26,
+    "other": 8,
+    "miss": 151
+   },
+   "legacy|lengthen": {
+    "exact": 165,
+    "below": 62,
+    "above": 9,
+    "other": 12,
+    "miss": 113
+   },
+   "legacy|both": {
+    "exact": 174,
+    "below": 54,
+    "above": 12,
+    "other": 12,
+    "miss": 109
+   },
+   "both|off": {
+    "exact": 177,
+    "below": 0,
+    "above": 21,
+    "other": 10,
+    "miss": 153
+   },
+   "both|shorten": {
+    "exact": 176,
+    "below": 0,
+    "above": 26,
+    "other": 8,
+    "miss": 151
+   },
+   "both|lengthen": {
+    "exact": 179,
+    "below": 3,
+    "above": 21,
+    "other": 10,
+    "miss": 148
+   },
+   "both|both": {
+    "exact": 176,
+    "below": 2,
+    "above": 22,
+    "other": 6,
+    "miss": 155
+   }
+  },
+  "points-of-authority": {
+   "legacy|off": {
+    "exact": 183,
+    "below": 7,
+    "above": 40,
+    "other": 14,
+    "miss": 128
+   },
+   "legacy|shorten": {
+    "exact": 174,
+    "below": 3,
+    "above": 49,
+    "other": 11,
+    "miss": 135
+   },
+   "legacy|lengthen": {
+    "exact": 130,
+    "below": 69,
+    "above": 24,
+    "other": 14,
+    "miss": 135
+   },
+   "legacy|both": {
+    "exact": 132,
+    "below": 65,
+    "above": 29,
+    "other": 13,
+    "miss": 133
+   },
+   "both|off": {
+    "exact": 183,
+    "below": 7,
+    "above": 40,
+    "other": 14,
+    "miss": 128
+   },
+   "both|shorten": {
+    "exact": 174,
+    "below": 3,
+    "above": 49,
+    "other": 11,
+    "miss": 135
+   },
+   "both|lengthen": {
+    "exact": 185,
+    "below": 10,
+    "above": 36,
+    "other": 11,
+    "miss": 130
+   },
+   "both|both": {
+    "exact": 179,
+    "below": 8,
+    "above": 42,
+    "other": 9,
+    "miss": 134
+   }
+  },
+  "unforgiven-ii": {
+   "legacy|off": {
+    "exact": 289,
+    "below": 6,
+    "above": 17,
+    "other": 22,
+    "miss": 235
+   },
+   "legacy|shorten": {
+    "exact": 298,
+    "below": 3,
+    "above": 32,
+    "other": 18,
+    "miss": 218
+   },
+   "legacy|lengthen": {
+    "exact": 250,
+    "below": 108,
+    "above": 4,
+    "other": 24,
+    "miss": 183
+   },
+   "legacy|both": {
+    "exact": 257,
+    "below": 98,
+    "above": 8,
+    "other": 25,
+    "miss": 181
+   },
+   "both|off": {
+    "exact": 289,
+    "below": 6,
+    "above": 17,
+    "other": 22,
+    "miss": 235
+   },
+   "both|shorten": {
+    "exact": 298,
+    "below": 3,
+    "above": 32,
+    "other": 18,
+    "miss": 218
+   },
+   "both|lengthen": {
+    "exact": 281,
+    "below": 18,
+    "above": 16,
+    "other": 19,
+    "miss": 235
+   },
+   "both|both": {
+    "exact": 287,
+    "below": 14,
+    "above": 24,
+    "other": 19,
+    "miss": 225
+   }
+  }
+ },
+ "totals": [
+  {
+   "k": "legacy|off",
+   "exact": 1053,
+   "below": 18,
+   "above": 130,
+   "other": 62,
+   "miss": 836,
+   "refTotal": 2099,
+   "recall": 0.5017
+  },
+  {
+   "k": "both|off",
+   "exact": 1053,
+   "below": 18,
+   "above": 130,
+   "other": 62,
+   "miss": 836,
+   "refTotal": 2099,
+   "recall": 0.5017
+  },
+  {
+   "k": "legacy|shorten",
+   "exact": 1038,
+   "below": 6,
+   "above": 165,
+   "other": 52,
+   "miss": 838,
+   "refTotal": 2099,
+   "recall": 0.4945
+  },
+  {
+   "k": "both|shorten",
+   "exact": 1038,
+   "below": 6,
+   "above": 165,
+   "other": 52,
+   "miss": 838,
+   "refTotal": 2099,
+   "recall": 0.4945
+  },
+  {
+   "k": "both|both",
+   "exact": 1030,
+   "below": 67,
+   "above": 137,
+   "other": 50,
+   "miss": 815,
+   "refTotal": 2099,
+   "recall": 0.4907
+  },
+  {
+   "k": "both|lengthen",
+   "exact": 1028,
+   "below": 73,
+   "above": 125,
+   "other": 56,
+   "miss": 817,
+   "refTotal": 2099,
+   "recall": 0.4898
+  },
+  {
+   "k": "legacy|both",
+   "exact": 872,
+   "below": 425,
+   "above": 80,
+   "other": 69,
+   "miss": 653,
+   "refTotal": 2099,
+   "recall": 0.4154
+  },
+  {
+   "k": "legacy|lengthen",
+   "exact": 830,
+   "below": 473,
+   "above": 63,
+   "other": 73,
+   "miss": 660,
+   "refTotal": 2099,
+   "recall": 0.3954
+  }
+ ]
+}

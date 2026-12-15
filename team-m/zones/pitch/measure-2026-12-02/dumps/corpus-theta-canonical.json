@@ -1,0 +1,31 @@
+{
+  "generatedAt": "2026-12-02T23:4x",
+  "status": "canonical-core — заменяет corpus-theta.json",
+  "why": "corpus-theta.json посчитан на мягком ядре (без пометки обоих кадров стыка k-1,k и с judged по вердикту вместо why===ok) — числа завышены, см. R2-CORRECTION-CORE-AND-HITAT-2026-12-02.md",
+  "params": {
+    "anchorCents": 50,
+    "depthGate": ">= 0.5",
+    "windowFrames": 7,
+    "confirmFrames": 2,
+    "maxGapFrames": 1,
+    "octaveCents": 600,
+    "confFloor": 0.12,
+    "layer": "off (judged_layerOff)",
+    "core": "boundaries (presence XOR | target change) mark k-1 and k; frame: !absent && unusable()===null && |dev|<600 && dist>=4 both ways; pair: both core && same target; step=|stat[i]-stat[i-1]|; theta-free"
+  },
+  "perStem": [
+    { "slug": "from-the-inside", "pairs": 1244, "gapP90": 10.23, "thetaIn": 39.8 },
+    { "slug": "unforgiven-ii", "pairs": 2873, "gapP90": 12.13, "thetaIn": 37.9 },
+    { "slug": "one-step-closer", "pairs": 611, "gapP90": 12.48, "thetaIn": 37.5 },
+    { "slug": "crawling", "pairs": 1647, "gapP90": 13.65, "thetaIn": 36.4 },
+    { "slug": "in-the-end", "pairs": 1530, "gapP90": 13.90, "thetaIn": 36.1 },
+    { "slug": "breaking-the-habit", "pairs": 1859, "gapP90": 14.97, "thetaIn": 35.0 },
+    { "slug": "with-you", "pairs": 449, "gapP90": 19.39, "thetaIn": 30.6 },
+    { "slug": "points-of-authority", "pairs": 711, "gapP90": 25.53, "thetaIn": 24.5 },
+    { "slug": "papercut", "pairs": 342, "gapP90": 27.99, "thetaIn": 22.0 }
+  ],
+  "pooled": { "pairs": 11266, "gapP90": 14.17, "thetaIn": 35.8 },
+  "spread": "2.74x",
+  "superseded": { "pooled": { "pairs": 13301, "gapP90": 22.70, "thetaIn": 27.3 }, "why": "мягкое ядро" },
+  "referenceBTH": { "mine": 14.97, "gwen": 15.40, "center702": 15.2 }
+}

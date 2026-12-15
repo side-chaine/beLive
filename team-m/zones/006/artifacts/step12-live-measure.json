@@ -1,0 +1,533 @@
+{
+  "url": "http://localhost:5173/",
+  "shellFixtureAttr": null,
+  "boxes": {
+    "topbar": {
+      "x": 16,
+      "y": 16,
+      "w": 1640,
+      "h": 60,
+      "right": 1656,
+      "bottom": 76
+    },
+    "left": {
+      "x": 16,
+      "y": 92,
+      "w": 300,
+      "h": 833,
+      "right": 316,
+      "bottom": 925
+    },
+    "roadmap": {
+      "x": 334,
+      "y": 92,
+      "w": 1312,
+      "h": 106,
+      "right": 1646,
+      "bottom": 198
+    },
+    "center": {
+      "x": 334,
+      "y": 214,
+      "w": 940,
+      "h": 711,
+      "right": 1274,
+      "bottom": 925
+    },
+    "right": {
+      "x": 1290,
+      "y": 214,
+      "w": 356,
+      "h": 711,
+      "right": 1646,
+      "bottom": 925
+    }
+  },
+  "doc": {
+    "scrollW": 1672,
+    "clientW": 1672,
+    "scrollH": 941,
+    "clientH": 941,
+    "overflowX": 0,
+    "overflowY": 0
+  },
+  "topbar": {
+    "padding": {
+      "padding": "0px 0px 0px 20px",
+      "padding-left": "20px",
+      "padding-right": "0px"
+    },
+    "rightBox": {
+      "x": 1064,
+      "y": 28,
+      "w": 591,
+      "h": 36,
+      "right": 1655,
+      "bottom": 64
+    },
+    "rightStyle": {
+      "margin-left": "782.031px",
+      "gap": "8px",
+      "display": "flex"
+    },
+    "env": {
+      "box": {
+        "x": 1064,
+        "y": 28,
+        "w": 126,
+        "h": 36,
+        "right": 1190,
+        "bottom": 64
+      },
+      "minWidth": {
+        "min-width": "126px"
+      }
+    },
+    "session": {
+      "box": {
+        "x": 1198,
+        "y": 28,
+        "w": 194,
+        "h": 36,
+        "right": 1392,
+        "bottom": 64
+      },
+      "minWidth": {
+        "min-width": "194px"
+      }
+    },
+    "mode": {
+      "box": {
+        "x": 1400,
+        "y": 28,
+        "w": 255,
+        "h": 36,
+        "right": 1655,
+        "bottom": 64
+      },
+      "minWidth": {
+        "min-width": "255px"
+      }
+    },
+    "envAfter": {
+      "content": "\"⌄\"",
+      "color": "rgb(230, 237, 243)",
+      "font-size": "10px",
+      "margin-left": "6px",
+      "opacity": "0.65"
+    },
+    "brand": {
+      "x": 37,
+      "y": 33,
+      "w": 233,
+      "h": 26,
+      "right": 270,
+      "bottom": 59
+    }
+  },
+  "anActive": {
+    "count": 1,
+    "box": {
+      "x": 33,
+      "y": 296,
+      "w": 266,
+      "h": 280,
+      "right": 299,
+      "bottom": 576
+    },
+    "marginTop": {
+      "margin-top": "16px"
+    }
+  },
+  "leftScroll": {
+    "an": {
+      "scrollH": 831,
+      "clientH": 831,
+      "scrollW": 298,
+      "clientW": 298,
+      "overflowY": 0,
+      "overflowX": 0
+    },
+    "leftCol": {
+      "scrollH": 831,
+      "clientH": 831,
+      "scrollW": 298,
+      "clientW": 298,
+      "overflowY": 0,
+      "overflowX": 0
+    }
+  },
+  "state": {
+    "cardCount": 1,
+    "cardStyle": {
+      "border": "0px none rgb(230, 237, 243)",
+      "border-width": "0px",
+      "border-style": "none",
+      "border-color": "rgb(230, 237, 243)",
+      "background-color": "rgba(0, 0, 0, 0)",
+      "background-image": "none",
+      "padding": "0px",
+      "margin-bottom": "16px"
+    },
+    "kStyle": {
+      "display": "flex",
+      "font-size": "11px",
+      "letter-spacing": "0.99px",
+      "color": "rgb(125, 138, 143)",
+      "text-transform": "uppercase",
+      "margin-bottom": "10px",
+      "align-items": "center",
+      "gap": "8px"
+    },
+    "kBefore": {
+      "content": "\"⚡\"",
+      "color": "rgb(152, 224, 80)",
+      "font-size": "12px"
+    },
+    "rowCount": 3,
+    "rows": [
+      {
+        "box": {
+          "x": 1309,
+          "y": 255,
+          "w": 318,
+          "h": 52,
+          "right": 1627,
+          "bottom": 307
+        },
+        "border": {
+          "border": "1px solid rgb(27, 42, 47)",
+          "border-width": "1px",
+          "border-style": "solid",
+          "border-color": "rgb(27, 42, 47)",
+          "border-radius": "10px",
+          "background-color": "rgb(12, 23, 29)",
+          "padding": "10px 12px",
+          "margin-bottom": "8px"
+        },
+        "display": {
+          "display": "grid",
+          "grid-template-columns": "24px 236px 12px",
+          "grid-template-rows": "13.5px 14.5px"
+        },
+        "text": "!Назначениене привязано›",
+        "ico": {
+          "box": {
+            "x": 1322,
+            "y": 271,
+            "w": 20,
+            "h": 20,
+            "right": 1342,
+            "bottom": 291
+          },
+          "style": {
+            "width": "20px",
+            "height": "20px",
+            "border-radius": "50%",
+            "background-color": "rgba(224, 164, 90, 0.14)",
+            "color": "rgb(224, 164, 90)",
+            "font-size": "10px"
+          }
+        },
+        "label": {
+          "text": "Назначение",
+          "style": {
+            "font-size": "11px",
+            "color": "rgb(125, 138, 143)",
+            "grid-column": "2",
+            "grid-row": "1"
+          }
+        },
+        "value": {
+          "text": "не привязано",
+          "style": {
+            "font-size": "12px",
+            "color": "rgb(230, 237, 243)",
+            "font-weight": "500",
+            "text-align": "left",
+            "grid-column": "2",
+            "grid-row": "2"
+          }
+        },
+        "arrow": {
+          "text": "›",
+          "style": {
+            "font-size": "14px",
+            "color": "rgb(125, 138, 143)",
+            "grid-column": "3",
+            "grid-row": "1 / 3"
+          }
+        }
+      },
+      {
+        "box": {
+          "x": 1309,
+          "y": 315,
+          "w": 318,
+          "h": 52,
+          "right": 1627,
+          "bottom": 367
+        },
+        "border": {
+          "border": "1px solid rgb(27, 42, 47)",
+          "border-width": "1px",
+          "border-style": "solid",
+          "border-color": "rgb(27, 42, 47)",
+          "border-radius": "10px",
+          "background-color": "rgb(12, 23, 29)",
+          "padding": "10px 12px",
+          "margin-bottom": "8px"
+        },
+        "display": {
+          "display": "grid",
+          "grid-template-columns": "24px 236px 12px",
+          "grid-template-rows": "13.5px 14.5px"
+        },
+        "text": "!Картане прочитана›",
+        "ico": {
+          "box": {
+            "x": 1322,
+            "y": 331,
+            "w": 20,
+            "h": 20,
+            "right": 1342,
+            "bottom": 351
+          },
+          "style": {
+            "width": "20px",
+            "height": "20px",
+            "border-radius": "50%",
+            "background-color": "rgba(224, 164, 90, 0.14)",
+            "color": "rgb(224, 164, 90)",
+            "font-size": "10px"
+          }
+        },
+        "label": {
+          "text": "Карта",
+          "style": {
+            "font-size": "11px",
+            "color": "rgb(125, 138, 143)",
+            "grid-column": "2",
+            "grid-row": "1"
+          }
+        },
+        "value": {
+          "text": "не прочитана",
+          "style": {
+            "font-size": "12px",
+            "color": "rgb(230, 237, 243)",
+            "font-weight": "500",
+            "text-align": "left",
+            "grid-column": "2",
+            "grid-row": "2"
+          }
+        },
+        "arrow": {
+          "text": "›",
+          "style": {
+            "font-size": "14px",
+            "color": "rgb(125, 138, 143)",
+            "grid-column": "3",
+            "grid-row": "1 / 3"
+          }
+        }
+      },
+      {
+        "box": {
+          "x": 1309,
+          "y": 375,
+          "w": 318,
+          "h": 52,
+          "right": 1627,
+          "bottom": 427
+        },
+        "border": {
+          "border": "1px solid rgb(27, 42, 47)",
+          "border-width": "1px",
+          "border-style": "solid",
+          "border-color": "rgb(27, 42, 47)",
+          "border-radius": "10px",
+          "background-color": "rgb(12, 23, 29)",
+          "padding": "10px 12px",
+          "margin-bottom": "0px"
+        },
+        "display": {
+          "display": "grid",
+          "grid-template-columns": "24px 236px 12px",
+          "grid-template-rows": "13.5px 14.5px"
+        },
+        "text": "!Шагине заданы›",
+        "ico": {
+          "box": {
+            "x": 1322,
+            "y": 391,
+            "w": 20,
+            "h": 20,
+            "right": 1342,
+            "bottom": 411
+          },
+          "style": {
+            "width": "20px",
+            "height": "20px",
+            "border-radius": "50%",
+            "background-color": "rgba(224, 164, 90, 0.14)",
+            "color": "rgb(224, 164, 90)",
+            "font-size": "10px"
+          }
+        },
+        "label": {
+          "text": "Шаги",
+          "style": {
+            "font-size": "11px",
+            "color": "rgb(125, 138, 143)",
+            "grid-column": "2",
+            "grid-row": "1"
+          }
+        },
+        "value": {
+          "text": "не заданы",
+          "style": {
+            "font-size": "12px",
+            "color": "rgb(230, 237, 243)",
+            "font-weight": "500",
+            "text-align": "left",
+            "grid-column": "2",
+            "grid-row": "2"
+          }
+        },
+        "arrow": {
+          "text": "›",
+          "style": {
+            "font-size": "14px",
+            "color": "rgb(125, 138, 143)",
+            "grid-column": "3",
+            "grid-row": "1 / 3"
+          }
+        }
+      }
+    ]
+  },
+  "action": {
+    "cardStyle": {
+      "border": "1px solid rgb(27, 42, 47)",
+      "border-radius": "12px",
+      "background-color": "rgb(12, 23, 29)",
+      "padding": "16px",
+      "margin-bottom": "16px"
+    },
+    "sectionK": {
+      "display": "flex",
+      "align-items": "center",
+      "gap": "8px",
+      "font-size": "11px",
+      "letter-spacing": "0.99px",
+      "color": "rgb(125, 138, 143)",
+      "text-transform": "uppercase",
+      "margin-bottom": "12px"
+    },
+    "sectionKBefore": {
+      "content": "\"⚡\"",
+      "color": "rgb(152, 224, 80)",
+      "font-size": "12px"
+    }
+  },
+  "info": {
+    "box": {
+      "x": 1309,
+      "y": 631,
+      "w": 318,
+      "h": 84,
+      "right": 1627,
+      "bottom": 715
+    },
+    "marginTop": {
+      "margin-top": "16px"
+    },
+    "style": {
+      "border": "1px solid rgb(27, 42, 47)",
+      "border-radius": "12px",
+      "background-color": "rgb(12, 23, 29)",
+      "padding": "14px"
+    }
+  },
+  "rightScroll": {
+    "sp": {
+      "scrollH": 709,
+      "clientH": 709,
+      "scrollW": 354,
+      "clientW": 354,
+      "overflowY": 0,
+      "overflowX": 0
+    }
+  },
+  "staff": {
+    "count": 2,
+    "liveTexts": [
+      "сессия",
+      "работает"
+    ]
+  },
+  "viewport": {
+    "padding": {
+      "padding": "16px",
+      "padding-top": "16px",
+      "padding-right": "16px",
+      "padding-bottom": "16px",
+      "padding-left": "16px"
+    },
+    "box": {
+      "x": 335,
+      "y": 306,
+      "w": 938,
+      "h": 537,
+      "right": 1273,
+      "bottom": 843
+    },
+    "scroll": {
+      "scrollH": 7369,
+      "clientH": 537,
+      "scrollW": 938,
+      "clientW": 938,
+      "overflowY": 6832,
+      "overflowX": 0
+    }
+  },
+  "spInfoCount": 1,
+  "report": {
+    "cardBox": {
+      "x": 351,
+      "y": -3158,
+      "w": 906,
+      "h": 269,
+      "right": 1257,
+      "bottom": -2889
+    },
+    "cardRows": 4,
+    "reportMetaDate": "007 · отчёт готов",
+    "agentSub": "003_Dock · live",
+    "reportTitle": "БРО, Graphify исследовал. Пилот сделал на копии pulse-harness/src, без установки в боевой репо.",
+    "titleSize": {
+      "font-size": "24px"
+    },
+    "rowCount": 4,
+    "metaText": "007 · отчёт готов"
+  },
+  "pageerrors": [],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: net::ERR_NETWORK_CHANGED",
+    "Failed to load resource: net::ERR_NETWORK_CHANGED",
+    "Failed to load resource: net::ERR_NETWORK_CHANGED",
+    "Failed to load resource: net::ERR_NETWORK_CHANGED",
+    "Failed to load resource: net::ERR_NETWORK_CHANGED",
+    "Failed to load resource: net::ERR_NETWORK_CHANGED",
+    "Failed to load resource: net::ERR_NETWORK_CHANGED",
+    "Failed to load resource: net::ERR_NETWORK_CHANGED",
+    "Failed to load resource: net::ERR_NETWORK_CHANGED",
+    "Failed to load resource: net::ERR_NETWORK_CHANGED",
+    "Failed to load resource: net::ERR_NETWORK_CHANGED",
+    "Failed to load resource: net::ERR_NETWORK_CHANGED",
+    "Failed to load resource: net::ERR_NETWORK_CHANGED",
+    "Failed to load resource: net::ERR_NETWORK_CHANGED"
+  ]
+}

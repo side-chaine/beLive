@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "updated": "2026-10-19T19:30:00+03:00",
+  "bricks": [
+    {
+      "id": "f0-b08-battle",
+      "title": "B08 · боевая фиксация (Ф0)",
+      "status": "active",
+      "owner": "MO-sync-word",
+      "steps": [
+        { "id": "audit", "title": "Собрать B08 D1–D4 evidence" },
+        { "id": "report", "title": "Сдать отчёт по контракту" }
+      ]
+    }
+  ]
+}

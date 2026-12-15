@@ -1,0 +1,181 @@
+{
+  "id": "roadmap-ceo",
+  "rev": 3,
+  "status": "active",
+  "updatedAt": "2026-10-19T15:14:52.312Z",
+  "phases": [
+    {
+      "id": "F0",
+      "title": "Ф0 · Фиксация месяца",
+      "status": "active",
+      "bricks": [
+        {
+          "id": "f0-dirty",
+          "title": "164 dirty — срез дерева",
+          "desc": "Срез BRO 19.10: 164 грязных файла, из них код 15. В SHARED-REGISTRY 19.10 — 165 (40 M + 14 D + 111 ??): Δ1 не объяснён, сверить до коммита. Последний кодовый коммит 67e5e92 (05.10).",
+          "owner": "007",
+          "status": "active",
+          "due": "F0",
+          "trigger": "_"
+        },
+        {
+          "id": "f0-b08-d1",
+          "title": "B08 D1 — paste → Sync",
+          "desc": "Paste-путь UploadPanel зашит на openPostUploadFlow (Block Editor → Sync). В рабочем дереве, НЕ закоммичено. Гейты 874/72 (agent-sync 18.10).",
+          "owner": "agent-sync",
+          "status": "done",
+          "commit": "none",
+          "due": "F0",
+          "trigger": "_"
+        },
+        {
+          "id": "f0-b08-d2",
+          "title": "B08 D2 — абзацы → блоки",
+          "desc": "Block Editor строится из Genius-абзацев (не 2-строчных чанков); paragraph-blocks.ts + blockEditor.service.ts; `[Testo di …]` срезается. В дереве, НЕ закоммичено. Гейты 879/73.",
+          "owner": "agent-sync",
+          "status": "done",
+          "commit": "none",
+          "due": "F0",
+          "trigger": "_"
+        },
+        {
+          "id": "f0-b08-d3",
+          "title": "B08 D3 — авто-блоки",
+          "desc": "После Genius блоки АВТО (абзацы → куплет/припев), блок-редактор не открывается, только Sync. В дереве, НЕ закоммичено. Гейты 886/74.",
+          "owner": "agent-sync",
+          "status": "done",
+          "commit": "none",
+          "due": "F0",
+          "trigger": "_"
+        },
+        {
+          "id": "f0-b08-d4",
+          "title": "B08 D4 — catalog-close + V3 URL retry",
+          "desc": "useWaveformData.ts: poll 200мс до 6000мс; upload.service.ts + UploadPanel.tsx: dispatch catalog-close перед openSync. В дереве, НЕ закоммичено. Гейты 886/74, но у D4 НЕТ нового теста — счётчик идентичен D3.",
+          "owner": "agent-sync",
+          "status": "done",
+          "commit": "none",
+          "due": "F0",
+          "trigger": "_"
+        },
+        {
+          "id": "f0-commit",
+          "title": "Коммита нет",
+          "desc": "HEAD 8fec57a — docs; последний кодовый 67e5e92 (05.10). P0-маркеры, A+B, D1–D4 только в рабочем дереве. Бандл 10 файлов пофайлово не делится: blockEditor.service.ts = A+B+D2; paragraph-blocks.ts = D2+D3; UploadPanel.tsx = D1+D3+D4; upload.service.ts = A+B+D3+D4. Один clean = потеря месяца.",
+          "owner": "007",
+          "status": "active",
+          "due": "F0",
+          "trigger": "f0-b08-d1..d4"
+        },
+        {
+          "id": "f0-livebug",
+          "title": "Живой баг upload×stem",
+          "desc": "upload.service.ts:1161 пишет {stemId,label} · stemTypes.ts:258-259 ждёт position · stem.store.ts:317 читает o.position ⇒ orderMap.get()=undefined, порядок стемов мёртв. НЕ входит в B08-бандл; чинится в Ф3, но обязан быть в срезе Ф0.",
+          "owner": "MO-upload / MO-stem",
+          "status": "planned",
+          "due": "F3",
+          "trigger": "f0-commit"
+        },
+        {
+          "id": "f0-smoke",
+          "title": "Живой смоук B08",
+          "desc": "Не проверен (нет браузера): Apply Genius → каталог закрывается → Sync поверх трека → волна через 1–2с → блоки авто → маркеры 1/2 → ZIP→TG. Приёмка BRO.",
+          "owner": "BRO",
+          "status": "waiting-owner",
+          "due": "F0",
+          "trigger": "f0-commit"
+        }
+      ]
+    },
+    {
+      "id": "F0.5",
+      "title": "Ф0.5 · Тест D4",
+      "status": "waiting-owner",
+      "bricks": [
+        {
+          "id": "f05-d4-test",
+          "title": "D4-тест до коммита",
+          "desc": "У D4 нет ни одного теста: 886/74 идентично D3. Нужен тест на (а) catalog-close перед openSync, (б) V3 URL poll 200мс/6000мс + cleanup таймера + timeout-ошибка. Без него зелёный = отсутствие регрессий, не новое поведение.",
+          "owner": "009",
+          "status": "waiting-owner",
+          "due": "F0.5",
+          "trigger": "f0-commit"
+        }
+      ]
+    },
+    {
+      "id": "F1",
+      "title": "Ф1 · CF-батч",
+      "status": "planned",
+      "bricks": [
+        {
+          "id": "f1-token",
+          "title": "Ротация BOT_TOKEN",
+          "desc": "Секрет в истории git; начать с ротации",
+          "owner": "201",
+          "status": "planned",
+          "due": "F1",
+          "trigger": "_"
+        },
+        {
+          "id": "f1-junction",
+          "title": "CF-junction 3 violations",
+          "desc": "Разобрать 3/2/1 и подключить check-secrets",
+          "owner": "201",
+          "status": "planned",
+          "due": "F1",
+          "trigger": "f1-token"
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "title": "Ф2 · Пилот MO-track-loader",
+      "status": "planned",
+      "bricks": [
+        {
+          "id": "f2-pilot",
+          "title": "Пилот после Ф0",
+          "desc": "B08 правит track.actions.ts — пилот на устаревшей базе нельзя",
+          "owner": "MO-track-loader",
+          "status": "planned",
+          "due": "F2",
+          "trigger": "f0-bundle"
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "title": "Ф3 · upload × stem",
+      "status": "planned",
+      "bricks": [
+        {
+          "id": "f3-bug",
+          "title": "Живой баг {label} vs {position}",
+          "desc": "upload.service.ts:1161 пишет label · stemTypes.ts:258-259 требует position · stem.store.ts:317 читает o.position ⇒ orderMap.get()=undefined для всех.",
+          "owner": "MO-upload",
+          "status": "planned",
+          "due": "F3",
+          "trigger": "_"
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "title": "Ф4 · Гигиена реестра",
+      "status": "planned",
+      "bricks": [
+        {
+          "id": "f4-secrets",
+          "title": "check-secrets в verify:ci",
+          "desc": "Гейт-призрак: скрипт есть, в CI нет",
+          "owner": "004",
+          "status": "planned",
+          "due": "F4",
+          "trigger": "_"
+        }
+      ]
+    }
+  ],
+  "progress": 29
+}

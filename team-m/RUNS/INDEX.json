@@ -1,0 +1,46 @@
+{
+  "v": 2,
+  "updatedAt": "2026-10-18T21:00:52.813Z",
+  "generatedBy": "team.mjs index",
+  "claims": [],
+  "queue": [],
+  "done": [
+    {
+      "idem": "f7a4b0b72f2490e7a81bae42ba37ffd50b21855ad542d153c9c10dcb1585fc46",
+      "taskId": "AGT-19",
+      "stepId": "docs",
+      "agent": "001",
+      "runId": "2026-10-18-003",
+      "status": "applied",
+      "commit": "a10da17c9b9bef348297b865c3770565f7d86b5b",
+      "reason": null,
+      "at": "2026-10-18T20:25:10.661Z"
+    }
+  ],
+  "operator": {
+    "lock": false,
+    "phase": null,
+    "inflight": [],
+    "history": [
+      "2026-10-18T20-09-40-317Z-f7a4b0b72f2490e7a81bae42ba37ffd50b21855ad542d153c9c10dcb1585fc46",
+      "2026-10-18T20-11-53-774Z-f7a4b0b72f2490e7a81bae42ba37ffd50b21855ad542d153c9c10dcb1585fc46",
+      "2026-10-18T20-23-35-610Z-f7a4b0b72f2490e7a81bae42ba37ffd50b21855ad542d153c9c10dcb1585fc46",
+      "2026-10-18T20-23-47-165Z-f7a4b0b72f2490e7a81bae42ba37ffd50b21855ad542d153c9c10dcb1585fc46",
+      "2026-10-18T20-25-10-745Z-f7a4b0b72f2490e7a81bae42ba37ffd50b21855ad542d153c9c10dcb1585fc46"
+    ]
+  },
+  "runs": [
+    {
+      "runId": "2026-10-18-001",
+      "taskId": "AGT-04",
+      "agent": "003",
+      "dir": "2026-10-18-001"
+    },
+    {
+      "runId": "2026-10-18-003",
+      "taskId": "AGT-19",
+      "agent": "001",
+      "dir": "2026-10-18-003"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+ "session": "ses_d8c388ea3ffetd10diVZ3dy74w",
+ "pass": "A2 · 001 (одна новая сессия)",
+ "model": {
+  "id": "qwen4-max",
+  "providerID": "opencode-go",
+  "variant": "default"
+ },
+ "cost": 0,
+ "tokens": {
+  "input": 34,
+  "output": 17948,
+  "reasoning": 0,
+  "cache": {
+   "read": 126698,
+   "write": 53253
+  }
+ }
+}

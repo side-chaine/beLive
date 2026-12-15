@@ -1,0 +1,133 @@
+{
+  "bodyText": "beLive\nConcert\nKaraoke\nb\ne\nL\nive\nRehearsal\nLive\nCatalog\n🎤\nCATALOG\nClose\nВойди, чтобы открыть каталог\nВСЕ ТРЕКИ (1)\nPublish\nM\n▶\nMetallica — The Unforgiven II\n‹ FULL ›\n+\n✕\nМОЯ МУЗЫКА\nЗАГРУЗКА\n›\n›\n›\nПОРТ\n‹\n‹\n‹\nотпускай — приму\n①\nОтправлено\n—\n②\nОчередь MVSEP\n—\n③\nРазделение на стемы\n—\n④\nЗагрузка и сборка\n—\nкинь трек — разделю его на 7 дорожек\nVOC\nВокал\nDRM\nУдарные\nBAS\nБас\nGTR\nГитара\nKEY\nКлавиши\nOTH\nПрочее\nINSTRUM\nИнструментал\n…или .zip с готовыми треками\n? что будет\n▶ Ручная загрузка\nStudio\nQuest\nShow\nSplit\nStyles\nNotes\n🤖\nInst 100\nVoc 100\n−5\n100%\n+5\nVMix OFF\n🎤 OFF\nSync\nТон\n▴\nBPM data by GetSongBPM",
+  "visibleButtons": [
+    {
+      "t": "beLive",
+      "title": "Холл"
+    },
+    {
+      "t": "Concert"
+    },
+    {
+      "t": "Karaoke"
+    },
+    {
+      "t": "b e L ive",
+      "pressed": "false"
+    },
+    {
+      "t": "Rehearsal"
+    },
+    {
+      "t": "Live"
+    },
+    {
+      "t": "Catalog"
+    },
+    {
+      "t": "🎤",
+      "title": "Гость"
+    },
+    {
+      "t": "Close"
+    },
+    {
+      "t": "M ▶ Metallica — The Unforgiven II ‹ FULL"
+    },
+    {
+      "t": "+"
+    },
+    {
+      "t": "✕"
+    },
+    {
+      "t": "МОЯ МУЗЫКА"
+    },
+    {
+      "t": "ЗАГРУЗКА"
+    },
+    {
+      "t": "? что будет"
+    },
+    {
+      "t": "Studio",
+      "title": "Studio"
+    },
+    {
+      "t": "Quest",
+      "title": "Quest"
+    },
+    {
+      "t": "Show",
+      "title": "Show"
+    },
+    {
+      "t": "Split",
+      "title": "Split"
+    },
+    {
+      "t": "Styles",
+      "title": "Styles"
+    },
+    {
+      "t": "Notes",
+      "title": "Notes"
+    },
+    {
+      "t": "🤖",
+      "title": "🤖"
+    },
+    {
+      "t": "",
+      "title": "Play / Pause (Space)",
+      "pressed": "false"
+    },
+    {
+      "t": "−5"
+    },
+    {
+      "t": "100%"
+    },
+    {
+      "t": "+5"
+    },
+    {
+      "t": "VMix OFF",
+      "title": "VMix — vocals L / music center / mic R (нужен включённый 🎤)"
+    },
+    {
+      "t": "🎤 OFF",
+      "title": "Microphone"
+    },
+    {
+      "t": "Sync",
+      "title": "Sync"
+    },
+    {
+      "t": "Тон",
+      "title": "Тон: игра на клавиатуре ПК, запись партии, эталон для сверки с Пич"
+    },
+    {
+      "t": "",
+      "title": "DNA"
+    },
+    {
+      "t": "▴",
+      "title": "Expand dock"
+    }
+  ],
+  "ranges": [
+    {
+      "name": "instrumental-volume",
+      "value": "100",
+      "min": "0",
+      "max": "100"
+    },
+    {
+      "name": "vocals-volume",
+      "value": "100",
+      "min": "0",
+      "max": "100"
+    }
+  ]
+}

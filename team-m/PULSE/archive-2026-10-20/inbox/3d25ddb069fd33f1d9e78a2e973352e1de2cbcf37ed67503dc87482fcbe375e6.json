@@ -1,0 +1,17 @@
+{
+  "v": 2,
+  "idem": "3d25ddb069fd33f1d9e78a2e973352e1de2cbcf37ed67503dc87482fcbe375e6",
+  "kind": "chat",
+  "agent": "CEO",
+  "task": "chat",
+  "session": "ses_eab464f19ffeuUF5xz2M3OLv1z",
+  "text": "пока в TG е шли уведомления! я тут! рядом !",
+  "createdAt": "2026-10-20T11:11:43.573Z",
+  "updatedAt": "2026-10-20T11:11:43.596Z",
+  "status": "sent",
+  "attempts": 1,
+  "sentAt": "2026-10-20T11:11:43.596Z",
+  "deliveredAt": null,
+  "lastError": null,
+  "sessionAgent": "ceo"
+}

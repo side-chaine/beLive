@@ -1,0 +1,845 @@
+{
+ "id": "sub2-support-interpretations-2026-12-01",
+ "generatedAt": "2026-12-01T06:07:19.215Z",
+ "harnessSha": "8c758d0a9005b3908a2a6ac99355dec98ea92e434e93ef97792a1ce5ce186600",
+ "th": 0.02,
+ "windowFrames": 8,
+ "windowMs": 185.8,
+ "definitions": {
+  "support-note": "в ВЫХОДЕ базового пайплайна уже есть уверенная нота midi+12 с перекрытием кадра → НЕ поднимать",
+  "support-frame": "в сырых кадрах ±8 есть r>=0.02 и |midi_j-(midi_i+12)|<=1 → поднимать (дословно драфт 702:76-84)"
+ },
+ "files": {
+  "D-pattern-79-67-55-79.wav": {
+   "frames": 27,
+   "baseCanary55": 1,
+   "modes": {
+    "baseline": {
+     "lifted": 0,
+     "notes": 4,
+     "canary55": 1,
+     "refNotes": 4,
+     "matched": 4,
+     "exact": 4,
+     "octaveShifts": 0,
+     "p95AbsCents": 1.122,
+     "pairs": [
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.1393
+      },
+      {
+       "ref": 67,
+       "ours": 67,
+       "delta": 0,
+       "overlap": 0.1161
+      },
+      {
+       "ref": 55,
+       "ours": 55,
+       "delta": 0,
+       "overlap": 0.1393
+      },
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.1393
+      }
+     ]
+    },
+    "naive": {
+     "lifted": 0,
+     "notes": 4,
+     "canary55": 1,
+     "refNotes": 4,
+     "matched": 4,
+     "exact": 4,
+     "octaveShifts": 0,
+     "p95AbsCents": 1.122,
+     "pairs": [
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.1393
+      },
+      {
+       "ref": 67,
+       "ours": 67,
+       "delta": 0,
+       "overlap": 0.1161
+      },
+      {
+       "ref": 55,
+       "ours": 55,
+       "delta": 0,
+       "overlap": 0.1393
+      },
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.1393
+      }
+     ]
+    },
+    "support-note": {
+     "lifted": 0,
+     "notes": 4,
+     "canary55": 1,
+     "refNotes": 4,
+     "matched": 4,
+     "exact": 4,
+     "octaveShifts": 0,
+     "p95AbsCents": 1.122,
+     "pairs": [
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.1393
+      },
+      {
+       "ref": 67,
+       "ours": 67,
+       "delta": 0,
+       "overlap": 0.1161
+      },
+      {
+       "ref": 55,
+       "ours": 55,
+       "delta": 0,
+       "overlap": 0.1393
+      },
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.1393
+      }
+     ]
+    },
+    "support-frame": {
+     "lifted": 0,
+     "notes": 4,
+     "canary55": 1,
+     "refNotes": 4,
+     "matched": 4,
+     "exact": 4,
+     "octaveShifts": 0,
+     "p95AbsCents": 1.122,
+     "pairs": [
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.1393
+      },
+      {
+       "ref": 67,
+       "ours": 67,
+       "delta": 0,
+       "overlap": 0.1161
+      },
+      {
+       "ref": 55,
+       "ours": 55,
+       "delta": 0,
+       "overlap": 0.1393
+      },
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.1393
+      }
+     ]
+    }
+   }
+  },
+  "F-bth-8-2-6-8.wav": {
+   "frames": 23,
+   "baseCanary55": 1,
+   "modes": {
+    "baseline": {
+     "lifted": 0,
+     "notes": 3,
+     "canary55": 1,
+     "refNotes": 3,
+     "matched": 3,
+     "exact": 3,
+     "octaveShifts": 0,
+     "p95AbsCents": 1.122,
+     "pairs": [
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.1393
+      },
+      {
+       "ref": 55,
+       "ours": 55,
+       "delta": 0,
+       "overlap": 0.1393
+      },
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.1393
+      }
+     ]
+    },
+    "naive": {
+     "lifted": 1,
+     "notes": 3,
+     "canary55": 1,
+     "refNotes": 3,
+     "matched": 3,
+     "exact": 3,
+     "octaveShifts": 0,
+     "p95AbsCents": 1.122,
+     "pairs": [
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.1393
+      },
+      {
+       "ref": 55,
+       "ours": 55,
+       "delta": 0,
+       "overlap": 0.1393
+      },
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.1393
+      }
+     ]
+    },
+    "support-note": {
+     "lifted": 0,
+     "notes": 3,
+     "canary55": 1,
+     "refNotes": 3,
+     "matched": 3,
+     "exact": 3,
+     "octaveShifts": 0,
+     "p95AbsCents": 1.122,
+     "pairs": [
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.1393
+      },
+      {
+       "ref": 55,
+       "ours": 55,
+       "delta": 0,
+       "overlap": 0.1393
+      },
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.1393
+      }
+     ]
+    },
+    "support-frame": {
+     "lifted": 1,
+     "notes": 3,
+     "canary55": 1,
+     "refNotes": 3,
+     "matched": 3,
+     "exact": 3,
+     "octaveShifts": 0,
+     "p95AbsCents": 1.122,
+     "pairs": [
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.1393
+      },
+      {
+       "ref": 55,
+       "ours": 55,
+       "delta": 0,
+       "overlap": 0.1393
+      },
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.1393
+      }
+     ]
+    }
+   }
+  },
+  "E-subharmonic-soup.wav": {
+   "frames": 50,
+   "baseCanary55": 0,
+   "modes": {
+    "baseline": {
+     "lifted": 0,
+     "notes": 5,
+     "canary55": 0,
+     "refNotes": 1,
+     "matched": 0,
+     "exact": 0,
+     "octaveShifts": 0,
+     "p95AbsCents": null,
+     "pairs": []
+    },
+    "naive": {
+     "lifted": 29,
+     "notes": 1,
+     "canary55": 1,
+     "refNotes": 1,
+     "matched": 1,
+     "exact": 1,
+     "octaveShifts": 0,
+     "p95AbsCents": 0.02,
+     "pairs": [
+      {
+       "ref": 55,
+       "ours": 55,
+       "delta": 0,
+       "overlap": 1.1378
+      }
+     ]
+    },
+    "support-note": {
+     "lifted": 29,
+     "notes": 1,
+     "canary55": 1,
+     "refNotes": 1,
+     "matched": 1,
+     "exact": 1,
+     "octaveShifts": 0,
+     "p95AbsCents": 0.02,
+     "pairs": [
+      {
+       "ref": 55,
+       "ours": 55,
+       "delta": 0,
+       "overlap": 1.1378
+      }
+     ]
+    },
+    "support-frame": {
+     "lifted": 29,
+     "notes": 1,
+     "canary55": 1,
+     "refNotes": 1,
+     "matched": 1,
+     "exact": 1,
+     "octaveShifts": 0,
+     "p95AbsCents": 0.02,
+     "pairs": [
+      {
+       "ref": 55,
+       "ours": 55,
+       "delta": 0,
+       "overlap": 1.1378
+      }
+     ]
+    }
+   }
+  },
+  "A-near-octave-1900c.wav": {
+   "frames": 85,
+   "baseCanary55": 0,
+   "modes": {
+    "baseline": {
+     "lifted": 0,
+     "notes": 2,
+     "canary55": 0,
+     "refNotes": 2,
+     "matched": 2,
+     "exact": 2,
+     "octaveShifts": 0,
+     "p95AbsCents": 0.262,
+     "pairs": [
+      {
+       "ref": 60,
+       "ours": 60,
+       "delta": 0,
+       "overlap": 0.9752
+      },
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.952
+      }
+     ]
+    },
+    "naive": {
+     "lifted": 0,
+     "notes": 2,
+     "canary55": 0,
+     "refNotes": 2,
+     "matched": 2,
+     "exact": 2,
+     "octaveShifts": 0,
+     "p95AbsCents": 0.262,
+     "pairs": [
+      {
+       "ref": 60,
+       "ours": 60,
+       "delta": 0,
+       "overlap": 0.9752
+      },
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.952
+      }
+     ]
+    },
+    "support-note": {
+     "lifted": 0,
+     "notes": 2,
+     "canary55": 0,
+     "refNotes": 2,
+     "matched": 2,
+     "exact": 2,
+     "octaveShifts": 0,
+     "p95AbsCents": 0.262,
+     "pairs": [
+      {
+       "ref": 60,
+       "ours": 60,
+       "delta": 0,
+       "overlap": 0.9752
+      },
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.952
+      }
+     ]
+    },
+    "support-frame": {
+     "lifted": 0,
+     "notes": 2,
+     "canary55": 0,
+     "refNotes": 2,
+     "matched": 2,
+     "exact": 2,
+     "octaveShifts": 0,
+     "p95AbsCents": 0.262,
+     "pairs": [
+      {
+       "ref": 60,
+       "ours": 60,
+       "delta": 0,
+       "overlap": 0.9752
+      },
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.952
+      }
+     ]
+    }
+   }
+  },
+  "B-lock-79-67.wav": {
+   "frames": 76,
+   "baseCanary55": 0,
+   "modes": {
+    "baseline": {
+     "lifted": 0,
+     "notes": 2,
+     "canary55": 0,
+     "refNotes": 2,
+     "matched": 2,
+     "exact": 2,
+     "octaveShifts": 0,
+     "p95AbsCents": 0.261,
+     "pairs": [
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.8591
+      },
+      {
+       "ref": 67,
+       "ours": 67,
+       "delta": 0,
+       "overlap": 0.8591
+      }
+     ]
+    },
+    "naive": {
+     "lifted": 0,
+     "notes": 2,
+     "canary55": 0,
+     "refNotes": 2,
+     "matched": 2,
+     "exact": 2,
+     "octaveShifts": 0,
+     "p95AbsCents": 0.261,
+     "pairs": [
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.8591
+      },
+      {
+       "ref": 67,
+       "ours": 67,
+       "delta": 0,
+       "overlap": 0.8591
+      }
+     ]
+    },
+    "support-note": {
+     "lifted": 0,
+     "notes": 2,
+     "canary55": 0,
+     "refNotes": 2,
+     "matched": 2,
+     "exact": 2,
+     "octaveShifts": 0,
+     "p95AbsCents": 0.261,
+     "pairs": [
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.8591
+      },
+      {
+       "ref": 67,
+       "ours": 67,
+       "delta": 0,
+       "overlap": 0.8591
+      }
+     ]
+    },
+    "support-frame": {
+     "lifted": 0,
+     "notes": 2,
+     "canary55": 0,
+     "refNotes": 2,
+     "matched": 2,
+     "exact": 2,
+     "octaveShifts": 0,
+     "p95AbsCents": 0.261,
+     "pairs": [
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.8591
+      },
+      {
+       "ref": 67,
+       "ours": 67,
+       "delta": 0,
+       "overlap": 0.8591
+      }
+     ]
+    }
+   }
+  },
+  "C-gliss-05stps.wav": {
+   "frames": 171,
+   "baseCanary55": 0,
+   "modes": {
+    "baseline": {
+     "lifted": 0,
+     "notes": 3,
+     "canary55": 0,
+     "refNotes": 3,
+     "matched": 3,
+     "exact": 3,
+     "octaveShifts": 0,
+     "p95AbsCents": 47.168,
+     "pairs": [
+      {
+       "ref": 60,
+       "ours": 60,
+       "delta": 0,
+       "overlap": 0.9752
+      },
+      {
+       "ref": 61,
+       "ours": 61,
+       "delta": 0,
+       "overlap": 1.3333
+      },
+      {
+       "ref": 62,
+       "ours": 62,
+       "delta": 0,
+       "overlap": 0.952
+      }
+     ]
+    },
+    "naive": {
+     "lifted": 0,
+     "notes": 3,
+     "canary55": 0,
+     "refNotes": 3,
+     "matched": 3,
+     "exact": 3,
+     "octaveShifts": 0,
+     "p95AbsCents": 47.168,
+     "pairs": [
+      {
+       "ref": 60,
+       "ours": 60,
+       "delta": 0,
+       "overlap": 0.9752
+      },
+      {
+       "ref": 61,
+       "ours": 61,
+       "delta": 0,
+       "overlap": 1.3333
+      },
+      {
+       "ref": 62,
+       "ours": 62,
+       "delta": 0,
+       "overlap": 0.952
+      }
+     ]
+    },
+    "support-note": {
+     "lifted": 0,
+     "notes": 3,
+     "canary55": 0,
+     "refNotes": 3,
+     "matched": 3,
+     "exact": 3,
+     "octaveShifts": 0,
+     "p95AbsCents": 47.168,
+     "pairs": [
+      {
+       "ref": 60,
+       "ours": 60,
+       "delta": 0,
+       "overlap": 0.9752
+      },
+      {
+       "ref": 61,
+       "ours": 61,
+       "delta": 0,
+       "overlap": 1.3333
+      },
+      {
+       "ref": 62,
+       "ours": 62,
+       "delta": 0,
+       "overlap": 0.952
+      }
+     ]
+    },
+    "support-frame": {
+     "lifted": 0,
+     "notes": 3,
+     "canary55": 0,
+     "refNotes": 3,
+     "matched": 3,
+     "exact": 3,
+     "octaveShifts": 0,
+     "p95AbsCents": 47.168,
+     "pairs": [
+      {
+       "ref": 60,
+       "ours": 60,
+       "delta": 0,
+       "overlap": 0.9752
+      },
+      {
+       "ref": 61,
+       "ours": 61,
+       "delta": 0,
+       "overlap": 1.3333
+      },
+      {
+       "ref": 62,
+       "ours": 62,
+       "delta": 0,
+       "overlap": 0.952
+      }
+     ]
+    }
+   }
+  }
+ },
+ "verdict": {
+  "baseline": {
+   "canaryE": [
+    {
+     "f": "E-subharmonic-soup.wav",
+     "pass": false
+    }
+   ],
+   "cascadeD": true,
+   "Dpairs": [
+    {
+     "ref": 79,
+     "ours": 79,
+     "delta": 0,
+     "overlap": 0.1393
+    },
+    {
+     "ref": 67,
+     "ours": 67,
+     "delta": 0,
+     "overlap": 0.1161
+    },
+    {
+     "ref": 55,
+     "ours": 55,
+     "delta": 0,
+     "overlap": 0.1393
+    },
+    {
+     "ref": 79,
+     "ours": 79,
+     "delta": 0,
+     "overlap": 0.1393
+    }
+   ],
+   "Enotes": 0,
+   "p95AcrossStimuli": 47.168,
+   "octaveShifts": 0
+  },
+  "naive": {
+   "canaryE": [
+    {
+     "f": "E-subharmonic-soup.wav",
+     "pass": true
+    }
+   ],
+   "cascadeD": true,
+   "Dpairs": [
+    {
+     "ref": 79,
+     "ours": 79,
+     "delta": 0,
+     "overlap": 0.1393
+    },
+    {
+     "ref": 67,
+     "ours": 67,
+     "delta": 0,
+     "overlap": 0.1161
+    },
+    {
+     "ref": 55,
+     "ours": 55,
+     "delta": 0,
+     "overlap": 0.1393
+    },
+    {
+     "ref": 79,
+     "ours": 79,
+     "delta": 0,
+     "overlap": 0.1393
+    }
+   ],
+   "Enotes": 1,
+   "p95AcrossStimuli": 47.168,
+   "octaveShifts": 0
+  },
+  "support-note": {
+   "canaryE": [
+    {
+     "f": "E-subharmonic-soup.wav",
+     "pass": true
+    }
+   ],
+   "cascadeD": true,
+   "Dpairs": [
+    {
+     "ref": 79,
+     "ours": 79,
+     "delta": 0,
+     "overlap": 0.1393
+    },
+    {
+     "ref": 67,
+     "ours": 67,
+     "delta": 0,
+     "overlap": 0.1161
+    },
+    {
+     "ref": 55,
+     "ours": 55,
+     "delta": 0,
+     "overlap": 0.1393
+    },
+    {
+     "ref": 79,
+     "ours": 79,
+     "delta": 0,
+     "overlap": 0.1393
+    }
+   ],
+   "Enotes": 1,
+   "p95AcrossStimuli": 47.168,
+   "octaveShifts": 0
+  },
+  "support-frame": {
+   "canaryE": [
+    {
+     "f": "E-subharmonic-soup.wav",
+     "pass": true
+    }
+   ],
+   "cascadeD": true,
+   "Dpairs": [
+    {
+     "ref": 79,
+     "ours": 79,
+     "delta": 0,
+     "overlap": 0.1393
+    },
+    {
+     "ref": 67,
+     "ours": 67,
+     "delta": 0,
+     "overlap": 0.1161
+    },
+    {
+     "ref": 55,
+     "ours": 55,
+     "delta": 0,
+     "overlap": 0.1393
+    },
+    {
+     "ref": 79,
+     "ours": 79,
+     "delta": 0,
+     "overlap": 0.1393
+    }
+   ],
+   "Enotes": 1,
+   "p95AcrossStimuli": 47.168,
+   "octaveShifts": 0
+  }
+ }
+}

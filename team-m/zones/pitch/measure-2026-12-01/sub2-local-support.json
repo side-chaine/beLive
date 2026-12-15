@@ -1,0 +1,889 @@
+{
+ "id": "sub2-local-support-2026-12-01",
+ "generatedAt": "2026-12-01T06:06:18.284Z",
+ "harnessSha": "49b285958608f9ca9aecfd9c4957ae9b5c5e0645613ae37f7e9b95707145080c",
+ "th": 0.02,
+ "window": 8,
+ "files": {
+  "D-pattern-79-67-55-79.wav": {
+   "sr": 44100,
+   "rawFrames": 27,
+   "variants": {
+    "base": {
+     "liftFrames": 0,
+     "notes": [
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.0232,
+       "t1": 0.1625
+      },
+      {
+       "midi": 67,
+       "note": "G4",
+       "t0": 0.1858,
+       "t1": 0.3019
+      },
+      {
+       "midi": 55,
+       "note": "G3",
+       "t0": 0.3251,
+       "t1": 0.4644
+      },
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.4876,
+       "t1": 0.6269
+      }
+     ],
+     "folds": 0,
+     "match": 4,
+     "exact": 4,
+     "shifts": 0,
+     "pairs": [
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.1393
+      },
+      {
+       "ref": 67,
+       "ours": 67,
+       "delta": 0,
+       "overlap": 0.1161
+      },
+      {
+       "ref": 55,
+       "ours": 55,
+       "delta": 0,
+       "overlap": 0.1393
+      },
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.1393
+      }
+     ]
+    },
+    "lift-plain": {
+     "liftFrames": 0,
+     "notes": [
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.0232,
+       "t1": 0.1625
+      },
+      {
+       "midi": 67,
+       "note": "G4",
+       "t0": 0.1858,
+       "t1": 0.3019
+      },
+      {
+       "midi": 55,
+       "note": "G3",
+       "t0": 0.3251,
+       "t1": 0.4644
+      },
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.4876,
+       "t1": 0.6269
+      }
+     ],
+     "folds": 0,
+     "match": 4,
+     "exact": 4,
+     "shifts": 0,
+     "pairs": [
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.1393
+      },
+      {
+       "ref": 67,
+       "ours": 67,
+       "delta": 0,
+       "overlap": 0.1161
+      },
+      {
+       "ref": 55,
+       "ours": 55,
+       "delta": 0,
+       "overlap": 0.1393
+      },
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.1393
+      }
+     ]
+    },
+    "lift-time": {
+     "liftFrames": 0,
+     "notes": [
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.0232,
+       "t1": 0.1625
+      },
+      {
+       "midi": 67,
+       "note": "G4",
+       "t0": 0.1858,
+       "t1": 0.3019
+      },
+      {
+       "midi": 55,
+       "note": "G3",
+       "t0": 0.3251,
+       "t1": 0.4644
+      },
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.4876,
+       "t1": 0.6269
+      }
+     ],
+     "folds": 0,
+     "match": 4,
+     "exact": 4,
+     "shifts": 0,
+     "pairs": [
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.1393
+      },
+      {
+       "ref": 67,
+       "ours": 67,
+       "delta": 0,
+       "overlap": 0.1161
+      },
+      {
+       "ref": 55,
+       "ours": 55,
+       "delta": 0,
+       "overlap": 0.1393
+      },
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.1393
+      }
+     ]
+    },
+    "lift-oct-note": {
+     "liftFrames": 0,
+     "notes": [
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.0232,
+       "t1": 0.1625
+      },
+      {
+       "midi": 67,
+       "note": "G4",
+       "t0": 0.1858,
+       "t1": 0.3019
+      },
+      {
+       "midi": 55,
+       "note": "G3",
+       "t0": 0.3251,
+       "t1": 0.4644
+      },
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.4876,
+       "t1": 0.6269
+      }
+     ],
+     "folds": 0,
+     "match": 4,
+     "exact": 4,
+     "shifts": 0,
+     "pairs": [
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.1393
+      },
+      {
+       "ref": 67,
+       "ours": 67,
+       "delta": 0,
+       "overlap": 0.1161
+      },
+      {
+       "ref": 55,
+       "ours": 55,
+       "delta": 0,
+       "overlap": 0.1393
+      },
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.1393
+      }
+     ]
+    }
+   }
+  },
+  "F-bth-8-2-6-8.wav": {
+   "sr": 44100,
+   "rawFrames": 23,
+   "variants": {
+    "base": {
+     "liftFrames": 0,
+     "notes": [
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.0232,
+       "t1": 0.1625
+      },
+      {
+       "midi": 55,
+       "note": "G3",
+       "t0": 0.2322,
+       "t1": 0.3715
+      },
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.3947,
+       "t1": 0.5341
+      }
+     ],
+     "folds": 0,
+     "match": 3,
+     "exact": 3,
+     "shifts": 0,
+     "pairs": [
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.1393
+      },
+      {
+       "ref": 55,
+       "ours": 55,
+       "delta": 0,
+       "overlap": 0.1393
+      },
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.1394
+      }
+     ]
+    },
+    "lift-plain": {
+     "liftFrames": 1,
+     "notes": [
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.0232,
+       "t1": 0.1625
+      },
+      {
+       "midi": 55,
+       "note": "G3",
+       "t0": 0.2322,
+       "t1": 0.3715
+      },
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.3947,
+       "t1": 0.5341
+      }
+     ],
+     "folds": 0,
+     "match": 3,
+     "exact": 3,
+     "shifts": 0,
+     "pairs": [
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.1393
+      },
+      {
+       "ref": 55,
+       "ours": 55,
+       "delta": 0,
+       "overlap": 0.1393
+      },
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.1394
+      }
+     ]
+    },
+    "lift-time": {
+     "liftFrames": 1,
+     "notes": [
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.0232,
+       "t1": 0.1625
+      },
+      {
+       "midi": 55,
+       "note": "G3",
+       "t0": 0.2322,
+       "t1": 0.3715
+      },
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.3947,
+       "t1": 0.5341
+      }
+     ],
+     "folds": 0,
+     "match": 3,
+     "exact": 3,
+     "shifts": 0,
+     "pairs": [
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.1393
+      },
+      {
+       "ref": 55,
+       "ours": 55,
+       "delta": 0,
+       "overlap": 0.1393
+      },
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.1394
+      }
+     ]
+    },
+    "lift-oct-note": {
+     "liftFrames": 0,
+     "notes": [
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.0232,
+       "t1": 0.1625
+      },
+      {
+       "midi": 55,
+       "note": "G3",
+       "t0": 0.2322,
+       "t1": 0.3715
+      },
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.3947,
+       "t1": 0.5341
+      }
+     ],
+     "folds": 0,
+     "match": 3,
+     "exact": 3,
+     "shifts": 0,
+     "pairs": [
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.1393
+      },
+      {
+       "ref": 55,
+       "ours": 55,
+       "delta": 0,
+       "overlap": 0.1393
+      },
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.1394
+      }
+     ]
+    }
+   }
+  },
+  "E-subharmonic-soup.wav": {
+   "sr": 44100,
+   "rawFrames": 50,
+   "variants": {
+    "base": {
+     "liftFrames": 0,
+     "notes": [
+      {
+       "midi": 43,
+       "note": "G2",
+       "t0": 0.0697,
+       "t1": 0.1625
+      },
+      {
+       "midi": 43,
+       "note": "G2",
+       "t0": 0.2554,
+       "t1": 0.418
+      },
+      {
+       "midi": 43,
+       "note": "G2",
+       "t0": 0.5108,
+       "t1": 0.6269
+      },
+      {
+       "midi": 43,
+       "note": "G2",
+       "t0": 0.7198,
+       "t1": 0.8824
+      },
+      {
+       "midi": 43,
+       "note": "G2",
+       "t0": 0.9752,
+       "t1": 1.0913
+      }
+     ],
+     "folds": 0,
+     "match": 0,
+     "exact": 0,
+     "shifts": 0,
+     "pairs": []
+    },
+    "lift-plain": {
+     "liftFrames": 29,
+     "notes": [
+      {
+       "midi": 55,
+       "note": "G3",
+       "t0": 0.0232,
+       "t1": 1.161
+      }
+     ],
+     "folds": 0,
+     "match": 1,
+     "exact": 1,
+     "shifts": 0,
+     "pairs": [
+      {
+       "ref": 55,
+       "ours": 55,
+       "delta": 0,
+       "overlap": 1.1378
+      }
+     ]
+    },
+    "lift-time": {
+     "liftFrames": 29,
+     "notes": [
+      {
+       "midi": 55,
+       "note": "G3",
+       "t0": 0.0232,
+       "t1": 1.161
+      }
+     ],
+     "folds": 0,
+     "match": 1,
+     "exact": 1,
+     "shifts": 0,
+     "pairs": [
+      {
+       "ref": 55,
+       "ours": 55,
+       "delta": 0,
+       "overlap": 1.1378
+      }
+     ]
+    },
+    "lift-oct-note": {
+     "liftFrames": 29,
+     "notes": [
+      {
+       "midi": 55,
+       "note": "G3",
+       "t0": 0.0232,
+       "t1": 1.161
+      }
+     ],
+     "folds": 0,
+     "match": 1,
+     "exact": 1,
+     "shifts": 0,
+     "pairs": [
+      {
+       "ref": 55,
+       "ours": 55,
+       "delta": 0,
+       "overlap": 1.1378
+      }
+     ]
+    }
+   }
+  },
+  "A-near-octave-1900c.wav": {
+   "sr": 44100,
+   "rawFrames": 85,
+   "variants": {
+    "base": {
+     "liftFrames": 0,
+     "notes": [
+      {
+       "midi": 60,
+       "note": "C4",
+       "t0": 0.0232,
+       "t1": 0.9985
+      },
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 1.0217,
+       "t1": 1.9737
+      }
+     ],
+     "folds": 0,
+     "match": 2,
+     "exact": 2,
+     "shifts": 0,
+     "pairs": [
+      {
+       "ref": 60,
+       "ours": 60,
+       "delta": 0,
+       "overlap": 0.9753
+      },
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.952
+      }
+     ]
+    },
+    "lift-plain": {
+     "liftFrames": 0,
+     "notes": [
+      {
+       "midi": 60,
+       "note": "C4",
+       "t0": 0.0232,
+       "t1": 0.9985
+      },
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 1.0217,
+       "t1": 1.9737
+      }
+     ],
+     "folds": 0,
+     "match": 2,
+     "exact": 2,
+     "shifts": 0,
+     "pairs": [
+      {
+       "ref": 60,
+       "ours": 60,
+       "delta": 0,
+       "overlap": 0.9753
+      },
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.952
+      }
+     ]
+    },
+    "lift-time": {
+     "liftFrames": 0,
+     "notes": [
+      {
+       "midi": 60,
+       "note": "C4",
+       "t0": 0.0232,
+       "t1": 0.9985
+      },
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 1.0217,
+       "t1": 1.9737
+      }
+     ],
+     "folds": 0,
+     "match": 2,
+     "exact": 2,
+     "shifts": 0,
+     "pairs": [
+      {
+       "ref": 60,
+       "ours": 60,
+       "delta": 0,
+       "overlap": 0.9753
+      },
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.952
+      }
+     ]
+    },
+    "lift-oct-note": {
+     "liftFrames": 0,
+     "notes": [
+      {
+       "midi": 60,
+       "note": "C4",
+       "t0": 0.0232,
+       "t1": 0.9985
+      },
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 1.0217,
+       "t1": 1.9737
+      }
+     ],
+     "folds": 0,
+     "match": 2,
+     "exact": 2,
+     "shifts": 0,
+     "pairs": [
+      {
+       "ref": 60,
+       "ours": 60,
+       "delta": 0,
+       "overlap": 0.9753
+      },
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.952
+      }
+     ]
+    }
+   }
+  },
+  "B-lock-79-67.wav": {
+   "sr": 44100,
+   "rawFrames": 76,
+   "variants": {
+    "base": {
+     "liftFrames": 0,
+     "notes": [
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.0232,
+       "t1": 0.8824
+      },
+      {
+       "midi": 67,
+       "note": "G4",
+       "t0": 0.9056,
+       "t1": 1.7647
+      }
+     ],
+     "folds": 0,
+     "match": 2,
+     "exact": 2,
+     "shifts": 0,
+     "pairs": [
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.8592
+      },
+      {
+       "ref": 67,
+       "ours": 67,
+       "delta": 0,
+       "overlap": 0.8591
+      }
+     ]
+    },
+    "lift-plain": {
+     "liftFrames": 0,
+     "notes": [
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.0232,
+       "t1": 0.8824
+      },
+      {
+       "midi": 67,
+       "note": "G4",
+       "t0": 0.9056,
+       "t1": 1.7647
+      }
+     ],
+     "folds": 0,
+     "match": 2,
+     "exact": 2,
+     "shifts": 0,
+     "pairs": [
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.8592
+      },
+      {
+       "ref": 67,
+       "ours": 67,
+       "delta": 0,
+       "overlap": 0.8591
+      }
+     ]
+    },
+    "lift-time": {
+     "liftFrames": 0,
+     "notes": [
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.0232,
+       "t1": 0.8824
+      },
+      {
+       "midi": 67,
+       "note": "G4",
+       "t0": 0.9056,
+       "t1": 1.7647
+      }
+     ],
+     "folds": 0,
+     "match": 2,
+     "exact": 2,
+     "shifts": 0,
+     "pairs": [
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.8592
+      },
+      {
+       "ref": 67,
+       "ours": 67,
+       "delta": 0,
+       "overlap": 0.8591
+      }
+     ]
+    },
+    "lift-oct-note": {
+     "liftFrames": 0,
+     "notes": [
+      {
+       "midi": 79,
+       "note": "G5",
+       "t0": 0.0232,
+       "t1": 0.8824
+      },
+      {
+       "midi": 67,
+       "note": "G4",
+       "t0": 0.9056,
+       "t1": 1.7647
+      }
+     ],
+     "folds": 0,
+     "match": 2,
+     "exact": 2,
+     "shifts": 0,
+     "pairs": [
+      {
+       "ref": 79,
+       "ours": 79,
+       "delta": 0,
+       "overlap": 0.8592
+      },
+      {
+       "ref": 67,
+       "ours": 67,
+       "delta": 0,
+       "overlap": 0.8591
+      }
+     ]
+    }
+   }
+  }
+ },
+ "verdict": {
+  "canaryE": {
+   "base": 0,
+   "lift-plain": 1,
+   "lift-time": 1,
+   "lift-oct-note": 1
+  },
+  "cascadeD": {
+   "base": {
+    "notes": [
+     79,
+     67,
+     55,
+     79
+    ],
+    "exact": 4
+   },
+   "lift-time": {
+    "notes": [
+     79,
+     67,
+     55,
+     79
+    ],
+    "exact": 4
+   },
+   "lift-oct-note": {
+    "notes": [
+     79,
+     67,
+     55,
+     79
+    ],
+    "exact": 4
+   }
+  }
+ }
+}

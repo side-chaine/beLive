@@ -1,0 +1,261 @@
+/**
+ * N10: сборка дампа belive.blocks-dump/1 для «I Disappear».
+ * Временный инструмент: собирает дамп, печатает диагностику гипотез (а)/(б)/(в),
+ * пишет JSON. Удаляется после прогона.
+ */
+import { readFileSync, writeFileSync } from 'node:fs';
+import { describe, it } from 'vitest';
+import { blockFirstLineSync, parseLrcString } from '../auto-lyrics.service';
+
+const GENIUS = readFileSync('/tmp/idisappear-genius.txt', 'utf8').replace(/\r\n/g, '\n').trim();
+const LRC = readFileSync('/tmp/idisappear.lrc', 'utf8').replace(/\r\n/g, '\n').trim();
+
+const KIND: Record<string, string> = {
+  'Instrumental Intro': 'instrumental',
+  Verse: 'verse', Chorus: 'chorus', Interlude: 'interlude',
+  Bridge: 'bridge', 'Instrumental Break': 'instrumental',
+};
+
+function parseGenius(raw: string) {
+  const out: Array<{ i: number; label: string; kind: string; lines: string[] }> = [];
+  let cur: { i: number; label: string; kind: string; lines: string[] } | null = null;
+  for (const line of raw.split('\n')) {
+    const m = line.match(/^\s*\[([^\]]+)\]\s*$/);
+    if (m) {
+      const label = m[1];
+      const kind = KIND[label.split(/\s+\d+$/)[0]] ?? label.toLowerCase();
+      cur = { i: out.length, label, kind, lines: [] };
+      out.push(cur);
+      continue;
+    }
+    if (cur && line.trim()) {cur.lines.push(line.trim());}
+  }
+  return out;
+}
+
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+const toks = (s: string) => new Set(norm(s).split(' ').filter(Boolean));
+
+function jaccard(a: string, b: string): number {
+  const A = toks(a); const B = toks(b);
+  if (!A.size || !B.size) {return 0;}
+  let inter = 0;
+  for (const t of A) {if (B.has(t)) {inter++;}}
+  return inter / (A.size + B.size - inter);
+}
+
+describe('N10 dump builder', () => {
+  it('собирает дамп и печатает диагностику', () => {
+    const parsed = parseGenius(GENIUS);
+    // parseTaggedLyrics выбрасывает ведущий пустой блок — повторяем это, чтобы
+    // expectedBlocks шли 1:1 с тем, что отдаёт алгоритм.
+    const blocks = parsed.filter((b, i) => !(i === 0 && b.lines.length === 0));
+    const lrc = parseLrcString(LRC);
+    const lines = lrc.lines;
+    console.log(`genius blocks: ${blocks.length}, text lines: ${blocks.reduce((n, b) => n + b.lines.length, 0)}`);
+    console.log(`lrc: raw ${LRC.split('\n').length}, display ${lines.length}`);
+    console.log('genius blocks:', blocks.map((b) => `${b.label}(${b.lines.length})`).join(' · '));
+
+    // ── эталон: монотонное выравнивание Genius → display (Needleman-Wunsch) ──
+    // Независимо от blockFirstLineSync: строки идут по порядку, разрешены
+    // пропуски с обеих сторон и склейка 1→2 (LRC режет строку Genius).
+    const flat: Array<{ gi: number; g: string }> = [];
+    blocks.forEach((b, bi) => b.lines.forEach((g) => flat.push({ gi: bi, g })));
+
+    const tokMatch = (a: string, b: string) => a === b || (a.length >= 5 && b.length >= 5 && (a.startsWith(b) || b.startsWith(a)));
+    const sim = (g: string, cand: string): number => {
+      const A = [...toks(g)]; const B = [...toks(cand)];
+      if (!A.length || !B.length) {return 0;}
+      let inter = 0;
+      for (const a of A) {if (B.some((b) => tokMatch(a, b))) {inter++;}}
+      return inter / (A.length + B.length - inter);
+    };
+
+    const nG = flat.length; const nL = lines.length;
+    const GAP = 0.5;
+    const cost = Array.from({ length: nG + 1 }, () => new Array<number>(nL + 1).fill(Infinity));
+    const back = Array.from({ length: nG + 1 }, () => new Array<string>(nL + 1).fill(''));
+    cost[0][0] = 0;
+    for (let i = 0; i <= nG; i++) {
+      for (let j = 0; j <= nL; j++) {
+        const c = cost[i][j];
+        if (c === Infinity) {continue;}
+        if (i < nG && j < nL) {
+          const s1 = 1 - sim(flat[i].g, lines[j].text);
+          if (c + s1 < cost[i + 1][j + 1]) {cost[i + 1][j + 1] = c + s1; back[i + 1][j + 1] = '1';}
+        }
+        if (i < nG && j + 1 < nL) {
+          const s2 = 1 - sim(flat[i].g, `${lines[j].text}, ${lines[j + 1].text}`);
+          if (c + s2 + 0.05 < cost[i + 1][j + 2]) {cost[i + 1][j + 2] = c + s2 + 0.05; back[i + 1][j + 2] = '2';}
+        }
+        if (i < nG && c + GAP < cost[i + 1][j]) {cost[i + 1][j] = c + GAP; back[i + 1][j] = 'g';}
+        if (j < nL && c + GAP < cost[i][j + 1]) {cost[i][j + 1] = c + GAP; back[i][j + 1] = 'l';}
+      }
+    }
+
+    const assign: Array<{ block: number; g: string; from: number; to: number }> = [];
+    let i = nG; let j = nL;
+    while (i > 0 || j > 0) {
+      const b = back[i][j];
+      if (b === '1') {assign.push({ block: flat[i - 1].gi, g: flat[i - 1].g, from: j - 1, to: j - 1 }); i--; j--;}
+      else if (b === '2') {assign.push({ block: flat[i - 1].gi, g: flat[i - 1].g, from: j - 2, to: j - 1 }); i--; j -= 2;}
+      else if (b === 'g') {assign.push({ block: flat[i - 1].gi, g: flat[i - 1].g, from: -1, to: -1 }); i--;}
+      else {j--;}
+    }
+    assign.reverse();
+    for (const a of assign.filter((x) => x.from < 0)) {
+      console.log(`  ⚠ нет LRC-строки для [${blocks[a.block].label}] «${a.g}»`);
+    }
+
+    const expected = blocks.map((b, bi) => {
+      const own = assign.filter((a) => a.block === bi && a.from >= 0);
+      return {
+        i: bi,
+        label: b.label,
+        startIdx: own.length ? own[0].from : null,
+        endIdx: own.length ? own[own.length - 1].to : null,
+      };
+    });
+
+    // ── что даёт алгоритм сейчас ──
+    const res = blockFirstLineSync(GENIUS, lrc);
+    const current = res.blocks.map((b, i) => ({
+      i,
+      label: res.blocks[i].name,
+      startIdx: b.lineIndices[0] ?? null,
+      endIdx: b.lineIndices[b.lineIndices.length - 1] ?? null,
+      lines: b.lineIndices.length,
+    }));
+
+    console.log('\nСЕЙЧАС (как выдаёт blockFirstLineSync):');
+    current.forEach((c, i) => {
+      const first = c.startIdx != null ? lines[c.startIdx].text : '—';
+      const last = c.endIdx != null ? lines[c.endIdx].text : '—';
+      console.log(`  ${String(c.label).padEnd(15)} ${String(c.startIdx).padStart(3)}..${String(c.endIdx).padEnd(3)} (${String(c.lines).padStart(2)}) ${JSON.stringify(first)} … ${JSON.stringify(last)}`);
+      console.log(`     idx: ${JSON.stringify(res.blocks[i].lineIndices)}`);
+    });
+
+    console.log('\nблок            | genius | эталон     | сейчас     | delta s/e');
+    // Сопоставление по виду блока и порядку: parseTaggedLyrics переименовывает
+    // Chorus → Chorus 1/2/3 и сливает пустые инструментальные блоки.
+    const kindOf = (label: string): string => {
+      const l = label.toLowerCase();
+      if (l.includes('verse')) {return 'verse';}
+      if (l.includes('chorus')) {return 'chorus';}
+      if (l.includes('interlude')) {return 'interlude';}
+      if (l.includes('bridge')) {return 'bridge';}
+      if (l.includes('instrumental') || l.includes('solo')) {return 'instrumental';}
+      return l;
+    };
+    const curByKind = new Map<string, typeof current>();
+    current.forEach((c) => {
+      const k = kindOf(c.label);
+      curByKind.set(k, [...(curByKind.get(k) ?? []), c]);
+    });
+    const taken = new Map<string, number>();
+    expected.forEach((e, i) => {
+      const k = kindOf(e.label);
+      const idx = taken.get(k) ?? 0;
+      const c = curByKind.get(k)?.[idx];
+      if (c) {taken.set(k, idx + 1);}
+      const got = c && c.startIdx != null ? `${c.startIdx}..${c.endIdx}` : '—';
+      const exp = e.startIdx != null ? `${e.startIdx}..${e.endIdx}` : '—';
+      const ds = c && e.startIdx != null && c.startIdx != null ? c.startIdx - e.startIdx : null;
+      const de = c && e.endIdx != null && c.endIdx != null ? c.endIdx - e.endIdx : null;
+      const delta = ds == null ? ' ' : ds === 0 && de === 0 ? '=' : `${ds >= 0 ? '+' : ''}${ds}/${de >= 0 ? '+' : ''}${de}`;
+      console.log(`${e.label.padEnd(15)} | ${String(blocks[i].lines.length).padStart(6)} | ${exp.padEnd(10)} | ${got.padEnd(10)} | ${delta}`);
+    });
+
+
+    // ── гипотеза (а): однострочный Interlude как граница ──
+    const interlude = blocks.findIndex((b) => b.kind === 'interlude');
+    console.log('\n(а) Interlude: genius lines', blocks[interlude]?.lines, '| эталон', expected[interlude],
+      '| сейчас', current[interlude]);
+    // ── гипотеза (б): LRC режет строку Genius на две ──
+    const split = assign.filter((a) => a.to - a.from === 1);
+    console.log(`(б) склеек 1→2: ${split.length}`);
+    split.forEach((a) => console.log(`    «${a.g}» → ${a.from}..${a.to}: ${JSON.stringify(lines[a.from].text)} + ${JSON.stringify(lines[a.to].text)}`));
+
+    // ── (в): наложение ──
+    const v3 = blocks.findIndex((b) => b.label === 'Verse 3');
+    const v3exp = expected[v3]; const v3got = current[v3];
+    console.log('(в) Verse 3: эталон', v3exp, '| сейчас', v3got);
+
+    const dump = {
+      schema: 'belive.blocks-dump/1',
+      track: { artist: 'Metallica', title: 'I Disappear', durationSec: 266 },
+      provenance: {
+        lrclibId: 546740,
+        commit: null,
+        capturedAt: new Date().toISOString(),
+        source: 'genius.com (web) + lrclib.net/api/search',
+        note: 'Текст снят со страницы Genius 2026-11-13; блоки в деке владельца совпадают по первой строке Verse 1',
+        textSource: 'genius-web',
+        capturedBy: 'stand',
+        lrcSource: 'lrclib-api',
+      },
+      geniusRaw: GENIUS,
+      lrcRaw: LRC,
+      geniusBlocks: blocks,
+      lrcLines: lines.map((l, i) => ({ i, t: l.time, text: l.text })),
+      markers: lines.map((l, i) => ({ lineIndex: i, t: l.time, text: l.text })),
+      expectedBlocks: expected,
+      currentOutput: current,
+      goldStatus: 'derived',
+      features: ['repeated_chorus_x3', 'instrumental_inside', 'long_merge', 'verbatim_seam_duplicate', 'one_line_interlude', 'empty_lrc_for_interlude'],
+    };
+    writeFileSync('team-m/research/blocks-dump/metallica-i-disappear.json', JSON.stringify(dump, null, 2));
+    console.log('\nwrote team-m/research/blocks-dump/metallica-i-disappear.json');
+  });
+});
+
+// ── вторая часть: идея владельца «сначала каркас, добавочные — остаток» ──
+describe('N10 framework-first', () => {
+  const EXTRA = new Set(['interlude', 'instrumental', 'solo', 'outro']);
+  const rebuild = (raw: string, drop: (label: string) => boolean): string => {
+    const out: string[] = [];
+    let keep = true;
+    for (const line of raw.split('\n')) {
+      const m = line.match(/^\s*\[([^\]]+)\]\s*$/);
+      if (m) {keep = !drop(m[1]); if (keep) {out.push(line);} continue;}
+      if (keep) {out.push(line);}
+    }
+    return out.join('\n');
+  };
+
+  it('каркас без добавочных блоков на четырёх дампах', () => {
+    for (const f of ['metallica-i-disappear', 'metallica-the-unforgiven-ii', 'mj-real', 'runaway']) {
+      const d = JSON.parse(readFileSync(`team-m/research/blocks-dump/${f}.json`, 'utf8'));
+      const lrc = parseLrcString(d.lrcRaw);
+      const full = blockFirstLineSync(d.geniusRaw, lrc);
+      const kindOf = (s: string) => {
+        const l = s.toLowerCase();
+        if (l.includes('verse')) {return 'verse';}
+        if (l.includes('chorus')) {return 'chorus';}
+        if (l.includes('interlude')) {return 'interlude';}
+        if (l.includes('bridge')) {return 'bridge';}
+        if (l.includes('solo')) {return 'solo';}
+        if (l.includes('instrumental')) {return 'instrumental';}
+        if (l.includes('outro')) {return 'outro';}
+        return l;
+      };
+      const kept = rebuild(d.geniusRaw, (label) => EXTRA.has(kindOf(label)));
+      const cut = blockFirstLineSync(kept, lrc);
+
+      console.log(`\n── ${d.track.title} (${f}) ──`);
+      console.log('  полный:      ' + full.blocks.map((b) => `${b.name}:${b.lineIndices.length}`).join(' · '));
+      console.log('  без добавочных: ' + cut.blocks.map((b) => `${b.name}:${b.lineIndices.length}`).join(' · '));
+
+      // какие блоки каркаса изменились
+      cut.blocks.forEach((b) => {
+        const before = full.blocks.find((x) => x.name === b.name);
+        const same = before && JSON.stringify(before.lineIndices) === JSON.stringify(b.lineIndices);
+        const first = b.lineIndices.length ? lrc.lines[b.lineIndices[0]].text : '—';
+        console.log(`   ${b.name.padEnd(12)} ${String(b.lineIndices[0]).padStart(3)}..${String(b.lineIndices[b.lineIndices.length - 1]).padEnd(3)} ${same ? '=' : '≠'} ${JSON.stringify(first)}`);
+      });
+      const covered = new Set(cut.blocks.flatMap((b) => b.lineIndices)).size;
+      const coveredFull = new Set(full.blocks.flatMap((b) => b.lineIndices)).size;
+      console.log(`   покрытие: полный ${coveredFull}/${lrc.lines.length}, каркас ${covered}/${lrc.lines.length}`);
+    }
+  });
+});

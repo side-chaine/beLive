@@ -1,0 +1,81 @@
+{
+  "file": "GWEN4-F2C-LRCLIB-PROBE.json",
+  "revision": "r1",
+  "kind": "provider-probe",
+  "phase": "Ф2c",
+  "version": "2026-12-04",
+  "assembledBy": "Гвен4",
+  "writtenBy": "приёмщик",
+  "contract": { "name": "GWEN4-F3-FIXTURE-CONTRACT.json", "revision": "r10" },
+  "purpose": "закрыть C-G8 механически: провайдер lrclib-word-timed с confidence 1 не должен давать word-режим при пустых words",
+  "derivative": true,
+  "provenance": "метка сконструирована, реального LRCLIB нет",
+  "provenanceDetail": {
+    "numbers": "тайминги взяты из того же санитизированного MMS-деривата, что и mixed-фикстур",
+    "providerLabel": "provider, providerVersion, source и mode подставлены как у LRCLIB; реального ответа lrclib.net не было",
+    "emptyWords": "боевой парсер LRCLIB отбрасывает строки без слов, поэтому таких строк в реальном артефакте не бывает — это и делает пробу сконструированной, а не замером",
+    "notCorpusFact": "проба не выдаётся за факт корпуса и не заменяет реальный артефакт",
+    "u29": "остаётся открытым"
+  },
+  "source": "lrclib",
+  "sourceSha256": "25f9b460a3ae897b808d84da77b6c0f738f38ea9e87771341c86d4a155d4424a",
+  "sourceSha256Note": "SHA исходного MMS-артефакта, из которого взяты числа; это не SHA lrclib-ответа, которого не было",
+  "fixtureSha256": null,
+  "fixtureSha256Justification": "self-хеш в теле только null; значение проставляет приёмщик после записи",
+  "provider": "lrclib-word-timed",
+  "providerVersion": "lrclib-id:CONSTRUCTED",
+  "mode": "word-timed",
+  "trackId": "stand-mixed-01",
+  "audioSource": "vocal-stem",
+  "lyricsHash": "fnv1a:SANITIZED",
+  "confidenceMeaning": "1 — trust flag провайдеру, не оценка качества; shouldEnableWordHighlight(1) всегда проходит",
+  "markers": [],
+  "units": null,
+  "lines": [
+    {
+      "trackId": "stand-mixed-01",
+      "rawLineIndex": 0,
+      "contentLineIndex": 0,
+      "text": "L0",
+      "start": 20.107,
+      "end": 24.819,
+      "confidence": 1.0,
+      "derivative": true,
+      "provenance": "метка сконструирована, реального LRCLIB нет; words очищены намеренно",
+      "expectedSync": "line",
+      "expectedBand": "high",
+      "expectedHasUsable": true,
+      "words": []
+    },
+    {
+      "trackId": "stand-mixed-01",
+      "rawLineIndex": 1,
+      "contentLineIndex": 1,
+      "text": "L1",
+      "start": null,
+      "end": null,
+      "confidence": 1.0,
+      "derivative": true,
+      "provenance": "метка сконструирована, реального LRCLIB нет; нулевой тайминг строки",
+      "expectedSync": "none",
+      "expectedBand": "high",
+      "expectedHasUsable": true,
+      "words": []
+    }
+  ],
+  "expectedGateInputs": {
+    "gate": "C-G8",
+    "providerRead": "fx.provider === 'lrclib-word-timed'",
+    "emptyWordLines": [0, 1],
+    "expectedSyncPerLine": ["line", "none"],
+    "expectedResult": "pass",
+    "reasoning": "syncOf читает words.length, confidence и тайминг строки; провайдера не читает. При пустых words ни одна строка не может стать word, даже при confidence 1",
+    "vacuityGuard": "если провайдер не lrclib-word-timed или пустых строк нет — not-verifiable, не pass"
+  },
+  "notVerified": [
+    "SHA тела не посчитан: песочница недоступна в этом проходе",
+    "прогон в браузере не выполнялся",
+    "реального запроса к lrclib.net не было",
+    "U29 открыт: реальный LRCLIB-артефакт как фикстура не получен"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "updated": "2026-12-11",
+  "bricks": [
+    { "id": "th6-metrics", "title": "Θ6 метрики", "desc": "fragPct+splitStep, vibNotes только на синтетике, invented 4 колонки, absent-delta без 0.10", "owner": "007", "status": "done", "due": null, "trigger": "Θ6-свип" },
+    { "id": "th6-reseg-sweep", "title": "Θ6 свип V0–V8", "desc": "V0-гейт воспроизведения → 2×2 мост×гистерезис + V5–V8, FTI отдельно, пороги в мс", "owner": "007", "status": "active", "due": null, "trigger": "th6-metrics done" },
+    { "id": "contour-bridge-pack", "title": "MICRO-PACK: гистерезис+мост в buildContour", "desc": "только после прошедшей клетки; перевывод пяти кейсов и SHA buildContour.test.ts:68-153; браузерный R2", "owner": "007", "status": "planned", "due": null, "trigger": "th6-reseg-sweep pass" },
+    { "id": "browser-ab-70-2-6", "title": "Browser X/Y 70/2/6 (blind)", "desc": "?variant=X/Y switch + blind-map.json + F1_ALGORITHM_VERSION bump; протокол 702_1 11.12; ?perf и __pvizDraw уже есть, variant нет", "owner": "007", "status": "waiting-owner", "due": null, "trigger": "GO-I" }
+  ]
+}

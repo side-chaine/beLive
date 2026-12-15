@@ -1,0 +1,232 @@
+{
+ "id": "r-live-all-2026-12-01",
+ "threshold": 0.02,
+ "harnessSha": "d3a60c2a9ae25f8a5da084ecb0193232f2beb773447a199f3b32dede1a2d1ec0",
+ "tracks": {
+  "breaking-the-habit": {
+   "offset": -0.0436,
+   "frames": 7105,
+   "liftedFrames": 3289,
+   "baseline": {
+    "notes": 494,
+    "folds": 154,
+    "ab": {
+     "matched": 219,
+     "octaveResidual": 62,
+     "oursOnly": 213
+    }
+   },
+   "lifted": {
+    "notes": 443,
+    "folds": 51,
+    "ab": {
+     "matched": 281,
+     "octaveResidual": 12,
+     "oursOnly": 150
+    }
+   },
+   "fixed": 102,
+   "broken": 40
+  },
+  "crawling": {
+   "offset": -0.0603,
+   "frames": 7369,
+   "liftedFrames": 3394,
+   "baseline": {
+    "notes": 516,
+    "folds": 110,
+    "ab": {
+     "matched": 175,
+     "octaveResidual": 73,
+     "oursOnly": 268
+    }
+   },
+   "lifted": {
+    "notes": 434,
+    "folds": 81,
+    "ab": {
+     "matched": 217,
+     "octaveResidual": 18,
+     "oursOnly": 199
+    }
+   },
+   "fixed": 97,
+   "broken": 55
+  },
+  "from-the-inside": {
+   "offset": -0.0342,
+   "frames": 6375,
+   "liftedFrames": 2595,
+   "baseline": {
+    "notes": 450,
+    "folds": 77,
+    "ab": {
+     "matched": 176,
+     "octaveResidual": 48,
+     "oursOnly": 226
+    }
+   },
+   "lifted": {
+    "notes": 386,
+    "folds": 78,
+    "ab": {
+     "matched": 195,
+     "octaveResidual": 18,
+     "oursOnly": 173
+    }
+   },
+   "fixed": 53,
+   "broken": 34
+  },
+  "in-the-end": {
+   "offset": -0.0561,
+   "frames": 7395,
+   "liftedFrames": 3121,
+   "baseline": {
+    "notes": 501,
+    "folds": 95,
+    "ab": {
+     "matched": 202,
+     "octaveResidual": 55,
+     "oursOnly": 244
+    }
+   },
+   "lifted": {
+    "notes": 450,
+    "folds": 53,
+    "ab": {
+     "matched": 219,
+     "octaveResidual": 19,
+     "oursOnly": 212
+    }
+   },
+   "fixed": 78,
+   "broken": 61
+  },
+  "one-step-closer": {
+   "offset": -0.0292,
+   "frames": 4814,
+   "liftedFrames": 2134,
+   "baseline": {
+    "notes": 358,
+    "folds": 33,
+    "ab": {
+     "matched": 98,
+     "octaveResidual": 34,
+     "oursOnly": 226
+    }
+   },
+   "lifted": {
+    "notes": 325,
+    "folds": 23,
+    "ab": {
+     "matched": 129,
+     "octaveResidual": 9,
+     "oursOnly": 187
+    }
+   },
+   "fixed": 58,
+   "broken": 27
+  },
+  "papercut": {
+   "offset": -0.0268,
+   "frames": 6507,
+   "liftedFrames": 2383,
+   "baseline": {
+    "notes": 411,
+    "folds": 33,
+    "ab": {
+     "matched": 142,
+     "octaveResidual": 23,
+     "oursOnly": 246
+    }
+   },
+   "lifted": {
+    "notes": 396,
+    "folds": 26,
+    "ab": {
+     "matched": 117,
+     "octaveResidual": 22,
+     "oursOnly": 257
+    }
+   },
+   "fixed": 30,
+   "broken": 55
+  },
+  "points-of-authority": {
+   "offset": -0.0172,
+   "frames": 7440,
+   "liftedFrames": 3393,
+   "baseline": {
+    "notes": 500,
+    "folds": 53,
+    "ab": {
+     "matched": 155,
+     "octaveResidual": 48,
+     "oursOnly": 297
+    }
+   },
+   "lifted": {
+    "notes": 486,
+    "folds": 64,
+    "ab": {
+     "matched": 177,
+     "octaveResidual": 23,
+     "oursOnly": 286
+    }
+   },
+   "fixed": 78,
+   "broken": 56
+  },
+  "unforgiven-ii": {
+   "offset": -0.0382,
+   "frames": 11384,
+   "liftedFrames": 3793,
+   "baseline": {
+    "notes": 736,
+    "folds": 115,
+    "ab": {
+     "matched": 350,
+     "octaveResidual": 57,
+     "oursOnly": 329
+    }
+   },
+   "lifted": {
+    "notes": 663,
+    "folds": 96,
+    "ab": {
+     "matched": 384,
+     "octaveResidual": 20,
+     "oursOnly": 259
+    }
+   },
+   "fixed": 100,
+   "broken": 66
+  },
+  "with-you": {
+   "offset": -0.0285,
+   "frames": 6873,
+   "liftedFrames": 2746,
+   "baseline": {
+    "notes": 479,
+    "folds": 97,
+    "ab": {
+     "matched": 147,
+     "octaveResidual": 38,
+     "oursOnly": 294
+    }
+   },
+   "lifted": {
+    "notes": 471,
+    "folds": 33,
+    "ab": {
+     "matched": 166,
+     "octaveResidual": 28,
+     "oursOnly": 277
+    }
+   },
+   "fixed": 70,
+   "broken": 51
+  }
+ }
+}

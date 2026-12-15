@@ -1,0 +1,17 @@
+{
+  "v": 2,
+  "idem": "06d021c10a024279f672bb167acce0cd54bcd8f019251526cae96017f440de40",
+  "kind": "dispatch",
+  "agent": "007",
+  "task": "harness-freeze-visual-shell",
+  "session": "ses_f8e3a9e56ffehIQqasKriWhgxD",
+  "text": "FREEZE-ЦЕПОЧКА визуального shell PULSE 2.0. Репозиторий: /home/nikit/projects/pulse-harness (НЕ beLive!). beLive не трогать вообще. Пуша нет. Дверь на 4100 не трогать.\n\nШаги строго по порядку, гейт после каждого:\n\n1) cd /home/nikit/projects/pulse-harness && git status --short — покажи полный список грязного.\n\n2) npm run typecheck — должен быть exit 0. ФЕЙЛ → СТОП, покажи ошибки, НЕ коммить.\n\n3) npm run build — должен быть exit 0. ФЕЙЛ → СТОП, НЕ коммить.\n\n4) rm src/lib/agentNames.ts — мёртвый модуль, проверено: ноль ссылок по всему src.\n\n5) npm run typecheck СНОВА — exit 0 (доказать, что ничего его не импортировало). ФЕЙЛ → СТОП, верни файл (git checkout -- src/lib/agentNames.ts), покажи ошибку.\n\n6) Коммит ТОЛЬКО если оба typecheck и build зелёные:\n   git add src vite.config.ts\n   (скоупед-адд: src/ + vite.config.ts; если git status показывает грязное ВНЕ этого скоупа — СТОП и покажи, не включай)\n   git commit -m \"pulse(harness): visual shell 2.0 — start screen, roadmap drawer, dictation, brand\n\n- start screen: project rail + repo picker (showDirectoryPicker, live verify via team-m/BUNDLES/INDEX.json), volumetric lockup\n- roadmap: permanent strip removed, drawer over center (live re-read 4s, reset on rev/updatedAt)\n- dictation: local whisper :8080 via /dictation proxy; WAV 16k, RMS meter, stop/cancel glyphs, cursor insert\n- brand: PulseParticles (motes + ECG sweep, prefers-reduced-motion aware)\n- door client: 4098 -> 4100 (4098 held by openrouter-relay, api-zorroo)\n- remove dead src/lib/agentNames.ts (zero references)\n\ntypecheck: exit 0, build: exit 0\"\n\n7) Отчёт: git log --oneline -3 + git status --short (должен быть чист) + числа typecheck/build.\n\nЛюбая неопределённость — СТОП и точный текст ошибки, не форсируй.",
+  "createdAt": "2026-10-22T06:55:23.377Z",
+  "updatedAt": "2026-10-23T16:15:54.574Z",
+  "status": "running",
+  "attempts": 1,
+  "sentAt": "2026-10-22T06:55:23.411Z",
+  "deliveredAt": null,
+  "lastError": null,
+  "sessionAgent": "007"
+}

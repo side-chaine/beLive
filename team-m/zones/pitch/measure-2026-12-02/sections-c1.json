@@ -1,0 +1,346 @@
+{
+ "both_base": {
+  "segments": 421,
+  "blobs": 232,
+  "rows": [
+   {
+    "name": "Verse 1",
+    "refs": 36,
+    "exact": 19,
+    "down": 0,
+    "up": 0,
+    "other": 1,
+    "missed": 16
+   },
+   {
+    "name": "Pre-Chorus 1",
+    "refs": 22,
+    "exact": 11,
+    "down": 2,
+    "up": 0,
+    "other": 1,
+    "missed": 8
+   },
+   {
+    "name": "Chorus 1",
+    "refs": 68,
+    "exact": 6,
+    "down": 26,
+    "up": 0,
+    "other": 4,
+    "missed": 32
+   },
+   {
+    "name": "Verse 2",
+    "refs": 40,
+    "exact": 22,
+    "down": 3,
+    "up": 5,
+    "other": 0,
+    "missed": 10
+   },
+   {
+    "name": "Pre-Chorus 2",
+    "refs": 22,
+    "exact": 5,
+    "down": 8,
+    "up": 0,
+    "other": 1,
+    "missed": 8
+   },
+   {
+    "name": "Chorus 2",
+    "refs": 69,
+    "exact": 3,
+    "down": 33,
+    "up": 0,
+    "other": 1,
+    "missed": 32
+   },
+   {
+    "name": "Bridge",
+    "refs": 55,
+    "exact": 10,
+    "down": 5,
+    "up": 0,
+    "other": 0,
+    "missed": 40
+   },
+   {
+    "name": "Chorus 3",
+    "refs": 76,
+    "exact": 28,
+    "down": 0,
+    "up": 14,
+    "other": 1,
+    "missed": 33
+   }
+  ],
+  "total": {
+   "exact": 104,
+   "up": 19,
+   "down": 77,
+   "other": 9,
+   "missed": 179,
+   "refs": 388
+  }
+ },
+ "both_sub0.02": {
+  "segments": 455,
+  "blobs": 252,
+  "rows": [
+   {
+    "name": "Verse 1",
+    "refs": 36,
+    "exact": 19,
+    "down": 0,
+    "up": 0,
+    "other": 0,
+    "missed": 17
+   },
+   {
+    "name": "Pre-Chorus 1",
+    "refs": 22,
+    "exact": 13,
+    "down": 0,
+    "up": 0,
+    "other": 1,
+    "missed": 8
+   },
+   {
+    "name": "Chorus 1",
+    "refs": 68,
+    "exact": 38,
+    "down": 1,
+    "up": 3,
+    "other": 3,
+    "missed": 23
+   },
+   {
+    "name": "Verse 2",
+    "refs": 40,
+    "exact": 27,
+    "down": 0,
+    "up": 2,
+    "other": 0,
+    "missed": 11
+   },
+   {
+    "name": "Pre-Chorus 2",
+    "refs": 22,
+    "exact": 13,
+    "down": 0,
+    "up": 0,
+    "other": 1,
+    "missed": 8
+   },
+   {
+    "name": "Chorus 2",
+    "refs": 69,
+    "exact": 34,
+    "down": 2,
+    "up": 1,
+    "other": 3,
+    "missed": 29
+   },
+   {
+    "name": "Bridge",
+    "refs": 55,
+    "exact": 14,
+    "down": 2,
+    "up": 0,
+    "other": 1,
+    "missed": 38
+   },
+   {
+    "name": "Chorus 3",
+    "refs": 76,
+    "exact": 42,
+    "down": 0,
+    "up": 3,
+    "other": 3,
+    "missed": 28
+   }
+  ],
+  "total": {
+   "exact": 200,
+   "up": 9,
+   "down": 5,
+   "other": 12,
+   "missed": 162,
+   "refs": 388
+  }
+ },
+ "off_base": {
+  "segments": 407,
+  "blobs": 227,
+  "rows": [
+   {
+    "name": "Verse 1",
+    "refs": 36,
+    "exact": 19,
+    "down": 0,
+    "up": 0,
+    "other": 1,
+    "missed": 16
+   },
+   {
+    "name": "Pre-Chorus 1",
+    "refs": 22,
+    "exact": 11,
+    "down": 2,
+    "up": 0,
+    "other": 1,
+    "missed": 8
+   },
+   {
+    "name": "Chorus 1",
+    "refs": 68,
+    "exact": 4,
+    "down": 26,
+    "up": 0,
+    "other": 4,
+    "missed": 34
+   },
+   {
+    "name": "Verse 2",
+    "refs": 40,
+    "exact": 22,
+    "down": 3,
+    "up": 5,
+    "other": 0,
+    "missed": 10
+   },
+   {
+    "name": "Pre-Chorus 2",
+    "refs": 22,
+    "exact": 5,
+    "down": 8,
+    "up": 0,
+    "other": 1,
+    "missed": 8
+   },
+   {
+    "name": "Chorus 2",
+    "refs": 69,
+    "exact": 3,
+    "down": 30,
+    "up": 0,
+    "other": 1,
+    "missed": 35
+   },
+   {
+    "name": "Bridge",
+    "refs": 55,
+    "exact": 10,
+    "down": 6,
+    "up": 0,
+    "other": 0,
+    "missed": 39
+   },
+   {
+    "name": "Chorus 3",
+    "refs": 76,
+    "exact": 28,
+    "down": 0,
+    "up": 14,
+    "other": 1,
+    "missed": 33
+   }
+  ],
+  "total": {
+   "exact": 102,
+   "up": 19,
+   "down": 75,
+   "other": 9,
+   "missed": 183,
+   "refs": 388
+  }
+ },
+ "off_sub0.02": {
+  "segments": 449,
+  "blobs": 259,
+  "rows": [
+   {
+    "name": "Verse 1",
+    "refs": 36,
+    "exact": 20,
+    "down": 0,
+    "up": 0,
+    "other": 0,
+    "missed": 16
+   },
+   {
+    "name": "Pre-Chorus 1",
+    "refs": 22,
+    "exact": 13,
+    "down": 0,
+    "up": 0,
+    "other": 1,
+    "missed": 8
+   },
+   {
+    "name": "Chorus 1",
+    "refs": 68,
+    "exact": 36,
+    "down": 0,
+    "up": 2,
+    "other": 3,
+    "missed": 27
+   },
+   {
+    "name": "Verse 2",
+    "refs": 40,
+    "exact": 28,
+    "down": 0,
+    "up": 2,
+    "other": 0,
+    "missed": 10
+   },
+   {
+    "name": "Pre-Chorus 2",
+    "refs": 22,
+    "exact": 13,
+    "down": 0,
+    "up": 0,
+    "other": 1,
+    "missed": 8
+   },
+   {
+    "name": "Chorus 2",
+    "refs": 69,
+    "exact": 33,
+    "down": 1,
+    "up": 0,
+    "other": 2,
+    "missed": 33
+   },
+   {
+    "name": "Bridge",
+    "refs": 55,
+    "exact": 21,
+    "down": 1,
+    "up": 5,
+    "other": 0,
+    "missed": 28
+   },
+   {
+    "name": "Chorus 3",
+    "refs": 76,
+    "exact": 41,
+    "down": 0,
+    "up": 3,
+    "other": 2,
+    "missed": 30
+   }
+  ],
+  "total": {
+   "exact": 205,
+   "up": 12,
+   "down": 2,
+   "other": 9,
+   "missed": 160,
+   "refs": 388
+  }
+ }
+}

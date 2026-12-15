@@ -1,0 +1,87 @@
+{
+  "taskId": "TASK-006-STANDALONE-CAPABILITY-001",
+  "date": "2026-12-12",
+  "mode": "READ-ONLY (no source edits, no git mutation, no pilot, no 100-run matrix)",
+  "standaloneSessionPossible": true,
+  "standaloneEvidence": {
+    "command": "opencode run --standalone --agent 006 --auto \"<read-only probe>\"",
+    "cli": "opencode v2.5.1",
+    "banner": "006 · subq-savant-1.4-free",
+    "roleFileMode": "subagent (.opencode/agent/006.md:3)",
+    "tuiPrimaryMode": "NOT-VERIFIED"
+  },
+  "model": "opencode-go/subq-savant-1.4-free",
+  "modelEvidence": ["opencode.json:73", "standalone banner"],
+  "modelConflicts": ["006.md:2,10 обещают MiMo V2.5 с изображениями; фактическая модель subq-savant-1.4-free"],
+  "toolAccess": {
+    "tools": ["read", "write", "edit", "glob", "grep", "shell", "skill", "subagent", "webfetch", "websearch", "question", "execute(search; automation, belive, classify, context7, generate_image, generate_video, opencode, playwright)"],
+    "rolePermissionBlock": ".opencode/agent/006.md:7-8 (read: allow)",
+    "effectiveWithoutAuto": "NOT-VERIFIED"
+  },
+  "subagentSpawn": {
+    "spawned": true,
+    "typeTested": "general",
+    "result": "src/sandbox702/pitchline/r2.ts:5 -> export type R2Note = { id: string; tStartSec: number; tEndSec: number; pitchCents: number }",
+    "customTypesTested": false,
+    "customTypesNote": "исторический факт реестра: spawn 001/002/008/009 падал Insufficient balance; рабочий путь general + роль промптом (006-007-INTERACTION-PROTOCOL-DRAFT.md:51-61)",
+    "instability": "первый ответ NOT-VERIFIED, повтор дал факт"
+  },
+  "browserCapability": {
+    "playwrightAvailable": true,
+    "smokeRun": 1,
+    "url": "http://localhost:3000/beLive/",
+    "title": "beLive — вокальная студия в браузере: репетиции, караоке, концерты",
+    "readyState": "complete",
+    "consoleErrors": 2,
+    "consoleErrorsNote": "parsing.service.ts 500 -> failed dynamic import; не относится к 006 и не к browser-инструменту",
+    "screenshotPath": ".playwright-mcp/page-2026-12-12T08-45-13-738Z.png",
+    "screenshotSha256": "6dfe8e6fb0ca32e5db4b3a714282d67d7d7b0a4c76a7bd62452d775dda54ad9c",
+    "artifactPath": "team-m/reports/006-BROWSER-SMOKE-2026-12-12.json",
+    "artifactSha256": "dad7f320e028906111679232152f7fb49b0dc9edb3fad24ef1006290f132ee94",
+    "isolatedProfile": true,
+    "profileConfig": "global opencode.jsonc:555-558 -> playwright --headless --browser chromium --isolated",
+    "chromeBeliveRealUsed": false,
+    "cdp9222": "NOT-VERIFIED (не нужен для Playwright MCP)"
+  },
+  "registryChannel": {
+    "protocol": "INBOX / OUTBOX / STATUS-LOG в реестре (006-BRIEFING.md:5-10)",
+    "taskIdTransfer": "текстом задания",
+    "writesToTeamMReports": true,
+    "dualWriterRisk": "есть; протокол требует только свои секции (006-007-INTERACTION-PROTOCOL-DRAFT.md:44)",
+    "watchdog": "не требуется для коротких проб; для длинных матриц отдельный"
+  },
+  "permissionConflicts": [
+    "006.md:3 mode: subagent при рабочем standalone-запуске через CLI --agent",
+    "006.md:2,10 vision/MiMo V2.5 при фактической модели subq-savant-1.4-free (006.md:4, opencode.json:73)",
+    "роль запрещает фиксы, но write/edit/shell присутствуют; permission блок ограничивает только read"
+  ],
+  "recommendedOperatingMode": {
+    "standaloneDiagnosticSupervisor": "CONDITIONAL (CLI да; TUI primary NOT-VERIFIED)",
+    "spawnOwnSubagents": "YES (general; custom NOT-VERIFIED)",
+    "superviseCdpRunner": "YES для Playwright MCP isolated; CDP :9222 NOT-VERIFIED",
+    "recommendedRunner": "hybrid: детерминированный Playwright-скрипт исполняет, 006 наблюдает и анализирует",
+    "requiredChangesToRoleFile": "minimal: выровнять model/vision, явный permission-блок tools, указать standalone-режим",
+    "needFor006DX": "нет; достаточно permission-блока и task-level restrictions"
+  },
+  "requiredOwnerGo": [
+    "изолированный браузерный профиль",
+    "frozen matrix и критерии остановки",
+    "artifact contract: taskId/runId/runnerVersion/commitSha/fileSha256/fixtureSha256/browserVersion/environment/variant/params/seed/startedAt/duration/rawOutputSha256/console/network/trace/screenshotSha256/exitStatus/failureClass/verdict",
+    "10-run pilot с наблюдением OWNER",
+    "независимая проверка 009 до 100-run matrix"
+  ],
+  "evidence": [
+    "opencode run --help: флаг --agent существует",
+    "standalone probe: TOOLS=..., SPAWNED=да, RESULT=src/sandbox702/pitchline/r2.ts:5",
+    "browser smoke: SMOKE=ok, shotSha=6dfe8e6f..., artifactSha=dad7f320...",
+    "SHA пяти role-документов совпали с заданием"
+  ],
+  "unresolved": [
+    "006 как primary-агент в TUI",
+    "эффективные permissions без --auto",
+    "спавн custom-типов 001/002/008/009",
+    "CDP :9222 к внешнему Chrome",
+    "vision у фактической модели",
+    "стабильность одиночного прогона"
+  ]
+}

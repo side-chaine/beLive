@@ -1,0 +1,284 @@
+{
+ "agg": {
+  "3": {
+   "exact": 1126,
+   "below": 39,
+   "above": 195,
+   "other": 87,
+   "miss": 652,
+   "our": 2850,
+   "ref": 2099,
+   "uncovered": 30,
+   "consumed": 622,
+   "orphans": 1403
+  },
+  "4": {
+   "exact": 1110,
+   "below": 32,
+   "above": 186,
+   "other": 76,
+   "miss": 695,
+   "our": 2348,
+   "ref": 2099,
+   "uncovered": 48,
+   "consumed": 647,
+   "orphans": 944
+  },
+  "5": {
+   "exact": 1095,
+   "below": 25,
+   "above": 159,
+   "other": 67,
+   "miss": 753,
+   "our": 1968,
+   "ref": 2099,
+   "uncovered": 92,
+   "consumed": 661,
+   "orphans": 622
+  },
+  "6": {
+   "exact": 1053,
+   "below": 18,
+   "above": 130,
+   "other": 62,
+   "miss": 836,
+   "our": 1668,
+   "ref": 2099,
+   "uncovered": 155,
+   "consumed": 681,
+   "orphans": 405
+  }
+ },
+ "perTrack": {
+  "breaking-the-habit": {
+   "3": {
+    "our": 408,
+    "exact": 227,
+    "below": 4,
+    "above": 20,
+    "other": 10,
+    "miss": 127,
+    "uncovered": 6,
+    "consumed": 121,
+    "orphans": 147
+   },
+   "4": {
+    "our": 351,
+    "exact": 226,
+    "below": 3,
+    "above": 19,
+    "other": 8,
+    "miss": 132,
+    "uncovered": 6,
+    "consumed": 126,
+    "orphans": 95
+   },
+   "5": {
+    "our": 301,
+    "exact": 223,
+    "below": 2,
+    "above": 11,
+    "other": 8,
+    "miss": 144,
+    "uncovered": 15,
+    "consumed": 129,
+    "orphans": 57
+   },
+   "6": {
+    "our": 268,
+    "exact": 215,
+    "below": 2,
+    "above": 8,
+    "other": 9,
+    "miss": 154,
+    "uncovered": 22,
+    "consumed": 132,
+    "orphans": 34
+   }
+  },
+  "crawling": {
+   "3": {
+    "our": 564,
+    "exact": 206,
+    "below": 6,
+    "above": 60,
+    "other": 14,
+    "miss": 123,
+    "uncovered": 2,
+    "consumed": 121,
+    "orphans": 278
+   },
+   "4": {
+    "our": 471,
+    "exact": 202,
+    "below": 5,
+    "above": 62,
+    "other": 10,
+    "miss": 130,
+    "uncovered": 3,
+    "consumed": 127,
+    "orphans": 192
+   },
+   "5": {
+    "our": 388,
+    "exact": 197,
+    "below": 5,
+    "above": 54,
+    "other": 7,
+    "miss": 146,
+    "uncovered": 15,
+    "consumed": 131,
+    "orphans": 125
+   },
+   "6": {
+    "our": 324,
+    "exact": 189,
+    "below": 3,
+    "above": 44,
+    "other": 7,
+    "miss": 166,
+    "uncovered": 32,
+    "consumed": 134,
+    "orphans": 81
+   }
+  },
+  "in-the-end": {
+   "3": {
+    "our": 510,
+    "exact": 184,
+    "below": 4,
+    "above": 30,
+    "other": 16,
+    "miss": 127,
+    "uncovered": 2,
+    "consumed": 125,
+    "orphans": 276
+   },
+   "4": {
+    "our": 406,
+    "exact": 183,
+    "below": 2,
+    "above": 28,
+    "other": 15,
+    "miss": 133,
+    "uncovered": 4,
+    "consumed": 129,
+    "orphans": 178
+   },
+   "5": {
+    "our": 343,
+    "exact": 183,
+    "below": 1,
+    "above": 25,
+    "other": 12,
+    "miss": 140,
+    "uncovered": 9,
+    "consumed": 131,
+    "orphans": 122
+   },
+   "6": {
+    "our": 292,
+    "exact": 177,
+    "below": 0,
+    "above": 21,
+    "other": 10,
+    "miss": 153,
+    "uncovered": 17,
+    "consumed": 136,
+    "orphans": 84
+   }
+  },
+  "points-of-authority": {
+   "3": {
+    "our": 714,
+    "exact": 201,
+    "below": 14,
+    "above": 61,
+    "other": 20,
+    "miss": 76,
+    "uncovered": 2,
+    "consumed": 74,
+    "orphans": 418
+   },
+   "4": {
+    "our": 566,
+    "exact": 196,
+    "below": 13,
+    "above": 56,
+    "other": 19,
+    "miss": 88,
+    "uncovered": 8,
+    "consumed": 80,
+    "orphans": 282
+   },
+   "5": {
+    "our": 453,
+    "exact": 195,
+    "below": 10,
+    "above": 49,
+    "other": 16,
+    "miss": 102,
+    "uncovered": 19,
+    "consumed": 83,
+    "orphans": 183
+   },
+   "6": {
+    "our": 357,
+    "exact": 183,
+    "below": 7,
+    "above": 40,
+    "other": 14,
+    "miss": 128,
+    "uncovered": 43,
+    "consumed": 85,
+    "orphans": 113
+   }
+  },
+  "unforgiven-ii": {
+   "3": {
+    "our": 654,
+    "exact": 308,
+    "below": 11,
+    "above": 24,
+    "other": 27,
+    "miss": 199,
+    "uncovered": 18,
+    "consumed": 181,
+    "orphans": 284
+   },
+   "4": {
+    "our": 554,
+    "exact": 303,
+    "below": 9,
+    "above": 21,
+    "other": 24,
+    "miss": 212,
+    "uncovered": 27,
+    "consumed": 185,
+    "orphans": 197
+   },
+   "5": {
+    "our": 483,
+    "exact": 297,
+    "below": 7,
+    "above": 20,
+    "other": 24,
+    "miss": 221,
+    "uncovered": 34,
+    "consumed": 187,
+    "orphans": 135
+   },
+   "6": {
+    "our": 427,
+    "exact": 289,
+    "below": 6,
+    "above": 17,
+    "other": 22,
+    "miss": 235,
+    "uncovered": 41,
+    "consumed": 194,
+    "orphans": 93
+   }
+  }
+ }
+}

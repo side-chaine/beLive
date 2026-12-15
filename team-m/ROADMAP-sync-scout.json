@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "updated": "2026-10-05T00:00",
+  "schema": "team-m/ROADMAP.json (кирпич={id,title,desc,owner,status,due,trigger})",
+  "bricks": [
+    {
+      "id": "sync-scout-report",
+      "title": "Скаут-рентген sync-системы",
+      "desc": "карта sync-ядер file:line, потребители, тесты, связь triggers↔sync, топ-3 риска — упаковка контекста под MO-sync-word (активация №4 в очереди)",
+      "owner": "007",
+      "status": "done",
+      "due": "2026-09-17",
+      "trigger": null
+    },
+    {
+      "id": "sync-word-canonical-chain",
+      "title": "Каноническая цепочка активного слова",
+      "desc": "двойная цепочка cue (SyncLyrics:134 getActiveWordForLine, +0.18s) vs fill (word-line.detector:63 getFillWordForLine) — определить канон ДО активации MO-sync-word; файлы wordSync.store и bridges frozen",
+      "owner": "007",
+      "status": "planned",
+      "due": null,
+      "trigger": "активация MO-sync-word"
+    },
+    {
+      "id": "sync-word-test-harness",
+      "title": "Внешние тесты горячего пути sync-word",
+      "desc": "покрыть снаружи frozen-хранилищ: wordSync.store selectors (ACTIVE_WORD_TIME_OFFSET=0.18, EPSILON=0.03, confidence-gate), WordLineDetector, trigger-visual wiring; текущий тест wordSync.store в medium-stores.test.ts:64-66 — самодостаточная ложь на несуществующем поле isWordSyncReady",
+      "owner": "МО (sync-word)",
+      "status": "waiting-owner",
+      "due": null,
+      "trigger": "вместе с активацией MO-sync-word"
+    },
+    {
+      "id": "sync-triggers-adoption",
+      "title": "Усыновление семьи triggers/",
+      "desc": "src/triggers/ (10 файлов: engine, store, bus, detector, visual, WordHighlightLine, debug) — семья-сирота без MO-агента; включить в кодовую зону MO-sync-word как потребителя fill-truth",
+      "owner": "007",
+      "status": "planned",
+      "due": null,
+      "trigger": "после sync-word-canonical-chain"
+    },
+    {
+      "id": "sync-aligner-truth-gate",
+      "title": "Гейт истины Align-бэкенда",
+      "desc": "gateway /v1/align возвращает provider='mock' stub-v1 (gateway-align.provider.ts:15) confidence 0.5 → F46 + порог 0.55 держат слой деградированным навсегда; слово-активация планируется вокруг факта «реального выравнивателя нет»",
+      "owner": "Никита",
+      "status": "frozen",
+      "due": null,
+      "trigger": "решение по бэкенду /v1/align"
+    },
+    {
+      "id": "sync-landing-notes",
+      "title": "Замечания из скаута для 007",
+      "desc": "горизонт: alignment-request.builder — 0 тестов; lyrics.store FOUC-гейт (BAC-001) и D-CASE 7 гардят всех потребителей; position-sync.stem-reactive в юзоне MECHANISM-MAP-draft — ORPHAN L3",
+      "owner": "007",
+      "status": "planned",
+      "due": null,
+      "trigger": null
+    },
+    {
+      "id": "catalog-flow-recon",
+      "title": "Разведка потока каталога: upload→IDB→loader→word-sync",
+      "desc": "факт-карта file:line: ZIP-импорт уже единая точка входа (upload.service.ts:685), запись мета — idb.service.saveTrack (upload.service.ts:534), чтение мета — трек-рекорд в track.loader.ts:61, гидратация слов — track.loader.ts:432-441; удалённый каталог уже существует как TG-источник (CatalogContent.tsx:14,34-86) и качает ZIP в тот же импорт",
+      "owner": "007",
+      "status": "done",
+      "due": "2026-10-05",
+      "trigger": null
+    },
+    {
+      "id": "catalog-inject-point",
+      "title": "Врезка общего каталога: второй источник, ноль новых движущихся частей",
+      "desc": "вывод разведки: каталог = список описаний + ZIP-юниты, загрузка идёт существующим handleZip→handleZipFileSelect; точка врезки — файл списка рядом с fetchTgTracks (CatalogContent.tsx:113-126) + рендер-секция рядом с 'В Telegram' (:302-324); писать НИЧЕГО — дизайн API каталога = Центр",
+      "owner": "007",
+      "status": "planned",
+      "due": null,
+      "trigger": "решение Центра по API каталога"
+    },
+    {
+      "id": "catalog-wordmeta-trust",
+      "title": "Мета слов каталога ссылкой, а не копией",
+      "desc": "у Sync-word три гейта на приём alignment.json извне: lyricsHash должен совпасть с hashSourceLyrics (alignment-cache.service.ts:51), audioSource обязан совпасть с 'vocal-stem' при наличии vocals (track.loader.ts:435), provider≠'mock' (:68); вывод: артефакт каталога = zip с тем же alignment.json, решает хеш — не договариваться о новом поле",
+      "owner": "МО (sync-word)",
+      "status": "planned",
+      "due": null,
+      "trigger": "после решения Центра по формату каталога"
+    },
+    {
+      "id": "catalog-stem-order-gap",
+      "title": "Дыра порядка стемов на ZIP-пути",
+      "desc": "stemDisplayOrder пишет только MVSEP-путь (upload.service.ts:1119,1135,1155); ZIP-импорт его не пишет → трек из каталога получит DEFAULT_ROLE_ORDER (stemTypes.ts:254). Писец stem решает: дописать в ZIP-ветку или принять дефолт",
+      "owner": "МО (stem)",
+      "status": "waiting-owner",
+      "due": null,
+      "trigger": "решение по каталогу"
+    },
+    {
+      "id": "catalog-questions-center",
+      "title": "Три вопроса Центру по общему каталогу",
+      "desc": "1) каталог пушит обновления или клиент поллит (сейчас обновление = перечитывание списка по событию tg-upload-complete, CatalogContent.tsx:129-135); 2) чужой ZIP = чужой audioHash, кто пересчитывает истину; 3) версия каталога и дедуп по slug уже занят TG-источником (CatalogContent.tsx:386)",
+      "owner": "Никита",
+      "status": "waiting-owner",
+      "due": null,
+      "trigger": null
+    },
+    {
+      "id": "canon-drift-2026-10-05",
+      "title": "Дрейф канона: снапшот 17.09 против даты 05.10",
+      "desc": "анти-дрейф D1 не закрыт: у скаута нет инструмента запуска (tsc/vitest), поэтому канон (tsc=181, vitest=824/68 файлов, PARITY PASS) не перепроверен и цитируется только как снапшот 17.09; свежий замер = условие любой активации",
+      "owner": "007",
+      "status": "waiting-owner",
+      "due": null,
+      "trigger": "замер тулзы у того, кто может её запустить"
+    }
+  ]
+}

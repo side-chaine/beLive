@@ -1,0 +1,21 @@
+{
+  "reference": "team-m/zones/006/reference/pulse-2.0-reference.png",
+  "current": "team-m/zones/006/artifacts/current-1672x941.png",
+  "size": [
+    1672,
+    941
+  ],
+  "threshold": 24,
+  "full": {
+    "bad": 127189,
+    "total": 1573352,
+    "pct": 8.08
+  },
+  "structural": {
+    "bad": 55103,
+    "total": 522006,
+    "pct": 10.56
+  },
+  "mask": "topbar 0..182 + left rail 0..284",
+  "diff_image": "team-m/zones/006/artifacts/pixel-diff-1672x941.png"
+}

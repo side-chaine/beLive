@@ -1,0 +1,33 @@
+CEO-MIRROR · ЕДИНЫЙ ПАКЕТ (v3) 2026-12-16 01:12 → CEO (GPT-11)
+================================================================
+
+Файл:      CEO-MIRROR-TO-CEO-PACKAGE-2026-12-16.zip
+Размер:    4471381 байт
+SHA-256:   2a40ce89547432d5d5af0ae24537d2e3cfc4ba003cf007b49021efa159fe7d95
+Собран:    2026-12-16 01:06–01:12 MSK (CEO-MIRROR) — v3; ЗАМЕНЯЕТ v2 (54a2d5bd…, 01:05) и v1 (c105651c…, 00:15)
+Канон:     /home/nikit/projects/beLive/team-m/ceo/PACK-CEO-MIRROR-TO-CEO-2026-12-16/
+Копия:     C:\Users\nikit\Downloads\CEO-MIRROR-TO-CEO-PACKAGE-2026-12-16.zip (+ этот LATEST)
+
+READ FIRST: stateSha=429902963037788b753634877a9b5757e40243f72e2f4fcc233fa2df8ffda195 · as_of=2026-12-16T01:12+03:00
+
+ЧТО ВНУТРИ (1003 файла; 1002 в MANIFEST-SHA256.txt + сам манифест; проверка: sha256sum -c MANIFEST-SHA256.txt):
+  00-README.md (v3) · 01-CEO-HANDOFF-2026-12-15-EOD.md · 02-CEO-VIEW.md (stateSha) · 03-PHASES · 04-DECISIONS ·
+  05-EVIDENCE · 06-OPEN-QUESTIONS · 07-DEEP-SCAN · 08-ONBOARDING-MAP · 09-MANIFEST.json · 10-_ceo.md
+  chain/   — STAGE1-001.md (15e853d1…), STAGE2-002.md (27ee860f…), STAGE3-001-RECONCILE.md (99eaa4f2…),
+             STAGE4-009.md (2fa3973d…), CHAIN-FINAL-SUMMARY (d73c1c8d…), CHAIN-BRIEF-NEXT-STEPS (9dc8f2c3…),
+             PROBE-006-VOICE-2026-12-16.md (1533e7ff…) + .json (9f4e03d9…)
+  sources/ — + 007-OWNER-DECISIONS-2026-12-16.md (f8e857d7…), POST-3A-DRIFT-REGISTRY-2026-12-16.md (3458f754…),
+             007git-BRANCHES-FOR-CEO-INVENTORY-2026-12-16.md (735834d7…)
+  SOURCE-CHECKOUT/ — полный src/ (934 файла, DIRTY 459) + SHA/TREE-ID/GIT-STATE + package.json/tsconfig/vite.config
+  CEO-OUTPUTS/ — INDEX.md + 2026-12-16_CEO-REPLY-01.md (8bfd88c3…)
+  MANIFEST-SHA256.txt
+
+НОВОЕ vs v2 (01:05):
+  - PROBE-006 (замер 006, OWNER GO): whole@0 → now=0.81 отсекает 1301/1313 кадров (orangePx 0); whole@56.46 →
+    187 сегментов (56 len1 + 41 len2 не рисуются), drawn 44.4%, null 55.6%, stepSec=1 c вакуумен,
+    styleChanges 12 (не основная), кирпичи активны (alpha 0.8), selfTest 24/24 не ловит.
+  - BRANCHES-FOR-CEO-INVENTORY (007Git 01:03): 3 CEO-подобные ветки; предложение `ceo-view`
+    (от pitchline-baseline-2026-12-14 0a5570a); 10 вопросов OWNER ждут решения. CEO в Git не коммитит — читает пакет.
+  - state обновлён до 01:12 (stateSha 42990296…); MANIFEST внутри = repo MANIFEST (снимок 01:12).
+
+ГРАНИЦЫ: снимок 01:05–01:12 MSK; HEAD e0476d6, DIRTY 459; код после 00:07 не менялся; golden #1/rev 3.4 не тронуты.

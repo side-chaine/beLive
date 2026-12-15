@@ -1,0 +1,17 @@
+{
+  "v": 2,
+  "idem": "c408de8807fbb9e609fab4c361ad9ba494edf620ff9bdc858d6c4b098df4175d",
+  "kind": "dispatch",
+  "agent": "Sync",
+  "task": "b08-markers-status",
+  "session": "ses_f8a0629d8ffew4puyEKPdgflcO",
+  "text": "A-4 · b08-markers-status · READ-ONLY. Синк, нужен точный статус маркеров 1/2 после P0-фикса. НЕ править код, НЕ коммитить, НЕ деплоить.\n\nОтвет строго с evidence:\n1) P0-файлы: `src/foundation/event-bus/wrappers/markers-events.ts` и `src/foundation/event-bus/__tests__/markers-events.realtime.test.ts` — git-статус (M/??), blob-SHA (`git hash-object`), последний коммит по каждому (`git log -1 --format='%h %ad %s' --date=short -- <path>`).\n2) Живой мост: `rg \"mm.subscribe\\(\" src` — точное число и file:line; `MM_EVENTS`/`bindRealtime` — file:line рабочего дерева.\n3) Тесты: точная команда и результат `N/N, файлов K, exit 0/1`; отдельно P0-targeted и полный `npx vitest run`. Подтвердить, что 10 новых кейсов реально исполняются.\n4) Состояние: P0 в дереве / закоммичен / задеплоен на прод? По каждому — да/нет + пруф. Если live-смоук клавиш 1/2 не проводился — так и написать «НЕ ПРОВЕРЕНО».\n5) Что осталось до закрытия инцидента: коммит P0 отдельным пакетом? деплой? живой тест? условия 009 — какие выполнены, какие нет.\n6) Риски/блокеры — по одной строке, с file:line.\n\nБез общих слов. Недоказанное = «НЕ ПРОВЕРЕНО: причина».",
+  "createdAt": "2026-10-19T16:37:00.892Z",
+  "updatedAt": "2026-10-19T16:37:00.924Z",
+  "status": "sent",
+  "attempts": 1,
+  "sentAt": "2026-10-19T16:37:00.924Z",
+  "deliveredAt": null,
+  "lastError": null,
+  "sessionAgent": "007"
+}

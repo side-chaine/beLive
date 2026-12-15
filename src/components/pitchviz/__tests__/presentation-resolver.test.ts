@@ -20,9 +20,9 @@ function resolve(
 describe('resolvePresentation', () => {
   it.each([
     ['ready+ready+VERIFIED → shared', true, false, true, false, 'VERIFIED', 'shared'],
-    ['ready+ready+PROVISIONAL → split', true, false, true, false, 'PROVISIONAL', 'split'],
-    ['ready+ready+UNAVAILABLE → split', true, false, true, false, 'UNAVAILABLE', 'split'],
-    ['ready+ready+INVALID → split', true, false, true, false, 'INVALID', 'split'],
+    ['ready+ready+PROVISIONAL → shared', true, false, true, false, 'PROVISIONAL', 'shared'],
+    ['ready+ready+UNAVAILABLE → shared', true, false, true, false, 'UNAVAILABLE', 'shared'],
+    ['ready+ready+INVALID → shared', true, false, true, false, 'INVALID', 'shared'],
     ['ready+missing → reference-only', true, false, false, false, 'PROVISIONAL', 'reference-only'],
     ['ready+failed → reference-only', true, false, false, true, 'PROVISIONAL', 'reference-only'],
     ['failed+ready → voice-only', false, true, true, false, 'PROVISIONAL', 'voice-only'],
@@ -31,6 +31,14 @@ describe('resolvePresentation', () => {
     ['missing+missing → empty', false, false, false, false, 'PROVISIONAL', 'empty'],
   ] as const)('%s', (_name, refReady, refFailed, voiceReady, voiceFailed, temporal, expected) => {
     expect(resolve(refReady, refFailed, voiceReady, voiceFailed, temporal)).toBe(expected)
+  })
+
+  it('ready+ready+splitExplicit=true → split (explicit option)', () => {
+    expect(resolvePresentation({
+      referenceReady: true, referenceFailed: false,
+      voiceReady: true, voiceFailed: false,
+      temporalCompatibility: 'PROVISIONAL', splitExplicit: true,
+    })).toBe('split')
   })
 
   it('ошибка эталона не отменяет готовый голос: referenceFailed + voiceReady → voice-only', () => {
@@ -77,6 +85,11 @@ describe('presentationFromData · T2.4', () => {
       f1Reference: null, f1Error: null, temporalCompatibility: 'PROVISIONAL',
     })
     expect(refOnly).toBe('reference-only')
-    expect(both).toBe('split')
+    expect(both).toBe('shared')
+    const bothExplicit = presentationFromData({
+      live: { ref: [], voice: [], presentation: { ref: [refF], voice: [moved] } },
+      f1Reference: null, f1Error: null, temporalCompatibility: 'PROVISIONAL', splitExplicit: true,
+    })
+    expect(bothExplicit).toBe('split')
   })
 })

@@ -1,0 +1,421 @@
+{
+ "agg": {
+  "0": {
+   "exact": 1036,
+   "below": 175,
+   "above": 28,
+   "other": 85,
+   "miss": 775,
+   "uncovered": 156,
+   "our": 1853,
+   "ref": 2099,
+   "fixed": 218,
+   "broken": 235
+  },
+  "0.1": {
+   "exact": 1053,
+   "below": 18,
+   "above": 130,
+   "other": 62,
+   "miss": 836,
+   "uncovered": 155,
+   "our": 1668,
+   "ref": 2099,
+   "fixed": 0,
+   "broken": 0
+  },
+  "0.08": {
+   "exact": 1058,
+   "below": 30,
+   "above": 125,
+   "other": 59,
+   "miss": 827,
+   "uncovered": 138,
+   "our": 1712,
+   "ref": 2099,
+   "fixed": 45,
+   "broken": 40
+  },
+  "0.06": {
+   "exact": 1092,
+   "below": 42,
+   "above": 101,
+   "other": 62,
+   "miss": 802,
+   "uncovered": 124,
+   "our": 1749,
+   "ref": 2099,
+   "fixed": 119,
+   "broken": 80
+  },
+  "0.04": {
+   "exact": 1093,
+   "below": 71,
+   "above": 73,
+   "other": 67,
+   "miss": 795,
+   "uncovered": 115,
+   "our": 1773,
+   "ref": 2099,
+   "fixed": 168,
+   "broken": 128
+  },
+  "0.02": {
+   "exact": 1070,
+   "below": 96,
+   "above": 46,
+   "other": 78,
+   "miss": 809,
+   "uncovered": 126,
+   "our": 1772,
+   "ref": 2099,
+   "fixed": 198,
+   "broken": 181
+  }
+ },
+ "perTrack": {
+  "breaking-the-habit": {
+   "0": {
+    "our": 279,
+    "exact": 209,
+    "below": 20,
+    "above": 0,
+    "other": 13,
+    "miss": 146,
+    "uncovered": 15,
+    "fixed": 30,
+    "broken": 36
+   },
+   "0.1": {
+    "our": 268,
+    "exact": 215,
+    "below": 2,
+    "above": 8,
+    "other": 9,
+    "miss": 154,
+    "uncovered": 22,
+    "fixed": 0,
+    "broken": 0
+   },
+   "0.08": {
+    "our": 263,
+    "exact": 209,
+    "below": 5,
+    "above": 9,
+    "other": 11,
+    "miss": 154,
+    "uncovered": 19,
+    "fixed": 8,
+    "broken": 14
+   },
+   "0.06": {
+    "our": 256,
+    "exact": 207,
+    "below": 6,
+    "above": 7,
+    "other": 11,
+    "miss": 157,
+    "uncovered": 13,
+    "fixed": 12,
+    "broken": 20
+   },
+   "0.04": {
+    "our": 256,
+    "exact": 205,
+    "below": 10,
+    "above": 5,
+    "other": 10,
+    "miss": 158,
+    "uncovered": 14,
+    "fixed": 13,
+    "broken": 23
+   },
+   "0.02": {
+    "our": 261,
+    "exact": 208,
+    "below": 10,
+    "above": 1,
+    "other": 14,
+    "miss": 155,
+    "uncovered": 13,
+    "fixed": 22,
+    "broken": 29
+   }
+  },
+  "crawling": {
+   "0": {
+    "our": 361,
+    "exact": 160,
+    "below": 59,
+    "above": 14,
+    "other": 18,
+    "miss": 158,
+    "uncovered": 35,
+    "fixed": 36,
+    "broken": 65
+   },
+   "0.1": {
+    "our": 324,
+    "exact": 189,
+    "below": 3,
+    "above": 44,
+    "other": 7,
+    "miss": 166,
+    "uncovered": 32,
+    "fixed": 0,
+    "broken": 0
+   },
+   "0.08": {
+    "our": 342,
+    "exact": 195,
+    "below": 4,
+    "above": 40,
+    "other": 7,
+    "miss": 163,
+    "uncovered": 29,
+    "fixed": 12,
+    "broken": 6
+   },
+   "0.06": {
+    "our": 363,
+    "exact": 207,
+    "below": 11,
+    "above": 38,
+    "other": 8,
+    "miss": 145,
+    "uncovered": 24,
+    "fixed": 32,
+    "broken": 14
+   },
+   "0.04": {
+    "our": 369,
+    "exact": 194,
+    "below": 31,
+    "above": 32,
+    "other": 11,
+    "miss": 141,
+    "uncovered": 24,
+    "fixed": 40,
+    "broken": 35
+   },
+   "0.02": {
+    "our": 353,
+    "exact": 177,
+    "below": 42,
+    "above": 18,
+    "other": 18,
+    "miss": 154,
+    "uncovered": 31,
+    "fixed": 45,
+    "broken": 57
+   }
+  },
+  "in-the-end": {
+   "0": {
+    "our": 345,
+    "exact": 199,
+    "below": 19,
+    "above": 5,
+    "other": 13,
+    "miss": 125,
+    "uncovered": 22,
+    "fixed": 57,
+    "broken": 35
+   },
+   "0.1": {
+    "our": 292,
+    "exact": 177,
+    "below": 0,
+    "above": 21,
+    "other": 10,
+    "miss": 153,
+    "uncovered": 17,
+    "fixed": 0,
+    "broken": 0
+   },
+   "0.08": {
+    "our": 300,
+    "exact": 180,
+    "below": 0,
+    "above": 22,
+    "other": 9,
+    "miss": 150,
+    "uncovered": 18,
+    "fixed": 6,
+    "broken": 3
+   },
+   "0.06": {
+    "our": 314,
+    "exact": 186,
+    "below": 1,
+    "above": 15,
+    "other": 13,
+    "miss": 146,
+    "uncovered": 18,
+    "fixed": 22,
+    "broken": 13
+   },
+   "0.04": {
+    "our": 319,
+    "exact": 190,
+    "below": 1,
+    "above": 9,
+    "other": 15,
+    "miss": 146,
+    "uncovered": 16,
+    "fixed": 32,
+    "broken": 19
+   },
+   "0.02": {
+    "our": 326,
+    "exact": 195,
+    "below": 4,
+    "above": 8,
+    "other": 12,
+    "miss": 142,
+    "uncovered": 17,
+    "fixed": 46,
+    "broken": 28
+   }
+  },
+  "points-of-authority": {
+   "0": {
+    "our": 382,
+    "exact": 179,
+    "below": 40,
+    "above": 6,
+    "other": 18,
+    "miss": 129,
+    "uncovered": 43,
+    "fixed": 38,
+    "broken": 42
+   },
+   "0.1": {
+    "our": 357,
+    "exact": 183,
+    "below": 7,
+    "above": 40,
+    "other": 14,
+    "miss": 128,
+    "uncovered": 43,
+    "fixed": 0,
+    "broken": 0
+   },
+   "0.08": {
+    "our": 369,
+    "exact": 185,
+    "below": 12,
+    "above": 37,
+    "other": 13,
+    "miss": 125,
+    "uncovered": 37,
+    "fixed": 8,
+    "broken": 6
+   },
+   "0.06": {
+    "our": 374,
+    "exact": 196,
+    "below": 11,
+    "above": 29,
+    "other": 14,
+    "miss": 122,
+    "uncovered": 35,
+    "fixed": 23,
+    "broken": 10
+   },
+   "0.04": {
+    "our": 381,
+    "exact": 206,
+    "below": 12,
+    "above": 18,
+    "other": 14,
+    "miss": 122,
+    "uncovered": 33,
+    "fixed": 39,
+    "broken": 16
+   },
+   "0.02": {
+    "our": 382,
+    "exact": 200,
+    "below": 17,
+    "above": 14,
+    "other": 14,
+    "miss": 127,
+    "uncovered": 34,
+    "fixed": 38,
+    "broken": 21
+   }
+  },
+  "unforgiven-ii": {
+   "0": {
+    "our": 486,
+    "exact": 289,
+    "below": 37,
+    "above": 3,
+    "other": 23,
+    "miss": 217,
+    "uncovered": 41,
+    "fixed": 57,
+    "broken": 57
+   },
+   "0.1": {
+    "our": 427,
+    "exact": 289,
+    "below": 6,
+    "above": 17,
+    "other": 22,
+    "miss": 235,
+    "uncovered": 41,
+    "fixed": 0,
+    "broken": 0
+   },
+   "0.08": {
+    "our": 438,
+    "exact": 289,
+    "below": 9,
+    "above": 17,
+    "other": 19,
+    "miss": 235,
+    "uncovered": 35,
+    "fixed": 11,
+    "broken": 11
+   },
+   "0.06": {
+    "our": 442,
+    "exact": 296,
+    "below": 13,
+    "above": 12,
+    "other": 16,
+    "miss": 232,
+    "uncovered": 34,
+    "fixed": 30,
+    "broken": 23
+   },
+   "0.04": {
+    "our": 448,
+    "exact": 298,
+    "below": 17,
+    "above": 9,
+    "other": 17,
+    "miss": 228,
+    "uncovered": 28,
+    "fixed": 44,
+    "broken": 35
+   },
+   "0.02": {
+    "our": 450,
+    "exact": 290,
+    "below": 23,
+    "above": 5,
+    "other": 20,
+    "miss": 231,
+    "uncovered": 31,
+    "fixed": 47,
+    "broken": 46
+   }
+  }
+ },
+ "oct1Dump": [],
+ "controlDump": [],
+ "pass": []
+}

@@ -1,0 +1,331 @@
+{
+ "генератор": "51-synth-pcm.py · синтетический вокал: гармонический ряд 1/k + 2 форманта (650/80/12дБ, 1100/120/26дБ), вибрато ±45¢ @5.5Гц, дрейф ±30¢ @0.23Гц, шум пола 0.0008, паузы 5.0-5.6с и 18.0-18.5с",
+ "регистры_Гц": {
+  "BTH-60": 329,
+  "BTH-120": 448,
+  "CRA-140": 749
+ },
+ "f0_bench_v1": {
+  "synth-329": {
+   "medHz": 328.9,
+   "hpCut": 493,
+   "T12": {
+    "n": 622,
+    "exact": 622,
+    "sub": 0,
+    "other": 0,
+    "shareExact": 100,
+    "shareSub": 0,
+    "shareOther": 0,
+    "meanErr": 13.9,
+    "voicedBoth": 622
+   },
+   "Tm12": {
+    "n": 1239,
+    "exact": 1239,
+    "sub": 0,
+    "other": 0,
+    "shareExact": 100,
+    "shareSub": 0,
+    "shareOther": 0,
+    "meanErr": 12.9,
+    "voicedBoth": 1239
+   },
+   "HP": {
+    "n": 1246,
+    "same": 1245,
+    "shareSame": 99.9,
+    "shareOct": 0,
+    "shareOther": 0.1,
+    "meanAbs": 1.7
+   },
+   "ATT": {
+    "n": 1246,
+    "same": 1246,
+    "shareSame": 100,
+    "shareOct": 0,
+    "shareOther": 0,
+    "meanAbs": 0
+   },
+   "NOISE": {
+    "n": 1246,
+    "same": 1246,
+    "shareSame": 100,
+    "shareOct": 0,
+    "shareOther": 0,
+    "meanAbs": 0.2
+   }
+  },
+  "synth-448": {
+   "medHz": 447.8,
+   "hpCut": 672,
+   "T12": {
+    "n": 622,
+    "exact": 622,
+    "sub": 0,
+    "other": 0,
+    "shareExact": 100,
+    "shareSub": 0,
+    "shareOther": 0,
+    "meanErr": 13.9,
+    "voicedBoth": 622
+   },
+   "Tm12": {
+    "n": 1239,
+    "exact": 1239,
+    "sub": 0,
+    "other": 0,
+    "shareExact": 100,
+    "shareSub": 0,
+    "shareOther": 0,
+    "meanErr": 12.9,
+    "voicedBoth": 1239
+   },
+   "HP": {
+    "n": 1246,
+    "same": 1246,
+    "shareSame": 100,
+    "shareOct": 0,
+    "shareOther": 0,
+    "meanAbs": 0.2
+   },
+   "ATT": {
+    "n": 1246,
+    "same": 1246,
+    "shareSame": 100,
+    "shareOct": 0,
+    "shareOther": 0,
+    "meanAbs": 0
+   },
+   "NOISE": {
+    "n": 1246,
+    "same": 1245,
+    "shareSame": 99.9,
+    "shareOct": 0.1,
+    "shareOther": 0,
+    "meanAbs": 1.3
+   }
+  },
+  "synth-749": {
+   "medHz": 749.1,
+   "hpCut": 1124,
+   "T12": {
+    "n": 622,
+    "exact": 0,
+    "sub": 622,
+    "other": 0,
+    "shareExact": 0,
+    "shareSub": 100,
+    "shareOther": 0,
+    "meanErr": 1199.4,
+    "voicedBoth": 622
+   },
+   "Tm12": {
+    "n": 1239,
+    "exact": 1239,
+    "sub": 0,
+    "other": 0,
+    "shareExact": 100,
+    "shareSub": 0,
+    "shareOther": 0,
+    "meanErr": 12.9,
+    "voicedBoth": 1239
+   },
+   "HP": {
+    "n": 1246,
+    "same": 1246,
+    "shareSame": 100,
+    "shareOct": 0,
+    "shareOther": 0,
+    "meanAbs": 0.3
+   },
+   "ATT": {
+    "n": 1246,
+    "same": 1246,
+    "shareSame": 100,
+    "shareOct": 0,
+    "shareOther": 0,
+    "meanAbs": 0
+   },
+   "NOISE": {
+    "n": 1246,
+    "same": 1246,
+    "shareSame": 100,
+    "shareOct": 0,
+    "shareOther": 0,
+    "meanAbs": 0.5
+   }
+  }
+ },
+ "f0_bench_v2": {
+  "synth-329": {
+   "medHz": 328.9,
+   "hpCut": 493,
+   "T12": {
+    "n": 622,
+    "exact": 622,
+    "sub": 0,
+    "other": 0,
+    "shareExact": 100,
+    "shareSub": 0,
+    "shareOther": 0,
+    "meanErr": 13.9,
+    "voicedBoth": 622
+   },
+   "Tm12": {
+    "n": 1239,
+    "exact": 1239,
+    "sub": 0,
+    "other": 0,
+    "shareExact": 100,
+    "shareSub": 0,
+    "shareOther": 0,
+    "meanErr": 12.9,
+    "voicedBoth": 1239
+   },
+   "HP": {
+    "n": 1246,
+    "same": 1245,
+    "shareSame": 99.9,
+    "shareOct": 0,
+    "shareOther": 0.1,
+    "meanAbs": 1.7
+   },
+   "ATT": {
+    "n": 1246,
+    "same": 1246,
+    "shareSame": 100,
+    "shareOct": 0,
+    "shareOther": 0,
+    "meanAbs": 0
+   },
+   "NOISE": {
+    "n": 1246,
+    "same": 1246,
+    "shareSame": 100,
+    "shareOct": 0,
+    "shareOther": 0,
+    "meanAbs": 0.2
+   }
+  },
+  "synth-448": {
+   "medHz": 447.8,
+   "hpCut": 672,
+   "T12": {
+    "n": 622,
+    "exact": 622,
+    "sub": 0,
+    "other": 0,
+    "shareExact": 100,
+    "shareSub": 0,
+    "shareOther": 0,
+    "meanErr": 13.9,
+    "voicedBoth": 622
+   },
+   "Tm12": {
+    "n": 1239,
+    "exact": 1239,
+    "sub": 0,
+    "other": 0,
+    "shareExact": 100,
+    "shareSub": 0,
+    "shareOther": 0,
+    "meanErr": 12.9,
+    "voicedBoth": 1239
+   },
+   "HP": {
+    "n": 1246,
+    "same": 1246,
+    "shareSame": 100,
+    "shareOct": 0,
+    "shareOther": 0,
+    "meanAbs": 0.2
+   },
+   "ATT": {
+    "n": 1246,
+    "same": 1246,
+    "shareSame": 100,
+    "shareOct": 0,
+    "shareOther": 0,
+    "meanAbs": 0
+   },
+   "NOISE": {
+    "n": 1246,
+    "same": 1245,
+    "shareSame": 99.9,
+    "shareOct": 0.1,
+    "shareOther": 0,
+    "meanAbs": 1.3
+   }
+  },
+  "synth-749": {
+   "medHz": 749.1,
+   "hpCut": 1124,
+   "T12": {
+    "n": 622,
+    "exact": 622,
+    "sub": 0,
+    "other": 0,
+    "shareExact": 100,
+    "shareSub": 0,
+    "shareOther": 0,
+    "meanErr": 13.7,
+    "voicedBoth": 622
+   },
+   "Tm12": {
+    "n": 1239,
+    "exact": 1239,
+    "sub": 0,
+    "other": 0,
+    "shareExact": 100,
+    "shareSub": 0,
+    "shareOther": 0,
+    "meanErr": 12.9,
+    "voicedBoth": 1239
+   },
+   "HP": {
+    "n": 1246,
+    "same": 1246,
+    "shareSame": 100,
+    "shareOct": 0,
+    "shareOther": 0,
+    "meanAbs": 0.3
+   },
+   "ATT": {
+    "n": 1246,
+    "same": 1246,
+    "shareSame": 100,
+    "shareOct": 0,
+    "shareOther": 0,
+    "meanAbs": 0
+   },
+   "NOISE": {
+    "n": 1246,
+    "same": 1246,
+    "shareSame": 100,
+    "shareOct": 0,
+    "shareOther": 0,
+    "meanAbs": 0.5
+   }
+  }
+ },
+ "f0_track2": {
+  "оригинал_инструментированный": {
+   "stderr": "INSTR: nanTransitions=29191 voicedToVoicedSelected=0",
+   "voiced_в_кривой": 623,
+   "всего_кадров": 1290,
+   "диагноз": "jumpCost читает несуществующее поле .cents -> все переходы voiced->voiced NaN -> ни один не выбран"
+  },
+  "исправленный_патчем_51": {
+   "report": {
+    "frames": 1290,
+    "voiced": 1246,
+    "framesWithManyCands": 1245
+   },
+   "voiced_в_кривой": 1246,
+   "скачки_больше_100ц": 0,
+   "медиана_cents": 6396.036061184367,
+   "истина": "6400±45 (329Гц с вибрато)"
+  }
+ }
+}

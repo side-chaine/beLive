@@ -1,0 +1,7 @@
+4f261bb23dd803b24a125a2f873f6f1fc5c3ad214e4061f5b938d82f7ec70fbb  00-README-DELTA.md
+bf36aa67e810e816fb3b65c34965083ace048429943e08e9e6ff54b11b9bd449  01-bench/diag-candidates.mjs
+689adcf61ea7f3be6a070eabc6d5ba40766b0c9c00569ec1b90967a3c48a18dd  01-bench/f0-bench.mjs
+65c2876eef682e6a78bd0cc350fd442da82b78a806a98bb7e0d10842a7e4e1ca  01-bench/f0-bench2.mjs
+fadea00ac313a62055fbece34d60ab4bffa270e8f462f0bb72f90f089c6796ae  01-bench/f0-track2.mjs
+827c879e8ebfd2716f77d2c1e0458746a7bf6fc1834ff92f7ce22ce5238f57a4  01-bench/truth-vs-ours.mjs
+d8fa4f6920ff1d428aa9c8d2c146afa15fda1ccac8c77762a0ca9c4ecc54284c  02-numbers/BENCH-v1-vs-v2.md

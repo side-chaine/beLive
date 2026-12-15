@@ -1,0 +1,253 @@
+- generic [ref=f1e2]:
+  - generic:
+    - generic [ref=f1e29]:
+      - generic [ref=f1e30]:
+        - button "Открыть Холл" [ref=f1e31] [cursor=pointer]: beLive
+        - generic "Metallica - The Unforgiven II" [ref=f1e308]: M
+      - generic [ref=f1e33]:
+        - generic [ref=f1e34]:
+          - button "Concert" [ref=f1e35] [cursor=pointer]
+          - button "Karaoke" [ref=f1e36] [cursor=pointer]
+        - button "beLive — open feed" [ref=f1e37] [cursor=pointer]:
+          - generic [ref=f1e39]:
+            - generic [ref=f1e40]: b
+            - generic: e
+            - generic [ref=f1e41]: L
+            - generic: ive
+        - generic [ref=f1e42]:
+          - button "Rehearsal" [ref=f1e43] [cursor=pointer]
+          - button "Live" [ref=f1e44] [cursor=pointer]
+      - generic [ref=f1e46]:
+        - button "Catalog" [ref=f1e47] [cursor=pointer]
+        - button "🎤" [ref=f1e48] [cursor=pointer]
+    - generic:
+      - generic [ref=f1e1291]:
+        - button "Verse 1" [ref=f1e1292] [cursor=pointer]:
+          - generic [ref=f1e1294]:
+            - generic [ref=f1e1296]:
+              - generic [aria-hidden]: I
+            - generic [ref=f1e1298]:
+              - generic [aria-hidden]: II
+          - button "Start loop" [ref=f1e1733]:
+            - generic [aria-hidden] [ref=f1e1300]: ∞
+        - button "Verse 2" [ref=f1e1734] [cursor=pointer]:
+          - generic [ref=f1e1303]:
+            - generic [ref=f1e1305]:
+              - generic [aria-hidden]: I
+            - generic [ref=f1e1307]:
+              - generic [aria-hidden]: II
+          - button "Start loop" [active] [ref=f1e1735]:
+            - generic [aria-hidden] [ref=f1e1309]: ∞
+        - button "Pre-Chorus" [ref=f1e1310] [cursor=pointer]:
+          - button "Start loop" [ref=f1e1736]:
+            - generic [aria-hidden] [ref=f1e1313]: ∞
+        - button "Chorus 1" [ref=f1e1314] [cursor=pointer]:
+          - generic [ref=f1e1316]:
+            - generic [ref=f1e1318]:
+              - generic [aria-hidden]: I
+            - generic [ref=f1e1320]:
+              - generic [aria-hidden]: II
+          - button "Start loop" [ref=f1e1321]:
+            - generic [aria-hidden] [ref=f1e1322]: ∞
+        - button "Verse 3" [ref=f1e1323] [cursor=pointer]:
+          - generic [ref=f1e1325]:
+            - generic [ref=f1e1327]:
+              - generic [aria-hidden]: I
+            - generic [ref=f1e1329]:
+              - generic [aria-hidden]: II
+          - button "Start loop" [ref=f1e1330]:
+            - generic [aria-hidden] [ref=f1e1331]: ∞
+        - button "Pre-Chorus" [ref=f1e1332] [cursor=pointer]:
+          - button "Start loop" [ref=f1e1334]:
+            - generic [aria-hidden] [ref=f1e1335]: ∞
+        - button "Chorus 2" [ref=f1e1336] [cursor=pointer]:
+          - generic [ref=f1e1338]:
+            - generic [ref=f1e1340]:
+              - generic [aria-hidden]: I
+            - generic [ref=f1e1342]:
+              - generic [aria-hidden]: II
+          - button "Start loop" [ref=f1e1343]:
+            - generic [aria-hidden] [ref=f1e1344]: ∞
+        - button "Solo" [ref=f1e1345] [cursor=pointer]:
+          - button "Start loop" [ref=f1e1347]:
+            - generic [aria-hidden] [ref=f1e1348]: ∞
+        - button "Bridge" [ref=f1e1349] [cursor=pointer]:
+          - button "Start loop" [ref=f1e1351]:
+            - generic [aria-hidden] [ref=f1e1352]: ∞
+        - button "Pre-Chorus" [ref=f1e1353] [cursor=pointer]:
+          - button "Start loop" [ref=f1e1355]:
+            - generic [aria-hidden] [ref=f1e1356]: ∞
+        - button "Chorus 3" [ref=f1e1357] [cursor=pointer]:
+          - generic [ref=f1e1359]:
+            - generic [ref=f1e1361]:
+              - generic [aria-hidden]: I
+            - generic [ref=f1e1363]:
+              - generic [aria-hidden]: II
+            - generic [ref=f1e1365]:
+              - generic [aria-hidden]: III
+          - button "Start loop" [ref=f1e1366]:
+            - generic [aria-hidden] [ref=f1e1367]: ∞
+        - button "Outro" [ref=f1e1368] [cursor=pointer]:
+          - button "Start loop" [ref=f1e1370]:
+            - generic [aria-hidden] [ref=f1e1371]: ∞
+      - generic [ref=f1e1374]:
+        - generic [ref=f1e1725]: Lay beside me, under wicked sky
+        - generic [ref=f1e1727]: Through black of day, dark of night
+        - generic [ref=f1e1728]: We share this, paralysed
+        - generic [ref=f1e1729]: The door cracks open
+      - generic [ref=f1e691]:
+        - generic [ref=f1e692]:
+          - generic [ref=f1e693]: M
+          - generic [ref=f1e694]:
+            - button "Studio" [ref=f1e695] [cursor=pointer]
+            - button "Quest" [ref=f1e696] [cursor=pointer]
+            - button "Show" [ref=f1e697] [cursor=pointer]
+            - button "Split" [ref=f1e698] [cursor=pointer]
+            - button "Styles" [ref=f1e699] [cursor=pointer]
+            - button "Notes" [ref=f1e700] [cursor=pointer]
+            - button "🤖" [ref=f1e701] [cursor=pointer]
+          - generic [ref=f1e702]:
+            - generic [ref=f1e703]:
+              - 'generic "V3-stems: Inst-фейдер = уровень минуса (music-bus); no-stems: инструментал-мастер (как в V2)" [ref=f1e704] [cursor=pointer]': Inst 100
+              - button "Play" [ref=f1e1737] [cursor=pointer]
+              - generic "Vocals volume" [ref=f1e711] [cursor=pointer]: Voc 100
+            - group "Playback tempo" [ref=f1e712]:
+              - button "Slow down 5 percent" [ref=f1e713] [cursor=pointer]:
+                - text: B
+                - generic [ref=f1e714]: −5
+              - button "Original tempo 100 percent" [ref=f1e715] [cursor=pointer]:
+                - text: P
+                - generic: 100%
+              - button "Speed up 5 percent" [ref=f1e716] [cursor=pointer]:
+                - text: M
+                - generic [ref=f1e717]: "+5"
+            - generic [ref=f1e718]:
+              - button "VMix OFF" [ref=f1e1039] [cursor=pointer]
+              - button "🎤 OFF" [ref=f1e720] [cursor=pointer]
+          - button "Sync" [ref=f1e721] [cursor=pointer]
+          - button "Тон" [ref=f1e722] [cursor=pointer]
+          - button "DNA" [ref=f1e723] [cursor=pointer]
+          - button "Collapse dock" [ref=f1e1379] [cursor=pointer]: ▾
+        - generic [ref=f1e1566]:
+          - generic [ref=f1e1567]:
+            - generic [ref=f1e1568]: Route
+            - generic [ref=f1e1569]:
+              - generic [ref=f1e1570]:
+                - generic [ref=f1e1571]: Send music to
+                - combobox [ref=f1e1572]:
+                  - option "System speakers" [selected]
+                  - option "Device …"
+              - button "SPLIT" [ref=f1e1573] [cursor=pointer]
+              - generic [ref=f1e1575]:
+                - generic [ref=f1e1576]: Music with me
+                - slider [ref=f1e1577] [cursor=pointer]: "15"
+                - generic [ref=f1e1578]: 15%
+            - generic [ref=f1e1579]:
+              - generic [ref=f1e1580]: Timing
+              - generic [ref=f1e1581]:
+                - generic [ref=f1e1582]: Adjust timing on
+                - combobox [ref=f1e1583]:
+                  - option "Headphones" [selected]
+                  - option "Speakers"
+              - generic [ref=f1e1584]:
+                - generic [ref=f1e1585]: 🎧
+                - combobox [ref=f1e1586]:
+                  - option "Default" [selected]
+                  - option "Device …"
+          - generic [ref=f1e1587]:
+            - generic [ref=f1e1588]: Line Up
+            - generic [ref=f1e1589]:
+              - button "🔒 Adjust" [disabled]:
+                - generic: 🔒
+                - generic: Adjust
+          - generic [ref=f1e1590]:
+            - generic [ref=f1e1591]:
+              - generic [ref=f1e1592]: Auto Mix
+              - generic [ref=f1e1593]:
+                - button [ref=f1e1594]
+                - generic [ref=f1e1595]: Back Vocal
+                - slider [ref=f1e1596] [cursor=pointer]: "30"
+                - generic [ref=f1e1597]: 30%
+            - generic [ref=f1e1598]:
+              - generic [ref=f1e1599]:
+                - generic [ref=f1e1600]:
+                  - button [ref=f1e1601] [cursor=pointer]
+                  - generic [ref=f1e1602]: Intro
+                  - slider [ref=f1e1603] [cursor=pointer]: "30"
+                  - generic [ref=f1e1604]: 30%
+                - generic [ref=f1e1606]:
+                  - button [ref=f1e1607] [cursor=pointer]
+                  - generic [ref=f1e1608]: Intro
+                  - slider [ref=f1e1609] [cursor=pointer]: "30"
+                  - generic [ref=f1e1610]: 30%
+              - generic [ref=f1e1611]:
+                - generic [ref=f1e1612]:
+                  - button [ref=f1e1613] [cursor=pointer]
+                  - generic [ref=f1e1614]: Verse
+                  - slider [ref=f1e1615] [cursor=pointer]: "30"
+                  - generic [ref=f1e1616]: 30%
+                - generic [ref=f1e1618]:
+                  - button [ref=f1e1619] [cursor=pointer]
+                  - generic [ref=f1e1620]: Verse
+                  - slider [ref=f1e1621] [cursor=pointer]: "30"
+                  - generic [ref=f1e1622]: 30%
+              - generic [ref=f1e1623]:
+                - generic [ref=f1e1624]:
+                  - button [ref=f1e1625] [cursor=pointer]
+                  - generic [ref=f1e1626]: Pre-chorus
+                  - slider [ref=f1e1627] [cursor=pointer]: "30"
+                  - generic [ref=f1e1628]: 30%
+                - generic [ref=f1e1630]:
+                  - button [ref=f1e1631] [cursor=pointer]
+                  - generic [ref=f1e1632]: Pre-chorus
+                  - slider [ref=f1e1633] [cursor=pointer]: "30"
+                  - generic [ref=f1e1634]: 30%
+              - generic [ref=f1e1635]:
+                - generic [ref=f1e1636]:
+                  - button [ref=f1e1637] [cursor=pointer]
+                  - generic [ref=f1e1638]: Chorus
+                  - slider [ref=f1e1639] [cursor=pointer]: "30"
+                  - generic [ref=f1e1640]: 30%
+                - generic [ref=f1e1642]:
+                  - button [ref=f1e1643] [cursor=pointer]
+                  - generic [ref=f1e1644]: Chorus
+                  - slider [ref=f1e1645] [cursor=pointer]: "30"
+                  - generic [ref=f1e1646]: 30%
+              - generic [ref=f1e1647]:
+                - generic [ref=f1e1648]:
+                  - button [ref=f1e1649] [cursor=pointer]
+                  - generic [ref=f1e1650]: Bridge
+                  - slider [ref=f1e1651] [cursor=pointer]: "30"
+                  - generic [ref=f1e1652]: 30%
+                - generic [ref=f1e1654]:
+                  - button [ref=f1e1655] [cursor=pointer]
+                  - generic [ref=f1e1656]: Bridge
+                  - slider [ref=f1e1657] [cursor=pointer]: "30"
+                  - generic [ref=f1e1658]: 30%
+              - generic [ref=f1e1659]:
+                - generic [ref=f1e1660]:
+                  - button [ref=f1e1661] [cursor=pointer]
+                  - generic [ref=f1e1662]: Outro
+                  - slider [ref=f1e1663] [cursor=pointer]: "30"
+                  - generic [ref=f1e1664]: 30%
+                - generic [ref=f1e1666]:
+                  - button [ref=f1e1667] [cursor=pointer]
+                  - generic [ref=f1e1668]: Outro
+                  - slider [ref=f1e1669] [cursor=pointer]: "30"
+                  - generic [ref=f1e1670]: 30%
+        - generic [ref=f1e729] [cursor=pointer]: 1:28 / 6:36
+      - button "Открыть AI-тренера Билли" [ref=f1e1381] [cursor=pointer]
+      - complementary "AI Coach" [ref=f1e1437]:
+        - generic [ref=f1e1438]:
+          - button "Развернуть AI Coach" [ref=f1e1685] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f1e1440]: ✦
+          - generic [aria-hidden] [ref=f1e1686]: AI
+      - complementary:
+        - generic [ref=f1e1459]:
+          - 'img "Полотно питча: контур эталона и голос, швы «не сужу»" [ref=f1e1461]'
+          - 'generic "Пич: zoom" [ref=f1e1462]':
+            - button "Приблизить" [ref=f1e1463] [cursor=pointer]: +
+            - button "Отдалить" [ref=f1e1464] [cursor=pointer]: −
+            - button "Fullscreen PitchLine" [ref=f1e1465] [cursor=pointer]: ⛶
+  - link "BPM data by GetSongBPM":
+    - /url: https://getsongbpm.com/

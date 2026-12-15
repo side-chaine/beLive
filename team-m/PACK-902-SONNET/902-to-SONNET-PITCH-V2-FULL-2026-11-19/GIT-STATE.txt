@@ -1,0 +1,26 @@
+GIT STATE · снято 2026-11-19T14:18Z
+
+ветка: sandbox
+HEAD: 619dad2 2026-11-19 Пич: плейхед влево, шкала не дёргается, явный источник главнее бриджа
+origin/main: bc6f11e 2026-11-18 Merge pull request #94 from side-chaine/806/subblock-map-fix
+ahead/behind (origin/main...HEAD): 35	23
+
+Изменённые, но не закоммиченные файлы:
+   M .gitignore
+   M package.json
+   M src/App.tsx
+   M src/audio/pitch/pitch-engine.ts
+   M src/audio/pitch/types.ts
+   M src/components/PitchTab.tsx
+   M src/sandbox702/pitch/__tests__/pitchviz.test.ts
+   M src/sandbox702/pitch/metrics.ts
+   M src/sandbox702/pitch/pitchviz.ts
+   M src/stores/pitch.store.ts
+   M src/stores/user-profile.store.ts
+   M src/types/user.types.ts
+
+Не отслеживается git (только рабочее дерево):
+  src/sandbox702 — в git 44 файла; гейт источника, контракт pitchviz, стор публикации,
+  бридж PitchVizBridge и новые тесты — только в рабочем дереве (попадут в этот пакет)
+  team-m/** — не отслеживается целиком
+  .tmp-* в корне — артефакты замеров, в пакет не входят

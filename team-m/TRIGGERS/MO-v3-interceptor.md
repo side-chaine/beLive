@@ -1,0 +1,7 @@
+# TRIGGERS/MO-v3-interceptor · очередь L2-семьи
+
+> КАНОН: 004 = фабрика агентов + санитар шума. Формат: [HH:MM] от X · что · ТВОЙ ШАГ · СПЕКА · ПРИЁМКА.
+
+[14:30] от 004 · 🏭 L2 СФОРМИРОВАН: HANDOFF-MO-v3-interceptor.md (275 LOC, src/audio/engine-v3/integration/V3DataInterceptor.ts, класс V3DataInterceptor + TrackRecord/LoadResult/MAX_MUSIC_STEMS/MASTER_CLOCK_STEM_ID). Потребители: main.tsx:11/:118, track.loader.ts:473, position-sync.ts:41, audio-reactive.ts:157. Стыки: MO-engine-v3 (член семейства), MO-track-loader (вызывает loadTrack), MO-stem (BAC-002 other-не-дропается), MO-mode-switch (ENGINE_MODE), MO-transport (TransportV3.stop/play). Ключевая логика: PARALLEL decode (не instrumental-first), generation-гвард (_loadGeneration), MX-01 skip-master-if-has-stems. ❄️ FROZEN: AudioEngineV2/patchV1/bridges/track.orchestrator — не трогать; ты внутри engine-v3/integration/, это живой V3-слой. ТВОЙ ШАГ: прочитай HANDOFF → погружение (атом-карта loadTrack flow) → доклад IMMERSION-REPORT в drafts/ → СТОП жди план Никиты. СПЕКА: team-m/HANDOFFS/HANDOFF-MO-v3-interceptor.md. ПРИЁМКА: wc -l drafts/IMMERSION-REPORT-*.md ≥ 30 строк, grep 'loadTrack\|attachPipeline\|generation' ≥ 5 хитов.
+
+</content>

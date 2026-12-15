@@ -1,0 +1,36 @@
+{
+  "runId": "contour-gate-2026-12-11",
+  "method": "browser (dev server :3000), real modules via dynamic import, ensureF1Source on real vocals blob",
+  "variantSequence": "X -> Y -> clear -> X",
+  "instrumentalSource": "vocal_mp3_placeholder",
+  "instrumentalPlaceholderReason": "required_slot_only",
+  "bpmKeyEvidenceFromInstrumental": "NOT USED",
+  "midiReference": "NOT USED (collateral only per task)",
+  "BTH": {
+    "file": "C:/Users/nikit/Desktop/Референсы/Linkin Park - Breaking the Habit_vocals.mp3",
+    "sha256": "14f04e7b52f66f7499f92f736ad0d74e2b12bba9ceae912fff6b8082c4ad7c41",
+    "x1": { "notes": 290, "digest16": "94b5203512ca1a2c" },
+    "y": { "notes": 246, "digest16": "7fbc1364bca2e076" },
+    "x2": { "notes": 290, "digest16": "94b5203512ca1a2c" },
+    "x1_vs_y": "DIFFERENT",
+    "y_vs_baseline": "SAME (Y = control params = f1Params default, unit deep-equal)",
+    "x2_vs_x1": "SAME"
+  },
+  "FTI": {
+    "file": "C:/Users/nikit/Desktop/Референсы/10-from-the-inside._bs6stem_mt_0_vocals.mp3",
+    "sha256": "bd8bbe8ac133eb42698ac0d79134e244f03a3d6900322ae6555a6c78c4f1080d",
+    "x1": { "notes": 265, "digest16": "c014b8d94dbbe26a" },
+    "y": { "notes": 242, "digest16": "ed86e94b6c8d2b04" },
+    "x2": { "notes": 265, "digest16": "c014b8d94dbbe26a" },
+    "x1_vs_y": "DIFFERENT",
+    "y_vs_baseline": "SAME (Y = control params)",
+    "x2_vs_x1": "SAME"
+  },
+  "consoleErrors": "0 в ходе контурных прогонов; в общем логе были сетевые ошибки auth.mybelive.com и telegram-widget, к детектору не относятся",
+  "notVerified": [
+    "MIDI-эталон не использован (collateral only по заданию)",
+    "контур снят через ensureF1Source в браузере на реальном vocals blob, а не через полный UI-плейбек/отрисовку",
+    "Y=baseline доказан равенством параметров Y дефолту (unit) и digest Y != X; отдельного baseline-дампа на этом же аудио нет (прежний 260-дамп неатрибутируем)",
+    "FTI instrumental отсутствует: форма требовала слот, использован тот же vocal MP3 как placeholder; F1-контур считается из vocalsUrl (f1-precompute.service.ts:183-185)"
+  ]
+}

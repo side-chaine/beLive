@@ -1,0 +1,126 @@
+{
+  "url": "http://localhost:5173/?fixture=reference",
+  "data": {
+    "head": "ШТАБ 17",
+    "headParts": [
+      "ШТАБ",
+      "17",
+      ""
+    ],
+    "placeholder": "Поиск агентов...",
+    "count": "17",
+    "staffRows": 2,
+    "groups": [
+      {
+        "cls": "an-group staff",
+        "title": "ШТАБ",
+        "rows": 2,
+        "h": 96,
+        "y": 161
+      }
+    ],
+    "groupsCount": 1,
+    "activeExists": true,
+    "cardsCount": 3,
+    "cards": [
+      {
+        "title": "B08 · fix",
+        "state": "Работает",
+        "pct": "65%",
+        "cls": "an-task-card ok"
+      },
+      {
+        "title": "B08 · markers",
+        "state": "Ждёт проверки",
+        "pct": "0%",
+        "cls": "an-task-card wait"
+      },
+      {
+        "title": "MO-release",
+        "state": "Блокер",
+        "pct": "0%",
+        "cls": "an-task-card bad"
+      }
+    ],
+    "anBox": {
+      "x": 17,
+      "y": 93,
+      "w": 298,
+      "h": 831,
+      "right": 315,
+      "bottom": 924,
+      "scrollHeight": 831,
+      "clientHeight": 831,
+      "scrollTop": 0
+    },
+    "leftBox": {
+      "x": 16,
+      "y": 92,
+      "w": 300,
+      "h": 833,
+      "right": 316,
+      "bottom": 925
+    },
+    "roadmap": {
+      "x": 334,
+      "y": 92,
+      "w": 1312,
+      "h": 106,
+      "right": 1646,
+      "bottom": 198
+    },
+    "center": {
+      "x": 334,
+      "y": 214,
+      "w": 940,
+      "h": 711,
+      "right": 1274,
+      "bottom": 925
+    },
+    "right": {
+      "x": 1290,
+      "y": 214,
+      "w": 356,
+      "h": 711,
+      "right": 1646,
+      "bottom": 925
+    },
+    "reportCards": 1,
+    "reportRows": 4,
+    "agentSub": "Свободен",
+    "doc": {
+      "scrollW": 1672,
+      "clientW": 1672,
+      "scrollH": 941,
+      "clientH": 941,
+      "bodyScrollW": 1672,
+      "bodyScrollH": 941
+    },
+    "moGroups": []
+  },
+  "searchCheck": {
+    "withQ": {
+      "groups": [
+        "ШТАБ",
+        "MO · live",
+        "MO · formed",
+        "MO · new"
+      ],
+      "groupCount": 4,
+      "anScrollH": 1212,
+      "anClientH": 831
+    },
+    "cleared": {
+      "groupCount": 1,
+      "groups": [
+        "ШТАБ"
+      ],
+      "anScrollH": 831,
+      "anClientH": 831
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

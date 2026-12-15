@@ -87,6 +87,44 @@ export interface UserProfilePreferences {
   theme?: string;
   language?: string;
   billyMood?: BillyMood;
+  /** TASK A: строгая октава по умолчанию + явный, протухающий профиль певца. */
+  vocalProfile?: VocalProfile;
+}
+
+/**
+ * k* не должен становиться пожизненным приговором голоса.
+ * 'pinned' ставит только пользователь; оценщик в этом режиме ничего не меняет молча.
+ */
+export interface VocalProfile {
+  octShiftK: -1 | 0 | 1 | null;
+  octShiftMode: 'auto' | 'pinned';
+  /** ISO-время последнего подтверждения; null = никогда не подтверждался. */
+  octShiftConfirmedAt: string | null;
+  /** Сколько независимых сессий подряд дали тот же k. Авто-пин предлагается при >= 2. */
+  octShiftSessions: number;
+  /** После TTL k обнуляется и переоценивается: голос меняется, приговор — нет. */
+  octShiftTtlDays: number;
+}
+
+export const VOCAL_PROFILE_TTL_DAYS = 30;
+
+export function defaultVocalProfile(): VocalProfile {
+  return {
+    octShiftK: null,
+    octShiftMode: 'auto',
+    octShiftConfirmedAt: null,
+    octShiftSessions: 0,
+    octShiftTtlDays: VOCAL_PROFILE_TTL_DAYS,
+  };
+}
+
+/** Протухший auto-профиль = строгая оценка (k=null), а не доверие старому k. */
+export function isVocalProfileExpired(p: VocalProfile, now: Date = new Date()): boolean {
+  if (p.octShiftMode === 'pinned') { return false; }
+  if (!p.octShiftConfirmedAt) { return true; }
+  const t = Date.parse(p.octShiftConfirmedAt);
+  if (!Number.isFinite(t)) { return true; }
+  return now.getTime() - t > p.octShiftTtlDays * 86400000;
 }
 
 export interface GuestMigrationResult {

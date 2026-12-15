@@ -1,0 +1,17 @@
+{
+  "v": 2,
+  "idem": "fac1fffb7a51b07ed55cfc9419e25be35090ad9ff5adbf638cbeae289a75ac1f",
+  "kind": "chat",
+  "agent": "003_Dock",
+  "task": "mirror-ui-check",
+  "session": "ses_fad20d300ffekmPjBboevSxExD",
+  "text": "[mirror-ui-check] проверка зеркала door → PULSE",
+  "createdAt": "2026-10-19T12:06:15.989Z",
+  "updatedAt": "2026-10-19T15:10:20.945Z",
+  "status": "running",
+  "attempts": 1,
+  "sentAt": "2026-10-19T12:06:16.038Z",
+  "deliveredAt": null,
+  "lastError": null,
+  "sessionAgent": "007"
+}

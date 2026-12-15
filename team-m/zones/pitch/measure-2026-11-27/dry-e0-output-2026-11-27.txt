@@ -1,0 +1,85 @@
+dt = 0.02321995 s (23.2200 мс), node v20.20.2, esbuild 0.21.5
+
+=== 1. ГРАНИЦА Lmax (одиночный excursion вверх-назад, плато 500 мс) ===
+ms    кадров  runLen  класс          свёрнут
+100   4       4       SHORT_GLITCH    ДА
+100   5       5       SHORT_GLITCH    ДА
+150   6       6       SHORT_GLITCH    ДА
+150   7       7       SHORT_GLITCH    ДА
+180   8       8       SHORT_GLITCH    ДА
+180   9       9       TRUE_MOVE       нет
+185   8       8       SHORT_GLITCH    ДА
+185   9       9       TRUE_MOVE       нет
+190   8       8       SHORT_GLITCH    ДА
+190   9       9       TRUE_MOVE       нет
+195   8       8       SHORT_GLITCH    ДА
+195   9       9       TRUE_MOVE       нет
+200   9       9       TRUE_MOVE       нет
+200   10      10      TRUE_MOVE       нет
+205   9       9       TRUE_MOVE       нет
+205   10      10      TRUE_MOVE       нет
+215   9       9       TRUE_MOVE       нет
+215   10      10      TRUE_MOVE       нет
+300   13      13      TRUE_MOVE       нет
+300   14      14      TRUE_MOVE       нет
+→ первая НЕсвёрнутая длина: 9 кадров (208.98 мс), target 180 мс
+
+=== 2. Ступеньки и глиссандо ===
+long_up:   folds 0, фрагменты TRUE_MOVE
+long_down: folds 0, фрагменты TRUE_MOVE
+gliss:     folds 0, фрагменты —
+
+=== 3. Качели (4 колебания = 8 нот) ===
+BPM  нота   кадров  фрагменты                        свёрнуто
+90   333    14      TRUE_MOVE(14) TRUE_MOVE(14) TRUE_MOVE(14) TRUE_MOVE(14) TRUE_MOVE(14) TRUE_MOVE(14) TRUE_MOVE(14) TRUE_MOVE(36) 0
+90   167    7       INTERVAL(7) INTERVAL(7) INTERVAL(7) INTERVAL(7) INTERVAL(7) INTERVAL(7) INTERVAL(7) TRUE_MOVE(29) 0
+120  250    11      TRUE_MOVE(11) TRUE_MOVE(11) TRUE_MOVE(11) TRUE_MOVE(11) TRUE_MOVE(11) TRUE_MOVE(11) TRUE_MOVE(11) TRUE_MOVE(33) 0
+120  125    5       INTERVAL(5) INTERVAL(5) INTERVAL(5) INTERVAL(5) INTERVAL(5) INTERVAL(5) TRUE_MOVE(27) 0
+160  188    8       INTERVAL(8) INTERVAL(8) INTERVAL(8) INTERVAL(8) INTERVAL(8) INTERVAL(8) INTERVAL(8) TRUE_MOVE(30) 0
+160  94     4       INTERVAL(4) INTERVAL(4) INTERVAL(4) INTERVAL(4) INTERVAL(4) INTERVAL(4) TRUE_MOVE(26) 0
+
+=== 4. Near-octave и гармонический лок ===
+11 st: folds 0, фрагменты —
+13 st: folds 0, фрагменты —
+19 st (1900¢): folds 0, фрагменты —
+
+=== 5. Вдохи (после stabilizeFrames) ===
+50 мс: дыр до 2, после 0  ← закрыт
+90 мс: дыр до 4, после 4
+150 мс: дыр до 6, после 6
+
+=== 6. Контроли ===
+flat 1000 мс: folds 0, фрагменты 0
+bend ±200¢:   folds 0, фрагменты 0
+
+=== 7. Один и тот же 8-кадровый (186 мс) выход, четыре контекста ===
+вверх-назад, соседи равны:   folds 8 · SHORT_GLITCH
+вверх-и-остаться (188 мс):   folds 0 · TRUE_MOVE
+вверх-назад, соседи разные:  folds 0 · TRUE_MOVE
+двойная октава 2400¢:        folds 0 · —
+две волны по 186 мс:         folds 8 · INTERVAL,SHORT_GLITCH,TRUE_MOVE
+
+=== 8. W2: сколько колебаний выдерживает защиту (кадров на ноту) ===
+кадров  колеб.  folds  фрагменты
+7       1       7      SHORT_GLITCH(7)
+7       2       7      INTERVAL(7) SHORT_GLITCH(7) TRUE_MOVE(29)
+7       3       0      INTERVAL(7) INTERVAL(7) INTERVAL(7) INTERVAL(7) INTERVAL(7) TRUE_MOVE(29)
+7       4       0      INTERVAL(7) INTERVAL(7) INTERVAL(7) INTERVAL(7) INTERVAL(7) INTERVAL(7) INTERVAL(7) TRUE_MOVE(29)
+8       1       8      SHORT_GLITCH(8)
+8       2       8      INTERVAL(8) SHORT_GLITCH(8) TRUE_MOVE(30)
+8       3       0      INTERVAL(8) INTERVAL(8) INTERVAL(8) INTERVAL(8) INTERVAL(8) TRUE_MOVE(30)
+8       4       0      INTERVAL(8) INTERVAL(8) INTERVAL(8) INTERVAL(8) INTERVAL(8) INTERVAL(8) INTERVAL(8) TRUE_MOVE(30)
+9       1       0      TRUE_MOVE(9) TRUE_MOVE(31)
+9       2       0      TRUE_MOVE(9) TRUE_MOVE(9) TRUE_MOVE(9) TRUE_MOVE(31)
+9       3       0      TRUE_MOVE(9) TRUE_MOVE(9) TRUE_MOVE(9) TRUE_MOVE(9) TRUE_MOVE(9) TRUE_MOVE(31)
+9       4       0      TRUE_MOVE(9) TRUE_MOVE(9) TRUE_MOVE(9) TRUE_MOVE(9) TRUE_MOVE(9) TRUE_MOVE(9) TRUE_MOVE(9) TRUE_MOVE(31)
+11      1       0      TRUE_MOVE(11) TRUE_MOVE(33)
+11      2       0      TRUE_MOVE(11) TRUE_MOVE(11) TRUE_MOVE(11) TRUE_MOVE(33)
+11      3       0      TRUE_MOVE(11) TRUE_MOVE(11) TRUE_MOVE(11) TRUE_MOVE(11) TRUE_MOVE(11) TRUE_MOVE(33)
+11      4       0      TRUE_MOVE(11) TRUE_MOVE(11) TRUE_MOVE(11) TRUE_MOVE(11) TRUE_MOVE(11) TRUE_MOVE(11) TRUE_MOVE(11) TRUE_MOVE(33)
+
+=== 9. Две волны: направление первого хода ===
+L=7 вверх-первый: folds 7, SHORT_GLITCH 1, INTERVAL,SHORT_GLITCH,TRUE_MOVE
+L=7 вниз-первый: folds 7, SHORT_GLITCH 1, INTERVAL,SHORT_GLITCH,TRUE_MOVE
+L=8 вверх-первый: folds 8, SHORT_GLITCH 1, INTERVAL,SHORT_GLITCH,TRUE_MOVE
+L=8 вниз-первый: folds 8, SHORT_GLITCH 1, INTERVAL,SHORT_GLITCH,TRUE_MOVE

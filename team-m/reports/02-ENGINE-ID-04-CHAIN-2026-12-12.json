@@ -1,0 +1,129 @@
+{
+  "runId": "02-ENGINE-ID-04-CHAIN-2026-12-12",
+  "mode": "READ-ONLY",
+  "repo": {
+    "path": "/home/nikit/projects/beLive",
+    "branch": "pitch-solutions-2026-12-10",
+    "head": "b9fdeb0",
+    "unpublishedDiff": "2 files"
+  },
+  "sources": [
+    { "path": "C:/Users/nikit/Desktop/02_to_04_Migration.md", "sha256": "348cdd8e241a4f09bd1bffce6f195091312d2f2b93c034a7a39a6c8b60a15f32" },
+    { "path": "C:/Users/nikit/Desktop/02_Code_Proofs.md", "sha256": "a41b490585c699a62b48293a249431862f51bef748b4ea5d396a244c0a379207" }
+  ],
+  "agents": [
+    { "stage": "A", "role": "explore repo scout", "contribution": "карта файлов/символов/флагов 04, два пути сегментации" },
+    { "stage": "B-D", "role": "001 CEO-Архитектор", "contribution": "фактический path, сопоставление A/B, DIRECT REUSE NO, миграция D" },
+    { "stage": "E", "role": "002 Скептик-Стрессор", "contribution": "red team: ТРЕБУЕТ ПАТЧА по подпунктам A7/I-O, ядро NO/D держится" },
+    { "stage": "B-D rev", "role": "001", "contribution": "все 5 ударов приняты, исправленный §3" },
+    { "stage": "verdict", "role": "009 Независимый эксперт", "contribution": "PASS ядра, уточнения A7/D05/грейды, golden-банк да" }
+  ],
+  "stageA_map": {
+    "productionF1Path": "f1-precompute.service.ts:183 -> ensureF1Source f1-source.ts:131 -> analyzeVocalsFrames upcoming-notes.ts:882 -> stabilizeFrames f1-source.ts:166 -> buildF1Source:179 -> buildContour buildContour.ts:82",
+    "secondPathNoProductionCaller": "analyzeVocalsUrl upcoming-notes.ts:923 -> analyzePcmChunked:727 -> frameStream:741 -> stabilize:755 -> segmentByHysteresis:760 -> markOctaveAmbiguity:766 (or framesToNotes:759 if legacySegmentation)",
+    "core": ["detectFrameMidi upcoming-notes.ts:204", "computeCmnd pitch/yin-core.ts:16", "fundamentalAbsent pitch/odd-comb.ts:36", "applyOctaveEvidence pitch/octave-evidence.ts:171", "applySubharmonicLift pitch/subharmonic-lift.ts:155", "pickWindowV2 pitch/window-v2.ts:17"],
+    "micPath": ["src/audio/pitch/yin-detect.ts:57", "src/audio/pitch/yin-processor.js:76"],
+    "flags": {
+      "octMode": "upcoming-notes.ts:68 (default off)",
+      "preferHarmonicOctave": "upcoming-notes.ts:70, default true (:244)",
+      "residueMode": ":76", "octProvenMode": ":87", "octMargin": ":94", "tolerance": ":96",
+      "octaveEvidence": ":110", "subharmonicLift": ":120", "octaveDipLift": ":60",
+      "legacySegmentation": ":56", "keepSpikes": ":58",
+      "hystCents/confirmFrames/bridgeFrames": ":52-54, defaults 70/2/4 (:518-520)",
+      "?variant": "pitchline/ab-variant.ts:7-21"
+    }
+  },
+  "stageB_path04": {
+    "audio": "vocals blob URL",
+    "frames": "analyzeVocalsFrames upcoming-notes.ts:882 (frameStream:650)",
+    "f0Cents": "detectFrameMidi:204 (computeCmnd yin-core.ts:16; clamp :221-222,:365; octave branches :283-346; fundamentalAbsent :245,:352; preferHarmonicOctave :244; midiF :370)",
+    "frameDecision": "depth/amb/octFlag (:362) + octave branches",
+    "stabilize": "stabilizeFrames upcoming-notes.ts:405, called f1-source.ts:166; hole fill :434-446",
+    "segmentDecision": "buildContour buildContour.ts:110-138 (jump 300 f1-source.ts:85, confirm 2, gap 1.5 hop, no bridge; anchor follows pitch :124-135)",
+    "noteEvents": "buildContour.ts:142-165 (minNoteMs = 6 hop)",
+    "f1Verdict": "buildF1Source f1-source.ts:96-105; identity :149-157; R2 r2.ts:110",
+    "timebase": "tContent / sampleRateHz (buildContour.ts:84)",
+    "boundaryBias": "нет +15/-35 мс"
+  },
+  "stageC_comparator": {
+    "A1": "совпадает (buildContour.ts:28-31,155; Proofs:30-40)",
+    "A2": "совпадает по имени (midiToName upcoming-notes.ts:127); reference-пресеты 04 [?]",
+    "A3-A6": "Product Canon, не detection (MD:33-80)",
+    "A7": "РАСХОДИТСЯ: slide 02=2 ноты (Proofs:76) vs 04=1 нота (buildContour.test.ts:100-106); breath/s 02=не ноты (MD:90, [?]) vs 04 заливка дыр <=2 кадров (:434-446); vibrato ±60@3Гц = 1 нота у обоих",
+    "A8": "acceptance-банк (MD:96-111)",
+    "A9": "контракт данных (MD:113-120)",
+    "B1": "[?] расходится",
+    "B2": "[?] расходится, НЕ мигрирует",
+    "B3": "[?] NOT AVAILABLE",
+    "gradeCorrection009": "A7 [в] только по PASS-фразам; числа 135-140 мс/+15/-35 мс/гейт 0.0024-0.0026 (MD:88-90) => [?]; -35 мс противоречит PASS within 30 ms (Proofs:72)"
+  },
+  "stageD_answer": {
+    "02_ENGINE_TYPE": "нативный C++/MSVC Windows-x64 (MD:3; Proofs:277), монофонический гармонический period-анализ F0 [и] за SIMD-диспетчеризацией, без символов [в] (Proofs:21-22); точная математика [?]",
+    "02_ACTUAL_DETECTION_FUNCTION": "НЕ идентифицирована; 0x1423D5D60 = sqrt/NaN-хелпер внутри 0x1423D5CC0 (Proofs:9-19); якорь pitch->note->cents 0x1421D8B60..B93 + конверсия 0x1423C8010",
+    "02_INPUT_OUTPUT_CONTRACT": "D01 формула [в]; D05-пробник фолдит в диапазон [в] (Proofs:84-90), D03 C7 2093 ±0.5 цента [в] (Proofs:54-66) => «наружу не F0» только для пробника; k-правило [?]; ноты 135-140 мс/+15/-35 мс/гейт [?]",
+    "04_CURRENT_DETECTION_FUNCTION": "прод-F1 f1-precompute.service.ts:183 -> ensureF1Source f1-source.ts:131 -> analyzeVocalsFrames upcoming-notes.ts:882 -> stabilizeFrames:166 -> buildF1Source:179 -> buildContour:82; segmentByHysteresis вне прод-пути",
+    "DIRECT_REUSE_POSSIBLE": "NO",
+    "RECOMMENDED_MIGRATION": "D",
+    "migrationLetters": {
+      "A": "параметры/имена (A3-A5)",
+      "B": "чистые функции нот (A1-A2)",
+      "C": "сегментация/acceptance (A7-A9)",
+      "D": "детектор за флагом после оракула (B1-B3)",
+      "E": "отказ"
+    }
+  },
+  "stageE_redTeam": {
+    "verdict": "ТРЕБУЕТ ПАТЧА по подпунктам A7/I-O; ядро NO/D держится",
+    "hits": {
+      "slide": "ПРИНЯТО: 02 2 ноты (Proofs:76) vs 04 1 нота (buildContour.test.ts:100-106)",
+      "breath": "ПРИНЯТО: 02 гейт (MD:90) vs 04 depth+заливка (:434-446)",
+      "octaveExtreme": "ПРИНЯТО: D05 (Proofs:84-90) противоречит D03 (Proofs:54-66); D05 = пробник",
+      "legato": "ПРИНЯТО как предел: порог 02 [?]",
+      "scoop": "ПРИНЯТО как предел: артефакта нет, NOT-VERIFIABLE"
+    },
+    "vibrato": "не опровергает NO/D"
+  },
+  "verdict009": {
+    "items": {
+      "directReuseNO": "PASS [в]",
+      "migrationD_ABC": "PASS с условием (B1-B3 только за флагом после оракула)",
+      "A7": "PASS частично: slide да, breath риск, vibrato нет",
+      "D05_probe_B2": "PASS с уточнением: B2 [?], не мигрирует",
+      "actualDetectionFunction": "PASS [в] (самое прочное)",
+      "goldenBank": "PASS с условиями (стадия+вход+выход+грейд; D05 и D03 раздельно; slide и breath включить)",
+      "frozen": "да"
+    },
+    "decisions": {
+      "goldenBank": "вводить",
+      "twoFlags": "по одному",
+      "B2": "держать [?]-решением, не мигрировать"
+    },
+    "line": "прорыва пока нет"
+  },
+  "bestEvidence": [
+    "02 = C++/MSVC: манглинг .?AV@@, std:: RTTI, .hpp в assert-строке (Proofs §9.4:277) [в]",
+    "Функция детектора 02 не найдена: 0x1423D5D60 = sqrt/NaN-хелпер (Proofs:9-19) [в]; имя ядра не сохранилось (:21-22)",
+    "pitch->note->cents доказана в 02 и реализована в 04 (Proofs:30-40; buildContour.ts:28-31,155)",
+    "Прод-путь 04 проверен до file:line; segmentByHysteresis в нём не участвует",
+    "A7 доказан поведенчески (PASS-фразы бинаря), не кодом; числа длительности/смещений [?]"
+  ],
+  "falsificationTests": [
+    "Отладчик от 0x1423C8010 наверх найдёт вход детектора frame->F0 => DIRECT REUSE пересмотреть",
+    "Golden tauPick/CMND совпадёт с TS-портом => B3 мигрируем точно (D->C)",
+    "Нотный выход на 2093 = C7, а не 698 => D05 отдельный пробник, «наружу не F0» снимается для нотного пути",
+    "Golden-банк шести кейсов (slide, breath, legato 250c, scoop 400c, vibrato ±60, minNote) как критерий D: флаг проходит только если не ухудшает R2 и проходит банк"
+  ],
+  "unresolved": [
+    "Где вход детектора 02 (точка на 0x1423C8010 + стек наверх)?",
+    "Правило выбора k (D05) и намерен ли фолд диапазона?",
+    "Frame/hop/window 02 для timebase и latency?",
+    "Сегментация 02 отделена от детектора или это один конвейер?",
+    "Зависит ли поведение 02 при вибрато от частоты/размаха (измерено только ±60@3Гц)?"
+  ],
+  "notVerified": [
+    "Точная математика ядра 02 (SIMD, нет символов), k-правило, стадия фолда на 2093",
+    "Числа длительности и смещений границ 02 ([?], без witness-строки)",
+    "Breath/s-риск в 04: не прогонялся на банке",
+    "Полный UI playback/render 04 в этой цепочке не проверялся"
+  ]
+}

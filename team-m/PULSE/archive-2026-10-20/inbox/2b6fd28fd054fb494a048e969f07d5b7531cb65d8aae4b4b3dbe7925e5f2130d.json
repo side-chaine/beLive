@@ -1,0 +1,17 @@
+{
+  "v": 2,
+  "idem": "2b6fd28fd054fb494a048e969f07d5b7531cb65d8aae4b4b3dbe7925e5f2130d",
+  "kind": "dispatch",
+  "agent": "007",
+  "task": "door-up",
+  "session": "ses_f8e3a9e56ffehIQqasKriWhgxD",
+  "text": "БОЕВОЙ ПОДЪЁМ PULSE. Дверь :4098 лежит (UI пишет door down). Подними её и проверь health. НИЧЕГО в продукте не меняй, не коммить, не деплой.\n\nКоманды:\n1) cd /home/nikit/projects/beLive\n2) nohup node team-m/tools/pulse-door.mjs serve > /tmp/pulse-door.log 2>&1 &\n3) sleep 1\n4) curl -s http://127.0.0.1:4098/health\n\nОжидаем JSON вида {\"ok\":true,\"door\":\"pulse-door\",...}. Если порт занят — сначала покажи ps/лог, не убивай чужой процесс. Ответь коротко: health JSON, pid, путь лога, queue/inflight. Если не поднялось — точная ошибка и что нужно. Это операционный boot, не продуктовая задача.",
+  "createdAt": "2026-10-20T11:07:29.193Z",
+  "updatedAt": "2026-10-20T11:07:29.236Z",
+  "status": "sent",
+  "attempts": 1,
+  "sentAt": "2026-10-20T11:07:29.236Z",
+  "deliveredAt": null,
+  "lastError": null,
+  "sessionAgent": "007"
+}

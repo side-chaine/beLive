@@ -1,0 +1,54 @@
+{
+ "runner": "006",
+ "runtime": "HeadlessChrome/160.0.0.0 (Playwright MCP, separate page, same dev server :3000 /beLive/)",
+ "method": "dynamic import /beLive/src/sandbox702/upcoming-notes.ts + /beLive/src/components/pitchviz/reference-line-feed.ts in page; golden PCM fetched from /beLive/team-m/reports/phase3a-golden-2026-12-15/golden-04-offline-pcm.f32; 2 passes; exact compare",
+ "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.0.0 Safari/537.36",
+ "shaPcm": "65f4683c929912e51136feb01a00a4f243b633b9413504c3b106c0042266273d",
+ "shaWebCryptoOk": true,
+ "nR": 1265,
+ "nC": 1265,
+ "nL": 1265,
+ "voiced": 927,
+ "skipped": 6,
+ "R": {
+  "diff": 0,
+  "samples": []
+ },
+ "C": {
+  "diff": 0,
+  "samples": []
+ },
+ "L": {
+  "diff": 0,
+  "samples": []
+ },
+ "det": {
+  "p1": {
+   "R": "2e82a2a2ab6bdc214868ad1218c5b85c5edc3e6b9ab9c53768d1d60e2a32ba31",
+   "C": "799a73a874f2f09e6565387777c17d41513182a793a15855cec264ee0f4b45a5",
+   "L": "cbf0801264140e75fa0cfd6274aa097fda8d4919da9ab6b906426d1755ba48af"
+  },
+  "p2": {
+   "R": "2e82a2a2ab6bdc214868ad1218c5b85c5edc3e6b9ab9c53768d1d60e2a32ba31",
+   "C": "799a73a874f2f09e6565387777c17d41513182a793a15855cec264ee0f4b45a5",
+   "L": "cbf0801264140e75fa0cfd6274aa097fda8d4919da9ab6b906426d1755ba48af"
+  }
+ },
+ "detPass": true,
+ "sampleMidF105": 63.131864968908715,
+ "goldenMidF105": 63.131864968908715,
+ "note": "Chrome-runner = same runtime as producer (V8 Chrome 160): exact parity R/C/L = 0 diffs, ε=0. Node runner (V8 11.3) differs on 5×midiF 1 ULP (ε_midiF=7.105e-15) — cross-runtime calibration data only; C/L SHA identical in Node and Chrome (799a73a8…, cbf08012…).",
+ "servedModuleShaCheck": {
+  "useLivePitchFeed.ts": {
+   "served": "b367e54f8da3c3bb7beecfe8e38bd5b502292237d55665dd66a5386965e126d5",
+   "golden": "b367e54f8da3c3bb7beecfe8e38bd5b502292237d55665dd66a5386965e126d5",
+   "match": true
+  },
+  "reference-line-feed.ts": {
+   "served": "5637a970b67d9547faf53143d6e30c36a8ca7f71769184159eaa26b9b6719c16",
+   "golden": "5637a970b67d9547faf53143d6e30c36a8ca7f71769184159eaa26b9b6719c16",
+   "match": true
+  },
+  "note": "served JS = http://localhost:3000/beLive/src/... fetch; hashes computed 2026-12-15 09:2x; golden cdpLog.servedModuleSha matched both"
+ }
+}

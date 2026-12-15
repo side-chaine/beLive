@@ -1,0 +1,375 @@
+{
+  "chrome": "/home/nikit/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome",
+  "runs": [
+    {
+      "tag": "reference-roadmap-1672x941",
+      "w": 1672,
+      "h": 941,
+      "url": "http://localhost:5173/?fixture=reference",
+      "screenshot": "/home/nikit/projects/beLive/team-m/zones/006/artifacts/reference-roadmap-1672x941.png",
+      "boxes": {
+        "roadmap": {
+          "x": 334,
+          "y": 92,
+          "w": 1312,
+          "h": 106,
+          "right": 1646,
+          "bottom": 198
+        },
+        "topbar": {
+          "x": 16,
+          "y": 16,
+          "w": 1640,
+          "h": 60,
+          "right": 1656,
+          "bottom": 76
+        },
+        "rstrip": {
+          "x": 334,
+          "y": 92,
+          "w": 1312,
+          "h": 106,
+          "right": 1646,
+          "bottom": 198,
+          "scrollH": 104,
+          "scrollW": 1310,
+          "overflow": "hidden",
+          "clientH": 104,
+          "clientW": 1310
+        },
+        "track": {
+          "x": 351,
+          "y": 101,
+          "w": 906,
+          "h": 88,
+          "right": 1257,
+          "bottom": 189,
+          "scrollW": 906,
+          "clientW": 906
+        },
+        "total": {
+          "x": 1273,
+          "y": 101,
+          "w": 356,
+          "h": 88,
+          "right": 1629,
+          "bottom": 189,
+          "text": "Прогресс 29%",
+          "width": "356px"
+        }
+      },
+      "counts": {
+        "phase": 6,
+        "brick": 0,
+        "bricksWrap": 0,
+        "ceo": 0,
+        "badge": 0
+      },
+      "phases": [
+        {
+          "x": 351,
+          "y": 101,
+          "w": 143,
+          "h": 88,
+          "right": 494,
+          "bottom": 189,
+          "cls": "rs-phase active",
+          "title": "Ф0 · Фиксация месяца · 4/8",
+          "label": "Ф0",
+          "count": "4/8",
+          "state": "В работе",
+          "stateColor": "rgb(152, 224, 80)"
+        },
+        {
+          "x": 504,
+          "y": 101,
+          "w": 143,
+          "h": 88,
+          "right": 646,
+          "bottom": 189,
+          "cls": "rs-phase waiting",
+          "title": "Ф0.5 · Тест D4 · 0/1",
+          "label": "Ф0.5",
+          "count": "0/1",
+          "state": "Ожидает",
+          "stateColor": "rgb(224, 164, 90)"
+        },
+        {
+          "x": 656,
+          "y": 101,
+          "w": 143,
+          "h": 88,
+          "right": 799,
+          "bottom": 189,
+          "cls": "rs-phase planned",
+          "title": "Ф1 · CF-батч · 0/2",
+          "label": "Ф1",
+          "count": "0/2",
+          "state": "Не начато",
+          "stateColor": "rgb(125, 138, 143)"
+        },
+        {
+          "x": 809,
+          "y": 101,
+          "w": 143,
+          "h": 88,
+          "right": 952,
+          "bottom": 189,
+          "cls": "rs-phase planned",
+          "title": "Ф2 · Пилот MO-track-loader · 0/1",
+          "label": "Ф2",
+          "count": "0/1",
+          "state": "Не начато",
+          "stateColor": "rgb(125, 138, 143)"
+        },
+        {
+          "x": 962,
+          "y": 101,
+          "w": 143,
+          "h": 88,
+          "right": 1104,
+          "bottom": 189,
+          "cls": "rs-phase planned",
+          "title": "Ф3 · upload × stem · 0/1",
+          "label": "Ф3",
+          "count": "0/1",
+          "state": "Не начато",
+          "stateColor": "rgb(125, 138, 143)"
+        },
+        {
+          "x": 1114,
+          "y": 101,
+          "w": 143,
+          "h": 88,
+          "right": 1257,
+          "bottom": 189,
+          "cls": "rs-phase planned",
+          "title": "Ф4 · Гигиена реестра · 0/1",
+          "label": "Ф4",
+          "count": "0/1",
+          "state": "Не начато",
+          "stateColor": "rgb(125, 138, 143)"
+        }
+      ],
+      "facts": {
+        "reportCard": 1,
+        "reportRow": 4,
+        "agentSub": "Свободен",
+        "agentSubLink": "Свободен"
+      },
+      "doc": {
+        "scrollW": 1672,
+        "scrollH": 941,
+        "clientW": 1672,
+        "clientH": 941,
+        "bodyScrollW": 1672,
+        "bodyScrollH": 941
+      },
+      "pageerrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "checks": {
+        "roadmapBox": true,
+        "phaseCount6": true,
+        "phaseH_le_90": true,
+        "phaseBottom_le_198": true,
+        "brick0": true,
+        "ceo0": true,
+        "totalInsideRoadmap": true,
+        "totalRight_le_1646": true,
+        "noOverlapTopbar": true,
+        "rstripScrollH_le_106": true,
+        "rstripOverflowHidden": true,
+        "noPageOverflow": true,
+        "progressW_356": null,
+        "fixtureFacts": true
+      }
+    },
+    {
+      "tag": "reference-roadmap-1920x941",
+      "w": 1920,
+      "h": 941,
+      "url": "http://localhost:5173/?fixture=reference",
+      "screenshot": "/home/nikit/projects/beLive/team-m/zones/006/artifacts/reference-roadmap-1920x941.png",
+      "boxes": {
+        "roadmap": {
+          "x": 334,
+          "y": 92,
+          "w": 1560,
+          "h": 106,
+          "right": 1894,
+          "bottom": 198
+        },
+        "topbar": {
+          "x": 16,
+          "y": 16,
+          "w": 1888,
+          "h": 60,
+          "right": 1904,
+          "bottom": 76
+        },
+        "rstrip": {
+          "x": 334,
+          "y": 92,
+          "w": 1560,
+          "h": 106,
+          "right": 1894,
+          "bottom": 198,
+          "scrollH": 104,
+          "scrollW": 1558,
+          "overflow": "hidden",
+          "clientH": 104,
+          "clientW": 1558
+        },
+        "track": {
+          "x": 351,
+          "y": 101,
+          "w": 1154,
+          "h": 88,
+          "right": 1505,
+          "bottom": 189,
+          "scrollW": 1154,
+          "clientW": 1154
+        },
+        "total": {
+          "x": 1521,
+          "y": 101,
+          "w": 356,
+          "h": 88,
+          "right": 1877,
+          "bottom": 189,
+          "text": "Прогресс 29%",
+          "width": "356px"
+        }
+      },
+      "counts": {
+        "phase": 6,
+        "brick": 0,
+        "bricksWrap": 0,
+        "ceo": 0,
+        "badge": 0
+      },
+      "phases": [
+        {
+          "x": 351,
+          "y": 101,
+          "w": 184,
+          "h": 88,
+          "right": 535,
+          "bottom": 189,
+          "cls": "rs-phase active",
+          "title": "Ф0 · Фиксация месяца · 4/8",
+          "label": "Ф0",
+          "count": "4/8",
+          "state": "В работе",
+          "stateColor": "rgb(152, 224, 80)"
+        },
+        {
+          "x": 545,
+          "y": 101,
+          "w": 184,
+          "h": 88,
+          "right": 729,
+          "bottom": 189,
+          "cls": "rs-phase waiting",
+          "title": "Ф0.5 · Тест D4 · 0/1",
+          "label": "Ф0.5",
+          "count": "0/1",
+          "state": "Ожидает",
+          "stateColor": "rgb(224, 164, 90)"
+        },
+        {
+          "x": 739,
+          "y": 101,
+          "w": 184,
+          "h": 88,
+          "right": 923,
+          "bottom": 189,
+          "cls": "rs-phase planned",
+          "title": "Ф1 · CF-батч · 0/2",
+          "label": "Ф1",
+          "count": "0/2",
+          "state": "Не начато",
+          "stateColor": "rgb(125, 138, 143)"
+        },
+        {
+          "x": 933,
+          "y": 101,
+          "w": 184,
+          "h": 88,
+          "right": 1117,
+          "bottom": 189,
+          "cls": "rs-phase planned",
+          "title": "Ф2 · Пилот MO-track-loader · 0/1",
+          "label": "Ф2",
+          "count": "0/1",
+          "state": "Не начато",
+          "stateColor": "rgb(125, 138, 143)"
+        },
+        {
+          "x": 1127,
+          "y": 101,
+          "w": 184,
+          "h": 88,
+          "right": 1311,
+          "bottom": 189,
+          "cls": "rs-phase planned",
+          "title": "Ф3 · upload × stem · 0/1",
+          "label": "Ф3",
+          "count": "0/1",
+          "state": "Не начато",
+          "stateColor": "rgb(125, 138, 143)"
+        },
+        {
+          "x": 1321,
+          "y": 101,
+          "w": 184,
+          "h": 88,
+          "right": 1505,
+          "bottom": 189,
+          "cls": "rs-phase planned",
+          "title": "Ф4 · Гигиена реестра · 0/1",
+          "label": "Ф4",
+          "count": "0/1",
+          "state": "Не начато",
+          "stateColor": "rgb(125, 138, 143)"
+        }
+      ],
+      "facts": {
+        "reportCard": 1,
+        "reportRow": 4,
+        "agentSub": "Свободен",
+        "agentSubLink": "Свободен"
+      },
+      "doc": {
+        "scrollW": 1920,
+        "scrollH": 941,
+        "clientW": 1920,
+        "clientH": 941,
+        "bodyScrollW": 1920,
+        "bodyScrollH": 941
+      },
+      "pageerrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "checks": {
+        "roadmapBox": true,
+        "phaseCount6": true,
+        "phaseH_le_90": true,
+        "phaseBottom_le_198": true,
+        "brick0": true,
+        "ceo0": true,
+        "totalInsideRoadmap": true,
+        "totalRight_le_1646": false,
+        "noOverlapTopbar": true,
+        "rstripScrollH_le_106": true,
+        "rstripOverflowHidden": true,
+        "noPageOverflow": true,
+        "progressW_356": false,
+        "fixtureFacts": true
+      }
+    }
+  ]
+}

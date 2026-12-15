@@ -1,0 +1,17 @@
+{
+  "v": 2,
+  "idem": "f1b796469b48d4ebb23d5304d9e1a2ff777f09667320e69b67253c4112f370ff",
+  "kind": "chat",
+  "agent": "003_Dock",
+  "task": "mirror-check",
+  "session": "ses_fad20d300ffekmPjBboevSxExD",
+  "text": "[test-mirror-1] проверка зеркала PULSE → OpenCode: сообщение ушло из PULSE через дверь.",
+  "createdAt": "2026-10-19T11:38:35.151Z",
+  "updatedAt": "2026-10-19T15:10:20.884Z",
+  "status": "running",
+  "attempts": 1,
+  "sentAt": "2026-10-19T11:38:35.210Z",
+  "deliveredAt": null,
+  "lastError": null,
+  "sessionAgent": "007"
+}

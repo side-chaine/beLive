@@ -1,0 +1,246 @@
+/* @TC-102: FeedScreen — resizable columns + presets (CSS vars driven) */
+
+.feed-screen {
+  position: fixed;
+  top: 64px; left: 0; right: 0; bottom: 0;
+  background: var(--bl-bg-primary, #0a0a0a);
+  z-index: 999990;
+}
+
+/* ─── Grid: CSS vars as source of truth for px ─── */
+.feed-grid {
+  position: relative;           /* for DragHandle absolute overlay */
+  --col0-w: 280px;
+  --col2-w: 380px;
+  /* локальные токены handle — НЕ cover-accent, гарантия "не оранжевый" */
+  --feed-handle:        #a78bfa;
+  --feed-handle-bright: #c4b5fd;
+  --feed-handle-deep:   #7c3aed;
+  display: grid;
+  grid-template-columns: var(--col0-w) 1fr var(--col2-w);
+  height: calc(100vh - 64px);
+  overflow: hidden;
+  transition: grid-template-columns 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Presets: visibility only (px via CSS vars) */
+.feed-grid[data-preset="studio-left"]  { grid-template-columns: var(--col0-w) 1fr 0px; }
+.feed-grid[data-preset="studio-right"] { grid-template-columns: 0px 1fr var(--col2-w); }
+.feed-grid[data-preset="focus"]        { grid-template-columns: 0px 1fr 0px; }
+/* "hub" = default base rule, no selector needed */
+
+.feed-col {
+  overflow: hidden;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.feed-col--0 { border-right: 1px solid rgba(255,255,255,0.08); }
+.feed-col--1 { border-right: 1px solid rgba(255,255,255,0.08); }
+
+/* ─── Drag state: kill transition, cursor ─── */
+.feed-grid[data-dragging="true"] {
+  transition: none;
+  cursor: col-resize;
+  user-select: none;
+}
+
+/* ─── DragHandle — absolute overlay, not grid child ─── */
+/* Статика: невидимая 1px фиолетовая нить с gradient fade */
+/* Hover: 2px многослойный Aurora Glow с переливом */
+/* Active: 3px стабильный glow без shimmer */
+
+.drag-handle {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 6px;                    /* хит-зона, НЕ визуальная ширина */
+  cursor: col-resize;
+  touch-action: none;
+  z-index: 100;
+  background: transparent;       /* не заливаем — не выпирает */
+  outline: none;
+  transition: background 0.2s ease;
+}
+
+/* 12px hit-zone — удобный touch/click */
+.drag-handle::before {
+  content: '';
+  position: absolute;
+  inset: 0 -6px;
+}
+
+/* Тонкая визуальная полоска 1px с gradient fade по краям */
+.drag-handle::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  border-radius: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--feed-handle) 35%, transparent) 15%,
+    color-mix(in srgb, var(--feed-handle) 55%, transparent) 50%,
+    color-mix(in srgb, var(--feed-handle) 35%, transparent) 85%,
+    transparent 100%
+  );
+  transition:
+    width 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+    background 0.25s ease,
+    box-shadow 0.3s ease;
+  pointer-events: none;          /* клик проходит в ::before hit-zone */
+}
+
+.drag-handle--0 { left: var(--col0-w); margin-left: -3px; }
+.drag-handle--1 { right: var(--col2-w); margin-right: -3px; }
+
+/* Hover / Focus — Aurora Glow */
+.drag-handle:hover::after,
+.drag-handle:focus-visible::after,
+.drag-handle[data-active="true"]::after {
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--feed-handle) 12%,
+    var(--feed-handle-bright) 50%,
+    var(--feed-handle) 88%,
+    transparent 100%
+  );
+  background-size: 100% 220%;
+  background-position: 50% 0%;
+  box-shadow:
+    0 0 4px  rgba(167, 139, 250, 0.65),
+    0 0 10px rgba(124,  58, 237, 0.45),
+    0 0 22px rgba(124,  58, 237, 0.22);
+  animation: feed-handle-shimmer 2.4s ease-in-out infinite;
+}
+
+/* Focus ring — интегрирован в glow, не отдельное кольцо */
+.drag-handle:focus-visible::after {
+  box-shadow:
+    0 0 0 1.5px rgba(196, 181, 253, 0.55),
+    0 0 6px  rgba(167, 139, 250, 0.70),
+    0 0 14px rgba(124,  58, 237, 0.45),
+    0 0 28px rgba(124,  58, 237, 0.20);
+}
+
+/* Активный drag — мощнее, без shimmer (стабильно при движении) */
+.drag-handle[data-active="true"]::after {
+  width: 3px;
+  animation: none;
+  background-position: 50% 50%;
+  box-shadow:
+    0 0 6px  rgba(196, 181, 253, 0.80),
+    0 0 14px rgba(167, 139, 250, 0.55),
+    0 0 30px rgba(124,  58, 237, 0.30);
+}
+
+/* Перелив: вертикальный ход gradient */
+@keyframes feed-handle-shimmer {
+  0%, 100% { background-position: 50% 0%; }
+  50%      { background-position: 50% 100%; }
+}
+
+/* Accessibility: shimmer OFF */
+@media (prefers-reduced-motion: reduce) {
+  .drag-handle:hover::after,
+  .drag-handle:focus-visible::after,
+  .drag-handle[data-active="true"]::after {
+    animation: none;
+    background-position: 50% 50%;
+  }
+}
+
+/* ─── ColHeader ─── */
+.col-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  flex-shrink: 0;
+}
+.col-hdr-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--bl-text-muted, rgba(255,255,255,0.4));
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.col-hdr-toggle {
+  background: none;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 4px;
+  color: rgba(255,255,255,0.4);
+  cursor: pointer;
+  padding: 2px 8px;
+  font-size: 12px;
+  transition: all 0.15s ease;
+}
+.col-hdr-toggle:hover {
+  color: #FF8C00;
+  border-color: #FF8C00;
+  background: rgba(255,140,0,0.1);
+}
+
+/* ─── EdgeTab — compact ─── */
+.edge-tab {
+  position: fixed;
+  top: 64px;
+  width: 16px;
+  height: 40px;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.15s ease;
+}
+.edge-tab--left  { left: 0; border-radius: 0 6px 6px 0; border-left: none; }
+.edge-tab--right { right: 0; border-radius: 6px 0 0 6px; border-right: none; }
+
+.edge-tab--left::after  { content: '›'; color: rgba(255,255,255,0.4); font-size: 14px; }
+.edge-tab--right::after { content: '‹'; color: rgba(255,255,255,0.4); font-size: 14px; }
+
+.edge-tab:hover { background: rgba(255,140,0,0.15); border-color: #FF8C00; }
+.edge-tab:hover::after { color: #FF8C00; }
+
+.edge-tab-icon, .edge-tab-label { display: none; }
+
+@media (max-width: 767px) {
+  .feed-grid { grid-template-columns: 1fr !important; }
+  .col-hdr-toggle, .edge-tab { display: none; }
+}
+
+/* ─── Avatar Frame (v3.1) ─── */
+.av-frame {
+  aspect-ratio: 2 / 3;
+  width: 100%;
+  max-width: 180px;
+  margin: 0 auto;
+  overflow: visible;
+}
+.av-frame-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: #0d0d0d;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 8px 24px;
+}
+
+/* ─── Track Card fade-in ─── */
+@keyframes track-card-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

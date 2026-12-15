@@ -1,7 +1,7 @@
 ---
 description: beLive Sync Scout. Читает sync-system docs, анализирует маркеры и word-sync.
 mode: all
-model: opencode/big-pickle
+model: opencode-go/subq-savant-1.4-free
 steps: 60
 maxSteps: 80
 permission:

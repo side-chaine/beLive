@@ -1,0 +1,17 @@
+{
+  "v": 2,
+  "idem": "3f9a40a6821ea71dbf2257edbc53eb84a011c2bf517cb45deaef8d770224a658",
+  "kind": "dispatch",
+  "agent": "007",
+  "task": "ops-door-systemd",
+  "session": "ses_f8e3a9e56ffehIQqasKriWhgxD",
+  "text": "OPS · финальная подготовка к боевому прогону. Продукт НЕ трогать, код НЕ править (только гейты).\n\nЦЕЛЬ: дверь должна жить под systemd и крутить СВЕЖИЙ код (в нём автовкладка опенкода при assign).\n\n1) cd /home/nikit/projects/beLive\n2) NODE=$(command -v node) — покажи путь (nvm v24.x). systemd не знает nvm → в юнит пишем АБСОЛЮТНЫЙ путь.\n3) Убей старый setsid-процесс, чтобы освободить порт: pkill -f 'pulse-door.mjs serve' || true; sleep 1; ss -ltnp | grep 4100 (должно быть пусто)\n4) Создай юнит: ~/.config/systemd/user/pulse-door.service\n[Unit]\nDescription=PULSE door (:4100)\nAfter=network.target\n[Service]\nWorkingDirectory=/home/nikit/projects/beLive\nEnvironment=PULSE_DOOR_PORT=4100\nExecStart=<NODE_ABS> /home/nikit/projects/beLive/team-m/tools/pulse-door.mjs serve\nRestart=always\nRestartSec=2\n[Install]\nWantedBy=default.target\n5) systemctl --user daemon-reload && systemctl --user enable --now pulse-door.service\n6) sleep 2; curl -s http://127.0.0.1:4100/health ; sleep 6; curl -s http://127.0.0.1:4100/health ; systemctl --user is-active pulse-door.service\n7) Докажи, что крутится свежий код: grep -c 'openAgentTabOnce' team-m/tools/pulse-door.mjs (должно быть ≥3) + ss -ltnp | grep 4100 (pid процесса).\n8) Гейты харнесса (другой репозиторий): cd /home/nikit/projects/pulse-harness && npm run typecheck && npm run build — оба exit 0. ФЕЙЛ → покажи ошибки дословно, НЕ правь, СТОП.\n9) Закрой висящие назначения (последним — своё): node team-m/tools/pulse-door.mjs unassign --id A-2 ; node team-m/tools/pulse-door.mjs unassign --id A-1\n\nФинальный отчёт начни строкой «ОТЧЁТ:» (health ×2, is-active, NODE-путь, pid на 4100, typecheck/build exit, вывод unassign).",
+  "createdAt": "2026-10-23T07:18:43.216Z",
+  "updatedAt": "2026-10-23T16:15:55.126Z",
+  "status": "done",
+  "attempts": 1,
+  "sentAt": "2026-10-23T07:18:43.240Z",
+  "deliveredAt": "2026-10-23T16:15:55.118Z",
+  "lastError": null,
+  "sessionAgent": "007"
+}

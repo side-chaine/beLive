@@ -1,0 +1,128 @@
+{
+  "as_of": "2026-12-16T01:10:00+03:00",
+  "phase_of_day": "after-merge-package+ceo-md",
+  "role": "ceo-mirror",
+  "stateSha": "429902963037788b753634877a9b5757e40243f72e2f4fcc233fa2df8ffda195",
+  "stateSha_source": "CEO-VIEW.md",
+  "state_files_sha256": {
+    "CEO-HANDOFF-2026-12-15-EOD.md": "f4ff1299a05eaa296b63735164a2b4e9039e3cd3d262323e8fadd3d4ea1bb652",
+    "CEO-VIEW.md": "429902963037788b753634877a9b5757e40243f72e2f4fcc233fa2df8ffda195",
+    "DECISIONS.md": "e08b37076f3b9b3921c9beba72d33f4b4138dd99d1f8f8cc9c454faf80698e25",
+    "DEEP-SCAN-2026-12-15.md": "9b2927375f0693b760330ae988c2f26c33cace75a7b12b223bbe4fae2f4f6317",
+    "EVIDENCE.md": "8fd846d6eef1f499310c1d17423f2f24c282abf6b42dd85bebfcb1f032f6a1c2",
+    "ONBOARDING-MAP.md": "e77df6fff73aa99b2c38e6aa3e127ec265139a98089b9d915d53154a0dc23029",
+    "OPEN-QUESTIONS.md": "c96699500115c16dc27c55dd1b4b53c5005781935eca96e319ada0266eb7c31b",
+    "PHASES.md": "6a96c5f9fd7e1fda55193ba39d56536b44baf270f2b815d26ce892e020ed28c0"
+  },
+  "state_files_note": "PACKAGES-REGISTRY.md — вспомогательный (реестр пакетов), в state_files_sha256 не входит; sha см. в самом файле/истории",
+  "source_fingerprint": {
+    "repo": {
+      "path": "/home/nikit/projects/beLive",
+      "branch": "pitch-solutions-2026-12-10",
+      "head": "e0476d6",
+      "dirty": 459,
+      "main": "2206273caf3aea8e10beb864e008b6c29aecf48f",
+      "origin_main": "2206273caf3aea8e10beb864e008b6c29aecf48f",
+      "ahead_of_origin_main": 51,
+      "behind_origin_main": 62,
+      "dev_http": 200,
+      "prod_http": 200
+    },
+    "team_m_reports": {
+      "newest": "team-m/reports/chain/2026-12-16/STAGE1-001.raw.jsonl",
+      "newest_mtime": "2026-12-16T00:12"
+    },
+    "chain_2026_12_16": {
+      "dir": "team-m/reports/chain/2026-12-16/",
+      "brief_sha256": "9dc8f2c37ee11df71de5add29da9992fd40ffd94e1673344ffa2409813c067b5",
+      "stage1": "STAGE1-001.md 15e853d10f982588d41c31439fd16113b75a08891bec4e348eeedcd4aaaf9edb (00:16)",
+      "stage2": "STAGE2-002.md 27ee860fcc112e9b63ed92db9f3a0ae3a0cccf3a033d33540c86f805fb66c72b (00:26)",
+      "stage3": "STAGE3-001-RECONCILE.md 99eaa4f28b130335c5657dad428feadf8a56db901f3491d72d5c90d76b6e1f3a (00:30)",
+      "stage4": "STAGE4-009.md 2fa3973d13ecbc9b91719c8f0e3ad01009eb0e19cfdbffb6a332e55dfcdc969c (00:33)",
+      "status": "ЗАВЕРШЕНА; итог 009 (reported): TASK-01 PASS · 02 PASS(усл.) · 03 PARTIAL · 04 PARTIAL · 05 PASS(усл.) · 06 PASS(усл.)",
+      "summary": "CHAIN-FINAL-SUMMARY-2026-12-16.md d73c1c8db21c2f6f62cdfd5daec40471e68a9c75b83d5acbaa38e6dc1da12ec7 (00:35, 007)",
+      "probe_006": "PROBE-006-VOICE-2026-12-16.md 1533e7fff97ee63926aeadf8893ff023a93a302ed681c0f0f6294ee9008cf8d9 / .json 9f4e03d948f5ab15025d8e3e21ad39d4fbbb4223d555d4de2e5f16e9e6cee25d"
+    },
+    "branches_for_ceo_inventory": {
+      "file": "team-m/reports/007git/BRANCHES-FOR-CEO-INVENTORY-2026-12-16.md",
+      "sha256": "735834d7e9daca717666773329faa05f0953d277a7c3595a59d9f4b8cd3bdc36",
+      "status": "предложение ceo-view; ждёт OWNER"
+    }
+  },
+  "check_2026_12_16": {
+    "blob_vs_worktree": {
+      "git_blob_HEAD_PitchCanvas": "7f465e25398aba334092427b6b925e34169004eb",
+      "worktree_sha256_PitchCanvas": "d436405f1eca4960b1eb151769494e49530c61fb257011ae306beb20d83a7a33",
+      "explanation": "GitHub показывает git blob SHA1 закоммиченного HEAD e0476d6; в отчётах — sha256 рабочего дерева (DIRTY 459)"
+    },
+    "sources_overlap_check": "007 zip src files 269 ⊂ mine 934; differing overlaps = 0; 007 MANIFEST-SHA256.txt verified 281/281"
+  },
+  "ceo_md": {
+    "file": "team-m/ceo/_ceo.md",
+    "sha256": "03544b815f220de2bc58c7f1ac9d0e36ab43fa05691d2b0daca5c37497ffeb71",
+    "size": 8567,
+    "role": "первый документ для CEO (`_ceo`, CEO-MD) перед пакетом; копия в Downloads/CEO-MIRROR-TO-CEO-CEO-MD-2026-12-16.md",
+    "note": "создан 16.12 00:21 MSK после сборки zip; в zip-снимке 09-MANIFEST.json (00:15) этого поля нет; state-файлы 01..09 не менялись"
+  },
+  "decisions_2026_12_16": [
+    "OWNER CONFIRMED adapter post-3a (7957719a… -> c997d79d…), ID OWNER-CONFIRMED-VOICE-ADAPTER-POST-3A",
+    "CEO: Phase 3a P0–P3 ACCEPT (исходный сертифицированный снимок)",
+    "CEO: contract rev 3.4 §4 S1 ACCEPT; rev 3.4 не редактировать; errata отдельным документом",
+    "CEO: Quality Gate F1 v0.1 DRAFT ACCEPTED AS DESIGN INPUT; N-01/N-02/N-03 OPEN/NOT-VERIFIED; правки детектора не разрешены",
+    "CEO: приоритеты P0 Voice whole + QG F1; P1 Phase 3a-остатки + Mic Phase 2; P2 Optimus read-only baseline, 007Git-хвосты, звук",
+    "CEO: 6 TASK цепочке 001→002→001→009 (READ-ONLY, DeepSeek V4.1 Flash 1214) — цепочка ЗАПУЩЕНА 16.12 ~00:09 (STAGE1 идёт)",
+    "OWNER: единый сборщик пакетов для CEO/наружу — CEO-MIRROR (007 не собирает пакеты); 16.12 пакеты объединены в один"
+  ],
+  "pending_from_owner": [
+    "Утвердить errata к rev 3.4",
+    "6 решений 007Git",
+    "Видео COMPACT+FULL для Оптимуса",
+    "Список веток для CEO (007Git инвентарь → подтвердить каноническую)",
+    "GO на Quality Gate F1 v0.2",
+    "(после CEO-вердикта) решение по правкам Voice; golden-модули — отдельный GO"
+  ],
+  "notes": [
+    "Цепочка 001→002→001→009 ЗАПУЩЕНА 16.12 ~00:09 (007): run-chain.sh, STAGE1-001.raw.jsonl идёт (00:12); отчёты STAGE1-001.md → STAGE2-002.md → STAGE3-001-RECONCILE.md → STAGE4-009.md",
+    "Пакет для CEO: один — см. PACKAGES-REGISTRY.md (CEO-MIRROR-TO-CEO-PACKAGE-2026-12-16.zip)",
+    "backup 007git: sha256sum -c SHA256SUMS -> 112 OK / 3 FAILED (не пересобрано; N-9)",
+    "CEO verdict 16.12 зафиксирован по 007-брифу и чату via OWNER; отдельного файла-вердикта в reports на 00:15 нет",
+    "00:30: исправлена устаревшая строка CEO-VIEW «6 TASK ждут OWNER GO» → цепочка запущена 00:09 (STAGE1 00:16, STAGE2 00:26, STAGE3 идёт); новый stateSha 0c5dc1a1…; CEO проверил пакет c105651c — 988/988 OK; zip-снимок 00:15 STAGE-отчётов не содержал",
+    "00:40: CEO REPLY 01 зарегистрирован в CEO-OUTPUTS (8bfd88c3…); цепочка 6 TASK завершена (STAGE1..4); 2 новых флага из 009: дрейф PitchVizBridge (5d242130→c892a372), SHA-база golden served vs tree; новый stateSha e35c5f09…",
+    "01:05: OWNER decisions 16.12 (PitchVizBridge CONFIRMED, FROZEN снят, замер 006 GO, source-tree эталон, ветки CEO, GO (0)-(1p)); CHAIN-FINAL-SUMMARY d73c1c8d; новый stateSha ",
+    "01:05–01:10: PROBE-006 (md 1533e7ff…, json 9f4e03d9…) и BRANCHES-FOR-CEO-INVENTORY (735834d7…) внесены; 006 обновил PROBE в 01:05",
+    "01:12: пакет v3 (2a40ce89…) c PROBE-006 (1533e7ff…/9f4e03d9…) и BRANCHES-FOR-CEO-INVENTORY (735834d7…); stateSha 56fee44c…; delta 0110"
+  ],
+  "ceo_delta": {
+    "file": "team-m/ceo/CEO-DELTA-2026-12-16-0110.md",
+    "sha256": "5ab7134308d125eb153569a96d7adb30778355ed8f0ccfd055231814cc408e2a",
+    "replaces": "CEO-DELTA-2026-12-16-0040.md (9af3a1cf)"
+  },
+  "ceo_outputs": {
+    "dir": "team-m/ceo/CEO-OUTPUTS/",
+    "index_sha256": "4e2c3e1a36dc12cb6b88d45a38194731a843c802637ee147ebb7d9751a3f5e79",
+    "replies": [
+      {
+        "file": "CEO-OUTPUTS/2026-12-16_CEO-REPLY-01.md",
+        "sha256": "8bfd88c3a2d406f758880013c96b7e0672258da51fe19f8fd712ed53f412af3d",
+        "source": "team-m/reports/ceo-outputs/2026-12-16_CEO-REPLY-01.md (007, 00:32)",
+        "date": "2026-12-16"
+      }
+    ]
+  },
+  "owner_decisions_16_12": {
+    "file": "team-m/reports/007-OWNER-DECISIONS-2026-12-16.md",
+    "sha256": "f8e857d7404004772713eba793ad5037951f4eba827beb7525773b7e23d73902",
+    "post_3a_drift_registry": {
+      "file": "team-m/reports/POST-3A-DRIFT-REGISTRY-2026-12-16.md",
+      "sha256": "3458f754a09dbe9d45d938fb76223b19a41c36d6c3b5f24cba0b5064a60361b8"
+    },
+    "summary": [
+      "OWNER CONFIRMED post-3a PitchVizBridge 5d242130→c892a372 (2/11 дрейфуют, эталон SHA=source tree)",
+      "OWNER GO на read-only замер 006 Voice (PROBE-006-VOICE-2026-12-16.md — не появился на 01:02)",
+      "OWNER: FROZEN официально снят — легаси-рудимент, помечать как легаси, не запрет",
+      "OWNER делегировал регистрацию 007; эталон SHA golden = source tree (007), post-3a реестр — отдельный файл",
+      "OWNER: убрать лишние CEO-ветки, оставить одну каноническую (007Git делает инвентарь, зеркалирование по сигналу)",
+      "OWNER GO на (0)–(1-prep): baseline/замер, sha256-инвентарь 11 модулей, контракт/спека Voice-фикса; правки — после CEO-вердикта, только не-golden"
+    ]
+  }
+}

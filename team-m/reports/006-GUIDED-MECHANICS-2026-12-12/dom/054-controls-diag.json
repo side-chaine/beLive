@@ -1,0 +1,194 @@
+[
+  {
+    "key": "bpm-down",
+    "rect": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "disabled": false,
+    "ariaDisabled": null,
+    "pointerEvents": "auto",
+    "display": "flex",
+    "visibility": "visible",
+    "topElement": null,
+    "topIsSelfOrChild": null
+  },
+  {
+    "key": "bpm-up",
+    "rect": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "disabled": false,
+    "ariaDisabled": null,
+    "pointerEvents": "auto",
+    "display": "flex",
+    "visibility": "visible",
+    "topElement": null,
+    "topIsSelfOrChild": null
+  },
+  {
+    "key": "bpm-value",
+    "rect": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "disabled": false,
+    "ariaDisabled": null,
+    "pointerEvents": "auto",
+    "display": "flex",
+    "visibility": "visible",
+    "topElement": null,
+    "topIsSelfOrChild": null
+  },
+  {
+    "key": "instrumental-volume",
+    "rect": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "disabled": false,
+    "ariaDisabled": null,
+    "pointerEvents": "auto",
+    "display": "block",
+    "visibility": "visible",
+    "topElement": null,
+    "topIsSelfOrChild": null
+  },
+  {
+    "key": "vocals-volume",
+    "rect": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "disabled": false,
+    "ariaDisabled": null,
+    "pointerEvents": "auto",
+    "display": "block",
+    "visibility": "visible",
+    "topElement": null,
+    "topIsSelfOrChild": null
+  },
+  {
+    "key": "ai-input",
+    "rect": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "disabled": false,
+    "ariaDisabled": null,
+    "pointerEvents": "auto",
+    "display": "inline-block",
+    "visibility": "visible",
+    "topElement": null,
+    "topIsSelfOrChild": null
+  },
+  {
+    "key": "mic-btn",
+    "rect": [
+      1055,
+      672,
+      53,
+      21
+    ],
+    "disabled": false,
+    "ariaDisabled": null,
+    "pointerEvents": "auto",
+    "display": "block",
+    "visibility": "visible",
+    "topElement": "_tab_ah0ur_30",
+    "topIsSelfOrChild": false
+  },
+  {
+    "key": "bot-🤖",
+    "rect": [
+      419,
+      671,
+      43,
+      22
+    ],
+    "disabled": false,
+    "ariaDisabled": null,
+    "pointerEvents": "auto",
+    "display": "block",
+    "visibility": "visible",
+    "topElement": "DIV",
+    "topIsSelfOrChild": false
+  },
+  {
+    "key": "live-btn",
+    "rect": [
+      813,
+      10,
+      63,
+      33
+    ],
+    "disabled": false,
+    "ariaDisabled": null,
+    "pointerEvents": "auto",
+    "display": "block",
+    "visibility": "visible",
+    "topElement": "DIV",
+    "topIsSelfOrChild": false
+  },
+  {
+    "key": "prev-btn",
+    "rect": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "disabled": false,
+    "ariaDisabled": null,
+    "pointerEvents": "auto",
+    "display": "block",
+    "visibility": "visible",
+    "topElement": null,
+    "topIsSelfOrChild": null
+  },
+  {
+    "key": "next-btn",
+    "rect": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "disabled": false,
+    "ariaDisabled": null,
+    "pointerEvents": "auto",
+    "display": "block",
+    "visibility": "visible",
+    "topElement": null,
+    "topIsSelfOrChild": null
+  },
+  {
+    "key": "guest-🎤",
+    "rect": [
+      1223,
+      10,
+      34,
+      34
+    ],
+    "disabled": false,
+    "ariaDisabled": null,
+    "pointerEvents": "auto",
+    "display": "flex",
+    "visibility": "visible",
+    "topElement": "SPAN",
+    "topIsSelfOrChild": true
+  }
+]

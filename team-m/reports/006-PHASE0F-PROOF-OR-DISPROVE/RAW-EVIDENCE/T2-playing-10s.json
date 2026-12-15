@@ -1,0 +1,716 @@
+{
+  "tag": "playing-10s",
+  "n": 100,
+  "offsetFirst": -4.694767000000002,
+  "offsetLast": -4.704108000000005,
+  "offsetMin": -4.711371,
+  "offsetMax": -4.690267000000002,
+  "p2pMs": 21.104,
+  "netDriftMs": -9.341,
+  "states": [
+    "playing"
+  ],
+  "rate": 1,
+  "samples": [
+    {
+      "perfMs": 85407,
+      "ctxSec": 32.194467,
+      "transportSec": 27.4997,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 85440.1,
+      "ctxSec": 32.240907,
+      "transportSec": 27.5327,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 85555.9,
+      "ctxSec": 32.357007,
+      "transportSec": 27.6485,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 85643.7,
+      "ctxSec": 32.426667,
+      "transportSec": 27.7364,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 85761.1,
+      "ctxSec": 32.554376,
+      "transportSec": 27.8538,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 85837.2,
+      "ctxSec": 32.635646,
+      "transportSec": 27.9298,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 85947.4,
+      "ctxSec": 32.743039,
+      "transportSec": 28.04,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 86038.3,
+      "ctxSec": 32.821406,
+      "transportSec": 28.131,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 86150.2,
+      "ctxSec": 32.937506,
+      "transportSec": 28.2428,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 86241.8,
+      "ctxSec": 33.030385,
+      "transportSec": 28.3344,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 86350.9,
+      "ctxSec": 33.146485,
+      "transportSec": 28.4435,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 86446.8,
+      "ctxSec": 33.239365,
+      "transportSec": 28.5394,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 86542.1,
+      "ctxSec": 33.332245,
+      "transportSec": 28.6347,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 86653.9,
+      "ctxSec": 33.448345,
+      "transportSec": 28.7465,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 86737.6,
+      "ctxSec": 33.541224,
+      "transportSec": 28.8302,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 86846.6,
+      "ctxSec": 33.634104,
+      "transportSec": 28.9392,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 86936.4,
+      "ctxSec": 33.726984,
+      "transportSec": 29.029,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 87047.3,
+      "ctxSec": 33.843084,
+      "transportSec": 29.1399,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 87145.4,
+      "ctxSec": 33.935964,
+      "transportSec": 29.238,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 87242.9,
+      "ctxSec": 34.028844,
+      "transportSec": 29.3355,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 87336.4,
+      "ctxSec": 34.121723,
+      "transportSec": 29.429,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 87434.5,
+      "ctxSec": 34.237823,
+      "transportSec": 29.5271,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 87556.8,
+      "ctxSec": 34.353923,
+      "transportSec": 29.6494,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 87636.6,
+      "ctxSec": 34.423583,
+      "transportSec": 29.7292,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 87747.1,
+      "ctxSec": 34.539683,
+      "transportSec": 29.8397,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 87848.1,
+      "ctxSec": 34.632562,
+      "transportSec": 29.9407,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 87934.3,
+      "ctxSec": 34.725442,
+      "transportSec": 30.0269,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 88050.8,
+      "ctxSec": 34.841542,
+      "transportSec": 30.1434,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 88138.3,
+      "ctxSec": 34.934422,
+      "transportSec": 30.2309,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 88253.9,
+      "ctxSec": 35.050522,
+      "transportSec": 30.3465,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 88337.8,
+      "ctxSec": 35.125986,
+      "transportSec": 30.4304,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 88449.8,
+      "ctxSec": 35.236281,
+      "transportSec": 30.5424,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 88545.4,
+      "ctxSec": 35.329161,
+      "transportSec": 30.638,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 88638,
+      "ctxSec": 35.422041,
+      "transportSec": 30.7306,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 88747.7,
+      "ctxSec": 35.538141,
+      "transportSec": 30.8403,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 88837.3,
+      "ctxSec": 35.63102,
+      "transportSec": 30.9299,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 88948.5,
+      "ctxSec": 35.74712,
+      "transportSec": 31.0412,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 89049.2,
+      "ctxSec": 35.84,
+      "transportSec": 31.1418,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 89139.9,
+      "ctxSec": 35.93288,
+      "transportSec": 31.2326,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 89254.6,
+      "ctxSec": 36.04898,
+      "transportSec": 31.3472,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 89344,
+      "ctxSec": 36.141859,
+      "transportSec": 31.4366,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 89450.6,
+      "ctxSec": 36.234739,
+      "transportSec": 31.5432,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 89547.5,
+      "ctxSec": 36.350839,
+      "transportSec": 31.6401,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 89639.1,
+      "ctxSec": 36.432109,
+      "transportSec": 31.7318,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 89745.7,
+      "ctxSec": 36.536599,
+      "transportSec": 31.8383,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 89844.7,
+      "ctxSec": 36.629478,
+      "transportSec": 31.9373,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 89952.4,
+      "ctxSec": 36.745578,
+      "transportSec": 32.045,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 90043.2,
+      "ctxSec": 36.838458,
+      "transportSec": 32.1358,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 90154,
+      "ctxSec": 36.954558,
+      "transportSec": 32.2466,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 90252.5,
+      "ctxSec": 37.047438,
+      "transportSec": 32.3451,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 90341.8,
+      "ctxSec": 37.140317,
+      "transportSec": 32.4345,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 90451.6,
+      "ctxSec": 37.244807,
+      "transportSec": 32.5442,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 90546,
+      "ctxSec": 37.349297,
+      "transportSec": 32.6386,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 90637.8,
+      "ctxSec": 37.433469,
+      "transportSec": 32.7304,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 90752.5,
+      "ctxSec": 37.540862,
+      "transportSec": 32.8451,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 90838,
+      "ctxSec": 37.627937,
+      "transportSec": 32.9306,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 90945.4,
+      "ctxSec": 37.744036,
+      "transportSec": 33.038,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 91048.9,
+      "ctxSec": 37.836916,
+      "transportSec": 33.1415,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 91135,
+      "ctxSec": 37.929796,
+      "transportSec": 33.2276,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 91252.5,
+      "ctxSec": 38.045896,
+      "transportSec": 33.3451,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 91340.2,
+      "ctxSec": 38.138776,
+      "transportSec": 33.4329,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 91452.6,
+      "ctxSec": 38.254875,
+      "transportSec": 33.5452,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 91545,
+      "ctxSec": 38.347755,
+      "transportSec": 33.6377,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 91643.6,
+      "ctxSec": 38.440635,
+      "transportSec": 33.7362,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 91756.5,
+      "ctxSec": 38.556735,
+      "transportSec": 33.8491,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 91837.7,
+      "ctxSec": 38.626395,
+      "transportSec": 33.9303,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 91951.3,
+      "ctxSec": 38.742494,
+      "transportSec": 34.0439,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 92056.3,
+      "ctxSec": 38.858594,
+      "transportSec": 34.1489,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 92138.2,
+      "ctxSec": 38.928254,
+      "transportSec": 34.2308,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 92268.8,
+      "ctxSec": 39.067574,
+      "transportSec": 34.3615,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 92343,
+      "ctxSec": 39.137234,
+      "transportSec": 34.4356,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 92436.3,
+      "ctxSec": 39.230113,
+      "transportSec": 34.5289,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 92551.6,
+      "ctxSec": 39.346213,
+      "transportSec": 34.6442,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 92654.3,
+      "ctxSec": 39.439093,
+      "transportSec": 34.7469,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 92750.5,
+      "ctxSec": 39.549388,
+      "transportSec": 34.8431,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 92845.7,
+      "ctxSec": 39.648073,
+      "transportSec": 34.9383,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 92968.3,
+      "ctxSec": 39.764172,
+      "transportSec": 35.0609,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 93049.1,
+      "ctxSec": 39.833832,
+      "transportSec": 35.1418,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 93154.1,
+      "ctxSec": 39.949932,
+      "transportSec": 35.2467,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 93258.9,
+      "ctxSec": 40.042812,
+      "transportSec": 35.3515,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 93344.9,
+      "ctxSec": 40.135692,
+      "transportSec": 35.4375,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 93443.8,
+      "ctxSec": 40.228571,
+      "transportSec": 35.5364,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 93539,
+      "ctxSec": 40.327256,
+      "transportSec": 35.6316,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 93656.8,
+      "ctxSec": 40.460771,
+      "transportSec": 35.7494,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 93753.1,
+      "ctxSec": 40.553651,
+      "transportSec": 35.8457,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 93848,
+      "ctxSec": 40.646531,
+      "transportSec": 35.9406,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 93942.2,
+      "ctxSec": 40.73941,
+      "transportSec": 36.0348,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 94045.9,
+      "ctxSec": 40.83229,
+      "transportSec": 36.1386,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 94142.5,
+      "ctxSec": 40.933878,
+      "transportSec": 36.2351,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 94233.6,
+      "ctxSec": 41.01805,
+      "transportSec": 36.3262,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 94333.6,
+      "ctxSec": 41.13415,
+      "transportSec": 36.4262,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 94429.9,
+      "ctxSec": 41.227029,
+      "transportSec": 36.5225,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 94520.5,
+      "ctxSec": 41.319909,
+      "transportSec": 36.6131,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 94623.4,
+      "ctxSec": 41.412789,
+      "transportSec": 36.7161,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 94729.5,
+      "ctxSec": 41.528889,
+      "transportSec": 36.8221,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 94819.8,
+      "ctxSec": 41.610159,
+      "transportSec": 36.9124,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 94923.1,
+      "ctxSec": 41.714649,
+      "transportSec": 37.0157,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 95019.8,
+      "ctxSec": 41.807528,
+      "transportSec": 37.1124,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 95126.7,
+      "ctxSec": 41.923628,
+      "transportSec": 37.2194,
+      "state": "playing",
+      "rate": 1
+    },
+    {
+      "perfMs": 95219.8,
+      "ctxSec": 42.016508,
+      "transportSec": 37.3124,
+      "state": "playing",
+      "rate": 1
+    }
+  ]
+}

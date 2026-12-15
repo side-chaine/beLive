@@ -1,0 +1,17 @@
+{
+  "v": 2,
+  "idem": "647e2c87d247743b3cb4e12419b3e8694cee040d13f0f801a9cec241000f3304",
+  "kind": "chat",
+  "agent": "003_Dock",
+  "task": "chat",
+  "session": "ses_fad20d300ffekmPjBboevSxExD",
+  "text": "[mirror-ui-check] композер PULSE → OpenCode",
+  "createdAt": "2026-10-19T12:11:35.734Z",
+  "updatedAt": "2026-10-19T15:10:21.172Z",
+  "status": "running",
+  "attempts": 1,
+  "sentAt": "2026-10-19T12:11:35.765Z",
+  "deliveredAt": null,
+  "lastError": null,
+  "sessionAgent": "007"
+}

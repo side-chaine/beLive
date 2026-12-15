@@ -1,0 +1,46 @@
+{
+  "oursFile": "team-m/PITCH-BENCH/out/breaking-the-habit.json",
+  "oursSha256": "52cd714af9d42b9fd8993e943b7c3ed334e90d604215c773ba7a9005457102f7",
+  "refFile": "team-m/PITCH-BENCH/refs/breaking-the-habit.json",
+  "refSha256": "482cf045e85595d77aa23f4ffc640565e6e46d105169b6cc67bb5527b07c3fe0",
+  "frames": 9191,
+  "hopMs": 21.3,
+  "oursNotes": 381,
+  "refNotes": 388,
+  "offset": {
+    "coarseSec": -0.03,
+    "fineSec": -0.0136,
+    "offsetSec": -0.0436,
+    "anchorPairs": 246
+  },
+  "match": {
+    "matched": 305,
+    "oursOnly": 76,
+    "theirsOnly": 83,
+    "noteCountRatio": 0.982,
+    "matchRate": 0.7861,
+    "startMedianMs": 46.5,
+    "startP95AbsMs": 213.2,
+    "endMedianMs": 11.5,
+    "endP95AbsMs": 536.9,
+    "centsMedian": -15.48,
+    "centsP95Abs": 1250.22
+  },
+  "metrics": {
+    "jitterCentsPerSec": 2851.092,
+    "breaksPerSec": 4.708,
+    "jumpShare": 0.1461,
+    "inflectionsPerPhrase": 4.144,
+    "octaveOutlierShare": 0.0157,
+    "maxBandCount": 1
+  },
+  "flags": {
+    "matchRate": true,
+    "noteCountRatio": true,
+    "startP95AbsMs": true,
+    "centsP95Abs": false,
+    "octaveOutlierShare": true,
+    "timeOffset": true
+  },
+  "allGates": false
+}

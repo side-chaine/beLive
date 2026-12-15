@@ -1,0 +1,470 @@
+{
+  "generatedAt": "2026-10-20T05:53:05.289Z",
+  "chrome": "/home/nikit/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome",
+  "url": "http://localhost:5173/",
+  "runs": [
+    {
+      "tag": "reference-shell-1672x941",
+      "w": 1672,
+      "h": 941,
+      "url": "http://localhost:5173/?fixture=reference",
+      "boxes": {
+        "topbar": {
+          "x": 16,
+          "y": 16,
+          "w": 1640,
+          "h": 60,
+          "right": 1656,
+          "bottom": 76
+        },
+        "left": {
+          "x": 16,
+          "y": 92,
+          "w": 300,
+          "h": 833,
+          "right": 316,
+          "bottom": 925
+        },
+        "roadmap": {
+          "x": 334,
+          "y": 92,
+          "w": 1312,
+          "h": 106,
+          "right": 1646,
+          "bottom": 198
+        },
+        "center": {
+          "x": 334,
+          "y": 214,
+          "w": 940,
+          "h": 711,
+          "right": 1274,
+          "bottom": 925
+        },
+        "right": {
+          "x": 1290,
+          "y": 214,
+          "w": 356,
+          "h": 711,
+          "right": 1646,
+          "bottom": 925
+        },
+        "doc": {
+          "scrollW": 1672,
+          "scrollH": 941,
+          "clientW": 1672,
+          "clientH": 941,
+          "bodyScrollW": 1672,
+          "bodyScrollH": 941
+        },
+        "overflow": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "facts": {
+        "reportCard": 1,
+        "reportRow": 4,
+        "agentSub": "Свободен",
+        "agentSubLink": "Свободен",
+        "hasShellLeft": true,
+        "hasShellMain": true,
+        "hasShellRight": true,
+        "hasWorkspace": false,
+        "hasRail": false,
+        "hasSplitter": false,
+        "hasGroup": false,
+        "leftAn": true,
+        "spInRight": true
+      },
+      "pageerrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED"
+      ],
+      "checks": {
+        "topbar": {
+          "target": {
+            "x": 16,
+            "y": 16,
+            "w": 1640,
+            "h": 60
+          },
+          "actual": {
+            "x": 16,
+            "y": 16,
+            "w": 1640,
+            "h": 60,
+            "right": 1656,
+            "bottom": 76
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "ok": true
+        },
+        "left": {
+          "target": {
+            "x": 16,
+            "y": 92,
+            "w": 300,
+            "h": 833
+          },
+          "actual": {
+            "x": 16,
+            "y": 92,
+            "w": 300,
+            "h": 833,
+            "right": 316,
+            "bottom": 925
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "ok": true
+        },
+        "roadmap": {
+          "target": {
+            "x": 334,
+            "y": 92,
+            "w": 1312,
+            "h": 106
+          },
+          "actual": {
+            "x": 334,
+            "y": 92,
+            "w": 1312,
+            "h": 106,
+            "right": 1646,
+            "bottom": 198
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "ok": true
+        },
+        "center": {
+          "target": {
+            "x": 334,
+            "y": 215,
+            "w": 940,
+            "h": 710
+          },
+          "actual": {
+            "x": 334,
+            "y": 214,
+            "w": 940,
+            "h": 711,
+            "right": 1274,
+            "bottom": 925
+          },
+          "delta": {
+            "x": 0,
+            "y": -1,
+            "w": 0,
+            "h": 1
+          },
+          "ok": true
+        },
+        "right": {
+          "target": {
+            "x": 1290,
+            "y": 215,
+            "w": 356,
+            "h": 710
+          },
+          "actual": {
+            "x": 1290,
+            "y": 214,
+            "w": 356,
+            "h": 711,
+            "right": 1646,
+            "bottom": 925
+          },
+          "delta": {
+            "x": 0,
+            "y": -1,
+            "w": 0,
+            "h": 1
+          },
+          "ok": true
+        }
+      },
+      "rightEdge": 1646,
+      "rightEdgeOk": true,
+      "overflowOk": true,
+      "fixtureFacts": {
+        "reportCard": 1,
+        "reportRow": 4,
+        "agentSub": "Свободен",
+        "agentSubLink": "Свободен",
+        "ok": true
+      },
+      "domFacts": {
+        "reportCard": 1,
+        "reportRow": 4,
+        "agentSub": "Свободен",
+        "agentSubLink": "Свободен",
+        "hasShellLeft": true,
+        "hasShellMain": true,
+        "hasShellRight": true,
+        "hasWorkspace": false,
+        "hasRail": false,
+        "hasSplitter": false,
+        "hasGroup": false,
+        "leftAn": true,
+        "spInRight": true,
+        "ok": true
+      }
+    },
+    {
+      "tag": "reference-shell-1920x941",
+      "w": 1920,
+      "h": 941,
+      "url": "http://localhost:5173/?fixture=reference",
+      "boxes": {
+        "topbar": {
+          "x": 16,
+          "y": 16,
+          "w": 1888,
+          "h": 60,
+          "right": 1904,
+          "bottom": 76
+        },
+        "left": {
+          "x": 16,
+          "y": 92,
+          "w": 300,
+          "h": 833,
+          "right": 316,
+          "bottom": 925
+        },
+        "roadmap": {
+          "x": 334,
+          "y": 92,
+          "w": 1560,
+          "h": 106,
+          "right": 1894,
+          "bottom": 198
+        },
+        "center": {
+          "x": 334,
+          "y": 214,
+          "w": 1188,
+          "h": 711,
+          "right": 1522,
+          "bottom": 925
+        },
+        "right": {
+          "x": 1538,
+          "y": 214,
+          "w": 356,
+          "h": 711,
+          "right": 1894,
+          "bottom": 925
+        },
+        "doc": {
+          "scrollW": 1920,
+          "scrollH": 941,
+          "clientW": 1920,
+          "clientH": 941,
+          "bodyScrollW": 1920,
+          "bodyScrollH": 941
+        },
+        "overflow": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "facts": {
+        "reportCard": 1,
+        "reportRow": 4,
+        "agentSub": "Свободен",
+        "agentSubLink": "Свободен",
+        "hasShellLeft": true,
+        "hasShellMain": true,
+        "hasShellRight": true,
+        "hasWorkspace": false,
+        "hasRail": false,
+        "hasSplitter": false,
+        "hasGroup": false,
+        "leftAn": true,
+        "spInRight": true
+      },
+      "pageerrors": [],
+      "consoleErrors": [],
+      "checks": {
+        "left300": {
+          "ok": true,
+          "actual": {
+            "x": 16,
+            "y": 92,
+            "w": 300,
+            "h": 833,
+            "right": 316,
+            "bottom": 925
+          }
+        },
+        "mainStartX334": {
+          "ok": true,
+          "actual": {
+            "x": 334,
+            "y": 92,
+            "w": 1560,
+            "h": 106,
+            "right": 1894,
+            "bottom": 198
+          }
+        },
+        "right356": {
+          "ok": true,
+          "actual": {
+            "x": 1538,
+            "y": 214,
+            "w": 356,
+            "h": 711,
+            "right": 1894,
+            "bottom": 925
+          }
+        },
+        "centerFills": {
+          "ok": true,
+          "actual": {
+            "center": {
+              "x": 334,
+              "y": 214,
+              "w": 1188,
+              "h": 711,
+              "right": 1522,
+              "bottom": 925
+            },
+            "right": {
+              "x": 1538,
+              "y": 214,
+              "w": 356,
+              "h": 711,
+              "right": 1894,
+              "bottom": 925
+            },
+            "roadmap": {
+              "x": 334,
+              "y": 92,
+              "w": 1560,
+              "h": 106,
+              "right": 1894,
+              "bottom": 198
+            }
+          }
+        },
+        "noOverflow": {
+          "ok": true,
+          "actual": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      }
+    },
+    {
+      "tag": "live-shell-1672x941",
+      "w": 1672,
+      "h": 941,
+      "url": "http://localhost:5173/",
+      "boxes": {
+        "topbar": {
+          "x": 16,
+          "y": 16,
+          "w": 1640,
+          "h": 60,
+          "right": 1656,
+          "bottom": 76
+        },
+        "left": {
+          "x": 16,
+          "y": 92,
+          "w": 300,
+          "h": 833,
+          "right": 316,
+          "bottom": 925
+        },
+        "roadmap": {
+          "x": 334,
+          "y": 92,
+          "w": 1312,
+          "h": 106,
+          "right": 1646,
+          "bottom": 198
+        },
+        "center": {
+          "x": 334,
+          "y": 214,
+          "w": 940,
+          "h": 711,
+          "right": 1274,
+          "bottom": 925
+        },
+        "right": {
+          "x": 1290,
+          "y": 214,
+          "w": 356,
+          "h": 711,
+          "right": 1646,
+          "bottom": 925
+        },
+        "doc": {
+          "scrollW": 1672,
+          "scrollH": 941,
+          "clientW": 1672,
+          "clientH": 941,
+          "bodyScrollW": 1672,
+          "bodyScrollH": 941
+        },
+        "overflow": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "facts": {
+        "reportCard": 2,
+        "reportRow": 2,
+        "agentSub": "003_Dock · live",
+        "agentSubLink": "live",
+        "hasShellLeft": true,
+        "hasShellMain": true,
+        "hasShellRight": true,
+        "hasWorkspace": false,
+        "hasRail": false,
+        "hasSplitter": false,
+        "hasGroup": false,
+        "leftAn": true,
+        "spInRight": true
+      },
+      "pageerrors": [],
+      "consoleErrors": [],
+      "liveFacts": {
+        "pageerrors": [],
+        "pageerrorCount": 0,
+        "consoleErrors": [],
+        "fixtureOff": false,
+        "agentSub": "003_Dock · live",
+        "ok": true
+      }
+    }
+  ],
+  "summary": {
+    "g1672": true,
+    "g1920": true,
+    "fixture": true,
+    "live": true
+  }
+}

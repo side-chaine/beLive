@@ -1,0 +1,12 @@
+{
+  "v": 2,
+  "runId": "P14-A3",
+  "taskId": "f0-b08-battle",
+  "agent": "MO-sync-word",
+  "zone": "harness",
+  "sid": "ses_f6aee1f13ffeReeiXjYWDjCgje",
+  "baseCommit": "e09b4b7",
+  "planRev": 1,
+  "startedAt": "2026-10-19T19:30:00+03:00",
+  "chain": ["MO-sync-word", "CEO"]
+}

@@ -1,0 +1,14 @@
+segment,algorithm,med_err_cents,octave_err,voiced_rate
+sine220,pyin,0.0,0.00,1.00
+saw110,pyin,0.0,0.00,1.00
+vibrato220_50c,pyin,0.0,0.00,1.00
+weak_fund_277,pyin,1200.0,1.00,1.00
+submix_311_155,pyin,-1200.0,1.00,1.00
+noise,pyin,NA,,0.20
+silence,pyin,NA,,0.00
+weak_fund_277,praat,0.0,0.00,1.00
+submix_311_155,praat,-1200.0,1.00,1.00
+noise,praat,NA,,0.00
+weak_fund_277,crepe,6.1,0.00,1.00
+submix_311_155,crepe,-1193.8,1.00,1.00
+noise,crepe,NA,,0.00

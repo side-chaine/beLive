@@ -1,0 +1,102 @@
+[
+  {
+    "n": "__pviz",
+    "type": "object",
+    "keys": [
+      "selfTest",
+      "geometry",
+      "a8",
+      "oct",
+      "r43",
+      "jitter",
+      "injectOffset"
+    ]
+  },
+  {
+    "n": "__pvizA8",
+    "type": "object"
+  },
+  {
+    "n": "__pvizOct",
+    "type": "object"
+  },
+  {
+    "n": "__pvizSolo",
+    "type": "object",
+    "keys": [
+      "verdict",
+      "reason",
+      "vocalPx",
+      "refPx",
+      "debugPx",
+      "seamPx",
+      "dpr"
+    ]
+  },
+  {
+    "n": "__pvizDraw",
+    "type": "object",
+    "keys": [
+      "w0",
+      "w1",
+      "now",
+      "lo",
+      "hi",
+      "viewW0",
+      "viewW1",
+      "viewLo",
+      "viewHi",
+      "targetW0",
+      "targetW1",
+      "targetLo",
+      "targetHi",
+      "tMax",
+      "endBranch",
+      "refFrames",
+      "refVoiced",
+      "refConfMed",
+      "confFloor",
+      "notesDrawn"
+    ]
+  },
+  {
+    "n": "__pvizBridgeRaw",
+    "type": "object",
+    "keys": [
+      "ref",
+      "voice",
+      "windowedRef",
+      "windowedVoice"
+    ]
+  },
+  {
+    "n": "__pitchOwner",
+    "type": "string",
+    "value": "bridge"
+  },
+  {
+    "n": "__pvizR43",
+    "type": "object",
+    "keys": [
+      "ready",
+      "snapshot",
+      "selftest",
+      "input",
+      "status"
+    ]
+  },
+  {
+    "n": "__pvizJitter",
+    "type": "object",
+    "keys": [
+      "sample",
+      "captureBase",
+      "injectOffset",
+      "setTruth",
+      "setReversalDeadband",
+      "reset",
+      "summary",
+      "exportJSON"
+    ]
+  }
+]

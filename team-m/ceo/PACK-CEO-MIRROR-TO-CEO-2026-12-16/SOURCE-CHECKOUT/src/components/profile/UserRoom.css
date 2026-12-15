@@ -1,0 +1,715 @@
+/* ── MR-3c · Bento-комната: экран внутри приложения (не модалка, без бэкдропа) ── */
+.bl-userroom-screen {
+  /* токены */
+  --bl-room-surface-1: #0a0a14;
+  --bl-room-surface-2: #12121c;
+  --bl-room-border: rgba(255, 255, 255, 0.06);
+  --bl-room-muted: rgba(255, 255, 255, 0.55);
+  --bl-room-radius: 16px;
+  --bl-room-radius-btn: 10px;
+  --bl-room-accent: var(--bl-accent-primary, #6366f1);
+  --bl-room-s1: 8px;
+  --bl-room-s2: 12px;
+  --bl-room-s3: 16px;
+  --bl-room-s4: 24px;
+
+  position: fixed;
+  top: var(--react-header-height, 64px);
+  bottom: var(--bl-deck-height, 268px);
+  left: 0;
+  right: 0;
+  background: var(--bl-room-surface-1);
+  z-index: 999990;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.bl-userroom-scroll {
+  flex: 1;
+  min-height: 0;
+  /* Ревью Q8: клапан @media(max-height:640px) убран — скролл контента
+     постоянный (desktop тоже), иначе на низких экранах карточки обрезались.
+     Скроллбар тонкий и полупрозрачный, чтобы не спорить с bento. */
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+  padding: 16px;
+}
+
+.bl-userroom-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.bl-userroom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+
+.bl-userroom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ── Сетка bento ────────────────────────── */
+.bl-userroom-content {
+  /* min-height, а не height: с рядом настроек сетка стала выше экрана.
+     height:100% запирал контент в высоту вьюпорта — блок «Настройки»
+     обрезался, а скролл-контейнеру было нечего прокручивать. */
+  min-height: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto minmax(150px, 1.2fr) minmax(90px, 0.8fr) minmax(110px, 1.4fr) auto auto;
+  grid-template-areas:
+    "topbar topbar"
+    "profile week"
+    "continue continue"
+    "tempo sessions"
+    "settings settings"
+    "footer footer";
+  gap: 12px;
+}
+
+/* ── База карточки ──────────────────────── */
+.bl-userroom__card,
+.bl-weekstrip,
+.bl-continue,
+.bl-userroom__footer {
+  background: var(--bl-room-surface-2);
+  border: 1px solid var(--bl-room-border);
+  border-radius: var(--bl-room-radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.bl-userroom__card-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.bl-userroom__muted {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--bl-room-muted);
+}
+
+.bl-userroom__muted-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--bl-room-muted);
+}
+
+/* Q10: нота-призрак — пустой стейт «Продолжить» не слепая зона */
+.bl-userroom__muted-center::before {
+  content: '🎵';
+  opacity: 0.3;
+  margin-right: 8px;
+}
+
+/* ── Топбар ─────────────────────────────── */
+.bl-userroom__topbar {
+  grid-area: topbar;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 4px;
+  border-bottom: 1px solid var(--bl-room-border);
+}
+
+.bl-userroom__back {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.bl-userroom__back:hover {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* компактный селектор темы */
+.bl-userroom__theme {
+  position: relative;
+}
+
+.bl-userroom__theme-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border: 1px solid var(--bl-room-border);
+  border-radius: var(--bl-room-radius-btn);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.bl-userroom__theme-btn:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.bl-userroom__theme-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+
+.bl-userroom__theme-name {
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bl-userroom__theme-caret {
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.bl-userroom__theme-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--bl-room-radius-btn);
+  background: #181826;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  z-index: 10;
+}
+
+.bl-userroom__theme-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.bl-userroom__theme-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.bl-userroom__theme-item.is-active {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-weight: 600;
+}
+
+.bl-userroom__theme-check {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--bl-room-muted);
+}
+
+/* ── Профиль ────────────────────────────── */
+.bl-userroom__card--profile {
+  grid-area: profile;
+  gap: 12px;
+  justify-content: center;
+}
+
+.bl-userroom__profile-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.bl-userroom__avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex: 0 0 auto;
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bl-userroom__avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bl-userroom__avatar-emoji {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.bl-userroom__ident {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bl-userroom__name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bl-userroom__email {
+  font-size: 12px;
+  color: var(--bl-room-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bl-userroom__chip {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 2px 8px;
+  border: 1px solid var(--bl-room-border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bl-room-muted);
+}
+
+.bl-userroom__google-btn {
+  align-self: flex-start;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--bl-room-radius-btn);
+  background: transparent;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.bl-userroom__google-btn:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.bl-userroom__logout {
+  align-self: flex-start;
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 59, 48, 0.25);
+  border-radius: var(--bl-room-radius-btn);
+  background: transparent;
+  color: rgba(255, 59, 48, 0.85);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.bl-userroom__logout:hover {
+  background: rgba(255, 59, 48, 0.1);
+  border-color: rgba(255, 59, 48, 0.4);
+  color: #ff5b52;
+}
+
+/* ── Эта неделя ─────────────────────────── */
+.bl-weekstrip {
+  grid-area: week;
+  gap: 8px;
+}
+
+.bl-weekstrip__title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.bl-weekstrip__numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.bl-weekstrip__num {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bl-weekstrip__value {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.bl-weekstrip__label {
+  font-size: 12px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--bl-room-muted);
+}
+
+.bl-weekstrip__spark {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 48px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.bl-weekstrip__bar {
+  flex: 1;
+  min-width: 4px;
+  background: var(--bl-room-accent);
+  border-radius: 2px 2px 0 0;
+  opacity: 0.85;
+}
+
+/* Q10: старение спарка — внимание к «сегодня» */
+.bl-weekstrip__bar:nth-child(-n+3) {
+  opacity: 0.5;
+}
+
+/* ghost-ось: 7 штрихов 2px на базовой линии */
+.bl-weekstrip__tick {
+  flex: 1;
+  height: 2px;
+  border-radius: 1px;
+  background: #fff;
+  opacity: 0.25;
+}
+
+.bl-weekstrip__empty {
+  font-size: 11px;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.bl-weekstrip__cta {
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: var(--bl-room-radius-btn);
+  background: var(--bl-room-accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.bl-weekstrip__cta:hover {
+  opacity: 0.9;
+}
+
+/* ── Продолжить ─────────────────────────── */
+.bl-continue,
+.bl-userroom__continue-empty {
+  grid-area: continue;
+  gap: 6px;
+}
+
+.bl-continue__title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.bl-continue__track {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.bl-continue__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 34px;
+  align-content: flex-start;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bl-room-muted);
+}
+
+.bl-continue__btn {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 7px 14px;
+  border: 1px solid var(--bl-room-border);
+  border-radius: var(--bl-room-radius-btn);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bl-continue__btn:disabled {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.3);
+  cursor: default;
+}
+
+.bl-continue__hint {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* ── Твой темп / Совместные сессии ──────── */
+.bl-userroom__card--tempo {
+  grid-area: tempo;
+}
+
+.bl-userroom__card--sessions {
+  grid-area: sessions;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 16px;
+}
+
+/* Настройки (ИИ · графика · подсказки) — перенесены из меню аватара */
+.bl-settings {
+  grid-area: settings;
+}
+
+/* ── Скелетон ───────────────────────────── */
+.bl-userroom__skeleton {
+  grid-area: week;
+  border-radius: var(--bl-room-radius);
+  background: var(--bl-room-surface-2);
+  border: 1px solid var(--bl-room-border);
+  min-height: 96px;
+}
+
+.bl-userroom__skeleton--continue {
+  grid-area: continue;
+}
+
+/* ── Футер · MVSEP ──────────────────────── */
+.bl-userroom__footer {
+  grid-area: footer;
+  justify-content: flex-start;
+  padding: 0 16px;
+}
+
+.bl-userroom__footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+}
+
+.bl-userroom__footer-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bl-userroom__footer-btn {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  border: 1px solid var(--bl-room-border);
+  border-radius: var(--bl-room-radius-btn);
+  background: transparent;
+  color: var(--bl-room-muted);
+  font-size: 11px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.bl-userroom__footer-btn:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.bl-userroom__mvsep {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding-bottom: 12px;
+}
+
+.bl-userroom__mvsep-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.bl-userroom__mvsep-input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #ccc;
+  font-size: 12px;
+  font-family: monospace;
+  outline: none;
+}
+
+.bl-userroom__mvsep-eye {
+  padding: 4px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  background: transparent;
+  color: #888;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.bl-userroom__mvsep-ok {
+  font-size: 11px;
+  color: #4ade80;
+}
+
+.bl-userroom__mvsep-delete {
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  background: transparent;
+  color: #f97316;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.bl-userroom__mvsep-save {
+  padding: 4px 10px;
+  border: 1px solid var(--bl-room-border);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.bl-userroom__mvsep-save:disabled {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.35);
+  cursor: default;
+}
+
+.bl-userroom__mvsep-hint {
+  font-size: 10px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.bl-userroom__mvsep-link {
+  color: var(--bl-room-accent);
+}
+
+/* ── Мобильный: одна колонка + единственный клапан ── */
+@media (max-width: 768px) {
+  .bl-userroom-scroll {
+    padding: 12px;
+    overflow-y: auto;
+  }
+
+  .bl-userroom-content {
+    height: auto;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "topbar"
+      "profile"
+      "week"
+      "continue"
+      "tempo"
+      "sessions"
+      "settings"
+      "footer";
+  }
+}
+
+/* ── MR-4b Q10: focus-visible ghost-обводка · reduced-motion ── */
+.bl-userroom__back:focus-visible,
+.bl-userroom__theme-btn:focus-visible,
+.bl-userroom__theme-item:focus-visible,
+.bl-userroom__google-btn:focus-visible,
+.bl-userroom__logout:focus-visible,
+.bl-weekstrip__cta:focus-visible,
+.bl-continue__btn:focus-visible,
+.bl-userroom__footer-btn:focus-visible,
+.bl-userroom__mvsep-eye:focus-visible,
+.bl-userroom__mvsep-delete:focus-visible,
+.bl-userroom__mvsep-save:focus-visible {
+  outline: 2px solid rgba(139, 122, 255, 0.75);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bl-userroom__back,
+  .bl-userroom__theme-btn,
+  .bl-userroom__theme-item,
+  .bl-userroom__google-btn,
+  .bl-userroom__logout,
+  .bl-weekstrip__cta,
+  .bl-continue__btn,
+  .bl-userroom__footer-btn,
+  .bl-userroom__mvsep-eye,
+  .bl-userroom__mvsep-delete,
+  .bl-userroom__mvsep-save {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Q8: мобильный — плотнее сетка, компактнее радиус */
+@media (max-width: 768px) {
+  .bl-userroom-content {
+    --bl-room-radius: 14px;
+    gap: 10px;
+  }
+}

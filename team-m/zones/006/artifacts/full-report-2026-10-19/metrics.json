@@ -1,0 +1,383 @@
+{
+  "reference": "team-m/zones/006/reference/pulse-2.0-reference.png",
+  "current": "team-m/zones/006/artifacts/current-1672x941.png",
+  "canvas": {
+    "width": 1672,
+    "height": 941
+  },
+  "full": {
+    "box": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "pixels": 1573352,
+    "mae": 12.524,
+    "rmse": 32.596,
+    "ssim": 0.6717,
+    "pct_gt8": 22.47,
+    "pct_gt16": 10.95,
+    "pct_gt24": 8.1,
+    "pct_gt48": 6.12,
+    "pct_gt96": 4.1,
+    "mean_luma_ref": 22.07,
+    "mean_luma_cur": 23.73,
+    "edge_density_ref_pct": 3.366,
+    "edge_density_cur_pct": 2.988,
+    "edge_density_ratio": 0.888
+  },
+  "regions": {
+    "canvas": {
+      "box": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "pixels": 1573352,
+      "mae": 12.524,
+      "rmse": 32.596,
+      "ssim": 0.6717,
+      "pct_gt8": 22.47,
+      "pct_gt16": 10.95,
+      "pct_gt24": 8.1,
+      "pct_gt48": 6.12,
+      "pct_gt96": 4.1,
+      "mean_luma_ref": 22.07,
+      "mean_luma_cur": 23.73,
+      "edge_density_ref_pct": 3.366,
+      "edge_density_cur_pct": 2.988,
+      "edge_density_ratio": 0.888
+    },
+    "header": {
+      "box": [
+        16,
+        16,
+        1656,
+        76
+      ],
+      "pixels": 98400,
+      "mae": 13.315,
+      "rmse": 33.299,
+      "ssim": 0.6586,
+      "pct_gt8": 20.23,
+      "pct_gt16": 11.99,
+      "pct_gt24": 6.71,
+      "pct_gt48": 5.46,
+      "pct_gt96": 3.71,
+      "mean_luma_ref": 21.46,
+      "mean_luma_cur": 23.44,
+      "edge_density_ref_pct": 4.091,
+      "edge_density_cur_pct": 1.701,
+      "edge_density_ratio": 0.416
+    },
+    "header_gap": {
+      "box": [
+        16,
+        76,
+        1656,
+        92
+      ],
+      "pixels": 26240,
+      "mae": 5.412,
+      "rmse": 12.156,
+      "ssim": 0.6718,
+      "pct_gt8": 14.96,
+      "pct_gt16": 4.86,
+      "pct_gt24": 4.26,
+      "pct_gt48": 2.72,
+      "pct_gt96": 0.06,
+      "mean_luma_ref": 14.77,
+      "mean_luma_cur": 16.68,
+      "edge_density_ref_pct": 3.114,
+      "edge_density_cur_pct": 2.649,
+      "edge_density_ratio": 0.851
+    },
+    "roadmap": {
+      "box": [
+        16,
+        92,
+        1656,
+        198
+      ],
+      "pixels": 173840,
+      "mae": 16.935,
+      "rmse": 35.08,
+      "ssim": 0.5211,
+      "pct_gt8": 36.49,
+      "pct_gt16": 15.88,
+      "pct_gt24": 11.29,
+      "pct_gt48": 7.93,
+      "pct_gt96": 4.61,
+      "mean_luma_ref": 19.25,
+      "mean_luma_cur": 27.18,
+      "edge_density_ref_pct": 5.756,
+      "edge_density_cur_pct": 7.762,
+      "edge_density_ratio": 1.349
+    },
+    "content_gap": {
+      "box": [
+        16,
+        198,
+        1656,
+        214
+      ],
+      "pixels": 26240,
+      "mae": 5.663,
+      "rmse": 23.072,
+      "ssim": 0.8729,
+      "pct_gt8": 8.78,
+      "pct_gt16": 3.12,
+      "pct_gt24": 2.55,
+      "pct_gt48": 1.79,
+      "pct_gt96": 1.36,
+      "mean_luma_ref": 16.84,
+      "mean_luma_cur": 12.68,
+      "edge_density_ref_pct": 1.723,
+      "edge_density_cur_pct": 0.0,
+      "edge_density_ratio": 0.0
+    },
+    "left": {
+      "box": [
+        16,
+        214,
+        317,
+        925
+      ],
+      "pixels": 214011,
+      "mae": 15.972,
+      "rmse": 34.513,
+      "ssim": 0.5523,
+      "pct_gt8": 34.98,
+      "pct_gt16": 17.87,
+      "pct_gt24": 13.82,
+      "pct_gt48": 8.56,
+      "pct_gt96": 4.13,
+      "mean_luma_ref": 23.59,
+      "mean_luma_cur": 29.41,
+      "edge_density_ref_pct": 3.897,
+      "edge_density_cur_pct": 6.917,
+      "edge_density_ratio": 1.775
+    },
+    "center": {
+      "box": [
+        318,
+        214,
+        1258,
+        926
+      ],
+      "pixels": 669280,
+      "mae": 8.677,
+      "rmse": 26.69,
+      "ssim": 0.7538,
+      "pct_gt8": 18.02,
+      "pct_gt16": 6.96,
+      "pct_gt24": 4.61,
+      "pct_gt48": 3.41,
+      "pct_gt96": 2.25,
+      "mean_luma_ref": 21.15,
+      "mean_luma_cur": 21.93,
+      "edge_density_ref_pct": 2.717,
+      "edge_density_cur_pct": 1.091,
+      "edge_density_ratio": 0.401
+    },
+    "right": {
+      "box": [
+        1266,
+        214,
+        1620,
+        925
+      ],
+      "pixels": 251694,
+      "mae": 21.338,
+      "rmse": 47.61,
+      "ssim": 0.6461,
+      "pct_gt8": 23.05,
+      "pct_gt16": 16.5,
+      "pct_gt24": 14.49,
+      "pct_gt48": 13.26,
+      "pct_gt96": 10.88,
+      "mean_luma_ref": 29.06,
+      "mean_luma_cur": 28.38,
+      "edge_density_ref_pct": 3.497,
+      "edge_density_cur_pct": 1.973,
+      "edge_density_ratio": 0.564
+    },
+    "composer": {
+      "box": [
+        318,
+        832,
+        1258,
+        926
+      ],
+      "pixels": 88360,
+      "mae": 11.259,
+      "rmse": 25.789,
+      "ssim": 0.7026,
+      "pct_gt8": 22.63,
+      "pct_gt16": 8.41,
+      "pct_gt24": 5.92,
+      "pct_gt48": 4.59,
+      "pct_gt96": 2.75,
+      "mean_luma_ref": 18.62,
+      "mean_luma_cur": 24.47,
+      "edge_density_ref_pct": 2.132,
+      "edge_density_cur_pct": 2.301,
+      "edge_density_ratio": 1.079
+    }
+  },
+  "palette": {
+    "reference": {
+      "top": [
+        {
+          "hex": "#050d16",
+          "pixels": 125245,
+          "pct": 7.96
+        },
+        {
+          "hex": "#0b171d",
+          "pixels": 62787,
+          "pct": 3.991
+        },
+        {
+          "hex": "#0c171d",
+          "pixels": 59144,
+          "pct": 3.759
+        },
+        {
+          "hex": "#050e16",
+          "pixels": 51568,
+          "pct": 3.278
+        },
+        {
+          "hex": "#0b161c",
+          "pixels": 47257,
+          "pct": 3.004
+        },
+        {
+          "hex": "#0b161d",
+          "pixels": 37696,
+          "pct": 2.396
+        },
+        {
+          "hex": "#050e17",
+          "pixels": 33049,
+          "pct": 2.101
+        },
+        {
+          "hex": "#060e17",
+          "pixels": 31120,
+          "pct": 1.978
+        },
+        {
+          "hex": "#071019",
+          "pixels": 27214,
+          "pct": 1.73
+        },
+        {
+          "hex": "#08111a",
+          "pixels": 24270,
+          "pct": 1.543
+        },
+        {
+          "hex": "#07111a",
+          "pixels": 24183,
+          "pct": 1.537
+        },
+        {
+          "hex": "#0b171c",
+          "pixels": 22219,
+          "pct": 1.412
+        }
+      ],
+      "exact_panel_shares_pct": {
+        "#050d16": 7.96,
+        "#0b171d": 3.991,
+        "#0c171d": 3.759
+      },
+      "mean_luma": 22.067,
+      "median_luma": 16.0,
+      "pct_luma_lt16": 46.03,
+      "pct_luma_gt96": 3.02
+    },
+    "current": {
+      "top": [
+        {
+          "hex": "#0b171d",
+          "pixels": 772510,
+          "pct": 49.1
+        },
+        {
+          "hex": "#0c171d",
+          "pixels": 461457,
+          "pct": 29.33
+        },
+        {
+          "hex": "#050d16",
+          "pixels": 152307,
+          "pct": 9.68
+        },
+        {
+          "hex": "#102124",
+          "pixels": 53447,
+          "pct": 3.397
+        },
+        {
+          "hex": "#98e050",
+          "pixels": 11483,
+          "pct": 0.73
+        },
+        {
+          "hex": "#0e1b21",
+          "pixels": 4269,
+          "pct": 0.271
+        },
+        {
+          "hex": "#17252b",
+          "pixels": 3951,
+          "pct": 0.251
+        },
+        {
+          "hex": "#152228",
+          "pixels": 3830,
+          "pct": 0.243
+        },
+        {
+          "hex": "#0e1920",
+          "pixels": 3818,
+          "pct": 0.243
+        },
+        {
+          "hex": "#111f24",
+          "pixels": 3472,
+          "pct": 0.221
+        },
+        {
+          "hex": "#0e1820",
+          "pixels": 3072,
+          "pct": 0.195
+        },
+        {
+          "hex": "#0f1b21",
+          "pixels": 2866,
+          "pct": 0.182
+        }
+      ],
+      "exact_panel_shares_pct": {
+        "#050d16": 9.68,
+        "#0b171d": 49.1,
+        "#0c171d": 29.33
+      },
+      "mean_luma": 23.732,
+      "median_luma": 20.0,
+      "pct_luma_lt16": 9.69,
+      "pct_luma_gt96": 2.24
+    }
+  },
+  "notes": [
+    "Both images are 1672x941; no resize was applied.",
+    "Thresholds: channel-averaged absolute RGB difference, grayscale for SSIM/edges.",
+    "Content and UI state differ; metrics include content mismatch, not only style."
+  ]
+}

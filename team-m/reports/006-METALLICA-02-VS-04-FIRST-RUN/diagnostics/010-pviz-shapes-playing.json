@@ -1,0 +1,18 @@
+{
+  "ref": {},
+  "voice": {},
+  "windowedRef": {},
+  "windowedVoice": {},
+  "oct": {
+    "value": null
+  },
+  "a8": {
+    "value": null
+  },
+  "draw": {
+    "refFrames": 0,
+    "refVoiced": 0,
+    "notesDrawn": 0,
+    "dotsDrawn": 0
+  }
+}

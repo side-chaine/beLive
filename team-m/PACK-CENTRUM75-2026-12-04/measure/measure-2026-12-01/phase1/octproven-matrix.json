@@ -1,0 +1,913 @@
+{
+ "perTrack": {
+  "breaking-the-habit": {
+   "base": {
+    "exact": 177,
+    "below": 109,
+    "above": 5,
+    "other": 9,
+    "miss": 88,
+    "orphans": 92,
+    "recall": 0.4562,
+    "downShare": 0.2809,
+    "notes": 394
+   },
+   "base+smooth": {
+    "exact": 104,
+    "below": 76,
+    "above": 19,
+    "other": 9,
+    "miss": 180,
+    "orphans": 23,
+    "recall": 0.268,
+    "downShare": 0.1959,
+    "notes": 232
+   },
+   "both": {
+    "exact": 213,
+    "below": 6,
+    "above": 6,
+    "other": 9,
+    "miss": 154,
+    "orphans": 32,
+    "recall": 0.549,
+    "downShare": 0.0155,
+    "notes": 266
+   },
+   "both+smooth": {
+    "exact": 102,
+    "below": 73,
+    "above": 19,
+    "other": 9,
+    "miss": 185,
+    "orphans": 23,
+    "recall": 0.2629,
+    "downShare": 0.1881,
+    "notes": 226
+   },
+   "both+pv1": {
+    "exact": 213,
+    "below": 6,
+    "above": 6,
+    "other": 9,
+    "miss": 154,
+    "orphans": 32,
+    "recall": 0.549,
+    "downShare": 0.0155,
+    "notes": 266
+   },
+   "both+pv2": {
+    "exact": 106,
+    "below": 86,
+    "above": 19,
+    "other": 6,
+    "miss": 171,
+    "orphans": 28,
+    "recall": 0.2732,
+    "downShare": 0.2216,
+    "notes": 245
+   },
+   "octroot": {
+    "exact": 202,
+    "below": 2,
+    "above": 13,
+    "other": 10,
+    "miss": 161,
+    "orphans": 29,
+    "recall": 0.5206,
+    "downShare": 0.0052,
+    "notes": 256
+   },
+   "octroot+smooth": {
+    "exact": 202,
+    "below": 2,
+    "above": 13,
+    "other": 10,
+    "miss": 161,
+    "orphans": 29,
+    "recall": 0.5206,
+    "downShare": 0.0052,
+    "notes": 256
+   },
+   "octroot+pv1": {
+    "exact": 202,
+    "below": 2,
+    "above": 13,
+    "other": 10,
+    "miss": 161,
+    "orphans": 29,
+    "recall": 0.5206,
+    "downShare": 0.0052,
+    "notes": 256
+   }
+  },
+  "crawling": {
+   "base": {
+    "exact": 132,
+    "below": 99,
+    "above": 26,
+    "other": 10,
+    "miss": 142,
+    "orphans": 110,
+    "recall": 0.3227,
+    "downShare": 0.2421,
+    "notes": 381
+   },
+   "base+smooth": {
+    "exact": 86,
+    "below": 69,
+    "above": 40,
+    "other": 19,
+    "miss": 195,
+    "orphans": 58,
+    "recall": 0.2103,
+    "downShare": 0.1687,
+    "notes": 280
+   },
+   "both": {
+    "exact": 175,
+    "below": 37,
+    "above": 43,
+    "other": 7,
+    "miss": 147,
+    "orphans": 95,
+    "recall": 0.4279,
+    "downShare": 0.0905,
+    "notes": 361
+   },
+   "both+smooth": {
+    "exact": 86,
+    "below": 71,
+    "above": 37,
+    "other": 17,
+    "miss": 198,
+    "orphans": 65,
+    "recall": 0.2103,
+    "downShare": 0.1736,
+    "notes": 282
+   },
+   "both+pv1": {
+    "exact": 175,
+    "below": 37,
+    "above": 43,
+    "other": 7,
+    "miss": 147,
+    "orphans": 95,
+    "recall": 0.4279,
+    "downShare": 0.0905,
+    "notes": 361
+   },
+   "both+pv2": {
+    "exact": 89,
+    "below": 94,
+    "above": 44,
+    "other": 15,
+    "miss": 167,
+    "orphans": 88,
+    "recall": 0.2176,
+    "downShare": 0.2298,
+    "notes": 339
+   },
+   "octroot": {
+    "exact": 172,
+    "below": 25,
+    "above": 52,
+    "other": 6,
+    "miss": 154,
+    "orphans": 82,
+    "recall": 0.4205,
+    "downShare": 0.0611,
+    "notes": 344
+   },
+   "octroot+smooth": {
+    "exact": 172,
+    "below": 25,
+    "above": 52,
+    "other": 6,
+    "miss": 154,
+    "orphans": 82,
+    "recall": 0.4205,
+    "downShare": 0.0611,
+    "notes": 344
+   },
+   "octroot+pv1": {
+    "exact": 172,
+    "below": 25,
+    "above": 52,
+    "other": 6,
+    "miss": 154,
+    "orphans": 82,
+    "recall": 0.4205,
+    "downShare": 0.0611,
+    "notes": 344
+   }
+  },
+  "with-you": {
+   "base": {
+    "exact": 127,
+    "below": 45,
+    "above": 18,
+    "other": 14,
+    "miss": 102,
+    "orphans": 129,
+    "recall": 0.415,
+    "downShare": 0.1471,
+    "notes": 338
+   },
+   "base+smooth": {
+    "exact": 86,
+    "below": 80,
+    "above": 36,
+    "other": 6,
+    "miss": 98,
+    "orphans": 103,
+    "recall": 0.281,
+    "downShare": 0.2614,
+    "notes": 321
+   },
+   "both": {
+    "exact": 162,
+    "below": 0,
+    "above": 39,
+    "other": 9,
+    "miss": 96,
+    "orphans": 118,
+    "recall": 0.5294,
+    "downShare": 0,
+    "notes": 336
+   },
+   "both+smooth": {
+    "exact": 85,
+    "below": 78,
+    "above": 36,
+    "other": 6,
+    "miss": 101,
+    "orphans": 108,
+    "recall": 0.2778,
+    "downShare": 0.2549,
+    "notes": 323
+   },
+   "both+pv1": {
+    "exact": 162,
+    "below": 0,
+    "above": 39,
+    "other": 9,
+    "miss": 96,
+    "orphans": 118,
+    "recall": 0.5294,
+    "downShare": 0,
+    "notes": 336
+   },
+   "both+pv2": {
+    "exact": 85,
+    "below": 77,
+    "above": 38,
+    "other": 8,
+    "miss": 98,
+    "orphans": 117,
+    "recall": 0.2778,
+    "downShare": 0.2516,
+    "notes": 334
+   },
+   "octroot": {
+    "exact": 163,
+    "below": 0,
+    "above": 38,
+    "other": 8,
+    "miss": 97,
+    "orphans": 126,
+    "recall": 0.5327,
+    "downShare": 0,
+    "notes": 343
+   },
+   "octroot+smooth": {
+    "exact": 163,
+    "below": 0,
+    "above": 38,
+    "other": 8,
+    "miss": 97,
+    "orphans": 126,
+    "recall": 0.5327,
+    "downShare": 0,
+    "notes": 343
+   },
+   "octroot+pv1": {
+    "exact": 163,
+    "below": 0,
+    "above": 38,
+    "other": 8,
+    "miss": 97,
+    "orphans": 126,
+    "recall": 0.5327,
+    "downShare": 0,
+    "notes": 343
+   }
+  },
+  "in-the-end": {
+   "base": {
+    "exact": 174,
+    "below": 54,
+    "above": 12,
+    "other": 12,
+    "miss": 109,
+    "orphans": 122,
+    "recall": 0.482,
+    "downShare": 0.1496,
+    "notes": 375
+   },
+   "base+smooth": {
+    "exact": 83,
+    "below": 10,
+    "above": 93,
+    "other": 11,
+    "miss": 164,
+    "orphans": 77,
+    "recall": 0.2299,
+    "downShare": 0.0277,
+    "notes": 277
+   },
+   "both": {
+    "exact": 176,
+    "below": 2,
+    "above": 22,
+    "other": 6,
+    "miss": 155,
+    "orphans": 80,
+    "recall": 0.4875,
+    "downShare": 0.0055,
+    "notes": 288
+   },
+   "both+smooth": {
+    "exact": 79,
+    "below": 10,
+    "above": 92,
+    "other": 10,
+    "miss": 170,
+    "orphans": 82,
+    "recall": 0.2188,
+    "downShare": 0.0277,
+    "notes": 277
+   },
+   "both+pv1": {
+    "exact": 176,
+    "below": 2,
+    "above": 22,
+    "other": 6,
+    "miss": 155,
+    "orphans": 80,
+    "recall": 0.4875,
+    "downShare": 0.0055,
+    "notes": 288
+   },
+   "both+pv2": {
+    "exact": 84,
+    "below": 9,
+    "above": 99,
+    "other": 8,
+    "miss": 161,
+    "orphans": 82,
+    "recall": 0.2327,
+    "downShare": 0.0249,
+    "notes": 286
+   },
+   "octroot": {
+    "exact": 165,
+    "below": 1,
+    "above": 20,
+    "other": 13,
+    "miss": 162,
+    "orphans": 73,
+    "recall": 0.4571,
+    "downShare": 0.0028,
+    "notes": 276
+   },
+   "octroot+smooth": {
+    "exact": 165,
+    "below": 1,
+    "above": 20,
+    "other": 13,
+    "miss": 162,
+    "orphans": 73,
+    "recall": 0.4571,
+    "downShare": 0.0028,
+    "notes": 276
+   },
+   "octroot+pv1": {
+    "exact": 165,
+    "below": 1,
+    "above": 20,
+    "other": 13,
+    "miss": 162,
+    "orphans": 73,
+    "recall": 0.4571,
+    "downShare": 0.0028,
+    "notes": 276
+   }
+  },
+  "from-the-inside": {
+   "base": {
+    "exact": 140,
+    "below": 65,
+    "above": 8,
+    "other": 5,
+    "miss": 69,
+    "orphans": 85,
+    "recall": 0.4878,
+    "downShare": 0.2265,
+    "notes": 307
+   },
+   "base+smooth": {
+    "exact": 85,
+    "below": 44,
+    "above": 50,
+    "other": 4,
+    "miss": 104,
+    "orphans": 49,
+    "recall": 0.2962,
+    "downShare": 0.1533,
+    "notes": 236
+   },
+   "both": {
+    "exact": 181,
+    "below": 8,
+    "above": 13,
+    "other": 8,
+    "miss": 77,
+    "orphans": 63,
+    "recall": 0.6307,
+    "downShare": 0.0279,
+    "notes": 276
+   },
+   "both+smooth": {
+    "exact": 80,
+    "below": 44,
+    "above": 54,
+    "other": 4,
+    "miss": 105,
+    "orphans": 49,
+    "recall": 0.2787,
+    "downShare": 0.1533,
+    "notes": 236
+   },
+   "both+pv1": {
+    "exact": 181,
+    "below": 8,
+    "above": 13,
+    "other": 8,
+    "miss": 77,
+    "orphans": 63,
+    "recall": 0.6307,
+    "downShare": 0.0279,
+    "notes": 276
+   },
+   "both+pv2": {
+    "exact": 87,
+    "below": 48,
+    "above": 55,
+    "other": 6,
+    "miss": 91,
+    "orphans": 55,
+    "recall": 0.3031,
+    "downShare": 0.1672,
+    "notes": 256
+   },
+   "octroot": {
+    "exact": 166,
+    "below": 5,
+    "above": 13,
+    "other": 7,
+    "miss": 96,
+    "orphans": 58,
+    "recall": 0.5784,
+    "downShare": 0.0174,
+    "notes": 255
+   },
+   "octroot+smooth": {
+    "exact": 166,
+    "below": 5,
+    "above": 13,
+    "other": 7,
+    "miss": 96,
+    "orphans": 58,
+    "recall": 0.5784,
+    "downShare": 0.0174,
+    "notes": 255
+   },
+   "octroot+pv1": {
+    "exact": 166,
+    "below": 5,
+    "above": 13,
+    "other": 7,
+    "miss": 96,
+    "orphans": 58,
+    "recall": 0.5784,
+    "downShare": 0.0174,
+    "notes": 255
+   }
+  },
+  "one-step-closer": {
+   "base": {
+    "exact": 85,
+    "below": 54,
+    "above": 5,
+    "other": 4,
+    "miss": 50,
+    "orphans": 80,
+    "recall": 0.4293,
+    "downShare": 0.2727,
+    "notes": 229
+   },
+   "base+smooth": {
+    "exact": 32,
+    "below": 60,
+    "above": 38,
+    "other": 2,
+    "miss": 66,
+    "orphans": 71,
+    "recall": 0.1616,
+    "downShare": 0.303,
+    "notes": 207
+   },
+   "both": {
+    "exact": 107,
+    "below": 9,
+    "above": 15,
+    "other": 1,
+    "miss": 66,
+    "orphans": 66,
+    "recall": 0.5404,
+    "downShare": 0.0455,
+    "notes": 201
+   },
+   "both+smooth": {
+    "exact": 32,
+    "below": 61,
+    "above": 38,
+    "other": 2,
+    "miss": 65,
+    "orphans": 71,
+    "recall": 0.1616,
+    "downShare": 0.3081,
+    "notes": 209
+   },
+   "both+pv1": {
+    "exact": 107,
+    "below": 9,
+    "above": 15,
+    "other": 1,
+    "miss": 66,
+    "orphans": 66,
+    "recall": 0.5404,
+    "downShare": 0.0455,
+    "notes": 201
+   },
+   "both+pv2": {
+    "exact": 33,
+    "below": 58,
+    "above": 41,
+    "other": 3,
+    "miss": 63,
+    "orphans": 74,
+    "recall": 0.1667,
+    "downShare": 0.2929,
+    "notes": 214
+   },
+   "octroot": {
+    "exact": 108,
+    "below": 7,
+    "above": 16,
+    "other": 2,
+    "miss": 65,
+    "orphans": 71,
+    "recall": 0.5455,
+    "downShare": 0.0354,
+    "notes": 208
+   },
+   "octroot+smooth": {
+    "exact": 108,
+    "below": 7,
+    "above": 16,
+    "other": 2,
+    "miss": 65,
+    "orphans": 71,
+    "recall": 0.5455,
+    "downShare": 0.0354,
+    "notes": 208
+   },
+   "octroot+pv1": {
+    "exact": 108,
+    "below": 7,
+    "above": 16,
+    "other": 2,
+    "miss": 65,
+    "orphans": 71,
+    "recall": 0.5455,
+    "downShare": 0.0354,
+    "notes": 208
+   }
+  },
+  "unforgiven-ii": {
+   "base": {
+    "exact": 257,
+    "below": 98,
+    "above": 8,
+    "other": 25,
+    "miss": 181,
+    "orphans": 132,
+    "recall": 0.4517,
+    "downShare": 0.1722,
+    "notes": 524
+   },
+   "base+smooth": {
+    "exact": 180,
+    "below": 27,
+    "above": 81,
+    "other": 12,
+    "miss": 269,
+    "orphans": 70,
+    "recall": 0.3163,
+    "downShare": 0.0475,
+    "notes": 372
+   },
+   "both": {
+    "exact": 287,
+    "below": 14,
+    "above": 24,
+    "other": 19,
+    "miss": 225,
+    "orphans": 84,
+    "recall": 0.5044,
+    "downShare": 0.0246,
+    "notes": 430
+   },
+   "both+smooth": {
+    "exact": 180,
+    "below": 26,
+    "above": 80,
+    "other": 12,
+    "miss": 271,
+    "orphans": 68,
+    "recall": 0.3163,
+    "downShare": 0.0457,
+    "notes": 368
+   },
+   "both+pv1": {
+    "exact": 287,
+    "below": 14,
+    "above": 24,
+    "other": 19,
+    "miss": 225,
+    "orphans": 84,
+    "recall": 0.5044,
+    "downShare": 0.0246,
+    "notes": 430
+   },
+   "both+pv2": {
+    "exact": 189,
+    "below": 30,
+    "above": 83,
+    "other": 16,
+    "miss": 251,
+    "orphans": 79,
+    "recall": 0.3322,
+    "downShare": 0.0527,
+    "notes": 399
+   },
+   "octroot": {
+    "exact": 268,
+    "below": 9,
+    "above": 39,
+    "other": 18,
+    "miss": 235,
+    "orphans": 93,
+    "recall": 0.471,
+    "downShare": 0.0158,
+    "notes": 429
+   },
+   "octroot+smooth": {
+    "exact": 268,
+    "below": 9,
+    "above": 39,
+    "other": 18,
+    "miss": 235,
+    "orphans": 93,
+    "recall": 0.471,
+    "downShare": 0.0158,
+    "notes": 429
+   },
+   "octroot+pv1": {
+    "exact": 268,
+    "below": 9,
+    "above": 39,
+    "other": 18,
+    "miss": 235,
+    "orphans": 93,
+    "recall": 0.471,
+    "downShare": 0.0158,
+    "notes": 429
+   }
+  },
+  "points-of-authority": {
+   "base": {
+    "exact": 132,
+    "below": 65,
+    "above": 29,
+    "other": 13,
+    "miss": 133,
+    "orphans": 127,
+    "recall": 0.3548,
+    "downShare": 0.1747,
+    "notes": 373
+   },
+   "base+smooth": {
+    "exact": 88,
+    "below": 96,
+    "above": 29,
+    "other": 12,
+    "miss": 147,
+    "orphans": 88,
+    "recall": 0.2366,
+    "downShare": 0.2581,
+    "notes": 322
+   },
+   "both": {
+    "exact": 179,
+    "below": 8,
+    "above": 42,
+    "other": 9,
+    "miss": 134,
+    "orphans": 109,
+    "recall": 0.4812,
+    "downShare": 0.0215,
+    "notes": 355
+   },
+   "both+smooth": {
+    "exact": 71,
+    "below": 42,
+    "above": 99,
+    "other": 10,
+    "miss": 150,
+    "orphans": 90,
+    "recall": 0.1909,
+    "downShare": 0.1129,
+    "notes": 320
+   },
+   "both+pv1": {
+    "exact": 179,
+    "below": 8,
+    "above": 42,
+    "other": 9,
+    "miss": 134,
+    "orphans": 109,
+    "recall": 0.4812,
+    "downShare": 0.0215,
+    "notes": 355
+   },
+   "both+pv2": {
+    "exact": 72,
+    "below": 49,
+    "above": 102,
+    "other": 10,
+    "miss": 139,
+    "orphans": 97,
+    "recall": 0.1935,
+    "downShare": 0.1317,
+    "notes": 337
+   },
+   "octroot": {
+    "exact": 179,
+    "below": 4,
+    "above": 49,
+    "other": 13,
+    "miss": 127,
+    "orphans": 108,
+    "recall": 0.4812,
+    "downShare": 0.0108,
+    "notes": 362
+   },
+   "octroot+smooth": {
+    "exact": 179,
+    "below": 4,
+    "above": 49,
+    "other": 13,
+    "miss": 127,
+    "orphans": 108,
+    "recall": 0.4812,
+    "downShare": 0.0108,
+    "notes": 362
+   },
+   "octroot+pv1": {
+    "exact": 179,
+    "below": 4,
+    "above": 49,
+    "other": 13,
+    "miss": 127,
+    "orphans": 108,
+    "recall": 0.4812,
+    "downShare": 0.0108,
+    "notes": 362
+   }
+  }
+ },
+ "totals": {
+  "base": {
+   "exact": 1224,
+   "below": 589,
+   "above": 111,
+   "other": 92,
+   "miss": 874,
+   "orphans": 877,
+   "notes": 2921,
+   "refTotal": 2890,
+   "recall": 0.4235
+  },
+  "base+smooth": {
+   "exact": 744,
+   "below": 462,
+   "above": 386,
+   "other": 75,
+   "miss": 1223,
+   "orphans": 539,
+   "notes": 2247,
+   "refTotal": 2890,
+   "recall": 0.2574
+  },
+  "both": {
+   "exact": 1480,
+   "below": 84,
+   "above": 204,
+   "other": 68,
+   "miss": 1054,
+   "orphans": 647,
+   "notes": 2513,
+   "refTotal": 2890,
+   "recall": 0.5121
+  },
+  "both+smooth": {
+   "exact": 715,
+   "below": 405,
+   "above": 455,
+   "other": 70,
+   "miss": 1245,
+   "orphans": 556,
+   "notes": 2241,
+   "refTotal": 2890,
+   "recall": 0.2474
+  },
+  "both+pv1": {
+   "exact": 1480,
+   "below": 84,
+   "above": 204,
+   "other": 68,
+   "miss": 1054,
+   "orphans": 647,
+   "notes": 2513,
+   "refTotal": 2890,
+   "recall": 0.5121
+  },
+  "both+pv2": {
+   "exact": 745,
+   "below": 451,
+   "above": 481,
+   "other": 72,
+   "miss": 1141,
+   "orphans": 620,
+   "notes": 2410,
+   "refTotal": 2890,
+   "recall": 0.2578
+  },
+  "octroot": {
+   "exact": 1423,
+   "below": 53,
+   "above": 240,
+   "other": 77,
+   "miss": 1097,
+   "orphans": 640,
+   "notes": 2473,
+   "refTotal": 2890,
+   "recall": 0.4924
+  },
+  "octroot+smooth": {
+   "exact": 1423,
+   "below": 53,
+   "above": 240,
+   "other": 77,
+   "miss": 1097,
+   "orphans": 640,
+   "notes": 2473,
+   "refTotal": 2890,
+   "recall": 0.4924
+  },
+  "octroot+pv1": {
+   "exact": 1423,
+   "below": 53,
+   "above": 240,
+   "other": 77,
+   "miss": 1097,
+   "orphans": 640,
+   "notes": 2473,
+   "refTotal": 2890,
+   "recall": 0.4924
+  }
+ }
+}

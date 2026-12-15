@@ -1,0 +1,41 @@
+# tools/dsh/belive.patch.yml — слой beLive для профиля DSH.
+#
+# Что включает:
+#   1. mcp-belive  — MCP-сервер «одна доска» (tools/mcp/belive-mcp.mjs), общий для DSH/opencode/CodeBuddy;
+#   2. frozen-guard — страж FROZEN на tools/pre-execute (то же правило, что у хука CodeBuddy).
+#
+# Как поднять:
+#   dsh web --patch /home/nikit/projects/beLive/tools/dsh/belive.patch.yml
+#   dsh --profile headless --patch .../belive.patch.yml "задача"
+#
+# Почему абсолютные пути: cordis-loader импортирует `name` как module specifier,
+# относительный путь он разрешает от своего каталога, а не от репозитория.
+# Путь один — при переносе репо правится только он (и frozen-guard, и mcp-belive ниже).
+#
+# Формат: массив loader-патчей, `- insert:` кладёт строки поверх корня профиля
+# (ровно так же, как это делает @deepseek-ai/dsh-base в своём cordis.patch.yml).
+
+- insert:
+    - id: mcp-belive
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: belive
+        transport: stdio
+        # process.execPath, а не 'node': харнесс запускает дочерний процесс тем же
+        # рантаймом, которым работает сам, — PATH и nvm тут не участвуют.
+        command: !!js process.execPath
+        args:
+          - tools/mcp/belive-mcp.mjs
+        # Рабочий каталог = корень репозитория: сервер запускается из него и сам
+        # находит .git, team-m/, мосты.
+        cwd: !!js process.cwd()
+        toolCallTimeoutMs: 30000
+        # Сервер упал — не валить весь харнесс, а жить без его инструментов.
+        failOnStartupError: false
+
+    - id: frozen-guard
+      name: 'file:///home/nikit/projects/beLive/tools/dsh/frozen-guard.mjs'
+      config:
+        repoRoot: /home/nikit/projects/beLive
+        logFile: /home/nikit/projects/beLive/team-m/decisions.log
+        enabled: true
