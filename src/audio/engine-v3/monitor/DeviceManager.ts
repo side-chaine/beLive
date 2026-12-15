@@ -57,11 +57,11 @@ export class DeviceManager {
     // Локальный дефолт монитора: без явного sink monitor-элемент не создаётся (живёт _localTap).
     if (target === 'monitor' && force !== true) {
       let saved: string | null = null
-      try { saved = localStorage.getItem('monitor:deviceId') } catch {}
+      try { saved = localStorage.getItem('monitor:deviceId') } catch (e) { console.warn('[DeviceManager] monitor restore sinkId read failed', e) }
       const hasExplicitSink = (!!saved && saved !== 'default')
         || (this._appliedSink.monitor !== '' && this._appliedSink.monitor !== 'default')
       if (!hasExplicitSink) {
-        if (saved === 'default') { try { localStorage.removeItem('monitor:deviceId') } catch {} }
+        if (saved === 'default') { try { localStorage.removeItem('monitor:deviceId') } catch (e) { console.warn('[DeviceManager] monitor persist sinkId failed', e) } }
         return null
       }
     }
@@ -102,10 +102,10 @@ export class DeviceManager {
           // литерал 'default' — не явный sink: локальный дефолт, элемент не нужен
           el.srcObject = null
           el.remove()
-          if (this._monitorEl === el) this._monitorEl = null
+          if (this._monitorEl === el) { this._monitorEl = null }
           this._playing.monitor = false
           this._appliedSink.monitor = ''
-          try { localStorage.removeItem('monitor:deviceId') } catch {}
+          try { localStorage.removeItem('monitor:deviceId') } catch (e) { console.warn('[DeviceManager] monitor persist sinkId failed', e) }
           this._pushLocalRoute(false)
           return null
         }
@@ -118,10 +118,10 @@ export class DeviceManager {
               // failover на локальный путь: не оставляем элемент живым на дефолтном выходе
               el.srcObject = null
               el.remove()
-              if (this._monitorEl === el) this._monitorEl = null
+              if (this._monitorEl === el) { this._monitorEl = null }
               this._playing.monitor = false
               this._appliedSink.monitor = ''
-              try { localStorage.removeItem('monitor:deviceId') } catch {}
+              try { localStorage.removeItem('monitor:deviceId') } catch (e) { console.warn('[DeviceManager] monitor persist sinkId failed', e) }
               this._pushLocalRoute(false)
               return null
             }
@@ -172,7 +172,7 @@ export class DeviceManager {
         this._monitorEl = null
         this._playing.monitor = false
         this._appliedSink.monitor = ''
-        try { localStorage.removeItem('monitor:deviceId') } catch {}
+        try { localStorage.removeItem('monitor:deviceId') } catch (e) { console.warn('[DeviceManager] monitor persist sinkId failed', e) }
         this._pushLocalRoute(false)
       }
       return false
