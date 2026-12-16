@@ -1,0 +1,14 @@
+{
+ "case": "SYN-11",
+ "wavBytes": 1190458,
+ "rowsLen": 289,
+ "framesLen": 289,
+ "msAnalyze": 303,
+ "msTotal": 303,
+ "sha256": {
+  "layer-R.ndjson": "15f08d14e3bd669325e5ca55f2af2577cf1c2acc50900a4caf7200c79117d891",
+  "layer-C.ndjson": "8d4a0f3115facaf2f90742b2e07463693ae31171abb1ca16c375c05f01bf3feb",
+  "layer-L.ndjson": "d93c01330a5db38d31db6376c36d1a5fbf69ad817fb6052b9c48c56cdce6bea0",
+  "layer-L-stats.det.json": "f5660f305f9ea51febda2f80944ef71930b09f7093030fa07c136f3ed53fe5aa"
+ }
+}

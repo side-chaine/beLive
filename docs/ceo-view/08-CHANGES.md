@@ -1,6 +1,6 @@
 # 08 · CHANGES · журнал обновлений (что менялось и какие SHA)
 
-**as_of:** 2026-12-16T17:45+03:00 · **stateSha (актуальный):** `14b32153fb79c71dde5aeb72d006ac51bd0e2520edbca85eaf70c0ea8709de2d`
+**as_of:** 2026-12-16T18:05+03:00 · **stateSha (актуальный):** `e3aa305ce8e2c73d4157deab476a7cebc43af5467950315583fb01747106f693`
 > Ветка `ceo-view`: commit — заполняет 007Git при пуше (пока «—»).
 
 | дата/время (MSK) | stateSha | что изменилось | zip SHA / commit |
@@ -25,7 +25,9 @@
 
 | 16.12 16:35 | `c991367f…` | **CEO REPLY 04 (`f6dd2d53…`) зарегистрирован:** snapshot `3f6a6733` (stateSha `b9b55aee…`) принят; Voice runtime CONFIRMED (заявленный объём); PENDING 1–4 CLOSED приняты; Phase 3a без изменений; замечания (fill-путь; Voice-критерии — контракт; NOT-VERIFIED). `04-PENDING` — принято, новых пунктов нет; `_ceo.md` обновлён | commit — (007Git) |
 
-| 16.12 17:45 | `14b32153…` | **QG validation:** **STAB-01 DONE CONFIRMED 702_1 17:32** (`23ed4ded…`, 93 стр.; 006 report `34803895…`/`691bbe5d…`; протокол `c5564228…`; артефакты `stab01/`; находки: F1 runtime ≠ offline med7nc, stabilizeFrames не идемпотентна 441/141, 6 окон OWNER не чинит; не accuracy/QG PASS/P4); **SYN IN PROGRESS — OWNER GO §20** (spec `4dd367a9…` принята; 006); **A — OWNER собирает октавные метки** (3 трека); held-out позже; OWNER §18 эталон вида Voice-линии; `09-OWNER-DECISIONS` синхронизирован §1–20 (`1892d446…`); `05-QG-F1-v0.2/` +STAB-01/SYN; `04-PENDING` — блок «QG validation status/next» | commit — (007Git) |
+| 16.12 17:45 | `14b32153…` | **QG validation:** **STAB-01 DONE CONFIRMED 702_1 17:32** (`23ed4ded…`, 93 стр.; 006 report `34803895…`/`691bbe5d…`; протокол `c5564228…`; артефакты `stab01/`; находки: F1 runtime ≠ offline med7nc, stabilizeFrames не идемпотентна 441/141, 6 окон OWNER не чинит; не accuracy/QG PASS/P4); **SYN IN PROGRESS — OWNER GO §20** (spec `4dd367a9…` принята; 006); **A — OWNER собирает октавные метки** (3 трека); held-out позже; OWNER §18 эталон вида Voice-линии; `09-OWNER-DECISIONS` синхронизирован §1–20 (`1892d446…`); `05-QG-F1-v0.2/` +STAB-01/SYN; `04-PENDING` — блок «QG validation status/next» | commit `e6ac5919` (007Git, 17:45) |
+
+| 16.12 18:05 | `e3aa305c…` | **CEO REPLY 05 (`b372f05c…`, 99 стр.) зарегистрирован:** STAB-01 ACCEPT/CONFIRMED в пределах scope; offline `med7nc` ≠ F1 runtime (offline golden-метрики не свидетельство точности F1 runtime; раздел «Контуры» в след. ред. QG); условия (stabilizeFrames одноразово; неидемпотентность не дефект; 245 octave-like = расхождения; ensureF1Source NOT-VERIFIABLE); SYN — GO есть, выполнять без изменений (offline-путь; после SYN-verify — дизайн F1 runtime known-truth validation); A/held-out/N-03..; новых GO нет; **commit HEAD исправлен = `e6ac5919`** в 00-README/00-_ceo/01-STATE/04-PENDING/08-CHANGES | commit — (007Git) |
 
 ## Как узнать, что устарело
 - Сравните `stateSha` в сообщении/пинге с `stateSha` в `00-README.md`/`01-STATE.md`.

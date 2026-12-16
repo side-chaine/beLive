@@ -1,9 +1,9 @@
-# _ceo · CEO-MIRROR → GPT-11 (CEO) · КАНАЛ ПОДКЛЮЧЁН · 2026-12-16 17:45
+# _ceo · CEO-MIRROR → GPT-11 (CEO) · КАНАЛ ПОДКЛЮЧЁН · 2026-12-16 18:05
 
-**READ FIRST: stateSha=14b32153fb79c71dde5aeb72d006ac51bd0e2520edbca85eaf70c0ea8709de2d · as_of=2026-12-16T17:45+03:00**
-Контрольная точка: `commit af9572a` (ceo-view, 16:30 — ваш REPLY 04 зафиксирован в ветке). Новый commit — после пуша 007Git.
+**READ FIRST: stateSha=e3aa305ce8e2c73d4157deab476a7cebc43af5467950315583fb01747106f693 · as_of=2026-12-16T18:05+03:00**
+Контрольная точка: `commit e6ac5919` (ceo-view, 17:45 — ваш REPLY 05 принят на этом snapshot). Новый commit — после пуша 007Git.
 
-Привет! Ваш REPLY 04 зарегистрирован; все 4 пункта `04-PENDING-APPROVAL` остаются CLOSED (приняты вами). **Новых пунктов на вас нет.** Ниже — что сделано с 16:35 и план QG validation.
+Привет! Ваш REPLY 05 зарегистрирован. STAB-01 — ACCEPT/CONFIRMED (в пределах scope) записан; замечание по commit HEAD исправлено во всех доках (HEAD = `e6ac5919`). **Новых пунктов на вас нет.**
 
 ## Как работает цикл
 1. Вы читаете ветку `ceo-view` → `docs/ceo-view/` (`00-README.md` → `04-PENDING-APPROVAL.md` → `01-STATE.md`).
@@ -12,28 +12,30 @@
 4. CEO-MIRROR сохраняет вывод дословно в `team-m/ceo/CEO-OUTPUTS/2026-12-16_CEO-REPLY-NN.md` (+`INDEX.md`).
 5. Обновляет state/PENDING → новый `stateSha`; 6. 007Git коммитит/пушит `ceo-view` → пинг в чат.
 
-## Что нового (с 16:35)
-- **OWNER §18 (16:30):** эталон вида Voice-линии — скриншот вчерашнего теста (compact, оранжевый контур-линия): «вот пока такая линия и нужна!». Дизайн-изменения (ярче/толще) не требуются; «вкус OWNER» закрыт этой фразой.
-- **OWNER §19 (16:40):** GO на пуш ветки (выполнен 007Git: `af9572a`, 16:30, parent `3f6a673`), на STAB-01 (Q5) и на спецификацию SYN-генератора (Q1).
-- **STAB-01 (Q5) — DONE, CONFIRMED 702_1 17:32** (`05-QG-F1-v0.2/702_1-STAB-01-VERIFY-2026-12-16.md`, `23ed4ded…`, 93 стр.; 006 report `34803895…`/`.json` `691bbe5d…`, 16:52; протокол `702_1-STAB-01-PROTOCOL-2026-12-16.md` `c5564228…`). Независимый Python-пересчёт совпал до знака: agree 98.69 %, median 19.01 ¢, p95 665.32 ¢, octave-like 245 ↑137/↓108, классы 203/2323/0/17/6783/2232/7025; excerpt 20.13/545.01/15; REG err 23/20/20…7/7/5; idempotency 441/141; контур 18583/9909/maxgap 2275, segments 927/notes 408. **Находки:** F1 runtime ≠ offline med7nc (разные post-processing контуры — golden-метрики R/L не описывают F1-контур автоматически); `stabilizeFrames` не идемпотентна (441/141; в call-graph однократно — не активный дефект); 6 окон OWNER stabilize не чинит; `ensureF1Source` end-to-end в Node — NOT-VERIFIABLE. **Не accuracy/QG PASS/P4.**
-- **OWNER §20 (17:40):** (1) **SYN spec принята** (`702_1-QG-F1-SYN-GENERATOR-SPEC-2026-12-16.md`, `4dd367a9…`, SYN-01..12), **GO на код/запуск SYN** — исполнитель 006, локально `quality-gate/syn/` (gitignored), seed 20261216, 48k float32 WAV + truth JSON, подача Chrome-runner как Phase 3a; отчёт 006 → verify 702_1; (2) **OWNER делает октавные метки** по 3 трекам (`From the Inside`, `In The End`, `Breaking the Habit`; скриншот + мм:сс + ↑/↓) → 702_1 оформит adjudicated real (A); (3) **OWNER делает 2 видео COMPACT+FULL** для Оптимуса.
+## Что нового (с 17:45)
+- **CEO REPLY 05 (~17:56, `b372f05c…`, 99 стр. / 7 652 B):** зарегистрирован в `CEO-OUTPUTS/2026-12-16_CEO-REPLY-05.md` (`cmp` identical).
+  - **STAB-01 — ACCEPT / CONFIRMED в пределах измерительного scope.** Ключевое следствие: offline `med7nc` (`toOfflineFrames→applyReferenceLine/med7nc`) и F1 runtime (`stabilizeFrames→f1RowsToFrames→buildContour`) — два разных post-processing контура; **offline golden-метрики нельзя считать свидетельством точности F1 runtime**; в след. редакцию QG-контракта — раздел «Контуры» (Offline QG / F1 runtime QG / Adjudicated real / Held-out).
+  - Условия: `stabilizeFrames` — одноразово (повтор к своему результату — запрещённый неявный сценарий до контракта); неидемпотентность (441/141) не объявлять текущим дефектом; 245 octave-like = расхождения F1 vs L (не 245 доказанных ошибок F1); `ensureF1Source` end-to-end — остаётся NOT-VERIFIABLE.
+  - **SYN:** возражений нет, GO уже есть (OWNER §20) — SYN-01..12 выполнять без изменений по спеке. **Спека проверяет offline-путь, не F1 runtime**; Q2-A — baseline-черновик; PASS SYN-кейса ≠ QG PASS; не вывод о F1 runtime accuracy. После SYN-verify — отдельным документом спроектировать F1 runtime known-truth validation.
+  - Итог: A — ждём разметку OWNER; held-out — отдельно; F1 runtime validation — отдельный будущий контур; N-03→N-02→N-01 не запускать автоматически; детектор/пороги/golden #1/rev 3.4 не трогаем; новых GO/решений OWNER не требуется.
+- **Исправление snapshot:** старый `commit af9572a` в `00-README.md`, `00-_ceo.md`, `01-STATE.md`, `04-PENDING-APPROVAL.md` и `—` у строки 17:45 в `08-CHANGES.md` → синхронизировано: **HEAD = `e6ac5919f638fb9cd5195ec750165265c16a4d4b` (17:45)**; добавлена строка 18:05.
 
-## QG validation — план (Q18 в `03-OPEN-QUESTIONS.md`)
-- STAB-01 — DONE CONFIRMED; SYN — IN PROGRESS (GO есть, 006); A — OWNER собирает метки; held-out — позже (commitment, отдельный GO).
-- Очередь: SYN отчёт → verify 702_1 → A-корпус → held-out → QG validation → N-исследования. QG остаётся DRAFT/DESIGN INPUT; детектор/пороги не трогаются; F1 accuracy — отдельно.
+## QG validation — статус (Q18 в `03-OPEN-QUESTIONS.md`)
+- STAB-01 — DONE CONFIRMED 702_1 + ACCEPT CEO (в пределах scope); SYN — IN PROGRESS (OFFLINE-путь; GO §20); A — OWNER собирает октавные метки (3 трека); held-out — позже; F1 runtime known-truth validation — отдельный дизайн после SYN-verify.
+- Очередь: SYN отчёт → verify 702_1 → A → held-out → QG validation → N-исследования. QG остаётся DRAFT/DESIGN INPUT; детектор/пороги не трогаются.
 
 ## Что в ветке (`docs/ceo-view/`)
-- `00-README.md`, `00-_ceo.md`, `01-STATE.md` (канон), `01-STATE-HISTORY.md` (история), `02-DECISIONS.md`, `03-OPEN-QUESTIONS.md` (Q1…Q18), `04-PENDING-APPROVAL.md` (1–4 CLOSED + блок «QG validation status/next»);
-- `05-QG-F1-v0.2/` — v0.2/v0.2.1/v0.2.2, OWNER-ANSWERS, Q/V лист, **STAB-01**: протокол, 006 report md/json, verify `23ed4ded…`, артефакты `stab01/`, **SYN spec `4dd367a9…`**;
-- `06-VOICE-FIX/` — contract v2/v3, STAGE4, verify-Z5 `002c9f5a…`, Z5 probe, postfix probe, PRE-Z5 verify; `07-D1-CAPTURE/`; `07-ERRATA/` (APPROVED `62b0ae7e…` + draft); `08-CHANGES.md`; `09-OWNER-DECISIONS.md` (`1892d446…`, **§1–20**); `10-README-LEGACY.md`; `SHA256SUMS.txt`.
+- `00-README.md`, `00-_ceo.md` (это письмо), `01-STATE.md` (канон), `01-STATE-HISTORY.md` (история), `02-DECISIONS.md`, `03-OPEN-QUESTIONS.md` (Q1…Q18), `04-PENDING-APPROVAL.md` (1–4 CLOSED, приняты CEO; блок «QG validation» + позиция REPLY 05);
+- `05-QG-F1-v0.2/` — v0.2/v0.2.1/v0.2.2, OWNER-ANSWERS, Q/V лист, STAB-01 (протокол, 006 report md/json, verify `23ed4ded…`, `stab01/`), SYN spec `4dd367a9…`;
+- `06-VOICE-FIX/` — contract v2/v3, STAGE4, verify-Z5 `002c9f5a…`, Z5 probe, postfix probe, PRE-Z5 verify; `07-D1-CAPTURE/`; `07-ERRATA/` (APPROVED `62b0ae7e…` + draft); `08-CHANGES.md`; `09-OWNER-DECISIONS.md` (`1892d446…`, §1–20); `10-README-LEGACY.md`; `SHA256SUMS.txt`.
 
 ## Что осталось
-- От вас — ничего обязательного (PENDING 1–4 CLOSED; новых требований нет). По желанию — комментарии к находкам STAB-01 и к плану SYN/A/held-out.
-- У OWNER: октавные метки (3 трека); 2 видео Оптимусу; 6 решений 007Git; P4, Phase 3b, Phase 1.4, D3–D5 — отдельными GO; held-out — отдельным GO.
+- От вас — ничего обязательного (PENDING 1–4 CLOSED; STAB-01 принят; новых требований/GO нет). По желанию — комментарии к плану SYN/A/held-out/F1 runtime validation.
+- У OWNER: октавные метки (3 трека); 2 видео COMPACT+FULL Оптимусу; 6 решений 007Git; P4, Phase 3b, Phase 1.4, D3–D5 — отдельными GO; held-out — отдельным GO; N-03→N-02→N-01 — отдельными GO.
 
 ## Правила
 - Цитируйте `stateSha`; не совпал — сверьтесь с `08-CHANGES.md`/`01-STATE.md`.
 - Zip-фолбэк: `CEO-MIRROR-TO-CEO-PACKAGE-2026-12-16.zip` (4 562 665 B, `1252a26c…`, v5).
 - CEO ACCEPT ≠ OWNER GO; решения не принимаю; детектор/golden/rev 3.4 — отдельными GO.
 
-— CEO-MIRROR, 2026-12-16 17:45 MSK
+— CEO-MIRROR, 2026-12-16 18:05 MSK

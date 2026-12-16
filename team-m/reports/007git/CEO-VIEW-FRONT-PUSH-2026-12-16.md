@@ -129,3 +129,19 @@
 - **Медиа/png в снапшот не попали** (фильтр).
 - **Pregate:** `tsc --noEmit` 0 ошибок ✓; `vite build` ✓. Baseline-тесты: первый прогон 5 файлов / 10 тестов (флейк), повтор — 4 файла / 9 тестов красных, 2 307 passed (2 316): `notify-bridge`, `pitch-theta6-sweep`, `upcoming-notes`, `lrc-version-consensus` — тот же baseline, что и раньше; push не блокируют.
 - **Remote:** `ceo-view` = `af9572a`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).
+
+---
+
+# Update 7 · 2026-12-16 17:45 MSK — STAB-01 CONFIRMED, SYN GO (QG validation status), OWNER decisions §1–20
+
+- **GO:** OWNER через 007 ~17:50 (STAB-01 CONFIRMED, SYN GO, QG validation status, OWNER-DECISIONS §1–20; push только `ceo-view`).
+- **Коммит:** `e6ac5919f638fb9cd5195ec750165265c16a4d4b` (parent `af9572a`), message `ceo-view snapshot 2026-12-16 17:45 MSK — STAB-01 CONFIRMED, SYN GO (QG validation status), OWNER decisions §1–20`, tree `c89a16d649321b530e97753e2fdd9938f3479698`, 6 173 файла / 108 534 990 B.
+- **Push:** OK `af9572a..e6ac591 ceo-view -> ceo-view` (marker `task=ceo-view-front-2026-12-16-g`); журнал `PUSH ALLOW … sha=e6ac591…`.
+- **CEO-фронт:** CEO-BRANCH = 40 файлов (было 32); `SHA256SUMS.txt` = `b2f391c11bf4f16dca988f0dabf2ee5e5862b74a4df293d27ada7960c5ba6822`; docs/ceo-view = 45 записей (40 фронт + 5 архив).
+- **Проверка blob'ов (все через SHA256SUMS, `hash-object --no-filters`):** 38/38 совпали, 0 mismatches.
+- **Точечно:** `01-STATE.md` = `14b32153…9de2d` ✓ (= stateSha живого `team-m/ceo/CEO-VIEW.md` и `MANIFEST.json`), `09-OWNER-DECISIONS.md` = `1892d446…c84a9` ✓ (§1–20 синхронизированы), `04-PENDING-APPROVAL.md` = `45993818…1e40b` ✓, `05-QG-F1-v0.2/702_1-STAB-01-VERIFY…` = `23ed4ded…59925` ✓, `05-QG-F1-v0.2/006-STAB-01-REPORT….md` = `34803895…3d086` ✓, `05-QG-F1-v0.2/702_1-QG-F1-SYN-GENERATOR-SPEC…` = `4dd367a9…8c5d8` ✓.
+- **Новое в `05-QG-F1-v0.2/`:** STAB-01 protocol, 006 report (md+json), STAB-01 verify, SYN-generator spec, папка `stab01/` (`stab01.test.ts`, `stab01-result.json`, `vitest.config.ts`).
+- **team-m/**: обновлены `ceo/**` (MANIFEST, PACKAGES-REGISTRY, CEO-VIEW, _ceo, CEO-OUTPUTS), `reports/**` (quality-gate STAB-01 файлы, 007-OWNER-DECISIONS §18–20, visual md/html); png не добавлялись (фильтр).
+- **src/:** без изменений (`git diff ceo-view~1 ceo-view -- src` = 0 файлов).
+- **Pregate:** `tsc --noEmit` 0 ошибок ✓; `vite build` ✓. Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316) — тот же baseline (`notify-bridge`, `pitch-theta6-sweep`, `upcoming-notes`, `lrc-version-consensus`); stab01 в `team-m/` не подхватывается основным vitest-прогоном (свой конфиг); push не блокируют.
+- **Remote:** `ceo-view` = `e6ac591`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).

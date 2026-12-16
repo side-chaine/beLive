@@ -90,3 +90,6 @@ stateSha на момент сборки: `fbaf4c40b289923c1a643148bd67bdca28b8e8
 
 ## 12. Обновление 16.12 17:45 (STAB-01 CONFIRMED; SYN GO; QG validation план)
 - stateSha `14b32153…`; STAB-01 verify `23ed4ded…` (CONFIRMED), 006 report `34803895…`/`691bbe5d…`, протокол `c5564228…`, `stab01/`; SYN spec `4dd367a9…` (принята, GO §20); OWNER §18–20 (`1892d446…`, §1–20 в 09-OWNER-DECISIONS); `04-PENDING` `45993818…` (+блок QG validation); `_ceo.md` `3e7042bf…`; CEO-BRANCH 40 файлов, SHA256SUMS `b2f391c1…`.
+
+## 13. Обновление 16.12 18:05 (CEO REPLY 05 — STAB-01 ACCEPT; commit HEAD fix)
+- stateSha `e3aa305c…`; REPLY-05 `b372f05c…` (99 стр., 7 652 B); `04-PENDING` `b48771b7…` (STAB-01 ACCEPT + «Контуры»/SYN offline-путь); `08-CHANGES` `32d29070…` (строка 17:45 commit=`e6ac5919`, строка 18:05); `00-README` `d663c6c3…`; `_ceo.md` `49dc4e89…`; CEO-BRANCH 40 файлов, SHA256SUMS `0c427aa8…`; INDEX `eece9321…`.
