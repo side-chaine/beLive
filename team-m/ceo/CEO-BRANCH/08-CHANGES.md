@@ -1,6 +1,6 @@
 # 08 · CHANGES · журнал обновлений (что менялось и какие SHA)
 
-**as_of:** 2026-12-16T16:15+03:00 · **stateSha (актуальный):** `b9b55aee851844a8c717eb802e01dc28aac5bc0e71bba23a45072103bc1a292a`
+**as_of:** 2026-12-16T16:35+03:00 · **stateSha (актуальный):** `c991367f6ccec803c5acb4ae98375dc78847d4d90c9a4b6acea6086550237f91`
 > Ветка `ceo-view`: commit — заполняет 007Git при пуше (пока «—»).
 
 | дата/время (MSK) | stateSha | что изменилось | zip SHA / commit |
@@ -22,6 +22,8 @@
 | 16.12 14:25 | `99c6ffad…` | **OWNER закрыл 2 пункта:** errata rev 3.4 **APPROVED** (файл `62b0ae7e…` в `07-ERRATA/`; draft `fff1542e…` — история); **Q1–Q6 = A** (14:08–14:16; OWNER-ANSWERS `8e687be6…`); **QG F1 v0.2.2** (`6289c591…`, 344 стр.; Q1–Q6 RESOLVED, V1–V5 CEO); **OWNER GO на runtime PROBE-006** (14:15, 006 выполняет; отчёт ждём); `04-PENDING` пересобран (1–3 CLOSED, 4 в работе) | commit — (007Git) |
 
 | 16.12 16:15 | `b9b55aee…` | **Voice runtime (постфикс+Z5) CONFIRMED** (702_1 verify-Z5 `002c9f5a…`, 107 стр.; 006 re-probe Z5 `83aef027…`/`fe0b0419…`; postfix `84db2093…`/`94e30d8a…`; PRE-Z5 verify `6596a9f8…` PARTIAL — история); `06-VOICE-FIX/` +6 файлов; `04-PENDING` — все 4 CLOSED; DECISIONS/PHASES/EVIDENCE/OPEN-QUESTIONS/CEO-VIEW v7; OWNER §17 GO Z5 (`585f68c5…`) | commit — (007Git) |
+
+| 16.12 16:35 | `c991367f…` | **CEO REPLY 04 (`f6dd2d53…`) зарегистрирован:** snapshot `3f6a6733` (stateSha `b9b55aee…`) принят; Voice runtime CONFIRMED (заявленный объём); PENDING 1–4 CLOSED приняты; Phase 3a без изменений; замечания (fill-путь; Voice-критерии — контракт; NOT-VERIFIED). `04-PENDING` — принято, новых пунктов нет; `_ceo.md` обновлён | commit — (007Git) |
 
 ## Как узнать, что устарело
 - Сравните `stateSha` в сообщении/пинге с `stateSha` в `00-README.md`/`01-STATE.md`.

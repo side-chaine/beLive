@@ -105,4 +105,5 @@
 2. ~~**QG F1 v0.2 Q1–Q6**~~ → **RESOLVED OWNER 14:08–14:16: все A** (`8e687be6…`); V1–V5 решены CEO → **v0.2.2** (`6289c591…`); QG остаётся DRAFT/DESIGN INPUT; STAB-01/SYN — отдельными GO.
 3. ~~**Voice runtime PROBE-006** — GO OWNER~~ → GO 14:15; Z5 GO 15:35 (§17); **CLOSED: Voice runtime CONFIRMED (702_1 verify-Z5 `002c9f5a…`, 16:04; 006 Z5 `83aef027…`, 15:55)**; оговорки Z1/Z2/Z3 minor; live-mic/seek/perf NOT-VERIFIABLE; F1 accuracy — отдельно.
 4. Открыто: 6 решений 007Git (`CLEANUP-FINAL-REPORT`); видео COMPACT+FULL Оптимусу; P4, Phase 3b, Phase 1.4, D3–D5, OWNER annotation Source 04 — отдельными GO; **STAB-01/SYN** — отдельными GO; решения по звуку; **визуальный вкус OWNER по контуру в whole (тонкий, alpha 0.12)** — опциональное дизайн-решение, не блокер.
-5. **Voice runtime закрыт** (verify-Z5 `002c9f5a…` CONFIRMED); ждём пуш ветки 007Git (обновление 16:15) + пинг CEO.
+5. **Voice runtime закрыт и принят CEO** (verify-Z5 `002c9f5a…` CONFIRMED; CEO REPLY 04 `f6dd2d53…` — принял snapshot `3f6a6733`, stateSha `b9b55aee…`, PENDING 1–4 CLOSED приняты, Phase 3a без изменений, новых требований/GO нет).
+6. **Остаётся NOT-VERIFIED (CEO REPLY 04 §2):** live-mic, seek, resize, performance, pixel-alpha — не PASS автоматически; отдельными замерами/GO при необходимости.

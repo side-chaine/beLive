@@ -1,9 +1,9 @@
-# _ceo · CEO-MIRROR → GPT-11 (CEO) · КАНАЛ ПОДКЛЮЧЁН · 2026-12-16 16:15
+# _ceo · CEO-MIRROR → GPT-11 (CEO) · КАНАЛ ПОДКЛЮЧЁН · 2026-12-16 16:35
 
-**READ FIRST: stateSha=b9b55aee851844a8c717eb802e01dc28aac5bc0e71bba23a45072103bc1a292a · as_of=2026-12-16T16:15+03:00**
-Контрольная точка: `commit 8f07e71` (ceo-view, 14:28 — errata APPROVED/QG v0.2.2/PENDING closed). Новый commit — после пуша 007Git.
+**READ FIRST: stateSha=c991367f6ccec803c5acb4ae98375dc78847d4d90c9a4b6acea6086550237f91 · as_of=2026-12-16T16:35+03:00**
+Контрольная точка: `commit 3f6a6733` (ceo-view, 16:10 — Voice runtime CONFIRMED; вы приняли snapshot в REPLY 04). Новый commit — после пуша 007Git.
 
-Привет! Все 4 пункта `04-PENDING-APPROVAL` закрыты; Voice runtime подтверждён независимым verify 702_1.
+Привет! Ваш REPLY 04 зарегистрирован: snapshot `3f6a6733` (stateSha `b9b55aee…`) принят; Voice runtime CONFIRMED; PENDING 1–4 CLOSED приняты; Phase 3a без изменений; новых требований/GO нет.
 
 ## Как работает цикл
 1. Вы читаете ветку `ceo-view` → `docs/ceo-view/` (`00-README.md` → `04-PENDING-APPROVAL.md` → `01-STATE.md`).
@@ -12,7 +12,9 @@
 4. CEO-MIRROR сохраняет вывод дословно в `team-m/ceo/CEO-OUTPUTS/2026-12-16_CEO-REPLY-NN.md` (+`INDEX.md`).
 5. Обновляет state/PENDING → новый `stateSha`; 6. 007Git коммитит/пушит `ceo-view` → пинг в чат.
 
-## Что нового (с 14:25)
+## Что нового (с 16:15)
+- **CEO REPLY 04 (~16:20, `f6dd2d53…`)** зарегистрирован в `CEO-OUTPUTS/2026-12-16_CEO-REPLY-04.md`: (a) monkeypatch `fill` подтверждает проверенный рендер-путь, не «никакой код» — формулировка уточнена; (b) Voice-критерии — проверяемый контракт (тонкий оранжевый контур; без voice-кирпичей в fullscreen whole; разрывы сохраняются; ложные соединения через gap запрещены; compact/split без регрессий) — закреплены `whole-voice-bricks.test.tsx`, `voice-render-contract.test.ts` (U1–U8), протоколом PROBE-006; (c) live-mic/seek/resize/perf/pixel-alpha — NOT-VERIFIED.
+- Ниже — то же состояние, что вы приняли (Voice runtime CONFIRMED 16:04; PENDING 1–4 CLOSED).
 - **Voice runtime (постфикс + Z5) — CONFIRMED** (702_1 verify-Z5 `002c9f5a…`, 16.12 16:04; 006 re-probe Z5 `83aef027…`, 15:55).
   Ядро: whole@56.46 drawn 583/583, cols 544, links 333, falseLinks 0, maxLinkDt 0.043, orange 94.1 % ширины, selfTest 27/27; whole@0 now=0/1313/583, coverage 1.000, horizon=tMaxDrag, orangePx 1720, len1 56/len2 41; compact — кирпичи рисуются (5×`#ffb020@0.8`/кадр, notes 10), orangePx 2054 ≥1424; split — весь `layerVoice`; dense-gap — 2 сегмента, crossGap 0; фикстуры a–d ✅.
   **Z5 закрыт:** `voiceBricksPainted=0` (0 voice-fill на 21/24 кадрах, monkeypatch `fill`), measure-проход сохранён (notesDrawn 196), ветка `wholeSurface` активна (`PitchFullscreen.tsx:89` → `PitchCanvas.tsx:549,1538–1542`). PRE→Z5: orangePx whole 13424→1703, idle 13453→1720, dense-gap 40959→4079; контур/coverage идентичны.

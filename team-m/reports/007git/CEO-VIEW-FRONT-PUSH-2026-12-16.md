@@ -97,3 +97,18 @@
 - **src/:** без изменений (`git diff ceo-view~1 ceo-view -- src` = 0 файлов).
 - **Pregate:** `tsc --noEmit` 0 ошибок ✓; `vite build` ✓. Baseline-тесты: 4 файла / 9 тестов красных, 2 305 passed (2 314), 56 s — тот же baseline; push не блокируют.
 - **Remote:** `ceo-view` = `8f07e71`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).
+
+---
+
+# Update 5 · 2026-12-16 16:10 MSK — Voice runtime CONFIRMED (Z5 closed), PENDING all CLOSED, src Z5
+
+- **GO:** OWNER через 007 ~16:20 (CEO-MIRROR обновил фронт: Voice runtime CONFIRMED, PENDING 4/4 CLOSED; push только `ceo-view`).
+- **Коммит:** `3f6a6733dcca4aa3cd425683e9a4a3dc58c11ac9` (parent `8f07e71`), message `ceo-view snapshot 2026-12-16 16:10 MSK — Voice runtime CONFIRMED (Z5 closed), PENDING all CLOSED, src Z5`, tree `cec8487cd59d04d2e6bbbe3d6b7ce3f2cfb56485`, 6 140 файлов / 107 891 434 B.
+- **Push:** OK `8f07e71..3f6a673 ceo-view -> ceo-view` (marker `task=ceo-view-front-2026-12-16-e`); журнал `PUSH ALLOW … sha=3f6a673…`.
+- **CEO-фронт:** CEO-BRANCH = 32 файла; `SHA256SUMS.txt` = `385e2558d2b4942b065f89025973b06f16bbd765100826a8c1465f998301932d`; docs/ceo-view = 37 записей (32 фронт + 5 архив).
+- **Проверка blob'ов (все через SHA256SUMS, `hash-object --no-filters`):** 30/30 совпали, 0 mismatches. Точечно: `01-STATE.md` = `b9b55aee…a292a` ✓, `00-_ceo.md` = `273dcfe1…55ee1` ✓, `04-PENDING-APPROVAL.md` = `4e6f1ba8…52079b8` ✓, `06-VOICE-FIX/702_1-PROBE-006-POSTFIX-VERIFY-Z5…` = `002c9f5a…ef348` ✓, `06-VOICE-FIX/PROBE-006-POSTFIX-Z5….md` = `83aef027…afe2c4` ✓.
+- **src/ Z5 в коммите:** `PitchCanvas.tsx` = `6f8ef4a5d0ef9f9402096511cb0de98d03d0f40702c31fb202736a4a57053456` ✓, `PitchFullscreen.tsx` = `06f6704a…1ae73a` ✓, `__tests__/whole-voice-bricks.test.tsx` = `d544c38e…fe832c` ✓ (в `src/` porcelain 82, z5-тест добавлен как untracked в снапшот).
+- **stateSha:** живой `team-m/ceo/CEO-VIEW.md` = `b9b55aee851844a8c717eb802e01dc28aac5bc0e71bba23a45072103bc1a292a` — совпадает с `01-STATE.md`.
+- **PNG не добавлялись** (фильтр): скриншоты `probe-postfix-2026-12-16/*-postz5.png` исключены.
+- **Pregate:** `tsc --noEmit` 0 ошибок ✓; `vite build` ✓. Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316), 70 s — тот же baseline (новый z5-тест `whole-voice-bricks` +1 файл/+2 теста, зелёный); push не блокируют.
+- **Remote:** `ceo-view` = `3f6a673`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).

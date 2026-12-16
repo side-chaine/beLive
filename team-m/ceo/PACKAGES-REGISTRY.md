@@ -84,3 +84,6 @@ stateSha на момент сборки: `fbaf4c40b289923c1a643148bd67bdca28b8e8
 
 ## 10. Обновление 16.12 16:15 (Voice runtime CONFIRMED)
 - stateSha `b9b55aee…`; verify-Z5 `002c9f5a…` (CONFIRMED), 006 Z5 `83aef027…`, postfix `84db2093…`, PRE-Z5 verify `6596a9f8…` (PARTIAL — история); OWNER §17 `585f68c5…`; `06-VOICE-FIX/` +6 файлов; `04-PENDING` все 4 CLOSED (`4e6f1ba8…`); `_ceo.md` (`273dcfe1…`); CEO-BRANCH 32 файла, SHA256SUMS `385e2558…`.
+
+## 11. Обновление 16.12 16:35 (CEO REPLY 04 — snapshot принят)
+- stateSha `c991367f…`; REPLY-04 `f6dd2d53…` (55 строк, 3 564 B; `cmp` identical); `04-PENDING` `2f606cbd…` (все 4 CLOSED приняты CEO); `_ceo.md` `a6b7ef1f…`; CEO-BRANCH 32 файла, SHA256SUMS `a5791431…`.
