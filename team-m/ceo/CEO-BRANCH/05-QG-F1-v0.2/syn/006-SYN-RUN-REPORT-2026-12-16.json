@@ -1,0 +1,1271 @@
+{
+ "report": "006-SYN-RUN-REPORT-2026-12-16",
+ "author": "006",
+ "date": "2026-12-16",
+ "basis": "007 2026-12-16 ~17:45; OWNER GO на код генератора и запуск SYN (Q1, S-источник QG F1)",
+ "spec": {
+  "file": "team-m/reports/quality-gate/702_1-QG-F1-SYN-GENERATOR-SPEC-2026-12-16.md",
+  "sha256": "4dd367a9e89d97bc2d462c3509b55135db8112d22fd6e0a464dd504fd498c5c2e",
+  "lines": 45
+ },
+ "mode": "read-only для продукта; артефакты только в team-m/reports/quality-gate/syn/ (gitignored)",
+ "treeId": {
+  "branch": "pitch-solutions-2026-12-10",
+  "head": "37f324059dd51200e5c0fd7bff9b0ad76692be74",
+  "dirty": 465,
+  "srcPorcelain": 82,
+  "goldenUntouched": {
+   "raw/R.json": "9fcb9f569bc845ce09add0a73d53c42f187f6cf994bb930f0efb9a2025e3e401",
+   "layer-R.ndjson": "74dbf93827502f8be984d354e8ceada4d11f5cec111965c05e919455d647ace8",
+   "layer-L.ndjson": "dd5e37e933a38024ab0a4679238e2eed2ed54a4003a0aa7b2fa777f86cffc768"
+  }
+ },
+ "sha256": {
+  "gen_syn.py": "3257fab4214ea3503e2c5d16ace972ca94fc6e4f221328877b500983a9206954",
+  "capture_syn.mjs": "cae81bb2f2d7f6daa2b9d981fd6d17add11ac24a88ca0da5d1e15239ef032533",
+  "validate_syn.py": "fd750aba372f40e71030eeac44a57b1bfddf78bb354dc87525a7f56e9a3defa1",
+  "manifest.json": "e2218721b76cb83975d33eacdef20bb7f8f89ad383151c0e140d8eb0e9a5e5c6",
+  "SHA256SUMS.txt": "219fdcd331c1a8ab262e07c5560f6058c18966651654d99f96cd9e8d787b5478",
+  "out/validation.json": "c588694ecfa839193ca667978a17d7586f1692d4afc3e404aa2ea8232a9f0a18",
+  "out/validation.log": "18bbc119dc9246af2b90954e6694b4ebecee0e4ba492f3ee60445b0a2df8df54",
+  "out/capture-run.json": "815a401a0381ecc8657134eebf0196bb5956ddb7d91f5b9d380a4c0f5598409d"
+ },
+ "commands": [
+  "python3 team-m/reports/quality-gate/syn/gen_syn.py",
+  "node team-m/reports/quality-gate/syn/capture_syn.mjs",
+  "python3 team-m/reports/quality-gate/syn/validate_syn.py"
+ ],
+ "determinism": {
+  "generator": "2 runs -> SHA256SUMS.txt + manifest.json byte-identical",
+  "sha256sumCheck": "26/26 OK",
+  "chromeProducer": "2 runs -> all layer-R/C/L.ndjson + layer-L-stats.det.json byte-identical (48 files)"
+ },
+ "producer": {
+  "runner": "Playwright chromium headless (HeadlessChrome/153.0.8010.12)",
+  "page": "http://localhost:3000/beLive/ (Vite dev)",
+  "servedShas": {
+   "upcoming-notes.ts": "be0da8aa771b95748e9c68b07986ab2e5fe0c889b8ec97dcbb2ea6d9f5ca1dd7",
+   "reference-line-feed.ts": "5637a970b67d9547faf53143d6e30c36a8ca7f71769184159eaa26b9b6719c16",
+   "useLivePitchFeed.ts": "b367e54f8da3c3bb7beecfe8e38bd5b502292237d55665dd66a5386965e126d5"
+  },
+  "path": "WAV fetch -> Blob URL -> analyzeVocalsFrames(url,{chunkSec:0.25}) -> layer-R; toOfflineFrames mapping -> layer-C; applyReferenceLine(C,1000,LIVE_REFERENCE_OPTIONS) -> layer-L (med7nc)",
+  "pageErrors": []
+ },
+ "validator": {
+  "defs": "QG F1 v0.2.2 §2/§4; V3 canon: event n>=2, sustained n>=3, long n>=8; D_cov=((n-1)*1024+2048)/48000; interior edge 50 ms (100 ms SYN-02); lag*=0 fixed (truth on same grid)",
+  "output": "out/validation.json"
+ },
+ "summary": {
+  "verdicts": {
+   "PASS": 9,
+   "FAIL": 3,
+   "INCONCLUSIVE": 0
+  },
+  "fail": [
+   "SYN-01",
+   "SYN-07",
+   "SYN-08"
+  ],
+  "reportOnlyInconclusive": [
+   "SYN-09 SNR0 (report-only INCONCLUSIVE по спеке)",
+   "SYN-11 40 ms (INCONCLUSIVE по спеке)"
+  ]
+ },
+ "deviations": [
+  {
+   "case": "SYN-01",
+   "expected": "all tones |e|<=10c; 0 octave frames; voiced recall >=95% interior",
+   "measured": "worst tone max 1199.90c; octave frames 93; min tone recall 0.0%",
+   "cause": "58 Hz below detector tauMax floor (65.04 Hz) -> 0 paired; 1080 Hz above tauMin ceiling (1066.67 Hz) -> octave-down 540 Hz sustained n=93 (D_cov 2005.33 ms); 12/14 tones exact (<=0.38c)",
+   "verdict": "FAIL"
+  },
+  {
+   "case": "SYN-07",
+   "expected": "0 sustained octave-down; |e|<=25c stable part",
+   "measured": "2 sustained octave-down n=93; interior max 1200.005c",
+   "cause": "subharmonic f0/2 at -6 dB (220 and 311 Hz) pulls detector octave down; -12 dB variants exact (median 0.24c)",
+   "verdict": "FAIL"
+  },
+  {
+   "case": "SYN-08",
+   "expected": "first voiced after silence |e|<=25c; 0 inherited frames",
+   "measured": "first-voiced e: [7.356,13.741,6.261,11.906,26.261]c; inherited 2",
+   "cause": "repeat 5 (attack 80 ms) first voiced 26.261c; 2 voiced frames with centre inside 0.5s silence (frames 140 @3.008, 210 @4.5013 — window overlaps previous phrase tail)",
+   "verdict": "FAIL"
+  },
+  {
+   "case": "SYN-06",
+   "expected": "0 sustained octave-up",
+   "measured": "sustained 0; 2 single-frame (n=1) octave-up glitches at frame 105 (t=2.261) and 198 (t=4.245)",
+   "verdict": "PASS (n=1 allowed)"
+  }
+ ],
+ "notVerifiable": [
+  "SYN = S-source (known truth); не заменяет A (adjudicated real) и held-out; SYN PASS != QG PASS; F1 accuracy/P4 отдельным контуром",
+  "Только offline F1 путь (analyzeVocalsFrames -> R, applyReferenceLine -> L) на 48 kHz / hop 1024 / frame 2048; live mic путь (yin-processor / N-02) не проверялся; другие sr/hop нет",
+  "Один прогон детектора по 12 файлам (повтор проверен по layer SHA: совпал)",
+  "SYN-08 формулировка «унаследованные» — операционная трактовка (см. deviations); тон 220 Гц одинаков во всех повторах",
+  "SYN-09 SNR0 и SYN-11 40 ms — INCONCLUSIVE по спеке; 60 ms report-only (без gate)",
+  "SYN-11 note-detection — упрощённая QG M8 (exact |Δmidi|=0; near <=1 st отдельно)",
+  "Пороги — Q2-A baseline-черновик, не менялись; фиксы не предлагались/не применялись"
+ ],
+ "wavTruthSha256": [
+  {
+   "id": "SYN-01",
+   "wavSha256": "7f5c48b918556e4ebc8a7b6dd7af07a870f50518dadf322e3f0a71a36c20203e",
+   "truthSha256": "991711b5aeadfe1ccbd6c9580d0481e17ad6b0318be6c77288f31fc321510f6c",
+   "samples": 1512000,
+   "durationSec": 31.5,
+   "frames": 1475
+  },
+  {
+   "id": "SYN-02",
+   "wavSha256": "53454471567d91ab9b062061fcc82d00b7ab0fe70c72b9362f496cd75366842e",
+   "truthSha256": "dbbfd45fe49bc695f1717d1404005f31ae06d4c1e352b4b5411ef6571f6cdcfc",
+   "samples": 624000,
+   "durationSec": 13.0,
+   "frames": 608
+  },
+  {
+   "id": "SYN-03",
+   "wavSha256": "1583ae9b382d898f63ec73c4736c6083396341c6815681113a0e2809d147a7a2",
+   "truthSha256": "f7d4843e1bcc09368d6e82cf964acba36cab41a9171b808bde46874aa066d53e",
+   "samples": 120000,
+   "durationSec": 2.5,
+   "frames": 116
+  },
+  {
+   "id": "SYN-04",
+   "wavSha256": "8d9ecd3f9441c4b1d46f5b223308ebecfde97131604e6b7744792e5f0888a369",
+   "truthSha256": "0ad4845a18608175e94303ae66d2f8f8c45353ec2e22e60b6c8905683cd0ff8c",
+   "samples": 216000,
+   "durationSec": 4.5,
+   "frames": 209
+  },
+  {
+   "id": "SYN-05",
+   "wavSha256": "e87c170203101d4a52ee8acd0be4c9abee083ca4150198f99afe3b13e539f1fa",
+   "truthSha256": "26dc9aefd571bffaa2b3e2c93c853f4f772f268e818fc379299836229a3f83ef",
+   "samples": 432000,
+   "durationSec": 9.0,
+   "frames": 420
+  },
+  {
+   "id": "SYN-06",
+   "wavSha256": "e43140cbeb5d75a4a9c9ebbdae4061609786cb92c35a8cfcac183bcb8604afa9",
+   "truthSha256": "a131f5f2108e1cf0442cb8c736b019e56199950848ae780784eb7fc919ccb863",
+   "samples": 432000,
+   "durationSec": 9.0,
+   "frames": 420
+  },
+  {
+   "id": "SYN-07",
+   "wavSha256": "9882160669ac77862c357f443758ed295050f6e0c479039515154c30303a6b08",
+   "truthSha256": "c6f34b9b9a4b6322ec32c77a4de2f26ed162108a391b4fd1db7ff42bf9d4051b",
+   "samples": 432000,
+   "durationSec": 9.0,
+   "frames": 420
+  },
+  {
+   "id": "SYN-08",
+   "wavSha256": "08644ca17849bdff5aed5bfe2cea66377dfa80205093dd5ae959d4277a67729a",
+   "truthSha256": "73f33bfffc9454f60543a00ab73373698607f22b3fa1a05ebc782eb882a3e180",
+   "samples": 360000,
+   "durationSec": 7.5,
+   "frames": 350
+  },
+  {
+   "id": "SYN-09",
+   "wavSha256": "d5efd37376f1cbb279b38ba78b19d6c8beb6c0695c739b52129c69ccedf32735",
+   "truthSha256": "3ba25ba1f8c43b8061722ed1dea88540bb2224381adcf785755ea16c5c2c248f",
+   "samples": 648000,
+   "durationSec": 13.5,
+   "frames": 631
+  },
+  {
+   "id": "SYN-10",
+   "wavSha256": "0a60250df6a37e8b74cc9ddee11c2d19c438aa7a221a602d301d1ea0d2abc63f",
+   "truthSha256": "1a48b725f43e2badcc126def1c59ba26cba6fae677a25980ad05c87b83c3935f",
+   "samples": 96000,
+   "durationSec": 2.0,
+   "frames": 92
+  },
+  {
+   "id": "SYN-11",
+   "wavSha256": "88d58b8e1820573de4be07931d904564adb1439ed7f1c769a556f3abf762e462",
+   "truthSha256": "a28ef662ef1d7abee2062f2ee1a08862dbe44243fd7b86b05dad7c688861a5c5",
+   "samples": 297600,
+   "durationSec": 6.2,
+   "frames": 289
+  },
+  {
+   "id": "SYN-12",
+   "wavSha256": "06892857e01db468138dd6ba801dcfba27911b7fbeed88580656e38cf3a5e13e",
+   "truthSha256": "21f891099081b1039a818d9d8ef03dc8d2b8bd3e80fdda2a718c51c9cba526f9",
+   "samples": 288000,
+   "durationSec": 6.0,
+   "frames": 280
+  }
+ ],
+ "cases": {
+  "SYN-01": {
+   "verdict": "FAIL",
+   "frames": 1475,
+   "truthVoicedFrames": 1312,
+   "criteria": [
+    {
+     "id": "all_tones_max_abs_e_le_10c",
+     "threshold": 10,
+     "measured": 1199.9001,
+     "pass": false
+    },
+    {
+     "id": "octave_frames_eq_0",
+     "threshold": 0,
+     "measured": 93,
+     "pass": false
+    },
+    {
+     "id": "voiced_recall_interior_ge_95pct",
+     "threshold": 95,
+     "measured": 0.0,
+     "pass": false
+    }
+   ],
+   "R": {
+    "n": 1218,
+    "maeCents": 92.0363,
+    "medianAbsCents": 0.0237,
+    "p90AbsCents": 0.4869,
+    "p95AbsCents": 1199.8985,
+    "maxAbsCents": 1199.9037,
+    "octaveLikeCount": 93,
+    "octaveLikeUp": 0,
+    "octaveLikeDown": 93,
+    "grossNonOctaveCount": 0,
+    "farCount": 0,
+    "octaveLikeRatePct": 7.6355
+   },
+   "L": {
+    "n": 1207,
+    "maeCents": 88.7537,
+    "medianAbsCents": 0.1179,
+    "p90AbsCents": 0.3819,
+    "p95AbsCents": 1154.5471,
+    "maxAbsCents": 1154.5471,
+    "octaveLikeCount": 92,
+    "grossNonOctaveCount": 0
+   },
+   "R_events": {
+    "runs": 1,
+    "n1": 0,
+    "n2": 1,
+    "n3plus": 1,
+    "sustained": 1,
+    "long": 1,
+    "sumDcovMs": 2005.33,
+    "maxDcovMs": 2005.33
+   },
+   "perTone": [
+    {
+     "tone": 1,
+     "f0Hz": 58,
+     "n": 89,
+     "refVoiced": 89,
+     "paired": 0,
+     "recallPct": 0.0,
+     "maxAbsCents": null,
+     "p95AbsCents": null,
+     "octaveLikeCount": 0
+    },
+    {
+     "tone": 2,
+     "f0Hz": 65.4,
+     "n": 89,
+     "refVoiced": 89,
+     "paired": 89,
+     "recallPct": 100.0,
+     "maxAbsCents": 0.0067,
+     "p95AbsCents": 0.0067,
+     "octaveLikeCount": 0
+    },
+    {
+     "tone": 3,
+     "f0Hz": 82.4,
+     "n": 89,
+     "refVoiced": 89,
+     "paired": 89,
+     "recallPct": 100.0,
+     "maxAbsCents": 0.0011,
+     "p95AbsCents": 0.0011,
+     "octaveLikeCount": 0
+    },
+    {
+     "tone": 4,
+     "f0Hz": 110,
+     "n": 89,
+     "refVoiced": 89,
+     "paired": 89,
+     "recallPct": 100.0,
+     "maxAbsCents": 0.0028,
+     "p95AbsCents": 0.0028,
+     "octaveLikeCount": 0
+    },
+    {
+     "tone": 5,
+     "f0Hz": 146.8,
+     "n": 89,
+     "refVoiced": 89,
+     "paired": 89,
+     "recallPct": 100.0,
+     "maxAbsCents": 0.009,
+     "p95AbsCents": 0.009,
+     "octaveLikeCount": 0
+    },
+    {
+     "tone": 6,
+     "f0Hz": 196,
+     "n": 89,
+     "refVoiced": 89,
+     "paired": 89,
+     "recallPct": 100.0,
+     "maxAbsCents": 0.016,
+     "p95AbsCents": 0.016,
+     "octaveLikeCount": 0
+    },
+    {
+     "tone": 7,
+     "f0Hz": 261.6,
+     "n": 89,
+     "refVoiced": 89,
+     "paired": 89,
+     "recallPct": 100.0,
+     "maxAbsCents": 0.0084,
+     "p95AbsCents": 0.0084,
+     "octaveLikeCount": 0
+    },
+    {
+     "tone": 8,
+     "f0Hz": 329.6,
+     "n": 89,
+     "refVoiced": 89,
+     "paired": 89,
+     "recallPct": 100.0,
+     "maxAbsCents": 0.0237,
+     "p95AbsCents": 0.0237,
+     "octaveLikeCount": 0
+    },
+    {
+     "tone": 9,
+     "f0Hz": 440,
+     "n": 89,
+     "refVoiced": 89,
+     "paired": 89,
+     "recallPct": 100.0,
+     "maxAbsCents": 0.0718,
+     "p95AbsCents": 0.0718,
+     "octaveLikeCount": 0
+    },
+    {
+     "tone": 10,
+     "f0Hz": 523.25,
+     "n": 89,
+     "refVoiced": 89,
+     "paired": 89,
+     "recallPct": 100.0,
+     "maxAbsCents": 0.0843,
+     "p95AbsCents": 0.0842,
+     "octaveLikeCount": 0
+    },
+    {
+     "tone": 11,
+     "f0Hz": 659.3,
+     "n": 89,
+     "refVoiced": 89,
+     "paired": 89,
+     "recallPct": 100.0,
+     "maxAbsCents": 0.1409,
+     "p95AbsCents": 0.1409,
+     "octaveLikeCount": 0
+    },
+    {
+     "tone": 12,
+     "f0Hz": 880,
+     "n": 89,
+     "refVoiced": 89,
+     "paired": 89,
+     "recallPct": 100.0,
+     "maxAbsCents": 0.1054,
+     "p95AbsCents": 0.1053,
+     "octaveLikeCount": 0
+    },
+    {
+     "tone": 13,
+     "f0Hz": 1046.5,
+     "n": 90,
+     "refVoiced": 90,
+     "paired": 90,
+     "recallPct": 100.0,
+     "maxAbsCents": 0.3818,
+     "p95AbsCents": 0.3818,
+     "octaveLikeCount": 0
+    },
+    {
+     "tone": 14,
+     "f0Hz": 1080,
+     "n": 89,
+     "refVoiced": 89,
+     "paired": 89,
+     "recallPct": 100.0,
+     "maxAbsCents": 1199.9001,
+     "p95AbsCents": 1199.9001,
+     "octaveLikeCount": 89
+    }
+   ],
+   "worstToneMaxAbsCents": 1199.9001,
+   "minToneRecallPct": 0.0,
+   "octaveFramesWholeCase": 93
+  },
+  "SYN-02": {
+   "verdict": "PASS",
+   "frames": 608,
+   "truthVoicedFrames": 561,
+   "criteria": [
+    {
+     "id": "p95_abs_e_interior_le_35c",
+     "threshold": 35,
+     "measured": 10.5834,
+     "pass": true
+    }
+   ],
+   "R": {
+    "n": 561,
+    "maeCents": 4.9222,
+    "medianAbsCents": 4.4362,
+    "p90AbsCents": 9.6411,
+    "p95AbsCents": 10.6373,
+    "maxAbsCents": 12.8317,
+    "octaveLikeCount": 0,
+    "octaveLikeUp": 0,
+    "octaveLikeDown": 0,
+    "grossNonOctaveCount": 0,
+    "farCount": 0,
+    "octaveLikeRatePct": 0.0
+   },
+   "L": {
+    "n": 559,
+    "maeCents": 23.9763,
+    "medianAbsCents": 22.4392,
+    "p90AbsCents": 47.4017,
+    "p95AbsCents": 49.3206,
+    "maxAbsCents": 49.9999,
+    "octaveLikeCount": 0,
+    "grossNonOctaveCount": 0
+   },
+   "R_events": {
+    "runs": 0,
+    "n1": 0,
+    "n2": 0,
+    "n3plus": 0,
+    "sustained": 0,
+    "long": 0,
+    "sumDcovMs": 0.0,
+    "maxDcovMs": 0.0
+   },
+   "perVariant": [
+    {
+     "variant": 1,
+     "f0Hz": 220,
+     "depthCents": null,
+     "n": 131,
+     "paired": 131,
+     "p95AbsCents": 4.7857,
+     "medianAbsCents": 3.2669,
+     "maxAbsCents": 5.0084,
+     "octaveLikeCount": 0,
+     "recallPct": 100.0
+    },
+    {
+     "variant": 2,
+     "f0Hz": 220,
+     "depthCents": null,
+     "n": 131,
+     "paired": 131,
+     "p95AbsCents": 9.563,
+     "medianAbsCents": 6.519,
+     "maxAbsCents": 10.0705,
+     "octaveLikeCount": 0,
+     "recallPct": 100.0
+    },
+    {
+     "variant": 3,
+     "f0Hz": 440,
+     "depthCents": null,
+     "n": 131,
+     "paired": 131,
+     "p95AbsCents": 5.627,
+     "medianAbsCents": 3.9968,
+     "maxAbsCents": 5.8742,
+     "octaveLikeCount": 0,
+     "recallPct": 100.0
+    },
+    {
+     "variant": 4,
+     "f0Hz": 440,
+     "depthCents": null,
+     "n": 131,
+     "paired": 131,
+     "p95AbsCents": 11.2807,
+     "medianAbsCents": 7.8564,
+     "maxAbsCents": 11.6875,
+     "octaveLikeCount": 0,
+     "recallPct": 100.0
+    }
+   ]
+  },
+  "SYN-03": {
+   "verdict": "PASS",
+   "frames": 116,
+   "truthVoicedFrames": 93,
+   "criteria": [
+    {
+     "id": "gross_non_octave_le_5pct",
+     "threshold": 5,
+     "measured": 0.0,
+     "pass": true
+    },
+    {
+     "id": "sustained_octave_events_eq_0",
+     "threshold": 0,
+     "measured": 0,
+     "pass": true
+    }
+   ],
+   "R": {
+    "n": 93,
+    "maeCents": 7.1122,
+    "medianAbsCents": 7.1347,
+    "p90AbsCents": 7.7073,
+    "p95AbsCents": 7.8403,
+    "maxAbsCents": 17.2718,
+    "octaveLikeCount": 0,
+    "octaveLikeUp": 0,
+    "octaveLikeDown": 0,
+    "grossNonOctaveCount": 0,
+    "farCount": 0,
+    "octaveLikeRatePct": 0.0
+   },
+   "L": {
+    "n": 92,
+    "maeCents": 12.2726,
+    "medianAbsCents": 10.6667,
+    "p90AbsCents": 24.8834,
+    "p95AbsCents": 28.7796,
+    "maxAbsCents": 53.0042,
+    "octaveLikeCount": 0,
+    "grossNonOctaveCount": 0
+   },
+   "R_events": {
+    "runs": 0,
+    "n1": 0,
+    "n2": 0,
+    "n3plus": 0,
+    "sustained": 0,
+    "long": 0,
+    "sumDcovMs": 0.0,
+    "maxDcovMs": 0.0
+   }
+  },
+  "SYN-04": {
+   "verdict": "PASS",
+   "frames": 209,
+   "truthVoicedFrames": 187,
+   "criteria": [
+    {
+     "id": "sustained_octave_up_events_eq_0",
+     "threshold": 0,
+     "measured": 0,
+     "pass": true
+    }
+   ],
+   "R": {
+    "n": 187,
+    "maeCents": 0.0187,
+    "medianAbsCents": 0.0189,
+    "p90AbsCents": 0.0203,
+    "p95AbsCents": 0.0212,
+    "maxAbsCents": 0.4429,
+    "octaveLikeCount": 0,
+    "octaveLikeUp": 0,
+    "octaveLikeDown": 0,
+    "grossNonOctaveCount": 0,
+    "farCount": 0,
+    "octaveLikeRatePct": 0.0
+   },
+   "L": {
+    "n": 186,
+    "maeCents": 0.3584,
+    "medianAbsCents": 0.0,
+    "p90AbsCents": 0.0,
+    "p95AbsCents": 0.0,
+    "maxAbsCents": 66.6667,
+    "octaveLikeCount": 0,
+    "grossNonOctaveCount": 0
+   },
+   "R_events": {
+    "runs": 0,
+    "n1": 0,
+    "n2": 0,
+    "n3plus": 0,
+    "sustained": 0,
+    "long": 0,
+    "sumDcovMs": 0.0,
+    "maxDcovMs": 0.0
+   }
+  },
+  "SYN-05": {
+   "verdict": "PASS",
+   "frames": 420,
+   "truthVoicedFrames": 375,
+   "criteria": [
+    {
+     "id": "sustained_octave_up_events_eq_0",
+     "threshold": 0,
+     "measured": 0,
+     "pass": true
+    }
+   ],
+   "R": {
+    "n": 375,
+    "maeCents": 0.0294,
+    "medianAbsCents": 0.019,
+    "p90AbsCents": 0.0201,
+    "p95AbsCents": 0.0208,
+    "maxAbsCents": 1.5143,
+    "octaveLikeCount": 0,
+    "octaveLikeUp": 0,
+    "octaveLikeDown": 0,
+    "grossNonOctaveCount": 0,
+    "farCount": 0,
+    "octaveLikeRatePct": 0.0
+   },
+   "L": {
+    "n": 372,
+    "maeCents": 1.0753,
+    "medianAbsCents": 0.0,
+    "p90AbsCents": 0.0,
+    "p95AbsCents": 0.0,
+    "maxAbsCents": 400.0,
+    "octaveLikeCount": 0,
+    "grossNonOctaveCount": 1
+   },
+   "R_events": {
+    "runs": 0,
+    "n1": 0,
+    "n2": 0,
+    "n3plus": 0,
+    "sustained": 0,
+    "long": 0,
+    "sumDcovMs": 0.0,
+    "maxDcovMs": 0.0
+   }
+  },
+  "SYN-06": {
+   "verdict": "PASS",
+   "frames": 420,
+   "truthVoicedFrames": 375,
+   "criteria": [
+    {
+     "id": "sustained_octave_up_events_eq_0",
+     "threshold": 0,
+     "measured": 0,
+     "pass": true
+    }
+   ],
+   "R": {
+    "n": 375,
+    "maeCents": 6.4925,
+    "medianAbsCents": 0.018,
+    "p90AbsCents": 0.0194,
+    "p95AbsCents": 0.0199,
+    "maxAbsCents": 1225.5839,
+    "octaveLikeCount": 2,
+    "octaveLikeUp": 2,
+    "octaveLikeDown": 0,
+    "grossNonOctaveCount": 0,
+    "farCount": 0,
+    "octaveLikeRatePct": 0.5333
+   },
+   "L": {
+    "n": 372,
+    "maeCents": 3.2258,
+    "medianAbsCents": 0.0,
+    "p90AbsCents": 0.0,
+    "p95AbsCents": 0.0,
+    "maxAbsCents": 800.0,
+    "octaveLikeCount": 0,
+    "grossNonOctaveCount": 2
+   },
+   "R_events": {
+    "runs": 2,
+    "n1": 2,
+    "n2": 0,
+    "n3plus": 0,
+    "sustained": 0,
+    "long": 0,
+    "sumDcovMs": 0.0,
+    "maxDcovMs": 0.0
+   }
+  },
+  "SYN-07": {
+   "verdict": "FAIL",
+   "frames": 420,
+   "truthVoicedFrames": 375,
+   "criteria": [
+    {
+     "id": "sustained_octave_down_events_eq_0",
+     "threshold": 0,
+     "measured": 2,
+     "pass": false
+    },
+    {
+     "id": "interior_max_abs_e_le_25c",
+     "threshold": 25,
+     "measured": 1200.0047,
+     "pass": false
+    }
+   ],
+   "R": {
+    "n": 375,
+    "maeCents": 595.3282,
+    "medianAbsCents": 0.8063,
+    "p90AbsCents": 1199.9975,
+    "p95AbsCents": 1199.9979,
+    "maxAbsCents": 1200.0047,
+    "octaveLikeCount": 186,
+    "octaveLikeUp": 0,
+    "octaveLikeDown": 186,
+    "grossNonOctaveCount": 0,
+    "farCount": 0,
+    "octaveLikeRatePct": 49.6
+   },
+   "L": {
+    "n": 372,
+    "maeCents": 597.3118,
+    "medianAbsCents": 400.0,
+    "p90AbsCents": 1200.0,
+    "p95AbsCents": 1200.0,
+    "maxAbsCents": 1200.0,
+    "octaveLikeCount": 184,
+    "grossNonOctaveCount": 2
+   },
+   "R_events": {
+    "runs": 2,
+    "n1": 0,
+    "n2": 2,
+    "n3plus": 2,
+    "sustained": 2,
+    "long": 2,
+    "sumDcovMs": 4010.67,
+    "maxDcovMs": 2005.33
+   }
+  },
+  "SYN-08": {
+   "verdict": "FAIL",
+   "frames": 350,
+   "truthVoicedFrames": 233,
+   "criteria": [
+    {
+     "id": "first_voiced_after_silence_abs_e_le_25c_all_repeats",
+     "threshold": 25,
+     "measured": [
+      7.356,
+      13.741,
+      6.261,
+      11.906,
+      26.261
+     ],
+     "pass": false
+    },
+    {
+     "id": "inherited_frames_eq_0",
+     "threshold": 0,
+     "measured": 2,
+     "pass": false
+    }
+   ],
+   "R": {
+    "n": 233,
+    "maeCents": 0.4317,
+    "medianAbsCents": 0.0165,
+    "p90AbsCents": 0.2097,
+    "p95AbsCents": 1.0752,
+    "maxAbsCents": 26.2612,
+    "octaveLikeCount": 0,
+    "octaveLikeUp": 0,
+    "octaveLikeDown": 0,
+    "grossNonOctaveCount": 0,
+    "farCount": 0,
+    "octaveLikeRatePct": 0.0
+   },
+   "L": {
+    "n": 229,
+    "maeCents": 0.0,
+    "medianAbsCents": 0.0,
+    "p90AbsCents": 0.0,
+    "p95AbsCents": 0.0,
+    "maxAbsCents": 0.0,
+    "octaveLikeCount": 0,
+    "grossNonOctaveCount": 0
+   },
+   "repeats": [
+    {
+     "repeat": 1,
+     "attackMs": 30,
+     "silenceVoicedFrames": 0,
+     "firstVoiced": {
+      "i": 23,
+      "t": 0.512,
+      "eCents": 7.356,
+      "delayFrames": 0
+     }
+    },
+    {
+     "repeat": 2,
+     "attackMs": 80,
+     "silenceVoicedFrames": 0,
+     "firstVoiced": {
+      "i": 93,
+      "t": 2.005333333333333,
+      "eCents": 13.741,
+      "delayFrames": 0
+     }
+    },
+    {
+     "repeat": 3,
+     "attackMs": 150,
+     "silenceVoicedFrames": 1,
+     "firstVoiced": {
+      "i": 164,
+      "t": 3.52,
+      "eCents": 6.261,
+      "delayFrames": 0
+     }
+    },
+    {
+     "repeat": 4,
+     "attackMs": 30,
+     "silenceVoicedFrames": 1,
+     "firstVoiced": {
+      "i": 234,
+      "t": 5.013333333333334,
+      "eCents": 11.906,
+      "delayFrames": 0
+     }
+    },
+    {
+     "repeat": 5,
+     "attackMs": 80,
+     "silenceVoicedFrames": 0,
+     "firstVoiced": {
+      "i": 304,
+      "t": 6.506666666666667,
+      "eCents": 26.261,
+      "delayFrames": 0
+     }
+    }
+   ],
+   "inheritedFramesTotal": 2
+  },
+  "SYN-09": {
+   "verdict": "PASS",
+   "frames": 631,
+   "truthVoicedFrames": 563,
+   "criteria": [
+    {
+     "id": "snr20_white_p95_le_50c",
+     "threshold": 50,
+     "measured": 5.9738,
+     "pass": true
+    },
+    {
+     "id": "snr10_white_p95_le_100c",
+     "threshold": 100,
+     "measured": 87.2337,
+     "pass": true
+    },
+    {
+     "id": "snr20_pink_p95_le_50c",
+     "threshold": 50,
+     "measured": 3.12,
+     "pass": true
+    },
+    {
+     "id": "snr10_pink_p95_le_100c",
+     "threshold": 100,
+     "measured": 15.1255,
+     "pass": true
+    }
+   ],
+   "R": {
+    "n": 561,
+    "maeCents": 78.5185,
+    "medianAbsCents": 15.0452,
+    "p90AbsCents": 186.2481,
+    "p95AbsCents": 202.6541,
+    "maxAbsCents": 1885.132,
+    "octaveLikeCount": 7,
+    "octaveLikeUp": 0,
+    "octaveLikeDown": 7,
+    "grossNonOctaveCount": 25,
+    "farCount": 2,
+    "octaveLikeRatePct": 1.2478
+   },
+   "L": {
+    "n": 556,
+    "maeCents": 51.289,
+    "medianAbsCents": 0.0,
+    "p90AbsCents": 200.0,
+    "p95AbsCents": 200.0,
+    "maxAbsCents": 200.0,
+    "octaveLikeCount": 0,
+    "grossNonOctaveCount": 0
+   },
+   "R_events": {
+    "runs": 6,
+    "n1": 5,
+    "n2": 1,
+    "n3plus": 0,
+    "sustained": 0,
+    "long": 0,
+    "sumDcovMs": 64.0,
+    "maxDcovMs": 64.0
+   },
+   "snr0_reportOnly": [
+    {
+     "segment": 3,
+     "noise": "white",
+     "p95AbsCents": 219.7198
+    },
+    {
+     "segment": 6,
+     "noise": "pink",
+     "p95AbsCents": 1162.9021
+    }
+   ],
+   "perSegment": [
+    {
+     "segment": 1,
+     "noise": "white",
+     "snrDb": 20,
+     "n": 89,
+     "paired": 89,
+     "recallPct": 100.0,
+     "p95AbsCents": 5.9738,
+     "medianAbsCents": 1.3473,
+     "maxAbsCents": 7.7302,
+     "octaveLikeCount": 0
+    },
+    {
+     "segment": 2,
+     "noise": "white",
+     "snrDb": 10,
+     "n": 89,
+     "paired": 89,
+     "recallPct": 100.0,
+     "p95AbsCents": 87.2337,
+     "medianAbsCents": 39.2706,
+     "maxAbsCents": 96.1105,
+     "octaveLikeCount": 0
+    },
+    {
+     "segment": 3,
+     "noise": "white",
+     "snrDb": 0,
+     "n": 89,
+     "paired": 89,
+     "recallPct": 100.0,
+     "p95AbsCents": 219.7198,
+     "medianAbsCents": 182.2642,
+     "maxAbsCents": 237.6471,
+     "octaveLikeCount": 0
+    },
+    {
+     "segment": 4,
+     "noise": "pink",
+     "snrDb": 20,
+     "n": 89,
+     "paired": 89,
+     "recallPct": 100.0,
+     "p95AbsCents": 3.12,
+     "medianAbsCents": 1.2579,
+     "maxAbsCents": 4.9966,
+     "octaveLikeCount": 0
+    },
+    {
+     "segment": 5,
+     "noise": "pink",
+     "snrDb": 10,
+     "n": 89,
+     "paired": 89,
+     "recallPct": 100.0,
+     "p95AbsCents": 15.1255,
+     "medianAbsCents": 5.1736,
+     "maxAbsCents": 20.5603,
+     "octaveLikeCount": 0
+    },
+    {
+     "segment": 6,
+     "noise": "pink",
+     "snrDb": 0,
+     "n": 89,
+     "paired": 89,
+     "recallPct": 100.0,
+     "p95AbsCents": 1162.9021,
+     "medianAbsCents": 119.7326,
+     "maxAbsCents": 1885.132,
+     "octaveLikeCount": 7
+    }
+   ]
+  },
+  "SYN-10": {
+   "verdict": "PASS",
+   "frames": 92,
+   "truthVoicedFrames": 0,
+   "criteria": [
+    {
+     "id": "false_voiced_le_1pct",
+     "threshold": 1,
+     "measured": 0.0,
+     "pass": true
+    }
+   ],
+   "R": {
+    "n": 0,
+    "maeCents": null,
+    "medianAbsCents": null,
+    "p90AbsCents": null,
+    "p95AbsCents": null,
+    "maxAbsCents": null,
+    "octaveLikeCount": 0,
+    "octaveLikeUp": 0,
+    "octaveLikeDown": 0,
+    "grossNonOctaveCount": 0,
+    "farCount": 0,
+    "octaveLikeRatePct": null
+   },
+   "L": {
+    "n": 0,
+    "maeCents": null,
+    "medianAbsCents": null,
+    "p90AbsCents": null,
+    "p95AbsCents": null,
+    "maxAbsCents": null,
+    "octaveLikeCount": 0,
+    "grossNonOctaveCount": 0
+   }
+  },
+  "SYN-11": {
+   "verdict": "PASS",
+   "frames": 289,
+   "truthVoicedFrames": 142,
+   "criteria": [
+    {
+     "id": "dur80ms_detected_ge_90pct",
+     "threshold": 90,
+     "measured": 100.0,
+     "pass": true
+    },
+    {
+     "id": "dur120ms_detected_ge_90pct",
+     "threshold": 90,
+     "measured": 100.0,
+     "pass": true
+    }
+   ],
+   "R": {
+    "n": 142,
+    "maeCents": 5.6284,
+    "medianAbsCents": 1.1723,
+    "p90AbsCents": 16.5511,
+    "p95AbsCents": 24.8164,
+    "maxAbsCents": 41.4361,
+    "octaveLikeCount": 0,
+    "octaveLikeUp": 0,
+    "octaveLikeDown": 0,
+    "grossNonOctaveCount": 0,
+    "farCount": 0,
+    "octaveLikeRatePct": 0.0
+   },
+   "L": {
+    "n": 142,
+    "maeCents": 0.0,
+    "medianAbsCents": 0.0,
+    "p90AbsCents": 0.0,
+    "p95AbsCents": 0.0,
+    "maxAbsCents": 0.0,
+    "octaveLikeCount": 0,
+    "grossNonOctaveCount": 0
+   },
+   "subverdicts": {
+    "40ms": {
+     "verdict": "INCONCLUSIVE",
+     "exactPct": 50.0,
+     "gate": "INCONCLUSIVE"
+    },
+    "60ms": {
+     "verdict": "report-only",
+     "exactPct": 100.0,
+     "gate": "none (report-only)"
+    }
+   },
+   "perDuration": {
+    "40": {
+     "notes": 10,
+     "matchedExact": 5,
+     "matchedNear": 5,
+     "exactPct": 50.0,
+     "nearPct": 50.0
+    },
+    "60": {
+     "notes": 10,
+     "matchedExact": 10,
+     "matchedNear": 10,
+     "exactPct": 100.0,
+     "nearPct": 100.0
+    },
+    "80": {
+     "notes": 10,
+     "matchedExact": 10,
+     "matchedNear": 10,
+     "exactPct": 100.0,
+     "nearPct": 100.0
+    },
+    "120": {
+     "notes": 10,
+     "matchedExact": 10,
+     "matchedNear": 10,
+     "exactPct": 100.0,
+     "nearPct": 100.0
+    }
+   }
+  },
+  "SYN-12": {
+   "verdict": "PASS",
+   "frames": 280,
+   "truthVoicedFrames": 197,
+   "criteria": [
+    {
+     "id": "octave_jump_first_correct_frame_le_2_frames_after_step",
+     "threshold": 2,
+     "measured": [
+      0,
+      0
+     ],
+     "pass": true
+    },
+    {
+     "id": "no_sustained_octave_error_gt_2_frames",
+     "threshold": 2,
+     "measured": [
+      0,
+      0
+     ],
+     "pass": true
+    }
+   ],
+   "R": {
+    "n": 197,
+    "maeCents": 0.6001,
+    "medianAbsCents": 0.0165,
+    "p90AbsCents": 0.112,
+    "p95AbsCents": 2.8472,
+    "maxAbsCents": 38.9354,
+    "octaveLikeCount": 0,
+    "octaveLikeUp": 0,
+    "octaveLikeDown": 0,
+    "grossNonOctaveCount": 0,
+    "farCount": 0,
+    "octaveLikeRatePct": 0.0
+   },
+   "L": {
+    "n": 191,
+    "maeCents": 0.1775,
+    "medianAbsCents": 0.0,
+    "p90AbsCents": 0.014,
+    "p95AbsCents": 0.014,
+    "maxAbsCents": 33.3333,
+    "octaveLikeCount": 0,
+    "grossNonOctaveCount": 0
+   },
+   "R_events": {
+    "runs": 0,
+    "n1": 0,
+    "n2": 0,
+    "n3plus": 0,
+    "sustained": 0,
+    "long": 0,
+    "sumDcovMs": 0.0,
+    "maxDcovMs": 0.0
+   },
+   "octaveJumps": [
+    {
+     "fromHz": 220.0,
+     "toHz": 110.0,
+     "tStep": 4.0,
+     "iStep": 187,
+     "firstCorrectFrame": 187,
+     "delayFrames": 0,
+     "correctWithin2Frames": true,
+     "maxOctaveRunInNewSegment": 0,
+     "runsInNewSegment": []
+    },
+    {
+     "fromHz": 110.0,
+     "toHz": 220.0,
+     "tStep": 5.0,
+     "iStep": 234,
+     "firstCorrectFrame": 234,
+     "delayFrames": 0,
+     "correctWithin2Frames": true,
+     "maxOctaveRunInNewSegment": 0,
+     "runsInNewSegment": []
+    }
+   ],
+   "semitoneSteps": [
+    {
+     "f0Hz": 220.0,
+     "n": 19,
+     "paired": 19,
+     "medianAbsCents": 0.0165,
+     "maxAbsCents": 0.0166,
+     "octaveLikeCount": 0
+    },
+    {
+     "f0Hz": 233.08,
+     "n": 19,
+     "paired": 19,
+     "medianAbsCents": 0.0205,
+     "maxAbsCents": 0.0226,
+     "octaveLikeCount": 0
+    },
+    {
+     "f0Hz": 246.94,
+     "n": 19,
+     "paired": 19,
+     "medianAbsCents": 0.0135,
+     "maxAbsCents": 0.0152,
+     "octaveLikeCount": 0
+    },
+    {
+     "f0Hz": 220.0,
+     "n": 19,
+     "paired": 19,
+     "medianAbsCents": 0.0165,
+     "maxAbsCents": 0.0166,
+     "octaveLikeCount": 0
+    }
+   ]
+  }
+ }
+}

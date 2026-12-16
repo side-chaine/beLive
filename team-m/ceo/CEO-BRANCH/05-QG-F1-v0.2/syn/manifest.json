@@ -1,0 +1,533 @@
+{
+ "probe": "SYN-GENERATOR",
+ "author": "006",
+ "date": "2026-12-16",
+ "spec": "702_1-QG-F1-SYN-GENERATOR-SPEC-2026-12-16 sha256 4dd367a9e89d97bc2d462c3509b55135db8112d22fd6e0a464dd504fd498c5c2e",
+ "generator": "gen_syn.py",
+ "generatorSha256": "3257fab4214ea3503e2c5d16ace972ca94fc6e4f221328877b500983a9206954",
+ "seedBase": 20261216,
+ "sr": 48000,
+ "hop": 1024,
+ "frameSize": 2048,
+ "cases": [
+  {
+   "id": "SYN-01",
+   "caseIndex": 1,
+   "seed": 20261217,
+   "file": "SYN-01.wav",
+   "samples": 1512000,
+   "durationSec": 31.5,
+   "frames": 1475,
+   "segments": 14,
+   "format": "wav-float32-48k-mono (format tag 3)",
+   "peakFloat32": 0.25,
+   "gainApplied": 0.25,
+   "wavSha256": "7f5c48b918556e4ebc8a7b6dd7af07a870f50518dadf322e3f0a71a36c20203e",
+   "truthFile": "truth/SYN-01.truth.json",
+   "truthSha256": "991711b5aeadfe1ccbd6c9580d0481e17ad6b0318be6c77288f31fc321510f6c",
+   "expectation": "|e|<=10 c on all tones; 0 octave frames; voiced>=95% of interior (edges 50 ms excluded)",
+   "formula": {
+    "kind": "pure_tones",
+    "tonesHz": [
+     58,
+     65.4,
+     82.4,
+     110,
+     146.8,
+     196,
+     261.6,
+     329.6,
+     440,
+     523.25,
+     659.3,
+     880,
+     1046.5,
+     1080
+    ],
+    "harmonics": 1,
+    "toneSec": 2.0,
+    "gapSec": 0.25,
+    "attackMs": 20,
+    "decayMs": 20,
+    "phase": "0 at each segment start (sin(2*pi*f*n/sr))"
+   }
+  },
+  {
+   "id": "SYN-02",
+   "caseIndex": 2,
+   "seed": 20261218,
+   "file": "SYN-02.wav",
+   "samples": 624000,
+   "durationSec": 13.0,
+   "frames": 608,
+   "segments": 4,
+   "format": "wav-float32-48k-mono (format tag 3)",
+   "peakFloat32": 0.25,
+   "gainApplied": 0.25000000000765077,
+   "wavSha256": "53454471567d91ab9b062061fcc82d00b7ab0fe70c72b9362f496cd75366842e",
+   "truthFile": "truth/SYN-02.truth.json",
+   "truthSha256": "dbbfd45fe49bc695f1717d1404005f31ae06d4c1e352b4b5411ef6571f6cdcfc",
+   "expectation": "p95 |e|<=35 c over interior (edges 100 ms excluded); truth = instantaneous f0",
+   "formula": {
+    "kind": "vibrato",
+    "f0Hz": [
+     220,
+     440
+    ],
+    "depthCents": [
+     25,
+     50
+    ],
+    "rateHz": 5.5,
+    "centsFormula": "cents(t_local)=A*sin(2*pi*5.5*t_local); f(t)=f0*2^(cents/1200)",
+    "variants": [
+     {
+      "f0Hz": 220,
+      "depthCents": 25
+     },
+     {
+      "f0Hz": 220,
+      "depthCents": 50
+     },
+     {
+      "f0Hz": 440,
+      "depthCents": 25
+     },
+     {
+      "f0Hz": 440,
+      "depthCents": 50
+     }
+    ],
+    "toneSec": 3.0,
+    "gapSec": 0.25,
+    "attackMs": 20,
+    "decayMs": 20
+   }
+  },
+  {
+   "id": "SYN-03",
+   "caseIndex": 3,
+   "seed": 20261219,
+   "file": "SYN-03.wav",
+   "samples": 120000,
+   "durationSec": 2.5,
+   "frames": 116,
+   "segments": 2,
+   "format": "wav-float32-48k-mono (format tag 3)",
+   "peakFloat32": 0.25,
+   "gainApplied": 0.25000000006205375,
+   "wavSha256": "1583ae9b382d898f63ec73c4736c6083396341c6815681113a0e2809d147a7a2",
+   "truthFile": "truth/SYN-03.truth.json",
+   "truthSha256": "f7d4843e1bcc09368d6e82cf964acba36cab41a9171b808bde46874aa066d53e",
+   "expectation": "gross non-octave 2<|e|<9.5 st <=5% frames; 0 sustained octave events (n>=3)",
+   "formula": {
+    "kind": "glissando_exponential_pitch",
+    "1harmonic": true,
+    "segments": [
+     {
+      "f0StartHz": 200.0,
+      "f0EndHz": 400.0
+     },
+     {
+      "f0StartHz": 400.0,
+      "f0EndHz": 200.0
+     }
+    ],
+    "f0(t_local)": "f0Start*(f0End/f0Start)^(t_local/T)",
+    "T": 1.0,
+    "gapSec": 0.25,
+    "attackMs": 20,
+    "decayMs": 20
+   }
+  },
+  {
+   "id": "SYN-04",
+   "caseIndex": 4,
+   "seed": 20261220,
+   "file": "SYN-04.wav",
+   "samples": 216000,
+   "durationSec": 4.5,
+   "frames": 209,
+   "segments": 2,
+   "format": "wav-float32-48k-mono (format tag 3)",
+   "peakFloat32": 0.25,
+   "gainApplied": 0.04254730965588732,
+   "wavSha256": "8d9ecd3f9441c4b1d46f5b223308ebecfde97131604e6b7744792e5f0888a369",
+   "truthFile": "truth/SYN-04.truth.json",
+   "truthSha256": "0ad4845a18608175e94303ae66d2f8f8c45353ec2e22e60b6c8905683cd0ff8c",
+   "expectation": "0 sustained octave-up (n>=3); short n=1 allowed",
+   "formula": {
+    "kind": "missing_fundamental",
+    "f0Hz": [
+     110,
+     220
+    ],
+    "harmonics": "k=2..8 equal amplitude (H1=0)",
+    "phases": "0",
+    "toneSec": 2.0,
+    "gapSec": 0.25,
+    "attackMs": 20,
+    "decayMs": 20
+   }
+  },
+  {
+   "id": "SYN-05",
+   "caseIndex": 5,
+   "seed": 20261221,
+   "file": "SYN-05.wav",
+   "samples": 432000,
+   "durationSec": 9.0,
+   "frames": 420,
+   "segments": 4,
+   "format": "wav-float32-48k-mono (format tag 3)",
+   "peakFloat32": 0.25,
+   "gainApplied": 0.07636252239282794,
+   "wavSha256": "e87c170203101d4a52ee8acd0be4c9abee083ca4150198f99afe3b13e539f1fa",
+   "truthFile": "truth/SYN-05.truth.json",
+   "truthSha256": "26dc9aefd571bffaa2b3e2c93c853f4f772f268e818fc379299836229a3f83ef",
+   "expectation": "0 sustained octave-up (class 230.3)",
+   "formula": {
+    "kind": "weak_fundamental",
+    "f0Hz": [
+     110,
+     220
+    ],
+    "h1DB": [
+     -12,
+     -20
+    ],
+    "h2DB": 0,
+    "h3to8DB": -6,
+    "variants": [
+     {
+      "f0Hz": 110,
+      "h1DB": -12
+     },
+     {
+      "f0Hz": 110,
+      "h1DB": -20
+     },
+     {
+      "f0Hz": 220,
+      "h1DB": -12
+     },
+     {
+      "f0Hz": 220,
+      "h1DB": -20
+     }
+    ],
+    "toneSec": 2.0,
+    "gapSec": 0.25,
+    "attackMs": 20,
+    "decayMs": 20
+   }
+  },
+  {
+   "id": "SYN-06",
+   "caseIndex": 6,
+   "seed": 20261222,
+   "file": "SYN-06.wav",
+   "samples": 432000,
+   "durationSec": 9.0,
+   "frames": 420,
+   "segments": 4,
+   "format": "wav-float32-48k-mono (format tag 3)",
+   "peakFloat32": 0.25,
+   "gainApplied": 0.04761703252163524,
+   "wavSha256": "e43140cbeb5d75a4a9c9ebbdae4061609786cb92c35a8cfcac183bcb8604afa9",
+   "truthFile": "truth/SYN-06.truth.json",
+   "truthSha256": "a131f5f2108e1cf0442cb8c736b019e56199950848ae780784eb7fc919ccb863",
+   "expectation": "0 sustained octave-up",
+   "formula": {
+    "kind": "strong_second_harmonic",
+    "f0Hz": [
+     110,
+     220
+    ],
+    "h2DB": [
+     6,
+     12
+    ],
+    "h1DB": 0,
+    "h3to8DB": -6,
+    "variants": [
+     {
+      "f0Hz": 110,
+      "h2DB": 6
+     },
+     {
+      "f0Hz": 110,
+      "h2DB": 12
+     },
+     {
+      "f0Hz": 220,
+      "h2DB": 6
+     },
+     {
+      "f0Hz": 220,
+      "h2DB": 12
+     }
+    ],
+    "toneSec": 2.0,
+    "gapSec": 0.25,
+    "attackMs": 20,
+    "decayMs": 20
+   }
+  },
+  {
+   "id": "SYN-07",
+   "caseIndex": 7,
+   "seed": 20261223,
+   "file": "SYN-07.wav",
+   "samples": 432000,
+   "durationSec": 9.0,
+   "frames": 420,
+   "segments": 4,
+   "format": "wav-float32-48k-mono (format tag 3)",
+   "peakFloat32": 0.25,
+   "gainApplied": 0.09536004721664541,
+   "wavSha256": "9882160669ac77862c357f443758ed295050f6e0c479039515154c30303a6b08",
+   "truthFile": "truth/SYN-07.truth.json",
+   "truthSha256": "c6f34b9b9a4b6322ec32c77a4de2f26ed162108a391b4fd1db7ff42bf9d4051b",
+   "expectation": "0 sustained octave-down (class 212.2/223.66); |e|<=25 c on stable part (interior, 50 ms edges excluded)",
+   "formula": {
+    "kind": "subharmonic",
+    "f0Hz": [
+     220,
+     311
+    ],
+    "subDB": [
+     -6,
+     -12
+    ],
+    "h1DB": 0,
+    "h2to6DB": -6,
+    "variants": [
+     {
+      "f0Hz": 220,
+      "subDB": -6
+     },
+     {
+      "f0Hz": 220,
+      "subDB": -12
+     },
+     {
+      "f0Hz": 311,
+      "subDB": -6
+     },
+     {
+      "f0Hz": 311,
+      "subDB": -12
+     }
+    ],
+    "toneSec": 2.0,
+    "gapSec": 0.25,
+    "attackMs": 20,
+    "decayMs": 20
+   }
+  },
+  {
+   "id": "SYN-08",
+   "caseIndex": 8,
+   "seed": 20261224,
+   "file": "SYN-08.wav",
+   "samples": 360000,
+   "durationSec": 7.5,
+   "frames": 350,
+   "segments": 5,
+   "format": "wav-float32-48k-mono (format tag 3)",
+   "peakFloat32": 0.25,
+   "gainApplied": 0.25,
+   "wavSha256": "08644ca17849bdff5aed5bfe2cea66377dfa80205093dd5ae959d4277a67729a",
+   "truthFile": "truth/SYN-08.truth.json",
+   "truthSha256": "73f33bfffc9454f60543a00ab73373698607f22b3fa1a05ebc782eb882a3e180",
+   "expectation": "after silence first voiced frame |e|<=25 c; 0 frames inherited from previous phrase (first 2 frames after silence)",
+   "formula": {
+    "kind": "silence_to_attack",
+    "f0Hz": 220.0,
+    "repeats": 5,
+    "silenceSec": 0.5,
+    "toneSec": 1.0,
+    "attackMsCycle": [
+     30,
+     80,
+     150,
+     30,
+     80
+    ],
+    "decayMs": 30
+   }
+  },
+  {
+   "id": "SYN-09",
+   "caseIndex": 9,
+   "seed": 20261225,
+   "file": "SYN-09.wav",
+   "samples": 648000,
+   "durationSec": 13.5,
+   "frames": 631,
+   "segments": 6,
+   "format": "wav-float32-48k-mono (format tag 3)",
+   "peakFloat32": 0.25,
+   "gainApplied": 0.06459017103691347,
+   "wavSha256": "d5efd37376f1cbb279b38ba78b19d6c8beb6c0695c739b52129c69ccedf32735",
+   "truthFile": "truth/SYN-09.truth.json",
+   "truthSha256": "3ba25ba1f8c43b8061722ed1dea88540bb2224381adcf785755ea16c5c2c248f",
+   "expectation": "SNR20: p95 |e|<=50 c; SNR10: p95 |e|<=100 c; SNR0: INCONCLUSIVE (report-only)",
+   "formula": {
+    "kind": "tone_plus_noise",
+    "f0Hz": 220.0,
+    "harmonics": 1,
+    "noise": {
+     "prng": "xorshift32",
+     "seed": 20261225,
+     "white": "uniform->Box-Muller gaussian",
+     "pink": "Paul Kellet (b0=.99765;b1=.96300;b2=.57000;+.1848w)"
+    },
+    "snrDefinition": "RMS(tone over the 2.0 s segment incl. ramps) / RMS(noise vector); noise only inside segment",
+    "variants": [
+     {
+      "noiseType": "white",
+      "snrDB": 20
+     },
+     {
+      "noiseType": "white",
+      "snrDB": 10
+     },
+     {
+      "noiseType": "white",
+      "snrDB": 0
+     },
+     {
+      "noiseType": "pink",
+      "snrDB": 20
+     },
+     {
+      "noiseType": "pink",
+      "snrDB": 10
+     },
+     {
+      "noiseType": "pink",
+      "snrDB": 0
+     }
+    ],
+    "toneSec": 2.0,
+    "gapSec": 0.25,
+    "attackMs": 20,
+    "decayMs": 20,
+    "rmsToneInSegment": 0.702372
+   }
+  },
+  {
+   "id": "SYN-10",
+   "caseIndex": 10,
+   "seed": 20261226,
+   "file": "SYN-10.wav",
+   "samples": 96000,
+   "durationSec": 2.0,
+   "frames": 92,
+   "segments": 0,
+   "format": "wav-float32-48k-mono (format tag 3)",
+   "peakFloat32": 0.0,
+   "gainApplied": 1.0,
+   "wavSha256": "0a60250df6a37e8b74cc9ddee11c2d19c438aa7a221a602d301d1ea0d2abc63f",
+   "truthFile": "truth/SYN-10.truth.json",
+   "truthSha256": "1a48b725f43e2badcc126def1c59ba26cba6fae677a25980ad05c87b83c3935f",
+   "expectation": "false voiced <=1% frames (truth all unvoiced)",
+   "formula": {
+    "kind": "silence",
+    "durationSec": 2.0,
+    "exactZeros": true
+   }
+  },
+  {
+   "id": "SYN-11",
+   "caseIndex": 11,
+   "seed": 20261227,
+   "file": "SYN-11.wav",
+   "samples": 297600,
+   "durationSec": 6.2,
+   "frames": 289,
+   "segments": 40,
+   "format": "wav-float32-48k-mono (format tag 3)",
+   "peakFloat32": 0.25,
+   "gainApplied": 0.25,
+   "wavSha256": "88d58b8e1820573de4be07931d904564adb1439ed7f1c769a556f3abf762e462",
+   "truthFile": "truth/SYN-11.truth.json",
+   "truthSha256": "a28ef662ef1d7abee2062f2ee1a08862dbe44243fd7b86b05dad7c688861a5c5",
+   "expectation": "notes >=80 ms: detected >=90%; 40 ms: INCONCLUSIVE; 60 ms: report-only (no gate)",
+   "formula": {
+    "kind": "short_notes",
+    "f0Hz": 220.0,
+    "durationsMs": [
+     40,
+     60,
+     80,
+     120
+    ],
+    "repeatsPerDuration": 10,
+    "pauseMs": 80,
+    "attackDecayMs": "min(5 ms, 10% dur)",
+    "perDuration": {
+     "40": {
+      "notes": 10,
+      "noteLenSamples": 1920,
+      "attackMs": 4.0
+     },
+     "60": {
+      "notes": 10,
+      "noteLenSamples": 2880,
+      "attackMs": 5.0
+     },
+     "80": {
+      "notes": 10,
+      "noteLenSamples": 3840,
+      "attackMs": 5.0
+     },
+     "120": {
+      "notes": 10,
+      "noteLenSamples": 5760,
+      "attackMs": 5.0
+     }
+    }
+   }
+  },
+  {
+   "id": "SYN-12",
+   "caseIndex": 12,
+   "seed": 20261228,
+   "file": "SYN-12.wav",
+   "samples": 288000,
+   "durationSec": 6.0,
+   "frames": 280,
+   "segments": 7,
+   "format": "wav-float32-48k-mono (format tag 3)",
+   "peakFloat32": 0.25,
+   "gainApplied": 0.25,
+   "wavSha256": "06892857e01db468138dd6ba801dcfba27911b7fbeed88580656e38cf3a5e13e",
+   "truthFile": "truth/SYN-12.truth.json",
+   "truthSha256": "21f891099081b1039a818d9d8ef03dc8d2b8bd3e80fdda2a718c51c9cba526f9",
+   "expectation": "real octave jump recognised within 2 steps (<=42.67 ms): first frame of new octave not later than 2 frames after the step; no sustained error >2 frames",
+   "formula": {
+    "kind": "steps_and_octave_jumps",
+    "semitoneStepsHz": [
+     220.0,
+     233.08,
+     246.94,
+     220.0
+    ],
+    "semitoneStepSec": 0.5,
+    "octaveJumpsHz": [
+     220.0,
+     110.0,
+     220.0
+    ],
+    "octaveJumpSec": 0.75,
+    "gapSec": 0.25,
+    "attackMs": 20,
+    "decayMs": 20,
+    "note": "each step is its own segment (0.25 s silence after it), single harmonic"
+   }
+  }
+ ]
+}

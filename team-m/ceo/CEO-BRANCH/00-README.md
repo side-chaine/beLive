@@ -4,9 +4,9 @@
 **Правило канала (OWNER 16.12):** чат/сообщения — только **пинги**; актуальный код и документы — **здесь**; zip-пакет — фолбэк (`10-README-LEGACY.md`).
 
 ```text
-stateSha: e3aa305ce8e2c73d4157deab476a7cebc43af5467950315583fb01747106f693
-as_of:    2026-12-16T18:05+03:00
-commit:   ceo-view e6ac5919 (17:45 — STAB-01 CONFIRMED/SYN GO; CEO принял snapshot в REPLY 05); новый commit — после пуша 007Git
+stateSha: 7a8d7babbeeafa3d6919fa446c65b25c33e18370c09da1ab2cbaeda68f1f9f0f
+as_of:    2026-12-16T18:45+03:00
+commit:   ceo-view 6286846 (17:59 — REPLY-05 registered/HEAD sync); новый commit — после пуша 007Git
 дата:     2026-12-16
 автор:    CEO-MIRROR (контекст-зеркало; единственный сборщик материалов для CEO)
 ```
@@ -16,7 +16,7 @@ commit:   ceo-view e6ac5919 (17:45 — STAB-01 CONFIRMED/SYN GO; CEO приня�
 ## Как читать (порядок)
 1. `00-_ceo.md` — первое сообщение при канале (цикл, что в ветке, что ждём).
 2. `01-STATE.md` — **канон текущего статуса** (история — `01-STATE-HISTORY.md`, не актуально).
-3. `04-PENDING-APPROVAL.md` — **все 4 CLOSED (приняты CEO REPLY 04), новых пунктов на CEO нет** + «QG validation»: **STAB-01 DONE + ACCEPT CEO REPLY 05 (в пределах scope; offline≠F1 runtime)**; SYN in progress (offline-путь); A — OWNER; held-out позже; F1 runtime validation — отдельный контур.
+3. `04-PENDING-APPROVAL.md` — **все 4 CLOSED (приняты CEO REPLY 04), новых пунктов на CEO нет** + «QG validation»: STAB-01 DONE + ACCEPT CEO; **SYN DONE CONFIRMED (PASS9/FAIL3/INC0)**; QG v0.2.3 draft in progress; A — OWNER окна; held-out позже; F1 runtime validation — design only.
 4. `02-DECISIONS.md` — журнал решений OWNER/CEO; `03-OPEN-QUESTIONS.md` — вопросы (Q1…Q18; Q18 — QG validation).
 5. `05-QG-F1-v0.2/` — **v0.2.2 (`6289c591…`, 344 стр.)**, OWNER-ANSWERS (`8e687be6…`), v0.2.1 (`ff73198b…`), v0.2 (`55c816a8…`), Q/V лист (`52f55054…`); **STAB-01**: протокол (`c5564228…`), 006 report (`34803895…`)/`.json` (`691bbe5d…`), verify (`23ed4ded…`, CONFIRMED), артефакты `stab01/`; **SYN spec (`4dd367a9…`)** — принята OWNER, GO на код/запуск.
 6. `06-VOICE-FIX/` — contract v2 (`19c6e102…`), v3-ERRATA (`131e9cd4…`), STAGE4-009 review (`89a46423…`); **runtime: verify-Z5 `702_1-PROBE-006-POSTFIX-VERIFY-Z5-2026-12-16.md` (`002c9f5a…`, CONFIRMED)**, 006 Z5 `PROBE-006-POSTFIX-Z5-2026-12-16.md`/`.json` (`83aef027…`/`fe0b0419…`), postfix `PROBE-006-POSTFIX-2026-12-16.md`/`.json` (`84db2093…`/`94e30d8a…`), PRE-Z5 verify `702_1-PROBE-006-POSTFIX-VERIFY-2026-12-16.md` (`6596a9f8…`, PARTIAL — история).
@@ -25,7 +25,10 @@ commit:   ceo-view e6ac5919 (17:45 — STAB-01 CONFIRMED/SYN GO; CEO приня�
 8. `08-CHANGES.md` — журнал обновлений (дата/время, stateSha, commit); `09-OWNER-DECISIONS.md` (`1892d446…`, §1–20; §15 errata+GO runtime; §16 Q1–Q6=A; §17 GO Z5; §18 эталон вида Voice-линии; §19 GO пуш/STAB-01/SYN spec; §20 SYN GO + метки + видео); `10-README-LEGACY.md` — фолбэк.
 9. `SHA256SUMS.txt` — SHA-256 всех файлов каталога. Код/исходники — сама ветка `ceo-view` (snapshot; HEAD `37f3240`, DIRTY 465 / `src/` 82 на 17:38).
 
-## Что сейчас важно (16.12 18:05)
+## Что сейчас важно (16.12 18:45)
+- **SYN (S-source, offline-путь) — DONE, CONFIRMED 702_1 18:28:** verify `5f88e44a…` (95 стр.), 006 report `6ba3387f…`/`14fdb240…`; **PASS 9 / FAIL 3 / INC 0**; независимый пересчёт совпал; **FAIL-ы валидны, S-findings о детекторе:** SYN-01 (58 Гц 0 % voiced; 1080 Гц −1199.9 ¢ — вне диапазона [65.04, 1066.67] Гц, `upcoming-notes.ts:220-223`; 12 тонов ≤0.382 ¢), SYN-07 (субгармоника −6 дБ → октава вниз, 220/311 Гц; −12 дБ точно), SYN-08 (first voiced 26.261 ¢ > 25 на 5-м повторе + 2 inherited; хвост 2048; L 0.0); SYN-06 2×n=1; пороги Q2-A не меняем; errata: `out/capture-run.json` факт `815a401a…` (в MD 007 — опечатка `54c2a6ee…`); **SYN PASS ≠ QG PASS; не F1 runtime.**
+- **«Контуры» addendum `5e73301c…` (50 стр.)** → QG v0.2.3 (v0.2.2 не переписывается); **F1 runtime known-truth validation — DESIGN ONLY** `c7ed3074…` (88 стр., 8 открытых вопросов §7, не запуск).
+- **OWNER §21 (~18:45, `3b2cb587…`) «ок, фиксируй и Go дальше»:** SYN verify принят; **GO QG v0.2.3 draft (702_1)**; приоритет: **A-корпус (окна OWNER) → held-out → QG validation**; SYN-находки — отдельными GO; Optimus — видео OWNER.
 - **Phase 3a P0–P3 — ФИНАЛЬНЫЙ ACCEPT (CEO REPLY 03, ~13:56); P0 CLOSED** (golden #1 + D1-capture `g-d1-20261216-006`);
   прежний ACCEPT 00:30 подтверждён; P0-BLOCKED снят. Границы: не F0 accuracy, не Phase 3b; P4 OPEN; reactCommit/displayDelivery NOT-VERIFIED;
   stats.det без нового статуса; M4 не запускался; 2/11 post-3a drift — отдельно OWNER-confirmed без ретро-сертификата.

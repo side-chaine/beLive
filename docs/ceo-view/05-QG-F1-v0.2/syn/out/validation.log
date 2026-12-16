@@ -1,0 +1,24 @@
+SYN-01  FAIL        frames=1475  all_tones_max_abs_e_le_10c=1199.9001; octave_frames_eq_0=93; voiced_recall_interior_ge_95pct=0.0
+SYN-02  PASS        frames= 608  p95_abs_e_interior_le_35c=10.5834
+SYN-03  PASS        frames= 116  gross_non_octave_le_5pct=0.0; sustained_octave_events_eq_0=0
+SYN-04  PASS        frames= 209  sustained_octave_up_events_eq_0=0
+SYN-05  PASS        frames= 420  sustained_octave_up_events_eq_0=0
+SYN-06  PASS        frames= 420  sustained_octave_up_events_eq_0=0
+SYN-07  FAIL        frames= 420  sustained_octave_down_events_eq_0=2; interior_max_abs_e_le_25c=1200.0047
+SYN-08  FAIL        frames= 350  first_voiced_after_silence_abs_e_le_25c_all_repeats=[7.356, 13.741, 6.261, 11.906, 26.261]; inherited_frames_eq_0=2
+SYN-09  PASS        frames= 631  snr20_white_p95_le_50c=5.9738; snr10_white_p95_le_100c=87.2337; snr20_pink_p95_le_50c=3.12; snr10_pink_p95_le_100c=15.1255
+SYN-10  PASS        frames=  92  false_voiced_le_1pct=0.0
+SYN-11  PASS        frames= 289  dur80ms_detected_ge_90pct=100.0; dur120ms_detected_ge_90pct=100.0
+SYN-12  PASS        frames= 280  octave_jump_first_correct_frame_le_2_frames_after_step=[0, 0]; no_sustained_octave_error_gt_2_frames=[0, 0]
+lagdiag off=-5 frames: MAE=100.06 c n=4024
+lagdiag off=-4 frames: MAE=99.80 c n=4051
+lagdiag off=-3 frames: MAE=97.98 c n=4115
+lagdiag off=-2 frames: MAE=95.00 c n=4203
+lagdiag off=-1 frames: MAE=91.47 c n=4294
+lagdiag off=+0 frames: MAE=89.48 c n=4317
+lagdiag off=+1 frames: MAE=92.63 c n=4229
+lagdiag off=+2 frames: MAE=95.91 c n=4140
+lagdiag off=+3 frames: MAE=98.73 c n=4063
+lagdiag off=+4 frames: MAE=99.67 c n=4031
+lagdiag off=+5 frames: MAE=99.25 c n=4007
+summary {'FAIL': 3, 'PASS': 9}

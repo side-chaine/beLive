@@ -93,3 +93,6 @@ stateSha на момент сборки: `fbaf4c40b289923c1a643148bd67bdca28b8e8
 
 ## 13. Обновление 16.12 18:05 (CEO REPLY 05 — STAB-01 ACCEPT; commit HEAD fix)
 - stateSha `e3aa305c…`; REPLY-05 `b372f05c…` (99 стр., 7 652 B); `04-PENDING` `b48771b7…` (STAB-01 ACCEPT + «Контуры»/SYN offline-путь); `08-CHANGES` `32d29070…` (строка 17:45 commit=`e6ac5919`, строка 18:05); `00-README` `d663c6c3…`; `_ceo.md` `49dc4e89…`; CEO-BRANCH 40 файлов, SHA256SUMS `0c427aa8…`; INDEX `eece9321…`.
+
+## 14. Обновление 16.12 18:45 (SYN verify CONFIRMED; «Контуры»; F1 runtime design; OWNER §21)
+- stateSha `7a8d7bab…`; SYN verify `5f88e44a…` (CONFIRMED, PASS 9/FAIL 3/INC 0, 95 стр.); 006 SYN report `6ba3387f…`/`14fdb240…`; addendum `5e73301c…`; F1 runtime design `c7ed3074…` (DESIGN ONLY); OWNER §21 `3b2cb587…` (§1–21 в 09-OWNER-DECISIONS); errata capture-run факт `815a401a…`; CEO-BRANCH 53 файла, SHA256SUMS (см. MANIFEST); `04-PENDING` `1495649a…`; `_ceo.md` `1f69b50f…`; `08-CHANGES` `639d8d26…` (+строка 18:45, строка 18:05 commit=`6286846`).

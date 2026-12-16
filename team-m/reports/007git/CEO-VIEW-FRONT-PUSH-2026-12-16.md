@@ -145,3 +145,20 @@
 - **src/:** без изменений (`git diff ceo-view~1 ceo-view -- src` = 0 файлов).
 - **Pregate:** `tsc --noEmit` 0 ошибок ✓; `vite build` ✓. Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316) — тот же baseline (`notify-bridge`, `pitch-theta6-sweep`, `upcoming-notes`, `lrc-version-consensus`); stab01 в `team-m/` не подхватывается основным vitest-прогоном (свой конфиг); push не блокируют.
 - **Remote:** `ceo-view` = `e6ac591`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).
+
+---
+
+# Update 8 · 2026-12-16 17:59 MSK — REPLY-05 registered (STAB-01 ACCEPT, contours/SYN), commit HEAD sync
+
+- **GO:** OWNER OK через 007 ~18:10 (REPLY-05, state обновлён; push только `ceo-view`).
+- **Коммит:** `62868468b42643ae760063982999f3a605eb7122` (parent `e6ac591`), message `ceo-view snapshot 2026-12-16 17:59 MSK — REPLY-05 registered (STAB-01 ACCEPT, contours/SYN), commit HEAD sync`, tree `def1333ff9285aea76d73efbead6807e7bc12fa1`, 6 218 файлов / 109 124 721 B.
+- **Push:** OK `e6ac591..6286846 ceo-view -> ceo-view` (marker `task=ceo-view-front-2026-12-16-h`); журнал `PUSH ALLOW … sha=6286846…`.
+- **CEO-фронт:** CEO-BRANCH = 40 файлов; `SHA256SUMS.txt` = `0c427aa80d7ad41822bcf8c01634946eeec820a1c729b6da82037030ab532861` (38 записей); docs/ceo-view = 45 записей (40 фронт + 5 архив).
+- **Проверка blob'ов (все через SHA256SUMS, `hash-object --no-filters`):** 38/38 совпали, 0 mismatches. Точечно: `01-STATE.md` = `e3aa305c…6f693` ✓, `00-_ceo.md` = `49dc4e89…f1f35` ✓, `04-PENDING-APPROVAL.md` = `b48771b7…3ee50` ✓, `00-README.md` = `d663c6c3…fe2f3` ✓, `08-CHANGES.md` = `32d29070…a17e3` ✓, `09-OWNER-DECISIONS.md` = `1892d446…c84a9` (без изменений, §1–20).
+- **stateSha:** живой `team-m/ceo/CEO-VIEW.md` = `e3aa305ce8e2c73d4157deab476a7cebc43af5467950315583fb01747106f693` = `01-STATE.md`.
+- **commit HEAD sync:** в `00-README/00-_ceo/01-STATE/04-PENDING` HEAD = `e6ac5919` (17:45); упоминания `af9572a` остались только как историческая пометка об исправлении (в `00-_ceo.md:21`, `01-STATE.md:20,44`); старого «новый commit после пуша» как единственного HEAD нет.
+- **REPLY-05:** `team-m/ceo/CEO-OUTPUTS/2026-12-16_CEO-REPLY-05.md` = `b372f05c…f70e`; зеркало в `team-m/reports/ceo-outputs/`.
+- **Новое в снапшоте (не запрошено явно, попало как текущее `team-m/**`):** 43 файла SYN-генератора в `team-m/reports/quality-gate/syn/` (`gen_syn.py`, `capture_syn.mjs`, `manifest.json`, `out/SYN-*/*.json`, `SHA256SUMS.txt`) — md/json/скрипты <2 МБ, медиа нет.
+- **src/:** без изменений (`git diff ceo-view~1 ceo-view -- src` = 0 файлов); png/media не добавлялись.
+- **Pregate:** `tsc --noEmit` 0 ошибок ✓; `vite build` ✓. Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316) — тот же baseline; push не блокируют.
+- **Remote:** `ceo-view` = `6286846`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).
