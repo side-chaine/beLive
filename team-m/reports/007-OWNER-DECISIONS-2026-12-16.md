@@ -52,3 +52,42 @@
 - OWNER: «007ГИТ тоже агент! это не субагент! он работает по 00 или по твоему диспатчу».
 - Правило 007: полноценные агенты (свои сессии, `opencode run --session <id> --agent <name>`): 007, 006, 007Git, CEO-MIRROR, Optimus (и др. постоянные); субагенты (tool `subagent`): только 001, 002, 005, 009, скауты (arch/sync/gateway/explore), operator.
 - Подтверждение: 007Git 16.12 01:03 и 01:15 вызван в СВОЕЙ сессии `ses_d8659534dffegA86i906gUzFRF` (007ГИТ), не через subagent.
+
+## 9. 006 (полноценный агент, 16.12 ~01:25) — замер Voice подтверждён; приоритеты фикса (без кода)
+- Отчёт: `team-m/reports/chain/2026-12-16/PROBE-006-VOICE-2026-12-16.md` (`1533e7ff…`) + `.json` (`9f4e03d9…`); мост `outbox/2026-12-16_0105__006__007__PROBE-VOICE-WHOLE-READY.md`; код/Git не тронуты (HEAD e0476d6, DIRTY 459).
+- Замер (реконструированный probe-буфер, не live-mic): compact@56.46 — 8 сегментов, 1424 orange px; whole@56.46 — 187 сегментов (56 len-1, 41 len-2 не рисуются), 130 lineRuns/69 single-style-runs, drawn 583/1313 (44.4%), 12 styleChanges (не главное), 98 нот + 23 точки (кирпичи), 15178 orange px по всей ширине; whole@0 — now=0.81=firstVoicedRef, fromNow отрезает 1301/1313 → 1 voiced → len-1 не рисуется → orangePx 0. selfTest 24/24 везде (фрагментацию не ловит).
+- **P0 фикса:** (1) `now`-fallback не по first ref (брать max(ref, voice, dur)); (2) `stepSec` = реальная медиана Δt (~43 мс) вместо 1 с (`hopSamples=1000/sr=1000`); (3) `tMax` whole = max(ref, voice, dur); (4) не терять len-1 / включать envelope при fpp>1.
+- **P1:** ноты Voice в whole не рисовать (или выровнять confFloor/alpha); проверка покрытия voice в whole в selfTest.
+- **Зона:** `components/pitchviz/*` (PitchCanvas/core/session-viewport/notes-render) — не golden; `PitchVizBridge`/`useLivePitchFeed` — golden/post-3a (только OWNER GO). Минимальный набор P0 реализуем в не-golden зоне (stepSec считать из Δt в PitchCanvas/core) — подтвердить в spec.
+- Решение 007: 007 отчёт проверил (файлы/SHA совпали); фикс-спека + MICRO-PACK — после единого CEO-вердикта по STAGE1–4 (пакет v3 `cff8a8db…` + дельта `5ab71343…` у OWNER).
+
+## 10. OWNER 16.12 ~11:35 — D1: выбран вариант A (новый producer capture с полным provenance); правило коммуникации
+- OWNER: «ну конечно A … меня технические тонкости не очень беспокоят … на будущее при формальной путанице ясно что CEO не даст Accept — но ты для меня простыми словами тут же поясни и спроси GO и я конечно дам GO! для меня важен результат! чем быстрее и самый качественный из возможных! поэтому тестируем! делаем всё чтобы проработать наш движок!»
+- **Решение OWNER: вариант A** — новый producer capture с полным D1 provenance (`hitId`, `breakpointId`, `callFrameId`, `cdpLog`, `shaC/shaL`); golden #1 и contract rev 3.4 не трогаем; новый артефакт = отдельный id (не ретро-замена).
+- **Правило 007:** при любой формальной блокировке (CEO не даёт ACCEPT из-за формальности) — 007 кратко объясняет простыми словами и сразу запрашивает GO у OWNER; не тормозить на объяснениях.
+- **Исполнитель:** 006 (полноценный агент, своя сессия `ses_d9689d1edffeLnpOipQwUK5PGF`) — новый capture + отчёт; 007 проверяет.
+
+## 11. OWNER 16.12 (~12:10) — эталонные треки + скриншоты октавных отклонений
+- OWNER: «у меня есть эталонные треки `C:\Users\nikit\Desktop\Референсы`; могу сделать скриншоты, где видно время октавных отклонений от общей кривой — имей в виду, уверен это нам поможет».
+- Запись: OWNER может предоставить **adjudicated real** (реальные записи с разметкой времени октавных отклонений) со скриншотами и тайм-кодами с эталонных треков. Использование по CEO: **regression controls / adjudicated real** (не обучающая цель, не подгонка thresholds); вход для QG F1 v0.2 (раздел adjudicated real) + проверка гипотез N-03/N-02/N-01; каждый кейс — с треком, временем, направлением (↑/↓), скриншотом.
+- Запросить у OWNER при старте QG F1 v0.2 (не сейчас, чтобы не отвлекать): список треков + скриншоты + тайм-коды; сохранить в `team-m/reports/quality-gate/` с SHA.
+
+## 12. OWNER 16.12 (~12:35) — **GO на Voice-патч** (P0+P1, не-golden зона)
+- OWNER: «ну GO конечно!» — GO на реализацию Voice fix contract v3 (`team-m/reports/voice-fix/VOICE-FIX-CONTRACT-v2-2026-12-16.md` + `...-v3-ERRATA-2026-12-16.md`, SHA `131e9cd4…`) через оператора.
+- Зона: только не-golden `src/components/pitchviz/*` (+ новый тест `__tests__/voice-render-contract.test.ts`). Golden-модули (`PitchVizBridge.tsx`, `useLivePitchFeed.ts`, `reference-line-feed.ts`, `config.ts`, `upcoming-notes.ts`, `reference-line.ts`, `pitch-engine.ts`, `yin-core.ts`, `createPitchEngine.ts`, `PitchEngineV2Adapter.ts`, `pitch-core-v2.ts`), golden #1, contract rev 3.4 — НЕ трогать. Без Git-операций.
+- Red-green: U1–U8 (см. контракт v3 §6–7), гейты: tsc --noEmit, vitest полный; счёт тестов не уменьшается; `accept11-axis-independence.test.ts` + `session-viewport.test.ts` зелёные.
+- Runtime-замер после патча (PROTOCOL PROBE-006) — отдельным GO (запросить у OWNER после применения).
+
+## 13. 007 verify D1-capture 006 (16.12 ~12:40) — D1 закрыт для нового артефакта; ждём решения OWNER/CEO
+- 006 выполнил новый producer capture (OWNER GO вариант A): `team-m/reports/phase3a-d1-capture-2026-12-16/`:
+  REPORT.md `575cd3f6bfe76a4feca31391ff1ad7b2c20ce680175e9a35aec6b2151428bea4`, cdpLog.json `4b3befb01a59b0d7364d30789d76e8761b94a6973dcff630295cf810b98b5b7a`,
+  capture-result.json `f24cab8ca44b903023d455c9a419b6aac1e837427e3270314eb3bea7f5c626bc`.
+- 007 verify (read-only): SHA совпали с докладом 006; `callFrameId` присутствует в cdpLog (5 вхождений; 4 хита B0–B3 с реальными callFrameId+breakpointId, breakpointIds 4 непустых); слои layer-R/C/L побайтно = golden #1 (`74dbf938…`, `7558eb6f…`, `dd5e37e9…`); `sha256sum -c SHA256SUMS.txt` OK; `git status --porcelain src/ | wc -l` = 76 (код не менялся); golden #1/rev 3.4 не тронуты.
+- Статус: D1 закрыт по букве §2.6 для НОВОГО capture (`g-d1-20261216-006`), отдельный артефакт, НЕ замена golden #1.
+- На решение OWNER/CEO: принять новый capture как основание для снятия P0-BLOCKED по golden #1 → финальный ACCEPT P0–P3; отправка CEO через CEO-MIRROR (пакет/дельта) — по GO OWNER.
+- 702_1 выводы: файлов в `team-m/reports/quality-gate/` и в мосту на 12:40 нет — запрошен текст/файл; координация направлений — после получения.
+
+## 14. OWNER 16.12 (~12:45) — GO: принять D1-capture `g-d1-20261216-006` как основание; CEO-MIRROR собирает дельту для CEO
+- OWNER: «даю GO на твои запросы!»
+- Решение OWNER: (1) новый D1-capture 006 (`team-m/reports/phase3a-d1-capture-2026-12-16/`, `g-d1-20261216-006`) принят OWNER как основание для снятия P0-BLOCKED по golden #1 (golden #1/rev 3.4 не меняются, capture — отдельный артефакт); (2) CEO-MIRROR собирает дельту/пакет для CEO с D1-capture + verify 007 + OWNER-решением; OWNER отдаёт CEO для финального ACCEPT P0–P3 (и errata rev3.4 по CEO).
+- 702_1 QG F1 v0.2: `team-m/reports/quality-gate/702_1-QUALITY-GATE-F1-v0.2-2026-12-16.md` (309 строк, SHA `55c816a8dc1114a13db18a29aad79022ce43b1dc09f0a60ce29d73bda9eace1e`) — M1–M10, CTRL-01..08/REG-01..06, margins, co-primary P1/P2 + block-bootstrap CI, Holm F1–F5, held-out floor, adjudicated real schema; вопросы §9 Q1–Q6 + V1–V5; провизионный baseline. Код/Git не тронуты.

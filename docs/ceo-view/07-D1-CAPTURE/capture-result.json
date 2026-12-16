@@ -1,0 +1,423 @@
+{
+ "schema": "beLive/phase3a-d1-capture/v1",
+ "captureId": "phase3a-d1-capture-2026-12-16",
+ "goldenId": "g-d1-20261216-006",
+ "role": "producer-capture-d1",
+ "isolatedFromGolden1": true,
+ "replacesGolden1": false,
+ "contract": {
+  "file": "PHASE-3A-CONTRACT-v2.md",
+  "rev": "3.4",
+  "sha256": "d48760827111a760dc6c111d46b4a11823a7662b10f22bd8f0b1f7f299363f09"
+ },
+ "capturedAt": {
+  "startedAt": "2026-12-16T09:33:28.101Z",
+  "endedAt": "2026-12-16T09:34:19.492Z"
+ },
+ "browser": {
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.0.0 Safari/537.36",
+  "url": "http://localhost:3000/beLive/?rehearseTrack=1797413239441",
+  "trackId": 1797413239441
+ },
+ "stem": {
+  "id": 1797413239441,
+  "title": "Metallica - The Unforgiven II",
+  "vocalsLen": 15861595,
+  "vocalsSha256": "875b92756902bdbc76cb2d977c153f643f2e2f7f581ee0be61d8cf784f6780a2"
+ },
+ "pcmInfo": {
+  "url": "blob:http://localhost:3000/060eb72c-4fb6-4846-8925-a6324a7b426d",
+  "sampleRate": 48000,
+  "pcmLen": 19030150,
+  "byteOffset": 0,
+  "byteLength": 76120600,
+  "pcmSha256": "b95a18c05d2e2d8e538c3407285be04e31d1892718b5e7c98e619496f2392d6c"
+ },
+ "pcm": {
+  "len": 19030150,
+  "sampleRate": 48000,
+  "sha256": "b95a18c05d2e2d8e538c3407285be04e31d1892718b5e7c98e619496f2392d6c",
+  "byteOffset": 0,
+  "byteLength": 76120600,
+  "url": "blob:http://localhost:3000/060eb72c-4fb6-4846-8925-a6324a7b426d"
+ },
+ "treeId": {
+  "head": "e0476d6bd2ea10a3fa47ed276543b593f01b807a",
+  "dirty": 459,
+  "srcPorcelain": 76,
+  "branch": "pitch-solutions-2026-12-10",
+  "modulesSource": {
+   "useLivePitchFeed.ts": "c8777aeccab6109b2152823c7c111be086d92c236085e4ee79823a067d638f14",
+   "upcoming-notes.ts": "ec4e4f900e7fbe27017e9396760c5ee1a1dd732a0d1b8e5c5e8c0f646045ccf4",
+   "yin-core.ts": "1382fa6427569402f9f1c45eef0d642896b822cf9c128459f28705b35c82c5fc",
+   "createPitchEngine.ts": "5942f0f2c838fb7bba1bc89cf004226d198d48ae911ee7f79fcafdc07e6679f7",
+   "PitchEngineV2Adapter.ts": "c997d79d03d229d3481bc80471a151ff0890493776f358088aa88018ac9023e7",
+   "pitch-core-v2.ts": "21dfd6602fabd4ab0fa7673155935bb6c91950d9f25dc65db532f5b011bc25eb",
+   "config.ts": "2723a912466d7cc65f49934eecb4ea3c026f7a1012387665e8662906535e4162",
+   "PitchVizBridge.tsx": "c892a372f1422430a6f16f2cec8a274c8e7918815585f857ef5fe8daf3e8d443",
+   "pitch-engine.ts": "758eb65357563e052acc71d658cfb9f04ae9124a4c3f68978ee1403afef33b67",
+   "reference-line-feed.ts": "28dfbf2cd95f1b679a24c3291ea30eb7900de8842eaf98e828064462063b2820",
+   "reference-line.ts": "55947703aa45c05b9d3a988c6e2adf7e37bf9dff4cbbe73e8d30ae54af8253f4"
+  },
+  "modulesServed": {
+   "useLivePitchFeed.ts": "b367e54f8da3c3bb7beecfe8e38bd5b502292237d55665dd66a5386965e126d5",
+   "upcoming-notes.ts": "be0da8aa771b95748e9c68b07986ab2e5fe0c889b8ec97dcbb2ea6d9f5ca1dd7",
+   "yin-core.ts": "df0625238d836c19712c210db12aeea18f2db146fe1fe1099259d2f163d5f4b9",
+   "createPitchEngine.ts": "a9ee57983a9de441e9ef3f4fab48f691ff8383346b261fd49c0f01cbe1cb6e16",
+   "PitchEngineV2Adapter.ts": "0c80be64ffbe64ec6034825c7f2f2813c53eaf85cd0e9089f7459f7a9294a56f",
+   "pitch-core-v2.ts": "18f193b7233e36428c652ab520f77d8f271fd7d85bee058a6799eed182b7209d",
+   "config.ts": "101c365419ac91555d867c42eebe8fe330997701ebe21d3b0d1a81cd4b8f6a67",
+   "PitchVizBridge.tsx": "5d2084a6922082334d50842430ace55a3e83c171238b3132e06d6462807d5c80",
+   "pitch-engine.ts": "c860c77b24608ed9fc5b4c54800451f94c01564e2a5e04a28c29e2f59fe620dd",
+   "reference-line-feed.ts": "5637a970b67d9547faf53143d6e30c36a8ca7f71769184159eaa26b9b6719c16",
+   "reference-line.ts": "c109d62f6114e9a9b5de6ca8a47169cd109baccd706739f672f169b28ec09797"
+  },
+  "goldenModulesDiff": [
+   "PitchEngineV2Adapter.ts",
+   "PitchVizBridge.tsx"
+  ]
+ },
+ "preflight": {
+  "F1": {
+   "status": "PASS",
+   "strictEq": true,
+   "decSampleRate": 48000,
+   "frameStreamSampleRate": 48000,
+   "equalSampleRates": true,
+   "pcmLength": 19030150,
+   "pcmSha256": "b95a18c05d2e2d8e538c3407285be04e31d1892718b5e7c98e619496f2392d6c",
+   "byteOffset": 0,
+   "byteLength": 76120600,
+   "endianness": "little",
+   "breakpointHitId": "B0",
+   "callFrameId": "-4299488440099380402.3.0",
+   "callerCallFrameId": "-4299488440099380402.3.1"
+  },
+  "F2": {
+   "status": "PASS",
+   "excerptMap": {
+    "S0": 10032128,
+    "S1": 11328512,
+    "i0": 9797,
+    "nLocal": 1265,
+    "Nfull": 19030150,
+    "nFull": 18583
+   },
+   "note": "full stem validators checked on R (rows.length/first/last/step); excerpt slice not re-dumped (same full PCM sha as golden; excerpt slice sha golden 65f4683c…)"
+  },
+  "F3": {
+   "status": "PASS",
+   "counts": {
+    "R": 18583,
+    "C": 18583,
+    "L": 18583
+   },
+   "d2FieldBad": 0,
+   "nC_nR": true,
+   "nL_nC": true
+  },
+  "M4": {
+   "preRegisteredExpected": "FAIL",
+   "result": null
+  }
+ },
+ "pcmProvenance": {
+  "breakpointHitId": "B0",
+  "strictEq": true,
+  "decSampleRate": 48000,
+  "frameStreamSampleRate": 48000,
+  "equalSampleRates": true,
+  "pcmLength": 19030150,
+  "pcmSha256": "b95a18c05d2e2d8e538c3407285be04e31d1892718b5e7c98e619496f2392d6c",
+  "byteOffset": 0,
+  "byteLength": 76120600,
+  "endianness": "little",
+  "callFrameId": "-4299488440099380402.3.0",
+  "callerFrameCallFrameId": "-4299488440099380402.3.1"
+ },
+ "rProvenance": {
+  "b1HitId": "B1",
+  "b1BreakpointId": "br:2:25:0:.*useLivePitchFeed\\.ts.*",
+  "b1CallFrameId": "-4299488440099380402.3.0",
+  "rowsSha256": "74dbf93827502f8be984d354e8ceada4d11f5cec111965c05e919455d647ace8",
+  "rowsLength": 18583,
+  "b3HitId": "B3",
+  "b3BreakpointId": "br:2:368:0:.*useLivePitchFeed\\.ts.*",
+  "b3CallFrameId": "-4299488440099380402.3.0",
+  "cSha256": "7558eb6fe188f421a010a1ec971b05639e6b6951e22a598c771b68057bec204a",
+  "order": "B1→B3 (one offline cycle)"
+ },
+ "lCapture": {
+  "method": "cdp-caller(B3-preCallSourceObserved)|cdp-return(B2)",
+  "status": "preCallSourceObserved",
+  "servedUrlByMethod": {
+   "B2": "http://localhost:3000/beLive/src/components/pitchviz/reference-line-feed.ts",
+   "B3": "http://localhost:3000/beLive/src/components/pitchviz/useLivePitchFeed.ts"
+  },
+  "servedLineCDPByMethod": {
+   "B2": 99,
+   "B3": [
+    368
+   ]
+  },
+  "L_actual_sha256": "dd5e37e933a38024ab0a4679238e2eed2ed54a4003a0aa7b2fa777f86cffc768",
+  "matchesRecomputedL": true,
+  "sameCallAsC": true,
+  "cdpHit": {
+   "hitId": "B3",
+   "bpId": "br:2:368:0:.*useLivePitchFeed\\.ts.*",
+   "callFrameId": "-4299488440099380402.3.0",
+   "url": "http://localhost:3000/beLive/src/components/pitchviz/useLivePitchFeed.ts",
+   "line": 369,
+   "baseSr": 1000,
+   "shaC": null,
+   "shaL": null,
+   "sameCall": true
+  },
+  "B2_out_sha256": "b6a71ed02e64b333143ffc852a53c336c36ca2c394e2a77a0c6d09b7fcde729e",
+  "B2_vs_B3_line_frames_sha_equal": true
+ },
+ "cdpLog": {
+  "captureId": "phase3a-d1-capture-2026-12-16",
+  "captureMethod": "cdp-breakpoint",
+  "diagnosticParam": "s702",
+  "hits": 4,
+  "hitLog": [
+   {
+    "hitId": "B0",
+    "hitNumber": 1,
+    "breakpointId": "br:2:396:0:.*upcoming-notes\\.ts.*",
+    "hitBreakpoints": [
+     "br:2:396:0:.*upcoming-notes\\.ts.*"
+    ],
+    "callFrameId": "-4299488440099380402.3.0",
+    "callerCallFrameId": "-4299488440099380402.3.1",
+    "url": "http://localhost:3000/beLive/src/sandbox702/upcoming-notes.ts",
+    "servedUrl": "http://localhost:3000/beLive/src/sandbox702/upcoming-notes.ts",
+    "line": 397,
+    "cdpPausedLineNumber": 397,
+    "pausedLineServed": 398,
+    "breakpointLineNumberCDP": 396,
+    "breakpointLineNumberServed": 397,
+    "columnNumber": 25,
+    "scriptId": "129",
+    "functionName": "frameStream",
+    "caller": "analyzeVocalsFrames",
+    "baseSr": null,
+    "shaC": null,
+    "shaL": null,
+    "sameCall": null,
+    "at": "2026-12-16T09:33:55.995Z",
+    "strictEq": true,
+    "pcmSha256": "b95a18c05d2e2d8e538c3407285be04e31d1892718b5e7c98e619496f2392d6c",
+    "frameStreamSampleRate": 48000,
+    "decSampleRate": 48000,
+    "sampleRate": 48000
+   },
+   {
+    "hitId": "B1",
+    "hitNumber": 1,
+    "breakpointId": "br:2:25:0:.*useLivePitchFeed\\.ts.*",
+    "hitBreakpoints": [
+     "br:2:25:0:.*useLivePitchFeed\\.ts.*"
+    ],
+    "callFrameId": "-4299488440099380402.3.0",
+    "callerCallFrameId": "-4299488440099380402.3.1",
+    "url": "http://localhost:3000/beLive/src/components/pitchviz/useLivePitchFeed.ts",
+    "servedUrl": "http://localhost:3000/beLive/src/components/pitchviz/useLivePitchFeed.ts",
+    "line": 26,
+    "cdpPausedLineNumber": 26,
+    "pausedLineServed": 27,
+    "breakpointLineNumberCDP": 25,
+    "breakpointLineNumberServed": 26,
+    "columnNumber": 14,
+    "scriptId": "391",
+    "functionName": "toOfflineFrames",
+    "caller": null,
+    "baseSr": null,
+    "shaC": null,
+    "shaL": null,
+    "sameCall": null,
+    "at": "2026-12-16T09:34:18.444Z",
+    "rowsSha256": "74dbf93827502f8be984d354e8ceada4d11f5cec111965c05e919455d647ace8",
+    "rowsLength": 18583
+   },
+   {
+    "hitId": "B2",
+    "hitNumber": 1,
+    "breakpointId": "br:2:99:0:.*reference-line-feed\\.ts.*",
+    "hitBreakpoints": [
+     "br:2:99:0:.*reference-line-feed\\.ts.*"
+    ],
+    "callFrameId": "-4299488440099380402.3.0",
+    "callerCallFrameId": "-4299488440099380402.3.1",
+    "url": "http://localhost:3000/beLive/src/components/pitchviz/reference-line-feed.ts",
+    "servedUrl": "http://localhost:3000/beLive/src/components/pitchviz/reference-line-feed.ts",
+    "line": 100,
+    "cdpPausedLineNumber": 99,
+    "pausedLineServed": 100,
+    "breakpointLineNumberCDP": 99,
+    "breakpointLineNumberServed": 100,
+    "columnNumber": 2,
+    "scriptId": "469",
+    "functionName": "applyReferenceLine",
+    "caller": "pull",
+    "baseSr": 1000,
+    "shaC": null,
+    "shaL": "dd5e37e933a38024ab0a4679238e2eed2ed54a4003a0aa7b2fa777f86cffc768",
+    "sameCall": null,
+    "at": "2026-12-16T09:34:18.600Z",
+    "framesLen": 18583,
+    "outLen": 18583
+   },
+   {
+    "hitId": "B3",
+    "hitNumber": 1,
+    "breakpointId": "br:2:368:0:.*useLivePitchFeed\\.ts.*",
+    "hitBreakpoints": [
+     "br:2:368:0:.*useLivePitchFeed\\.ts.*"
+    ],
+    "callFrameId": "-4299488440099380402.3.0",
+    "callerCallFrameId": "-4299488440099380402.3.1",
+    "url": "http://localhost:3000/beLive/src/components/pitchviz/useLivePitchFeed.ts",
+    "servedUrl": "http://localhost:3000/beLive/src/components/pitchviz/useLivePitchFeed.ts",
+    "line": 369,
+    "cdpPausedLineNumber": 368,
+    "pausedLineServed": 369,
+    "breakpointLineNumberCDP": 368,
+    "breakpointLineNumberServed": 369,
+    "columnNumber": 6,
+    "scriptId": "391",
+    "functionName": "pull",
+    "caller": null,
+    "baseSr": 1000,
+    "shaC": "7558eb6fe188f421a010a1ec971b05639e6b6951e22a598c771b68057bec204a",
+    "shaL": "dd5e37e933a38024ab0a4679238e2eed2ed54a4003a0aa7b2fa777f86cffc768",
+    "sameCall": true,
+    "at": "2026-12-16T09:34:18.750Z",
+    "baseLength": 18583,
+    "lineLength": 18583,
+    "isOffline": true
+   }
+  ],
+  "breakpointIds": [
+   "br:2:396:0:.*upcoming-notes\\.ts.*",
+   "br:2:25:0:.*useLivePitchFeed\\.ts.*",
+   "br:2:99:0:.*reference-line-feed\\.ts.*",
+   "br:2:368:0:.*useLivePitchFeed\\.ts.*"
+  ],
+  "breakpoints": [
+   {
+    "tag": "B0",
+    "breakpointId": "br:2:396:0:.*upcoming-notes\\.ts.*",
+    "urlRegex": ".*upcoming-notes\\.ts.*",
+    "lineNumber": 396,
+    "lineNumberServed": 397,
+    "condition": "opts && opts.chunkSec===0.25",
+    "locations": [],
+    "resolvedLocations": [
+     {
+      "scriptId": "129",
+      "lineNumber": 397,
+      "columnNumber": 25
+     }
+    ]
+   },
+   {
+    "tag": "B1",
+    "breakpointId": "br:2:25:0:.*useLivePitchFeed\\.ts.*",
+    "urlRegex": ".*useLivePitchFeed\\.ts.*",
+    "lineNumber": 25,
+    "lineNumberServed": 26,
+    "condition": "rows && rows.length>10000",
+    "locations": [],
+    "resolvedLocations": [
+     {
+      "scriptId": "391",
+      "lineNumber": 26,
+      "columnNumber": 14
+     }
+    ]
+   },
+   {
+    "tag": "B2",
+    "breakpointId": "br:2:99:0:.*reference-line-feed\\.ts.*",
+    "urlRegex": ".*reference-line-feed\\.ts.*",
+    "lineNumber": 99,
+    "lineNumberServed": 100,
+    "condition": "sr===1000 && frames.length>10000",
+    "locations": [],
+    "resolvedLocations": [
+     {
+      "scriptId": "469",
+      "lineNumber": 99,
+      "columnNumber": 2
+     }
+    ]
+   },
+   {
+    "tag": "B3",
+    "breakpointId": "br:2:368:0:.*useLivePitchFeed\\.ts.*",
+    "urlRegex": ".*useLivePitchFeed\\.ts.*",
+    "lineNumber": 368,
+    "lineNumberServed": 369,
+    "condition": "baseSr===1000 && base && base.length>10000",
+    "locations": [],
+    "resolvedLocations": [
+     {
+      "scriptId": "391",
+      "lineNumber": 368,
+      "columnNumber": 6
+     }
+    ]
+   }
+  ],
+  "servedModuleSha": {
+   "useLivePitchFeed.ts": "b367e54f8da3c3bb7beecfe8e38bd5b502292237d55665dd66a5386965e126d5",
+   "reference-line-feed.ts": "5637a970b67d9547faf53143d6e30c36a8ca7f71769184159eaa26b9b6719c16",
+   "upcoming-notes.ts": "be0da8aa771b95748e9c68b07986ab2e5fe0c889b8ec97dcbb2ea6d9f5ca1dd7"
+  },
+  "scriptUrls": {
+   "129": "http://localhost:3000/beLive/src/sandbox702/upcoming-notes.ts",
+   "391": "http://localhost:3000/beLive/src/components/pitchviz/useLivePitchFeed.ts",
+   "469": "http://localhost:3000/beLive/src/components/pitchviz/reference-line-feed.ts"
+  },
+  "notes": [
+   "callFrameId and breakpointId captured from real Debugger.paused events / Debugger.setBreakpointByUrl",
+   "B0 hit: strictEq True; B1 hit; B2 hit; B3 hit (sameCall true)",
+   "served lines: B0 397 / CDP396, B1 26 / CDP25, B2 100 / CDP99, B3 369 / CDP368"
+  ]
+ },
+ "layerSha256": {
+  "R_raw": "74dbf93827502f8be984d354e8ceada4d11f5cec111965c05e919455d647ace8",
+  "C_frames": "7558eb6fe188f421a010a1ec971b05639e6b6951e22a598c771b68057bec204a",
+  "L_line_frames": "dd5e37e933a38024ab0a4679238e2eed2ed54a4003a0aa7b2fa777f86cffc768",
+  "L_stats_det": "9a5759654b9164200d02f5a9292b1daff00dc7081fff4a4d214bb44dc4a18773"
+ },
+ "rawSha256": {
+  "R.json": "9fcb9f569bc845ce09add0a73d53c42f187f6cf994bb930f0efb9a2025e3e401",
+  "C.json": "d76bc470337e9727ad17de31d01db7db63dd584eeab89af53e10c62ed29a6ecc",
+  "L.json": "b6a71ed02e64b333143ffc852a53c336c36ca2c394e2a77a0c6d09b7fcde729e",
+  "B2-out.json": "b6a71ed02e64b333143ffc852a53c336c36ca2c394e2a77a0c6d09b7fcde729e",
+  "B2-stats.json": "74a052bf4927768f9a3d64fb146268f20ad95190d49e3266164495836143367c"
+ },
+ "comparisonGolden1": {
+  "layer-R.ndjson": true,
+  "layer-C.ndjson": true,
+  "layer-L.ndjson": true,
+  "layer-L-stats.det.json": true,
+  "raw-R": true,
+  "raw-C": true,
+  "raw-L": true,
+  "pcmSha256": true,
+  "stats.det (canonical)": true,
+  "B2-out==L (raw)": true
+ },
+ "multipleLayersEqualGolden1": true,
+ "limits": [
+  "excerpt slice PCM not re-dumped in this capture (full PCM sha/length match golden #1; excerpt geometry defined by contract)",
+  "elapsedMs/appliedAt in raw B2-stats excluded from stats.det and hashes",
+  "reactCommit/displayDelivery NOT-VERIFIED (unchanged)",
+  "new capture is a separate artifact/new id; golden #1 and rev 3.4 untouched; it does not retroactively modify golden #1"
+ ]
+}

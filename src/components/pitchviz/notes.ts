@@ -5,6 +5,9 @@
 export interface SegFrame {
   t: number; cents: number | null; conf: number
   source?: string; unconfirmed?: boolean; residue?: boolean
+  /** пробрасываются только если поле есть в кадре (публикация их обычно срезает) */
+  generation?: number
+  sourceInstance?: number
 }
 export interface NoteEvent {
   midi: number; t0: number; t1: number; frames: number

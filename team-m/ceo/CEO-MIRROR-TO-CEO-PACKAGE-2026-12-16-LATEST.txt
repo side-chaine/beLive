@@ -1,33 +1,29 @@
-CEO-MIRROR · ЕДИНЫЙ ПАКЕТ (v3) 2026-12-16 01:12 → CEO (GPT-11)
-================================================================
+CEO-MIRROR · ЕДИНЫЙ ПАКЕТ (v5) 2026-12-16 13:05 → CEO (GPT-11)
+=================================================================
 
 Файл:      CEO-MIRROR-TO-CEO-PACKAGE-2026-12-16.zip
-Размер:    4471381 байт
-SHA-256:   2a40ce89547432d5d5af0ae24537d2e3cfc4ba003cf007b49021efa159fe7d95
-Собран:    2026-12-16 01:06–01:12 MSK (CEO-MIRROR) — v3; ЗАМЕНЯЕТ v2 (54a2d5bd…, 01:05) и v1 (c105651c…, 00:15)
+Размер:    4562665 байт
+SHA-256:   1252a26c10af79a77f9739b8fcd52e6967411f9fb50f431d0756e2cc631cfff3
+Собран:    2026-12-16 12:49 MSK — v5; ЗАМЕНЯЕТ v4 (ebdf9a28…), v3 (2a40ce89…), v2 (54a2d5bd…), v1 (c105651c…)
 Канон:     /home/nikit/projects/beLive/team-m/ceo/PACK-CEO-MIRROR-TO-CEO-2026-12-16/
 Копия:     C:\Users\nikit\Downloads\CEO-MIRROR-TO-CEO-PACKAGE-2026-12-16.zip (+ этот LATEST)
 
-READ FIRST: stateSha=429902963037788b753634877a9b5757e40243f72e2f4fcc233fa2df8ffda195 · as_of=2026-12-16T01:12+03:00
+READ FIRST: stateSha=fbaf4c40b289923c1a643148bd67bdca28b8e8da571ed13a1f20723d7d90038f · as_of=2026-12-16T13:05+03:00
 
-ЧТО ВНУТРИ (1003 файла; 1002 в MANIFEST-SHA256.txt + сам манифест; проверка: sha256sum -c MANIFEST-SHA256.txt):
-  00-README.md (v3) · 01-CEO-HANDOFF-2026-12-15-EOD.md · 02-CEO-VIEW.md (stateSha) · 03-PHASES · 04-DECISIONS ·
-  05-EVIDENCE · 06-OPEN-QUESTIONS · 07-DEEP-SCAN · 08-ONBOARDING-MAP · 09-MANIFEST.json · 10-_ceo.md
-  chain/   — STAGE1-001.md (15e853d1…), STAGE2-002.md (27ee860f…), STAGE3-001-RECONCILE.md (99eaa4f2…),
-             STAGE4-009.md (2fa3973d…), CHAIN-FINAL-SUMMARY (d73c1c8d…), CHAIN-BRIEF-NEXT-STEPS (9dc8f2c3…),
-             PROBE-006-VOICE-2026-12-16.md (1533e7ff…) + .json (9f4e03d9…)
-  sources/ — + 007-OWNER-DECISIONS-2026-12-16.md (f8e857d7…), POST-3A-DRIFT-REGISTRY-2026-12-16.md (3458f754…),
-             007git-BRANCHES-FOR-CEO-INVENTORY-2026-12-16.md (735834d7…)
-  SOURCE-CHECKOUT/ — полный src/ (934 файла, DIRTY 459) + SHA/TREE-ID/GIT-STATE + package.json/tsconfig/vite.config
-  CEO-OUTPUTS/ — INDEX.md + 2026-12-16_CEO-REPLY-01.md (8bfd88c3…)
+ЧТО ВНУТРИ (1025 файлов; 1024 в MANIFEST-SHA256.txt + сам манифест; проверка: sha256sum -c MANIFEST-SHA256.txt):
+  00-README.md (v5) · 01..10 state-файлы (state на 13:05)
+  d1-capture-2026-12-16/ — REPORT.md (575cd3f6…), cdpLog.json (4b3befb0…), capture-result.json (f24cab8c…),
+      SHA256SUMS.txt (d8ccfae7…), capture-d1.js, canon.mjs, raw/ (capture-run.json + мета)
+  chain/ — STAGE1–4, CHAIN-FINAL-SUMMARY, CHAIN-BRIEF, PROBE-006
+  sources/ — вкл. NEW v5: 702_1-QG-F1-v0.2-OWNER-QUESTIONS-2026-12-16.md (52f55054…, 35 стр., Q1–Q6/V1–V5);
+      + verify 007 (566ca508…), provenance-check (d110cebe…), OWNER-DECISIONS (9ea9b857…),
+      QG v0.2 (55c816a8…), voice-fix v2 (19c6e102…) + v3-ERRATA (131e9cd4…) + STAGE4 review (89a46423…)
+  SOURCE-CHECKOUT/ — src 934 файла (DIRTY 459) + SHA/TREE-ID/GIT-STATE + конфиги
+  CEO-OUTPUTS/ — INDEX + REPLY-01 (8bfd88c3…) + REPLY-02 (88d31a8d…)
   MANIFEST-SHA256.txt
 
-НОВОЕ vs v2 (01:05):
-  - PROBE-006 (замер 006, OWNER GO): whole@0 → now=0.81 отсекает 1301/1313 кадров (orangePx 0); whole@56.46 →
-    187 сегментов (56 len1 + 41 len2 не рисуются), drawn 44.4%, null 55.6%, stepSec=1 c вакуумен,
-    styleChanges 12 (не основная), кирпичи активны (alpha 0.8), selfTest 24/24 не ловит.
-  - BRANCHES-FOR-CEO-INVENTORY (007Git 01:03): 3 CEO-подобные ветки; предложение `ceo-view`
-    (от pitchline-baseline-2026-12-14 0a5570a); 10 вопросов OWNER ждут решения. CEO в Git не коммитит — читает пакет.
-  - state обновлён до 01:12 (stateSha 42990296…); MANIFEST внутри = repo MANIFEST (снимок 01:12).
+КЛЮЧЕВОЕ: OWNER 12:45 принял D1-capture 006 как основание снятия P0-BLOCKED (verify 007: D1 §2.6 закрыт для нового capture;
+  golden #1/rev3.4 не тронуты; ждёт финального ACCEPT P0–P3 CEO); OWNER GO ~12:35 Voice-патч (contract v3, не-golden);
+  QG F1 v0.2 — DRAFT + Q/V лист к OWNER/CEO (не блокирует D1/Voice); CEO REPLY 02 зарегистрирован.
 
-ГРАНИЦЫ: снимок 01:05–01:12 MSK; HEAD e0476d6, DIRTY 459; код после 00:07 не менялся; golden #1/rev 3.4 не тронуты.
+ГРАНИЦЫ: снимок 12:45–13:05 MSK; HEAD e0476d6, DIRTY 459; golden #1/rev 3.4 не тронуты.

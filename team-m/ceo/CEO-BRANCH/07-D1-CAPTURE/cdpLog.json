@@ -1,0 +1,211 @@
+{
+ "captureId": "phase3a-d1-capture-2026-12-16",
+ "captureMethod": "cdp-breakpoint",
+ "diagnosticParam": "s702",
+ "hits": 4,
+ "hitLog": [
+  {
+   "hitId": "B0",
+   "hitNumber": 1,
+   "breakpointId": "br:2:396:0:.*upcoming-notes\\.ts.*",
+   "hitBreakpoints": [
+    "br:2:396:0:.*upcoming-notes\\.ts.*"
+   ],
+   "callFrameId": "-4299488440099380402.3.0",
+   "callerCallFrameId": "-4299488440099380402.3.1",
+   "url": "http://localhost:3000/beLive/src/sandbox702/upcoming-notes.ts",
+   "servedUrl": "http://localhost:3000/beLive/src/sandbox702/upcoming-notes.ts",
+   "line": 397,
+   "cdpPausedLineNumber": 397,
+   "pausedLineServed": 398,
+   "breakpointLineNumberCDP": 396,
+   "breakpointLineNumberServed": 397,
+   "columnNumber": 25,
+   "scriptId": "129",
+   "functionName": "frameStream",
+   "caller": "analyzeVocalsFrames",
+   "baseSr": null,
+   "shaC": null,
+   "shaL": null,
+   "sameCall": null,
+   "at": "2026-12-16T09:33:55.995Z",
+   "strictEq": true,
+   "pcmSha256": "b95a18c05d2e2d8e538c3407285be04e31d1892718b5e7c98e619496f2392d6c",
+   "frameStreamSampleRate": 48000,
+   "decSampleRate": 48000,
+   "sampleRate": 48000
+  },
+  {
+   "hitId": "B1",
+   "hitNumber": 1,
+   "breakpointId": "br:2:25:0:.*useLivePitchFeed\\.ts.*",
+   "hitBreakpoints": [
+    "br:2:25:0:.*useLivePitchFeed\\.ts.*"
+   ],
+   "callFrameId": "-4299488440099380402.3.0",
+   "callerCallFrameId": "-4299488440099380402.3.1",
+   "url": "http://localhost:3000/beLive/src/components/pitchviz/useLivePitchFeed.ts",
+   "servedUrl": "http://localhost:3000/beLive/src/components/pitchviz/useLivePitchFeed.ts",
+   "line": 26,
+   "cdpPausedLineNumber": 26,
+   "pausedLineServed": 27,
+   "breakpointLineNumberCDP": 25,
+   "breakpointLineNumberServed": 26,
+   "columnNumber": 14,
+   "scriptId": "391",
+   "functionName": "toOfflineFrames",
+   "caller": null,
+   "baseSr": null,
+   "shaC": null,
+   "shaL": null,
+   "sameCall": null,
+   "at": "2026-12-16T09:34:18.444Z",
+   "rowsSha256": "74dbf93827502f8be984d354e8ceada4d11f5cec111965c05e919455d647ace8",
+   "rowsLength": 18583
+  },
+  {
+   "hitId": "B2",
+   "hitNumber": 1,
+   "breakpointId": "br:2:99:0:.*reference-line-feed\\.ts.*",
+   "hitBreakpoints": [
+    "br:2:99:0:.*reference-line-feed\\.ts.*"
+   ],
+   "callFrameId": "-4299488440099380402.3.0",
+   "callerCallFrameId": "-4299488440099380402.3.1",
+   "url": "http://localhost:3000/beLive/src/components/pitchviz/reference-line-feed.ts",
+   "servedUrl": "http://localhost:3000/beLive/src/components/pitchviz/reference-line-feed.ts",
+   "line": 100,
+   "cdpPausedLineNumber": 99,
+   "pausedLineServed": 100,
+   "breakpointLineNumberCDP": 99,
+   "breakpointLineNumberServed": 100,
+   "columnNumber": 2,
+   "scriptId": "469",
+   "functionName": "applyReferenceLine",
+   "caller": "pull",
+   "baseSr": 1000,
+   "shaC": null,
+   "shaL": "dd5e37e933a38024ab0a4679238e2eed2ed54a4003a0aa7b2fa777f86cffc768",
+   "sameCall": null,
+   "at": "2026-12-16T09:34:18.600Z",
+   "framesLen": 18583,
+   "outLen": 18583
+  },
+  {
+   "hitId": "B3",
+   "hitNumber": 1,
+   "breakpointId": "br:2:368:0:.*useLivePitchFeed\\.ts.*",
+   "hitBreakpoints": [
+    "br:2:368:0:.*useLivePitchFeed\\.ts.*"
+   ],
+   "callFrameId": "-4299488440099380402.3.0",
+   "callerCallFrameId": "-4299488440099380402.3.1",
+   "url": "http://localhost:3000/beLive/src/components/pitchviz/useLivePitchFeed.ts",
+   "servedUrl": "http://localhost:3000/beLive/src/components/pitchviz/useLivePitchFeed.ts",
+   "line": 369,
+   "cdpPausedLineNumber": 368,
+   "pausedLineServed": 369,
+   "breakpointLineNumberCDP": 368,
+   "breakpointLineNumberServed": 369,
+   "columnNumber": 6,
+   "scriptId": "391",
+   "functionName": "pull",
+   "caller": null,
+   "baseSr": 1000,
+   "shaC": "7558eb6fe188f421a010a1ec971b05639e6b6951e22a598c771b68057bec204a",
+   "shaL": "dd5e37e933a38024ab0a4679238e2eed2ed54a4003a0aa7b2fa777f86cffc768",
+   "sameCall": true,
+   "at": "2026-12-16T09:34:18.750Z",
+   "baseLength": 18583,
+   "lineLength": 18583,
+   "isOffline": true
+  }
+ ],
+ "breakpointIds": [
+  "br:2:396:0:.*upcoming-notes\\.ts.*",
+  "br:2:25:0:.*useLivePitchFeed\\.ts.*",
+  "br:2:99:0:.*reference-line-feed\\.ts.*",
+  "br:2:368:0:.*useLivePitchFeed\\.ts.*"
+ ],
+ "breakpoints": [
+  {
+   "tag": "B0",
+   "breakpointId": "br:2:396:0:.*upcoming-notes\\.ts.*",
+   "urlRegex": ".*upcoming-notes\\.ts.*",
+   "lineNumber": 396,
+   "lineNumberServed": 397,
+   "condition": "opts && opts.chunkSec===0.25",
+   "locations": [],
+   "resolvedLocations": [
+    {
+     "scriptId": "129",
+     "lineNumber": 397,
+     "columnNumber": 25
+    }
+   ]
+  },
+  {
+   "tag": "B1",
+   "breakpointId": "br:2:25:0:.*useLivePitchFeed\\.ts.*",
+   "urlRegex": ".*useLivePitchFeed\\.ts.*",
+   "lineNumber": 25,
+   "lineNumberServed": 26,
+   "condition": "rows && rows.length>10000",
+   "locations": [],
+   "resolvedLocations": [
+    {
+     "scriptId": "391",
+     "lineNumber": 26,
+     "columnNumber": 14
+    }
+   ]
+  },
+  {
+   "tag": "B2",
+   "breakpointId": "br:2:99:0:.*reference-line-feed\\.ts.*",
+   "urlRegex": ".*reference-line-feed\\.ts.*",
+   "lineNumber": 99,
+   "lineNumberServed": 100,
+   "condition": "sr===1000 && frames.length>10000",
+   "locations": [],
+   "resolvedLocations": [
+    {
+     "scriptId": "469",
+     "lineNumber": 99,
+     "columnNumber": 2
+    }
+   ]
+  },
+  {
+   "tag": "B3",
+   "breakpointId": "br:2:368:0:.*useLivePitchFeed\\.ts.*",
+   "urlRegex": ".*useLivePitchFeed\\.ts.*",
+   "lineNumber": 368,
+   "lineNumberServed": 369,
+   "condition": "baseSr===1000 && base && base.length>10000",
+   "locations": [],
+   "resolvedLocations": [
+    {
+     "scriptId": "391",
+     "lineNumber": 368,
+     "columnNumber": 6
+    }
+   ]
+  }
+ ],
+ "servedModuleSha": {
+  "useLivePitchFeed.ts": "b367e54f8da3c3bb7beecfe8e38bd5b502292237d55665dd66a5386965e126d5",
+  "reference-line-feed.ts": "5637a970b67d9547faf53143d6e30c36a8ca7f71769184159eaa26b9b6719c16",
+  "upcoming-notes.ts": "be0da8aa771b95748e9c68b07986ab2e5fe0c889b8ec97dcbb2ea6d9f5ca1dd7"
+ },
+ "scriptUrls": {
+  "129": "http://localhost:3000/beLive/src/sandbox702/upcoming-notes.ts",
+  "391": "http://localhost:3000/beLive/src/components/pitchviz/useLivePitchFeed.ts",
+  "469": "http://localhost:3000/beLive/src/components/pitchviz/reference-line-feed.ts"
+ },
+ "notes": [
+  "callFrameId and breakpointId captured from real Debugger.paused events / Debugger.setBreakpointByUrl",
+  "B0 hit: strictEq True; B1 hit; B2 hit; B3 hit (sameCall true)",
+  "served lines: B0 397 / CDP396, B1 26 / CDP25, B2 100 / CDP99, B3 369 / CDP368"
+ ]
+}

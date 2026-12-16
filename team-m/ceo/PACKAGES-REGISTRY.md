@@ -7,22 +7,22 @@
 
 | # | что | файл | SHA-256 |
 |---|---|---|---|
-| 1 | **CEO-MD (`_ceo`)** — первое сообщение CEO (первый заход) | `team-m/ceo/_ceo.md` | `03544b815f220de2bc58c7f1ac9d0e36ab43fa05691d2b0daca5c37497ffeb71` (8567 B) |
-| 2 | **Пакет v3** (актуальный; заменяет v2 и v1) | `Downloads/CEO-MIRROR-TO-CEO-PACKAGE-2026-12-16.zip` | `cff8a8db417269bee1ffbeca06bd862a239f3d9b9508ede87d891ec30ff35c4c` (4 471 379 B, 1003 файла) |
+| 1 | **CEO-MD (`_ceo`) UPDATE 11:15** — перед дозагрузкой 03-SOURCES-02..05; копия `Downloads/CEO-MIRROR-TO-CEO-CHAT-2026-12-16/_ceo-UPDATE-2026-12-16.md` | `team-m/ceo/_ceo.md` | `89fa504bb9426ec48a50ea158829367af2d4d6a9133a3421e7b4230b56744360` (5560 B) |
+| 2 | **Пакет v3** (актуальный; заменяет v2 и v1) | `Downloads/CEO-MIRROR-TO-CEO-PACKAGE-2026-12-16.zip` | `1252a26c10af79a77f9739b8fcd52e6967411f9fb50f431d0756e2cc631cfff3` (4 562 665 B, 1025 файлов) |
 | 3 | **LATEST.txt** (описание пакета) | `Downloads/CEO-MIRROR-TO-CEO-PACKAGE-2026-12-16-LATEST.txt` | `562969a3d4dc8aff4ad962b7321cdabe3f57f82a6856921df7f0e5407e307f68` |
-| 4 | **DELTA** (последняя точка синхронизации; заменяет прежние) | `Downloads/CEO-MIRROR-TO-CEO-DELTA-2026-12-16.md` = `team-m/ceo/CEO-DELTA-2026-12-16-0110.md` | `5ab7134308d125eb153569a96d7adb30778355ed8f0ccfd055231814cc408e2a` |
+| 4 | **DELTA** (последняя точка синхронизации; заменяет прежние) | `Downloads/CEO-MIRROR-TO-CEO-DELTA-2026-12-16.md` = `team-m/ceo/CEO-DELTA-2026-12-16-0110.md` | `a3297e33e2ff09dd0e0fe7f5ce7155709ae323a0d7ea511b49d2b387e0b22ea9` |
 
 Доп.: `007-TO-CEO-NEXT-STEPS-BRIEF-2026-12-16.md` в Downloads оставлен (письмо 007, не пакет).
 
-## 1. АКТУАЛЬНЫЙ ПАКЕТ: v3 · 2026-12-16 01:12 → CEO (GPT-11)
+## 1. АКТУАЛЬНЫЙ ПАКЕТ: v4 · 2026-12-16 13:00 → CEO (GPT-11)
 
 | что | значение |
 |---|---|
 | ZIP (канон) | `team-m/ceo/CEO-MIRROR-TO-CEO-PACKAGE-2026-12-16.zip` |
-| размер / SHA-256 | 4 471 379 байт · `cff8a8db417269bee1ffbeca06bd862a239f3d9b9508ede87d891ec30ff35c4c` |
-| каталог-источник | `team-m/ceo/PACK-CEO-MIRROR-TO-CEO-2026-12-16/` — 1003 файла (1002 в `MANIFEST-SHA256.txt` + манифест) |
+| размер / SHA-256 | 4 562 665 байт · `1252a26c10af79a77f9739b8fcd52e6967411f9fb50f431d0756e2cc631cfff3` |
+| каталог-источник | `team-m/ceo/PACK-CEO-MIRROR-TO-CEO-2026-12-16/` — 1025 файлов (1002 в `MANIFEST-SHA256.txt` + манифест) |
 | собран | 2026-12-16 01:07 MSK |
-| stateSha / as_of | `429902963037788b753634877a9b5757e40243f72e2f4fcc233fa2df8ffda195` (sha `02-CEO-VIEW.md`) · `2026-12-16T01:12+03:00` |
+| stateSha / as_of | `fbaf4c40b289923c1a643148bd67bdca28b8e8da571ed13a1f20723d7d90038f` (sha `02-CEO-VIEW.md`) · `2026-12-16T13:00+03:00` |
 | основание | OWNER: «один пакет»; «старые заменяй»; «собрать _ceo первым»; OWNER GO на замер 006 |
 
 **Состав:** `00-README.md`; `01-CEO-HANDOFF-EOD`; `02-CEO-VIEW`; `03-PHASES`; `04-DECISIONS`; `05-EVIDENCE`; `06-OPEN-QUESTIONS`; `07-DEEP-SCAN`; `08-ONBOARDING-MAP`; `09-MANIFEST.json`; `10-_ceo.md`;
@@ -42,3 +42,30 @@
 | `CEO-MIRROR-TO-CEO-CEO-MD-2026-12-16.md` | `03544b81…` (= `_ceo.md`) | — | убрано из Downloads 01:05 (устаревшая stateSha в тексте; канон `_ceo.md` в repo) |
 
 **Замечание:** v3 — последний собранный на 01:12 MSK. Следующая дельта — после ответа CEO/новых решений.
+
+## 3. ЧАТ-ПАКЕТ (для вставки в чат, без загрузок) · 2026-12-16 10:59
+
+OWNER: лимит на файлы-загрузки → данные идут текстом в чат. Калибровка: 500 000 символов помещается (test-500000.md).
+Папка: `Downloads/CEO-MIRROR-TO-CEO-CHAT-2026-12-16/` (канон: `team-m/ceo/CHAT-SLICE-2026-12-16/`).
+| файл | символов | байт | SHA-256 |
+|---|---:|---:|---|
+| `00-README.md` | (мал) | 1122 | `01c3ef29…` |
+| `01-STATE.md` | 113 775 | 143 765 | `621af8c104b6639835ca69e8e64b815386af141f631a38846869b7b66ac1c7db` |
+| `02-CHAIN.md` | 105 273 | 146 507 | `76e53a9b809700ad9131ad4416a8e49ef5f24ed5fc63084b6f59094c531f10cf` |
+| `03-SOURCES.md` | 379 193 | 497 803 | `fb9df909575714c655805f4b22ea01df7dea8f9f135e400c4676702f3e40a897` |
+
+Порядок: 01 → 02 → 03 (каждый — одно сообщение). Код/src не входит (ветка `ceo-view` f36e13d или zip `cff8a8db…`).
+stateSha на момент сборки: `fbaf4c40b289923c1a643148bd67bdca28b8e8da571ed13a1f20723d7d90038f`.
+
+
+## 4. v4 (12:55) — D1-capture принят OWNER
+- `d1-capture-2026-12-16/` (REPORT `575cd3f6…`, cdpLog `4b3befb0…`, capture-result `f24cab8c…`; 4 хита с real callFrameId+breakpointId; слои/PCM = golden SHA) + verify 007 `566ca508…`; `007-OWNER-DECISIONS` `9ea9b857…`; QG v0.2 `55c816a8…`; voice-fix v2/v3; CEO REPLY 02 `88d31a8d…`.
+
+
+## 5. v5 (12:49–13:05) — QG F1 v0.2 OWNER-QUESTIONS
+- `sources/702_1-QG-F1-v0.2-OWNER-QUESTIONS-2026-12-16.md` (`52f55054…`, 35 стр., Q1–Q6/V1–V5); state 13:05; zip `1252a26c…` 4 562 665 B (1025 файлов); LATEST `1a80c8ae…`; DELTA `a3297e33…`.
+
+## 6. Канал доставки CEO (16.12 13:15) — ветка `ceo-view` (основной), zip — фолбэк
+
+- OWNER GO: основной канал — **ветка `ceo-view`** (каталог `docs/ceo-view/` в ветке; 007Git кладёт/пушит); чат — только пинги; zip `CEO-MIRROR-TO-CEO-PACKAGE-2026-12-16.zip` — фолбэк.
+- CEO-фейсинг канон у CEO-MIRROR: `team-m/ceo/CEO-BRANCH/` (00-README, 01-STATE, 02-DECISIONS, 03-OPEN-QUESTIONS, 04-PENDING-APPROVAL, 05-QG-F1-v0.2/, 06-VOICE-FIX/, 07-D1-CAPTURE/, 08-CHANGES.md, 09-OWNER-DECISIONS.md, 10-README-LEGACY.md, SHA256SUMS.txt).

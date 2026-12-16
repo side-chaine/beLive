@@ -19,6 +19,64 @@ export const median = (a: number[]): number | null => {
   return v[v.length >> 1]
 }
 export const stepSec = (d: PitchVizData): number => d.meta.hopSamples / d.meta.sr
+
+const medianDeltaCache = new WeakMap<object, number>()
+
+/**
+ * Медиана положительных Δt по ПОЛНОМУ массиву трека (до inWin/fromNow).
+ * Кэш по массиву, как frameIndex. <4 положительных Δ → min(step, 0.25).
+ */
+export function medianDeltaSec(layer: readonly { tContent: number }[], sr: number, step: number): number {
+  const key = layer as unknown as object
+  const hit = medianDeltaCache.get(key)
+  if (hit !== undefined) {return hit}
+  const deltas: number[] = []
+  for (let i = 1; i < layer.length; i++) {
+    const dt = (layer[i].tContent - layer[i - 1].tContent) / sr
+    if (dt > 0) {deltas.push(dt)}
+  }
+  const value = deltas.length >= 4 ? (median(deltas) as number) : Math.min(step, 0.25)
+  medianDeltaCache.set(key, value)
+  return value
+}
+
+/** Порог разрыва сегмента по времени: min(1.5×медиана, 0.5 c). */
+export const gapLimitOf = (med: number): number => Math.min(1.5 * med, 0.5)
+
+/** Конец временной шкалы: максимум всех показанных источников + живой хвост. */
+export function dragEnd(input: {
+  refEnd: number; voiceEnd: number; dur: number; f1End?: number
+  live?: boolean; now?: number
+}): number {
+  const liveTail = input.live === true
+    ? Math.max(input.refEnd + 2, (input.now ?? 0) + 2, input.dur) : 0
+  return Math.max(input.refEnd, input.voiceEnd, input.dur, input.f1End ?? 0, liveTail)
+}
+
+/** Курсор-горизонт: idle (now≈0) показывает всё до tMaxDrag, иначе режем по now. */
+export const horizonAt = (now: number, tMaxDrag: number): number => (now <= 0.001 ? tMaxDrag : now)
+
+/** LOD-гистерезис колонок: включаем при fpp>1.05, выключаем при fpp<0.95. */
+export const lodColumns = (fpp: number, wasColumns: boolean): boolean =>
+  wasColumns ? fpp >= 0.95 : fpp > 1.05
+
+/** Кадров на пиксель: span сек / медиана Δt / ширина. */
+export const framesPerPixel = (spanSec: number, medSec: number, widthPx: number): number =>
+  medSec > 0 && widthPx > 0 ? spanSec / medSec / widthPx : 0
+
+/** split рисует ВЕСЬ голос без inWin; shared остаётся в окне. */
+export function voiceSourceForPaint<T>(splitMode: boolean, layerVoice: T[], inWin: T[]): T[] {
+  return splitMode ? layerVoice : inWin
+}
+
+/** Доля представленных озвученных кадров: строго 1.0 для голоса в view∩horizon. */
+export function coverageRatio(represented: readonly number[], voiced: readonly number[]): number {
+  if (voiced.length === 0) {return 1}
+  const seen = new Set(represented)
+  let hit = 0
+  for (const t of voiced) {if (seen.has(t)) {hit++}}
+  return hit / voiced.length
+}
 export const tSec = (d: PitchVizData, f: { tContent: number }): number => f.tContent / d.meta.sr
 export const fmt = (t: number): string =>
   `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`
@@ -43,11 +101,17 @@ export function frameAt<T extends { tContent: number }>(
 }
 
 /** То, что нужно рисованию: подходит и для кадра эталона, и для кадра голоса. */
-export interface SegFrame { tContent: number; f0Cents: number | null; source?: string; residue?: boolean }
+export interface SegFrame {
+  tContent: number; f0Cents: number | null; source?: string; residue?: boolean
+  /** есть только если поля выжили публикацию (adaptV1/useLivePitchFeed их режут) */
+  generation?: number
+  sourceInstance?: number
+}
 
-/** Разрывы: null/none/residue рвут; подтверждённый скачок > JUMP рвёт; одиночный спайк с возвратом знака — точка. */
+/** Разрывы: null/none/residue рвут; Δt≤0 и gap>gapLimit рвут; смена generation/sourceInstance рвёт;
+ *  подтверждённый скачок > JUMP рвёт; одиночный спайк с возвратом знака — точка. */
 export function splitSegments<T extends SegFrame>(
-  frames: T[], step: number, jump: number, sr: number,
+  frames: T[], step: number, jump: number, sr: number, gapLimit = step * 1.5,
 ): { segs: T[][]; dots: T[] } {
   const segs: T[][] = []
   const dots: T[] = []
@@ -65,9 +129,13 @@ export function splitSegments<T extends SegFrame>(
     }
     if (cur.length > 0) {
       const prev = cur[cur.length - 1]
+      const dt = f.tContent / sr - prev.tContent / sr
       const isJump = Math.abs(f.f0Cents - (prev.f0Cents ?? f.f0Cents)) > jump
       const confirmed = isJump && n !== undefined && n.f0Cents !== null && Math.abs(n.f0Cents - f.f0Cents) <= jump
-      if (f.tContent / sr - prev.tContent / sr > step * 1.5 || confirmed) {flush()}
+      const genBreak = f.generation !== undefined && prev.generation !== undefined && f.generation !== prev.generation
+      const srcBreak = f.sourceInstance !== undefined && prev.sourceInstance !== undefined
+        && f.sourceInstance !== prev.sourceInstance
+      if (dt <= 0 || dt > gapLimit || genBreak || srcBreak || confirmed) {flush()}
     }
     cur.push(f)
   }
@@ -179,9 +247,56 @@ export function billyState(d: PitchVizData, now: number): BillyState {
 
 export interface DrawnEdge {
   t0: number; t1: number; c0: number; c1: number; style: Style; track: 'ref' | 'voice'
+  /** откуда ребро: кадры ломаной, связка колонок или F1-контур */
+  origin?: 'frames' | 'cols' | 'f1'
 }
 export interface DrawnRun { style: Style; track: 'ref' | 'voice'; frames: Frame[] }
-export interface DrawnRecord { edges: DrawnEdge[]; runs: DrawnRun[]; voiceC: [number, number][] }
+export interface DrawnCol { segmentId: number; x: number; min: number; max: number; count: number }
+export interface ColumnLink { segmentId: number; t0: number; t1: number; c0: number; c1: number }
+export interface DrawnRecord { edges: DrawnEdge[]; runs: DrawnRun[]; voiceC: [number, number][]; cols: DrawnCol[] }
+
+/** Колонки по сегментам: ключ (segmentId,x) не смешивает сегменты; связка — последовательные колонки. */
+export function buildColumnLayer<T extends SegFrame>(
+  segs: T[][], sr: number, xf: (t: number) => number,
+  opts: { link: boolean; maxDx?: number; gapSec?: number },
+): { cols: DrawnCol[]; links: ColumnLink[] } {
+  const maxDx = opts.maxDx ?? 2
+  const cols: DrawnCol[] = []
+  const links: ColumnLink[] = []
+  for (let segmentId = 0; segmentId < segs.length; segmentId++) {
+    const byX = new Map<number, DrawnCol>()
+    const order: { col: DrawnCol; t: number }[] = []
+    for (const f of segs[segmentId]) {
+      const t = f.tContent / sr
+      const x = Math.floor(xf(t))
+      const c = f.f0Cents as number
+      let col = byX.get(x)
+      if (!col) {
+        col = { segmentId, x, min: c, max: c, count: 0 }
+        byX.set(x, col)
+        cols.push(col)
+        order.push({ col, t })
+      }
+      col.min = Math.min(col.min, c)
+      col.max = Math.max(col.max, c)
+      col.count += 1
+    }
+    if (!opts.link) {continue}
+    for (let i = 1; i < order.length; i++) {
+      const a = order[i - 1]
+      const b = order[i]
+      const dx = b.col.x - a.col.x
+      if (dx < 1 || dx > maxDx) {continue}
+      if (opts.gapSec !== undefined && b.t - a.t > opts.gapSec) {continue}
+      links.push({
+        segmentId,
+        t0: a.t, t1: b.t,
+        c0: (a.col.min + a.col.max) / 2, c1: (b.col.min + b.col.max) / 2,
+      })
+    }
+  }
+  return { cols, links }
+}
 export function voiceStyleOf(v: VoiceFrame, confFloor: number): Style {
   return v.vetoReason === 'scream' || v.conf < confFloor ? 'uncertain' : 'solid'
 }

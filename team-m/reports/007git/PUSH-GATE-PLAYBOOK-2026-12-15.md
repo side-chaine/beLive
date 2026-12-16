@@ -150,3 +150,31 @@ GO OWNER: «<дословная цитата>» (<дата/время>)
 - PR #105: label `frozen-ok`, 3 файла (`DeviceManager.ts`, `MonitorRouter.ts`, `__tests__/MonitorAwaken.test.ts`), финальный head `f1ff28e`, merge `2206273c`, Deploy PWA `49536491248` success, прод проверен OWNER.
 
 > Примечание: локальный `.git/hooks/pre-push` всё ещё пишет в сообщении «push только через 007_c» — это устаревший текст; текущие ворота — 007Git по решению OWNER. Правка текста хука — отдельным решением OWNER (хук локальный, не в репо).
+
+---
+
+## Приложение A · `ceo-view` — зеркало для CEO (2026-12-16)
+
+- **Назначение:** одна каноническая ветка `ceo-view` для доступа CEO к актуальному коду. Seed: `pitchline-baseline-2026-12-14` (`0a5570a`), первый снапшот `f36e13df…` (2026-12-16 01:14 MSK).
+- **Роли:** CEO-MIRROR — read-only: находит обновление и даёт сигнал списком. 007Git — собирает снапшот, коммитит и пушит по этому playbook. OWNER дал standing GO на обновления, пока работаем с CEO; первый push был по слову.
+- **Никогда:** merge `ceo-view` → `main`, push в `main`, force-push.
+- **Сборка снапшота (канон не трогаем):**
+  ```bash
+  cd /home/nikit/projects/beLive
+  export GIT_INDEX_FILE=/tmp/ceo-view-index   # реальный индекс не трогается
+  rm -f "$GIT_INDEX_FILE"; git read-tree ceo-view
+  git add -u                                  # tracked M/D из рабочего дерева канона
+  tr '\n' '\0' < /tmp/ut-sel.txt > /tmp/ut-sel.nul
+  git add --pathspec-from-file=/tmp/ut-sel.nul --pathspec-file-nul -f   # untracked код/доки/скрипты/тулзы/team-m
+  # обновить docs/ceo-view/CEO-VIEW.md + MANIFEST.md (TREE-ID, stateSha, пакет, дельта, дата)
+  tree=$(git write-tree); commit=$(git commit-tree "$tree" -p ceo-view -m "ceo-view snapshot YYYY-MM-DD HH:MM MSK")
+  git update-ref refs/heads/ceo-view "$commit"
+  ```
+- **Состав:** tracked-изменения + untracked из `src docs scripts tools public/Json team-m`. **Исключено:** `node_modules/`, `.tmp-*`, медиа/stems (mp3/mp4/wav/flac/pcm/raw/png…), zip/бэкапы, `.playwright-mcp/`, файлы >2 МБ, `*.jsonl/ndjson/log`.
+- **Pregate:** чистый worktree от `ceo-view`; node-скрипты запускать напрямую (npm run в этом окружении уходит в Windows CMD). Красный pregate на WIP-зеркале — фиксируется в отчёте, но не блокирует push в `ceo-view` (это не PR в `main`); push в `main` по-прежнему требует зелёного PR Gate.
+- **Push:** маркер `/tmp/belive-push-ok/<sha>` (`task=ceo-view-…`), `git push -u origin ceo-view`, затем строка `PUSH ALLOW` из worktree-журнала переносится в канон `team-m/decisions.log`.
+
+## Приложение B · Бэкапы — write-once (2026-12-16)
+
+- Каждый прогон бэкапа пишет в **новую** папку `/home/nikit/belive-backups/<YYYY-MM-DD-HHMM>/`; существующие бэкапы не перезаписываются.
+- Если файл бэкапа изменился после SHA256SUMS — не «чинить молча»: сохранить старый SHA-файл как `SHA256SUMS.<дата-время>`, перегенерировать с audit-строкой, записать в отчёт.

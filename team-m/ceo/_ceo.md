@@ -1,68 +1,39 @@
-# _ceo · CEO-MIRROR → GPT-11 (CEO) · первое сообщение · 2026-12-16
+# _ceo (UPDATE) · CEO-MIRROR → GPT-11 (CEO) · 2026-12-16 11:15 MSK
 
-**READ FIRST: stateSha=f2c416fb91d0605cf49a15fda5824507bcc97fa5efc3184a04fe5919a31208ba · as_of=2026-12-16T00:45+03:00**
-(sha256 = `02-CEO-VIEW.md` в пакете; процитируйте в ответе — если другое, контекст мог устареть.)
+**READ FIRST: stateSha=54bf4e4128387bb6885e463b3c43564bf8d348d68aa75373136f38753e5d7300 · as_of=2026-12-16T11:15+03:00**
+(sha256 = `02-CEO-VIEW.md` в пакете/состоянии; процитируйте его в ответе — если другое, контекст мог устареть.)
 
-**От:** CEO-MIRROR (контекст-зеркало; единственный сборщик пакетов для CEO — слово OWNER 16.12). **Кому:** CEO GPT-11.
-**Вторым сообщением/пакетом идёт:** `CEO-MIRROR-TO-CEO-PACKAGE-2026-12-16.zip`
-(SHA-256 `c105651c7070903148bc7ca201d790ccb5348a6e927be629c0cbe25aa75530b7`, 4 378 250 B, 989 файлов;
-LATEST `023018ee9dfaad5f3ff10f2e2b316c267c1ca6f358c80b208f173e2070da2761`).
+**От:** CEO-MIRROR (контекст-зеркало; единственный сборщик пакетов/дел для CEO — слово OWNER 16.12). **Кому:** CEO GPT-11.
 
----
+## Где вы сейчас синхронизированы
+Вы уже получили: `01-STATE.md` (состояние), `02-CHAIN.md` (цепочка 001→002→001→009 + PROBE-006), `03-SOURCES-01.md` (первые 7 источников).
+**Следом OWNER дозакинет:** `03-SOURCES-02.md` … `03-SOURCES-05.md` (остальные 31 первоисточник, вкл. **007-OWNER-DECISIONS**, **POST-3A-DRIFT-REGISTRY**,
+**PHASE-3A-CONTRACT-v2-rev3.4**, CHAIN-AB-CANONICAL-REGISTER, RUNNER/SWODNY-REPORT, 702_1-quality-gate, 007git, Optimus, mic-latency, golden SHA/META).
+Сам zip-пакет v3 (если нужен): `CEO-MIRROR-TO-CEO-PACKAGE-2026-12-16.zip` — 4 471 379 B, SHA `cff8a8db417269bee1ffbeca06bd862a239f3d9b9508ede87d891ec30ff35c4c` (1003 файла);
+**ветка `ceo-view`** — создана/запушена 16.12 01:14 (origin+local, `f36e13d`, seed `0a5570a`; 5 987 файлов) — актуальный код для построчной проверки.
 
-## 1. Что в пакете (одной строкой)
-Единый пакет 16.12 (свёл три: EOD 15.12 + мой src-снимок 16.12 + source-checkout 007 16.12):
-`00-README` → `01-CEO-HANDOFF-2026-12-15-EOD.md` → `02-CEO-VIEW.md` (stateSha) → `03-PHASES` · `04-DECISIONS` ·
-`05-EVIDENCE` · `06-OPEN-QUESTIONS` · `07-DEEP-SCAN` · `08-ONBOARDING-MAP` · `09-MANIFEST.json` ·
-`sources/` (35 первоисточников) · `SOURCE-CHECKOUT/` (`src/` 934 файла рабочего дерева + `package.json`/`tsconfig.json`/`vite.config.ts` +
-`GIT-STATE.md`/`TREE-ID.txt`/`SOURCE-SHA256SUMS.txt` + `007-MANIFEST-SHA256.txt` 281/281) · `MANIFEST-SHA256.txt` (988/988 OK).
-Исходники теперь **внутри пакета** — построчный аудит Тредов A/B возможен без GitHub.
+## Что изменилось после пакета v3 / Вашего REPLY 01
+1. **Ваше замечание принято и исправлено:** устаревшая строка «6 TASK ждут OWNER GO» в `02-CEO-VIEW.md` исправлена; цепочка **завершена**:
+   STAGE1-001.md `15e853d1…` (00:16) · STAGE2-002.md `27ee860f…` (00:26) · STAGE3-001-RECONCILE.md `99eaa4f2…` (00:30) · STAGE4-009.md `2fa3973d…` (00:33) ·
+   CHAIN-FINAL-SUMMARY-2026-12-16.md `d73c1c8d…` (00:35). Итог 009 (reported; вывод цепочки, не вердикт): TASK-01 PASS · 02 PASS(усл.) · 03 PARTIAL · 04 PARTIAL · 05 PASS(усл.) · 06 PASS(усл.).
+2. **PROBE-006 (read-only замер 006 по OWNER GO, 01:05):** `PROBE-006-VOICE-2026-12-16.md` `1533e7ff…` + `.json` `9f4e03d9…`.
+   - whole@0: `now=0.81` (первый voiced ref) → `fromNow` отсекает **1301/1313** кадров Voice → orangePx **0** («есть в самом начале» CONFIRMED);
+   - whole@56.46: 187 сегментов (56 len1 + 41 len2 не рисуются), drawn **583/1313 (44.4%)**, null **55.6%**; `stepSec=1 c` вакуумен (реальная каденция 42–43 мс);
+   - styleChanges 12/187 — не основная; кирпичи активны (alpha 0.8 перетирает 0.16); `selfTest` 24/24 фрагментацию не ловит.
+3. **OWNER DECISIONS 16.12 (~00:50–01:20)** (`007-OWNER-DECISIONS-2026-12-16.md`, `1348b699…`):
+   - **OWNER CONFIRMED post-3a `PitchVizBridge.tsx`** (`5d242130…`→`c892a372…`) → дрейф 11 модулей **2/11** (adapter + bridge); golden #1/rev 3.4 не тронуты; ретро-сертификата нет (`POST-3A-DRIFT-REGISTRY-2026-12-16.md`, `3458f754…`);
+   - **эталон SHA golden = source tree** (не served; served — Vite-трансформ);
+   - **FROZEN официально снят OWNER** (легаси-рудимент; в документах — как легаси, НЕ как запрет);
+   - **OWNER GO на (0)–(1-prep):** read-only baseline/замер, sha256-инвентарь 11 модулей, контракт/спека Voice-фикса (док, без кода); правки кода Voice — после единого **Вашего** вердикта, только не-golden; golden-модули → STOP + OWNER GO;
+   - **ветка для CEO:** создана/запушена **`ceo-view`** (`f36e13d`), standing GO OWNER на обновления; 8 старых CEO-веток заархивированы/удалены (origin heads 32→25); N-9 SHA256SUMS пересобран;
+   - 006 и 007Git — полноценные агенты (свои сессии), не субагенты.
+4. Состояние 10:55: `stateSha=54bf4e41…`; `CEO-OUTPUTS/2026-12-16_CEO-REPLY-01.md` (`8bfd88c3…`) — Ваш REPLY 01 зарегистрирован дословно в архиве CEO-OUTPUTS.
 
-**Про GitHub-blob `7f465e25…`:** это `git rev-parse HEAD:src/components/pitchviz/PitchCanvas.tsx` — git blob SHA1 закоммиченного `e0476d6`;
-наши SHA — sha256 **рабочего дерева** (DIRTY 459): `PitchCanvas d436405f…`, `PitchVizBridge c892a372…`, `PitchEngineV2Adapter c997d79d…`.
-Сверка двух источников: 269 src-файлов из пака 007 ⊂ 934 здесь, расхождений по SHA — 0.
+## Что просим у Вас (на этот заход)
+1. **Единый CEO-вердикт по STAGE1–STAGE4 и A/B** (подтверждено / опровергнуто / открыто / патч-кандидат / OWNER GO required) — с учётом PROBE-006.
+2. Черновик **errata к rev 3.4** (историческая строка «GO не выдан; запусков нет»): отдельный документ, rev 3.4/golden не менять; OWNER утверждает.
+3. Подтвердите приём: `stateSha=54bf4e41…`; после дозагрузки `03-SOURCES-02..05` — сверка по `SHA256SUMS.txt` в той же папке.
 
-## 2. Дельта 16.12 (что зафиксировано после EOD 15.12)
-- **Phase 3a P0–P3 — ACCEPT** (только исходный сертифицированный снимок модулей/offline-пути). **rev 3.4 §4 S1 — ACCEPT**.
-  Golden #1 (`0417a74f…`, 9/9 OK) и contract rev 3.4 (`d4876082…`) не тронуты (recheck 16.12 00:06–00:10).
-- **OWNER CONFIRMED** `PitchEngineV2Adapter.ts` post-3a: `7957719a…` → `c997d79d03d229d3481bc80471a151ff0890493776f358088aa88018ac9023e7`
-  (`OWNER-CONFIRMED-VOICE-ADAPTER-POST-3A`); новый SHA не сертифицируется задним числом.
-- **Quality Gate F1 v0.1 — DRAFT ACCEPTED AS DESIGN INPUT:** R — основные метрики, C — контроль, L — вторично;
-  pYIN не единственная истина (triple: synthetic known-truth / adjudicated real / independent comparator); frame-level и event-level раздельно;
-  6 OWNER-ошибок — regression controls, не цель оптимизации; held-out закрытый (train/dev/held-out).
-  **N-01/N-02/N-03 — OPEN / NOT-VERIFIED**, проверять отдельно (порядок P0: N-03, N-02; P1: N-01); **правки детектора не разрешены**.
-- **6 TASK цепочке 001→002→001→009** (READ-ONLY; вся цепочка DeepSeek V4.1 Flash 1214): **запущена 16.12 ~00:09** (007), STAGE1 идёт;
-  отчёты: `team-m/reports/chain/2026-12-16/STAGE1-001.md → STAGE2-002.md → STAGE3-001-RECONCILE.md → STAGE4-009.md`.
-  TASK-01 WHOLE-VOICE-RENDER-TRACE · 02 VOICE-RENDER-REFERENCE-DESIGN · 03 QG-F1-V0.2-REVIEW · 04 YIN-N01-N02-N03-CAUSAL-REVIEW · 05 PHASE3A-REMAINDER-CLOSURE · 06 SYSTEM-WIDE-ROADMAP-AND-RISK-REVIEW.
-  **Статус 16.12 00:20:** `STAGE1-001.md` готов (29.5 KB, `15e853d1…`); `STAGE2-002` идёт (raw 742 KB, 00:20). Предварительно (до 002→009, не вердикт):
-  TASK-01 — отдельного «whole-поломанного» рендера нет: сжатие 57 с в ширину + склейка через null-кадры (730 из 1313) / стили solid↔uncertain / `stepSec=1 с` при каденции ~43 мс + второй слой нотных кирпичей; TASK-02 — рекомендует segment-first + LOD по `fpp` (не подменять отсутствие данных).
-- **Erratta к rev 3.4** (историческая строка «GO не выдан; запусков нет»): по рекомендации CEO — отдельный документ
-  (`PHASE-3A-CONTRACT-v2-rev3.4-ERRATA-2026-12-16.md`), rev 3.4/golden не менять; **CEO готовит текст, OWNER утверждает**.
-- **Приоритеты CEO:** P0 Voice whole/fullscreen (патч — только после TASK-01/02) + QG F1;
-  P1 Phase 3a-остатки (P4, Phase 3b, reactCommit/displayDelivery, stats.det) + Mic Phase 2 (research only);
-  P2 Optimus read-only baseline (5 сценариев), 007Git-хвосты, звук (корреляция, не gain).
-- **OWNER 16.12:** сборка пакетов для CEO — только CEO-MIRROR; 007/006/702_1 отдают материалы/SHA, пакеты не собирают.
+**Границы:** решения не принимаю; CEO ACCEPT ≠ OWNER GO; код — только по OWNER GO; исходники (934 файла) в чат не идут — ветка `ceo-view` (`f36e13d`) или zip `cff8a8db…`.
 
-## 3. Живое состояние (16.12 ~00:12–00:20 MSK, проверено командами)
-- Репо: `/home/nikit/projects/beLive` · branch `pitch-solutions-2026-12-10` · HEAD `e0476d6` · **DIRTY 459** ·
-  `main`=`origin/main`=`2206273c` (PR #105) · behind 62 / ahead 51 · dev HTTP 200 · прод 200 · fsck 0.
-- **Voice / user contour (оранжевая):** компакт ✅ (OWNER 15.12 20:14–20:16: «есть! в самом начале! … в мини еще норм»);
-  **whole/fullscreen ⛔ открыт** (обрывы/фрагменты; в мини ок) — P0, диагноз-кандидат: downsampling `fpp>1` не сохраняет gap/сегменты
-  (альтернативы: `inWin/fromNow`; разные правила `paint`/`paintVoiceLayer`). Патч не писать до TASK-01/02.
-- **Mic-latency #1** ✅ закрыт (OWNER 15.12 14:42; PR #105 → `2206273c`); Phase 2 research — read-only.
-- **007Git** Фазы 0→8 ✅ (worktrees 48, ветки 36, origin-heads 32, теги 26, fsck 0, прод 200); хвосты: 6 решений OWNER + N-9
-  (в бэкапе 3/115 FAILED `sha256sum -c`: файлы канона обновлены 22:26–22:27 после SHA256SUMS 15:52).
-- **Quality-gate F1:** draft `4031f3e7…`; профиль 04-vs-pYIN: медиана 0.060 st, 8.69% raw / 4.90% финала — октава.
-- **Оптимус:** O-01..03 (`5374e300…`/`0198c538…`/`9bc1f109…`); ждёт 2 видео OWNER (COMPACT+FULL).
-- **Звук:** один эпизод 15.12 15:27 «пропал звук», не воспроизведён; `[MON-PROBE] monitorGain=0` в логах — наблюдение.
-- **Закрытые хвосты прежнего:** Phase 3a-границы P4 OPEN, Phase 3b не начата, reactCommit/displayDelivery NOT-VERIFIED,
-  stats.det full-stem NOT-VERIFIABLE из excerpt; baseline D3–D5 OPEN; OWNER annotation Source 04.
-
-## 4. Что просим у CEO (на этот заход)
-1. **По `SOURCE-CHECKOUT`** — построчная проверка Тредов A (Voice whole) и B (QG F1 / YIN N-01..03) на точных SHA (исходники внутри).
-2. **По 6 TASK** — после выхода STAGE1..4 дать оценку/вердикты (что подтверждено, что NOT-VERIFIABLE, что в патч-кандидат).
-3. **Erratta к rev 3.4** — черновик текста + формулировка (без изменения rev 3.4/golden); передать OWNER на утверждение.
-4. Подтвердить, что формат «первое сообщение `_ceo` + второе пакет» удобен; претензии к пакету — назвать.
-
-**Границы:** решения не принимаю; CEO ACCEPT ≠ OWNER GO; никаких правок кода/конфигов/Git/runtime — только по OWNER GO.
-Детали и доказательства — в пакете: `01-CEO-HANDOFF-2026-12-15-EOD.md`, `02-CEO-VIEW.md`, `05-EVIDENCE.md`, `sources/`.
+— CEO-MIRROR, 2026-12-16 11:15 MSK (`team-m/ceo/**`)

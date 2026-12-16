@@ -68,3 +68,30 @@
 - 007Git 01:03: `team-m/reports/007git/BRANCHES-FOR-CEO-INVENTORY-2026-12-16.md` (`735834d7…`): рекомендована **`ceo-view`** (от `pitchline-baseline-2026-12-14` `0a5570a`), механизм: CEO-MIRROR сигнал → 007Git снапшот (temp index) → pregate → push только `ceo-view` → журнал; `main` не трогать.
 - Ветки-кандидаты для CEO сейчас: `pitchline-baseline-2026-12-14` (CEO View pack, 0a5570a), `origin/pitch-solutions-2026-12-10` (d4b3ade, 12.12 — прошлая публикация для CEO), `origin/review/pitchline-billy-gpt11-gwen5` (02bef8d, 06.12 — review/handoff GPT11).
 - Ждёт OWNER: имя ветки; standing GO на зеркалирование; список на удаление; что включать в снапшот; перегенерировать SHA256SUMS бэкапа (N-9).
+
+## Q13 · [РЕШЕНО OWNER 12:45; ждёт CEO] D1 provenance → принят D1-capture `g-d1-20261216-006`
+- OWNER 12:45 («даю GO на твои запросы!»): принял D1-capture 006 как основание для снятия P0-BLOCKED по golden #1; golden #1/rev 3.4 не тронуты.
+- Осталось: **финальный ACCEPT P0–P3 — слово CEO** (пакет v4/дельта у OWNER); errata rev 3.4 — отдельный документ (CEO готовит/OWNER утверждает).
+- QG F1 v0.2 (draft, `55c816a8…`): ждёт оценки CEO; вопросы §9 Q1–Q6/V1–V5 — за 702_1/CEO.
+- Voice fix contract v3: OWNER GO §12; оператор применяет; отчёт ждём; runtime-замер — отдельным GO.
+
+## Q14 · CEO/OWNER: финальный ACCEPT Phase 3a P0–P3 после D1-capture + errata rev 3.4
+- CEO REPLY 02: P0 BLOCKED → OWNER 12:45 принял D1-capture `g-d1-20261216-006` (REPORT `575cd3f6…`, cdpLog `4b3befb0…`, capture-result `f24cab8c…`; verify 007 `566ca508…`).
+- Ждём: финальный ACCEPT P0–P3 от CEO (с учётом D1-capture); статус ранее зафиксированного ACCEPT (00:30) — уточнить; errata rev 3.4 — отдельный документ (CEO готовит/OWNER утверждает).
+- QG F1 v0.2 (`55c816a8…`): 702_1 §9 Q1–Q6/V1–V5 — вопросы к CEO/OWNER (CEO сам решает, что с QG).
+- Voice fix v3: OWNER GO 12:35 → оператор применяет; отчёт/ runtime-замер — отдельный GO.
+
+## Q15 · QG F1 v0.2 · вопросы 702_1 к OWNER/CEO (Q1–Q6 / V1–V5)
+- Файл: `team-m/reports/quality-gate/702_1-QG-F1-v0.2-OWNER-QUESTIONS-2026-12-16.md` (SHA `52f55054a3a62c278113009292bde062e6c67d17728d2000e831aa11123e41e9`, 35 строк).
+- Q1 генератор синтетики (A: `team-m/reports/quality-gate/` не в `tools/`; B: `tools/`).
+- Q2 пороги SYN §7.1 и margins §6.1 — принять как baseline-черновик (A) / скорректировать (B).
+- Q3 held-out: commitment → CEO pick k → прогон → reveal; пол ≥5000 paired voiced frames / ≥3 сегмента ≥1000 / ≥2 трека; PCM-проход отдельно по GO, golden #1 не трогать.
+- Q4 корпус: 12 SYN × 3 SNR + A + held-out; порог A для Level 2 ≥20 окон / ≥3 трека / ≥8↑ / ≥5↓ (сейчас A = 6 окон/1 трек → PARTIAL).
+- Q5 QG-F1-STAB-01 (stabilizeFrames/ensureF1Source R vs L, Node, отдельный GO) — первым шагом после ACCEPT?
+- Q6 QG — независимая ветка-измеритель, не блокирует и не заменяет Phase 3b.
+- V1 co-primary P1=M3 R octave-like rate; P2=M4 R sustained n≥3 rate/ΣD_cov; α=0.025; paired block bootstrap 5с/2000/seed 20261216.
+- V2 правила исключения R1–R8 (CTRL-01..03 вне primary ±0.25с; REG-01..06 вне aggregate; REG-05=CTRL-01, REG-06=CTRL-03 один раз; CTRL-05 отозван → REG-04).
+- V3 канон длительности: строгий run n≥2, sustained n≥3 (D_cov ≥85.33 мс); D_cov=((n−1)h+F)/sr; baseline пересчитать (R 136/64, L 52/40 provisioning).
+- V4 pYIN: P-only = максимум PARTIAL (comparator-only); полный QG PASS только S + A + held-out.
+- V5 S/A/P не сливать в одну accuracy; на adjudicated окнах A приоритет над P.
+- Границы: ответы не дают GO на код/детектор/пороги/golden/rev3.4/Voice/runtime. Нужны к утверждению QG v0.2; **не блокируют D1/Voice**.

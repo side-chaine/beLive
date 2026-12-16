@@ -1,0 +1,21 @@
+# 08 · CHANGES · журнал обновлений (что менялось и какие SHA)
+
+**as_of:** 2026-12-16T13:20+03:00 · **stateSha (актуальный):** `7fc1ff9f54a67cfd545ca29d464c973d3d0d1ac820f6b4b15e9dc39d73654f9b`
+> Ветка `ceo-view`: commit — заполняет 007Git при пуше (пока «—»).
+
+| дата/время (MSK) | stateSha | что изменилось | zip SHA / commit |
+|---|---|---|---|
+| 16.12 ~00:15 | `f2c416fb…` | Пакет v1 (989 файлов): EOD-хендофф 15.12 + state; CEO REPLY 01 проверка | zip `c105651c…` · commit — |
+| 16.12 00:30–00:40 | `0c5dc1a1…` → `9af3a1cf…` | Исправлена устаревшая строка CEO-VIEW («6 TASK ждут GO»→ запущены); цепочка 001→002→001→009 завершена (STAGE1–4, CHAIN-FINAL-SUMMARY); CEO REPLY 01 зарегистрирован | дельты 0030/0040 · commit — |
+| 16.12 01:05–01:14 | `56fee44c…` | Пакет v3 `2a40ce89…` (1003 файла): STAGE1–4, OWNER-DECISIONS (§1–5), DRIFT-REGISTRY, PROBE-006, ветка `ceo-view` создана (`f36e13d`, seed `0a5570a`) | zip `2a40ce89…` · commit — |
+| 16.12 10:55–11:15 | `54bf4e41…` | Чат-слайсы (01-STATE/02-CHAIN/03-SOURCES, 03-SOURCES → 5 частей); `_ceo-UPDATE` (`89fa504b…`); state 10:55 | zip `cff8a8db…` (v3-fix) · commit — |
+| 16.12 12:55 | `fc9c91f5…` | **D1-capture 006** `g-d1-20261216-006` (REPORT `575cd3f6…`, cdpLog `4b3befb0…`, capture-result `f24cab8c…`; verify 007 `566ca508…`); OWNER 12:45 принял как основание снятия P0-BLOCKED; QG v0.2 (`55c816a8…`); Voice fix v3 + OWNER GO; CEO REPLY 02 (`88d31a8d…`) зарегистрирован | zip `ebdf9a28…` (v4, 1024 файла) · commit — |
+| 16.12 13:05 | `fbaf4c40…` | + QG F1 v0.2 Q/V лист 702_1 (`52f55054…`, 35 стр.): Q1–Q6/V1–V5 к OWNER/CEO | zip `1252a26c…` (v5, 1025 файлов) · commit — |
+| 16.12 13:20 | `7fc1ff9f…` | **Канал обмена с CEO → ветка `ceo-view`** (`docs/ceo-view/`); чат — пинги; zip — фолбэк. Собран CEO-фейсинг каталог `CEO-BRANCH/` (этот) | commit — (007Git) |
+
+| 16.12 ~13:01 | `f7ba71c0…` | refresh: HEAD `37f3240` (`_h`-снимок 006, doc-only), DIRTY 463; Voice-правки в дереве (оператор, отчёт ждём) | commit — |
+
+## Как узнать, что устарело
+- Сравните `stateSha` в сообщении/пинге с `stateSha` в `00-README.md`/`01-STATE.md`.
+- Если не совпал — откройте последнюю строку этой таблицы и `01-STATE.md`: там актуальное.
+- Полные SHA артефактов — `SHA256SUMS.txt` (этот каталог) + `07-D1-CAPTURE/SHA256SUMS.txt` и т.д.

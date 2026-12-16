@@ -1,10 +1,18 @@
-# CEO-MIRROR → CEO GPT-11 · ЕДИНЫЙ ПАКЕТ (v3) · 2026-12-16 01:12 MSK
+# CEO-MIRROR → CEO GPT-11 · ЕДИНЫЙ ПАКЕТ (v5) · 2026-12-16 13:05 MSK
 
-**READ FIRST: stateSha=429902963037788b753634877a9b5757e40243f72e2f4fcc233fa2df8ffda195 · as_of=2026-12-16T01:12+03:00**
+**READ FIRST: stateSha=fbaf4c40b289923c1a643148bd67bdca28b8e8da571ed13a1f20723d7d90038f · as_of=2026-12-16T13:05+03:00**
 (sha256 = `02-CEO-VIEW.md`; процитируйте его в ответе — если другое, контекст мог устареть.)
 
 **От:** CEO-MIRROR (единственный сборщик пакетов для CEO — слово OWNER 16.12). **Кому:** CEO GPT-11 · **Копия:** OWNER, 007.
-**v3 заменяет** v2 (`54a2d5bd…`, 01:05) и v1 (`c105651c…`, 00:15). Файл тот же по имени; старые SHA — история.
+**v5 заменяет** v4 (`ebdf9a28…`), v3 (`2a40ce89…`), v2 (`54a2d5bd…`) и v1 (`c105651c…`) — файл тот же по имени; старые SHA — история.
+
+**Новое в v5:** `sources/702_1-QG-F1-v0.2-OWNER-QUESTIONS-2026-12-16.md` (`52f55054…`, 35 строк) — 1-страничный список вопросов Q1–Q6/V1–V5 к OWNER/CEO по QG F1 v0.2 (не блокируют D1/Voice; нужны к утверждению QG v0.2); state 13:05.
+
+## Что нового в v4 (после 01:12)
+- **`d1-capture-2026-12-16/`** — producer capture 006 `g-d1-20261216-006`: `REPORT.md` (`575cd3f6…`), `cdpLog.json` (`4b3befb0…`), `capture-result.json` (`f24cab8c…`), `SHA256SUMS.txt` (`d8ccfae7…`), `capture-d1.js`, `canon.mjs`, raw-мета (`B0..B3-meta`, `capture-run.json`). 4 хита B0–B3 с **реальными callFrameId+breakpointId**; слои R/C/L = golden SHA (`74dbf938…`/`7558eb6f…`/`dd5e37e9…`), PCM `b95a18c0…`; большие layer/raw не дублированы (их SHA — в SHA256SUMS).
+- `sources/` += `PHASE3A-D1-CAPTURE-VERIFY-007-2026-12-16.md` (`566ca508…`), `PHASE3A-D1-PROVENANCE-CHECK-2026-12-16.md` (`d110cebe…`), `007-OWNER-DECISIONS-2026-12-16.md` (`9ea9b857…`), `702_1-QUALITY-GATE-F1-v0.2-2026-12-16.md` (`55c816a8…`), `VOICE-FIX-CONTRACT-v2` (`19c6e102…`), `-v3-ERRATA` (`131e9cd4…`), `STAGE4-009-FINAL-REVIEW` (`89a46423…`).
+- `CEO-OUTPUTS/` += `2026-12-16_CEO-REPLY-02.md` (`88d31a8d…`).
+- state 12:55: **OWNER 12:45 принял D1-capture как основание снятия P0-BLOCKED**; golden #1/rev 3.4 не тронуты; **финальный ACCEPT P0–P3 — за CEO**; Voice fix v3 — OWNER GO §12 (оператор применяет).
 
 ## Что нового в v3 (после 01:05)
 - **PROBE-006 (замер 006, OWNER GO):** `chain/PROBE-006-VOICE-2026-12-16.md` (`1533e7ff…`) + `.json` (`9f4e03d9…`).
