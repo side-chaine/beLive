@@ -96,3 +96,6 @@ stateSha на момент сборки: `fbaf4c40b289923c1a643148bd67bdca28b8e8
 
 ## 14. Обновление 16.12 18:45 (SYN verify CONFIRMED; «Контуры»; F1 runtime design; OWNER §21)
 - stateSha `7a8d7bab…`; SYN verify `5f88e44a…` (CONFIRMED, PASS 9/FAIL 3/INC 0, 95 стр.); 006 SYN report `6ba3387f…`/`14fdb240…`; addendum `5e73301c…`; F1 runtime design `c7ed3074…` (DESIGN ONLY); OWNER §21 `3b2cb587…` (§1–21 в 09-OWNER-DECISIONS); errata capture-run факт `815a401a…`; CEO-BRANCH 53 файла, SHA256SUMS (см. MANIFEST); `04-PENDING` `1495649a…`; `_ceo.md` `1f69b50f…`; `08-CHANGES` `639d8d26…` (+строка 18:45, строка 18:05 commit=`6286846`).
+
+## 15. Обновление 16.12 19:05 (QG F1 v0.2.3 DRAFT)
+- stateSha `94ae7fcc…`; QG v0.2.3 `a147ba97…` (402 стр., 66 669 B; §2.1 «Контуры» + §7.4 SYN baseline + §12 open v0.3; пороги не менялись; DRAFT/DESIGN INPUT); commit HEAD `d7c3f825`; `04-PENDING` `7b450e11…`; `_ceo.md` `31df47ea…`; `08-CHANGES` `1b92cd4d…` (+строка 19:05; строка 18:45 commit=`d7c3f825`); `00-README` `9a762a72…`; `09-OWNER-DECISIONS` без изменений (`3b2cb587…`); CEO-BRANCH 54 файла, SHA256SUMS `22fa3389…`.

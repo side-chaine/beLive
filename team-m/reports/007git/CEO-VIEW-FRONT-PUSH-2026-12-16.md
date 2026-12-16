@@ -162,3 +162,33 @@
 - **src/:** без изменений (`git diff ceo-view~1 ceo-view -- src` = 0 файлов); png/media не добавлялись.
 - **Pregate:** `tsc --noEmit` 0 ошибок ✓; `vite build` ✓. Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316) — тот же baseline; push не блокируют.
 - **Remote:** `ceo-view` = `6286846`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).
+
+---
+
+# Update 9 · 2026-12-16 18:54 MSK — SYN verify CONFIRMED, QG contours addendum, F1 runtime design (design only)
+
+- **GO:** OWNER через 007 ~18:55 (SYN verify CONFIRMED, «Контуры» addendum, F1 runtime design, OWNER §21, state 18:45; push только `ceo-view`).
+- **Коммит:** `d7c3f82506b41cf9beca9547534d6cda9c049014` (parent `6286846`), message `ceo-view snapshot 2026-12-16 18:54 MSK — SYN verify CONFIRMED, QG contours addendum, F1 runtime design (design only)`, tree `e8ed3f7c053b6a2f954052362db3911b1681d29b`, 6 249 файлов / 109 822 094 B.
+- **Push:** OK `6286846..d7c3f82 ceo-view -> ceo-view` (marker `task=ceo-view-front-2026-12-16-i`); журнал `PUSH ALLOW … sha=d7c3f82…`.
+- **CEO-фронт:** CEO-BRANCH = 53 файла (было 40); `SHA256SUMS.txt` = `be3ec4ec265aa3fd0405fea8945f23a2ba4ba08fce1c1673a1831322ca9bcba7` (50 записей); docs/ceo-view = 58 записей (53 фронт + 5 архив).
+- **Проверка blob'ов (все через SHA256SUMS, `hash-object --no-filters`):** 50/50 совпали, 0 mismatches. Точечно: `01-STATE.md` = `7a8d7bab…f9f0f` ✓, `00-_ceo.md` = `1f69b50f…4f3a9` ✓, `04-PENDING-APPROVAL.md` = `1495649a…79e9e` ✓, `08-CHANGES.md` = `73f717ab…4e0bd` ✓, `09-OWNER-DECISIONS.md` = `3b2cb587…01de1` ✓ (§1–21).
+- **stateSha:** живой `team-m/ceo/CEO-VIEW.md` = `7a8d7babbeeafa3d6919fa446c65b25c33e18370c09da1ab2cbaeda68f1f9f0f` = `01-STATE.md`.
+- **Новое в `05-QG-F1-v0.2/`:** SYN verify, «Контуры» addendum, F1 runtime design, 006 SYN report (md+json), `syn/` лёгкие (manifest/validation/скрипты/out-json) — WAV/большие файлы НЕ добавлялись (в снапшоте 0 wav; `team-m/reports/quality-gate/syn/*.wav` отсечены фильтром).
+- **src/:** без изменений (`git diff ceo-view~1 ceo-view -- src` = 0 файлов).
+- **Pregate:** `tsc --noEmit` 0 ошибок ✓; `vite build` ✓. Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316) — тот же baseline; push не блокируют.
+- **Remote:** `ceo-view` = `d7c3f82`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).
+
+---
+
+# Update 9 · 2026-12-16 18:54 MSK — SYN verify CONFIRMED, QG contours addendum, F1 runtime design (design only)
+
+- **GO:** OWNER через 007 ~18:55 (SYN verify CONFIRMED, «Контуры» addendum, F1 runtime design, OWNER §21; push только `ceo-view`).
+- **Коммит:** `d7c3f82506b41cf9beca9547534d6cda9c049014` (parent `6286846`), message `ceo-view snapshot 2026-12-16 18:54 MSK — SYN verify CONFIRMED, QG contours addendum, F1 runtime design (design only)`, tree `e8ed3f7c053b6a2f954052362db3911b1681d29b`, 6 249 файлов / 109 822 094 B.
+- **Push:** OK `6286846..d7c3f82 ceo-view -> ceo-view` (marker `task=ceo-view-front-2026-12-16-i`); журнал `PUSH ALLOW … sha=d7c3f82…` (18:56:46). Повторная попытка после потери вывода: `Everything up-to-date` + `ls-remote` показал origin на `d7c3f82`. Позже сеть до github стала недоступна (transient) — живая перепроверка повторится при доступности.
+- **CEO-фронт:** CEO-BRANCH = 53 файла; `SHA256SUMS.txt` = `be3ec4ec265aa3fd0405fea8945f23a2ba4ba08fce1c1673a1831322ca9bcba7` (50 записей); docs/ceo-view = 58 записей (53 фронт + 5 архив).
+- **Проверка blob'ов (все через SHA256SUMS, `hash-object --no-filters`):** 50/50 совпали, 0 mismatches. Точечно: `01-STATE.md` = `7a8d7bab…f1f9f0f` ✓, `00-_ceo.md` = `1f69b50f…4e4f3a9` ✓, `04-PENDING-APPROVAL.md` = `1495649a…6fc79e9e` ✓, `08-CHANGES.md` = `73f717ab…b5a4e0bd` ✓, `09-OWNER-DECISIONS.md` = `3b2cb587…de01de1` ✓ (§1–21).
+- **stateSha:** живой `team-m/ceo/CEO-VIEW.md` = `7a8d7babbeeafa3d6919fa446c65b25c33e18370c09da1ab2cbaeda68f1f9f0f` = `01-STATE.md`.
+- **Новое в `05-QG-F1-v0.2/`:** `702_1-SYN-VERIFY-2026-12-16.md`, `702_1-QG-F1-CONTOURS-ADDENDUM-2026-12-16.md`, `702_1-F1-RUNTIME-KNOWN-TRUTH-VALIDATION-DESIGN-2026-12-16.md`, 006 SYN report (md/json), `syn/` лёгкие (manifest, validation, gen/capture/validate скрипты) — WAV/большие не добавлялись.
+- **Замечание (сборка):** temp index дважды ловил stale lock / терял вывод команды; пересобрано на чистом index12 без потери данных. Канон (реальный индекс) не трогался.
+- **src/:** без изменений (`git diff ceo-view~1 ceo-view -- src` = 0 файлов).
+- **Pregate:** `tsc --noEmit` 0 ошибок ✓; `vite build` ✓. Baseline-тесты: <заполняется>.

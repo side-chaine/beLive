@@ -1,6 +1,6 @@
-# 04 · PENDING-APPROVAL · что ждёт (обновлено 16.12 18:45)
+# 04 · PENDING-APPROVAL · что ждёт (обновлено 16.12 19:05)
 
-**stateSha:** `7a8d7babbeeafa3d6919fa446c65b25c33e18370c09da1ab2cbaeda68f1f9f0f` · **as_of:** 2026-12-16T18:45+03:00 · **commit:** ceo-view `6286846` (17:59 — REPLY-05 registered/HEAD sync) → новый commit после пуша 007Git.
+**stateSha:** `94ae7fcc60e13cec96df445d47d1f05e190168b3034533eed6b39f5886407707` · **as_of:** 2026-12-16T19:05+03:00 · **commit:** ceo-view `d7c3f825` (18:54 — SYN verify CONFIRMED, «Контуры», F1 runtime design) → новый commit после пуша 007Git.
 
 > **OWNER §21 (~18:45, `3b2cb587…`) «ок, фиксируй и Go дальше»:** SYN verify CONFIRMED принят; **GO: QG v0.2.3 draft** (702_1); **F1 runtime design — design only**; приоритет: A-корпус (окна OWNER) → held-out → QG validation; SYN-находки — отдельными GO; новых пунктов для CEO нет.
 > **CEO REPLY 05 (~17:56, `b372f05c…`, 99 стр.):** snapshot `e6ac5919` (stateSha `14b32153…`) принят; **STAB-01 — ACCEPT/CONFIRMED в пределах измерительного scope**; **SYN — возражений нет, GO уже есть (OWNER §20)**; A — ждём разметку OWNER; held-out — отдельно; F1 runtime validation — отдельный будущий контур; N-03→N-02→N-01 — не запускать автоматически; новых GO/решений OWNER не требуется. Замечание по commit HEAD — исправлено (HEAD = `e6ac5919` во всех доках).
@@ -21,7 +21,7 @@
 | **Adjudicated real (A)** | 🟡 **OWNER собирает октавные метки** | 3 трека (`From the Inside`, `In The End`, `Breaking the Habit`; скриншот + мм:сс + ↑/↓) → 702_1 оформит A; порог Level 2 ≥20 окон / ≥3 трека / ≥8↑ / ≥5↓. |
 | **Held-out** | ⏳ позже | отдельный нетронутый срез; отдельным GO. |
 | **F1 runtime known-truth validation** | 📄 **DESIGN ONLY** (не запуск) | `702_1-F1-RUNTIME-KNOWN-TRUTH-VALIDATION-DESIGN-2026-12-16.md` (`c7ed3074…`, 88 стр.): R0 pure tail (Node) + R1 end-to-end Chrome-runner (`ensureF1Source`); 8 открытых вопросов (§7); запуск — отдельным GO. |
-| **«Контуры» addendum → QG v0.2.3** | 🔄 **QG v0.2.3 draft — IN PROGRESS (GO OWNER §21)** | Addendum `702_1-QG-F1-CONTOURS-ADDENDUM-2026-12-16.md` (`5e73301c…`, 50 стр.) в след. редакцию (v0.2.2 не переписывается); 702_1 собирает v0.2.3 draft (v0.2.2 + addendum + SYN results справочно; пороги не менять; открытые для v0.3: boundary probes 58/1080 Гц, inherited def, F1 runtime validation). |
+| **QG v0.2.3 (DRAFT: «Контуры» + SYN baseline)** | 📄 **DRAFT READY — ждёт review OWNER/CEO (по желанию; не блокирует)** | `702_1-QUALITY-GATE-F1-v0.2.3-2026-12-16.md` (`a147ba97…`, 402 стр., 66 669 B; §2.1 «Контуры» — addendum `5e73301c…`, 8 условий; §7.4 SYN offline run baseline — PASS 9/FAIL 3/INC 0, findings SYN-01/07/08/06/09/11; §12 open для v0.3 — boundary probes 58/1080 Гц, inherited def, F1 runtime design only + 8 вопросов, A + held-out). Пороги/канон V3/margins/Q/V не менялись; Q1–Q6 OWNER A; V1–V5 CEO; v0.2.2 — история; **DRAFT/DESIGN INPUT, не gate**; LP-path и ссылка REPLY-03 исправлены. |
 | **Очередь** | — | A-корпус (окна OWNER, 3 трека) → held-out → QG validation → детектор-исследования (SYN-находки — кандидаты, отдельными GO); QG v0.2.3 draft (702_1); F1 runtime validation — отдельный будущий контур. N-03→N-02→N-01 — не запускать автоматически (отдельные GO). |
 
 ## Границы
