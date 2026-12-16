@@ -95,3 +95,7 @@
 - V4 pYIN: P-only = максимум PARTIAL (comparator-only); полный QG PASS только S + A + held-out.
 - V5 S/A/P не сливать в одну accuracy; на adjudicated окнах A приоритет над P.
 - Границы: ответы не дают GO на код/детектор/пороги/golden/rev3.4/Voice/runtime. Нужны к утверждению QG v0.2; **не блокируют D1/Voice**.
+
+## Q16 · OWNER: GO на runtime-замер PROBE-006 (пост-фикс Voice)
+- Voice-патч P0+P1 применён оператором (данные 007 13:35: tsc 0, targeted 51/51, golden 11/11 OK; файл-отчёт на 13:40 в reports не найден — уточнить у 007/оператора).
+- Ждёт **отдельного OWNER GO** на runtime-замер (006+702_1) — проверить фикс Voice в whole/fullscreen (ожидаем: whole@0 без обрезки 1301/1313; покрытие voice в whole ↑; нет вакуумного stepSec).

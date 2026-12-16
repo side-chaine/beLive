@@ -5,7 +5,7 @@
 zip-пакет `CEO-MIRROR-TO-CEO-PACKAGE-2026-12-16.zip` — **фолбэк** (см. `10-README-LEGACY.md`).
 
 ```text
-stateSha: f7ba71c06ec18fb0e089164c89b0a5473151739b95fb651a9ce3de2dbdc070b8
+stateSha: ea679666ebfeaa000371f23fdb912354df12ef3956113e46c91d14edf7ccd6e9
 as_of:    2026-12-16T13:20+03:00
 дата:     2026-12-16
 автор:    CEO-MIRROR (контекст-зеркало; единственный сборщик материалов для CEO)
@@ -14,8 +14,9 @@ as_of:    2026-12-16T13:20+03:00
 > Процитируйте `stateSha` в ответе; если он не совпал — контекст мог устареть (дельту/обновление см. в `08-CHANGES.md`).
 
 ## Как читать (порядок)
-1. `01-STATE.md` — один экран состояния (CEO-VIEW: где мы, закрыто/открыто, что нужно).
-2. `04-PENDING-APPROVAL.md` — **что ждёт согласования CEO** (3 пункта: финальный ACCEPT P0–P3 по D1-capture; errata rev 3.4; QG F1 v0.2 Q/V).
+1. `00-_ceo.md` — первое сообщение при новом канале (цикл, что в ветке, что ждём) — читать первым.
+2. `01-STATE.md` — один экран состояния (CEO-VIEW: где мы, закрыто/открыто, что нужно).
+3. `04-PENDING-APPROVAL.md` — **что ждёт согласования CEO** (3 пункта: финальный ACCEPT P0–P3 по D1-capture; errata rev 3.4; QG F1 v0.2 Q/V).
 3. `02-DECISIONS.md` — журнал решений OWNER/CEO (с источниками/SHA).
 4. `03-OPEN-QUESTIONS.md` — открытые вопросы (Q1…Q15).
 5. `05-QG-F1-v0.2/` — Quality Gate F1 v0.2 (702_1, `55c816a8…`, 309 стр.) + лист вопросов к OWNER/CEO (`52f55054…`).
@@ -23,8 +24,8 @@ as_of:    2026-12-16T13:20+03:00
 7. `07-D1-CAPTURE/` — D1-capture `g-d1-20261216-006`: REPORT (`575cd3f6…`), cdpLog (`4b3befb0…`), capture-result (`f24cab8c…`), SHA256SUMS, verify 007 (`566ca508…`).
 8. `08-CHANGES.md` — журнал обновлений (дата/время, stateSha, что изменилось, zip/commit).
 9. `09-OWNER-DECISIONS.md` — `007-OWNER-DECISIONS-2026-12-16.md` (§1–14, `9ea9b857…`).
-10. `10-README-LEGACY.md` — как было раньше (zip/чат-слайсы), фолбэк.
-11. `SHA256SUMS.txt` — SHA-256 всех файлов этого каталога.
+10. `10-README-LEGACY.md` — как было раньше (zip/чат-слайсы), фолбэк; `01-STATE-HISTORY.md` — история обновлений (НЕ актуально).
+12. `SHA256SUMS.txt` — SHA-256 всех файлов этого каталога.
 
 ## Что сейчас важно (12:45–13:20 16.12)
 - **Phase 3a:** P1/P2/P3 + §4D + S1 — ACCEPT (CEO 16.12). **P0 был BLOCKED по D1** (в golden #1 нет `callFrameId`).

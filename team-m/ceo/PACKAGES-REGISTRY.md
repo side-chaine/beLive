@@ -69,3 +69,9 @@ stateSha на момент сборки: `fbaf4c40b289923c1a643148bd67bdca28b8e8
 
 - OWNER GO: основной канал — **ветка `ceo-view`** (каталог `docs/ceo-view/` в ветке; 007Git кладёт/пушит); чат — только пинги; zip `CEO-MIRROR-TO-CEO-PACKAGE-2026-12-16.zip` — фолбэк.
 - CEO-фейсинг канон у CEO-MIRROR: `team-m/ceo/CEO-BRANCH/` (00-README, 01-STATE, 02-DECISIONS, 03-OPEN-QUESTIONS, 04-PENDING-APPROVAL, 05-QG-F1-v0.2/, 06-VOICE-FIX/, 07-D1-CAPTURE/, 08-CHANGES.md, 09-OWNER-DECISIONS.md, 10-README-LEGACY.md, SHA256SUMS.txt).
+
+## 7. CEO-BRANCH (ветка `ceo-view` → `docs/ceo-view/`) — канон для CEO, 16.12 13:50
+
+- Каталог `team-m/ceo/CEO-BRANCH/` — 21 файл (вкл. `00-_ceo.md`, `01-STATE.md`, `01-STATE-HISTORY.md`, `04-PENDING-APPROVAL.md`), `SHA256SUMS.txt` `a1f264c1…`.
+- `_ceo.md` (новый, канал подключён) — `4e2acdf5…`; `stateSha` = `ea679666…` (ша `01-STATE.md`).
+- 007Git пушит в `docs/ceo-view/` ветки `ceo-view`; `main` не трогать. Zip — фолбэк (`1252a26c…`).

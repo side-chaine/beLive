@@ -178,3 +178,13 @@ GO OWNER: «<дословная цитата>» (<дата/время>)
 
 - Каждый прогон бэкапа пишет в **новую** папку `/home/nikit/belive-backups/<YYYY-MM-DD-HHMM>/`; существующие бэкапы не перезаписываются.
 - Если файл бэкапа изменился после SHA256SUMS — не «чинить молча»: сохранить старый SHA-файл как `SHA256SUMS.<дата-время>`, перегенерировать с audit-строкой, записать в отчёт.
+
+### Приложение A · обновление 2026-12-16 13:12 MSK
+
+- **Канал CEO = ветка `ceo-view`.** `docs/ceo-view/` на этой ветке — **CEO-фронт** (каталог из `team-m/ceo/CEO-BRANCH/`: 00-README, 01-STATE, 02-DECISIONS, 03-OPEN-QUESTIONS, 04-PENDING-APPROVAL, 05-QG-F1-v0.2/, 06-VOICE-FIX/, 07-D1-CAPTURE/, 08-CHANGES, 09-OWNER-DECISIONS, 10-README-LEGACY, SHA256SUMS.txt).
+- **Zip-пакет CEO-MIRROR-TO-CEO-PACKAGE-*zip — фолбэк** (напр. если CEO не может читать ветку). Канон целей: `team-m/ceo/` в репо; витрина ветки: `docs/ceo-view/`.
+- Старый CEO-фронт (CEO-VIEW.md/MANIFEST.md/screenshots 2026-12-14) хранится в `docs/ceo-view/archive-2026-12-14/`.
+- Снапшот: temp index как в Приложении A; commit message `ceo-view snapshot YYYY-MM-DD HH:MM MSK — <что>`; push только `ceo-view`, `main` не трогать (`git ls-remote origin refs/heads/ceo-view refs/heads/main`).
+- Исключение из лимита 2 МБ: тестовые фикстуры, без которых краснеет tsc (напр. `public/Json/*pitchviz-v1.json` 2.2–2.3 МБ) — включаются.
+- Pregate на 2026-12-16: `tsc --noEmit` 0 ошибок, `verify:typecheck` ✓, `vite build` ✓; baseline-тесты фиксируются, push в `ceo-view` не блокируют.
+- Репо стало private (2026-12-16): GitHub API без auth → 404; SSH (`git ls-remote`, push) работает как раньше.
