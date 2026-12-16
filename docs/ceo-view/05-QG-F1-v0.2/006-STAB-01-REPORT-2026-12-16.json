@@ -1,0 +1,476 @@
+{
+  "report": "006-STAB-01-REPORT-2026-12-16",
+  "author": "006",
+  "date": "2026-12-16",
+  "protocol": "team-m/reports/quality-gate/702_1-STAB-01-PROTOCOL-2026-12-16.md sha256 c556422883c0af66088dc792d2553202f8f568b78af5dedc8e21ad477037d7d7",
+  "mode": "read-only Node (vitest environment node, no DOM/browser); src/configs/golden #1/rev 3.4 untouched; artifacts in team-m/reports/quality-gate/stab01/",
+  "command": "STAB01_HEAD=$(git rev-parse --short HEAD) STAB01_DIRTY=$(git status --porcelain | wc -l) STAB01_SRC_PORCELAIN=$(git status --porcelain src/ | wc -l) npx vitest run --config team-m/reports/quality-gate/stab01/vitest.config.ts",
+  "artifacts": {
+    "dir": "team-m/reports/quality-gate/stab01/",
+    "vitest.config.ts": "5f22cfdf17efd02bb34d4854197c84c08d93cde1fe348a45b90c8e9c9e5bbe56",
+    "stab01.test.ts": "c44f827c60a3f3855964ffe2f5b70c637a2cae830978701531ebde6eabec39fc",
+    "stab01-result.json": "10d715882b9bb6e26f1b9183fb38643c06aeb53ca068f008dbb09e1634033f37"
+  },
+  "verdict": "PASS",
+  "verdictRationale": [
+    "все 6 входных SHA совпали (raw/R.json, layer-R, layer-L, layer-L-stats.det, raw/meta, golden-04); raw/R vs layer-R identity 18583/18583",
+    "чистый хвост stabilizeFrames -> f1RowsToFrames/buildF1Source -> buildContour выполнен на всех 18583 кадрах детерминированно (rawUnmutated=true, directCallSameAsSource=true, timeControl violations=0, max 0.3333 ms <= 0.5 ms)",
+    "базовые числа сошлись: 18583 frames, raw voiced 11355, L voiced&&f0 11315, statsDet points 11355/gaps 40/jumpsAfter 186",
+    "таблицы (a)-(d) полные: классы (7 шт. с count/first5 t/примерами), excerpt 1265, REG-01..06 (n 43/36/34/37/31/28), идемпотентность, 6 OWNER-окон (raw/st/L, up/down, fixed/kept/new, core no-guard)",
+    "код/golden не изменены: входы SHA те же; git status --porcelain src/ = 82 до и 82 после; DIRTY 465; новые файлы только в team-m/reports/quality-gate/stab01/",
+    "NOT-VERIFIABLE перечислены (ensureF1Source end-to-end: decodeVocals/OfflineAudioContext — DOM; L->stabilizeFrames N/A)"
+  ],
+  "keyFacts": {
+    "scenarioA": {
+      "frames": 18583,
+      "f1Voiced": 11558,
+      "lVoiced": 11315,
+      "rawVoiced": 11355,
+      "bothVoiced": 11315,
+      "f1OnlyVoiced": 243,
+      "lOnlyVoiced": 0,
+      "bothUnvoiced": 7025,
+      "agreementPct": 98.6924,
+      "equalExact": 0,
+      "equalQuant": 7065,
+      "equalQuantPctOfBoth": 62.44,
+      "absDeltaMedianCents": 19.0128,
+      "absDeltaP95NearestRankCents": 665.3215,
+      "octaveLike950to1450c": 245,
+      "octaveLikeUp": 137,
+      "octaveLikeDown": 108,
+      "classes": {
+        "gap_fill": 203,
+        "median_smooth": 2323,
+        "midiF_snap": 0,
+        "voiced_mismatch": 17,
+        "quantization_only": 6783,
+        "other": 2232,
+        "unchanged": 7025
+      },
+      "otherBreakdown": {
+        "lt50c": 921,
+        "from50to950c": 1122,
+        "octaveLike950to1450c": 134,
+        "gt1450c": 55,
+        "direction": {
+          "up": 1110,
+          "down": 1122
+        }
+      },
+      "midiFChangedDetail": {
+        "total": 1123,
+        "coMedianSmooth": 1123,
+        "coGapFill": 0,
+        "standaloneMidiUnchanged": 0,
+        "deltaHist": {
+          "12": 441,
+          "24": 86,
+          "36": 17,
+          "48": 2,
+          "-24": 153,
+          "-12": 405,
+          "-36": 19
+        }
+      },
+      "contour": {
+        "points": 18583,
+        "pointsVoiced": 9909,
+        "pointsCentsNonNull": 11558,
+        "segments": 927,
+        "notes": 408,
+        "gapsMinus1": 926,
+        "layerLStats": {
+          "points": 11355,
+          "voicedOut": 11315,
+          "gaps": 40,
+          "jumpsAfter": 186
+        }
+      }
+    },
+    "scenarioB": {
+      "excerpt": {
+        "i0": 9797,
+        "i1": 11061,
+        "n": 1265,
+        "f1Voiced": 943,
+        "lVoiced": 923,
+        "bothVoiced": 923,
+        "f1OnlyVoiced": 20,
+        "agreementPct": 98.419,
+        "equalExact": 0,
+        "equalQuant": 601,
+        "medianAbsDeltaCents": 20.131,
+        "p95AbsDeltaCents": 545.0084,
+        "octaveLike": 15,
+        "octaveLikeUp": 7,
+        "octaveLikeDown": 8,
+        "classes": {
+          "gap_fill": 16,
+          "median_smooth": 178,
+          "midiF_snap": 0,
+          "voiced_mismatch": 1,
+          "quantization_only": 575,
+          "other": 173,
+          "unchanged": 322
+        }
+      },
+      "regWindows": [
+        {
+          "id": "REG-01",
+          "windowSec": [
+            372.42,
+            373.35
+          ],
+          "n": 43,
+          "classes": {
+            "gap_fill": 0,
+            "median_smooth": 5,
+            "midiF_snap": 0,
+            "voiced_mismatch": 0,
+            "quantization_only": 31,
+            "other": 7,
+            "unchanged": 0
+          },
+          "equalExact": 0,
+          "equalQuant": 34,
+          "medianAbsDeltaCents": 4.0043,
+          "p95AbsDeltaCents": 404.2466,
+          "octaveLike": 1,
+          "up": 0,
+          "down": 1
+        },
+        {
+          "id": "REG-02",
+          "windowSec": [
+            147.91,
+            148.69
+          ],
+          "n": 36,
+          "classes": {
+            "gap_fill": 0,
+            "median_smooth": 4,
+            "midiF_snap": 0,
+            "voiced_mismatch": 0,
+            "quantization_only": 30,
+            "other": 2,
+            "unchanged": 0
+          },
+          "equalExact": 0,
+          "equalQuant": 32,
+          "medianAbsDeltaCents": 1.5359,
+          "p95AbsDeltaCents": 399.8286,
+          "octaveLike": 0
+        },
+        {
+          "id": "REG-03",
+          "windowSec": [
+            302.68,
+            303.42
+          ],
+          "n": 34,
+          "classes": {
+            "gap_fill": 0,
+            "median_smooth": 0,
+            "midiF_snap": 0,
+            "voiced_mismatch": 0,
+            "quantization_only": 30,
+            "other": 4,
+            "unchanged": 0
+          },
+          "equalExact": 0,
+          "equalQuant": 30,
+          "medianAbsDeltaCents": 6.5012,
+          "p95AbsDeltaCents": 407.6909,
+          "octaveLike": 0
+        },
+        {
+          "id": "REG-04",
+          "windowSec": [
+            116.83,
+            117.63
+          ],
+          "n": 37,
+          "classes": {
+            "gap_fill": 0,
+            "median_smooth": 6,
+            "midiF_snap": 0,
+            "voiced_mismatch": 0,
+            "quantization_only": 24,
+            "other": 7,
+            "unchanged": 0
+          },
+          "equalExact": 0,
+          "equalQuant": 26,
+          "medianAbsDeltaCents": 20.0097,
+          "p95AbsDeltaCents": 412.9004,
+          "octaveLike": 0
+        },
+        {
+          "id": "REG-05",
+          "windowSec": [
+            211.95,
+            212.62
+          ],
+          "n": 31,
+          "classes": {
+            "gap_fill": 0,
+            "median_smooth": 13,
+            "midiF_snap": 0,
+            "voiced_mismatch": 0,
+            "quantization_only": 13,
+            "other": 5,
+            "unchanged": 0
+          },
+          "equalExact": 0,
+          "equalQuant": 19,
+          "medianAbsDeltaCents": 21.8047,
+          "p95AbsDeltaCents": 1500.4795,
+          "octaveLike": 2,
+          "up": 1,
+          "down": 1
+        },
+        {
+          "id": "REG-06",
+          "windowSec": [
+            230.05,
+            230.65
+          ],
+          "n": 28,
+          "classes": {
+            "gap_fill": 0,
+            "median_smooth": 0,
+            "midiF_snap": 0,
+            "voiced_mismatch": 0,
+            "quantization_only": 22,
+            "other": 6,
+            "unchanged": 0
+          },
+          "equalExact": 0,
+          "equalQuant": 22,
+          "medianAbsDeltaCents": 7.6419,
+          "p95AbsDeltaCents": 400.8952,
+          "octaveLike": 0
+        }
+      ]
+    },
+    "scenarioC": {
+      "pass1_vs_raw": {
+        "midiChanged": 2526,
+        "midiFChanged": 1123
+      },
+      "pass2_vs_pass1": {
+        "midiChanged": 441,
+        "midiFChanged": 141
+      },
+      "idempotent": false,
+      "layerL": "N/A — L is not F1Row"
+    },
+    "scenarioD": [
+      {
+        "id": "REG-01",
+        "truth": 59,
+        "truthNote": "B3",
+        "n": 43,
+        "raw": {
+          "err": 23,
+          "up": 23,
+          "down": 0
+        },
+        "st": {
+          "err": 20,
+          "up": 20,
+          "down": 0
+        },
+        "L": {
+          "err": 20,
+          "up": 20,
+          "down": 0
+        },
+        "vs": {
+          "fixed": 4,
+          "kept": 19,
+          "new": 1
+        },
+        "coreNoGuard": {
+          "n": 21,
+          "raw": 20,
+          "st": 20,
+          "L": 19
+        }
+      },
+      {
+        "id": "REG-02",
+        "truth": 59,
+        "truthNote": "B3",
+        "n": 36,
+        "raw": {
+          "err": 15,
+          "up": 15,
+          "down": 0
+        },
+        "st": {
+          "err": 15,
+          "up": 15,
+          "down": 0
+        },
+        "L": {
+          "err": 13,
+          "up": 13,
+          "down": 0
+        },
+        "vs": {
+          "fixed": 2,
+          "kept": 13,
+          "new": 2
+        },
+        "coreNoGuard": {
+          "n": 14,
+          "raw": 13,
+          "st": 14,
+          "L": 13
+        }
+      },
+      {
+        "id": "REG-03",
+        "truth": 61,
+        "truthNote": "C#4",
+        "n": 34,
+        "raw": {
+          "err": 12,
+          "up": 12,
+          "down": 0
+        },
+        "st": {
+          "err": 12,
+          "up": 12,
+          "down": 0
+        },
+        "L": {
+          "err": 10,
+          "up": 10,
+          "down": 0
+        },
+        "vs": {
+          "fixed": 0,
+          "kept": 12,
+          "new": 0
+        },
+        "coreNoGuard": {
+          "n": 12,
+          "raw": 12,
+          "st": 12,
+          "L": 10
+        }
+      },
+      {
+        "id": "REG-04",
+        "truth": 61,
+        "truthNote": "C#4",
+        "n": 37,
+        "raw": {
+          "err": 27,
+          "up": 25,
+          "down": 2
+        },
+        "st": {
+          "err": 23,
+          "up": 23,
+          "down": 0
+        },
+        "L": {
+          "err": 21,
+          "up": 21,
+          "down": 0
+        },
+        "vs": {
+          "fixed": 5,
+          "kept": 22,
+          "new": 1
+        },
+        "coreNoGuard": {
+          "n": 14,
+          "raw": 14,
+          "st": 14,
+          "L": 14
+        }
+      },
+      {
+        "id": "REG-05",
+        "truth": 63,
+        "truthNote": "D#4",
+        "n": 31,
+        "raw": {
+          "err": 19,
+          "up": 4,
+          "down": 15
+        },
+        "st": {
+          "err": 14,
+          "up": 0,
+          "down": 14
+        },
+        "L": {
+          "err": 9,
+          "up": 0,
+          "down": 9
+        },
+        "vs": {
+          "fixed": 9,
+          "kept": 10,
+          "new": 4
+        },
+        "coreNoGuard": {
+          "n": 8,
+          "raw": 6,
+          "st": 7,
+          "L": 8
+        }
+      },
+      {
+        "id": "REG-06",
+        "truth": 59,
+        "truthNote": "B3",
+        "n": 28,
+        "raw": {
+          "err": 7,
+          "up": 7,
+          "down": 0
+        },
+        "st": {
+          "err": 7,
+          "up": 7,
+          "down": 0
+        },
+        "L": {
+          "err": 5,
+          "up": 5,
+          "down": 0
+        },
+        "vs": {
+          "fixed": 0,
+          "kept": 7,
+          "new": 0
+        },
+        "coreNoGuard": {
+          "n": 5,
+          "raw": 5,
+          "st": 5,
+          "L": 5
+        }
+      }
+    ],
+    "preregistration": "Ожидание «stabilizeFrames не устраняет октавные ошибки» ПОДТВЕРЖДЕНО: ошибки остаются во всех 6 окнах (st 20/15/12/23/14/7; 5↑/1↓); изменения только на краях (fixed 0–9 / new 0–4); неожиданной находки нет."
+  },
+  "notVerifiable": [
+    "ensureF1Source end-to-end в Node не запускается: decodeVocals (upcoming-notes.ts:847-856: fetch + window.OfflineAudioContext.decodeAudioData) и analyzeVocalsFrames (:882-913) — DOM/browser; старт с raw/R.json (тот же выход analyzeVocalsFrames/frameStream, что в golden)",
+    "L -> stabilizeFrames: N/A (L не F1Row: f0Cents вместо midi/midiF)",
+    "Только golden #1 (1 трек); других треков / живой сессии / реального decodeAudioData нет",
+    "Трактовка «окна REG ±0.25 с»: [start−0.25, end+0.25] (guard-полоса вокруг границ, QG v0.2.2 §5.2); в JSON также coreNoGuard (без guard)",
+    "|Δ| median/p95 по парам both-voiced (11315); p95 nearest-rank; equal_exact = строгое float-равенство (0 совпадений)",
+    "midiF_snap по приоритету = 0: в raw нет |midiF−midi|>6; все 1123 изменений midiF — следствие median_smooth",
+    "Латентность/производительность не измерялись; фиксы/пороги не предлагались/не применялись",
+    "Layer-L stats — med7nc (jumpCents 600, gapMs 200), не F1-contour (jumpCents 300, gapBreakMs 32, minNoteMs 128): числа зафиксированы как измерено, определения не приравниваются"
+  ],
+  "rawResult": "team-m/reports/quality-gate/stab01/stab01-result.json (полный сырой JSON замера, sha 10d715882b9bb6e2...)"
+}

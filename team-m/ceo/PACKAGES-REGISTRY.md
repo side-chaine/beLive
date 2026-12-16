@@ -87,3 +87,6 @@ stateSha на момент сборки: `fbaf4c40b289923c1a643148bd67bdca28b8e8
 
 ## 11. Обновление 16.12 16:35 (CEO REPLY 04 — snapshot принят)
 - stateSha `c991367f…`; REPLY-04 `f6dd2d53…` (55 строк, 3 564 B; `cmp` identical); `04-PENDING` `2f606cbd…` (все 4 CLOSED приняты CEO); `_ceo.md` `a6b7ef1f…`; CEO-BRANCH 32 файла, SHA256SUMS `a5791431…`.
+
+## 12. Обновление 16.12 17:45 (STAB-01 CONFIRMED; SYN GO; QG validation план)
+- stateSha `14b32153…`; STAB-01 verify `23ed4ded…` (CONFIRMED), 006 report `34803895…`/`691bbe5d…`, протокол `c5564228…`, `stab01/`; SYN spec `4dd367a9…` (принята, GO §20); OWNER §18–20 (`1892d446…`, §1–20 в 09-OWNER-DECISIONS); `04-PENDING` `45993818…` (+блок QG validation); `_ceo.md` `3e7042bf…`; CEO-BRANCH 40 файлов, SHA256SUMS `b2f391c1…`.

@@ -104,6 +104,14 @@
 1. ~~**Errata rev 3.4** — approval~~ → **APPROVED OWNER 16.12 ~14:15** (`62b0ae7e…`; в ветке `07-ERRATA/`); rev 3.4/golden не тронуты.
 2. ~~**QG F1 v0.2 Q1–Q6**~~ → **RESOLVED OWNER 14:08–14:16: все A** (`8e687be6…`); V1–V5 решены CEO → **v0.2.2** (`6289c591…`); QG остаётся DRAFT/DESIGN INPUT; STAB-01/SYN — отдельными GO.
 3. ~~**Voice runtime PROBE-006** — GO OWNER~~ → GO 14:15; Z5 GO 15:35 (§17); **CLOSED: Voice runtime CONFIRMED (702_1 verify-Z5 `002c9f5a…`, 16:04; 006 Z5 `83aef027…`, 15:55)**; оговорки Z1/Z2/Z3 minor; live-mic/seek/perf NOT-VERIFIABLE; F1 accuracy — отдельно.
-4. Открыто: 6 решений 007Git (`CLEANUP-FINAL-REPORT`); видео COMPACT+FULL Оптимусу; P4, Phase 3b, Phase 1.4, D3–D5, OWNER annotation Source 04 — отдельными GO; **STAB-01/SYN** — отдельными GO; решения по звуку; **визуальный вкус OWNER по контуру в whole (тонкий, alpha 0.12)** — опциональное дизайн-решение, не блокер.
+4. Открыто: 6 решений 007Git (`CLEANUP-FINAL-REPORT`); видео COMPACT+FULL Оптимусу (OWNER §20: «сделаю»); P4, Phase 3b, Phase 1.4, D3–D5, OWNER annotation Source 04 — отдельными GO; held-out — отдельным GO; решения по звуку. *(STAB-01 закрыт; SYN GO получен; вкус OWNER по контуру закрыт OWNER §18 — эталон = линия-контур.)*
 5. **Voice runtime закрыт и принят CEO** (verify-Z5 `002c9f5a…` CONFIRMED; CEO REPLY 04 `f6dd2d53…` — принял snapshot `3f6a6733`, stateSha `b9b55aee…`, PENDING 1–4 CLOSED приняты, Phase 3a без изменений, новых требований/GO нет).
 6. **Остаётся NOT-VERIFIED (CEO REPLY 04 §2):** live-mic, seek, resize, performance, pixel-alpha — не PASS автоматически; отдельными замерами/GO при необходимости.
+
+## Q18 · QG validation — статус и следующие шаги (обновлено 16.12 17:45)
+- **STAB-01 (Q5) — DONE, CONFIRMED 702_1 17:32** (`23ed4ded…`, 93 стр.; 006 report `34803895…`/`691bbe5d…`, 16:52). Находки: F1 runtime ≠ offline med7nc (разные post-processing контуры; median 19.01 ¢, p95 665.32 ¢, octave-like 245 ↑137/↓108, segments 927/notes 408); `stabilizeFrames` не идемпотентна (441/141; в call-graph однократно — не активный дефект); 6 окон OWNER stabilize не чинит. NOT-VERIFIABLE: `ensureF1Source` end-to-end в Node. **Не accuracy, не QG PASS, не P4.**
+- **SYN (Q1) — IN PROGRESS: OWNER GO §20 (~17:40).** Spec `702_1-QG-F1-SYN-GENERATOR-SPEC-2026-12-16.md` (`4dd367a9…`) принята OWNER; 006 кодит/запускает SYN-01..12 локально `quality-gate/syn/` (gitignored), seed 20261216, 48k float32 WAV + truth JSON; затем отчёт 006 → verify 702_1.
+- **Adjudicated real (A) — OWNER собирает октавные метки** по 3 трекам (`From the Inside`, `In The End`, `Breaking the Habit`; скриншот + мм:сс + ↑/↓) → 702_1 оформит A; порог Level 2: ≥20 окон / ≥3 трека / ≥8↑ / ≥5↓ (сейчас 6 окон/1 трек → PARTIAL).
+- **Held-out — позже** (commitment/процедура Q3, отдельным GO).
+- **Очередь:** SYN отчёт → verify 702_1 → A-корпус → held-out → QG validation → N-исследования. QG остаётся **DRAFT/DESIGN INPUT**; детектор/пороги не трогаются; F1 accuracy — отдельный контур.
+- **NOT-VERIFIED (копится):** live-mic/seek/resize/perf/pixel-alpha (CEO REPLY 04); `ensureF1Source` end-to-end в Node (STAB-01); F0 accuracy product-wide; P4; Phase 3b.

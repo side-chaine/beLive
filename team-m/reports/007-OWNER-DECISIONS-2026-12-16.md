@@ -116,3 +116,10 @@
 - Пуш: 007Git → `ceo-view` commit поверх `3f6a6733` (CEO-BRANCH 32 файла, stateSha c991367f…, REPLY-04 `f6dd2d53…`, 04-PENDING `2f606cbd…`; main не трогать).
 - STAB-01 (Q5): 702_1 — протокол `702_1-STAB-01-PROTOCOL-2026-12-16.md` (unit-прогон `stabilizeFrames`/`ensureF1Source` на layer-R vs layer-L, Node, без браузера; входы/ожидания/границы/форма отчёта); исполнитель 006 после протокола; затем verify 702_1.
 - SYN-генератор (Q1): 702_1 — спецификация `702_1-QG-F1-SYN-GENERATOR-SPEC-2026-12-16.md` (SYN-01..12 known-truth, локально в `quality-gate` gitignored, запуск/SHA отдельно); код/запуск — отдельным GO после спеки.
+
+## 20. OWNER 16.12 ~17:40 — GO на SYN-generator spec + код/запуск SYN (Q1); октавные метки (сделает); видео Optimus (сделает)
+- OWNER: «1. GO  2. сделаю  3. да! сделаю!»
+- (1) **SYN spec ПРИНЯТА OWNER** (`702_1-QG-F1-SYN-GENERATOR-SPEC-2026-12-16.md`, SHA 4dd367a9…): 12 кейсов SYN-01..12 = baseline-чеклист (Q2-A пороги); **GO на код генератора и запуск SYN** — исполнитель 006, локально `team-m/reports/quality-gate/syn/` (gitignored), seed 20261216, 48k float32 WAV + truth JSON; подача Chrome-runner (как Phase 3a); отчёт 006 → verify 702_1.
+- (2) OWNER сделает октавные метки по 3 трекам (`From the Inside`, `In The End`, `Breaking the Habit`; скриншот + мм:сс + ↑/↓) → 702_1 оформит adjudicated real (A), прогресс к ≥20 окон / ≥3 трека / ≥8↑ / ≥5↓.
+- (3) OWNER сделает 2 видео COMPACT+FULL для Optimus.
+- STAB-01: verify 702_1 **CONFIRMED** (`702_1-STAB-01-VERIFY-2026-12-16.md`, 23ed4ded…); 006 report `34803895…`/`691bbe5d…`; находки: F1 runtime ≠ offline med7nc (median 19.01¢, p95 665.32¢, octave-like 245, segments 927 vs gaps 40), `stabilizeFrames` не идемпотентна (441/141, в call-graph однократно), 6 окон OWNER stabilize не чинит; NOT-VERIFIABLE ensureF1Source end-to-end в Node; не accuracy/QG PASS/P4.

@@ -1,0 +1,1234 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pitch engine — механика контура · beLive</title>
+<style>
+  :root{
+    --bg:#06080D; --panel:#0B0F17; --line:rgba(255,255,255,.08);
+    --text:#E9EEF7; --dim:#93A0B4; --dim2:#6C7789;
+    --blue:#60A5FA; --orange:#FFB020; --violet:#C084FC;
+    --blue-soft:rgba(96,165,250,.14); --orange-soft:rgba(255,176,32,.13);
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1100px 560px at 18% -12%, rgba(96,165,250,.13), transparent 62%),
+      radial-gradient(900px 480px at 92% -6%, rgba(255,176,32,.09), transparent 60%),
+      var(--bg);
+    color:var(--text); font:15px/1.6 var(--sans);
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:34px 22px 60px}
+  code{font-family:var(--mono);font-size:.9em;color:#CFE0F7}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:6px 0 26px;border-bottom:1px solid var(--line)}
+  .hero:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(96,165,250,.65),rgba(255,176,32,.55),transparent);
+    opacity:.55}
+  .kicker{font:600 11.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim2);margin-bottom:14px}
+  h1{margin:0 0 12px;font-size:clamp(26px,4.1vw,42px);line-height:1.08;letter-spacing:-.025em;font-weight:760}
+  h1 .grad{background:linear-gradient(92deg,#DCE9FF 0%,#60A5FA 45%,#FFB020 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{margin:0;max-width:78ch;color:#B9C5D8;font-size:clamp(14px,1.5vw,16.5px)}
+  .lede b{font-weight:640}
+  .blue{color:var(--blue)} .orange{color:var(--orange)}
+  .hero-bar{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;justify-content:space-between;margin-top:22px}
+  .legend{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:12.5px;color:#C6D2E4}
+  .chip code{color:#8FA0B8;font-size:11px}
+  .chip i{width:9px;height:9px;border-radius:50%;display:inline-block;box-shadow:0 0 10px currentColor}
+  .sw-blue{background:var(--blue);color:var(--blue)} .sw-orange{background:var(--orange);color:var(--orange)}
+
+  /* ---------- switch ---------- */
+  .switch{display:inline-flex;padding:4px;gap:4px;border-radius:999px;
+    background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1)}
+  .switch button{
+    appearance:none;border:0;background:transparent;color:var(--dim);cursor:pointer;
+    font:600 13px/1 var(--sans);padding:10px 16px;border-radius:999px;transition:.22s ease;white-space:nowrap
+  }
+  .switch button:hover{color:#DCE6F5}
+  .switch button.on{color:#fff;background:linear-gradient(180deg,rgba(96,165,250,.32),rgba(96,165,250,.14));
+    box-shadow:inset 0 0 0 1px rgba(96,165,250,.5),0 6px 18px -10px rgba(96,165,250,.8)}
+  .switch button:focus-visible{outline:2px solid rgba(96,165,250,.75);outline-offset:2px}
+
+  /* ---------- sections ---------- */
+  .view{display:none;animation:fade .35s ease both}
+  .view.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .sec{display:flex;align-items:baseline;gap:12px;margin:44px 0 8px;font-size:clamp(18px,2.2vw,23px);
+    letter-spacing:-.015em;font-weight:720}
+  .sec .n{font:600 11.5px/1 var(--mono);color:var(--dim2);letter-spacing:.12em;padding-top:4px}
+  .sec-lede{margin:0 0 18px;color:var(--dim);max-width:82ch;font-size:14px}
+
+  .card{
+    background:linear-gradient(180deg,rgba(255,255,255,.038),rgba(255,255,255,.012));
+    border:1px solid var(--line);border-radius:18px;padding:18px 20px;position:relative;overflow:hidden
+  }
+  .card:before{content:"";position:absolute;inset:0 0 auto;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);opacity:.7}
+  .card-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .card h3{margin:0;font-size:15.5px;letter-spacing:-.01em;font-weight:680}
+  .card p{margin:0 0 12px;color:#B8C4D7;font-size:13.8px}
+  .card p:last-child{margin-bottom:0}
+  .tag{font:600 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+    padding:6px 8px;border-radius:7px;border:1px solid rgba(255,255,255,.12);color:#A9B6CA;background:rgba(255,255,255,.04)}
+  .tag.blue{color:#A8CCFF;border-color:rgba(96,165,250,.35);background:rgba(96,165,250,.1)}
+  .tag.orange{color:#FFD58A;border-color:rgba(255,176,32,.35);background:rgba(255,176,32,.1)}
+  .src{font:11px/1.5 var(--mono);color:var(--dim2);margin:10px 0 0;letter-spacing:.01em}
+  .nums{display:flex;flex-wrap:wrap;gap:10px 22px;margin:12px 0 0}
+  .nums>div{display:flex;flex-direction:column;gap:2px}
+  .nums b{font:700 20px/1.1 var(--mono);letter-spacing:-.02em;color:#F2F7FF;font-variant-numeric:tabular-nums}
+  .nums span{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim2)}
+  .nums.sm b{font-size:15px}
+
+  /* ---------- stack ---------- */
+  .stack{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+  .layer{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:stretch}
+  .rail{display:flex;flex-direction:column;align-items:center}
+  .idx{width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;
+    font:700 13px/1 var(--mono);color:#DCE8FA;border:1px solid rgba(96,165,250,.35);
+    background:radial-gradient(circle at 35% 25%,rgba(96,165,250,.28),rgba(96,165,250,.05));box-shadow:0 0 20px -8px rgba(96,165,250,.7)}
+  .rail:after{content:"";flex:1;width:1px;margin-top:8px;
+    background:linear-gradient(180deg,rgba(96,165,250,.3),rgba(255,176,32,.16),transparent)}
+  .layer:last-child .rail:after{display:none}
+
+  /* ---------- canvases ---------- */
+  .viz{display:block;width:100%;border-radius:12px;background:
+      linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.16));
+    border:1px solid rgba(255,255,255,.055)}
+  .h120{height:120px}.h130{height:130px}.h150{height:150px}.h170{height:170px}.h180{height:180px}.h210{height:210px}
+  .viz-wrap{margin:6px 0 2px}
+  .cap{margin:8px 0 0;font:11.5px/1.5 var(--mono);color:var(--dim2)}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+  figure{margin:0}
+  figcaption{font:11.5px/1.5 var(--mono);color:var(--dim2);margin-top:8px}
+  .wide{margin-top:14px}
+
+  /* ---------- toggle ---------- */
+  .ba{display:inline-flex;align-items:center;gap:10px;cursor:pointer;user-select:none;
+    font:600 12.5px/1 var(--sans);color:var(--dim);margin-left:auto}
+  .ba input{position:absolute;opacity:0;width:1px;height:1px}
+  .ba-track{width:48px;height:27px;border-radius:999px;background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.13);position:relative;transition:.24s ease;flex:none}
+  .ba-knob{position:absolute;top:2px;left:2px;width:21px;height:21px;border-radius:50%;
+    background:linear-gradient(180deg,#FFD27A,#FFB020);transition:.24s ease;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+  .ba input:checked+.ba-track{background:rgba(255,176,32,.2);border-color:rgba(255,176,32,.5)}
+  .ba input:checked+.ba-track .ba-knob{transform:translateX(21px)}
+  .ba input:focus-visible+.ba-track{outline:2px solid rgba(96,165,250,.75);outline-offset:3px}
+  .ba-label{min-width:92px}
+
+  /* ---------- boundaries ---------- */
+  .flags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .flag{font-size:12.5px;padding:7px 11px;border-radius:10px;border:1px dashed rgba(255,255,255,.16);
+    color:#B7C3D6;background:rgba(255,255,255,.02)}
+  .flag.warn{border-color:rgba(255,176,32,.34);color:#F0CE93;background:rgba(255,176,32,.06)}
+  .flag.info{border-color:rgba(96,165,250,.3);color:#B4D2FB;background:rgba(96,165,250,.06)}
+
+  /* ---------- pipeline ---------- */
+  .pipe{display:flex;align-items:center;gap:6px;margin:18px 0 0;flex-wrap:nowrap}
+  .node{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:5px;
+    padding:12px 10px 10px;border-radius:14px;border:1px solid var(--line);
+    background:rgba(255,255,255,.025);min-width:104px;transition:.28s ease;position:relative}
+  .node b{font-size:12.5px;letter-spacing:-.01em}
+  .node small{font:10px/1 var(--mono);color:var(--dim2);letter-spacing:.06em}
+  .node .nd{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);transition:.28s ease}
+  .node.on{border-color:rgba(255,176,32,.55);background:linear-gradient(180deg,rgba(255,176,32,.15),rgba(255,176,32,.04));
+    box-shadow:0 0 0 1px rgba(255,176,32,.2),0 14px 30px -18px rgba(255,176,32,.9);transform:translateY(-2px)}
+  .node.on .nd{background:var(--orange);box-shadow:0 0 12px var(--orange)}
+  .node.done .nd{background:rgba(96,165,250,.7)}
+  .link{flex:1 1 auto;height:1px;min-width:8px;background:linear-gradient(90deg,rgba(255,255,255,.16),rgba(255,255,255,.06))}
+  .step-card{margin-top:16px;border-radius:18px;border:1px solid var(--line);padding:18px 20px;
+    background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));min-height:196px}
+  .step-kicker{font:600 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim2);margin-bottom:8px}
+  .step-card h3{margin:0 0 8px;font-size:17px;letter-spacing:-.015em}
+  .step-card p{margin:0;color:#BAC6D9;font-size:14px;max-width:88ch}
+
+  /* ---------- comparison ---------- */
+  .cmp{border:1px solid var(--line);border-radius:16px;padding:14px;background:rgba(255,255,255,.022)}
+  .cmp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .cmp-head b{font:700 17px/1 var(--mono);letter-spacing:-.02em}
+  .cmp figcaption{color:var(--dim);font-family:var(--sans);font-size:12.5px;line-height:1.5}
+
+  /* ---------- table ---------- */
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;margin-top:16px;background:rgba(255,255,255,.02)}
+  table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}
+  th,td{padding:11px 14px;text-align:left;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top}
+  th{font:600 10.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim2);
+    background:rgba(255,255,255,.03);white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  td:first-child{color:#CBD7E9;font-weight:560}
+  td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;color:#E6EEFA;white-space:nowrap}
+  td.num.good{color:#9BE3B4}
+  .note{color:var(--dim2);font:11.5px/1.6 var(--mono);margin-top:12px}
+
+  footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;
+    color:var(--dim2);font:11.5px/1.6 var(--mono)}
+
+  @media (max-width:880px){
+    .grid2,.grid3{grid-template-columns:1fr}
+    .pipe{flex-wrap:wrap;gap:8px}
+    .link{display:none}
+    .node{flex:1 1 30%;min-width:0}
+    .layer{grid-template-columns:32px 1fr;gap:10px}
+    .idx{width:26px;height:26px;font-size:11.5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .view{animation:none}
+    .node{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">beLive · визуал механики · 16.12.2026</div>
+    <h1><span class="grad">Pitch engine</span> — как рождается контур</h1>
+    <p class="lede">Разрез движка: что происходит с голосом и эталоном от кадра до линии на экране.
+      Видно, где живёт эталон, где ваша линия, что делает сглаживание, почему в fullscreen осталась
+      тонкая оранжевая линия, а не кирпичи, и что именно дал Voice fix.</p>
+    <div class="hero-bar">
+      <div class="legend">
+        <span class="chip"><i class="sw-blue"></i>Reference · эталон <code>#60A5FA</code></span>
+        <span class="chip"><i class="sw-orange"></i>Voice · ваш голос <code>#FFB020</code></span>
+      </div>
+      <div class="switch" role="group" aria-label="Что показать">
+        <button type="button" class="on" data-view="how" aria-pressed="true">Как устроено</button>
+        <button type="button" data-view="flow" aria-pressed="false">Поток сигнала</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+  <!-- ================= КАК УСТРОЕНО ================= -->
+  <section id="view-how" class="view on" aria-label="Как устроено">
+
+    <h2 class="sec"><span class="n">01</span> Два контура</h2>
+    <p class="sec-lede">Одна ширина, два источника. Эталон — предрасчитанная линия, голос — живой поток.
+      Оба живут в одних данных, но это разные слои и разные правила отрисовки.</p>
+
+    <div class="grid2">
+      <article class="card">
+        <div class="card-head"><span class="tag blue">Reference</span><h3>Эталон · F1 / ref</h3></div>
+        <p>Предрасчитанная линия эталона. Если F1-контур подключён — рисуется именно он: плашки нот
+          и кривая по кадрам внутри ноты, в коридоре ±jumpCents вокруг медианы ноты. Иначе — ref-слой движка.</p>
+        <div class="viz-wrap"><canvas class="viz h130" data-draw="refmini"></canvas></div>
+        <div class="nums">
+          <div><b>834</b><span>кадра</span></div>
+          <div><b>773</b><span>voiced</span></div>
+          <div><b>0.808</b><span>с · 1-й voiced</span></div>
+        </div>
+        <p class="src">PitchCanvas.tsx:1558-1560, 1295-1351 · PROBE-006 §1</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><span class="tag orange">Voice</span><h3>Голос · voice[]</h3></div>
+        <p>Живая линия пользователя. Стиль (сплошная / пунктир) зависит только от conf и vetoReason —
+          сама линия от conf не зависит. В fullscreen whole — тонкий контур без кирпичей (Z5).</p>
+        <div class="viz-wrap"><canvas class="viz h130" data-draw="voicemini"></canvas></div>
+        <div class="nums">
+          <div><b>1313</b><span>кадров</span></div>
+          <div><b>583</b><span>voiced</span></div>
+          <div><b>730</b><span>null</span></div>
+        </div>
+        <p class="src">core.ts:300-302 · PitchCanvas.tsx:1537-1547 · PROBE-006 §1</p>
+      </article>
+    </div>
+
+    <h2 class="sec"><span class="n">02</span> Путь сигнала — шесть слоёв</h2>
+    <p class="sec-lede">Сверху вниз: вход, кадры, сырой выход детектора, канон сглаживания, финальная линия, экран.</p>
+
+    <div class="stack">
+
+      <div class="layer">
+        <div class="rail"><span class="idx">1</span></div>
+        <article class="card">
+          <div class="card-head"><h3>Стем → кадры</h3><span class="tag">вход</span></div>
+          <p>Вход — вокальный стем или живой микрофон. Детектор режет его на кадры: окно 2048, шаг 1024 =
+            21.33 мс при 48 кГц (golden #1). Живой бридж публикует кадры в миллисекундах транспорта
+            (sr/hop = 1000), а реальная кадровая каденция — 42–43 мс. Поэтому пороги считаются по медиане Δt,
+            а не по meta.step.</p>
+          <div class="viz-wrap"><canvas class="viz h120" data-draw="audio"></canvas></div>
+          <div class="nums sm">
+            <div><b>48 кГц</b><span>частота</span></div>
+            <div><b>1024</b><span>hop = 21.33 мс</span></div>
+            <div><b>42–43 мс</b><span>live-каденция</span></div>
+          </div>
+          <p class="src">702_1-QG-F1 v0.2.2 §1 · PitchVizBridge.tsx:304-309 · PROBE-006 §2.4, §2.7</p>
+        </article>
+      </div>
+
+      <div class="layer">
+        <div class="rail"><span class="idx">2</span></div>
+        <article class="card">
+          <div class="card-head"><h3>Кадры: f0Cents, conf, source, vetoReason</h3><span class="tag orange">данные</span></div>
+          <p>Каждый кадр несёт высоту в центах (f0Cents; null — высоты нет), уверенность conf, источник
+            source (ref / blind / none), причину отказа vetoReason (например scream), residue.
+            Пустой кадр — не ошибка, а честное «здесь высоты нет»: у голоса в замере 730 из 1313 (55.6 %).</p>
+          <div class="viz-wrap"><canvas class="viz h130" data-draw="frames"></canvas></div>
+          <div class="nums sm">
+            <div><b>1313</b><span>кадров</span></div>
+            <div><b>583</b><span>voiced</span></div>
+            <div><b>730</b><span>null · 55.6 %</span></div>
+          </div>
+          <p class="src">contract.ts:13-35 · PROBE-006 §1</p>
+        </article>
+      </div>
+
+      <div class="layer">
+        <div class="rail"><span class="idx">3</span></div>
+        <article class="card">
+          <div class="card-head"><h3>R — сырые кадры</h3><span class="tag">до сглаживания</span></div>
+          <p>То, что реально выдал детектор, без фильтра. Здесь одиночные выбросы и октавные скачки:
+            в живом пути до фильтра — 563 скачка на 902 кадра. Слой R — primary для метрик качества (QG F1):
+            если мерить только сглаженную линию, ошибки детектора не видны.</p>
+          <div class="viz-wrap"><canvas class="viz h150" data-draw="raw"></canvas></div>
+          <div class="nums sm">
+            <div><b>902</b><span>кадра (live path)</span></div>
+            <div><b>563</b><span>скачка до фильтра</span></div>
+          </div>
+          <p class="src">reference-line-feed.ts:1-8 · 702_1-QG-F1 v0.2.2 §1</p>
+        </article>
+      </div>
+
+      <div class="layer">
+        <div class="rail"><span class="idx">4</span></div>
+        <article class="card">
+          <div class="card-head"><h3>C / база → med7nc</h3><span class="tag blue">канон</span></div>
+          <p>Квантование в 100 ¢ и вход канона med7nc: медиана по 7 кадрам, среднее по 3, разрыв 200 мс,
+            порог скачка 600 ¢, маркер 180 ¢, unwrap выключен. Убирает одиночные выбросы, не трогая
+            настоящие октавы. Слой C — контроль того, что меняется только то, что должно.</p>
+          <div class="viz-wrap"><canvas class="viz h150" data-draw="smooth"></canvas></div>
+          <div class="nums sm">
+            <div><b>7</b><span>окно медианы</span></div>
+            <div><b>200 мс</b><span>разрыв</span></div>
+            <div><b>600 ¢</b><span>порог скачка</span></div>
+          </div>
+          <p class="src">reference-line.ts:67-74 · QG F1 v0.2.2 §1</p>
+        </article>
+      </div>
+
+      <div class="layer">
+        <div class="rail"><span class="idx">5</span></div>
+        <article class="card">
+          <div class="card-head"><h3>L — линия</h3><span class="tag orange">то, что видно</span></div>
+          <p>Финальный контур. Сегмент рвётся на null / none / residue; на Δt ≤ 0 или Δt &gt; min(1.5×медиана, 0.5 с) =
+            0.0645 с; на смене generation/sourceInstance; на подтверждённом скачке &gt; 300 ¢.
+            Одиночный спайк с возвратом знака становится точкой, а не разрывом.
+            conf — только стиль (solid / uncertain), не предикат линии.</p>
+          <div class="viz-wrap"><canvas class="viz h170" data-draw="segments"></canvas></div>
+          <div class="nums sm">
+            <div><b>187</b><span>сегментов</span></div>
+            <div><b>0.0645 с</b><span>порог разрыва</span></div>
+            <div><b>300 ¢</b><span>jump отрисовки</span></div>
+          </div>
+          <p class="src">core.ts:113-144, 44, 57 · PROBE-006 §1</p>
+        </article>
+      </div>
+
+      <div class="layer">
+        <div class="rail"><span class="idx">6</span></div>
+        <article class="card">
+          <div class="card-head"><h3>Экран</h3><span class="tag">три поверхности</span></div>
+          <p><b>compact</b> — окно 8 с вокруг курсора, кирпичи — приглушённый фон. <b>split</b> — две панели,
+            у каждой своя вертикальная ось. <b>whole</b> — вся партия одной шириной: тонкий контур,
+            кирпичи voice выключены (Z5), но measure-проход нот остаётся для самопроверки.</p>
+          <div class="viz-wrap"><canvas class="viz h210" data-draw="screen"></canvas></div>
+          <div class="nums sm">
+            <div><b>8 с</b><span>окно compact</span></div>
+            <div><b>1.0935</b><span>fpp в whole</span></div>
+            <div><b>544</b><span>колонки</span></div>
+          </div>
+          <p class="src">session-viewport.ts:71-76 · PitchCanvas.tsx:1415-1547 · Z5 §3</p>
+        </article>
+      </div>
+
+    </div>
+
+    <h2 class="sec"><span class="n">03</span> Как из кадров получается линия</h2>
+    <p class="sec-lede">Четыре правила, которые превращают набор кадров в читаемую линию.</p>
+
+    <div class="grid2">
+      <article class="card">
+        <div class="card-head"><h3>Сегменты и разрывы</h3><span class="tag">правило</span></div>
+        <p>Сегмент — непрерывный run озвученных кадров. Рвём: null / source=none / residue;
+          Δt ≤ 0 или больше порога min(1.5×med, 0.5 с); смена generation или sourceInstance;
+          подтверждённый скачок больше jumpCents (300 ¢). Одиночный спайк с возвратом знака — точка.
+          В whole замера: 187 сегментов, из них 56 длины 1 и 41 длины 2.</p>
+        <div class="nums sm">
+          <div><b>187</b><span>сегментов</span></div>
+          <div><b>575 / 8</b><span>solid / uncertain</span></div>
+          <div><b>12</b><span>смен стиля</span></div>
+        </div>
+        <p class="src">core.ts:113-144, 147-154, 300-302 · PROBE-006 §1</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>Subpixel / singleton</h3><span class="tag">не терять короткое</span></div>
+        <p>Короткий сегмент не пропадает: длина 1 рисуется маркером ≥ 1 px, длина 2 — короткой чертой,
+          одиночные спайки — точками r = 2.4. До фикса len-1 не рисовались вовсе — 97 из 187 сегментов
+          были почти невидимы, и линия выглядела «обрывами».</p>
+        <div class="nums sm">
+          <div><b>56</b><span>len-1</span></div>
+          <div><b>41</b><span>len-2</span></div>
+          <div><b>27</b><span>точек-спайков</span></div>
+        </div>
+        <p class="src">PitchCanvas.tsx:1458-1501 · PROBE-006 §1</p>
+      </article>
+    </div>
+
+    <article class="card wide">
+      <div class="card-head"><h3>LOD по fpp — сколько кадров на пиксель</h3><span class="tag blue">плотность</span></div>
+      <p>fpp = span / медиана Δt / ширина. При fpp ≤ 1 — ломаная по кадрам. При 1 &lt; fpp ≤ 1.5 — колонки
+        min/max плюс связки последовательных колонок того же сегмента (dx 1–2, разрыв ≤ 1.5×med).
+        При fpp &gt; 1.5 — только колонки. Переключение с гистерезисом: включаем при 1.05, выключаем при 0.95,
+        чтобы линия не мигала на границе.</p>
+      <div class="grid3">
+        <figure>
+          <canvas class="viz h150" data-draw="lod1"></canvas>
+          <figcaption>fpp 0.0125 · compact · ломаная по кадрам</figcaption>
+        </figure>
+        <figure>
+          <canvas class="viz h150" data-draw="lod2"></canvas>
+          <figcaption>fpp 1.0935 · whole · 544 колонки, 333 связки, falseLinks 0</figcaption>
+        </figure>
+        <figure>
+          <canvas class="viz h150" data-draw="lod3"></canvas>
+          <figcaption>fpp &gt; 1.5 · только колонки (замера с fpp &gt; 1.5 нет — не проверено)</figcaption>
+        </figure>
+      </div>
+      <p class="src">core.ts:59-65, 259-299 · PitchCanvas.tsx:1407-1442 · Z5 §3</p>
+    </article>
+
+    <article class="card wide">
+      <div class="card-head"><h3>Окно и горизонт</h3><span class="tag">что попало на экран</span></div>
+      <p>compact — 8 с (word 1.5 / line 8 / block 40), курсор на 40 % окна, если впереди есть контур, иначе на 18 %.
+        split — отдельные панели со своими осями. whole — окно [−0.3; tMax + 0.3], где tMax = max(ref, voice, dur, F1).
+        В idle (now = 0) горизонт равен tMaxDrag — партия не режется; при проигрывании режем по now + 0.05.</p>
+      <div class="grid3">
+        <figure>
+          <canvas class="viz h150" data-draw="winCompact"></canvas>
+          <figcaption>compact · окно 53.26…61.26 с, курсор 56.46 → voice на 37 % ширины</figcaption>
+        </figure>
+        <figure>
+          <canvas class="viz h150" data-draw="winSplit"></canvas>
+          <figcaption>split · две панели; у voice своя вертикаль 5400–6461 ¢</figcaption>
+        </figure>
+        <figure>
+          <canvas class="viz h150" data-draw="winWhole"></canvas>
+          <figcaption>whole · −0.3…58.56 с, now = 0, горизонт = tMaxDrag</figcaption>
+        </figure>
+      </div>
+      <div class="nums sm">
+        <div><b>0.81 → 0</b><span>now на старте</span></div>
+        <div><b>12/1 → 1313/583</b><span>кадров в окне</span></div>
+        <div><b>0 → 1720</b><span>оранжевых px в idle</span></div>
+      </div>
+      <p class="src">session-viewport.ts:71-76 · core.ts:47-57 · PitchCanvas.tsx:881-883 · PROBE-006 §1 · POSTFIX §3</p>
+    </article>
+
+    <h2 class="sec"><span class="n">04</span> Кирпичи: почему в whole их убрали</h2>
+    <p class="sec-lede">Второй слой поверх линии — квантованные плашки по нотам. На всю ширину партии они
+      перекрывали контур, поэтому в fullscreen их выключили, а в compact оставили фоном.</p>
+
+    <article class="card wide">
+      <div class="card-head">
+        <h3>Voice-кирпичи в fullscreen</h3>
+        <label class="ba" for="baSwitch">
+          <input type="checkbox" id="baSwitch">
+          <span class="ba-track"><span class="ba-knob"></span></span>
+          <span class="ba-label" id="baLabel">До Z5</span>
+        </label>
+      </div>
+      <p>Кирпич — нота: квантование по 100 ¢, conf ≥ 0.5, октавный скачок принимается только после 3 подтверждений,
+        разрыв 150 мс, минимальная длительность 60 мс. Тело голоса рисуется с alpha 0.8 — абсолютной, не умноженной
+        на прозрачность вызывающего. В whole ветка рисует только measure-проход: ноты считаются для самопроверки,
+        но не заливаются. В compact кирпичи остаются.</p>
+      <div class="viz-wrap"><canvas class="viz h180" data-draw="ba"></canvas></div>
+      <p class="cap" id="baCap">До Z5: кирпичи voice (alpha 0.8) дают основную оранжевую массу — 13 424 px на whole@56.46.</p>
+      <div class="nums sm">
+        <div><b>13 424 → 1 703</b><span>оранжевых px, whole@56.46</span></div>
+        <div><b>0</b><span>voice-fill в whole</span></div>
+        <div><b>196</b><span>нот в measure-проходе</span></div>
+        <div><b>2 054</b><span>px в compact</span></div>
+      </div>
+      <p class="src">notes.ts:23-26 · notes-render.ts:7-14 · PitchCanvas.tsx:1538-1542 · PitchFullscreen.tsx:89 · Z5 §3</p>
+    </article>
+
+    <h2 class="sec"><span class="n">05</span> Границы замера</h2>
+    <p class="sec-lede">Что проверено runtime-замером на реконструированном буфере в headless Chrome,
+      а что честно не проверено.</p>
+
+    <article class="card">
+      <div class="flags">
+        <span class="flag info">замер: реконструированный probe-буфер · headless Chrome · seed 20261216</span>
+        <span class="flag warn">live-микрофон / живая сессия — не проверено</span>
+        <span class="flag warn">seek / перемотка — не проверено</span>
+        <span class="flag warn">resize окна — не проверено</span>
+        <span class="flag warn">производительность / FPS — не проверено</span>
+        <span class="flag warn">pixel-alpha кирпича — не измерен (alpha 0.8: код + selfTest)</span>
+        <span class="flag">Z1: selfTest 25/26 при ровно now = 0 — pre-existing, не регрессия</span>
+        <span class="flag">Z2: split coverage считает по ref-окну</span>
+        <span class="flag">F1 accuracy / октавы — отдельный контур QG F1</span>
+      </div>
+      <p class="src" style="margin-top:14px">Z5 §4-5 · 702_1 VERIFY Z5 §4-5 · QG F1 v0.2.2 §0-1</p>
+    </article>
+
+    <p class="note">Z1 подробно: при ровно now = 0 окно проверки «word» равно [−0.75; 0.75] с, а первый voiced
+      кадр эталона — 0.808 с, поэтому проверка «три непустых диапазона» падает. При now = 0.81 — PASS.
+      Это поведение идентично HEAD и не связано с Voice-фиксом.</p>
+
+  </section>
+
+  <!-- ================= ПОТОК СИГНАЛА ================= -->
+  <section id="view-flow" class="view" aria-label="Поток сигнала">
+
+    <h2 class="sec"><span class="n">01</span> Поток сигнала</h2>
+    <p class="sec-lede">Один и тот же путь проходит каждый кадр. Шаги сменяются сами — смотрите,
+      что происходит с данными на каждом шаге.</p>
+
+    <div class="pipe" id="pipe">
+      <div class="node" data-step="0"><span class="nd"></span><b>Стем</b><small>аудио</small></div>
+      <div class="link"></div>
+      <div class="node" data-step="1"><span class="nd"></span><b>Кадры</b><small>f0 · conf</small></div>
+      <div class="link"></div>
+      <div class="node" data-step="2"><span class="nd"></span><b>R</b><small>сырые</small></div>
+      <div class="link"></div>
+      <div class="node" data-step="3"><span class="nd"></span><b>C · med7nc</b><small>канон</small></div>
+      <div class="link"></div>
+      <div class="node" data-step="4"><span class="nd"></span><b>L</b><small>линия</small></div>
+      <div class="link"></div>
+      <div class="node" data-step="5"><span class="nd"></span><b>Экран</b><small>compact / whole</small></div>
+    </div>
+
+    <div class="step-card" aria-live="polite">
+      <div class="step-kicker" id="stepKicker">шаг 1 из 6</div>
+      <h3 id="stepTitle">Стем → кадры</h3>
+      <p id="stepText"></p>
+      <div class="nums sm" id="stepNums"></div>
+      <p class="src" id="stepSrc"></p>
+    </div>
+
+    <h2 class="sec"><span class="n">02</span> Что дал Voice fix v3 + Z5</h2>
+    <p class="sec-lede">Слева — как было, справа — как стало. Числа из runtime-замеров на одном и том же буфере.</p>
+
+    <div class="grid2">
+      <figure class="cmp">
+        <div class="cmp-head"><span class="tag">whole @56.46 · до Z5</span><b>13 424 px</b></div>
+        <canvas class="viz h150" data-draw="pre"></canvas>
+        <figcaption>Кирпичи voice поверх линии: alpha 0.8, 98 нот на всю партию — основная оранжевая масса.</figcaption>
+      </figure>
+      <figure class="cmp">
+        <div class="cmp-head"><span class="tag orange">whole @56.46 · после Z5</span><b>1 703 px</b></div>
+        <canvas class="viz h150" data-draw="post"></canvas>
+        <figcaption>Кирпичей нет (0 voice-fill), тонкий контур по 94.1 % ширины; measure-проход 196 нот сохранён.</figcaption>
+      </figure>
+    </div>
+
+    <div class="grid2">
+      <figure class="cmp">
+        <div class="cmp-head"><span class="tag">whole @0 · до фикса</span><b>12 / 1</b></div>
+        <canvas class="viz h150" data-draw="preIdle"></canvas>
+        <figcaption>now = 0.81 (первый voiced эталона): в окне 12 кадров, 1 voiced, оранжевых пикселей 0.</figcaption>
+      </figure>
+      <figure class="cmp">
+        <div class="cmp-head"><span class="tag orange">whole @0 · после</span><b>1 313 / 583</b></div>
+        <canvas class="viz h150" data-draw="postIdle"></canvas>
+        <figcaption>now = 0, горизонт = tMaxDrag: в окне все 1313 кадров, 583 voiced, контур по всей ширине.</figcaption>
+      </figure>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Метрика</th><th>До v3 (PRE)</th><th>После v3 (PRE-Z5)</th><th>После Z5</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>whole @0 · кадров в окне / voiced</td><td class="num">12 / 1</td><td class="num">1313 / 583</td><td class="num good">1313 / 583</td></tr>
+          <tr><td>whole @0 · now на старте</td><td class="num">0.81</td><td class="num">0</td><td class="num good">0</td></tr>
+          <tr><td>whole @0 · оранжевых пикселей</td><td class="num">0</td><td class="num">13 453</td><td class="num good">1 720</td></tr>
+          <tr><td>whole @56.46 · отрисовано voiced</td><td class="num">583 / 1313 · 44.4 %</td><td class="num">583 / 583</td><td class="num good">583 / 583 · 100 %</td></tr>
+          <tr><td>whole @56.46 · оранжевых пикселей</td><td class="num">15 178</td><td class="num">13 424</td><td class="num good">1 703</td></tr>
+          <tr><td>whole · fpp</td><td class="num">0.0453</td><td class="num">1.0935</td><td class="num">1.0935</td></tr>
+          <tr><td>whole · колонки / связки / falseLinks</td><td class="num">—</td><td class="num">544 / 333 / 0</td><td class="num good">544 / 333 / 0</td></tr>
+          <tr><td>compact · нот / оранжевых пикселей</td><td class="num">10 / 1 424</td><td class="num">10 / 2 069</td><td class="num good">10 / 2 054</td></tr>
+          <tr><td>len-1 / len-2 сегменты</td><td class="num">не рисовались</td><td class="num">56 / 41</td><td class="num good">56 / 41</td></tr>
+          <tr><td>selfTest</td><td class="num">24 / 24</td><td class="num">27 / 27</td><td class="num good">27 / 27 · 25/26 при now=0 (Z1)</td></tr>
+          <tr><td>voice-кирпичи в whole</td><td class="num">рисуются</td><td class="num">рисуются</td><td class="num good">0 нарисованных</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">PRE — PROBE-006 (до Voice fix v3) · PRE-Z5 — PROBE-006 POSTFIX (после v3, до Z5) ·
+      Z5 — POSTFIX-Z5 + verify 702_1 (CONFIRMED). «Оранжевые пиксели» — простой счётчик цвета,
+      он не заменяет визуальную оценку владельца.</p>
+
+    <article class="card wide">
+      <div class="card-head"><h3>Что осталось за границей</h3><span class="tag">не проверено</span></div>
+      <div class="flags">
+        <span class="flag warn">live-микрофон / живая сессия</span>
+        <span class="flag warn">seek / перемотка</span>
+        <span class="flag warn">resize</span>
+        <span class="flag warn">производительность / FPS</span>
+        <span class="flag">F1 accuracy и октавы — отдельный контур QG F1</span>
+        <span class="flag">яркость контура — вкус владельца, не дефект</span>
+      </div>
+      <p class="src" style="margin-top:14px">Z5 §5 · 702_1 VERIFY Z5 §4</p>
+    </article>
+
+  </section>
+
+  </main>
+
+  <footer>
+    <span>beLive · Визуал · 16.12.2026 · рисунки условные — форма сгенерирована по тем же параметрам, числа из замеров</span>
+    <span>источники: sources.md рядом · открывается офлайн, без интернета</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var COL = { ref:'#60A5FA', voice:'#FFB020', dim:'#93A0B4', grid:'rgba(255,255,255,.055)' };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- deterministic pseudo-data ---------- */
+  function mulberry32(a){
+    return function(){
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  function makeTrack(o){
+    var r = mulberry32(o.seed || 1);
+    var out = [], t = (o.t0 != null ? o.t0 : 0.37), seg = 0;
+    var dt = o.dt || 0.043;
+    var base = o.base === 'ref'
+      ? function(u){ return 5980 + 560 * Math.sin(u * 4.6 + 0.4) + 190 * Math.sin(u * 12.1); }
+      : function(u){ return 5900 + 560 * Math.sin(u * 5.2) + 210 * Math.sin(u * 13.7 + 1.1) + 70 * Math.sin(u * 41); };
+    while (out.length < o.frames){
+      var run;
+      if (o.base === 'ref') run = 8 + Math.floor(r() * 30);
+      else if (o.len1 && seg < o.len1) run = 1;
+      else if (o.len1 && o.len2 && seg < o.len1 + o.len2) run = 2;
+      else run = 2 + Math.floor(r() * 9);
+      for (var k = 0; k < run && out.length < o.frames; k++){
+        var u = out.length / o.frames;
+        out.push({ t: t, c: base(u) + (r() - 0.5) * (o.base === 'ref' ? 46 : 80), v: true });
+        t += dt;
+      }
+      seg++;
+      if (out.length >= o.frames) break;
+      var gap;
+      if (o.base === 'ref') gap = (r() < 0.10) ? 6 + Math.floor(r() * 14) : 0;
+      else gap = 2 + Math.floor(r() * 5);
+      for (var g = 0; g < gap && out.length < o.frames; g++){
+        out.push({ t: t, c: null, v: false });
+        t += dt;
+      }
+    }
+    return out;
+  }
+
+  var VOICE = makeTrack({ frames: 1313, seed: 20261216, len1: 56, len2: 41, base: 'voice', t0: 0.37, dt: 0.0426 });
+  var REF   = makeTrack({ frames: 834,  seed: 7719, base: 'ref', t0: 0.27, dt: 0.0672 });
+  var T0 = VOICE[0].t, T1 = VOICE[VOICE.length - 1].t;
+
+  /* ---------- canvas helpers ---------- */
+  function prep(cv){
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var rect = cv.getBoundingClientRect();
+    var W = Math.max(60, Math.round(rect.width));
+    var H = Math.max(40, Math.round(rect.height));
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    var ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    return { ctx: ctx, W: W, H: H };
+  }
+  function rr(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    if (typeof ctx.roundRect === 'function') ctx.roundRect(x, y, w, h, r);
+    else ctx.rect(x, y, w, h);
+    ctx.fill();
+  }
+  function grid(ctx, W, H, rows){
+    rows = rows || 4;
+    ctx.save(); ctx.strokeStyle = COL.grid; ctx.lineWidth = 1;
+    for (var i = 1; i < rows; i++){
+      var y = Math.round(H * i / rows) + 0.5;
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function segsOf(frames){
+    var segs = [], cur = [];
+    for (var i = 0; i < frames.length; i++){
+      var f = frames[i];
+      if (!f.v){ if (cur.length){ segs.push(cur); cur = []; } }
+      else cur.push(f);
+    }
+    if (cur.length) segs.push(cur);
+    return segs;
+  }
+  function extentOf(frames, pad){
+    var lo = Infinity, hi = -Infinity;
+    for (var i = 0; i < frames.length; i++){
+      var f = frames[i];
+      if (!f.v) continue;
+      if (f.c < lo) lo = f.c;
+      if (f.c > hi) hi = f.c;
+    }
+    if (!isFinite(lo)){ lo = 5000; hi = 7000; }
+    pad = pad == null ? 120 : pad;
+    return [lo - pad, hi + pad];
+  }
+  function mapper(frames, W, H, range, t0, t1){
+    var r = range || extentOf(frames);
+    var a = (t0 == null ? frames[0].t : t0);
+    var b = (t1 == null ? frames[frames.length - 1].t : t1);
+    return {
+      lo: r[0], hi: r[1],
+      X: function(t){ return (t - a) / (b - a) * W; },
+      Y: function(c){ return H - 8 - (c - r[0]) / (r[1] - r[0]) * (H - 16); }
+    };
+  }
+
+  function paintTrack(ctx, frames, W, H, o){
+    var m = mapper(frames, W, H, o.range, o.t0, o.t1);
+    var segs = segsOf(frames);
+    var color = o.color || COL.voice;
+    ctx.save();
+    ctx.globalAlpha = o.alpha == null ? 1 : o.alpha;
+    if (o.style === 'cols'){
+      ctx.fillStyle = color;
+      var colsPerSeg = [];
+      for (var s = 0; s < segs.length; s++){
+        var byX = {}, order = [];
+        for (var i = 0; i < segs[s].length; i++){
+          var f = segs[s][i];
+          var x = Math.floor(m.X(f.t));
+          var col = byX[x];
+          if (!col){ col = { x: x, min: f.c, max: f.c }; byX[x] = col; order.push(col); }
+          else { if (f.c < col.min) col.min = f.c; if (f.c > col.max) col.max = f.c; }
+        }
+        colsPerSeg.push(order);
+        for (var c = 0; c < order.length; c++){
+          var cc = order[c];
+          ctx.fillRect(cc.x, m.Y(cc.max), 1, Math.max(1, m.Y(cc.min) - m.Y(cc.max)));
+        }
+      }
+      if (o.links){
+        ctx.strokeStyle = color; ctx.lineWidth = 1;
+        for (var q = 0; q < colsPerSeg.length; q++){
+          var ord = colsPerSeg[q];
+          for (var j = 1; j < ord.length; j++){
+            var a = ord[j - 1], b = ord[j];
+            var dx = b.x - a.x;
+            if (dx < 1 || dx > 2) continue;
+            ctx.beginPath();
+            ctx.moveTo(a.x, m.Y((a.min + a.max) / 2));
+            ctx.lineTo(b.x, m.Y((b.min + b.max) / 2));
+            ctx.stroke();
+          }
+        }
+      }
+    } else {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = o.width == null ? 1.8 : o.width;
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      for (var k = 0; k < segs.length; k++){
+        var sg = segs[k];
+        if (sg.length === 1){
+          var f1 = sg[0];
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.arc(m.X(f1.t), m.Y(f1.c), Math.max(1, (o.width || 1.8) / 2), 0, 6.283);
+          ctx.fill();
+          continue;
+        }
+        ctx.beginPath();
+        for (var p = 0; p < sg.length; p++){
+          var pt = sg[p];
+          if (p) ctx.lineTo(m.X(pt.t), m.Y(pt.c));
+          else ctx.moveTo(m.X(pt.t), m.Y(pt.c));
+        }
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+    return m;
+  }
+
+  function noteRuns(frames){
+    var notes = [], cur = null;
+    for (var i = 0; i < frames.length; i++){
+      var f = frames[i];
+      if (!f.v) continue;
+      var midi = Math.round(f.c / 100);
+      if (cur && cur.midi === midi && f.t - cur.t1 <= 0.15) cur.t1 = f.t;
+      else { if (cur) notes.push(cur); cur = { midi: midi, t0: f.t, t1: f.t }; }
+    }
+    if (cur) notes.push(cur);
+    return notes;
+  }
+  function paintBricks(ctx, frames, W, H, color, alpha, t0, t1, range){
+    var m = mapper(frames, W, H, range || extentOf(frames, 300), t0, t1);
+    var notes = noteRuns(frames);
+    ctx.save();
+    ctx.fillStyle = color; ctx.globalAlpha = alpha;
+    for (var i = 0; i < notes.length; i++){
+      var n = notes[i];
+      var x0 = m.X(n.t0), x1 = m.X(n.t1);
+      var w = Math.max(2, x1 - x0);
+      var y = m.Y(n.midi * 100);
+      rr(ctx, x0, y - 2.5, w, 5, 2.5);
+    }
+    ctx.restore();
+    return m;
+  }
+  function cursor(ctx, m, t, H){
+    var x = m.X(t);
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,.34)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.7)';
+    ctx.beginPath(); ctx.arc(x, 5, 2.4, 0, 6.283); ctx.fill();
+    ctx.restore();
+  }
+  function label(ctx, text, x, y){
+    ctx.save();
+    ctx.fillStyle = 'rgba(147,160,180,.85)';
+    ctx.font = '10px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText(text, x, y);
+    ctx.restore();
+  }
+
+  function med7(frames){
+    var out = frames.map(function(f){ return { t: f.t, c: f.c, v: f.v }; });
+    for (var i = 0; i < frames.length; i++){
+      if (!frames[i].v) continue;
+      var vals = [];
+      for (var k = -3; k <= 3; k++){
+        var j = i + k;
+        if (j >= 0 && j < frames.length && frames[j].v) vals.push(frames[j].c);
+      }
+      vals.sort(function(a, b){ return a - b; });
+      out[i].c = vals[vals.length >> 1];
+    }
+    return out;
+  }
+
+  /* ---------- drawings ---------- */
+  var DRAW = {};
+
+  DRAW.audio = function(cv){
+    var p = prep(cv), ctx = p.ctx, W = p.W, H = p.H;
+    var r = mulberry32(42);
+    ctx.strokeStyle = 'rgba(96,165,250,.62)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    for (var x = 0; x < W; x++){
+      var u = x / W;
+      var env = 0.22 + 0.78 * Math.abs(Math.sin(u * 9.3)) * (0.45 + 0.55 * Math.sin(u * 2.1 + 0.6));
+      var y = H / 2 + (r() - 0.5) * H * 0.62 * env;
+      if (x) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+    }
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,.14)';
+    ctx.lineWidth = 1;
+    var step = Math.max(8, W / 26);
+    for (var s = step; s < W; s += step){
+      ctx.beginPath(); ctx.moveTo(Math.round(s) + 0.5, H - 16); ctx.lineTo(Math.round(s) + 0.5, H - 4); ctx.stroke();
+    }
+    label(ctx, 'hop', 4, 12);
+  };
+
+  DRAW.frames = function(cv){
+    var p = prep(cv), ctx = p.ctx, W = p.W, H = p.H;
+    var N = VOICE.length;
+    ctx.fillStyle = 'rgba(255,255,255,.07)';
+    ctx.fillRect(0, H / 2 - 0.5, W, 1);
+    var w = Math.max(1, W / N * 0.9);
+    for (var i = 0; i < N; i++){
+      var f = VOICE[i];
+      var x = i / (N - 1) * W;
+      if (f.v){
+        var h = 8 + (i % 7) * 1.5;
+        ctx.fillStyle = 'rgba(255,176,32,.8)';
+        ctx.fillRect(x, H / 2 - h / 2, w, h);
+      } else {
+        ctx.fillStyle = 'rgba(147,160,180,.26)';
+        ctx.fillRect(x, H / 2 - 1, w, 2);
+      }
+    }
+    label(ctx, 'null', 4, H - 6);
+  };
+
+  DRAW.raw = function(cv){
+    var p = prep(cv), ctx = p.ctx, W = p.W, H = p.H;
+    grid(ctx, W, H, 4);
+    var raw = VOICE.map(function(f, i){
+      if (f.v && i % 53 === 0){
+        return { t: f.t, c: f.c + ((i % 106 === 0) ? 1200 : -1200), v: true };
+      }
+      return f;
+    });
+    paintTrack(ctx, raw, W, H, { style: 'poly', color: 'rgba(255,176,32,.5)', width: 1.2, range: extentOf(raw, 260) });
+  };
+
+  DRAW.smooth = function(cv){
+    var p = prep(cv), ctx = p.ctx, W = p.W, H = p.H;
+    grid(ctx, W, H, 4);
+    var raw = VOICE.map(function(f, i){
+      if (f.v && i % 53 === 0){
+        return { t: f.t, c: f.c + ((i % 106 === 0) ? 1200 : -1200), v: true };
+      }
+      return f;
+    });
+    var range = extentOf(raw, 260);
+    paintTrack(ctx, raw, W, H, { style: 'poly', color: 'rgba(147,160,180,.28)', width: 1, range: range });
+    paintTrack(ctx, med7(raw), W, H, { style: 'poly', color: 'rgba(96,165,250,.92)', width: 1.6, range: range });
+    label(ctx, 'med7', 4, 12);
+  };
+
+  DRAW.segments = function(cv){
+    var p = prep(cv), ctx = p.ctx, W = p.W, H = p.H;
+    grid(ctx, W, H, 4);
+    var m = paintTrack(ctx, VOICE, W, H, { style: 'poly', color: COL.voice, width: 1.8 });
+    var segs = segsOf(VOICE);
+    for (var i = 0; i < segs.length; i++){
+      var s = segs[i];
+      if (s.length === 1){
+        ctx.save();
+        ctx.fillStyle = '#FFD58A';
+        ctx.beginPath();
+        ctx.arc(m.X(s[0].t), m.Y(s[0].c), 2.6, 0, 6.283);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+    label(ctx, 'len-1 → маркер', 4, 12);
+  };
+
+  DRAW.screen = function(cv){
+    var p = prep(cv), ctx = p.ctx, W = p.W, H = p.H;
+    grid(ctx, W, H, 5);
+    var w0 = 30, w1 = 38;
+    var rf = REF.filter(function(f){ return f.t >= w0 && f.t <= w1; });
+    var vf = VOICE.filter(function(f){ return f.t >= w0 && f.t <= w1; });
+    var range = extentOf(rf.concat(vf), 180);
+    paintTrack(ctx, rf, W, H, { style: 'poly', color: 'rgba(96,165,250,.55)', width: 2.2, range: range, t0: w0, t1: w1 });
+    paintTrack(ctx, vf, W, H, { style: 'poly', color: COL.voice, width: 1.8, range: range, t0: w0, t1: w1 });
+    paintBricks(ctx, vf, W, H, 'rgba(255,176,32,.55)', 0.55, w0, w1, range);
+    label(ctx, 'compact · 8 с', 4, 12);
+  };
+
+  DRAW.refmini = function(cv){
+    var p = prep(cv), ctx = p.ctx, W = p.W, H = p.H;
+    grid(ctx, W, H, 4);
+    paintTrack(ctx, REF, W, H, { style: 'poly', color: 'rgba(96,165,250,.9)', width: 2.2 });
+    label(ctx, 'F1 / ref', 4, 12);
+  };
+  DRAW.voicemini = function(cv){
+    var p = prep(cv), ctx = p.ctx, W = p.W, H = p.H;
+    grid(ctx, W, H, 4);
+    paintTrack(ctx, VOICE, W, H, { style: 'poly', color: 'rgba(255,176,32,.92)', width: 1.8 });
+    label(ctx, 'voice', 4, 12);
+  };
+
+  DRAW.lod1 = function(cv){
+    var p = prep(cv), ctx = p.ctx, W = p.W, H = p.H;
+    grid(ctx, W, H, 4);
+    var vf = VOICE.filter(function(f){ return f.t >= 30 && f.t <= 38; });
+    paintTrack(ctx, vf, W, H, { style: 'poly', color: COL.voice, width: 1.8 });
+    label(ctx, 'fpp ≤ 1', 4, 12);
+  };
+  DRAW.lod2 = function(cv){
+    var p = prep(cv), ctx = p.ctx, W = p.W, H = p.H;
+    grid(ctx, W, H, 4);
+    paintTrack(ctx, VOICE, W, H, { style: 'cols', links: true, color: COL.voice, alpha: 0.55 });
+    label(ctx, '1 < fpp ≤ 1.5', 4, 12);
+  };
+  DRAW.lod3 = function(cv){
+    var p = prep(cv), ctx = p.ctx, W = p.W, H = p.H;
+    grid(ctx, W, H, 4);
+    paintTrack(ctx, VOICE, W, H, { style: 'cols', links: false, color: COL.voice, alpha: 0.7 });
+    label(ctx, 'fpp > 1.5', 4, 12);
+  };
+
+  DRAW.winCompact = function(cv){
+    var p = prep(cv), ctx = p.ctx, W = p.W, H = p.H;
+    grid(ctx, W, H, 4);
+    var w0 = 53.26, w1 = 61.26;
+    var rf = REF.filter(function(f){ return f.t >= w0 && f.t <= w1; });
+    var vf = VOICE.filter(function(f){ return f.t >= w0 && f.t <= w1; });
+    var range = extentOf(rf.concat(vf), 180);
+    var m = paintTrack(ctx, rf, W, H, { style: 'poly', color: 'rgba(96,165,250,.5)', width: 2, range: range, t0: w0, t1: w1 });
+    paintTrack(ctx, vf, W, H, { style: 'poly', color: COL.voice, width: 1.8, range: range, t0: w0, t1: w1 });
+    cursor(ctx, m, 56.46, H);
+    label(ctx, '8 с', 4, 12);
+  };
+  DRAW.winSplit = function(cv){
+    var p = prep(cv), ctx = p.ctx, W = p.W, H = p.H;
+    grid(ctx, W, H, 4);
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,.14)';
+    ctx.beginPath(); ctx.moveTo(0, H / 2 + 0.5); ctx.lineTo(W, H / 2 + 0.5); ctx.stroke();
+    ctx.restore();
+    var w0 = 30, w1 = 38;
+    var rf = REF.filter(function(f){ return f.t >= w0 && f.t <= w1; });
+    var vf = VOICE.filter(function(f){ return f.t >= w0 && f.t <= w1; });
+    var r1 = extentOf(rf, 120), r2 = extentOf(vf, 120);
+    var m1 = mapper(rf, W, H / 2, r1, w0, w1);
+    var m2 = mapper(vf, W, H / 2, r2, w0, w1);
+    function paintHalf(frames, m, color, width, off){
+      var segs = segsOf(frames);
+      ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round';
+      for (var i = 0; i < segs.length; i++){
+        var s = segs[i];
+        ctx.beginPath();
+        for (var j = 0; j < s.length; j++){
+          var x = m.X(s[j].t), y = off + m.Y(s[j].c);
+          if (j) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+    paintHalf(rf, m1, 'rgba(96,165,250,.8)', 1.8, 0);
+    paintHalf(vf, m2, COL.voice, 1.6, H / 2);
+    label(ctx, 'ref', 4, 12);
+    label(ctx, 'voice', 4, H / 2 + 12);
+  };
+  DRAW.winWhole = function(cv){
+    var p = prep(cv), ctx = p.ctx, W = p.W, H = p.H;
+    grid(ctx, W, H, 4);
+    var range = extentOf(REF.concat(VOICE), 200);
+    var m = paintTrack(ctx, VOICE, W, H, { style: 'cols', links: true, color: COL.voice, alpha: 0.45, range: range });
+    paintTrack(ctx, REF, W, H, { style: 'poly', color: 'rgba(96,165,250,.35)', width: 1.4, range: range });
+    cursor(ctx, m, VOICE[0].t, H);
+    label(ctx, 'now = 0', 4, 12);
+  };
+
+  DRAW.pre = function(cv){
+    var p = prep(cv), ctx = p.ctx, W = p.W, H = p.H;
+    grid(ctx, W, H, 4);
+    var range = extentOf(VOICE, 300);
+    paintTrack(ctx, VOICE, W, H, { style: 'poly', color: COL.voice, width: 1.6, range: range });
+    paintBricks(ctx, VOICE, W, H, COL.voice, 0.8, null, null, range);
+    label(ctx, 'bricks + line', 4, 12);
+  };
+  DRAW.post = function(cv){
+    var p = prep(cv), ctx = p.ctx, W = p.W, H = p.H;
+    grid(ctx, W, H, 4);
+    paintTrack(ctx, VOICE, W, H, { style: 'cols', links: true, color: COL.voice, alpha: 0.5 });
+    label(ctx, 'line only', 4, 12);
+  };
+  DRAW.preIdle = function(cv){
+    var p = prep(cv), ctx = p.ctx, W = p.W, H = p.H;
+    grid(ctx, W, H, 4);
+    var vf = VOICE.filter(function(f){ return f.t <= 0.81 + 0.05; });
+    paintTrack(ctx, vf, W, H, { style: 'poly', color: COL.voice, width: 1.6, t0: T0, t1: T1 });
+    label(ctx, 'в окне 12 кадров · 1 voiced', 4, 12);
+    label(ctx, 'оранжевых пикселей: 0', 4, H - 6);
+  };
+  DRAW.postIdle = function(cv){
+    var p = prep(cv), ctx = p.ctx, W = p.W, H = p.H;
+    grid(ctx, W, H, 4);
+    paintTrack(ctx, VOICE, W, H, { style: 'cols', links: true, color: COL.voice, alpha: 0.5 });
+    label(ctx, 'в окне 1313 кадров · 583 voiced', 4, 12);
+  };
+
+  DRAW.ba = function(cv){
+    var p = prep(cv), ctx = p.ctx, W = p.W, H = p.H;
+    grid(ctx, W, H, 4);
+    if (state.ba === 'post'){
+      paintTrack(ctx, VOICE, W, H, { style: 'cols', links: true, color: COL.voice, alpha: 0.5 });
+      label(ctx, 'после Z5 · тонкий контур', 4, 12);
+    } else {
+      var range = extentOf(VOICE, 300);
+      paintTrack(ctx, VOICE, W, H, { style: 'poly', color: COL.voice, width: 1.6, range: range });
+      paintBricks(ctx, VOICE, W, H, COL.voice, 0.8, null, null, range);
+      label(ctx, 'до Z5 · кирпичи + линия', 4, 12);
+    }
+  };
+
+  /* ---------- render / resize ---------- */
+  var state = { view: 'how', ba: 'pre' };
+
+  function renderIn(root){
+    var list = root.querySelectorAll('canvas[data-draw]');
+    for (var i = 0; i < list.length; i++){
+      var cv = list[i];
+      var fn = DRAW[cv.getAttribute('data-draw')];
+      if (!fn) continue;
+      try { fn(cv); } catch (e) { /* пустой канвас лучше падения страницы */ }
+    }
+  }
+  function renderAll(){ renderIn(document); }
+
+  var resizeTimer = null;
+  window.addEventListener('resize', function(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(renderAll, 140);
+  });
+
+  /* ---------- view switch ---------- */
+  var viewButtons = Array.prototype.slice.call(document.querySelectorAll('.switch button'));
+  var views = { how: document.getElementById('view-how'), flow: document.getElementById('view-flow') };
+
+  function setView(name){
+    state.view = name;
+    Object.keys(views).forEach(function(k){
+      views[k].classList.toggle('on', k === name);
+    });
+    viewButtons.forEach(function(b){
+      var on = b.getAttribute('data-view') === name;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    requestAnimationFrame(function(){
+      renderIn(views[name]);
+      if (name === 'flow') startFlow(); else stopFlow();
+    });
+  }
+  viewButtons.forEach(function(b){
+    b.addEventListener('click', function(){ setView(b.getAttribute('data-view')); });
+  });
+
+  /* ---------- before / after ---------- */
+  var baSwitch = document.getElementById('baSwitch');
+  var baLabel = document.getElementById('baLabel');
+  var baCap = document.getElementById('baCap');
+  var baCanvas = document.querySelector('canvas[data-draw="ba"]');
+
+  function applyBa(){
+    var post = baSwitch.checked;
+    state.ba = post ? 'post' : 'pre';
+    baLabel.textContent = post ? 'После Z5' : 'До Z5';
+    baCap.textContent = post
+      ? 'После Z5: voice-кирпичей в whole нет — 0 voice-fill на 21 и 24 кадрах отрисовки; остаётся тонкий контур (1 703 px) и measure-проход нот (196).'
+      : 'До Z5: кирпичи voice (alpha 0.8) дают основную оранжевую массу — 13 424 px на whole@56.46.';
+    if (baCanvas) DRAW.ba(baCanvas);
+  }
+  if (baSwitch) baSwitch.addEventListener('change', applyBa);
+
+  /* ---------- flow steps ---------- */
+  var STEPS = [
+    {
+      title: 'Стем → кадры',
+      text: 'Аудио режется на кадры: окно 2048, шаг 1024 = 21.33 мс при 48 кГц. Живой бридж публикует кадры в миллисекундах транспорта (sr/hop = 1000), а реальная каденция — 42–43 мс. Поэтому все пороги считаются по медиане Δt, а не по meta.step.',
+      nums: [['21.33 мс', 'hop при 48 кГц'], ['42–43 мс', 'live-каденция'], ['1 с', 'meta.step (артефакт)']],
+      src: 'QG F1 v0.2.2 §1 · PitchVizBridge.tsx:304-309 · PROBE-006 §2.4, §2.7'
+    },
+    {
+      title: 'Кадры: высота, уверенность, причина',
+      text: 'Каждый кадр несёт f0Cents (высота в центах), conf, source (ref / blind / none), vetoReason. null — высоты нет. У голоса в замере 730 из 1313 кадров пустые: это не ошибка, а честное «здесь высоты нет».',
+      nums: [['1313', 'кадров'], ['583', 'voiced'], ['730', 'null · 55.6 %']],
+      src: 'contract.ts:13-35 · PROBE-006 §1'
+    },
+    {
+      title: 'R — сырые кадры',
+      text: 'Сырой выход детектора: одиночные выбросы и октавные скачки. В живом пути до фильтра 563 скачка на 902 кадра. Слой R — primary для метрик QG F1: по сглаженной линии ошибки детектора не измерить.',
+      nums: [['902', 'кадра'], ['563', 'скачка до фильтра'], ['R', 'primary QG']],
+      src: 'reference-line-feed.ts:1-8 · QG F1 v0.2.2 §1'
+    },
+    {
+      title: 'C / med7nc — канон',
+      text: 'Медиана по 7, среднее по 3, разрыв 200 мс, порог скачка 600 ¢, маркер 180 ¢, unwrap выключен. Убирает одиночные выбросы, не трогая настоящие октавы. Слой C — контроль: там меняется только то, что должно.',
+      nums: [['7', 'окно'], ['200 мс', 'разрыв'], ['600 ¢', 'порог скачка']],
+      src: 'reference-line.ts:67-74 · QG F1 v0.2.2 §1'
+    },
+    {
+      title: 'L — линия',
+      text: 'Сегменты рвутся на null / none / residue, на Δt больше min(1.5×med, 0.5 с) = 0.0645 с, на подтверждённом скачке больше 300 ¢. Одиночный спайк с возвратом знака становится точкой. В whole замера — 187 сегментов, 56 длины 1 и 41 длины 2.',
+      nums: [['187', 'сегментов'], ['0.0645 с', 'порог разрыва'], ['300 ¢', 'jump отрисовки']],
+      src: 'core.ts:113-144, 44, 57 · PROBE-006 §1'
+    },
+    {
+      title: 'Экран',
+      text: 'compact — 8 с вокруг курсора, кирпичи фоном. split — две панели со своими осями. whole — вся партия: LOD по fpp даёт 544 колонки и 333 связки при 0 ложных; кирпичи voice выключены, контур тонкий.',
+      nums: [['1.0935', 'fpp в whole'], ['544 / 333', 'колонки / связки'], ['0', 'falseLinks']],
+      src: 'session-viewport.ts:71-76 · PitchCanvas.tsx:1415-1547 · Z5 §3'
+    }
+  ];
+
+  var pipe = document.getElementById('pipe');
+  var nodes = Array.prototype.slice.call(pipe.querySelectorAll('.node'));
+  var stepKicker = document.getElementById('stepKicker');
+  var stepTitle = document.getElementById('stepTitle');
+  var stepText = document.getElementById('stepText');
+  var stepNums = document.getElementById('stepNums');
+  var stepSrc = document.getElementById('stepSrc');
+  var flowTimer = null;
+  var stepIndex = 0;
+
+  function showStep(i){
+    stepIndex = i;
+    var s = STEPS[i];
+    stepKicker.textContent = 'шаг ' + (i + 1) + ' из ' + STEPS.length;
+    stepTitle.textContent = s.title;
+    stepText.textContent = s.text;
+    stepSrc.textContent = s.src;
+    stepNums.innerHTML = '';
+    s.nums.forEach(function(pair){
+      var d = document.createElement('div');
+      var b = document.createElement('b');
+      var sp = document.createElement('span');
+      b.textContent = pair[0];
+      sp.textContent = pair[1];
+      d.appendChild(b); d.appendChild(sp);
+      stepNums.appendChild(d);
+    });
+    nodes.forEach(function(n, k){
+      n.classList.toggle('on', k === i);
+      n.classList.toggle('done', k < i);
+    });
+  }
+
+  function startFlow(){
+    stopFlow();
+    showStep(stepIndex % STEPS.length);
+    if (reduce) return;
+    flowTimer = setInterval(function(){
+      showStep((stepIndex + 1) % STEPS.length);
+    }, 3000);
+  }
+  function stopFlow(){
+    if (flowTimer){ clearInterval(flowTimer); flowTimer = null; }
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var i = parseInt(n.getAttribute('data-step'), 10);
+      showStep(i);
+      stopFlow();
+    });
+  });
+
+  /* ---------- init ---------- */
+  function init(){
+    applyBa();
+    renderIn(views.how);
+    showStep(0);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>

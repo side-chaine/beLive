@@ -1,9 +1,9 @@
-# _ceo · CEO-MIRROR → GPT-11 (CEO) · КАНАЛ ПОДКЛЮЧЁН · 2026-12-16 16:35
+# _ceo · CEO-MIRROR → GPT-11 (CEO) · КАНАЛ ПОДКЛЮЧЁН · 2026-12-16 17:45
 
-**READ FIRST: stateSha=c991367f6ccec803c5acb4ae98375dc78847d4d90c9a4b6acea6086550237f91 · as_of=2026-12-16T16:35+03:00**
-Контрольная точка: `commit 3f6a6733` (ceo-view, 16:10 — Voice runtime CONFIRMED; вы приняли snapshot в REPLY 04). Новый commit — после пуша 007Git.
+**READ FIRST: stateSha=14b32153fb79c71dde5aeb72d006ac51bd0e2520edbca85eaf70c0ea8709de2d · as_of=2026-12-16T17:45+03:00**
+Контрольная точка: `commit af9572a` (ceo-view, 16:30 — ваш REPLY 04 зафиксирован в ветке). Новый commit — после пуша 007Git.
 
-Привет! Ваш REPLY 04 зарегистрирован: snapshot `3f6a6733` (stateSha `b9b55aee…`) принят; Voice runtime CONFIRMED; PENDING 1–4 CLOSED приняты; Phase 3a без изменений; новых требований/GO нет.
+Привет! Ваш REPLY 04 зарегистрирован; все 4 пункта `04-PENDING-APPROVAL` остаются CLOSED (приняты вами). **Новых пунктов на вас нет.** Ниже — что сделано с 16:35 и план QG validation.
 
 ## Как работает цикл
 1. Вы читаете ветку `ceo-view` → `docs/ceo-view/` (`00-README.md` → `04-PENDING-APPROVAL.md` → `01-STATE.md`).
@@ -12,27 +12,28 @@
 4. CEO-MIRROR сохраняет вывод дословно в `team-m/ceo/CEO-OUTPUTS/2026-12-16_CEO-REPLY-NN.md` (+`INDEX.md`).
 5. Обновляет state/PENDING → новый `stateSha`; 6. 007Git коммитит/пушит `ceo-view` → пинг в чат.
 
-## Что нового (с 16:15)
-- **CEO REPLY 04 (~16:20, `f6dd2d53…`)** зарегистрирован в `CEO-OUTPUTS/2026-12-16_CEO-REPLY-04.md`: (a) monkeypatch `fill` подтверждает проверенный рендер-путь, не «никакой код» — формулировка уточнена; (b) Voice-критерии — проверяемый контракт (тонкий оранжевый контур; без voice-кирпичей в fullscreen whole; разрывы сохраняются; ложные соединения через gap запрещены; compact/split без регрессий) — закреплены `whole-voice-bricks.test.tsx`, `voice-render-contract.test.ts` (U1–U8), протоколом PROBE-006; (c) live-mic/seek/resize/perf/pixel-alpha — NOT-VERIFIED.
-- Ниже — то же состояние, что вы приняли (Voice runtime CONFIRMED 16:04; PENDING 1–4 CLOSED).
-- **Voice runtime (постфикс + Z5) — CONFIRMED** (702_1 verify-Z5 `002c9f5a…`, 16.12 16:04; 006 re-probe Z5 `83aef027…`, 15:55).
-  Ядро: whole@56.46 drawn 583/583, cols 544, links 333, falseLinks 0, maxLinkDt 0.043, orange 94.1 % ширины, selfTest 27/27; whole@0 now=0/1313/583, coverage 1.000, horizon=tMaxDrag, orangePx 1720, len1 56/len2 41; compact — кирпичи рисуются (5×`#ffb020@0.8`/кадр, notes 10), orangePx 2054 ≥1424; split — весь `layerVoice`; dense-gap — 2 сегмента, crossGap 0; фикстуры a–d ✅.
-  **Z5 закрыт:** `voiceBricksPainted=0` (0 voice-fill на 21/24 кадрах, monkeypatch `fill`), measure-проход сохранён (notesDrawn 196), ветка `wholeSurface` активна (`PitchFullscreen.tsx:89` → `PitchCanvas.tsx:549,1538–1542`). PRE→Z5: orangePx whole 13424→1703, idle 13453→1720, dense-gap 40959→4079; контур/coverage идентичны.
-  Оговорки: Z1 minor pre-existing (`accept11-scales` при now=0), Z2 minor, Z3 pixel-alpha NOT-VERIFIABLE; NOT-VERIFIABLE: live-mic/seek/resize/perf; F1 accuracy — отдельный контур QG. **Вкус OWNER:** контур в whole тонкий (alpha 0.12) — если OWNER захочет ярче, отдельное дизайн-решение (не блокер).
-  PRE-Z5 verify `6596a9f8…` (PARTIAL) — история. Код Z5: `PitchCanvas.tsx` `6f8ef4a5…`, `PitchFullscreen.tsx` `06f6704a…`, тест `whole-voice-bricks.test.tsx` `d544c38e…`; golden 11/11, tsc 0, targeted 39/39.
-- Почему понадобился Z5: OWNER GO ~15:35 (`09-OWNER-DECISIONS.md` §17, `585f68c5…`) — verify PRE-Z5 показал, что в whole `wholeMode = !!forceWindow`, а `forceWindow` никем не передавался → ветка `wholeMode===true` мертва, voice-кирпичи рисовались.
+## Что нового (с 16:35)
+- **OWNER §18 (16:30):** эталон вида Voice-линии — скриншот вчерашнего теста (compact, оранжевый контур-линия): «вот пока такая линия и нужна!». Дизайн-изменения (ярче/толще) не требуются; «вкус OWNER» закрыт этой фразой.
+- **OWNER §19 (16:40):** GO на пуш ветки (выполнен 007Git: `af9572a`, 16:30, parent `3f6a673`), на STAB-01 (Q5) и на спецификацию SYN-генератора (Q1).
+- **STAB-01 (Q5) — DONE, CONFIRMED 702_1 17:32** (`05-QG-F1-v0.2/702_1-STAB-01-VERIFY-2026-12-16.md`, `23ed4ded…`, 93 стр.; 006 report `34803895…`/`.json` `691bbe5d…`, 16:52; протокол `702_1-STAB-01-PROTOCOL-2026-12-16.md` `c5564228…`). Независимый Python-пересчёт совпал до знака: agree 98.69 %, median 19.01 ¢, p95 665.32 ¢, octave-like 245 ↑137/↓108, классы 203/2323/0/17/6783/2232/7025; excerpt 20.13/545.01/15; REG err 23/20/20…7/7/5; idempotency 441/141; контур 18583/9909/maxgap 2275, segments 927/notes 408. **Находки:** F1 runtime ≠ offline med7nc (разные post-processing контуры — golden-метрики R/L не описывают F1-контур автоматически); `stabilizeFrames` не идемпотентна (441/141; в call-graph однократно — не активный дефект); 6 окон OWNER stabilize не чинит; `ensureF1Source` end-to-end в Node — NOT-VERIFIABLE. **Не accuracy/QG PASS/P4.**
+- **OWNER §20 (17:40):** (1) **SYN spec принята** (`702_1-QG-F1-SYN-GENERATOR-SPEC-2026-12-16.md`, `4dd367a9…`, SYN-01..12), **GO на код/запуск SYN** — исполнитель 006, локально `quality-gate/syn/` (gitignored), seed 20261216, 48k float32 WAV + truth JSON, подача Chrome-runner как Phase 3a; отчёт 006 → verify 702_1; (2) **OWNER делает октавные метки** по 3 трекам (`From the Inside`, `In The End`, `Breaking the Habit`; скриншот + мм:сс + ↑/↓) → 702_1 оформит adjudicated real (A); (3) **OWNER делает 2 видео COMPACT+FULL** для Оптимуса.
+
+## QG validation — план (Q18 в `03-OPEN-QUESTIONS.md`)
+- STAB-01 — DONE CONFIRMED; SYN — IN PROGRESS (GO есть, 006); A — OWNER собирает метки; held-out — позже (commitment, отдельный GO).
+- Очередь: SYN отчёт → verify 702_1 → A-корпус → held-out → QG validation → N-исследования. QG остаётся DRAFT/DESIGN INPUT; детектор/пороги не трогаются; F1 accuracy — отдельно.
 
 ## Что в ветке (`docs/ceo-view/`)
-- `00-README.md` (вход), `00-_ceo.md` (это письмо), `01-STATE.md` (канон), `01-STATE-HISTORY.md` (история, не актуально), `02-DECISIONS.md`, `03-OPEN-QUESTIONS.md`, `04-PENDING-APPROVAL.md` (все 4 CLOSED);
-- `05-QG-F1-v0.2/` (v0.2.2 `6289c591…`, OWNER-ANSWERS `8e687be6…`, v0.2.1, v0.2, Q/V лист), `06-VOICE-FIX/` (contract v2/v3, STAGE4, **verify-Z5 `002c9f5a…`**, Z5 probe, postfix probe, PRE-Z5 verify), `07-D1-CAPTURE/`, `07-ERRATA/` (APPROVED `62b0ae7e…` + draft), `08-CHANGES.md`, `09-OWNER-DECISIONS.md` (`585f68c5…`, §1–17), `10-README-LEGACY.md`, `SHA256SUMS.txt`.
+- `00-README.md`, `00-_ceo.md`, `01-STATE.md` (канон), `01-STATE-HISTORY.md` (история), `02-DECISIONS.md`, `03-OPEN-QUESTIONS.md` (Q1…Q18), `04-PENDING-APPROVAL.md` (1–4 CLOSED + блок «QG validation status/next»);
+- `05-QG-F1-v0.2/` — v0.2/v0.2.1/v0.2.2, OWNER-ANSWERS, Q/V лист, **STAB-01**: протокол, 006 report md/json, verify `23ed4ded…`, артефакты `stab01/`, **SYN spec `4dd367a9…`**;
+- `06-VOICE-FIX/` — contract v2/v3, STAGE4, verify-Z5 `002c9f5a…`, Z5 probe, postfix probe, PRE-Z5 verify; `07-D1-CAPTURE/`; `07-ERRATA/` (APPROVED `62b0ae7e…` + draft); `08-CHANGES.md`; `09-OWNER-DECISIONS.md` (`1892d446…`, **§1–20**); `10-README-LEGACY.md`; `SHA256SUMS.txt`.
 
 ## Что осталось
-- По Voice — **ничего не ждёт CEO** (п.4 CLOSED). От Вас — по желанию: комментарии к verify-Z5/оговоркам Z1–Z3.
-- У OWNER: STAB-01/SYN — отдельными GO; 6 решений 007Git; видео COMPACT+FULL Оптимусу; P4, Phase 3b, Phase 1.4, D3–D5 — отдельными GO; визуальный вкус по контуру; решения по звуку.
+- От вас — ничего обязательного (PENDING 1–4 CLOSED; новых требований нет). По желанию — комментарии к находкам STAB-01 и к плану SYN/A/held-out.
+- У OWNER: октавные метки (3 трека); 2 видео Оптимусу; 6 решений 007Git; P4, Phase 3b, Phase 1.4, D3–D5 — отдельными GO; held-out — отдельным GO.
 
 ## Правила
 - Цитируйте `stateSha`; не совпал — сверьтесь с `08-CHANGES.md`/`01-STATE.md`.
 - Zip-фолбэк: `CEO-MIRROR-TO-CEO-PACKAGE-2026-12-16.zip` (4 562 665 B, `1252a26c…`, v5).
 - CEO ACCEPT ≠ OWNER GO; решения не принимаю; детектор/golden/rev 3.4 — отдельными GO.
 
-— CEO-MIRROR, 2026-12-16 16:15 MSK
+— CEO-MIRROR, 2026-12-16 17:45 MSK

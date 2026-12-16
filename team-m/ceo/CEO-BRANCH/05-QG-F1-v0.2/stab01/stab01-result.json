@@ -1,0 +1,2513 @@
+{
+  "probe": "STAB-01",
+  "author": "006",
+  "date": "2026-12-16",
+  "mode": "offline Node (vitest, environment node, no DOM) — read-only runtime/production code untouched",
+  "treeId": {
+    "head": "37f3240",
+    "dirty": 465,
+    "srcPorcelain": 82,
+    "inputs": {
+      "raw/R.json": {
+        "sha256": "9fcb9f569bc845ce09add0a73d53c42f187f6cf994bb930f0efb9a2025e3e401",
+        "prefix16": "9fcb9f569bc845ce",
+        "expected16": "9fcb9f569bc845ce",
+        "ok": true
+      },
+      "layer-R.ndjson": {
+        "sha256": "74dbf93827502f8be984d354e8ceada4d11f5cec111965c05e919455d647ace8",
+        "prefix16": "74dbf93827502f8b",
+        "expected16": "74dbf93827502f8b",
+        "ok": true
+      },
+      "layer-L.ndjson": {
+        "sha256": "dd5e37e933a38024ab0a4679238e2eed2ed54a4003a0aa7b2fa777f86cffc768",
+        "prefix16": "dd5e37e933a38024",
+        "expected16": "dd5e37e933a38024",
+        "ok": true
+      },
+      "layer-L-stats.det.json": {
+        "sha256": "9a5759654b9164200d02f5a9292b1daff00dc7081fff4a4d214bb44dc4a18773",
+        "prefix16": "9a5759654b916420",
+        "expected16": "9a5759654b916420",
+        "ok": true
+      },
+      "raw/meta.json": {
+        "sha256": "4f73d7cdd4e456d80ac0e121f8c9a75faf0d46cc6e05b7369987a697f227fa34",
+        "prefix16": "4f73d7cdd4e456d8",
+        "expected16": "4f73d7cdd4e456d8",
+        "ok": true
+      },
+      "golden-04-offline-v2.json": {
+        "sha256": "0417a74fb6922811c21e9db432eaca5bfd8f141fae3df6452c26a67b040244fd",
+        "prefix16": "0417a74fb6922811",
+        "expected16": "0417a74fb6922811",
+        "ok": true
+      }
+    }
+  },
+  "inputCounts": {
+    "nRaw": 18583,
+    "nLayerR": 18583,
+    "nLayerL": 18583,
+    "timeSecMismatch": 0,
+    "midiMismatch": 0,
+    "midiFMismatch": 0,
+    "identityOk": true
+  },
+  "meta": {
+    "sampleRateHz": 48000,
+    "hopSamplesDerivedFromTimeSecStep": 1024,
+    "hopSamples": 1024,
+    "frameSize": 2048,
+    "opts": {
+      "chunkSec": 0.25
+    },
+    "excerpt": {
+      "S0": 10032128,
+      "S1": 11328512,
+      "i0": 9797,
+      "nLocal": 1265,
+      "Nfull": 19030150,
+      "nFull": 18583,
+      "startModHop": 0,
+      "sliceLen": 1296384,
+      "sha256": "65f4683c929912e51136feb01a00a4f243b633b9413504c3b106c0042266273d"
+    },
+    "statsDetFromMeta": {
+      "mode": "med7",
+      "jumpCents": 600,
+      "gapMs": 200,
+      "markerThresholdCents": 180,
+      "framesIn": 18583,
+      "framesOut": 18583,
+      "voicedIn": 11355,
+      "voicedOut": 11315,
+      "points": 11355,
+      "jumpsBefore": 1943,
+      "jumpsAfter": 186,
+      "rejected": 0,
+      "gaps": 40,
+      "source": "med7nc"
+    }
+  },
+  "params": {
+    "sampleRateHz": 48000,
+    "hopSamples": 1024,
+    "confFloor": 0.12,
+    "lineConfFloor": 0.5,
+    "jumpCents": 300,
+    "confirmFrames": 2,
+    "gapBreakMs": 32,
+    "minNoteMs": 128,
+    "windowMs": 149.33333333333331,
+    "depthScale": 1,
+    "transitionMs": 0
+  },
+  "identity": {
+    "trackId": "golden-1",
+    "url": "golden://raw-R",
+    "optionsKey": "stab01",
+    "sampleRateHz": 48000,
+    "hopSamples": 1024,
+    "frameSize": 2048,
+    "generation": 1
+  },
+  "rawUnmutated": true,
+  "rawVoiced": 11355,
+  "stVoiced": 11558,
+  "rawMidiChanged": 2526,
+  "rawMidiFChanged": 1123,
+  "snapDeltas": {
+    "12": 441,
+    "24": 86,
+    "36": 17,
+    "48": 2,
+    "-24": 153,
+    "-12": 405,
+    "-36": 19
+  },
+  "midiFChangedDetail": {
+    "total": 1123,
+    "coMedianSmooth": 1123,
+    "coGapFill": 0,
+    "standaloneMidiUnchanged": 0,
+    "deltaHist": {
+      "12": 441,
+      "24": 86,
+      "36": 17,
+      "48": 2,
+      "-24": 153,
+      "-12": 405,
+      "-36": 19
+    },
+    "note": "class midiF_snap by priority = standaloneMidiUnchanged with |Δ|≈12k; raw |midiF−midi|>6 count = 0 so standalone=0"
+  },
+  "timeControl": {
+    "maxAbsMs": 0.3333,
+    "toleranceMs": 0.5,
+    "violations": 0
+  },
+  "contour": {
+    "points": 18583,
+    "pointsVoiced": 9909,
+    "pointsCentsNonNull": 11558,
+    "segments": 927,
+    "notes": 408,
+    "notesMinTargetMidi": 37,
+    "notesMaxTargetMidi": 83,
+    "maxUnvoicedRunFrames": 2275,
+    "layerLStatsDet": {
+      "mode": "med7",
+      "jumpCents": 600,
+      "gapMs": 200,
+      "markerThresholdCents": 180,
+      "framesIn": 18583,
+      "framesOut": 18583,
+      "voicedIn": 11355,
+      "voicedOut": 11315,
+      "points": 11355,
+      "jumpsBefore": 1943,
+      "jumpsAfter": 186,
+      "rejected": 0,
+      "gaps": 40,
+      "source": "med7nc"
+    },
+    "directCallSameAsSource": true,
+    "voicedCriterion": "point.voiced = cents !== null && conf >= lineConfFloor(0.5); conf = clamp(1 − depth, .05, 1) from f1RowsToFrames",
+    "compare": {
+      "f1ContourPoints": 18583,
+      "f1ContourVoicedPoints": 9909,
+      "f1ContourSegments": 927,
+      "f1ContourGapsMinus1": 926,
+      "f1ContourNotes": 408,
+      "layerLPoints": 11355,
+      "layerLVoicedOut": 11315,
+      "layerLGaps": 40,
+      "layerLJumpsAfter": 186,
+      "note": "L — med7nc detector stats (jumpCents 600, gapMs 200), НЕ F1-contour (jumpCents 300, gapBreakMs 32, minNoteMs 128); числа зафиксированы как измерено, различия ожидаемы"
+    }
+  },
+  "scenarioA": {
+    "n": 18583,
+    "frameRange": [
+      0,
+      18582
+    ],
+    "voiced": {
+      "f1Voiced": 11558,
+      "lVoiced": 11315,
+      "bothVoiced": 11315,
+      "f1OnlyVoiced": 243,
+      "lOnlyVoiced": 0,
+      "bothUnvoiced": 7025,
+      "agreementPct": 98.6924
+    },
+    "cents": {
+      "pairs": 11315,
+      "equalExact": 0,
+      "equalQuant": 7065,
+      "absDeltaMedian": 19.0128,
+      "absDeltaP95NearestRank": 665.3215,
+      "octaveLike950_1450c": 245,
+      "octaveLikeUp": 137,
+      "octaveLikeDown": 108
+    },
+    "classes": [
+      {
+        "cls": "gap_fill",
+        "count": 203,
+        "first5T": [
+          42.411,
+          44.715,
+          46.464,
+          51.243,
+          51.904
+        ],
+        "examples": [
+          {
+            "i": 1987,
+            "tSec": 42.411,
+            "rawMidi": null,
+            "stMidi": 48,
+            "rawMidiF": null,
+            "stMidiF": null,
+            "f1Cents": 4800,
+            "lF0Cents": null,
+            "lVoiced": false
+          },
+          {
+            "i": 2095,
+            "tSec": 44.715,
+            "rawMidi": null,
+            "stMidi": 57,
+            "rawMidiF": null,
+            "stMidiF": null,
+            "f1Cents": 5700,
+            "lF0Cents": null,
+            "lVoiced": false
+          },
+          {
+            "i": 2177,
+            "tSec": 46.464,
+            "rawMidi": null,
+            "stMidi": 49,
+            "rawMidiF": null,
+            "stMidiF": null,
+            "f1Cents": 4900,
+            "lF0Cents": null,
+            "lVoiced": false
+          },
+          {
+            "i": 2401,
+            "tSec": 51.243,
+            "rawMidi": null,
+            "stMidi": 48,
+            "rawMidiF": null,
+            "stMidiF": null,
+            "f1Cents": 4800,
+            "lF0Cents": null,
+            "lVoiced": false
+          },
+          {
+            "i": 2432,
+            "tSec": 51.904,
+            "rawMidi": null,
+            "stMidi": 64,
+            "rawMidiF": null,
+            "stMidiF": null,
+            "f1Cents": 6400,
+            "lF0Cents": null,
+            "lVoiced": false
+          }
+        ]
+      },
+      {
+        "cls": "median_smooth",
+        "count": 2323,
+        "first5T": [
+          37.717,
+          37.739,
+          38.315,
+          38.336,
+          38.421
+        ],
+        "examples": [
+          {
+            "i": 1767,
+            "tSec": 37.717,
+            "rawMidi": 64,
+            "stMidi": 40,
+            "rawMidiF": 63.7257,
+            "stMidiF": 39.7257,
+            "f1Cents": 3972.5676,
+            "lF0Cents": 4000,
+            "lVoiced": true
+          },
+          {
+            "i": 1768,
+            "tSec": 37.739,
+            "rawMidi": 38,
+            "stMidi": 40,
+            "rawMidiF": 37.875,
+            "stMidiF": 37.875,
+            "f1Cents": 3787.5002,
+            "lF0Cents": 4000,
+            "lVoiced": true
+          },
+          {
+            "i": 1795,
+            "tSec": 38.315,
+            "rawMidi": 50,
+            "stMidi": 51,
+            "rawMidiF": 50.0773,
+            "stMidiF": 50.0773,
+            "f1Cents": 5007.726,
+            "lF0Cents": 5100,
+            "lVoiced": true
+          },
+          {
+            "i": 1796,
+            "tSec": 38.336,
+            "rawMidi": 50,
+            "stMidi": 51,
+            "rawMidiF": 49.8509,
+            "stMidiF": 49.8509,
+            "f1Cents": 4985.0899,
+            "lF0Cents": 5100,
+            "lVoiced": true
+          },
+          {
+            "i": 1800,
+            "tSec": 38.421,
+            "rawMidi": 50,
+            "stMidi": 51,
+            "rawMidiF": 50.454,
+            "stMidiF": 50.454,
+            "f1Cents": 5045.397,
+            "lF0Cents": 5100,
+            "lVoiced": true
+          }
+        ]
+      },
+      {
+        "cls": "midiF_snap",
+        "count": 0,
+        "first5T": [],
+        "examples": []
+      },
+      {
+        "cls": "voiced_mismatch",
+        "count": 17,
+        "first5T": [
+          69.099,
+          81.408,
+          85.909,
+          88.64,
+          92.843
+        ],
+        "examples": [
+          {
+            "i": 3238,
+            "tSec": 69.099,
+            "rawMidi": 56,
+            "stMidi": 56,
+            "rawMidiF": 55.8,
+            "stMidiF": 55.8,
+            "f1Cents": 5580.005,
+            "lF0Cents": null,
+            "lVoiced": false
+          },
+          {
+            "i": 3815,
+            "tSec": 81.408,
+            "rawMidi": 41,
+            "stMidi": 41,
+            "rawMidiF": 40.8045,
+            "stMidiF": 40.8045,
+            "f1Cents": 4080.4475,
+            "lF0Cents": null,
+            "lVoiced": false
+          },
+          {
+            "i": 4026,
+            "tSec": 85.909,
+            "rawMidi": 43,
+            "stMidi": 43,
+            "rawMidiF": 43.1363,
+            "stMidiF": 43.1363,
+            "f1Cents": 4313.6307,
+            "lF0Cents": null,
+            "lVoiced": false
+          },
+          {
+            "i": 4154,
+            "tSec": 88.64,
+            "rawMidi": 43,
+            "stMidi": 43,
+            "rawMidiF": 42.5531,
+            "stMidiF": 42.5531,
+            "f1Cents": 4255.3099,
+            "lF0Cents": null,
+            "lVoiced": false
+          },
+          {
+            "i": 4351,
+            "tSec": 92.843,
+            "rawMidi": 72,
+            "stMidi": 72,
+            "rawMidiF": 71.8185,
+            "stMidiF": 71.8185,
+            "f1Cents": 7181.8462,
+            "lF0Cents": null,
+            "lVoiced": false
+          }
+        ]
+      },
+      {
+        "cls": "quantization_only",
+        "count": 6783,
+        "first5T": [
+          37.76,
+          37.781,
+          38.101,
+          38.123,
+          38.144
+        ],
+        "examples": [
+          {
+            "i": 1769,
+            "tSec": 37.76,
+            "rawMidi": 40,
+            "stMidi": 40,
+            "rawMidiF": 39.6579,
+            "stMidiF": 39.6579,
+            "f1Cents": 3965.7888,
+            "lF0Cents": 4000,
+            "lVoiced": true
+          },
+          {
+            "i": 1770,
+            "tSec": 37.781,
+            "rawMidi": 40,
+            "stMidi": 40,
+            "rawMidiF": 40.2009,
+            "stMidiF": 40.2009,
+            "f1Cents": 4020.0907,
+            "lF0Cents": 4000,
+            "lVoiced": true
+          },
+          {
+            "i": 1785,
+            "tSec": 38.101,
+            "rawMidi": 51,
+            "stMidi": 51,
+            "rawMidiF": 51.1351,
+            "stMidiF": 51.1351,
+            "f1Cents": 5113.5127,
+            "lF0Cents": 5100,
+            "lVoiced": true
+          },
+          {
+            "i": 1786,
+            "tSec": 38.123,
+            "rawMidi": 51,
+            "stMidi": 51,
+            "rawMidiF": 51.1551,
+            "stMidiF": 51.1551,
+            "f1Cents": 5115.5065,
+            "lF0Cents": 5100,
+            "lVoiced": true
+          },
+          {
+            "i": 1787,
+            "tSec": 38.144,
+            "rawMidi": 51,
+            "stMidi": 51,
+            "rawMidiF": 51.0715,
+            "stMidiF": 51.0715,
+            "f1Cents": 5107.1476,
+            "lF0Cents": 5100,
+            "lVoiced": true
+          }
+        ]
+      },
+      {
+        "cls": "other",
+        "count": 2232,
+        "first5T": [
+          37.803,
+          37.824,
+          37.845,
+          37.867,
+          37.888
+        ],
+        "examples": [
+          {
+            "i": 1771,
+            "tSec": 37.803,
+            "rawMidi": 40,
+            "stMidi": 40,
+            "rawMidiF": 40.4129,
+            "stMidiF": 40.4129,
+            "f1Cents": 4041.2862,
+            "lF0Cents": 4033.3333,
+            "lVoiced": true
+          },
+          {
+            "i": 1772,
+            "tSec": 37.824,
+            "rawMidi": 41,
+            "stMidi": 41,
+            "rawMidiF": 40.9078,
+            "stMidiF": 40.9078,
+            "f1Cents": 4090.7761,
+            "lF0Cents": 4066.6667,
+            "lVoiced": true
+          },
+          {
+            "i": 1773,
+            "tSec": 37.845,
+            "rawMidi": 41,
+            "stMidi": 41,
+            "rawMidiF": 41.3098,
+            "stMidiF": 41.3098,
+            "f1Cents": 4130.9791,
+            "lF0Cents": 4133.3333,
+            "lVoiced": true
+          },
+          {
+            "i": 1774,
+            "tSec": 37.867,
+            "rawMidi": 42,
+            "stMidi": 42,
+            "rawMidiF": 42.0409,
+            "stMidiF": 42.0409,
+            "f1Cents": 4204.0873,
+            "lF0Cents": 4266.6667,
+            "lVoiced": true
+          },
+          {
+            "i": 1775,
+            "tSec": 37.888,
+            "rawMidi": 45,
+            "stMidi": 45,
+            "rawMidiF": 44.8752,
+            "stMidiF": 44.8752,
+            "f1Cents": 4487.5215,
+            "lF0Cents": 4400,
+            "lVoiced": true
+          }
+        ]
+      },
+      {
+        "cls": "unchanged",
+        "count": 7025,
+        "first5T": [
+          0.021,
+          0.043,
+          0.064,
+          0.085,
+          0.107
+        ],
+        "examples": [
+          {
+            "i": 0,
+            "tSec": 0.021,
+            "rawMidi": null,
+            "stMidi": null,
+            "rawMidiF": null,
+            "stMidiF": null,
+            "f1Cents": null,
+            "lF0Cents": null,
+            "lVoiced": false
+          },
+          {
+            "i": 1,
+            "tSec": 0.043,
+            "rawMidi": null,
+            "stMidi": null,
+            "rawMidiF": null,
+            "stMidiF": null,
+            "f1Cents": null,
+            "lF0Cents": null,
+            "lVoiced": false
+          },
+          {
+            "i": 2,
+            "tSec": 0.064,
+            "rawMidi": null,
+            "stMidi": null,
+            "rawMidiF": null,
+            "stMidiF": null,
+            "f1Cents": null,
+            "lF0Cents": null,
+            "lVoiced": false
+          },
+          {
+            "i": 3,
+            "tSec": 0.085,
+            "rawMidi": null,
+            "stMidi": null,
+            "rawMidiF": null,
+            "stMidiF": null,
+            "f1Cents": null,
+            "lF0Cents": null,
+            "lVoiced": false
+          },
+          {
+            "i": 4,
+            "tSec": 0.107,
+            "rawMidi": null,
+            "stMidi": null,
+            "rawMidiF": null,
+            "stMidiF": null,
+            "f1Cents": null,
+            "lF0Cents": null,
+            "lVoiced": false
+          }
+        ]
+      }
+    ],
+    "otherBreakdown": {
+      "lt50c": 921,
+      "from50to950c": 1122,
+      "octaveLike950to1450c": 134,
+      "gt1450c": 55,
+      "noPair": 0,
+      "direction": {
+        "up": 1110,
+        "down": 1122
+      }
+    }
+  },
+  "definitions": {
+    "timeControlMs": "F1.tContent = round(timeSec*48000); F1 t in ms = tContent/48; compare |t − L.tContent| ≤ 0.5 ms; max measured + violations",
+    "voiced": "F1 voiced = st.midi !== null (f1RowsToFrames voiced = midi !== null); L voiced = L.voiced && L.f0Cents !== null (11315 из 11355 L.voiced)",
+    "delta": "Δ = F1 cents − L.f0Cents по обоим voiced; |Δ| median (среднее при чётном n) и p95 (nearest-rank ceil(0.95n)-1); octave-like |Δ|∈[950,1450]¢ = 9.5…14.5 st",
+    "equal_exact": "F1 cents === L.f0Cents (строго)",
+    "equal_quant": "Math.round(F1 cents/100)*100 === L.f0Cents",
+    "classes_priority": [
+      "gap_fill: raw.midi === null && st.midi !== null",
+      "median_smooth: st.midi !== raw.midi (после gap_fill)",
+      "midiF_snap: st.midiF − raw.midiF ≠ 0 и кратно 12 (|Δ|≈12k); raw |midiF−midi|>6 нет ⇒ standalone=0",
+      "voiced_mismatch: (F1 voiced) !== (L voiced)",
+      "quantization_only: equal_quant && !equal_exact",
+      "unchanged: нет изменений vs raw и (оба unvoiced || equal_exact)",
+      "other: оба voiced, не exact и не quant — любой остальной random/сглаживающий остаток"
+    ],
+    "excerpt": "i0=9797, nLocal=1265 → i=9797..11061 включительно (1265 кадров)",
+    "regWindows": "окно = [start−0.25, end+0.25] с (guard ±0.25 с вокруг границ окна по QG F1 v0.2.2 §5.2; границы из §5.1 REG-таблицы), отбор кадров по raw timeSec вкл.; coreNoGuard в (d) — без guard (отдельно, инфо)",
+    "ownerError": "|round(v) − truth| ≥ 9.5 st ИЛИ |v − truth| ≥ 9.5; v=midi (raw/st), v=f0Cents/100 (L); направление sign(v − truth)"
+  },
+  "excerpt": {
+    "i0": 9797,
+    "iEnd": 11061,
+    "nLocal": 1265,
+    "n": 1265,
+    "frameRange": [
+      9797,
+      11061
+    ],
+    "voiced": {
+      "f1Voiced": 943,
+      "lVoiced": 923,
+      "bothVoiced": 923,
+      "f1OnlyVoiced": 20,
+      "lOnlyVoiced": 0,
+      "bothUnvoiced": 322,
+      "agreementPct": 98.419
+    },
+    "cents": {
+      "pairs": 923,
+      "equalExact": 0,
+      "equalQuant": 601,
+      "absDeltaMedian": 20.131,
+      "absDeltaP95NearestRank": 545.0084,
+      "octaveLike950_1450c": 15,
+      "octaveLikeUp": 7,
+      "octaveLikeDown": 8
+    },
+    "classes": [
+      {
+        "cls": "gap_fill",
+        "count": 16,
+        "first5T": [
+          212.693,
+          215.957,
+          218.389,
+          218.453,
+          218.859
+        ]
+      },
+      {
+        "cls": "median_smooth",
+        "count": 178,
+        "first5T": [
+          209.024,
+          209.045,
+          209.067,
+          209.088,
+          209.109
+        ]
+      },
+      {
+        "cls": "midiF_snap",
+        "count": 0,
+        "first5T": []
+      },
+      {
+        "cls": "voiced_mismatch",
+        "count": 1,
+        "first5T": [
+          226.453
+        ]
+      },
+      {
+        "cls": "quantization_only",
+        "count": 575,
+        "first5T": [
+          209.237,
+          209.259,
+          209.28,
+          209.301,
+          209.365
+        ]
+      },
+      {
+        "cls": "other",
+        "count": 173,
+        "first5T": [
+          209.131,
+          209.152,
+          209.173,
+          209.451,
+          209.472
+        ]
+      },
+      {
+        "cls": "unchanged",
+        "count": 322,
+        "first5T": [
+          210.176,
+          210.197,
+          210.219,
+          210.24,
+          210.261
+        ]
+      }
+    ]
+  },
+  "regWindows": [
+    {
+      "id": "REG-01",
+      "timeRange": [
+        372.67,
+        373.1
+      ],
+      "guardSec": 0.25,
+      "window": [
+        372.42,
+        373.35
+      ],
+      "n": 43,
+      "frameRange": [
+        17457,
+        17499
+      ],
+      "voiced": {
+        "f1Voiced": 43,
+        "lVoiced": 43,
+        "bothVoiced": 43,
+        "f1OnlyVoiced": 0,
+        "lOnlyVoiced": 0,
+        "bothUnvoiced": 0,
+        "agreementPct": 100
+      },
+      "cents": {
+        "pairs": 43,
+        "equalExact": 0,
+        "equalQuant": 34,
+        "absDeltaMedian": 4.0043,
+        "absDeltaP95NearestRank": 404.2466,
+        "octaveLike950_1450c": 1,
+        "octaveLikeUp": 0,
+        "octaveLikeDown": 1
+      },
+      "classes": [
+        {
+          "cls": "gap_fill",
+          "count": 0,
+          "first5T": []
+        },
+        {
+          "cls": "median_smooth",
+          "count": 5,
+          "first5T": [
+            372.437,
+            372.672,
+            372.715,
+            373.184,
+            373.205
+          ]
+        },
+        {
+          "cls": "midiF_snap",
+          "count": 0,
+          "first5T": []
+        },
+        {
+          "cls": "voiced_mismatch",
+          "count": 0,
+          "first5T": []
+        },
+        {
+          "cls": "quantization_only",
+          "count": 31,
+          "first5T": [
+            372.523,
+            372.544,
+            372.565,
+            372.587,
+            372.608
+          ]
+        },
+        {
+          "cls": "other",
+          "count": 7,
+          "first5T": [
+            372.459,
+            372.48,
+            372.501,
+            372.693,
+            373.12
+          ]
+        },
+        {
+          "cls": "unchanged",
+          "count": 0,
+          "first5T": []
+        }
+      ]
+    },
+    {
+      "id": "REG-02",
+      "timeRange": [
+        148.16,
+        148.44
+      ],
+      "guardSec": 0.25,
+      "window": [
+        147.91,
+        148.69
+      ],
+      "n": 36,
+      "frameRange": [
+        6933,
+        6968
+      ],
+      "voiced": {
+        "f1Voiced": 36,
+        "lVoiced": 36,
+        "bothVoiced": 36,
+        "f1OnlyVoiced": 0,
+        "lOnlyVoiced": 0,
+        "bothUnvoiced": 0,
+        "agreementPct": 100
+      },
+      "cents": {
+        "pairs": 36,
+        "equalExact": 0,
+        "equalQuant": 32,
+        "absDeltaMedian": 1.5359,
+        "absDeltaP95NearestRank": 399.8286,
+        "octaveLike950_1450c": 0,
+        "octaveLikeUp": 0,
+        "octaveLikeDown": 0
+      },
+      "classes": [
+        {
+          "cls": "gap_fill",
+          "count": 0,
+          "first5T": []
+        },
+        {
+          "cls": "median_smooth",
+          "count": 4,
+          "first5T": [
+            148.437,
+            148.459,
+            148.48,
+            148.501
+          ]
+        },
+        {
+          "cls": "midiF_snap",
+          "count": 0,
+          "first5T": []
+        },
+        {
+          "cls": "voiced_mismatch",
+          "count": 0,
+          "first5T": []
+        },
+        {
+          "cls": "quantization_only",
+          "count": 30,
+          "first5T": [
+            147.925,
+            147.947,
+            147.968,
+            147.989,
+            148.011
+          ]
+        },
+        {
+          "cls": "other",
+          "count": 2,
+          "first5T": [
+            148.139,
+            148.16
+          ]
+        },
+        {
+          "cls": "unchanged",
+          "count": 0,
+          "first5T": []
+        }
+      ]
+    },
+    {
+      "id": "REG-03",
+      "timeRange": [
+        302.93,
+        303.17
+      ],
+      "guardSec": 0.25,
+      "window": [
+        302.68,
+        303.42
+      ],
+      "n": 34,
+      "frameRange": [
+        14188,
+        14221
+      ],
+      "voiced": {
+        "f1Voiced": 34,
+        "lVoiced": 34,
+        "bothVoiced": 34,
+        "f1OnlyVoiced": 0,
+        "lOnlyVoiced": 0,
+        "bothUnvoiced": 0,
+        "agreementPct": 100
+      },
+      "cents": {
+        "pairs": 34,
+        "equalExact": 0,
+        "equalQuant": 30,
+        "absDeltaMedian": 6.5012,
+        "absDeltaP95NearestRank": 407.6909,
+        "octaveLike950_1450c": 0,
+        "octaveLikeUp": 0,
+        "octaveLikeDown": 0
+      },
+      "classes": [
+        {
+          "cls": "gap_fill",
+          "count": 0,
+          "first5T": []
+        },
+        {
+          "cls": "median_smooth",
+          "count": 0,
+          "first5T": []
+        },
+        {
+          "cls": "midiF_snap",
+          "count": 0,
+          "first5T": []
+        },
+        {
+          "cls": "voiced_mismatch",
+          "count": 0,
+          "first5T": []
+        },
+        {
+          "cls": "quantization_only",
+          "count": 30,
+          "first5T": [
+            302.699,
+            302.72,
+            302.741,
+            302.763,
+            302.784
+          ]
+        },
+        {
+          "cls": "other",
+          "count": 4,
+          "first5T": [
+            302.912,
+            302.933,
+            303.168,
+            303.189
+          ]
+        },
+        {
+          "cls": "unchanged",
+          "count": 0,
+          "first5T": []
+        }
+      ]
+    },
+    {
+      "id": "REG-04",
+      "timeRange": [
+        117.08,
+        117.38
+      ],
+      "guardSec": 0.25,
+      "window": [
+        116.83,
+        117.63
+      ],
+      "n": 37,
+      "frameRange": [
+        5476,
+        5512
+      ],
+      "voiced": {
+        "f1Voiced": 37,
+        "lVoiced": 37,
+        "bothVoiced": 37,
+        "f1OnlyVoiced": 0,
+        "lOnlyVoiced": 0,
+        "bothUnvoiced": 0,
+        "agreementPct": 100
+      },
+      "cents": {
+        "pairs": 37,
+        "equalExact": 0,
+        "equalQuant": 26,
+        "absDeltaMedian": 20.0097,
+        "absDeltaP95NearestRank": 412.9004,
+        "octaveLike950_1450c": 0,
+        "octaveLikeUp": 0,
+        "octaveLikeDown": 0
+      },
+      "classes": [
+        {
+          "cls": "gap_fill",
+          "count": 0,
+          "first5T": []
+        },
+        {
+          "cls": "median_smooth",
+          "count": 6,
+          "first5T": [
+            116.992,
+            117.013,
+            117.035,
+            117.056,
+            117.547
+          ]
+        },
+        {
+          "cls": "midiF_snap",
+          "count": 0,
+          "first5T": []
+        },
+        {
+          "cls": "voiced_mismatch",
+          "count": 0,
+          "first5T": []
+        },
+        {
+          "cls": "quantization_only",
+          "count": 24,
+          "first5T": [
+            116.843,
+            116.864,
+            116.885,
+            116.907,
+            116.928
+          ]
+        },
+        {
+          "cls": "other",
+          "count": 7,
+          "first5T": [
+            116.971,
+            117.333,
+            117.355,
+            117.397,
+            117.419
+          ]
+        },
+        {
+          "cls": "unchanged",
+          "count": 0,
+          "first5T": []
+        }
+      ]
+    },
+    {
+      "id": "REG-05",
+      "timeRange": [
+        212.2,
+        212.37
+      ],
+      "guardSec": 0.25,
+      "window": [
+        211.95,
+        212.62
+      ],
+      "n": 31,
+      "frameRange": [
+        9935,
+        9965
+      ],
+      "voiced": {
+        "f1Voiced": 31,
+        "lVoiced": 31,
+        "bothVoiced": 31,
+        "f1OnlyVoiced": 0,
+        "lOnlyVoiced": 0,
+        "bothUnvoiced": 0,
+        "agreementPct": 100
+      },
+      "cents": {
+        "pairs": 31,
+        "equalExact": 0,
+        "equalQuant": 19,
+        "absDeltaMedian": 21.8047,
+        "absDeltaP95NearestRank": 1500.4795,
+        "octaveLike950_1450c": 2,
+        "octaveLikeUp": 1,
+        "octaveLikeDown": 1
+      },
+      "classes": [
+        {
+          "cls": "gap_fill",
+          "count": 0,
+          "first5T": []
+        },
+        {
+          "cls": "median_smooth",
+          "count": 13,
+          "first5T": [
+            212.075,
+            212.096,
+            212.117,
+            212.139,
+            212.16
+          ]
+        },
+        {
+          "cls": "midiF_snap",
+          "count": 0,
+          "first5T": []
+        },
+        {
+          "cls": "voiced_mismatch",
+          "count": 0,
+          "first5T": []
+        },
+        {
+          "cls": "quantization_only",
+          "count": 13,
+          "first5T": [
+            211.968,
+            211.989,
+            212.224,
+            212.245,
+            212.267
+          ]
+        },
+        {
+          "cls": "other",
+          "count": 5,
+          "first5T": [
+            212.011,
+            212.032,
+            212.053,
+            212.203,
+            212.395
+          ]
+        },
+        {
+          "cls": "unchanged",
+          "count": 0,
+          "first5T": []
+        }
+      ]
+    },
+    {
+      "id": "REG-06",
+      "timeRange": [
+        230.3,
+        230.4
+      ],
+      "guardSec": 0.25,
+      "window": [
+        230.05,
+        230.65
+      ],
+      "n": 28,
+      "frameRange": [
+        10783,
+        10810
+      ],
+      "voiced": {
+        "f1Voiced": 28,
+        "lVoiced": 28,
+        "bothVoiced": 28,
+        "f1OnlyVoiced": 0,
+        "lOnlyVoiced": 0,
+        "bothUnvoiced": 0,
+        "agreementPct": 100
+      },
+      "cents": {
+        "pairs": 28,
+        "equalExact": 0,
+        "equalQuant": 22,
+        "absDeltaMedian": 7.6419,
+        "absDeltaP95NearestRank": 400.8952,
+        "octaveLike950_1450c": 0,
+        "octaveLikeUp": 0,
+        "octaveLikeDown": 0
+      },
+      "classes": [
+        {
+          "cls": "gap_fill",
+          "count": 0,
+          "first5T": []
+        },
+        {
+          "cls": "median_smooth",
+          "count": 0,
+          "first5T": []
+        },
+        {
+          "cls": "midiF_snap",
+          "count": 0,
+          "first5T": []
+        },
+        {
+          "cls": "voiced_mismatch",
+          "count": 0,
+          "first5T": []
+        },
+        {
+          "cls": "quantization_only",
+          "count": 22,
+          "first5T": [
+            230.059,
+            230.08,
+            230.101,
+            230.123,
+            230.144
+          ]
+        },
+        {
+          "cls": "other",
+          "count": 6,
+          "first5T": [
+            230.272,
+            230.293,
+            230.421,
+            230.443,
+            230.549
+          ]
+        },
+        {
+          "cls": "unchanged",
+          "count": 0,
+          "first5T": []
+        }
+      ]
+    }
+  ],
+  "scenarioC": {
+    "pass1": {
+      "vsRaw": {
+        "midiChanged": 2526,
+        "midiFChanged": 1123
+      }
+    },
+    "pass2": {
+      "vsPass1": {
+        "midiChanged": 441,
+        "midiFChanged": 141
+      },
+      "samples": [
+        {
+          "i": 1986,
+          "tSec": 42.389,
+          "before": 80,
+          "after": 48
+        },
+        {
+          "i": 2375,
+          "tSec": 50.688,
+          "before": 50,
+          "after": 49
+        },
+        {
+          "i": 2376,
+          "tSec": 50.709,
+          "before": 50,
+          "after": 49
+        },
+        {
+          "i": 2441,
+          "tSec": 52.096,
+          "before": 79,
+          "after": 80
+        },
+        {
+          "i": 2632,
+          "tSec": 56.171,
+          "before": null,
+          "after": 49
+        }
+      ]
+    },
+    "layerLAction": "N/A — L is not F1Row (f0Cents instead of midi/midiF)"
+  },
+  "scenarioD": [
+    {
+      "id": "REG-01",
+      "truthMidi": 59,
+      "rangeSec": [
+        372.67,
+        373.1
+      ],
+      "guardSec": 0.25,
+      "windowSec": [
+        372.42,
+        373.35
+      ],
+      "nFrames": 43,
+      "frameIndexRange": [
+        17457,
+        17499
+      ],
+      "raw": {
+        "voiced": 43,
+        "errTotal": 23,
+        "errUp": 23,
+        "errDown": 0,
+        "errRatePctOfVoiced": 53.4884,
+        "errValues": {
+          "71": 22,
+          "72": 1
+        },
+        "errPositions": [
+          0,
+          11,
+          12,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          35,
+          36
+        ],
+        "viaRoundOnly": 0,
+        "viaEOnly": 0
+      },
+      "stabilized": {
+        "voiced": 43,
+        "errTotal": 20,
+        "errUp": 20,
+        "errDown": 0,
+        "errRatePctOfVoiced": 46.5116,
+        "errValues": {
+          "71": 20
+        },
+        "errPositions": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "viaRoundOnly": 0,
+        "viaEOnly": 0
+      },
+      "layerL": {
+        "voiced": 43,
+        "errTotal": 20,
+        "errUp": 20,
+        "errDown": 0,
+        "errRatePctOfVoiced": 46.5116,
+        "errValues": {
+          "71.00": 20
+        },
+        "errPositions": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "viaRoundOnly": 0,
+        "viaEOnly": 0
+      },
+      "rawVsStabilized": {
+        "rawErrFrames": 23,
+        "stErrFrames": 20,
+        "fixedBySt": 4,
+        "keptBySt": 19,
+        "newBySt": 1
+      },
+      "coreNoGuard": {
+        "n": 21,
+        "raw": {
+          "voiced": 43,
+          "errTotal": 20,
+          "errUp": 20,
+          "errDown": 0,
+          "errRatePctOfVoiced": 46.5116,
+          "errValues": {
+            "71": 20
+          },
+          "errPositions": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "viaRoundOnly": 0,
+          "viaEOnly": 0
+        },
+        "st": {
+          "voiced": 43,
+          "errTotal": 20,
+          "errUp": 20,
+          "errDown": 0,
+          "errRatePctOfVoiced": 46.5116,
+          "errValues": {
+            "71": 20
+          },
+          "errPositions": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "viaRoundOnly": 0,
+          "viaEOnly": 0
+        },
+        "l": {
+          "voiced": 43,
+          "errTotal": 19,
+          "errUp": 19,
+          "errDown": 0,
+          "errRatePctOfVoiced": 44.186,
+          "errValues": {
+            "71.00": 19
+          },
+          "errPositions": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "viaRoundOnly": 0,
+          "viaEOnly": 0
+        }
+      }
+    },
+    {
+      "id": "REG-02",
+      "truthMidi": 59,
+      "rangeSec": [
+        148.16,
+        148.44
+      ],
+      "guardSec": 0.25,
+      "windowSec": [
+        147.91,
+        148.69
+      ],
+      "nFrames": 36,
+      "frameIndexRange": [
+        6933,
+        6968
+      ],
+      "raw": {
+        "voiced": 36,
+        "errTotal": 15,
+        "errUp": 15,
+        "errDown": 0,
+        "errRatePctOfVoiced": 41.6667,
+        "errValues": {
+          "71": 15
+        },
+        "errPositions": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          26,
+          27
+        ],
+        "viaRoundOnly": 0,
+        "viaEOnly": 0
+      },
+      "stabilized": {
+        "voiced": 36,
+        "errTotal": 15,
+        "errUp": 15,
+        "errDown": 0,
+        "errRatePctOfVoiced": 41.6667,
+        "errValues": {
+          "71": 15
+        },
+        "errPositions": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "viaRoundOnly": 0,
+        "viaEOnly": 0
+      },
+      "layerL": {
+        "voiced": 36,
+        "errTotal": 13,
+        "errUp": 13,
+        "errDown": 0,
+        "errRatePctOfVoiced": 36.1111,
+        "errValues": {
+          "71.00": 13
+        },
+        "errPositions": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "viaRoundOnly": 0,
+        "viaEOnly": 0
+      },
+      "rawVsStabilized": {
+        "rawErrFrames": 15,
+        "stErrFrames": 15,
+        "fixedBySt": 2,
+        "keptBySt": 13,
+        "newBySt": 2
+      },
+      "coreNoGuard": {
+        "n": 14,
+        "raw": {
+          "voiced": 36,
+          "errTotal": 13,
+          "errUp": 13,
+          "errDown": 0,
+          "errRatePctOfVoiced": 36.1111,
+          "errValues": {
+            "71": 13
+          },
+          "errPositions": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "viaRoundOnly": 0,
+          "viaEOnly": 0
+        },
+        "st": {
+          "voiced": 36,
+          "errTotal": 14,
+          "errUp": 14,
+          "errDown": 0,
+          "errRatePctOfVoiced": 38.8889,
+          "errValues": {
+            "71": 14
+          },
+          "errPositions": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "viaRoundOnly": 0,
+          "viaEOnly": 0
+        },
+        "l": {
+          "voiced": 36,
+          "errTotal": 13,
+          "errUp": 13,
+          "errDown": 0,
+          "errRatePctOfVoiced": 36.1111,
+          "errValues": {
+            "71.00": 13
+          },
+          "errPositions": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "viaRoundOnly": 0,
+          "viaEOnly": 0
+        }
+      }
+    },
+    {
+      "id": "REG-03",
+      "truthMidi": 61,
+      "rangeSec": [
+        302.93,
+        303.17
+      ],
+      "guardSec": 0.25,
+      "windowSec": [
+        302.68,
+        303.42
+      ],
+      "nFrames": 34,
+      "frameIndexRange": [
+        14188,
+        14221
+      ],
+      "raw": {
+        "voiced": 34,
+        "errTotal": 12,
+        "errUp": 12,
+        "errDown": 0,
+        "errRatePctOfVoiced": 35.2941,
+        "errValues": {
+          "73": 12
+        },
+        "errPositions": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "viaRoundOnly": 0,
+        "viaEOnly": 0
+      },
+      "stabilized": {
+        "voiced": 34,
+        "errTotal": 12,
+        "errUp": 12,
+        "errDown": 0,
+        "errRatePctOfVoiced": 35.2941,
+        "errValues": {
+          "73": 12
+        },
+        "errPositions": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "viaRoundOnly": 0,
+        "viaEOnly": 0
+      },
+      "layerL": {
+        "voiced": 34,
+        "errTotal": 10,
+        "errUp": 10,
+        "errDown": 0,
+        "errRatePctOfVoiced": 29.4118,
+        "errValues": {
+          "73.00": 10
+        },
+        "errPositions": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "viaRoundOnly": 0,
+        "viaEOnly": 0
+      },
+      "rawVsStabilized": {
+        "rawErrFrames": 12,
+        "stErrFrames": 12,
+        "fixedBySt": 0,
+        "keptBySt": 12,
+        "newBySt": 0
+      },
+      "coreNoGuard": {
+        "n": 12,
+        "raw": {
+          "voiced": 34,
+          "errTotal": 12,
+          "errUp": 12,
+          "errDown": 0,
+          "errRatePctOfVoiced": 35.2941,
+          "errValues": {
+            "73": 12
+          },
+          "errPositions": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "viaRoundOnly": 0,
+          "viaEOnly": 0
+        },
+        "st": {
+          "voiced": 34,
+          "errTotal": 12,
+          "errUp": 12,
+          "errDown": 0,
+          "errRatePctOfVoiced": 35.2941,
+          "errValues": {
+            "73": 12
+          },
+          "errPositions": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "viaRoundOnly": 0,
+          "viaEOnly": 0
+        },
+        "l": {
+          "voiced": 34,
+          "errTotal": 10,
+          "errUp": 10,
+          "errDown": 0,
+          "errRatePctOfVoiced": 29.4118,
+          "errValues": {
+            "73.00": 10
+          },
+          "errPositions": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "viaRoundOnly": 0,
+          "viaEOnly": 0
+        }
+      }
+    },
+    {
+      "id": "REG-04",
+      "truthMidi": 61,
+      "rangeSec": [
+        117.08,
+        117.38
+      ],
+      "guardSec": 0.25,
+      "windowSec": [
+        116.83,
+        117.63
+      ],
+      "nFrames": 37,
+      "frameIndexRange": [
+        5476,
+        5512
+      ],
+      "raw": {
+        "voiced": 37,
+        "errTotal": 27,
+        "errUp": 25,
+        "errDown": 2,
+        "errRatePctOfVoiced": 72.973,
+        "errValues": {
+          "49": 2,
+          "71": 1,
+          "72": 4,
+          "73": 20
+        },
+        "errPositions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          33,
+          34
+        ],
+        "viaRoundOnly": 0,
+        "viaEOnly": 0
+      },
+      "stabilized": {
+        "voiced": 37,
+        "errTotal": 23,
+        "errUp": 23,
+        "errDown": 0,
+        "errRatePctOfVoiced": 62.1622,
+        "errValues": {
+          "72": 3,
+          "73": 20
+        },
+        "errPositions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26
+        ],
+        "viaRoundOnly": 0,
+        "viaEOnly": 0
+      },
+      "layerL": {
+        "voiced": 37,
+        "errTotal": 21,
+        "errUp": 21,
+        "errDown": 0,
+        "errRatePctOfVoiced": 56.7568,
+        "errValues": {
+          "73.00": 18,
+          "72.67": 1,
+          "72.33": 1,
+          "72.00": 1
+        },
+        "errPositions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "viaRoundOnly": 0,
+        "viaEOnly": 0
+      },
+      "rawVsStabilized": {
+        "rawErrFrames": 27,
+        "stErrFrames": 23,
+        "fixedBySt": 5,
+        "keptBySt": 22,
+        "newBySt": 1
+      },
+      "coreNoGuard": {
+        "n": 14,
+        "raw": {
+          "voiced": 37,
+          "errTotal": 14,
+          "errUp": 14,
+          "errDown": 0,
+          "errRatePctOfVoiced": 37.8378,
+          "errValues": {
+            "72": 2,
+            "73": 12
+          },
+          "errPositions": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "viaRoundOnly": 0,
+          "viaEOnly": 0
+        },
+        "st": {
+          "voiced": 37,
+          "errTotal": 14,
+          "errUp": 14,
+          "errDown": 0,
+          "errRatePctOfVoiced": 37.8378,
+          "errValues": {
+            "72": 2,
+            "73": 12
+          },
+          "errPositions": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "viaRoundOnly": 0,
+          "viaEOnly": 0
+        },
+        "l": {
+          "voiced": 37,
+          "errTotal": 14,
+          "errUp": 14,
+          "errDown": 0,
+          "errRatePctOfVoiced": 37.8378,
+          "errValues": {
+            "73.00": 11,
+            "72.67": 1,
+            "72.33": 1,
+            "72.00": 1
+          },
+          "errPositions": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "viaRoundOnly": 0,
+          "viaEOnly": 0
+        }
+      }
+    },
+    {
+      "id": "REG-05",
+      "truthMidi": 63,
+      "rangeSec": [
+        212.2,
+        212.37
+      ],
+      "guardSec": 0.25,
+      "windowSec": [
+        211.95,
+        212.62
+      ],
+      "nFrames": 31,
+      "frameIndexRange": [
+        9935,
+        9965
+      ],
+      "raw": {
+        "voiced": 31,
+        "errTotal": 19,
+        "errUp": 4,
+        "errDown": 15,
+        "errRatePctOfVoiced": 61.2903,
+        "errValues": {
+          "51": 14,
+          "52": 1,
+          "75": 1,
+          "82": 3
+        },
+        "errPositions": [
+          2,
+          3,
+          4,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          15,
+          16,
+          18,
+          20,
+          21,
+          22,
+          24,
+          28,
+          29
+        ],
+        "viaRoundOnly": 0,
+        "viaEOnly": 0
+      },
+      "stabilized": {
+        "voiced": 31,
+        "errTotal": 14,
+        "errUp": 0,
+        "errDown": 14,
+        "errRatePctOfVoiced": 45.1613,
+        "errValues": {
+          "51": 14
+        },
+        "errPositions": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "viaRoundOnly": 0,
+        "viaEOnly": 0
+      },
+      "layerL": {
+        "voiced": 31,
+        "errTotal": 9,
+        "errUp": 0,
+        "errDown": 9,
+        "errRatePctOfVoiced": 29.0323,
+        "errValues": {
+          "51.00": 9
+        },
+        "errPositions": [
+          5,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "viaRoundOnly": 0,
+        "viaEOnly": 0
+      },
+      "rawVsStabilized": {
+        "rawErrFrames": 19,
+        "stErrFrames": 14,
+        "fixedBySt": 9,
+        "keptBySt": 10,
+        "newBySt": 4
+      },
+      "coreNoGuard": {
+        "n": 8,
+        "raw": {
+          "voiced": 31,
+          "errTotal": 6,
+          "errUp": 0,
+          "errDown": 6,
+          "errRatePctOfVoiced": 19.3548,
+          "errValues": {
+            "51": 6
+          },
+          "errPositions": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7
+          ],
+          "viaRoundOnly": 0,
+          "viaEOnly": 0
+        },
+        "st": {
+          "voiced": 31,
+          "errTotal": 7,
+          "errUp": 0,
+          "errDown": 7,
+          "errRatePctOfVoiced": 22.5806,
+          "errValues": {
+            "51": 7
+          },
+          "errPositions": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "viaRoundOnly": 0,
+          "viaEOnly": 0
+        },
+        "l": {
+          "voiced": 31,
+          "errTotal": 8,
+          "errUp": 0,
+          "errDown": 8,
+          "errRatePctOfVoiced": 25.8065,
+          "errValues": {
+            "51.00": 8
+          },
+          "errPositions": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "viaRoundOnly": 0,
+          "viaEOnly": 0
+        }
+      }
+    },
+    {
+      "id": "REG-06",
+      "truthMidi": 59,
+      "rangeSec": [
+        230.3,
+        230.4
+      ],
+      "guardSec": 0.25,
+      "windowSec": [
+        230.05,
+        230.65
+      ],
+      "nFrames": 28,
+      "frameIndexRange": [
+        10783,
+        10810
+      ],
+      "raw": {
+        "voiced": 28,
+        "errTotal": 7,
+        "errUp": 7,
+        "errDown": 0,
+        "errRatePctOfVoiced": 25,
+        "errValues": {
+          "71": 7
+        },
+        "errPositions": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "viaRoundOnly": 0,
+        "viaEOnly": 0
+      },
+      "stabilized": {
+        "voiced": 28,
+        "errTotal": 7,
+        "errUp": 7,
+        "errDown": 0,
+        "errRatePctOfVoiced": 25,
+        "errValues": {
+          "71": 7
+        },
+        "errPositions": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "viaRoundOnly": 0,
+        "viaEOnly": 0
+      },
+      "layerL": {
+        "voiced": 28,
+        "errTotal": 5,
+        "errUp": 5,
+        "errDown": 0,
+        "errRatePctOfVoiced": 17.8571,
+        "errValues": {
+          "71.00": 5
+        },
+        "errPositions": [
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "viaRoundOnly": 0,
+        "viaEOnly": 0
+      },
+      "rawVsStabilized": {
+        "rawErrFrames": 7,
+        "stErrFrames": 7,
+        "fixedBySt": 0,
+        "keptBySt": 7,
+        "newBySt": 0
+      },
+      "coreNoGuard": {
+        "n": 5,
+        "raw": {
+          "voiced": 28,
+          "errTotal": 5,
+          "errUp": 5,
+          "errDown": 0,
+          "errRatePctOfVoiced": 17.8571,
+          "errValues": {
+            "71": 5
+          },
+          "errPositions": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "viaRoundOnly": 0,
+          "viaEOnly": 0
+        },
+        "st": {
+          "voiced": 28,
+          "errTotal": 5,
+          "errUp": 5,
+          "errDown": 0,
+          "errRatePctOfVoiced": 17.8571,
+          "errValues": {
+            "71": 5
+          },
+          "errPositions": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "viaRoundOnly": 0,
+          "viaEOnly": 0
+        },
+        "l": {
+          "voiced": 28,
+          "errTotal": 5,
+          "errUp": 5,
+          "errDown": 0,
+          "errRatePctOfVoiced": 17.8571,
+          "errValues": {
+            "71.00": 5
+          },
+          "errPositions": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "viaRoundOnly": 0,
+          "viaEOnly": 0
+        }
+      }
+    }
+  ],
+  "guardDefinition": "±0.25 s вокруг границ окна REG (lo = start − 0.25, hi = end + 0.25) per QG F1 v0.2.2 §5.2; core без guard приведён отдельно (coreNoGuard)"
+}

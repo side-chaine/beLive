@@ -112,3 +112,20 @@
 - **PNG не добавлялись** (фильтр): скриншоты `probe-postfix-2026-12-16/*-postz5.png` исключены.
 - **Pregate:** `tsc --noEmit` 0 ошибок ✓; `vite build` ✓. Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316), 70 s — тот же baseline (новый z5-тест `whole-voice-bricks` +1 файл/+2 теста, зелёный); push не блокируют.
 - **Remote:** `ceo-view` = `3f6a673`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).
+
+---
+
+# Update 6 · 2026-12-16 16:30 MSK — REPLY-04 accepted (Voice CONFIRMED), PENDING 1–4 CLOSED confirmed, state sync
+
+- **GO:** OWNER через 007 ~16:40 (CEO принял snapshot `3f6a6733`; Voice runtime CONFIRMED; PENDING 1–4 CLOSED приняты; push только `ceo-view`).
+- **Коммит:** `af9572a1ffe5f357ddaf337b1ca05c66c595019c` (parent `3f6a673`), message `ceo-view snapshot 2026-12-16 16:30 MSK — REPLY-04 accepted (Voice CONFIRMED), PENDING 1–4 CLOSED confirmed, state sync`, tree `a0879437d4a8e2b9714436bec020495df42634e0`, 6 142 файла / 107 919 652 B.
+- **Push:** OK `3f6a673..af9572a ceo-view -> ceo-view` (marker `task=ceo-view-front-2026-12-16-f`); журнал `PUSH ALLOW … sha=af9572a…`.
+- **CEO-фронт:** CEO-BRANCH = 32 файла; `SHA256SUMS.txt` = `a5791431e554698c2c942d1fefdd5c638b8b92f317bcaaf554d5b704f56bcdb7`; docs/ceo-view = 37 записей (32 фронт + 5 архив).
+- **Проверка blob'ов (все через SHA256SUMS, `hash-object --no-filters`):** 30/30 совпали, 0 mismatches. Точечно: `01-STATE.md` = `c991367f…237f91` ✓, `00-_ceo.md` = `a6b7ef1f…6268ab9` ✓, `04-PENDING-APPROVAL.md` = `2f606cbd…c49a9e` ✓.
+- **stateSha:** живой `team-m/ceo/CEO-VIEW.md` = `c991367f6ccec803c5acb4ae98375dc78847d4d90c9a4b6acea6086550237f91` — совпадает с `01-STATE.md`.
+- **09-OWNER-DECISIONS.md в ветке:** `585f68c5…` (без изменений, последний раздел §17). Разделы §18–19 (16:30/16:40) — только в `team-m/reports/007-OWNER-DECISIONS-2026-12-16.md` (синхронизировано в снапшот через `team-m/**`); в `docs/ceo-view/09-OWNER-DECISIONS.md` их нет, т.к. CEO-MIRROR их в CEO-BRANCH не вынес — зафиксировано, файл зеркалирован как есть.
+- **team-m/ceo/** обновлён: `CEO-OUTPUTS/2026-12-16_CEO-REPLY-04.md` = `f6dd2d53…8dc0fb`, INDEX, MANIFEST, PACKAGES-REGISTRY, CEO-VIEW.
+- **src/:** без изменений (`git diff ceo-view~1 ceo-view -- src` = 0 файлов; Z5 уже в `3f6a673`).
+- **Медиа/png в снапшот не попали** (фильтр).
+- **Pregate:** `tsc --noEmit` 0 ошибок ✓; `vite build` ✓. Baseline-тесты: первый прогон 5 файлов / 10 тестов (флейк), повтор — 4 файла / 9 тестов красных, 2 307 passed (2 316): `notify-bridge`, `pitch-theta6-sweep`, `upcoming-notes`, `lrc-version-consensus` — тот же baseline, что и раньше; push не блокируют.
+- **Remote:** `ceo-view` = `af9572a`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).
