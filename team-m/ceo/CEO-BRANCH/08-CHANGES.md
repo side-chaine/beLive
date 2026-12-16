@@ -1,6 +1,6 @@
 # 08 · CHANGES · журнал обновлений (что менялось и какие SHA)
 
-**as_of:** 2026-12-16T22:05+03:00 · **stateSha (актуальный):** `f98e54ac42980c939cfb2a51750b0a835dcfd5617d0738c458acbd7ffdf23e3d`
+**as_of:** 2026-12-16T22:20+03:00 · **stateSha (актуальный):** `0e3671e21d83a52e2f4510238a252e9714fa76c275f5baa041a15d882447633c`
 > Ветка `ceo-view`: commit — заполняет 007Git при пуше (пока «—»).
 
 | дата/время (MSK) | stateSha | что изменилось | zip SHA / commit |
@@ -37,7 +37,9 @@
 
 | 16.12 20:15 | `803a3710…` | **OWNER §22–23 (`3f346fe2…`)**: design v0.2 `0727ae15…` APPROVED + CEO rec 1–8; OPEN-ITEMS NOTE `28849703…`; **GO F1 runtime validation**. **006 canonical rerun (runId 20261216b): `81b5da33…`/`7e42bd93…` — PASS 11 / FAIL 1 (SYN-08) → draft FAIL (DRAFT, не gate); провенанс полный; ждёт verify 702_1 (числа provisional).** **Цепочка 001→002→001→009:** `9ec3d11d…`/`d905ba4d…`/`7beb4493…`/`0044d141…` (ОТЛОЖЕНО, PASS с условиями; rerun закрыл 001–003). `09-OWNER-DECISIONS` §1–23 (`3f346fe2…`); `05-QG-F1-v0.2/` +design v0.2/+f1rt/+chain-f1rt | commit `c5419b2` (007Git, 20:24) |
 
-| 16.12 22:05 | `f98e54ac…` | **F1 runtime known-truth validation CONFIRMED 702_1 recheck (`ee1ece5f…`, 66 стр.); provisional снят:** verify `d61085c4…` (21:13, CONFIRMED WITH CONDITIONS; 4 условия); 006 report v3 `a5a8cdd3…`/`43150043…` + cold addendum `18c8c183…`/`60e3002d…` (`cold_addendum.mjs` `c5dae599…`, `out/cold/cold-run.json` `4eeda23f…` runId `20261216c`, `out/validation.json` `6b425ee4…`, `validate_f1rt.py` `6df5a29c…`); draft §4 — 11 PASS / 1 FAIL (SYN-08) → overall draft FAIL (DRAFT, не gate); 0 расхождений; пороги §4 не менялись; cold: `rawShaCold==rawShaWarm` 12/12, `stabilizeHits=1` 12/12; косметика (не блокер): старая `notVerifiable` строка в report JSON; `05-QG-F1-v0.2/f1rt/` обновлён, +VERIFY/+RECHECK | commit — (будет после push) |
+| 16.12 22:05 | `f98e54ac…` | **F1 runtime known-truth validation CONFIRMED 702_1 recheck (`ee1ece5f…`, 66 стр.); provisional снят:** verify `d61085c4…` (21:13, CONFIRMED WITH CONDITIONS; 4 условия); 006 report v3 `a5a8cdd3…`/`43150043…` + cold addendum `18c8c183…`/`60e3002d…` (`cold_addendum.mjs` `c5dae599…`, `out/cold/cold-run.json` `4eeda23f…` runId `20261216c`, `out/validation.json` `6b425ee4…`, `validate_f1rt.py` `6df5a29c…`); draft §4 — 11 PASS / 1 FAIL (SYN-08) → overall draft FAIL (DRAFT, не gate); 0 расхождений; пороги §4 не менялись; cold: `rawShaCold==rawShaWarm` 12/12, `stabilizeHits=1` 12/12; косметика (не блокер): старая `notVerifiable` строка в report JSON; `05-QG-F1-v0.2/f1rt/` обновлён, +VERIFY/+RECHECK | commit `206fd012` (007Git, 22:07) |
+
+| 16.12 22:20 | `0e3671e2…` | **CEO REPLY 07 (`17d4a780…`, 48 стр.) зарегистрирован:** F1 runtime known-truth validation — **ACCEPT · CONFIRMED в пределах scope**; **draft FAIL 11 PASS / 1 FAIL (SYN-08)** — не QG PASS/не gate; границы (не реальная музыка/live-mic/другие варианты/A/held-out; не закрывает QG/P4/Phase 3b; пороги не менять; SYN-08/inherited — отдельное исследование детектора); новых GO нет; fixes: HEAD `206fd012` в 00-README/00-_ceo/01-STATE; 08-CHANGES; 00-README переписан; 04-PENDING provisional → SUPERSEDED; косметика JSON `notVerifiable` — остаточная | commit — (будет после push) |
 
 ## Как узнать, что устарело
 - Сравните `stateSha` в сообщении/пинге с `stateSha` в `00-README.md`/`01-STATE.md`.

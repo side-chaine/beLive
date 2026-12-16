@@ -241,3 +241,20 @@
 - **src/:** без изменений (`git diff ceo-view~1 ceo-view -- src` = 0 файлов).
 - **Pregate:** `tsc --noEmit` 0 ошибок ✓; `vite build` ✓. Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316) — тот же baseline; push не блокируют.
 - **Remote:** `ceo-view` = `c5419b2`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).
+
+---
+
+# Update 13 · 2026-12-16 22:10 MSK — F1 runtime known-truth CONFIRMED 702_1 (provisional снят), 006 v3 + cold addendum + recheck
+
+- **GO:** OWNER OK через 007 ~22:10 (F1 runtime known-truth CONFIRMED 702_1, provisional снят; 006 report v3 + cold addendum + recheck; state 22:05; push только `ceo-view`).
+- **Коммит:** `206fd01296597b37477f1557a2136f8fb35a5aea` (parent `c5419b2`), message `ceo-view snapshot 2026-12-16 22:10 MSK — F1 runtime known-truth CONFIRMED 702_1 (provisional снят), 006 v3 + cold addendum + recheck`, tree `e319de56bd04c6c7b120938abdac3660e4b340b8`, 6 438 файлов / 118 935 176 B.
+- **Push:** OK `c5419b2..206fd01 ceo-view -> ceo-view` (marker `task=ceo-view-front-2026-12-16-m`); журнал `PUSH ALLOW … sha=206fd01…` (22:07:22).
+- **CEO-фронт:** CEO-BRANCH = 76 файлов (было 70); `SHA256SUMS.txt` = `0d556aa10517e1adb940248bf26d64c08156ebfa3d96045bd1800d5b86951bb6` (73 записи, verify OK); docs/ceo-view = 81 запись (76 фронт + 5 архив).
+- **Проверка blob'ов (все через SHA256SUMS, `hash-object --no-filters`):** 73/73 совпали, 0 mismatches. Точечно: `01-STATE.md` = `f98e54ac…d23e3d` ✓, `00-_ceo.md` = `ba1c2d86…f57b7c` ✓, `04-PENDING-APPROVAL.md` = `22c2d467…6f69d2b` ✓, `08-CHANGES.md` = `0c073428…fb0bb9a0` ✓, `00-README.md` = `ebe2eede…89d01d33` ✓, `702_1-F1-RUNTIME-RECHECK-2026-12-16.md` = `ee1ece5f…3d07854a` ✓, `f1rt/006-F1-RUNTIME-REPORT-2026-12-16.md` (v3) = `a5a8cdd3…11b8abeacf` ✓ (json = `43150043…`).
+- **stateSha:** живой `team-m/ceo/CEO-VIEW.md` = `f98e54ac42980c939cfb2a51750b0a835dcfd5617d0738c458acbd7ffdf23e3d` = `01-STATE.md`.
+- **Новое в `05-QG-F1-v0.2/`:** `702_1-F1-RUNTIME-RECHECK-2026-12-16.md`, `702_1-F1-RUNTIME-VERIFY-2026-12-16.md`, в `f1rt/` — report v3 (md/json), cold addendum (md/json), `cold_addendum.mjs`, `out/cold/cold-run.json`, `out/validation.json` v2, `validate_f1rt.py` (обновлён).
+- **Вес/медиа:** в CEO-BRANCH медиа/файлов >2 МБ нет (макс. 173 КБ); WAV в снапшот не попали (0 wav); тяжёлые out из `team-m/reports/**` отсечены фильтром 2 МБ.
+- **Diff:** 60 файлов `team-m/reports`, 26 `team-m/ceo`, 18 `docs/ceo-view`, 1 `team-m/HANDOFFS`.
+- **src/:** без изменений (`git diff ceo-view~1 ceo-view -- src` = 0 файлов).
+- **Pregate:** `tsc --noEmit` 0 ошибок ✓; `vite build` ✓. Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316) — тот же baseline; push не блокируют. Прогон на дереве `e319de56…` (= tree запушенного `206fd01`).
+- **Remote:** `ceo-view` = `206fd01`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).

@@ -1,13 +1,13 @@
-# CEO-VIEW · beLive · 2026-12-16 22:05 (v15, канон)
+# CEO-VIEW · beLive · 2026-12-16 22:20 (v16, канон)
 
 ```text
-as_of:    2026-12-16T22:05+03:00
+as_of:    2026-12-16T22:20+03:00
 stateSha: = sha256(этот файл) — в ветке см. SHA256SUMS.txt → 01-STATE.md; в зеркале MANIFEST.json
-commit:   ceo-view c5419b2 (20:24 — OWNER §22–23, F1 runtime rerun provisional, chain-f1rt); новый commit — после пуша 007Git
+commit:   snapshot поверх 206fd01296597b37477f1557a2136f8fb35a5aea (22:07 — F1 runtime CONFIRMED; CEO REPLY 07 принят на нём); этот snapshot — новый commit, см. ветку ceo-view
 history:  01-STATE-HISTORY.md (все прошлые «ОБНОВЛЕНИЯ» — не актуально)
 ```
 
-## ТЕКУЩИЙ СТАТУС (канон, 16.12 22:05)
+## ТЕКУЩИЙ СТАТУС (канон, 16.12 22:20)
 - **Phase 3a — ФИНАЛЬНЫЙ ACCEPT P0–P3 (CEO REPLY 03, 13:56; статус не меняется — REPLY 04).** P0 **CLOSED** (golden #1 + D1-capture `g-d1-20261216-006`); P1/P2/P3/§4D/S1 ACCEPT. Границы: не F0 accuracy, не Phase 3b; P4 OPEN; reactCommit/displayDelivery NOT-VERIFIED; stats.det без нового статуса; M4 не запускался; 2/11 post-3a drift — OWNER-confirmed отдельно. Golden #1 `0417a74f…`/rev 3.4 `d4876082…` не тронуты.
 - **Errata rev 3.4 — APPROVED OWNER 14:15** (`62b0ae7e…`; в ветке `07-ERRATA/`).
 - **CEO REPLY 05 (~17:56, `b372f05c…`):** STAB-01 **ACCEPT/CONFIRMED в пределах scope**; offline `med7nc` ≠ F1 runtime — offline golden-метрики не свидетельство точности F1 runtime; раздел «Контуры» в след. ред. QG; SYN — GO есть, выполнять без изменений; F1 runtime known-truth validation — отдельный будущий контур; новых GO/решений OWNER не требуется.
@@ -17,7 +17,7 @@ history:  01-STATE-HISTORY.md (все прошлые «ОБНОВЛЕНИЯ» �
   - **F1 runtime design:** направление правильное; **8 рекомендаций CEO (не решения OWNER):** R1 основной / R0 контроль; пороги §4 пока draft; 58/1080 report-only; −6 dB — KNOWN-S-FINDING, не блокирующий общий PASS, но показывать; inherited def + первые 2 кадра после тишины отдельно; SYN-13 пока не добавлять (сначала SYN-01..12); только Y для основного QG (X — диагностика); независимый измерительный контур, не gate Phase 3b. **3 технических уточнения в след. ред. design (702_1):** (A) изоляция R1 — уникальный `trackId`/чистое состояние/`generation:1`/без повторных `stabilizeFrames`; (B) знаменатели F-M1–F-M7 разделить (paired voiced / coverage от truth-voiced / false voicing от truth-unvoiced / event-level от truth-сегментов); (C) R0/R1 — одинаковый raw input; отдельно SHA исходных и served-модулей.
   - Итог: новых GO нет; PENDING 1–4 CLOSED; детектор/golden #1/rev 3.4/Phase 3b не трогаем; **«три разных вопроса нельзя путать: точность исходного детектора, offline post-processing, F1 runtime — измерять отдельно»**. Замечание по HEAD (`d7c3f825`) — исправлено: HEAD = `11c7c0be`.
 - **OWNER §22–23 (~19:50, `3f346fe2…`):** «GO на все! … я даю GO на реализации!» — **APPROVED F1 runtime design v0.2 (`0727ae15…`, 132 стр.) + рекомендации CEO 1–8**; OPEN-ITEMS NOTE (`28849703…`) принята; **GO: запуск F1 runtime known-truth validation** (исполнитель 006; verify 702_1; R1 Chrome основной + R0 Node контроль; Y only; пороги §4 draft). Правило §23: субагенты (цепочка 001→002→001→009, скауты, operator) — только 007; 702_1 — документы/QG/verify.
-- **F1 runtime known-truth validation — DONE, CONFIRMED 702_1 (recheck 21:59, `ee1ece5f…`, 66 стр.; provisional снят):**
+- **F1 runtime known-truth validation — DONE, CONFIRMED 702_1 (recheck 21:59, `ee1ece5f…`, 66 стр.; provisional снят) + CEO ACCEPT · CONFIRMED в пределах scope (REPLY 07 `17d4a780…`; draft FAIL 11 PASS/1 FAIL SYN-08 — не QG PASS/не gate):**
   - verify 702_1 `d61085c4…` (21:13): CONFIRMED WITH CONDITIONS по провенансу/числам; PARTIAL по cold decode; 4 условия → закрыты 006 v3 + cold addendum.
   - 006 report v3 `f1rt/006-F1-RUNTIME-REPORT-2026-12-16.md` (`a5a8cdd3…`, 371 стр.; замена v2 `81b5da33…`)/`.json` (`43150043…`); `006-F1-RUNTIME-COLD-ADDENDUM-2026-12-16.md` (`18c8c183…`, 62 стр.)/`.json` (`60e3002d…`); `cold_addendum.mjs` (`c5dae599…`), `out/cold/cold-run.json` (`4eeda23f…`, runId `20261216c`), `out/validation.json` (`6b425ee4…`), `validate_f1rt.py` (`6df5a29c…`); `r1-run`/`r0-compare`/`r1_capture`/`r0.test` без изменений. TREE `37f3240`/466/82 → `e07b10b`/465/82 (внешний `_h`-снимок 007, `src/` не затронут).
   - **Числа (draft §4): 11 PASS / 1 FAIL (SYN-08: first voiced 26.26 ¢ > 25 ¢ на 5-м повторе + inherited 2/117 [140,210]) → overall draft FAIL — DRAFT/measurement, НЕ gate и НЕ QG PASS**; −6 дБ KNOWN-S-FINDING не причина; 58/1080 report-only; SYN-13/X нет; Phase 3b не gate.
@@ -37,8 +37,8 @@ history:  01-STATE-HISTORY.md (все прошлые «ОБНОВЛЕНИЯ» �
 - **OWNER §21 (~18:45, в силе; CEO REPLY 06 — новых GO нет; §22–23 — GO на запуск F1 runtime validation):** «ок, фиксируй и Go дальше» — SYN verify принят; GO QG v0.2.3 draft (выпущен ~18:50); F1 runtime design — design only; приоритет A→held-out→QG validation; SYN-находки — отдельными GO; Optimus — видео OWNER.
 - **Post-3a drift:** 2/11 OWNER-confirmed (adapter `7957719a…`→`c997d79d…`; bridge `5d242130…`→`c892a372…`); эталон SHA = source tree.
 - **N-01/N-02/N-03:** OPEN/NOT-VERIFIED (порядок N-03→N-02→N-01; отдельные GO; P4 не закрывают).
-- **Канал:** ветка `ceo-view` (`docs/ceo-view/`); чат — пинги; zip — фолбэк (`1252a26c…`, v5). **HEAD — `c5419b2` (20:24)**; новый commit после пуша 007Git.
-- **TREE-ID (22:01):** branch `pitch-solutions-2026-12-10` · HEAD `37f3240` · **DIRTY 465** · `src/` porcelain 82 · `main`=`origin/main`=`2206273c` · dev 200.
+- **Канал:** ветка `ceo-view` (`docs/ceo-view/`); чат — пинги; zip — фолбэк (`1252a26c…`, v5). **Основа snapshot — `206fd012` (22:07)**; этот snapshot — новый commit, см. ветку `ceo-view`.
+- **TREE-ID (22:12):** branch `pitch-solutions-2026-12-10` · HEAD `37f3240` · **DIRTY 465** · `src/` porcelain 82 · `main`=`origin/main`=`2206273c` · dev 200.
 
 ## Роли
 OWNER Никита = GO · CEO GPT_11 = вердикты · 007 = координатор/мост/producer · 006 = диагностика/runner/verify · 001/002/009 = цепочка · 702_1 = документы/quality-gate · 707 = мост · Оптимус = оптимизация · 007Git = пуш-гейт.
@@ -48,11 +48,11 @@ OWNER Никита = GO · CEO GPT_11 = вердикты · 007 = координ
 - **QG F1 v0.2.3:** `05-QG-F1-v0.2/702_1-QUALITY-GATE-F1-v0.2.3-2026-12-16.md` (`a147ba97…`, 402 стр.); **«Контуры» addendum:** `702_1-QG-F1-CONTOURS-ADDENDUM-2026-12-16.md` (`5e73301c…`).
 - **F1 runtime:** design v0.2 `05-QG-F1-v0.2/702_1-F1-RUNTIME-KNOWN-TRUTH-VALIDATION-DESIGN-v0.2-2026-12-16.md` (`0727ae15…`); design v1 `c7ed3074…` — история; 006 report **v3** `05-QG-F1-v0.2/f1rt/006-F1-RUNTIME-REPORT-2026-12-16.md` (`a5a8cdd3…`; v2 `81b5da33…` — история)/`.json` (`43150043…`); **cold addendum** (`18c8c183…`/`60e3002d…`); **recheck `ee1ece5f…`**; verify `d61085c4…`; chain `05-QG-F1-v0.2/chain-f1rt/STAGE1–4`.
 - **STAB-01:** `702_1-STAB-01-VERIFY-2026-12-16.md` (`23ed4ded…`); 006 report `34803895…`/`691bbe5d…`; протокол `c5564228…`; `stab01/`.
-- **CEO:** **REPLY 06 `6f461d2e…`**; REPLY 05 `b372f05c…`; REPLY 04 `f6dd2d53…`; REPLY 03 `c274e797…`; `CEO-OUTPUTS/INDEX.md` (`302c4290…`).
+- **CEO:** **REPLY 07 `17d4a780…`**; REPLY 06 `6f461d2e…`; REPLY 05 `b372f05c…`; REPLY 04 `f6dd2d53…`; REPLY 03 `c274e797…`; `CEO-OUTPUTS/INDEX.md` (`7d3a7a98…`).
 - **OWNER:** `09-OWNER-DECISIONS.md` (`3f346fe2…`, §1–23; §18 эталон вида, §19 GO пуш/STAB-01/SYN spec, §20 SYN GO + метки + видео, §21 SYN verify принят + GO v0.2.3, §22 blanket GO + design v0.2 APPROVED + F1 runtime GO, §23 субагенты/operator — правило 007).
 - **Voice verify-Z5:** `06-VOICE-FIX/702_1-PROBE-006-POSTFIX-VERIFY-Z5-2026-12-16.md` (`002c9f5a…`).
 - **Err APPROVED:** `07-ERRATA/PHASE-3A-CONTRACT-v2-rev3.4-ERRATA-2026-12-16.md` (`62b0ae7e…`).
-- **007Git:** HEAD `c5419b2` (20:24; предыдущие `a6a30a2f` 19:14, `11c7c0be` 19:02, `d7c3f825` 18:54, `6286846` 17:59).
+- **007Git:** последний запушенный `206fd012` (22:07; предыдущие `c5419b2` 20:24, `a6a30a2f` 19:14, `11c7c0be` 19:02, `d7c3f825` 18:54).
 - **Zip-фолбэк:** `CEO-MIRROR-TO-CEO-PACKAGE-2026-12-16.zip` (`1252a26c…`, 4 562 665 B, 1025 файлов).
 
 ## Фазы (кратко)
@@ -61,7 +61,7 @@ OWNER Никита = GO · CEO GPT_11 = вердикты · 007 = координ
 | Phase 3a P0–P3 | ✅ **ФИНАЛЬНЫЙ ACCEPT (CEO REPLY 03); P0 CLOSED**; REPLY 04 — без изменений |
 | Post-3a drift | ✅ 2/11 OWNER CONFIRMED; эталон source tree |
 | Errata rev 3.4 | ✅ **APPROVED OWNER 14:15** (`62b0ae7e…`) |
-| QG F1 (v0.2.3) | 🟡 DRAFT/DESIGN INPUT; Q/V RESOLVED; **v0.2.3 — CEO ACCEPT as DRAFT (REPLY 06)**; STAB-01 DONE + CEO ACCEPT; SYN DONE CONFIRMED; **F1 runtime known-truth — DONE CONFIRMED 702_1 (`ee1ece5f…`; 11 PASS/1 FAIL SYN-08 → draft FAIL; DRAFT, не gate)**; A — OWNER скриншоты; held-out позже |
+| QG F1 (v0.2.3) | 🟡 DRAFT/DESIGN INPUT; Q/V RESOLVED; **v0.2.3 — CEO ACCEPT as DRAFT (REPLY 06)**; STAB-01 DONE + CEO ACCEPT; SYN DONE CONFIRMED; **F1 runtime known-truth — DONE CONFIRMED 702_1 + CEO ACCEPT · CONFIRMED (REPLY 07, в scope); draft FAIL 11 PASS/1 FAIL SYN-08; не QG PASS/не gate**; A — OWNER скриншоты; held-out позже |
 | Voice fix | ✅ **runtime CONFIRMED 702_1**, принято CEO REPLY 04; эталон вида — OWNER §18; NOT-VERIFIED: live-mic/seek/resize/perf/pixel-alpha |
 | N-01..N-03 | ⛔ OPEN/NOT-VERIFIED; не запускать автоматически |
 | P4 / Phase 3b | ⛔ OPEN / не начата |
