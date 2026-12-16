@@ -116,10 +116,15 @@
 - **16.12 ~13:56 · CEO REPLY 03 · Voice:** OWNER GO ~12:35 (P0+P1) применён оператором (tsc 0, 51/51 targeted, golden 11/11); **runtime PROBE-006 — отдельный OWNER GO (ждёт)**; критерии CEO §4: 7 проверок (пустая ref; короткая ref+длинный Voice; длинная ref+короткий Voice; singleton/короткие сегменты; временная сетка; нет ложного соединения через gaps; нет доминирования note bricks).
 - **16.12 ~13:56 · CEO REPLY 03 · замечание:** метаданные зеркала рассинхронизированы (старые времена/stateSha в 01-STATE/04-PENDING/00-_ceo/08-CHANGES) — синхронизировано в этом обновлении (единый stateSha).
 
+- **16.12 ~14:15 · OWNER** · **errata rev 3.4 — APPROVED**: «1. утверждаю errata». Документ `team-m/reports/PHASE-3A-CONTRACT-v2-rev3.4-ERRATA-2026-12-16.md` (`62b0ae7e…`; текст CEO + строка OWNER approval). Rev 3.4 `d4876082…` и golden #1 `0417a74f…` не изменялись; errata — самостоятельный исторический документ. → `007-OWNER-DECISIONS-2026-12-16.md` §15 (`0a8b7088…`).
+- **16.12 ~14:15 · OWNER** · **GO на runtime PROBE-006** (пост-фикс Voice): «3. Go». 006 запущен; критерии CEO §4 — 7 проверок; отчёт `PROBE-006-POSTFIX-2026-12-16.md` + verify 702_1 ожидаются. → `007-OWNER-DECISIONS` §15.
+- **16.12 14:08–14:16 · OWNER (с 702_1)** · **Q1–Q6 = A** (все): Q1 генератор SYN локально в `quality-gate`, перенос в репо — позже отдельным GO; Q2 пороги/margins — baseline-черновик; Q3 commitment held-out ≥5000 paired voiced frames/≥3 сегмента/≥2 трека, рабочий корпус LP, экзамен — отдельный нетронутый срез; Q4 adjudicated real ≥20 окон/≥3 трека/≥8↑/≥5↓; Q5 STAB-01 первым шагом после ACCEPT Phase 3a, отдельным GO, без браузера; Q6 QG — отдельный измерительный контур, не блокирует/не заменяет Phase 3b. → `702_1-QG-F1-v0.2-OWNER-ANSWERS-2026-12-16.md` (`8e687be6…`); `007-OWNER-DECISIONS` §16.
+- **16.12 ~14:17 · 702_1** · **QG F1 v0.2.2** (`team-m/reports/quality-gate/702_1-QUALITY-GATE-F1-v0.2.2-2026-12-16.md`, `6289c591…`, 344 стр.) — consolidated: Q1–Q6 RESOLVED (OWNER) + V1–V5 (CEO); статус остаётся **DRAFT / DOCUMENTATION ONLY / PRE-REGISTRATION PROPOSAL**; детектор/пороги не менялись.
+
 ## Ожидается (не решение, вопрос)
 
-- **OWNER** — утвердить errata к rev 3.4 (CEO готовит отдельный документ; rev 3.4 не трогать).
+- ~~**OWNER** — утвердить errata к rev 3.4~~ → **APPROVED 16.12 ~14:15** (`62b0ae7e…`).
 - **OWNER** — GO на запуск 6 TASK цепочке 001→002→001→009 (READ-ONLY; после передачи src-snapshot `a840714d…`).
 - **OWNER** — 6 решений 007Git (CLEANUP-FINAL-REPORT): 178 удалений tracked-доков; `package.json` prebuild; 46 dirty-worktree; 14 dependabot PR; статус `pitch-solutions`/`pitchline-baseline`; дальнейшие пуши — через 007Git по GO.
-- **OWNER** — видео COMPACT + FULL для Оптимуса; GO на патч Voice whole/fullscreen (только после TASK-01/02); GO на quality-gate v0.2 (после adversarial review); решения по звуку; P4 / Phase 3b / D3–D5 / OWNER annotation Source 04.
+- **OWNER** — видео COMPACT + FULL для Оптимуса; GO на quality-gate v0.2 (после adversarial review); решения по звуку; P4 / Phase 3b / D3–D5 / OWNER annotation Source 04. *(GO на runtime PROBE-006 получен 16.12 ~14:15; Q1–Q6 решены; errata утверждена.)*
 - **007** — формализовать вердикт CEO 16.12 отдельным файлом-записью в `team-m/reports/` (сейчас — бриф `c46f1343…` + чат).

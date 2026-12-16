@@ -1,6 +1,6 @@
 # 08 · CHANGES · журнал обновлений (что менялось и какие SHA)
 
-**as_of:** 2026-12-16T14:05+03:00 · **stateSha (актуальный):** `944d139f268cea6933a9fb8876ceed0606d881d3f6f563335647649b92f053f5`
+**as_of:** 2026-12-16T14:25+03:00 · **stateSha (актуальный):** `99c6ffad7d89856cb142af908ef46f8255cf57ea1ba69337a679ffca810913a3`
 > Ветка `ceo-view`: commit — заполняет 007Git при пуше (пока «—»).
 
 | дата/время (MSK) | stateSha | что изменилось | zip SHA / commit |
@@ -18,6 +18,8 @@
 | 16.12 ~13:35 | `ea679666…` | CEO подтвердил доступ к приватному репо (stateSha f7ba71c0…, commit 4094b74…); новый `_ceo` (00-_ceo.md); `01-STATE` очищен (канон сверху; история → 01-STATE-HISTORY.md); 04-PENDING дополнен ссылками D1; CEO-BRANCH обновлён | commit — (007Git) |
 
 | 16.12 14:05 | `944d139f…` | CEO REPLY 03 (`c274e797…`): **Phase 3a P0–P3 ФИНАЛЬНЫЙ ACCEPT; P0 CLOSED**; прежний ACCEPT подтверждён; errata draft (`fff1542e…`) → `07-ERRATA/`; QG V1–V5 ответы CEO / Q1–Q6 OWNER; Voice runtime ждёт OWNER GO; синхронизированы stateSha/даты | commit — (007Git) |
+
+| 16.12 14:25 | `99c6ffad…` | **OWNER закрыл 2 пункта:** errata rev 3.4 **APPROVED** (файл `62b0ae7e…` в `07-ERRATA/`; draft `fff1542e…` — история); **Q1–Q6 = A** (14:08–14:16; OWNER-ANSWERS `8e687be6…`); **QG F1 v0.2.2** (`6289c591…`, 344 стр.; Q1–Q6 RESOLVED, V1–V5 CEO); **OWNER GO на runtime PROBE-006** (14:15, 006 выполняет; отчёт ждём); `04-PENDING` пересобран (1–3 CLOSED, 4 в работе) | commit — (007Git) |
 
 ## Как узнать, что устарело
 - Сравните `stateSha` в сообщении/пинге с `stateSha` в `00-README.md`/`01-STATE.md`.

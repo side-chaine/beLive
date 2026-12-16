@@ -78,3 +78,6 @@ stateSha на момент сборки: `fbaf4c40b289923c1a643148bd67bdca28b8e8
 
 ## 8. Обновление 16.12 14:05 (REPLY-03)
 - stateSha `944d139f…`; CEO-BRANCH: + `07-ERRATA/` (draft `fff1542e…`), + `05-QG-F1-v0.2/702_1-QUALITY-GATE-F1-v0.2.1-2026-12-16.md` (`ff73198b…`); обновлены 00-README/00-_ceo/01-STATE/02/03/04/08/CHANGES; SHA256SUMS → см. MANIFEST.ceo_branch.
+
+## 9. Обновление 16.12 14:25 (errata APPROVED + QG v0.2.2)
+- stateSha `99c6ffad…`; errata rev 3.4 APPROVED OWNER (`62b0ae7e…`, `CEO-BRANCH/07-ERRATA/`); QG F1 v0.2.2 (`6289c591…`) + OWNER-ANSWERS (`8e687be6…`); 04-PENDING пересобран (`0fb7035a…`); `_ceo.md` (`c8df0530…`); CEO-BRANCH 26 файлов, SHA256SUMS `88f09713…`.

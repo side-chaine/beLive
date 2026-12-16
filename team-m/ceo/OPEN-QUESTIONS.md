@@ -94,12 +94,15 @@
 - V5 S/A/P не сливать в одну accuracy; на adjudicated окнах A приоритет над P.
 - Границы: ответы не дают GO на код/детектор/пороги/golden/rev3.4/Voice/runtime. Нужны к утверждению QG v0.2; **не блокируют D1/Voice**.
 
-## Q16 · OWNER: GO на runtime-замер PROBE-006 (пост-фикс Voice)
-- Voice-патч P0+P1 применён оператором (данные 007 13:35: tsc 0, targeted 51/51, golden 11/11 OK; файл-отчёт на 13:40 в reports не найден — уточнить у 007/оператора).
-- Ждёт **отдельного OWNER GO** на runtime-замер (006+702_1) — проверить фикс Voice в whole/fullscreen (ожидаем: whole@0 без обрезки 1301/1313; покрытие voice в whole ↑; нет вакуумного stepSec).
+## Q16 · [ЗАКРЫТО 16.12 ~14:15] OWNER GO на runtime-замер PROBE-006 (пост-фикс Voice)
+- **GO получен** (OWNER ~14:15, «3. Go»; `007-OWNER-DECISIONS` §15, `0a8b7088…`): 006 выполняет runtime PROBE-006 (пост-фикс).
+- Критерии CEO §4 (7 проверок): пустая reference; короткая ref + длинный Voice; длинная ref + короткий Voice; singleton/короткие сегменты; временная сетка; нет ложного соединения через gaps; нет доминирования note bricks.
+- Статус на 14:22: скриншоты 4 PNG в `team-m/reports/voice-fix/probe-postfix-2026-12-16/` (14:16–14:19); отчёт `PROBE-006-POSTFIX-2026-12-16.md` ещё не появился → далее verify 702_1.
+- Voice-патч P0+P1 применён оператором ранее (данные 007 13:35: tsc 0, targeted 51/51, golden 11/11 OK; файл-отчёт оператора в reports не найден — на уточнении).
 
-## Q17 · OWNER: осталось на слово OWNER (после REPLY 03)
-1. **Errata rev 3.4** — approval (файл-драфт `fff1542e…`; rev 3.4/golden не трогать).
-2. **QG F1 v0.2 Q1–Q6** — решения OWNER (CEO-рекомендации: все A; Q4 условно — Level 2 нельзя PASS при 6 окнах/1 треке); V1–V5 уже отвечены CEO (V1 with correction, V2–V5 A) — 702_1 выпустил v0.2.1.
-3. **Voice runtime PROBE-006** — GO OWNER (7 критериев CEO §4).
-4. 6 решений 007Git; видео Оптимусу; P4/Phase 3b/Phase1.4 и пр. — отдельными GO.
+## Q17 · OWNER: осталось на слово OWNER (после 14:15)
+1. ~~**Errata rev 3.4** — approval~~ → **APPROVED OWNER 16.12 ~14:15** (`62b0ae7e…`; в ветке `07-ERRATA/`); rev 3.4/golden не тронуты.
+2. ~~**QG F1 v0.2 Q1–Q6**~~ → **RESOLVED OWNER 14:08–14:16: все A** (`8e687be6…`); V1–V5 решены CEO → **v0.2.2** (`6289c591…`); QG остаётся DRAFT/DESIGN INPUT; STAB-01/SYN — отдельными GO.
+3. ~~**Voice runtime PROBE-006** — GO OWNER~~ → **GO получен 14:15**, 006 работает; ждём отчёт + verify 702_1.
+4. Открыто: 6 решений 007Git (`CLEANUP-FINAL-REPORT`); видео COMPACT+FULL Оптимусу; P4, Phase 3b, Phase 1.4, D3–D5, OWNER annotation Source 04 — отдельными GO; GO на quality-gate v0.2 (после adversarial review); решения по звуку.
+5. **Ждём от 006/702_1:** `PROBE-006-POSTFIX-2026-12-16.md` + verify 702_1 (Voice runtime, 7 критериев CEO §4) → запись в state; пуш ветки после обновления — 007Git.

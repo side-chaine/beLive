@@ -69,3 +69,17 @@
 - **src/:** без изменений с прошлого снапшота (`git diff ceo-view~1 ceo-view -- src` = 0 файлов).
 - **Pregate:** `tsc --noEmit` 0 ошибок ✓; `verify:typecheck` ✓; `vite build` ✓. Baseline-тесты: 4 файла / 9 тестов красных, 2 305 passed (2 314), 46.5 s — тот же baseline, что утром; push не блокируют.
 - **Remote:** `ceo-view` = `943240c`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).
+
+---
+
+# Update 3 · 2026-12-16 14:03 MSK — REPLY-03 (P0–P3 ACCEPT, QG v0.2.1, errata draft)
+
+- **GO:** OWNER через 007 ~14:10 (CEO-MIRROR обновил фронт после REPLY-03; push только `ceo-view`).
+- **Коммит:** `b271066a376363930eb1d38f2d9dd0e10c565a77` (parent `943240c`), message `ceo-view snapshot 2026-12-16 14:03 MSK — REPLY-03: Phase 3a P0–P3 ACCEPT (P0 CLOSED), QG v0.2.1, errata draft, PENDING sync`, tree `0ed78460f8124ce2ad5a61559ffc4deaf6fc3171`.
+- **Push:** OK `943240c..b271066 ceo-view -> ceo-view` (marker `task=ceo-view-front-2026-12-16-c`); журнал `PUSH ALLOW … sha=b271066…`.
+- **CEO-фронт:** CEO-BRANCH = 23 файла; `SHA256SUMS.txt` = `8d4f44a97f953202e4828a93fbba4f60872e447b9f2871a1b83a086c4c071add`; docs/ceo-view = 28 записей (23 фронт + 5 архив).
+- **Проверка blob'ов в коммите (все через SHA256SUMS):** 21/21 совпали, 0 mismatches. Точечно: `01-STATE.md` = `944d139f…053f5` ✓, `00-_ceo.md` = `4575518e…fd8b0` ✓, `07-ERRATA/…` = `fff1542e…5468c` ✓, `05-QG-F1-v0.2/702_1-QUALITY-GATE-F1-v0.2.1…` = `ff73198b…d98c` ✓.
+- **Замечание:** первый сбор (`e83a490`) хранил QG-файл с CRLF→LF-нормализацией (blob ≠ SHA файла). Пересобрано через `git hash-object --no-filters`; `e83a490` никогда не пушен, история origin не переписана.
+- **src/:** без изменений (Voice fix v3 уже в ветке с 4094b74).
+- **Pregate:** `tsc --noEmit` 0 ошибок ✓; `vite build` ✓. Baseline-тесты: 4 файла / 9 тестов красных, 2 305 passed (2 314), 52 s — тот же baseline; push не блокируют.
+- **Remote:** `ceo-view` = `b271066`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).
