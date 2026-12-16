@@ -1,39 +1,35 @@
-# CEO-VIEW · каталог для CEO (GPT-11) · ветка `ceo-view`
+# CEO-VIEW · каталог для CEO (GPT-11) · ветка `ceo-view` (`docs/ceo-view/`)
 
 **Это точка входа.** Актуальное состояние и документы для CEO — здесь, в ветке `ceo-view` (каталог `docs/ceo-view/`).
-**Правило канала (OWNER 16.12):** чат/сообщения — только **пинги** («обновилось то-то, см. ветку»). Актуальный код и документы — **здесь**;
-zip-пакет `CEO-MIRROR-TO-CEO-PACKAGE-2026-12-16.zip` — **фолбэк** (см. `10-README-LEGACY.md`).
+**Правило канала (OWNER 16.12):** чат/сообщения — только **пинги**; актуальный код и документы — **здесь**; zip-пакет — фолбэк (`10-README-LEGACY.md`).
 
 ```text
-stateSha: ea679666ebfeaa000371f23fdb912354df12ef3956113e46c91d14edf7ccd6e9
-as_of:    2026-12-16T13:20+03:00
+stateSha: 944d139f268cea6933a9fb8876ceed0606d881d3f6f563335647649b92f053f5
+as_of:    2026-12-16T14:05+03:00
+commit:   ceo-view 943240c (13:41; CEO подтвердил); новый commit — после пуша 007Git
 дата:     2026-12-16
 автор:    CEO-MIRROR (контекст-зеркало; единственный сборщик материалов для CEO)
 ```
 
-> Процитируйте `stateSha` в ответе; если он не совпал — контекст мог устареть (дельту/обновление см. в `08-CHANGES.md`).
+> Процитируйте `stateSha` в ответе; если не совпал — контекст мог устареть (см. `08-CHANGES.md`).
 
 ## Как читать (порядок)
-1. `00-_ceo.md` — первое сообщение при новом канале (цикл, что в ветке, что ждём) — читать первым.
-2. `01-STATE.md` — один экран состояния (CEO-VIEW: где мы, закрыто/открыто, что нужно).
-3. `04-PENDING-APPROVAL.md` — **что ждёт согласования CEO** (3 пункта: финальный ACCEPT P0–P3 по D1-capture; errata rev 3.4; QG F1 v0.2 Q/V).
-3. `02-DECISIONS.md` — журнал решений OWNER/CEO (с источниками/SHA).
-4. `03-OPEN-QUESTIONS.md` — открытые вопросы (Q1…Q15).
-5. `05-QG-F1-v0.2/` — Quality Gate F1 v0.2 (702_1, `55c816a8…`, 309 стр.) + лист вопросов к OWNER/CEO (`52f55054…`).
-6. `06-VOICE-FIX/` — Voice fix contract v2 (`19c6e102…`) + v3-ERRATA (`131e9cd4…`) + STAGE4-009 review (`89a46423…`).
-7. `07-D1-CAPTURE/` — D1-capture `g-d1-20261216-006`: REPORT (`575cd3f6…`), cdpLog (`4b3befb0…`), capture-result (`f24cab8c…`), SHA256SUMS, verify 007 (`566ca508…`).
-8. `08-CHANGES.md` — журнал обновлений (дата/время, stateSha, что изменилось, zip/commit).
-9. `09-OWNER-DECISIONS.md` — `007-OWNER-DECISIONS-2026-12-16.md` (§1–14, `9ea9b857…`).
-10. `10-README-LEGACY.md` — как было раньше (zip/чат-слайсы), фолбэк; `01-STATE-HISTORY.md` — история обновлений (НЕ актуально).
-12. `SHA256SUMS.txt` — SHA-256 всех файлов этого каталога.
+1. `00-_ceo.md` — первое сообщение при канале (цикл, что в ветке, что ждём).
+2. `01-STATE.md` — **канон текущего статуса** (история — `01-STATE-HISTORY.md`, не актуально).
+3. `04-PENDING-APPROVAL.md` — **что ждёт (4 пункта)**.
+4. `02-DECISIONS.md` — журнал решений OWNER/CEO; `03-OPEN-QUESTIONS.md` — вопросы.
+5. `05-QG-F1-v0.2/` — v0.2 (`55c816a8…`, 309 стр.), Q/V лист (`52f55054…`), v0.2.1 (`ff73198b…`).
+6. `06-VOICE-FIX/` — contract v2 (`19c6e102…`), v3-ERRATA (`131e9cd4…`), STAGE4-009 review (`89a46423…`).
+7. `07-D1-CAPTURE/` — REPORT (`575cd3f6…`), cdpLog (`4b3befb0…`), capture-result (`f24cab8c…`), SHA256SUMS (`d8ccfae7…`), verify 007 (`566ca508…`).
+   **`07-ERRATA/`** — draft errata rev 3.4 от CEO (`fff1542e…`; ждёт OWNER approval).
+8. `08-CHANGES.md` — журнал обновлений (дата/время, stateSha, commit); `09-OWNER-DECISIONS.md` (`9ea9b857…`); `10-README-LEGACY.md` — фолбэк.
+9. `SHA256SUMS.txt` — SHA-256 всех файлов каталога. Код/исходники — сама ветка `ceo-view` (snapshot; HEAD `37f3240`, DIRTY 464 на 13:00).
 
-## Что сейчас важно (12:45–13:20 16.12)
-- **Phase 3a:** P1/P2/P3 + §4D + S1 — ACCEPT (CEO 16.12). **P0 был BLOCKED по D1** (в golden #1 нет `callFrameId`).
-  Снят **новый D1-capture 006** `g-d1-20261216-006` (`07-D1-CAPTURE/`; 4 хита B0–B3 с реальными `callFrameId`+`breakpointId`;
-  слои R/C/L и PCM побайтно = golden #1; verify 007: D1 §2.6 закрыт для нового capture). **OWNER 12:45 принял capture как основание снятия P0-BLOCKED**;
-  golden #1 и contract rev 3.4 не изменялись. **Ждёт: финальный ACCEPT P0–P3 (CEO)**.
-- **Voice:** контракт v3, OWNER GO ~12:35 на патч (не-golden `src/components/pitchviz/*`), применяет оператор (отчёт ждём); runtime-замер — отдельным GO.
-- **QG F1 v0.2:** DRAFT/pre-registration (702_1); вопросы Q1–Q6/V1–V5 — к OWNER/CEO (не блокируют D1/Voice).
-- **Post-3a drift:** 2/11 модулей (adapter `7957719a…`→`c997d79d…`; bridge `5d242130…`→`c892a372…`) — OWNER CONFIRMED; эталон SHA = source tree; golden #1/rev 3.4 не трогать.
-- **Код/исходники:** этот каталог — документы; исходники — сама ветка `ceo-view` (snapshot канона: HEAD `e0476d6`, DIRTY 459 на момент снапшота).
-- Границы: P4 OPEN; Phase 3b не начата; reactCommit/displayDelivery NOT-VERIFIED; stats.det full-stem NOT-VERIFIABLE; ε=0.
+## Что сейчас важно (16.12 14:05)
+- **Phase 3a P0–P3 — ФИНАЛЬНЫЙ ACCEPT (CEO REPLY 03, ~13:56); P0 CLOSED** (golden #1 + D1-capture `g-d1-20261216-006`);
+  прежний ACCEPT 00:30 подтверждён; P0-BLOCKED снят. Границы: не F0 accuracy, не Phase 3b; P4 OPEN; reactCommit/displayDelivery NOT-VERIFIED;
+  stats.det без нового статуса; M4 не запускался; 2/11 post-3a drift — отдельно OWNER-confirmed без ретро-сертификата.
+- **Errata rev 3.4** — draft CEO (`07-ERRATA/…`, `fff1542e…`) → **ждёт OWNER approval**; rev 3.4/golden не трогать.
+- **QG F1 v0.2:** V1 — ACCEPT WITH CORRECTION; V2–V5 — ACCEPT A; Q1–Q6 — рекомендации CEO (A; Q4 условно) → **решения за OWNER**; QG — DRAFT; 702_1 v0.2.1 (`ff73198b…`).
+- **Voice:** P0+P1 применены оператором (tsc 0, 51/51, golden 11/11); **runtime PROBE-006 — ждёт OWNER GO** (7 критериев §4 в `04-PENDING-APPROVAL.md`).
+- **Post-3a drift:** 2/11 OWNER-confirmed (adapter, bridge); эталон SHA = source tree.

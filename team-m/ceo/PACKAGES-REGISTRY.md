@@ -75,3 +75,6 @@ stateSha на момент сборки: `fbaf4c40b289923c1a643148bd67bdca28b8e8
 - Каталог `team-m/ceo/CEO-BRANCH/` — 21 файл (вкл. `00-_ceo.md`, `01-STATE.md`, `01-STATE-HISTORY.md`, `04-PENDING-APPROVAL.md`), `SHA256SUMS.txt` `a1f264c1…`.
 - `_ceo.md` (новый, канал подключён) — `4e2acdf5…`; `stateSha` = `ea679666…` (ша `01-STATE.md`).
 - 007Git пушит в `docs/ceo-view/` ветки `ceo-view`; `main` не трогать. Zip — фолбэк (`1252a26c…`).
+
+## 8. Обновление 16.12 14:05 (REPLY-03)
+- stateSha `944d139f…`; CEO-BRANCH: + `07-ERRATA/` (draft `fff1542e…`), + `05-QG-F1-v0.2/702_1-QUALITY-GATE-F1-v0.2.1-2026-12-16.md` (`ff73198b…`); обновлены 00-README/00-_ceo/01-STATE/02/03/04/08/CHANGES; SHA256SUMS → см. MANIFEST.ceo_branch.

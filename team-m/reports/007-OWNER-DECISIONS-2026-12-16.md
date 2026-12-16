@@ -91,3 +91,9 @@
 - OWNER: «даю GO на твои запросы!»
 - Решение OWNER: (1) новый D1-capture 006 (`team-m/reports/phase3a-d1-capture-2026-12-16/`, `g-d1-20261216-006`) принят OWNER как основание для снятия P0-BLOCKED по golden #1 (golden #1/rev 3.4 не меняются, capture — отдельный артефакт); (2) CEO-MIRROR собирает дельту/пакет для CEO с D1-capture + verify 007 + OWNER-решением; OWNER отдаёт CEO для финального ACCEPT P0–P3 (и errata rev3.4 по CEO).
 - 702_1 QG F1 v0.2: `team-m/reports/quality-gate/702_1-QUALITY-GATE-F1-v0.2-2026-12-16.md` (309 строк, SHA `55c816a8dc1114a13db18a29aad79022ce43b1dc09f0a60ce29d73bda9eace1e`) — M1–M10, CTRL-01..08/REG-01..06, margins, co-primary P1/P2 + block-bootstrap CI, Holm F1–F5, held-out floor, adjudicated real schema; вопросы §9 Q1–Q6 + V1–V5; провизионный baseline. Код/Git не тронуты.
+
+## 15. OWNER 16.12 ~14:15 — errata APPROVED; Q1–Q6 → 702_1 разбирает с OWNER; GO на runtime PROBE-006
+- OWNER: «1. утверждаю errata  2. дай 702_1 все вопросы мы с ним проработаем! я тут не понимаю!  3. Go».
+- (1) **ERRATA rev 3.4 — APPROVED BY OWNER** 16.12 ~14:15: `team-m/reports/PHASE-3A-CONTRACT-v2-rev3.4-ERRATA-2026-12-16.md` (текст CEO REPLY-03 §2 + approval-строка). rev 3.4 и golden #1 не редактируются. Зарегистрировать в state/CEO-BRANCH.
+- (2) **Q1–Q6:** OWNER просит 702_1 пройти с ним вопросы простыми словами (по одному), OWNER не разбирается в деталях; решения фиксируются по мере обсуждения; v0.2.2/final — после.
+- (3) **OWNER GO на runtime-замер PROBE-006 (пост-фикс Voice)** — исполнитель 006 (своя сессия), verify 702_1. Критерии: ожидания PROBE-006 + 7 критериев CEO REPLY-03 §4 (пустая ref; короткая ref + длинный Voice; длинная ref + короткий Voice; singleton/короткие сегменты; временная сетка; нет ложного соединения через gaps; note bricks не доминируют).

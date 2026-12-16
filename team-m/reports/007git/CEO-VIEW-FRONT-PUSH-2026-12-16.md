@@ -56,3 +56,16 @@
 - `/tmp/belive-push-ok/` отсутствовал (tmp почищен со вчера) — каталог пересоздан; это штатное место маркера, не обход хука.
 - Репо private: GitHub API без auth теперь 404; проверки remote делались через SSH `git ls-remote` (работает).
 - Playbook обновлён: канал CEO = `ceo-view`, `docs/ceo-view` = CEO-фронт, zip = фолбэк, исключение лимита для тест-фикстур.
+
+---
+
+# Update 2 · 2026-12-16 13:41 MSK — PENDING D1 + cleaned STATE + _ceo
+
+- **GO:** OWNER через 007 ~13:55 (CEO-MIRROR обновил фронт; push только `ceo-view`).
+- **Коммит:** `943240c436e60263c21b840c761bd61f7bdc1586` (parent `4094b74`), message `ceo-view snapshot 2026-12-16 13:41 MSK — PENDING D1 + cleaned STATE + _ceo (channel connected)`, tree `5eeba6499f00b87957bcd3d155d171d7114be199`, 6 102 файла / 107 116 529 B.
+- **Push:** OK `4094b74..943240c ceo-view -> ceo-view` (marker `task=ceo-view-front-2026-12-16-b`); журнал `PUSH ALLOW … sha=943240c…`.
+- **CEO-фронт:** CEO-BRANCH = 21 файл, `SHA256SUMS.txt` = `a1f264c18e56d4466e8bd3f9d32f43ef8217f32dd1e3d0b34d4a81f522482a0d` (внутренние суммы OK); заменён прежний фронт, `archive-2026-12-14/` сохранён (docs/ceo-view = 26 записей).
+- **Проверка blob'ов в коммите:** `docs/ceo-view/00-_ceo.md` = `4e2acdf58bd548c9031fe0449f5e3e5606f64aa11c437c1d5efd8883fb92d4da` ✓; `docs/ceo-view/01-STATE.md` = `ea679666ebfeaa000371f23fdb912354df12ef3956113e46c91d14edf7ccd6e9` ✓ (= stateSha живого `team-m/ceo/CEO-VIEW.md`).
+- **src/:** без изменений с прошлого снапшота (`git diff ceo-view~1 ceo-view -- src` = 0 файлов).
+- **Pregate:** `tsc --noEmit` 0 ошибок ✓; `verify:typecheck` ✓; `vite build` ✓. Baseline-тесты: 4 файла / 9 тестов красных, 2 305 passed (2 314), 46.5 s — тот же baseline, что утром; push не блокируют.
+- **Remote:** `ceo-view` = `943240c`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).

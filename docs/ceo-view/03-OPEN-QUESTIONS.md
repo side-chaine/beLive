@@ -69,11 +69,9 @@
 - Ветки-кандидаты для CEO сейчас: `pitchline-baseline-2026-12-14` (CEO View pack, 0a5570a), `origin/pitch-solutions-2026-12-10` (d4b3ade, 12.12 — прошлая публикация для CEO), `origin/review/pitchline-billy-gpt11-gwen5` (02bef8d, 06.12 — review/handoff GPT11).
 - Ждёт OWNER: имя ветки; standing GO на зеркалирование; список на удаление; что включать в снапшот; перегенерировать SHA256SUMS бэкапа (N-9).
 
-## Q13 · [РЕШЕНО OWNER 12:45; ждёт CEO] D1 provenance → принят D1-capture `g-d1-20261216-006`
-- OWNER 12:45 («даю GO на твои запросы!»): принял D1-capture 006 как основание для снятия P0-BLOCKED по golden #1; golden #1/rev 3.4 не тронуты.
-- Осталось: **финальный ACCEPT P0–P3 — слово CEO** (пакет v4/дельта у OWNER); errata rev 3.4 — отдельный документ (CEO готовит/OWNER утверждает).
-- QG F1 v0.2 (draft, `55c816a8…`): ждёт оценки CEO; вопросы §9 Q1–Q6/V1–V5 — за 702_1/CEO.
-- Voice fix contract v3: OWNER GO §12; оператор применяет; отчёт ждём; runtime-замер — отдельным GO.
+## Q13 · [ЗАКРЫТО 16.12 13:56] Phase 3a P0–P3 — ФИНАЛЬНЫЙ ACCEPT CEO; P0 CLOSED
+- CEO REPLY 03 (`c274e797…`): Phase 3a P0–P3 **ACCEPT**; P0 CLOSED по совокупности golden #1 + D1-capture `g-d1-20261216-006`; прежний ACCEPT 00:30 подтверждён; P0-BLOCKED снят.
+- Границы: не F0 accuracy, не Phase 3b; P4 OPEN; reactCommit/displayDelivery NOT-VERIFIED; stats.det без нового статуса; M4 не запускался; 2/11 drift — отдельно OWNER-confirmed.
 
 ## Q14 · CEO/OWNER: финальный ACCEPT Phase 3a P0–P3 после D1-capture + errata rev 3.4
 - CEO REPLY 02: P0 BLOCKED → OWNER 12:45 принял D1-capture `g-d1-20261216-006` (REPORT `575cd3f6…`, cdpLog `4b3befb0…`, capture-result `f24cab8c…`; verify 007 `566ca508…`).
@@ -99,3 +97,9 @@
 ## Q16 · OWNER: GO на runtime-замер PROBE-006 (пост-фикс Voice)
 - Voice-патч P0+P1 применён оператором (данные 007 13:35: tsc 0, targeted 51/51, golden 11/11 OK; файл-отчёт на 13:40 в reports не найден — уточнить у 007/оператора).
 - Ждёт **отдельного OWNER GO** на runtime-замер (006+702_1) — проверить фикс Voice в whole/fullscreen (ожидаем: whole@0 без обрезки 1301/1313; покрытие voice в whole ↑; нет вакуумного stepSec).
+
+## Q17 · OWNER: осталось на слово OWNER (после REPLY 03)
+1. **Errata rev 3.4** — approval (файл-драфт `fff1542e…`; rev 3.4/golden не трогать).
+2. **QG F1 v0.2 Q1–Q6** — решения OWNER (CEO-рекомендации: все A; Q4 условно — Level 2 нельзя PASS при 6 окнах/1 треке); V1–V5 уже отвечены CEO (V1 with correction, V2–V5 A) — 702_1 выпустил v0.2.1.
+3. **Voice runtime PROBE-006** — GO OWNER (7 критериев CEO §4).
+4. 6 решений 007Git; видео Оптимусу; P4/Phase 3b/Phase1.4 и пр. — отдельными GO.

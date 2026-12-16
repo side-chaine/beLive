@@ -165,3 +165,8 @@
 | CEO-VIEW FRONT PUSH (007Git 13:17) | `team-m/reports/007git/CEO-VIEW-FRONT-PUSH-2026-12-16.md` | commit `4094b74b8845a474fb86add042f865f29c437759` (ceo-view, tree `10ba6330…`, 6096 файлов); push OK f36e13d..4094b74; main не тронут | **reported** (файл есть; SHA-строка уточнить) |
 | CEO подтвердил доступ к приватному репо (13:35) | OWNER/007 chat | сверено: stateSha f7ba71c0…, commit 4094b74…; прочитал 00-README, 04-PENDING-APPROVAL, 07-D1-CAPTURE/REPORT | **reported** |
 | 01-STATE очищен 13:40 | `team-m/ceo/CEO-VIEW.md` (новая версия), история → `team-m/ceo/01-STATE-HISTORY.md` (`f7ba71c0…`) | `CEO-VIEW.md` = `929716c2…` (ТЕКУЩИЙ СТАТУС сверху; старые ОБНОВЛЕНИЯ вынесены) | **verified** |
+
+| CEO REPLY 03 (финальный вердикт) | `team-m/reports/ceo-outputs/2026-12-16_CEO-REPLY-03.md` → `team-m/ceo/CEO-OUTPUTS/2026-12-16_CEO-REPLY-03.md` | `c274e797fe4e0ea702954e18763af2e2a295935810a8ebd02eaadbaf50ae2eb1` (20 797 B; `cmp` identical) — Phase 3a P0–P3 ACCEPT; P0 CLOSED; errata draft; QG V1–V5/Q1–Q6; Voice | **verified** |
+| Errata DRAFT (текст CEO) | `team-m/reports/PHASE-3A-CONTRACT-v2-rev3.4-ERRATA-DRAFT-2026-12-16.md` | `fff1542e3f714d2aabfd8f2f8921a6fd5d1792c3ed90d285a5cc926d4295468c` (DRAFT; ждёт OWNER approval) | **verified** |
+| QG F1 v0.2.1 (702_1, consolidated) | `team-m/reports/quality-gate/702_1-QUALITY-GATE-F1-v0.2.1-2026-12-16.md` | `ff73198b097024b35df9968e95acafb546eb62a25157bb72d82ce1749421d98c` (DRAFT; V1 correction внедрён) | **verified** |
+| 702_1 QG owner brief / snapshot verify | `quality-gate/702_1-QG-F1-v0.2-OWNER-BRIEF-2026-12-16.md` (`5af5d532…`), `702_1-CEO-VIEW-SNAPSHOT-VERIFY-943240c-2026-12-16.md` (`a13146d8…`) | — | **verified** (файлы) |
