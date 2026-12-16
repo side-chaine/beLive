@@ -1,18 +1,18 @@
 {
-  "as_of": "2026-12-16T19:25:00+03:00",
+  "as_of": "2026-12-16T20:15:00+03:00",
   "phase_of_day": "after-merge-package+ceo-md",
   "role": "ceo-mirror",
-  "stateSha": "484f2bcd1429ea8e897230b106f9aa3078ab6deb0f3c77637438b08dd1dbac2e",
+  "stateSha": "803a3710120f45a53824f1a364eb05758cc345a36d320a902936798829195a04",
   "stateSha_source": "CEO-VIEW.md",
   "state_files_sha256": {
     "CEO-HANDOFF-2026-12-15-EOD.md": "f4ff1299a05eaa296b63735164a2b4e9039e3cd3d262323e8fadd3d4ea1bb652",
-    "CEO-VIEW.md": "484f2bcd1429ea8e897230b106f9aa3078ab6deb0f3c77637438b08dd1dbac2e",
-    "DECISIONS.md": "af2d8d29c26a562858270fd4a51cc063979434b58e52bb46a6f8d028c61c8473",
+    "CEO-VIEW.md": "803a3710120f45a53824f1a364eb05758cc345a36d320a902936798829195a04",
+    "DECISIONS.md": "dc7c255e073009cb9e264820eae3654c6a427a43664241b0d4c3c677fad68168",
     "DEEP-SCAN-2026-12-15.md": "9b2927375f0693b760330ae988c2f26c33cace75a7b12b223bbe4fae2f4f6317",
-    "EVIDENCE.md": "7c50058bbc738d40732f3699528874526861676239c03c585e712b07a65b46ef",
+    "EVIDENCE.md": "b90dc72f6f1b7cd996f05c1045291cf11e5901e7ff359962204a1c08e3cb6bf2",
     "ONBOARDING-MAP.md": "e77df6fff73aa99b2c38e6aa3e127ec265139a98089b9d915d53154a0dc23029",
-    "OPEN-QUESTIONS.md": "b18c8c6820c5adf5634f7fcf69a793fdfe453d7d65af70d2e3db8fb91699db11",
-    "PHASES.md": "4d2577076900de87db65f38d348dda85c1debca773fb20db84fc276094144c36"
+    "OPEN-QUESTIONS.md": "e938a7f4a072503453365207c9d13fca16e64576edeeacc9f35f2b5061350eeb",
+    "PHASES.md": "abb82a7147ed54379d7a1c3556f96161418f2ca6566a8c6d6cc40740da585217"
   },
   "state_files_note": "PACKAGES-REGISTRY.md — вспомогательный (реестр пакетов), в state_files_sha256 не входит; sha см. в самом файле/истории",
   "source_fingerprint": {
@@ -59,8 +59,8 @@
   },
   "ceo_md": {
     "file": "team-m/ceo/_ceo.md",
-    "sha256": "18b13a674f6fc81bf25a83a1618d9867f86e059f54d9c08bfce56a3352741284",
-    "role": "первое сообщение CEO при канале ceo-view (19:25)"
+    "sha256": "f19285ebff6d99834a49156879d911d5ba01226e0647b2f225b9067e13c1bceb",
+    "role": "первое сообщение CEO при канале ceo-view (20:15)"
   },
   "decisions_2026_12_16": [
     "OWNER CONFIRMED adapter post-3a (7957719a… -> c997d79d…), ID OWNER-CONFIRMED-VOICE-ADAPTER-POST-3A",
@@ -111,7 +111,8 @@
     "18:05: CEO REPLY 05 (b372f05c…) — STAB-01 ACCEPT/CONFIRMED в пределах scope; offline med7nc ≠ F1 runtime (раздел «Контуры»); условия (stabilizeFrames одноразово, 245 octave-like=расхождения, ensureF1Source NOT-VERIFIABLE); SYN — GO есть, offline-путь; F1 runtime known-truth validation — отдельный будущий контур; commit HEAD исправлен = e6ac5919; stateSha e3aa305ce8e2c73d4157deab476a7cebc43af5467950315583fb01747106f693",
     "18:45: SYN verify CONFIRMED (5f88e44a…, PASS 9/FAIL 3/INC 0; findings SYN-01/07/08; errata capture-run 815a401a…); «Контуры» addendum 5e73301c…; F1 runtime DESIGN ONLY c7ed3074…; OWNER §21 (3b2cb587…) GO QG v0.2.3 draft; приоритет A→held-out→QG validation; stateSha 7a8d7babbeeafa3d6919fa446c65b25c33e18370c09da1ab2cbaeda68f1f9f0f",
     "19:05: QG F1 v0.2.3 DRAFT (a147ba97…, 402 стр.: §2.1 «Контуры» + §7.4 SYN baseline + §12 open v0.3; пороги не менялись; v0.2.2 история; ждёт review OWNER/CEO по желанию; не gate); commit HEAD d7c3f825; stateSha 94ae7fcc60e13cec96df445d47d1f05e190168b3034533eed6b39f5886407707",
-    "19:25: CEO REPLY 06 (6f461d2e…) — QG v0.2.3 ACCEPT as DRAFT/DESIGN INPUT; §2.1 ACCEPT; §12 ACCEPT + уточнения; F1 runtime design — 8 рекомендаций CEO + 3 техн. уточнения (след. ред. 702_1); новых GO нет; HEAD исправлен = 11c7c0be; stateSha 484f2bcd1429ea8e897230b106f9aa3078ab6deb0f3c77637438b08dd1dbac2e"
+    "19:25: CEO REPLY 06 (6f461d2e…) — QG v0.2.3 ACCEPT as DRAFT/DESIGN INPUT; §2.1 ACCEPT; §12 ACCEPT + уточнения; F1 runtime design — 8 рекомендаций CEO + 3 техн. уточнения (след. ред. 702_1); новых GO нет; HEAD исправлен = 11c7c0be; stateSha 484f2bcd1429ea8e897230b106f9aa3078ab6deb0f3c77637438b08dd1dbac2e",
+    "20:15: OWNER §22–23 (3f346fe2…): design v0.2 0727ae15… APPROVED + CEO rec 1–8; GO F1 runtime validation; 006 canonical rerun 81b5da33…/7e42bd93… PASS 11/FAIL 1 (SYN-08) → draft FAIL (не gate); chain 001→002→001→009 STAGE1–4 (009 ОТЛОЖЕНО/PASS с условиями; rerun закрыл 001–003); ждёт verify 702_1 (числа provisional); commit HEAD a6a30a2f; stateSha 803a3710120f45a53824f1a364eb05758cc345a36d320a902936798829195a04"
   ],
   "ceo_delta": {
     "file": "team-m/ceo/CEO-DELTA-2026-12-16-1310.md",
@@ -183,17 +184,17 @@
     "dir": "team-m/ceo/CEO-BRANCH/",
     "copied_to": "docs/ceo-view/ in branch ceo-view (007Git)",
     "files": {
-      "CEO-BRANCH/00-README.md": "16658b9367206be39c7eee83854686c927a1eed71a70dd9374ab8e42c6653cfa",
-      "CEO-BRANCH/00-_ceo.md": "18b13a674f6fc81bf25a83a1618d9867f86e059f54d9c08bfce56a3352741284",
+      "CEO-BRANCH/00-README.md": "386d8201ea80f9db4de17bef32bb2e746418c9c4161be18cca3e60e94e3b9805",
+      "CEO-BRANCH/00-_ceo.md": "f19285ebff6d99834a49156879d911d5ba01226e0647b2f225b9067e13c1bceb",
       "CEO-BRANCH/01-STATE-HISTORY.md": "929716c281a97d6b73d8771eabfd3be085498ba8f31513472ed251bfdb54caa2",
-      "CEO-BRANCH/01-STATE.md": "484f2bcd1429ea8e897230b106f9aa3078ab6deb0f3c77637438b08dd1dbac2e",
-      "CEO-BRANCH/02-DECISIONS.md": "af2d8d29c26a562858270fd4a51cc063979434b58e52bb46a6f8d028c61c8473",
-      "CEO-BRANCH/03-OPEN-QUESTIONS.md": "b18c8c6820c5adf5634f7fcf69a793fdfe453d7d65af70d2e3db8fb91699db11",
-      "CEO-BRANCH/04-PENDING-APPROVAL.md": "22f5bf21c0db1b8cf79c6d02818b34560d7d9b947d20d74e4a8503cdf5fda394",
-      "CEO-BRANCH/08-CHANGES.md": "81ed3a41116d8c905c6a66fda018904e4f8f108a446d20fc0978b11329d113a7",
-      "CEO-BRANCH/09-OWNER-DECISIONS.md": "3b2cb587b14b10609248da967756f882dc63951e16b4e3c09797057c6de01de1",
+      "CEO-BRANCH/01-STATE.md": "803a3710120f45a53824f1a364eb05758cc345a36d320a902936798829195a04",
+      "CEO-BRANCH/02-DECISIONS.md": "dc7c255e073009cb9e264820eae3654c6a427a43664241b0d4c3c677fad68168",
+      "CEO-BRANCH/03-OPEN-QUESTIONS.md": "e938a7f4a072503453365207c9d13fca16e64576edeeacc9f35f2b5061350eeb",
+      "CEO-BRANCH/04-PENDING-APPROVAL.md": "bba49d1c887f441ea2aa2b5a9a1773dbb54d8c1b679f4edf46fb944b2c9fde73",
+      "CEO-BRANCH/08-CHANGES.md": "a360b114b4c01fc84b62cde87c8ffed48afeaf34d61d4902141ebee4900f32af",
+      "CEO-BRANCH/09-OWNER-DECISIONS.md": "3f346fe20a58741fc106c4b10a0805245229b955aca41be4688e87b03c6a94da",
       "CEO-BRANCH/10-README-LEGACY.md": "b1062d04cdd4da56b262cc077715e118069ac219e4db2322b7d549aefb6115a3",
-      "CEO-BRANCH/SHA256SUMS.txt": "c8966324f51245c502a87ca78a185b7df1286b40d9beda61282f0d127042f437",
+      "CEO-BRANCH/SHA256SUMS.txt": "563d46ff81744fa6aa9d06a2f750987796ebdebb7661d6616fe60e8cdbd1901f",
       "CEO-BRANCH/07-D1-CAPTURE/PHASE3A-D1-CAPTURE-VERIFY-007-2026-12-16.md": "566ca5082d2514d31e3af5376976492f6b06e259b739fec5891574e9ff58a24a",
       "CEO-BRANCH/07-D1-CAPTURE/REPORT.md": "575cd3f6bfe76a4feca31391ff1ad7b2c20ce680175e9a35aec6b2151428bea4",
       "CEO-BRANCH/07-D1-CAPTURE/SHA256SUMS.txt": "d8ccfae777801d7f70438529c5d489ccee7271950d0f1f68c394cfbecc653332",
@@ -202,10 +203,12 @@
       "CEO-BRANCH/05-QG-F1-v0.2/006-STAB-01-REPORT-2026-12-16.json": "691bbe5d260407387a012109061848d09b7182c5e70d83098f2c950e3da6ad0e",
       "CEO-BRANCH/05-QG-F1-v0.2/006-STAB-01-REPORT-2026-12-16.md": "34803895bb4f62b74d0e1e48a6ce81c3e3fbc9ec82b0f3899932b47e5af3d086",
       "CEO-BRANCH/05-QG-F1-v0.2/702_1-F1-RUNTIME-KNOWN-TRUTH-VALIDATION-DESIGN-2026-12-16.md": "c7ed3074b4ea1462c97daffc6f6cfcf0485fb3d04ee24ac17aa0cb87a8a17212",
+      "CEO-BRANCH/05-QG-F1-v0.2/702_1-F1-RUNTIME-KNOWN-TRUTH-VALIDATION-DESIGN-v0.2-2026-12-16.md": "0727ae15f700e1b52cb3734485fcb4a77dfbceee99fd50b4f9cfbbe546bb6fec",
       "CEO-BRANCH/05-QG-F1-v0.2/702_1-QG-F1-CONTOURS-ADDENDUM-2026-12-16.md": "5e73301cde8197525a4501fb77e128678d63b1fd2745878812179c9557765c76",
       "CEO-BRANCH/05-QG-F1-v0.2/702_1-QG-F1-SYN-GENERATOR-SPEC-2026-12-16.md": "4dd367a9e89d97bc2d462c3509b55135db8112d22fd6e0a464dd504fd498c5d8",
       "CEO-BRANCH/05-QG-F1-v0.2/702_1-QG-F1-v0.2-OWNER-ANSWERS-2026-12-16.md": "8e687be634edb2d5554a00f19af149835a492bb3093409c7499de061907d4514",
       "CEO-BRANCH/05-QG-F1-v0.2/702_1-QG-F1-v0.2-OWNER-QUESTIONS-2026-12-16.md": "52f55054a3a62c278113009292bde062e6c67d17728d2000e831aa11123e41e9",
+      "CEO-BRANCH/05-QG-F1-v0.2/702_1-QG-F1-v0.2.3-OPEN-ITEMS-NOTE-2026-12-16.md": "28849703225c3f1dfeb4d7429d5ba8e358bee026bea38a4d6d3bdd6a6941cd41",
       "CEO-BRANCH/05-QG-F1-v0.2/702_1-QUALITY-GATE-F1-v0.2-2026-12-16.md": "55c816a8dc1114a13db18a29aad79022ce43b1dc09f0a60ce29d73bda9eace1e",
       "CEO-BRANCH/05-QG-F1-v0.2/702_1-QUALITY-GATE-F1-v0.2.1-2026-12-16.md": "ff73198b097024b35df9968e95acafb546eb62a25157bb72d82ce1749421d98c",
       "CEO-BRANCH/05-QG-F1-v0.2/702_1-QUALITY-GATE-F1-v0.2.2-2026-12-16.md": "6289c5913e5c56c6e47925d37a0e9b7d11bcf3791fdf758fb2be3725b05f8119",
@@ -223,6 +226,20 @@
       "CEO-BRANCH/05-QG-F1-v0.2/syn/out/capture-run.json": "815a401a0381ecc8657134eebf0196bb5956ddb7d91f5b9d380a4c0f5598409d",
       "CEO-BRANCH/05-QG-F1-v0.2/syn/out/validation.json": "c588694ecfa839193ca667978a17d7586f1692d4afc3e404aa2ea8232a9f0a18",
       "CEO-BRANCH/05-QG-F1-v0.2/syn/out/validation.log": "18bbc119dc9246af2b90954e6694b4ebecee0e4ba492f3ee60445b0a2df8df54",
+      "CEO-BRANCH/05-QG-F1-v0.2/chain-f1rt/STAGE1-001.md": "9ec3d11dbb4eae570fb1769e5c96600279232c8fa97c0fe927eda48db3439693",
+      "CEO-BRANCH/05-QG-F1-v0.2/chain-f1rt/STAGE2-002.md": "d905ba4de7e761bd61c5f62a2004dd61d352ed1773d508b3de2b6f032588740f",
+      "CEO-BRANCH/05-QG-F1-v0.2/chain-f1rt/STAGE3-001-RECONCILE.md": "7beb4493295eb1a92128cc1a0c18fd4bc1ea20af26bebad334d0eedc159057dc",
+      "CEO-BRANCH/05-QG-F1-v0.2/chain-f1rt/STAGE4-009.md": "0044d14132dbf4a7202ae61e9ff6bff524455f0cdaae834a14c5c8677ba88678",
+      "CEO-BRANCH/05-QG-F1-v0.2/f1rt/006-F1-RUNTIME-REPORT-2026-12-16.json": "7e42bd935fb53e5fb93b9ce8282b61c3ffb81f612c38023a1b59b214b6971f6e",
+      "CEO-BRANCH/05-QG-F1-v0.2/f1rt/006-F1-RUNTIME-REPORT-2026-12-16.md": "81b5da338fa4adf71188a40814e6083a2a96e549429a6ddccad404b92df88d65",
+      "CEO-BRANCH/05-QG-F1-v0.2/f1rt/r0.test.ts": "6d8c71f860b6c60851439cb7ab0f8d84a390d5b1b8f954dfa6acf45971782001",
+      "CEO-BRANCH/05-QG-F1-v0.2/f1rt/r1_capture.mjs": "c6e761fb1b21d1ee193b24b4be7cda07dbf0834f174cb8ce10e012f44a4a78b1",
+      "CEO-BRANCH/05-QG-F1-v0.2/f1rt/validate_f1rt.py": "05eb1294c75e0e3b1ed30f6030d77b528c1d7e44f663d4daa8a1356ef7f636b8",
+      "CEO-BRANCH/05-QG-F1-v0.2/f1rt/vitest.config.ts": "21d998f5a7493a8254e21a374d5c117678c8ecc9753177e52e47c25fe4332352",
+      "CEO-BRANCH/05-QG-F1-v0.2/f1rt/out/r0-compare.json": "49d73fb2b861b00e29e4bd49691c17d94cab742ec983ce0fb5b3ab75dc6a2b50",
+      "CEO-BRANCH/05-QG-F1-v0.2/f1rt/out/r1-run.json": "3aa35c01b52ab178e7d8306867cff465b89a6df0bc36ac8235e14533634c397c",
+      "CEO-BRANCH/05-QG-F1-v0.2/f1rt/out/validation.json": "55d3c6701d3c604ec810bcc121e91c3ffe848d8ab71a18623f92c4e129713159",
+      "CEO-BRANCH/05-QG-F1-v0.2/f1rt/out/validation.log": "60985a3a27dca421b762a44468db1d69da8dc460b89ce54dd9c79bb14a74b936",
       "CEO-BRANCH/05-QG-F1-v0.2/stab01/stab01-result.json": "10d715882b9bb6e26f1b9183fb38643c06aeb53ca068f008dbb09e1634033f37",
       "CEO-BRANCH/05-QG-F1-v0.2/stab01/stab01.test.ts": "c44f827c60a3f3855964ffe2f5b70c637a2cae830978701531ebde6eabec39fc",
       "CEO-BRANCH/05-QG-F1-v0.2/stab01/vitest.config.ts": "5f22cfdf17efd02bb34d4854197c84c08d93cde1fe348a45b90c8e9c9e5bbe56",
@@ -238,7 +255,7 @@
       "CEO-BRANCH/07-ERRATA/PHASE-3A-CONTRACT-v2-rev3.4-ERRATA-2026-12-16.md": "62b0ae7ef56b456d3148e2ba6ae2134d82f7475627cd0d051aa70614a33bed76",
       "CEO-BRANCH/07-ERRATA/PHASE-3A-CONTRACT-v2-rev3.4-ERRATA-DRAFT-2026-12-16.md": "fff1542e3f714d2aabfd8f2f8921a6fd5d1792c3ed90d285a5cc926d4295468c"
     },
-    "sha256sums_sha256": "c8966324f51245c502a87ca78a185b7df1286b40d9beda61282f0d127042f437",
-    "stateSha": "484f2bcd1429ea8e897230b106f9aa3078ab6deb0f3c77637438b08dd1dbac2e"
+    "sha256sums_sha256": "563d46ff81744fa6aa9d06a2f750987796ebdebb7661d6616fe60e8cdbd1901f",
+    "stateSha": "803a3710120f45a53824f1a364eb05758cc345a36d320a902936798829195a04"
   }
 }

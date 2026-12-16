@@ -1,0 +1,13 @@
+SYN-01       PASS | inrange_coverage_ge_95pct=PASS (100.0); inrange_max_abs_e_le_10c=PASS (0.3818); inrange_octave_frames_eq_0=PASS ({...}); inrange_sustained_octave_ge3_eq_0=PASS (0); draft_segment_recall_ge_80pct_inrange=PASS (100.0)
+SYN-02       PASS | p95_abs_e_le_35c_interior100=PASS (10.5834)
+SYN-03       PASS | gross_non_octave_le_5pct=PASS (0.0); sustained_octave_events_eq_0=PASS (0)
+SYN-04       PASS | sustained_octave_up_events_eq_0=PASS (0)
+SYN-05       PASS | sustained_octave_up_events_eq_0=PASS (0)
+SYN-06       PASS | sustained_octave_up_events_eq_0=PASS (0)
+SYN-07       PASS | gate_sub12_sustained_octave_down_eq_0=PASS (0); gate_sub12_max_abs_e_le_25c=PASS (0.6417)
+SYN-08       FAIL | first_voiced_after_silence_le_25c_all_repeats=FAIL ([7.36, 13.74, 6.26, 11.91, 26.26]); inherited_frames_eq_0=FAIL ({...}); draft_gap_glue_eq_0=PASS (0)
+SYN-09       PASS | snr20_p95_le_50c=PASS ([5.9738, 3.12]); snr10_p95_le_100c=PASS ([87.2337, 15.1255])
+SYN-10       PASS | false_voiced_le_1pct_truth_unvoiced=PASS (0.0); draft_gap_glue_eq_0=PASS (0)
+SYN-11       PASS | dur80ms_exact_ge_90pct=PASS (100.0); dur120ms_exact_ge_90pct=PASS (100.0)
+SYN-12       PASS | octave_jump_delay_le_2_frames=PASS ([0, 0]); no_sustained_octave_error_gt_2_frames=PASS ([0, 0]); draft_gap_glue_eq_0=PASS (0)
+validation.json written

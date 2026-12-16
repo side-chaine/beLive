@@ -1,0 +1,155 @@
+{
+ "case": "SYN-03",
+ "runId": "20261216b",
+ "trackId": "f1rt-SYN-03-20261216b",
+ "generation": 1,
+ "opts": {
+  "chunkSec": 0.25
+ },
+ "optionsKey": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+ "variant": "Y",
+ "devDiagnostics": true,
+ "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36",
+ "pageUrl": "http://localhost:3000/beLive/",
+ "locationSearch": "",
+ "freshContext": true,
+ "identity": {
+  "trackId": "f1rt-SYN-03-20261216b",
+  "url": "blob:http://localhost:3000/f1a83b95-465b-4a6b-bdc5-41fe9fe376af",
+  "optionsKey": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+  "sampleRateHz": 48000,
+  "hopSamples": 1024,
+  "frameSize": 2048,
+  "generation": 1
+ },
+ "identityKeys": [
+  "trackId",
+  "url",
+  "optionsKey",
+  "sampleRateHz",
+  "hopSamples",
+  "frameSize",
+  "generation"
+ ],
+ "identityHasContentHash": false,
+ "identityHasAlgorithmVersion": false,
+ "keysEqual": true,
+ "keys": {
+  "raw": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+  "ensure": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0"
+ },
+ "cleared": {
+  "clearF1Source": true,
+  "clearVocalsFramesCache": true,
+  "clearDecodedCache": true
+ },
+ "rawLen": 116,
+ "framesLen": 116,
+ "pointsLen": 116,
+ "segmentsLen": 2,
+ "notesLen": 2,
+ "truthFrames": 116,
+ "countsOk": true,
+ "wavBytes": 480058,
+ "wavSha256": "1583ae9b382d898f63ec73c4736c6083396341c6815681113a0e2809d147a7a2",
+ "wavShaExpected": "1583ae9b382d898f63ec73c4736c6083396341c6815681113a0e2809d147a7a2",
+ "wavShaOk": true,
+ "ms": {
+  "fetch": 8,
+  "raw": 112,
+  "ensure": 3,
+  "cacheCheck": 0
+ },
+ "order": [
+  "fetch",
+  "raw (analyzeVocalsFrames, BEFORE ensureF1Source)",
+  "ensureF1Source #1",
+  "ensureF1Source #2 (cache-check)"
+ ],
+ "rawBeforeEnsure": true,
+ "stabilizeHits": 1,
+ "pauseFunctions": [
+  "stabilizeFrames"
+ ],
+ "stabilizeHitsOk": true,
+ "cacheCheckSameObject": true,
+ "cacheCheckSameContour": true,
+ "cacheCheckExtraPauses": 0,
+ "trackUrlsReady": null,
+ "trackUrlsReadyIsNull": true,
+ "readyEvents": 0,
+ "idbDatabases": [
+  "TextAppDB",
+  "TextAppDB_DEV",
+  "beLive_journal"
+ ],
+ "idbSummary": [
+  {
+   "name": "TextAppDB",
+   "version": 1,
+   "stores": [],
+   "counts": {}
+  },
+  {
+   "name": "TextAppDB_DEV",
+   "version": 9,
+   "stores": [
+    "app_state",
+    "my_music",
+    "temp_audio_files",
+    "tracks"
+   ],
+   "counts": {
+    "app_state": 0,
+    "my_music": 0,
+    "temp_audio_files": 0,
+    "tracks": 0
+   }
+  },
+  {
+   "name": "beLive_journal",
+   "version": 1,
+   "stores": [
+    "practice_log"
+   ],
+   "counts": {
+    "practice_log": 0
+   }
+  }
+ ],
+ "idbTotalRecords": 0,
+ "precompute": {
+  "snapshot": null,
+  "note": "installF1Precompute() reads window.__belive.trackUrlsReady at install (f1-precompute.service.ts:257-263, readReadySnapshot :85-90); fresh context: trackUrlsReady null (never set), 0 belive:track-urls-ready events, IDB databases listed in idbDatabases -> persistent F1 cache not read"
+ },
+ "asserts": {
+  "wavShaOk": true,
+  "rawLenEqFramesLen": true,
+  "framesLenEqPointsLen": true,
+  "pointsLenEqTruthFrames": true,
+  "identitySampleRate": true,
+  "identityHop": true,
+  "identityFrameSize": true,
+  "identityGeneration": true,
+  "variantY": true,
+  "locationSearchEmpty": true,
+  "keysEqual": true,
+  "clearedAll": true,
+  "stabilizeHitsOne": true,
+  "pauseFunctionsStabilize": true,
+  "cacheSameObject": true,
+  "cacheSameContour": true,
+  "cacheExtraPausesZero": true,
+  "trackUrlsReadyNull": true,
+  "readyEventsZero": true,
+  "identityNoContentHash": true,
+  "identityNoAlgorithmVersion": true
+ },
+ "pageErrors": [],
+ "consoleErrors": [],
+ "sha256": {
+  "raw-frames.json": "9c901fe30ca51ab67e9264f7e2cc6a29074f0905a4c5209f0777fd41299e2354",
+  "f1-frames.json": "30f4eb4bee57e223004649091480ac573a3dc67346bb2e18a929486f602b4ec8",
+  "f1-contour.json": "94ab41ff162e4a312ff226f9f0182d7654b24975d4b6aaee81232dd8cd096d85"
+ }
+}

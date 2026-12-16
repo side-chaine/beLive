@@ -1,0 +1,2527 @@
+{
+ "probe": "F1RT",
+ "author": "006",
+ "date": "2026-12-16",
+ "contour": "F1-runtime",
+ "variant": "Y",
+ "params": {
+  "jumpCents": 300,
+  "confirmFrames": 2,
+  "gapBreakMs": 32,
+  "minNoteMs": 128,
+  "lineConfFloor": 0.5,
+  "confFloor": 0.12,
+  "windowMs": 149.33333333333331,
+  "transitionMs": 0
+ },
+ "defs": {
+  "e": "e_i(cents) = point.cents - truthMidi_i*100; paired = F1 point.voiced && truth frame voiced",
+  "F1 point.voiced": "cents !== null && conf >= lineConfFloor(0.5) (buildContour)",
+  "E sets": "interior [t0+edge, t1-edge]: edge 50 ms (SYN-02: 100 ms); SYN-10/11 — all frames; SYN-12 — frames inside truth segments",
+  "octave-like": "[950,1450] cents; gross: 200<|e|<950; far: |e|>=1450",
+  "events": "V3 strict runs over consecutive point indices (paired, octave-like, same sign): n>=2 event, n>=3 sustained, n>=8 long; D_cov=((n-1)*1024+2048)/48000 ms (computed on the full case sequence)",
+  "lag": "lag* = 0 fixed (truth on the same hop-1024 grid)"
+ },
+ "cases": {
+  "SYN-01": {
+   "case": "SYN-01",
+   "verdict": "PASS",
+   "nFrames": 1475,
+   "truthVoicedFrames": 1312,
+   "evalSet": {
+    "type": "interior 50 ms",
+    "n": 1247,
+    "edgeMs": 50
+   },
+   "F-M1": {
+    "N": 1158,
+    "MAE": 92.2848,
+    "median": 0.0236,
+    "p90": 0.3797,
+    "p95": 1199.8985,
+    "max": 1199.9001
+   },
+   "F-M2": {
+    "frame_octaveLikeCount": 89,
+    "frame_octaveLikeRatePct": 7.6857,
+    "frame_octaveUp": 0,
+    "frame_octaveDown": 89,
+    "events": {
+     "runs": 1,
+     "n1": 0,
+     "n_ge2": 1,
+     "sustained_ge3": 1,
+     "long_ge8": 1,
+     "up_ge3": 0,
+     "down_ge3": 1,
+     "up_ge2": 0,
+     "down_ge2": 1,
+     "sumDcovMs": 2005.33,
+     "maxDcovMs": 2005.33,
+     "list": [
+      {
+       "start": 1371,
+       "end": 1463,
+       "n": 93,
+       "dir": "down",
+       "DcovMs": 2005.33,
+       "tStart": 29.2693
+      }
+     ]
+    },
+    "perSegment": {
+     "s14": {
+      "segment": "s14",
+      "kind": "tone",
+      "f0StartHz": 1080,
+      "runs": 1,
+      "n_ge2": 1,
+      "sustained_ge3": 1
+     }
+    }
+   },
+   "F-M3": {
+    "grossCount": 0,
+    "grossRatePct": 0.0,
+    "farCount": 0,
+    "farRatePct": 0.0
+   },
+   "F-M4a": {
+    "E_truthVoiced": 1247,
+    "paired_voiced": 1158,
+    "coveragePct": 92.8629
+   },
+   "F-M4b": {
+    "truthUnvoiced": 163,
+    "falseVoiced": 9,
+    "falseVoicingPct": 5.5215,
+    "indices": [
+     515,
+     726,
+     937,
+     1042,
+     1148,
+     1159,
+     1253,
+     1359,
+     1464
+    ],
+    "breakdown": {
+     "definition": "edge = truth-unvoiced frame whose 2048-sample window (centre +-21.333 ms) overlaps any truth tone segment; cleanSilence = rest; denominator = all truth-unvoiced frames of the case",
+     "edge": {
+      "denominator": 27,
+      "falseVoiced": 9,
+      "pct": 33.3333
+     },
+     "cleanSilence": {
+      "denominator": 136,
+      "falseVoiced": 0,
+      "pct": 0.0
+     }
+    }
+   },
+   "F-M4c": {
+    "F1voiced": 1225,
+    "paired": 1216,
+    "precisionPct": 99.2653
+   },
+   "F-M8": {
+    "lag": 0,
+    "gridMaxAbsMs": 0.0,
+    "biasMedianCents": 0.0139,
+    "N": 1158
+   },
+   "details": {
+    "inRangeAggregate": {
+     "N_interior": 1069,
+     "truthVoicedInterior": 1069,
+     "paired": 1069,
+     "coveragePct": 100.0,
+     "MAE": 0.0699,
+     "medianAbsCents": 0.0235,
+     "p90AbsCents": 0.1409,
+     "p95AbsCents": 0.3751,
+     "maxAbsCents": 0.3818,
+     "octaveLikeInterior": 0,
+     "octaveLikeFull": 0,
+     "fullFramesN": 1126,
+     "sustainedOctaveInRange": 0
+    },
+    "perTone": [
+     {
+      "id": "s01",
+      "f0Hz": 58,
+      "inRange": false,
+      "nInterior": 89,
+      "truthVoicedInterior": 89,
+      "paired": 0,
+      "coveragePct": 0.0,
+      "maxAbsCents": null,
+      "medianAbsCents": null,
+      "octaveLikeCount": 0
+     },
+     {
+      "id": "s02",
+      "f0Hz": 65.4,
+      "inRange": true,
+      "nInterior": 89,
+      "truthVoicedInterior": 89,
+      "paired": 89,
+      "coveragePct": 100.0,
+      "maxAbsCents": 0.0067,
+      "medianAbsCents": 0.0057,
+      "octaveLikeCount": 0
+     },
+     {
+      "id": "s03",
+      "f0Hz": 82.4,
+      "inRange": true,
+      "nInterior": 89,
+      "truthVoicedInterior": 89,
+      "paired": 89,
+      "coveragePct": 100.0,
+      "maxAbsCents": 0.0011,
+      "medianAbsCents": 0.0008,
+      "octaveLikeCount": 0
+     },
+     {
+      "id": "s04",
+      "f0Hz": 110,
+      "inRange": true,
+      "nInterior": 89,
+      "truthVoicedInterior": 89,
+      "paired": 89,
+      "coveragePct": 100.0,
+      "maxAbsCents": 0.0028,
+      "medianAbsCents": 0.0028,
+      "octaveLikeCount": 0
+     },
+     {
+      "id": "s05",
+      "f0Hz": 146.8,
+      "inRange": true,
+      "nInterior": 89,
+      "truthVoicedInterior": 89,
+      "paired": 89,
+      "coveragePct": 100.0,
+      "maxAbsCents": 0.009,
+      "medianAbsCents": 0.0089,
+      "octaveLikeCount": 0
+     },
+     {
+      "id": "s06",
+      "f0Hz": 196,
+      "inRange": true,
+      "nInterior": 89,
+      "truthVoicedInterior": 89,
+      "paired": 89,
+      "coveragePct": 100.0,
+      "maxAbsCents": 0.016,
+      "medianAbsCents": 0.0139,
+      "octaveLikeCount": 0
+     },
+     {
+      "id": "s07",
+      "f0Hz": 261.6,
+      "inRange": true,
+      "nInterior": 89,
+      "truthVoicedInterior": 89,
+      "paired": 89,
+      "coveragePct": 100.0,
+      "maxAbsCents": 0.0084,
+      "medianAbsCents": 0.0076,
+      "octaveLikeCount": 0
+     },
+     {
+      "id": "s08",
+      "f0Hz": 329.6,
+      "inRange": true,
+      "nInterior": 89,
+      "truthVoicedInterior": 89,
+      "paired": 89,
+      "coveragePct": 100.0,
+      "maxAbsCents": 0.0237,
+      "medianAbsCents": 0.0236,
+      "octaveLikeCount": 0
+     },
+     {
+      "id": "s09",
+      "f0Hz": 440,
+      "inRange": true,
+      "nInterior": 89,
+      "truthVoicedInterior": 89,
+      "paired": 89,
+      "coveragePct": 100.0,
+      "maxAbsCents": 0.0718,
+      "medianAbsCents": 0.0715,
+      "octaveLikeCount": 0
+     },
+     {
+      "id": "s10",
+      "f0Hz": 523.25,
+      "inRange": true,
+      "nInterior": 89,
+      "truthVoicedInterior": 89,
+      "paired": 89,
+      "coveragePct": 100.0,
+      "maxAbsCents": 0.0843,
+      "medianAbsCents": 0.0787,
+      "octaveLikeCount": 0
+     },
+     {
+      "id": "s11",
+      "f0Hz": 659.3,
+      "inRange": true,
+      "nInterior": 89,
+      "truthVoicedInterior": 89,
+      "paired": 89,
+      "coveragePct": 100.0,
+      "maxAbsCents": 0.1409,
+      "medianAbsCents": 0.1406,
+      "octaveLikeCount": 0
+     },
+     {
+      "id": "s12",
+      "f0Hz": 880,
+      "inRange": true,
+      "nInterior": 89,
+      "truthVoicedInterior": 89,
+      "paired": 89,
+      "coveragePct": 100.0,
+      "maxAbsCents": 0.1054,
+      "medianAbsCents": 0.1049,
+      "octaveLikeCount": 0
+     },
+     {
+      "id": "s13",
+      "f0Hz": 1046.5,
+      "inRange": true,
+      "nInterior": 90,
+      "truthVoicedInterior": 90,
+      "paired": 90,
+      "coveragePct": 100.0,
+      "maxAbsCents": 0.3818,
+      "medianAbsCents": 0.3766,
+      "octaveLikeCount": 0
+     },
+     {
+      "id": "s14",
+      "f0Hz": 1080,
+      "inRange": false,
+      "nInterior": 89,
+      "truthVoicedInterior": 89,
+      "paired": 89,
+      "coveragePct": 100.0,
+      "maxAbsCents": 1199.9001,
+      "medianAbsCents": 1199.899,
+      "octaveLikeCount": 89
+     }
+    ],
+    "inRangeGate": {
+     "N_truthVoicedInterior": 1069,
+     "paired": 1069,
+     "coveragePct": 100.0,
+     "maxAbsCents": 0.3818,
+     "octaveFramesInterior": 0,
+     "octaveFramesFull": 0,
+     "sustainedOctaveGe3": 0
+    },
+    "inRangeSet": {
+     "toneIds": [
+      "s02",
+      "s03",
+      "s04",
+      "s05",
+      "s06",
+      "s07",
+      "s08",
+      "s09",
+      "s10",
+      "s11",
+      "s12",
+      "s13"
+     ],
+     "n": 12
+    },
+    "outOfRangeTones": [
+     58,
+     1080
+    ],
+    "structure": {
+     "inrangeTruthSegments": 12,
+     "f1SegmentsOverlappingInrange": 12,
+     "matchedTruthSegments": 12,
+     "segmentRecallPct": 100.0,
+     "fragmentation": 1.0,
+     "f1SegmentsTotal": 13,
+     "definition": "matched = F1 segment covers >=50% of truth-segment frames (truth-grid centres within [t0,t1)); pitch separately"
+    },
+    "boundaryProbes": [
+     {
+      "id": "s01",
+      "f0Hz": 58,
+      "inRange": false,
+      "nInterior": 89,
+      "truthVoicedInterior": 89,
+      "paired": 0,
+      "coveragePct": 0.0,
+      "maxAbsCents": null,
+      "medianAbsCents": null,
+      "octaveLikeCount": 0
+     },
+     {
+      "id": "s14",
+      "f0Hz": 1080,
+      "inRange": false,
+      "nInterior": 89,
+      "truthVoicedInterior": 89,
+      "paired": 89,
+      "coveragePct": 100.0,
+      "maxAbsCents": 1199.9001,
+      "medianAbsCents": 1199.899,
+      "octaveLikeCount": 89
+     }
+    ]
+   },
+   "F1voicedAll": 1225,
+   "pairedAll": 1216,
+   "voicingDiag": {
+    "rowVoiced_f1RowsToFrames": 1228,
+    "pointVoiced_contour": 1225,
+    "depthGt05Dropped": 3,
+    "note": "F1 point.voiced = cents!==null && conf>=lineConfFloor(0.5); row voiced = f1RowsToFrames voiced (midi!==null); depth>0.5 dropped = row voiced with depth>0.5 (conf<0.5)"
+   },
+   "F-M7": {
+    "truthSegments": 14,
+    "f1Segments": 13,
+    "matchedTruthSegments": 13,
+    "matchedF1Segments": 13,
+    "segmentRecallPct": 92.8571,
+    "fragmentation": 0.9286,
+    "truthSilences_gt50ms": 14,
+    "gapGlue": 0,
+    "gapGluePairs": 0,
+    "maxUnvoicedRunFrames": 106,
+    "maxUnvoicedRunMs": 2261.3333,
+    "definitions": "matched = F1 segment covers >=50% of truth-segment frames (truth-grid centres within [t0,t1)); pitch separately; gapGlue = F1 segment with points before AND after a truth silence >50 ms AND >=1 point inside; fragmentation = N F1 segments / N truth segments"
+   },
+   "criteria": [
+    {
+     "id": "inrange_coverage_ge_95pct",
+     "threshold": 95.0,
+     "measured": 100.0,
+     "pass": true
+    },
+    {
+     "id": "inrange_max_abs_e_le_10c",
+     "threshold": 10.0,
+     "measured": 0.3818,
+     "pass": true
+    },
+    {
+     "id": "inrange_octave_frames_eq_0",
+     "threshold": 0,
+     "measured": {
+      "interior": 0,
+      "full": 0,
+      "fullN": 1126
+     },
+     "pass": true
+    },
+    {
+     "id": "inrange_sustained_octave_ge3_eq_0",
+     "threshold": 0,
+     "measured": 0,
+     "pass": true
+    },
+    {
+     "id": "draft_segment_recall_ge_80pct_inrange",
+     "threshold": 80.0,
+     "measured": 100.0,
+     "pass": true,
+     "draft": true
+    }
+   ]
+  },
+  "SYN-02": {
+   "case": "SYN-02",
+   "verdict": "PASS",
+   "nFrames": 608,
+   "truthVoicedFrames": 561,
+   "evalSet": {
+    "type": "interior 100 ms",
+    "n": 524,
+    "edgeMs": 100
+   },
+   "F-M1": {
+    "N": 524,
+    "MAE": 4.9034,
+    "median": 4.4342,
+    "p90": 9.568,
+    "p95": 10.5834,
+    "max": 11.6875
+   },
+   "F-M2": {
+    "frame_octaveLikeCount": 0,
+    "frame_octaveLikeRatePct": 0.0,
+    "frame_octaveUp": 0,
+    "frame_octaveDown": 0,
+    "events": {
+     "runs": 0,
+     "n1": 0,
+     "n_ge2": 0,
+     "sustained_ge3": 0,
+     "long_ge8": 0,
+     "up_ge3": 0,
+     "down_ge3": 0,
+     "up_ge2": 0,
+     "down_ge2": 0,
+     "sumDcovMs": 0,
+     "maxDcovMs": 0.0,
+     "list": []
+    },
+    "perSegment": {}
+   },
+   "F-M3": {
+    "grossCount": 0,
+    "grossRatePct": 0.0,
+    "farCount": 0,
+    "farRatePct": 0.0
+   },
+   "F-M4a": {
+    "E_truthVoiced": 524,
+    "paired_voiced": 524,
+    "coveragePct": 100.0
+   },
+   "F-M4b": {
+    "truthUnvoiced": 47,
+    "falseVoiced": 5,
+    "falseVoicingPct": 10.6383,
+    "indices": [
+     140,
+     292,
+     445,
+     456,
+     597
+    ],
+    "breakdown": {
+     "definition": "edge = truth-unvoiced frame whose 2048-sample window (centre +-21.333 ms) overlaps any truth tone segment; cleanSilence = rest; denominator = all truth-unvoiced frames of the case",
+     "edge": {
+      "denominator": 7,
+      "falseVoiced": 5,
+      "pct": 71.4286
+     },
+     "cleanSilence": {
+      "denominator": 40,
+      "falseVoiced": 0,
+      "pct": 0.0
+     }
+    }
+   },
+   "F-M4c": {
+    "F1voiced": 566,
+    "paired": 561,
+    "precisionPct": 99.1166
+   },
+   "F-M8": {
+    "lag": 0,
+    "gridMaxAbsMs": 0.0,
+    "biasMedianCents": 0.027,
+    "N": 524
+   },
+   "details": {
+    "perVariant": [
+     {
+      "id": "s01",
+      "f0Hz": 220,
+      "n": 131,
+      "paired": 131,
+      "p95": 4.7857,
+      "median": 3.2669,
+      "max": 5.0084
+     },
+     {
+      "id": "s02",
+      "f0Hz": 220,
+      "n": 131,
+      "paired": 131,
+      "p95": 9.563,
+      "median": 6.519,
+      "max": 10.0705
+     },
+     {
+      "id": "s03",
+      "f0Hz": 440,
+      "n": 131,
+      "paired": 131,
+      "p95": 5.627,
+      "median": 3.9968,
+      "max": 5.8742
+     },
+     {
+      "id": "s04",
+      "f0Hz": 440,
+      "n": 131,
+      "paired": 131,
+      "p95": 11.2807,
+      "median": 7.8564,
+      "max": 11.6875
+     }
+    ]
+   },
+   "F1voicedAll": 566,
+   "pairedAll": 561,
+   "voicingDiag": {
+    "rowVoiced_f1RowsToFrames": 566,
+    "pointVoiced_contour": 566,
+    "depthGt05Dropped": 0,
+    "note": "F1 point.voiced = cents!==null && conf>=lineConfFloor(0.5); row voiced = f1RowsToFrames voiced (midi!==null); depth>0.5 dropped = row voiced with depth>0.5 (conf<0.5)"
+   },
+   "F-M7": {
+    "truthSegments": 4,
+    "f1Segments": 4,
+    "matchedTruthSegments": 4,
+    "matchedF1Segments": 4,
+    "segmentRecallPct": 100.0,
+    "fragmentation": 1.0,
+    "truthSilences_gt50ms": 4,
+    "gapGlue": 0,
+    "gapGluePairs": 0,
+    "maxUnvoicedRunFrames": 11,
+    "maxUnvoicedRunMs": 234.6667,
+    "definitions": "matched = F1 segment covers >=50% of truth-segment frames (truth-grid centres within [t0,t1)); pitch separately; gapGlue = F1 segment with points before AND after a truth silence >50 ms AND >=1 point inside; fragmentation = N F1 segments / N truth segments"
+   },
+   "criteria": [
+    {
+     "id": "p95_abs_e_le_35c_interior100",
+     "threshold": 35.0,
+     "measured": 10.5834,
+     "pass": true
+    }
+   ]
+  },
+  "SYN-03": {
+   "case": "SYN-03",
+   "verdict": "PASS",
+   "nFrames": 116,
+   "truthVoicedFrames": 93,
+   "evalSet": {
+    "type": "interior 50 ms",
+    "n": 85,
+    "edgeMs": 50
+   },
+   "F-M1": {
+    "N": 85,
+    "MAE": 7.0801,
+    "median": 7.1914,
+    "p90": 7.6114,
+    "p95": 7.7547,
+    "max": 8.0277
+   },
+   "F-M2": {
+    "frame_octaveLikeCount": 0,
+    "frame_octaveLikeRatePct": 0.0,
+    "frame_octaveUp": 0,
+    "frame_octaveDown": 0,
+    "events": {
+     "runs": 0,
+     "n1": 0,
+     "n_ge2": 0,
+     "sustained_ge3": 0,
+     "long_ge8": 0,
+     "up_ge3": 0,
+     "down_ge3": 0,
+     "up_ge2": 0,
+     "down_ge2": 0,
+     "sumDcovMs": 0,
+     "maxDcovMs": 0.0,
+     "list": []
+    },
+    "perSegment": {}
+   },
+   "F-M3": {
+    "grossCount": 0,
+    "grossRatePct": 0.0,
+    "farCount": 0,
+    "farRatePct": 0.0
+   },
+   "F-M4a": {
+    "E_truthVoiced": 85,
+    "paired_voiced": 85,
+    "coveragePct": 100.0
+   },
+   "F-M4b": {
+    "truthUnvoiced": 23,
+    "falseVoiced": 2,
+    "falseVoicingPct": 8.6957,
+    "indices": [
+     46,
+     105
+    ],
+    "breakdown": {
+     "definition": "edge = truth-unvoiced frame whose 2048-sample window (centre +-21.333 ms) overlaps any truth tone segment; cleanSilence = rest; denominator = all truth-unvoiced frames of the case",
+     "edge": {
+      "denominator": 3,
+      "falseVoiced": 2,
+      "pct": 66.6667
+     },
+     "cleanSilence": {
+      "denominator": 20,
+      "falseVoiced": 0,
+      "pct": 0.0
+     }
+    }
+   },
+   "F-M4c": {
+    "F1voiced": 95,
+    "paired": 93,
+    "precisionPct": 97.8947
+   },
+   "F-M8": {
+    "lag": 0,
+    "gridMaxAbsMs": 0.0,
+    "biasMedianCents": 6.3298,
+    "N": 85
+   },
+   "details": {},
+   "F1voicedAll": 95,
+   "pairedAll": 93,
+   "voicingDiag": {
+    "rowVoiced_f1RowsToFrames": 95,
+    "pointVoiced_contour": 95,
+    "depthGt05Dropped": 0,
+    "note": "F1 point.voiced = cents!==null && conf>=lineConfFloor(0.5); row voiced = f1RowsToFrames voiced (midi!==null); depth>0.5 dropped = row voiced with depth>0.5 (conf<0.5)"
+   },
+   "F-M7": {
+    "truthSegments": 2,
+    "f1Segments": 2,
+    "matchedTruthSegments": 2,
+    "matchedF1Segments": 2,
+    "segmentRecallPct": 100.0,
+    "fragmentation": 1.0,
+    "truthSilences_gt50ms": 2,
+    "gapGlue": 0,
+    "gapGluePairs": 0,
+    "maxUnvoicedRunFrames": 11,
+    "maxUnvoicedRunMs": 234.6667,
+    "definitions": "matched = F1 segment covers >=50% of truth-segment frames (truth-grid centres within [t0,t1)); pitch separately; gapGlue = F1 segment with points before AND after a truth silence >50 ms AND >=1 point inside; fragmentation = N F1 segments / N truth segments"
+   },
+   "criteria": [
+    {
+     "id": "gross_non_octave_le_5pct",
+     "threshold": 5.0,
+     "measured": 0.0,
+     "pass": true
+    },
+    {
+     "id": "sustained_octave_events_eq_0",
+     "threshold": 0,
+     "measured": 0,
+     "pass": true
+    }
+   ]
+  },
+  "SYN-04": {
+   "case": "SYN-04",
+   "verdict": "PASS",
+   "nFrames": 209,
+   "truthVoicedFrames": 187,
+   "evalSet": {
+    "type": "interior 50 ms",
+    "n": 178,
+    "edgeMs": 50
+   },
+   "F-M1": {
+    "N": 178,
+    "MAE": 0.0117,
+    "median": 0.0107,
+    "p90": 0.0202,
+    "p95": 0.0203,
+    "max": 0.0224
+   },
+   "F-M2": {
+    "frame_octaveLikeCount": 0,
+    "frame_octaveLikeRatePct": 0.0,
+    "frame_octaveUp": 0,
+    "frame_octaveDown": 0,
+    "events": {
+     "runs": 0,
+     "n1": 0,
+     "n_ge2": 0,
+     "sustained_ge3": 0,
+     "long_ge8": 0,
+     "up_ge3": 0,
+     "down_ge3": 0,
+     "up_ge2": 0,
+     "down_ge2": 0,
+     "sumDcovMs": 0,
+     "maxDcovMs": 0.0,
+     "list": []
+    },
+    "perSegment": {}
+   },
+   "F-M3": {
+    "grossCount": 0,
+    "grossRatePct": 0.0,
+    "farCount": 0,
+    "farRatePct": 0.0
+   },
+   "F-M4a": {
+    "E_truthVoiced": 178,
+    "paired_voiced": 178,
+    "coveragePct": 100.0
+   },
+   "F-M4b": {
+    "truthUnvoiced": 22,
+    "falseVoiced": 0,
+    "falseVoicingPct": 0.0,
+    "indices": [],
+    "breakdown": {
+     "definition": "edge = truth-unvoiced frame whose 2048-sample window (centre +-21.333 ms) overlaps any truth tone segment; cleanSilence = rest; denominator = all truth-unvoiced frames of the case",
+     "edge": {
+      "denominator": 3,
+      "falseVoiced": 0,
+      "pct": 0.0
+     },
+     "cleanSilence": {
+      "denominator": 19,
+      "falseVoiced": 0,
+      "pct": 0.0
+     }
+    }
+   },
+   "F-M4c": {
+    "F1voiced": 187,
+    "paired": 187,
+    "precisionPct": 100.0
+   },
+   "F-M8": {
+    "lag": 0,
+    "gridMaxAbsMs": 0.0,
+    "biasMedianCents": 0.0107,
+    "N": 178
+   },
+   "details": {
+    "octaveRuns": []
+   },
+   "F1voicedAll": 187,
+   "pairedAll": 187,
+   "voicingDiag": {
+    "rowVoiced_f1RowsToFrames": 188,
+    "pointVoiced_contour": 187,
+    "depthGt05Dropped": 1,
+    "note": "F1 point.voiced = cents!==null && conf>=lineConfFloor(0.5); row voiced = f1RowsToFrames voiced (midi!==null); depth>0.5 dropped = row voiced with depth>0.5 (conf<0.5)"
+   },
+   "F-M7": {
+    "truthSegments": 2,
+    "f1Segments": 2,
+    "matchedTruthSegments": 2,
+    "matchedF1Segments": 2,
+    "segmentRecallPct": 100.0,
+    "fragmentation": 1.0,
+    "truthSilences_gt50ms": 2,
+    "gapGlue": 0,
+    "gapGluePairs": 0,
+    "maxUnvoicedRunFrames": 12,
+    "maxUnvoicedRunMs": 256.0,
+    "definitions": "matched = F1 segment covers >=50% of truth-segment frames (truth-grid centres within [t0,t1)); pitch separately; gapGlue = F1 segment with points before AND after a truth silence >50 ms AND >=1 point inside; fragmentation = N F1 segments / N truth segments"
+   },
+   "criteria": [
+    {
+     "id": "sustained_octave_up_events_eq_0",
+     "threshold": 0,
+     "measured": 0,
+     "pass": true
+    }
+   ]
+  },
+  "SYN-05": {
+   "case": "SYN-05",
+   "verdict": "PASS",
+   "nFrames": 420,
+   "truthVoicedFrames": 375,
+   "evalSet": {
+    "type": "interior 50 ms",
+    "n": 356,
+    "edgeMs": 50
+   },
+   "F-M1": {
+    "N": 356,
+    "MAE": 0.0116,
+    "median": 0.0106,
+    "p90": 0.02,
+    "p95": 0.0202,
+    "max": 0.0223
+   },
+   "F-M2": {
+    "frame_octaveLikeCount": 0,
+    "frame_octaveLikeRatePct": 0.0,
+    "frame_octaveUp": 0,
+    "frame_octaveDown": 0,
+    "events": {
+     "runs": 0,
+     "n1": 0,
+     "n_ge2": 0,
+     "sustained_ge3": 0,
+     "long_ge8": 0,
+     "up_ge3": 0,
+     "down_ge3": 0,
+     "up_ge2": 0,
+     "down_ge2": 0,
+     "sumDcovMs": 0,
+     "maxDcovMs": 0.0,
+     "list": []
+    },
+    "perSegment": {}
+   },
+   "F-M3": {
+    "grossCount": 0,
+    "grossRatePct": 0.0,
+    "farCount": 0,
+    "farRatePct": 0.0
+   },
+   "F-M4a": {
+    "E_truthVoiced": 356,
+    "paired_voiced": 356,
+    "coveragePct": 100.0
+   },
+   "F-M4b": {
+    "truthUnvoiced": 45,
+    "falseVoiced": 1,
+    "falseVoicingPct": 2.2222,
+    "indices": [
+     304
+    ],
+    "breakdown": {
+     "definition": "edge = truth-unvoiced frame whose 2048-sample window (centre +-21.333 ms) overlaps any truth tone segment; cleanSilence = rest; denominator = all truth-unvoiced frames of the case",
+     "edge": {
+      "denominator": 7,
+      "falseVoiced": 1,
+      "pct": 14.2857
+     },
+     "cleanSilence": {
+      "denominator": 38,
+      "falseVoiced": 0,
+      "pct": 0.0
+     }
+    }
+   },
+   "F-M4c": {
+    "F1voiced": 376,
+    "paired": 375,
+    "precisionPct": 99.734
+   },
+   "F-M8": {
+    "lag": 0,
+    "gridMaxAbsMs": 0.0,
+    "biasMedianCents": 0.0106,
+    "N": 356
+   },
+   "details": {
+    "octaveRuns": []
+   },
+   "F1voicedAll": 376,
+   "pairedAll": 375,
+   "voicingDiag": {
+    "rowVoiced_f1RowsToFrames": 377,
+    "pointVoiced_contour": 376,
+    "depthGt05Dropped": 1,
+    "note": "F1 point.voiced = cents!==null && conf>=lineConfFloor(0.5); row voiced = f1RowsToFrames voiced (midi!==null); depth>0.5 dropped = row voiced with depth>0.5 (conf<0.5)"
+   },
+   "F-M7": {
+    "truthSegments": 4,
+    "f1Segments": 4,
+    "matchedTruthSegments": 4,
+    "matchedF1Segments": 4,
+    "segmentRecallPct": 100.0,
+    "fragmentation": 1.0,
+    "truthSilences_gt50ms": 4,
+    "gapGlue": 0,
+    "gapGluePairs": 0,
+    "maxUnvoicedRunFrames": 12,
+    "maxUnvoicedRunMs": 256.0,
+    "definitions": "matched = F1 segment covers >=50% of truth-segment frames (truth-grid centres within [t0,t1)); pitch separately; gapGlue = F1 segment with points before AND after a truth silence >50 ms AND >=1 point inside; fragmentation = N F1 segments / N truth segments"
+   },
+   "criteria": [
+    {
+     "id": "sustained_octave_up_events_eq_0",
+     "threshold": 0,
+     "measured": 0,
+     "pass": true
+    }
+   ]
+  },
+  "SYN-06": {
+   "case": "SYN-06",
+   "verdict": "PASS",
+   "nFrames": 420,
+   "truthVoicedFrames": 375,
+   "evalSet": {
+    "type": "interior 50 ms",
+    "n": 356,
+    "edgeMs": 50
+   },
+   "F-M1": {
+    "N": 356,
+    "MAE": 0.0109,
+    "median": 0.0099,
+    "p90": 0.0194,
+    "p95": 0.0195,
+    "max": 0.0218
+   },
+   "F-M2": {
+    "frame_octaveLikeCount": 0,
+    "frame_octaveLikeRatePct": 0.0,
+    "frame_octaveUp": 0,
+    "frame_octaveDown": 0,
+    "events": {
+     "runs": 0,
+     "n1": 0,
+     "n_ge2": 0,
+     "sustained_ge3": 0,
+     "long_ge8": 0,
+     "up_ge3": 0,
+     "down_ge3": 0,
+     "up_ge2": 0,
+     "down_ge2": 0,
+     "sumDcovMs": 0,
+     "maxDcovMs": 0.0,
+     "list": []
+    },
+    "perSegment": {}
+   },
+   "F-M3": {
+    "grossCount": 0,
+    "grossRatePct": 0.0,
+    "farCount": 0,
+    "farRatePct": 0.0
+   },
+   "F-M4a": {
+    "E_truthVoiced": 356,
+    "paired_voiced": 356,
+    "coveragePct": 100.0
+   },
+   "F-M4b": {
+    "truthUnvoiced": 45,
+    "falseVoiced": 1,
+    "falseVoicingPct": 2.2222,
+    "indices": [
+     304
+    ],
+    "breakdown": {
+     "definition": "edge = truth-unvoiced frame whose 2048-sample window (centre +-21.333 ms) overlaps any truth tone segment; cleanSilence = rest; denominator = all truth-unvoiced frames of the case",
+     "edge": {
+      "denominator": 7,
+      "falseVoiced": 1,
+      "pct": 14.2857
+     },
+     "cleanSilence": {
+      "denominator": 38,
+      "falseVoiced": 0,
+      "pct": 0.0
+     }
+    }
+   },
+   "F-M4c": {
+    "F1voiced": 376,
+    "paired": 375,
+    "precisionPct": 99.734
+   },
+   "F-M8": {
+    "lag": 0,
+    "gridMaxAbsMs": 0.0,
+    "biasMedianCents": 0.0099,
+    "N": 356
+   },
+   "details": {
+    "octaveRuns": []
+   },
+   "F1voicedAll": 376,
+   "pairedAll": 375,
+   "voicingDiag": {
+    "rowVoiced_f1RowsToFrames": 377,
+    "pointVoiced_contour": 376,
+    "depthGt05Dropped": 1,
+    "note": "F1 point.voiced = cents!==null && conf>=lineConfFloor(0.5); row voiced = f1RowsToFrames voiced (midi!==null); depth>0.5 dropped = row voiced with depth>0.5 (conf<0.5)"
+   },
+   "F-M7": {
+    "truthSegments": 4,
+    "f1Segments": 4,
+    "matchedTruthSegments": 4,
+    "matchedF1Segments": 4,
+    "segmentRecallPct": 100.0,
+    "fragmentation": 1.0,
+    "truthSilences_gt50ms": 4,
+    "gapGlue": 0,
+    "gapGluePairs": 0,
+    "maxUnvoicedRunFrames": 12,
+    "maxUnvoicedRunMs": 256.0,
+    "definitions": "matched = F1 segment covers >=50% of truth-segment frames (truth-grid centres within [t0,t1)); pitch separately; gapGlue = F1 segment with points before AND after a truth silence >50 ms AND >=1 point inside; fragmentation = N F1 segments / N truth segments"
+   },
+   "criteria": [
+    {
+     "id": "sustained_octave_up_events_eq_0",
+     "threshold": 0,
+     "measured": 0,
+     "pass": true
+    }
+   ]
+  },
+  "SYN-07": {
+   "case": "SYN-07",
+   "verdict": "PASS",
+   "nFrames": 420,
+   "truthVoicedFrames": 375,
+   "evalSet": {
+    "type": "interior 50 ms",
+    "n": 356,
+    "edgeMs": 50
+   },
+   "F-M1": {
+    "N": 356,
+    "MAE": 600.1262,
+    "median": 600.3155,
+    "p90": 1199.9975,
+    "p95": 1199.998,
+    "max": 1200.0047
+   },
+   "F-M2": {
+    "frame_octaveLikeCount": 178,
+    "frame_octaveLikeRatePct": 50.0,
+    "frame_octaveUp": 0,
+    "frame_octaveDown": 178,
+    "events": {
+     "runs": 2,
+     "n1": 0,
+     "n_ge2": 2,
+     "sustained_ge3": 2,
+     "long_ge8": 2,
+     "up_ge3": 0,
+     "down_ge3": 2,
+     "up_ge2": 0,
+     "down_ge2": 2,
+     "sumDcovMs": 4032.0,
+     "maxDcovMs": 2026.67,
+     "list": [
+      {
+       "start": 0,
+       "end": 92,
+       "n": 93,
+       "dir": "down",
+       "DcovMs": 2005.33,
+       "tStart": 0.0213
+      },
+      {
+       "start": 210,
+       "end": 303,
+       "n": 94,
+       "dir": "down",
+       "DcovMs": 2026.67,
+       "tStart": 4.5013
+      }
+     ]
+    },
+    "perSegment": {
+     "s01": {
+      "segment": "s01",
+      "kind": "subharmonic",
+      "f0StartHz": 220,
+      "runs": 1,
+      "n_ge2": 1,
+      "sustained_ge3": 1
+     },
+     "s03": {
+      "segment": "s03",
+      "kind": "subharmonic",
+      "f0StartHz": 311,
+      "runs": 1,
+      "n_ge2": 1,
+      "sustained_ge3": 1
+     }
+    }
+   },
+   "F-M3": {
+    "grossCount": 0,
+    "grossRatePct": 0.0,
+    "farCount": 0,
+    "farRatePct": 0.0
+   },
+   "F-M4a": {
+    "E_truthVoiced": 356,
+    "paired_voiced": 356,
+    "coveragePct": 100.0
+   },
+   "F-M4b": {
+    "truthUnvoiced": 45,
+    "falseVoiced": 2,
+    "falseVoicingPct": 4.4444,
+    "indices": [
+     93,
+     304
+    ],
+    "breakdown": {
+     "definition": "edge = truth-unvoiced frame whose 2048-sample window (centre +-21.333 ms) overlaps any truth tone segment; cleanSilence = rest; denominator = all truth-unvoiced frames of the case",
+     "edge": {
+      "denominator": 7,
+      "falseVoiced": 2,
+      "pct": 28.5714
+     },
+     "cleanSilence": {
+      "denominator": 38,
+      "falseVoiced": 0,
+      "pct": 0.0
+     }
+    }
+   },
+   "F-M4c": {
+    "F1voiced": 377,
+    "paired": 375,
+    "precisionPct": 99.4695
+   },
+   "F-M8": {
+    "lag": 0,
+    "gridMaxAbsMs": 0.0,
+    "biasMedianCents": -600.0443,
+    "N": 356
+   },
+   "details": {
+    "sub12": {
+     "n": 178,
+     "paired": 178,
+     "maxAbsCents": 0.6417,
+     "medianAbsCents": 0.2399,
+     "octaveLikeCount": 0
+    },
+    "sub6": {
+     "n": 178,
+     "paired": 178,
+     "maxAbsCents": 1200.0047,
+     "medianAbsCents": 1199.9962,
+     "octaveLikeCount": 178
+    },
+    "sub6_sustained_down": 2,
+    "sub6_verdict": "KNOWN-S-FINDING (report-only; not gate)"
+   },
+   "F1voicedAll": 377,
+   "pairedAll": 375,
+   "voicingDiag": {
+    "rowVoiced_f1RowsToFrames": 377,
+    "pointVoiced_contour": 377,
+    "depthGt05Dropped": 0,
+    "note": "F1 point.voiced = cents!==null && conf>=lineConfFloor(0.5); row voiced = f1RowsToFrames voiced (midi!==null); depth>0.5 dropped = row voiced with depth>0.5 (conf<0.5)"
+   },
+   "F-M7": {
+    "truthSegments": 4,
+    "f1Segments": 4,
+    "matchedTruthSegments": 4,
+    "matchedF1Segments": 4,
+    "segmentRecallPct": 100.0,
+    "fragmentation": 1.0,
+    "truthSilences_gt50ms": 4,
+    "gapGlue": 0,
+    "gapGluePairs": 0,
+    "maxUnvoicedRunFrames": 11,
+    "maxUnvoicedRunMs": 234.6667,
+    "definitions": "matched = F1 segment covers >=50% of truth-segment frames (truth-grid centres within [t0,t1)); pitch separately; gapGlue = F1 segment with points before AND after a truth silence >50 ms AND >=1 point inside; fragmentation = N F1 segments / N truth segments"
+   },
+   "criteria": [
+    {
+     "id": "gate_sub12_sustained_octave_down_eq_0",
+     "threshold": 0,
+     "measured": 0,
+     "pass": true
+    },
+    {
+     "id": "gate_sub12_max_abs_e_le_25c",
+     "threshold": 25.0,
+     "measured": 0.6417,
+     "pass": true
+    },
+    {
+     "id": "KNOWN-S-FINDING_sub6_sustained_octave_down",
+     "threshold": null,
+     "measured": {
+      "sustained_down": 2,
+      "n": 178,
+      "paired": 178,
+      "maxAbsCents": 1200.0047,
+      "medianAbsCents": 1199.9962,
+      "octaveLikeCount": 178
+     },
+     "pass": null,
+     "gate": false,
+     "status": "KNOWN-S-FINDING"
+    }
+   ]
+  },
+  "SYN-08": {
+   "case": "SYN-08",
+   "verdict": "FAIL",
+   "nFrames": 350,
+   "truthVoicedFrames": 233,
+   "evalSet": {
+    "type": "interior 50 ms",
+    "n": 210,
+    "edgeMs": 50
+   },
+   "F-M1": {
+    "N": 210,
+    "MAE": 0.0254,
+    "median": 0.0165,
+    "p90": 0.0166,
+    "p95": 0.0166,
+    "max": 0.3829
+   },
+   "F-M2": {
+    "frame_octaveLikeCount": 0,
+    "frame_octaveLikeRatePct": 0.0,
+    "frame_octaveUp": 0,
+    "frame_octaveDown": 0,
+    "events": {
+     "runs": 0,
+     "n1": 0,
+     "n_ge2": 0,
+     "sustained_ge3": 0,
+     "long_ge8": 0,
+     "up_ge3": 0,
+     "down_ge3": 0,
+     "up_ge2": 0,
+     "down_ge2": 0,
+     "sumDcovMs": 0,
+     "maxDcovMs": 0.0,
+     "list": []
+    },
+    "perSegment": {}
+   },
+   "F-M3": {
+    "grossCount": 0,
+    "grossRatePct": 0.0,
+    "farCount": 0,
+    "farRatePct": 0.0
+   },
+   "F-M4a": {
+    "E_truthVoiced": 210,
+    "paired_voiced": 210,
+    "coveragePct": 100.0
+   },
+   "F-M4b": {
+    "truthUnvoiced": 117,
+    "falseVoiced": 2,
+    "falseVoicingPct": 1.7094,
+    "indices": [
+     140,
+     210
+    ],
+    "breakdown": {
+     "definition": "edge = truth-unvoiced frame whose 2048-sample window (centre +-21.333 ms) overlaps any truth tone segment; cleanSilence = rest; denominator = all truth-unvoiced frames of the case",
+     "edge": {
+      "denominator": 9,
+      "falseVoiced": 2,
+      "pct": 22.2222
+     },
+     "cleanSilence": {
+      "denominator": 108,
+      "falseVoiced": 0,
+      "pct": 0.0
+     }
+    }
+   },
+   "F-M4c": {
+    "F1voiced": 235,
+    "paired": 233,
+    "precisionPct": 99.1489
+   },
+   "F-M8": {
+    "lag": 0,
+    "gridMaxAbsMs": 0.0,
+    "biasMedianCents": 0.0165,
+    "N": 210
+   },
+   "details": {
+    "repeats": [
+     {
+      "repeat": 1,
+      "t0": 0.5,
+      "attackMs": 30,
+      "firstVoicedIndex": 23,
+      "firstVoicedECents": 7.36,
+      "firstVoicedOk": true,
+      "postSilenceTransient": [
+       {
+        "i": 23,
+        "t": 0.512,
+        "voiced": true,
+        "eCents": 7.36,
+        "conf": 0.9156
+       },
+       {
+        "i": 24,
+        "t": 0.5333,
+        "voiced": true,
+        "eCents": 0.99,
+        "conf": 0.9909
+       }
+      ]
+     },
+     {
+      "repeat": 2,
+      "t0": 2.0,
+      "attackMs": 80,
+      "firstVoicedIndex": 93,
+      "firstVoicedECents": 13.74,
+      "firstVoicedOk": true,
+      "postSilenceTransient": [
+       {
+        "i": 93,
+        "t": 2.0053,
+        "voiced": true,
+        "eCents": 13.74,
+        "conf": 0.8032
+       },
+       {
+        "i": 94,
+        "t": 2.0267,
+        "voiced": true,
+        "eCents": 3.12,
+        "conf": 0.9777
+       }
+      ]
+     },
+     {
+      "repeat": 3,
+      "t0": 3.5,
+      "attackMs": 150,
+      "firstVoicedIndex": 164,
+      "firstVoicedECents": 6.26,
+      "firstVoicedOk": true,
+      "postSilenceTransient": [
+       {
+        "i": 164,
+        "t": 3.52,
+        "voiced": true,
+        "eCents": 6.26,
+        "conf": 0.9585
+       },
+       {
+        "i": 165,
+        "t": 3.5413,
+        "voiced": true,
+        "eCents": 0.92,
+        "conf": 0.992
+       }
+      ]
+     },
+     {
+      "repeat": 4,
+      "t0": 5.0,
+      "attackMs": 30,
+      "firstVoicedIndex": 234,
+      "firstVoicedECents": 11.91,
+      "firstVoicedOk": true,
+      "postSilenceTransient": [
+       {
+        "i": 234,
+        "t": 5.0133,
+        "voiced": true,
+        "eCents": 11.91,
+        "conf": 0.9268
+       },
+       {
+        "i": 235,
+        "t": 5.0347,
+        "voiced": true,
+        "eCents": 1.18,
+        "conf": 0.9926
+       }
+      ]
+     },
+     {
+      "repeat": 5,
+      "t0": 6.5,
+      "attackMs": 80,
+      "firstVoicedIndex": 304,
+      "firstVoicedECents": 26.26,
+      "firstVoicedOk": false,
+      "postSilenceTransient": [
+       {
+        "i": 304,
+        "t": 6.5067,
+        "voiced": true,
+        "eCents": 26.26,
+        "conf": 0.8438
+       },
+       {
+        "i": 305,
+        "t": 6.528,
+        "voiced": true,
+        "eCents": 1.68,
+        "conf": 0.9804
+       }
+      ]
+     }
+    ],
+    "postSilenceTransient": "report-only (separate category; not inherited; first 2 truth-grid frames after silence = t>=t0)",
+    "inherited": {
+     "count": 2,
+     "n_truth_unvoiced": 117,
+     "indices": [
+      140,
+      210
+     ],
+     "times": [
+      3.008,
+      4.5013
+     ],
+     "breakdown": {
+      "leading": {
+       "denominator_truthUnvoiced": 23,
+       "count": 0,
+       "indices": [],
+       "times": [],
+       "pct": 0.0
+      },
+      "inter_tone": {
+       "denominator_truthUnvoiced": 94,
+       "count": 2,
+       "indices": [
+        140,
+        210
+       ],
+       "times": [
+        3.008,
+        4.5013
+       ],
+       "pct": 2.1277
+      }
+     }
+    }
+   },
+   "F1voicedAll": 235,
+   "pairedAll": 233,
+   "voicingDiag": {
+    "rowVoiced_f1RowsToFrames": 235,
+    "pointVoiced_contour": 235,
+    "depthGt05Dropped": 0,
+    "note": "F1 point.voiced = cents!==null && conf>=lineConfFloor(0.5); row voiced = f1RowsToFrames voiced (midi!==null); depth>0.5 dropped = row voiced with depth>0.5 (conf<0.5)"
+   },
+   "F-M5": {
+    "kind": "boundary_firstVoiced_inherited_transient",
+    "firstVoicedECents": [
+     7.36,
+     13.74,
+     6.26,
+     11.91,
+     26.26
+    ],
+    "firstVoicedPassCount": 4,
+    "N_truth_tone_segments": 5,
+    "firstVoicedOk": false,
+    "inherited": {
+     "count": 2,
+     "denominator_truthUnvoiced_framesInSilence": 117,
+     "indices": [
+      140,
+      210
+     ],
+     "times": [
+      3.008,
+      4.5013
+     ],
+     "breakdown": {
+      "leading": {
+       "denominator_truthUnvoiced": 23,
+       "count": 0,
+       "indices": [],
+       "times": [],
+       "pct": 0.0
+      },
+      "inter_tone": {
+       "denominator_truthUnvoiced": 94,
+       "count": 2,
+       "indices": [
+        140,
+        210
+       ],
+       "times": [
+        3.008,
+        4.5013
+       ],
+       "pct": 2.1277
+      }
+     }
+    },
+    "postSilenceTransient": "report-only separate category (first 2 truth-grid frames after silence), not mixed with inherited"
+   },
+   "F-M7": {
+    "truthSegments": 5,
+    "f1Segments": 5,
+    "matchedTruthSegments": 5,
+    "matchedF1Segments": 5,
+    "segmentRecallPct": 100.0,
+    "fragmentation": 1.0,
+    "truthSilences_gt50ms": 5,
+    "gapGlue": 0,
+    "gapGluePairs": 0,
+    "maxUnvoicedRunFrames": 23,
+    "maxUnvoicedRunMs": 490.6667,
+    "definitions": "matched = F1 segment covers >=50% of truth-segment frames (truth-grid centres within [t0,t1)); pitch separately; gapGlue = F1 segment with points before AND after a truth silence >50 ms AND >=1 point inside; fragmentation = N F1 segments / N truth segments"
+   },
+   "criteria": [
+    {
+     "id": "first_voiced_after_silence_le_25c_all_repeats",
+     "threshold": 25.0,
+     "measured": [
+      7.36,
+      13.74,
+      6.26,
+      11.91,
+      26.26
+     ],
+     "pass": false
+    },
+    {
+     "id": "inherited_frames_eq_0",
+     "threshold": 0,
+     "measured": {
+      "count": 2,
+      "denominator_truthUnvoiced": 117,
+      "breakdown": {
+       "leading": {
+        "count": 0,
+        "denominator": 23
+       },
+       "inter_tone": {
+        "count": 2,
+        "denominator": 94
+       }
+      },
+      "indices": [
+       140,
+       210
+      ],
+      "times": [
+       3.008,
+       4.5013
+      ]
+     },
+     "pass": false
+    },
+    {
+     "id": "draft_gap_glue_eq_0",
+     "threshold": 0,
+     "measured": 0,
+     "pass": true,
+     "draft": true
+    }
+   ]
+  },
+  "SYN-09": {
+   "case": "SYN-09",
+   "verdict": "PASS",
+   "nFrames": 631,
+   "truthVoicedFrames": 563,
+   "evalSet": {
+    "type": "interior 50 ms",
+    "n": 534,
+    "edgeMs": 50
+   },
+   "F-M1": {
+    "N": 406,
+    "MAE": 24.842,
+    "median": 4.211,
+    "p90": 77.398,
+    "p95": 103.3559,
+    "max": 549.6457
+   },
+   "F-M2": {
+    "frame_octaveLikeCount": 0,
+    "frame_octaveLikeRatePct": 0.0,
+    "frame_octaveUp": 0,
+    "frame_octaveDown": 0,
+    "events": {
+     "runs": 0,
+     "n1": 0,
+     "n_ge2": 0,
+     "sustained_ge3": 0,
+     "long_ge8": 0,
+     "up_ge3": 0,
+     "down_ge3": 0,
+     "up_ge2": 0,
+     "down_ge2": 0,
+     "sumDcovMs": 0,
+     "maxDcovMs": 0.0,
+     "list": []
+    },
+    "perSegment": {}
+   },
+   "F-M3": {
+    "grossCount": 2,
+    "grossRatePct": 0.4926,
+    "farCount": 0,
+    "farRatePct": 0.0
+   },
+   "F-M4a": {
+    "E_truthVoiced": 534,
+    "paired_voiced": 406,
+    "coveragePct": 76.03
+   },
+   "F-M4b": {
+    "truthUnvoiced": 68,
+    "falseVoiced": 2,
+    "falseVoicingPct": 2.9412,
+    "indices": [
+     93,
+     515
+    ],
+    "breakdown": {
+     "definition": "edge = truth-unvoiced frame whose 2048-sample window (centre +-21.333 ms) overlaps any truth tone segment; cleanSilence = rest; denominator = all truth-unvoiced frames of the case",
+     "edge": {
+      "denominator": 11,
+      "falseVoiced": 2,
+      "pct": 18.1818
+     },
+     "cleanSilence": {
+      "denominator": 57,
+      "falseVoiced": 0,
+      "pct": 0.0
+     }
+    }
+   },
+   "F-M4c": {
+    "F1voiced": 428,
+    "paired": 426,
+    "precisionPct": 99.5327
+   },
+   "F-M8": {
+    "lag": 0,
+    "gridMaxAbsMs": 0.0,
+    "biasMedianCents": 2.8894,
+    "N": 406
+   },
+   "details": {
+    "perSegment": [
+     {
+      "id": "s01",
+      "noiseType": "white",
+      "snrDB": 20,
+      "nInterior": 89,
+      "truthVoiced": 89,
+      "paired": 89,
+      "coveragePct": 100.0,
+      "p95AbsCents": 5.9738,
+      "medianAbsCents": 1.3473,
+      "maxAbsCents": 7.7302,
+      "octaveLikeCount": 0
+     },
+     {
+      "id": "s02",
+      "noiseType": "white",
+      "snrDB": 10,
+      "nInterior": 89,
+      "truthVoiced": 89,
+      "paired": 89,
+      "coveragePct": 100.0,
+      "p95AbsCents": 87.2337,
+      "medianAbsCents": 39.2706,
+      "maxAbsCents": 96.1105,
+      "octaveLikeCount": 0
+     },
+     {
+      "id": "s03",
+      "noiseType": "white",
+      "snrDB": 0,
+      "nInterior": 89,
+      "truthVoiced": 89,
+      "paired": 1,
+      "coveragePct": 1.1236,
+      "p95AbsCents": 133.9699,
+      "medianAbsCents": 133.9699,
+      "maxAbsCents": 133.9699,
+      "octaveLikeCount": 0
+     },
+     {
+      "id": "s04",
+      "noiseType": "pink",
+      "snrDB": 20,
+      "nInterior": 89,
+      "truthVoiced": 89,
+      "paired": 89,
+      "coveragePct": 100.0,
+      "p95AbsCents": 3.12,
+      "medianAbsCents": 1.2579,
+      "maxAbsCents": 4.9966,
+      "octaveLikeCount": 0
+     },
+     {
+      "id": "s05",
+      "noiseType": "pink",
+      "snrDB": 10,
+      "nInterior": 89,
+      "truthVoiced": 89,
+      "paired": 89,
+      "coveragePct": 100.0,
+      "p95AbsCents": 15.1255,
+      "medianAbsCents": 5.1736,
+      "maxAbsCents": 20.5603,
+      "octaveLikeCount": 0
+     },
+     {
+      "id": "s06",
+      "noiseType": "pink",
+      "snrDB": 0,
+      "nInterior": 89,
+      "truthVoiced": 89,
+      "paired": 49,
+      "coveragePct": 55.0562,
+      "p95AbsCents": 193.1908,
+      "medianAbsCents": 96.4895,
+      "maxAbsCents": 549.6457,
+      "octaveLikeCount": 0
+     }
+    ]
+   },
+   "F1voicedAll": 428,
+   "pairedAll": 426,
+   "voicingDiag": {
+    "rowVoiced_f1RowsToFrames": 564,
+    "pointVoiced_contour": 428,
+    "depthGt05Dropped": 136,
+    "note": "F1 point.voiced = cents!==null && conf>=lineConfFloor(0.5); row voiced = f1RowsToFrames voiced (midi!==null); depth>0.5 dropped = row voiced with depth>0.5 (conf<0.5)"
+   },
+   "F-M7": {
+    "truthSegments": 6,
+    "f1Segments": 25,
+    "matchedTruthSegments": 4,
+    "matchedF1Segments": 4,
+    "segmentRecallPct": 66.6667,
+    "fragmentation": 4.1667,
+    "truthSilences_gt50ms": 6,
+    "gapGlue": 0,
+    "gapGluePairs": 0,
+    "maxUnvoicedRunFrames": 84,
+    "maxUnvoicedRunMs": 1792.0,
+    "definitions": "matched = F1 segment covers >=50% of truth-segment frames (truth-grid centres within [t0,t1)); pitch separately; gapGlue = F1 segment with points before AND after a truth silence >50 ms AND >=1 point inside; fragmentation = N F1 segments / N truth segments"
+   },
+   "criteria": [
+    {
+     "id": "snr20_p95_le_50c",
+     "threshold": 50.0,
+     "measured": [
+      5.9738,
+      3.12
+     ],
+     "pass": true
+    },
+    {
+     "id": "snr10_p95_le_100c",
+     "threshold": 100.0,
+     "measured": [
+      87.2337,
+      15.1255
+     ],
+     "pass": true
+    },
+    {
+     "id": "snr0_reportOnly_INCONCLUSIVE",
+     "threshold": null,
+     "measured": [
+      {
+       "noiseType": "white",
+       "p95": 133.9699,
+       "coveragePct": 1.1236
+      },
+      {
+       "noiseType": "pink",
+       "p95": 193.1908,
+       "coveragePct": 55.0562
+      }
+     ],
+     "pass": null,
+     "gate": false,
+     "status": "INCONCLUSIVE (report-only)"
+    }
+   ]
+  },
+  "SYN-10": {
+   "case": "SYN-10",
+   "verdict": "PASS",
+   "nFrames": 92,
+   "truthVoicedFrames": 0,
+   "evalSet": {
+    "type": "all frames",
+    "n": 92,
+    "edgeMs": null
+   },
+   "F-M1": {
+    "N": 0,
+    "MAE": null,
+    "median": null,
+    "p90": null,
+    "p95": null,
+    "max": null
+   },
+   "F-M2": {
+    "frame_octaveLikeCount": 0,
+    "frame_octaveLikeRatePct": null,
+    "frame_octaveUp": 0,
+    "frame_octaveDown": 0,
+    "events": {
+     "runs": 0,
+     "n1": 0,
+     "n_ge2": 0,
+     "sustained_ge3": 0,
+     "long_ge8": 0,
+     "up_ge3": 0,
+     "down_ge3": 0,
+     "up_ge2": 0,
+     "down_ge2": 0,
+     "sumDcovMs": 0,
+     "maxDcovMs": 0.0,
+     "list": []
+    },
+    "perSegment": {}
+   },
+   "F-M3": {
+    "grossCount": 0,
+    "grossRatePct": null,
+    "farCount": 0,
+    "farRatePct": null
+   },
+   "F-M4a": {
+    "E_truthVoiced": 0,
+    "paired_voiced": 0,
+    "coveragePct": null
+   },
+   "F-M4b": {
+    "truthUnvoiced": 92,
+    "falseVoiced": 0,
+    "falseVoicingPct": 0.0,
+    "indices": [],
+    "breakdown": {
+     "definition": "edge = truth-unvoiced frame whose 2048-sample window (centre +-21.333 ms) overlaps any truth tone segment; cleanSilence = rest; denominator = all truth-unvoiced frames of the case",
+     "edge": {
+      "denominator": 0,
+      "falseVoiced": 0,
+      "pct": null
+     },
+     "cleanSilence": {
+      "denominator": 92,
+      "falseVoiced": 0,
+      "pct": 0.0
+     }
+    }
+   },
+   "F-M4c": {
+    "F1voiced": 0,
+    "paired": 0,
+    "precisionPct": null
+   },
+   "F-M8": {
+    "lag": 0,
+    "gridMaxAbsMs": 0.0,
+    "biasMedianCents": null,
+    "N": 0
+   },
+   "details": {},
+   "F1voicedAll": 0,
+   "pairedAll": 0,
+   "voicingDiag": {
+    "rowVoiced_f1RowsToFrames": 0,
+    "pointVoiced_contour": 0,
+    "depthGt05Dropped": 0,
+    "note": "F1 point.voiced = cents!==null && conf>=lineConfFloor(0.5); row voiced = f1RowsToFrames voiced (midi!==null); depth>0.5 dropped = row voiced with depth>0.5 (conf<0.5)"
+   },
+   "F-M7": {
+    "truthSegments": 0,
+    "f1Segments": 0,
+    "matchedTruthSegments": 0,
+    "matchedF1Segments": 0,
+    "segmentRecallPct": null,
+    "fragmentation": null,
+    "truthSilences_gt50ms": 1,
+    "gapGlue": 0,
+    "gapGluePairs": 0,
+    "maxUnvoicedRunFrames": 92,
+    "maxUnvoicedRunMs": 1962.6667,
+    "definitions": "matched = F1 segment covers >=50% of truth-segment frames (truth-grid centres within [t0,t1)); pitch separately; gapGlue = F1 segment with points before AND after a truth silence >50 ms AND >=1 point inside; fragmentation = N F1 segments / N truth segments"
+   },
+   "criteria": [
+    {
+     "id": "false_voiced_le_1pct_truth_unvoiced",
+     "threshold": 1.0,
+     "measured": 0.0,
+     "pass": true
+    },
+    {
+     "id": "draft_gap_glue_eq_0",
+     "threshold": 0,
+     "measured": 0,
+     "pass": true,
+     "draft": true
+    }
+   ]
+  },
+  "SYN-11": {
+   "case": "SYN-11",
+   "verdict": "PASS",
+   "nFrames": 289,
+   "truthVoicedFrames": 142,
+   "evalSet": {
+    "type": "all frames",
+    "n": 289,
+    "edgeMs": null
+   },
+   "F-M1": {
+    "N": 142,
+    "MAE": 5.6284,
+    "median": 1.1723,
+    "p90": 16.5511,
+    "p95": 24.8164,
+    "max": 41.4361
+   },
+   "F-M2": {
+    "frame_octaveLikeCount": 0,
+    "frame_octaveLikeRatePct": 0.0,
+    "frame_octaveUp": 0,
+    "frame_octaveDown": 0,
+    "events": {
+     "runs": 0,
+     "n1": 0,
+     "n_ge2": 0,
+     "sustained_ge3": 0,
+     "long_ge8": 0,
+     "up_ge3": 0,
+     "down_ge3": 0,
+     "up_ge2": 0,
+     "down_ge2": 0,
+     "sumDcovMs": 0,
+     "maxDcovMs": 0.0,
+     "list": []
+    },
+    "perSegment": {}
+   },
+   "F-M3": {
+    "grossCount": 0,
+    "grossRatePct": 0.0,
+    "farCount": 0,
+    "farRatePct": 0.0
+   },
+   "F-M4a": {
+    "E_truthVoiced": 142,
+    "paired_voiced": 142,
+    "coveragePct": 100.0
+   },
+   "F-M4b": {
+    "truthUnvoiced": 147,
+    "falseVoiced": 28,
+    "falseVoicingPct": 19.0476,
+    "indices": [
+     1,
+     7,
+     18,
+     24,
+     29,
+     35,
+     46,
+     52,
+     65,
+     78,
+     85,
+     91,
+     98,
+     104,
+     111,
+     125,
+     140,
+     155,
+     170,
+     185,
+     202,
+     211,
+     230,
+     239,
+     249,
+     258,
+     277,
+     286
+    ],
+    "breakdown": {
+     "definition": "edge = truth-unvoiced frame whose 2048-sample window (centre +-21.333 ms) overlaps any truth tone segment; cleanSilence = rest; denominator = all truth-unvoiced frames of the case",
+     "edge": {
+      "denominator": 78,
+      "falseVoiced": 28,
+      "pct": 35.8974
+     },
+     "cleanSilence": {
+      "denominator": 69,
+      "falseVoiced": 0,
+      "pct": 0.0
+     }
+    }
+   },
+   "F-M4c": {
+    "F1voiced": 170,
+    "paired": 142,
+    "precisionPct": 83.5294
+   },
+   "F-M8": {
+    "lag": 0,
+    "gridMaxAbsMs": 0.0,
+    "biasMedianCents": 1.043,
+    "N": 142
+   },
+   "details": {
+    "perDuration": {
+     "40": {
+      "notes": 10,
+      "exact": 5,
+      "near": 0,
+      "octave": 0,
+      "missed": 5,
+      "exactPct": 50.0,
+      "exactOrNearPct": 50.0
+     },
+     "60": {
+      "notes": 10,
+      "exact": 10,
+      "near": 0,
+      "octave": 0,
+      "missed": 0,
+      "exactPct": 100.0,
+      "exactOrNearPct": 100.0
+     },
+     "80": {
+      "notes": 10,
+      "exact": 10,
+      "near": 0,
+      "octave": 0,
+      "missed": 0,
+      "exactPct": 100.0,
+      "exactOrNearPct": 100.0
+     },
+     "120": {
+      "notes": 10,
+      "exact": 10,
+      "near": 0,
+      "octave": 0,
+      "missed": 0,
+      "exactPct": 100.0,
+      "exactOrNearPct": 100.0
+     }
+    },
+    "detectedNotes": 35,
+    "detectedMatched": 35,
+    "precisionPct": 100.0,
+    "recallPct": 87.5,
+    "octaveNoteErrors": 0,
+    "truthNotes": 40
+   },
+   "F1voicedAll": 170,
+   "pairedAll": 142,
+   "voicingDiag": {
+    "rowVoiced_f1RowsToFrames": 182,
+    "pointVoiced_contour": 170,
+    "depthGt05Dropped": 12,
+    "note": "F1 point.voiced = cents!==null && conf>=lineConfFloor(0.5); row voiced = f1RowsToFrames voiced (midi!==null); depth>0.5 dropped = row voiced with depth>0.5 (conf<0.5)"
+   },
+   "F-M6": {
+    "primaryDefinition": "design round-run: maximal run of voiced F1 contour points with constant round(cents/100), n>=3; match: overlap >=50% of shorter + |dmidi|=0 exact / <=1 near / >=9.5 octave-note",
+    "truthNotes": 40,
+    "detectedNotes": 35,
+    "matchedDetectedExact": 35,
+    "precisionPct": 100.0,
+    "truthMatchedExact": 35,
+    "truthMatchedNear": 0,
+    "truthOctaveNote": 0,
+    "recallPct": 87.5,
+    "octaveNoteRatePct": 0.0,
+    "perDuration": {
+     "40": {
+      "notes": 10,
+      "exact": 5,
+      "near": 0,
+      "octave": 0,
+      "missed": 5,
+      "exactPct": 50.0,
+      "exactOrNearPct": 50.0
+     },
+     "60": {
+      "notes": 10,
+      "exact": 10,
+      "near": 0,
+      "octave": 0,
+      "missed": 0,
+      "exactPct": 100.0,
+      "exactOrNearPct": 100.0
+     },
+     "80": {
+      "notes": 10,
+      "exact": 10,
+      "near": 0,
+      "octave": 0,
+      "missed": 0,
+      "exactPct": 100.0,
+      "exactOrNearPct": 100.0
+     },
+     "120": {
+      "notes": 10,
+      "exact": 10,
+      "near": 0,
+      "octave": 0,
+      "missed": 0,
+      "exactPct": 100.0,
+      "exactOrNearPct": 100.0
+     }
+    }
+   },
+   "F-M6_contourNotes_diagnostic": {
+    "note": "diagnostic only — product contour.notes (buildContour params Y: minNoteMs 128, jumpCents 300, confirmFrames 2); NOT used for F-M6 gate",
+    "contourNotesCount": 10,
+    "perDurationMatched": {
+     "40": {
+      "notes": 10,
+      "matchedExact": 0,
+      "matchedPct": 0.0
+     },
+     "60": {
+      "notes": 10,
+      "matchedExact": 0,
+      "matchedPct": 0.0
+     },
+     "80": {
+      "notes": 10,
+      "matchedExact": 0,
+      "matchedPct": 0.0
+     },
+     "120": {
+      "notes": 10,
+      "matchedExact": 10,
+      "matchedPct": 100.0
+     }
+    },
+    "notes": [
+     {
+      "noteId": "n000196",
+      "tStartSec": 4.203,
+      "tEndSec": 4.352,
+      "targetMidi": 57
+     },
+     {
+      "noteId": "n000206",
+      "tStartSec": 4.416,
+      "tEndSec": 4.544,
+      "targetMidi": 57
+     },
+     {
+      "noteId": "n000215",
+      "tStartSec": 4.608,
+      "tEndSec": 4.736,
+      "targetMidi": 57
+     },
+     {
+      "noteId": "n000224",
+      "tStartSec": 4.8,
+      "tEndSec": 4.949,
+      "targetMidi": 57
+     },
+     {
+      "noteId": "n000234",
+      "tStartSec": 5.013,
+      "tEndSec": 5.141,
+      "targetMidi": 57
+     },
+     {
+      "noteId": "n000243",
+      "tStartSec": 5.205,
+      "tEndSec": 5.355,
+      "targetMidi": 57
+     },
+     {
+      "noteId": "n000253",
+      "tStartSec": 5.419,
+      "tEndSec": 5.547,
+      "targetMidi": 57
+     },
+     {
+      "noteId": "n000262",
+      "tStartSec": 5.611,
+      "tEndSec": 5.739,
+      "targetMidi": 57
+     },
+     {
+      "noteId": "n000271",
+      "tStartSec": 5.803,
+      "tEndSec": 5.952,
+      "targetMidi": 57
+     },
+     {
+      "noteId": "n000281",
+      "tStartSec": 6.016,
+      "tEndSec": 6.144,
+      "targetMidi": 57
+     }
+    ]
+   },
+   "F-M7": {
+    "truthSegments": 40,
+    "f1Segments": 40,
+    "matchedTruthSegments": 40,
+    "matchedF1Segments": 40,
+    "segmentRecallPct": 100.0,
+    "fragmentation": 1.0,
+    "truthSilences_gt50ms": 40,
+    "gapGlue": 0,
+    "gapGluePairs": 0,
+    "maxUnvoicedRunFrames": 3,
+    "maxUnvoicedRunMs": 64.0,
+    "definitions": "matched = F1 segment covers >=50% of truth-segment frames (truth-grid centres within [t0,t1)); pitch separately; gapGlue = F1 segment with points before AND after a truth silence >50 ms AND >=1 point inside; fragmentation = N F1 segments / N truth segments"
+   },
+   "criteria": [
+    {
+     "id": "dur80ms_exact_ge_90pct",
+     "threshold": 90.0,
+     "measured": 100.0,
+     "pass": true
+    },
+    {
+     "id": "dur120ms_exact_ge_90pct",
+     "threshold": 90.0,
+     "measured": 100.0,
+     "pass": true
+    },
+    {
+     "id": "dur40ms_INCONCLUSIVE",
+     "threshold": null,
+     "measured": {
+      "notes": 10,
+      "exact": 5,
+      "near": 0,
+      "octave": 0,
+      "missed": 5,
+      "exactPct": 50.0,
+      "exactOrNearPct": 50.0
+     },
+     "pass": null,
+     "gate": false,
+     "status": "INCONCLUSIVE"
+    },
+    {
+     "id": "dur60ms_report_only",
+     "threshold": null,
+     "measured": {
+      "notes": 10,
+      "exact": 10,
+      "near": 0,
+      "octave": 0,
+      "missed": 0,
+      "exactPct": 100.0,
+      "exactOrNearPct": 100.0
+     },
+     "pass": null,
+     "gate": false,
+     "status": "report-only"
+    }
+   ]
+  },
+  "SYN-12": {
+   "case": "SYN-12",
+   "verdict": "PASS",
+   "nFrames": 280,
+   "truthVoicedFrames": 197,
+   "evalSet": {
+    "type": "frames inside truth segments",
+    "n": 197,
+    "edgeMs": null
+   },
+   "F-M1": {
+    "N": 197,
+    "MAE": 0.6001,
+    "median": 0.0165,
+    "p90": 0.112,
+    "p95": 2.8472,
+    "max": 38.9354
+   },
+   "F-M2": {
+    "frame_octaveLikeCount": 0,
+    "frame_octaveLikeRatePct": 0.0,
+    "frame_octaveUp": 0,
+    "frame_octaveDown": 0,
+    "events": {
+     "runs": 0,
+     "n1": 0,
+     "n_ge2": 0,
+     "sustained_ge3": 0,
+     "long_ge8": 0,
+     "up_ge3": 0,
+     "down_ge3": 0,
+     "up_ge2": 0,
+     "down_ge2": 0,
+     "sumDcovMs": 0,
+     "maxDcovMs": 0.0,
+     "list": []
+    },
+    "perSegment": {}
+   },
+   "F-M3": {
+    "grossCount": 0,
+    "grossRatePct": 0.0,
+    "farCount": 0,
+    "farRatePct": 0.0
+   },
+   "F-M4a": {
+    "E_truthVoiced": 197,
+    "paired_voiced": 197,
+    "coveragePct": 100.0
+   },
+   "F-M4b": {
+    "truthUnvoiced": 83,
+    "falseVoiced": 6,
+    "falseVoicingPct": 7.2289,
+    "indices": [
+     23,
+     58,
+     93,
+     128,
+     175,
+     269
+    ],
+    "breakdown": {
+     "definition": "edge = truth-unvoiced frame whose 2048-sample window (centre +-21.333 ms) overlaps any truth tone segment; cleanSilence = rest; denominator = all truth-unvoiced frames of the case",
+     "edge": {
+      "denominator": 13,
+      "falseVoiced": 6,
+      "pct": 46.1538
+     },
+     "cleanSilence": {
+      "denominator": 70,
+      "falseVoiced": 0,
+      "pct": 0.0
+     }
+    }
+   },
+   "F-M4c": {
+    "F1voiced": 203,
+    "paired": 197,
+    "precisionPct": 97.0443
+   },
+   "F-M8": {
+    "lag": 0,
+    "gridMaxAbsMs": 0.0,
+    "biasMedianCents": 0.0165,
+    "N": 197
+   },
+   "details": {
+    "jumps": [
+     {
+      "fromHz": 220.0,
+      "toHz": 110.0,
+      "tStep": 4.0,
+      "iStep": 187,
+      "firstCorrectFrame": 187,
+      "delayFrames": 0,
+      "delayOk": true,
+      "maxOctaveRunInNewSegment": 0,
+      "runOk": true
+     },
+     {
+      "fromHz": 110.0,
+      "toHz": 220.0,
+      "tStep": 5.0,
+      "iStep": 234,
+      "firstCorrectFrame": 234,
+      "delayFrames": 0,
+      "delayOk": true,
+      "maxOctaveRunInNewSegment": 0,
+      "runOk": true
+     }
+    ],
+    "nTruthOctaveJumpSteps": 2
+   },
+   "F1voicedAll": 203,
+   "pairedAll": 197,
+   "voicingDiag": {
+    "rowVoiced_f1RowsToFrames": 204,
+    "pointVoiced_contour": 203,
+    "depthGt05Dropped": 1,
+    "note": "F1 point.voiced = cents!==null && conf>=lineConfFloor(0.5); row voiced = f1RowsToFrames voiced (midi!==null); depth>0.5 dropped = row voiced with depth>0.5 (conf<0.5)"
+   },
+   "F-M5": {
+    "kind": "octave_jump_delay",
+    "N_truth_octave_jump_steps": 2,
+    "delayFrames": [
+     0,
+     0
+    ],
+    "maxOctaveRunInNewSegment": [
+     0,
+     0
+    ],
+    "delayOk": true,
+    "runOk": true
+   },
+   "F-M7": {
+    "truthSegments": 7,
+    "f1Segments": 7,
+    "matchedTruthSegments": 7,
+    "matchedF1Segments": 7,
+    "segmentRecallPct": 100.0,
+    "fragmentation": 1.0,
+    "truthSilences_gt50ms": 7,
+    "gapGlue": 0,
+    "gapGluePairs": 0,
+    "maxUnvoicedRunFrames": 12,
+    "maxUnvoicedRunMs": 256.0,
+    "definitions": "matched = F1 segment covers >=50% of truth-segment frames (truth-grid centres within [t0,t1)); pitch separately; gapGlue = F1 segment with points before AND after a truth silence >50 ms AND >=1 point inside; fragmentation = N F1 segments / N truth segments"
+   },
+   "criteria": [
+    {
+     "id": "octave_jump_delay_le_2_frames",
+     "threshold": 2,
+     "measured": [
+      0,
+      0
+     ],
+     "pass": true
+    },
+    {
+     "id": "no_sustained_octave_error_gt_2_frames",
+     "threshold": 2,
+     "measured": [
+      0,
+      0
+     ],
+     "pass": true
+    },
+    {
+     "id": "draft_gap_glue_eq_0",
+     "threshold": 0,
+     "measured": 0,
+     "pass": true,
+     "draft": true
+    }
+   ]
+  }
+ },
+ "summary": {
+  "draftVerdict": "FAIL",
+  "note": "draft-оценка по порогам §4 (DRAFT; не gate без отдельного review); overall PASS только если все gate-кейсы PASS",
+  "verdicts": {
+   "SYN-01": "PASS",
+   "SYN-02": "PASS",
+   "SYN-03": "PASS",
+   "SYN-04": "PASS",
+   "SYN-05": "PASS",
+   "SYN-06": "PASS",
+   "SYN-07": "PASS",
+   "SYN-08": "FAIL",
+   "SYN-09": "PASS",
+   "SYN-10": "PASS",
+   "SYN-11": "PASS",
+   "SYN-12": "PASS"
+  },
+  "counts": {
+   "PASS": 11,
+   "FAIL": 1
+  }
+ }
+}

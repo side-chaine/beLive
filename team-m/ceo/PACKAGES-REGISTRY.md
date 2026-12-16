@@ -102,3 +102,6 @@ stateSha на момент сборки: `fbaf4c40b289923c1a643148bd67bdca28b8e8
 
 ## 16. Обновление 16.12 19:25 (CEO REPLY 06 — QG v0.2.3 ACCEPT as DRAFT; HEAD sync)
 - stateSha `484f2bcd…`; REPLY-06 `6f461d2e…` (116 стр., 9 269 B); QG v0.2.3 — ACCEPT as DRAFT/DESIGN INPUT (§2.1/§12 ACCEPT + уточнения); F1 runtime design — 8 рекомендаций CEO + 3 техн. уточнения (след. ред. 702_1); commit HEAD исправлен `11c7c0be`; `04-PENDING` `22f5bf21…`; `_ceo.md` `18b13a67…`; `08-CHANGES` `81ed3a41…` (+строка 19:25; строка 19:05 commit=`11c7c0be`); `00-README` `16658b93…`; INDEX `302c4290…`; CEO-BRANCH 54 файла, SHA256SUMS `c8966324f51245c502a87ca78a185b7df1286b40d9beda61282f0d127042f437`.
+
+## 17. Обновление 16.12 20:15 (OWNER §22–23; F1 runtime rerun; chain STAGE1–4)
+- stateSha `803a3710…`; OWNER §22–23 `3f346fe2…` (§1–23 в 09-OWNER-DECISIONS); design v0.2 `0727ae15…`; OPEN-ITEMS NOTE `28849703…`; 006 f1rt report `81b5da33…`/`7e42bd93…`; f1rt артефакты (r1_capture `c6e761fb…`, r0.test `6d8c71f8…`, validate `05eb1294…`, r1-run `3aa35c01…`, r0-compare `49d73fb2…`, validation `55d3c670…`); chain-f1rt STAGE1–4 (`9ec3d11d…`/`d905ba4d…`/`7beb4493…`/`0044d141…`); commit HEAD `a6a30a2f`; `04-PENDING` `bba49d1c…`; `_ceo.md` `f19285eb…`; `08-CHANGES` `a360b114…`; `00-README` `386d8201…`; CEO-BRANCH 70 файлов, SHA256SUMS `563d46ff…`.

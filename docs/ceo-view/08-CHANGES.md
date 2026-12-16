@@ -1,6 +1,6 @@
 # 08 · CHANGES · журнал обновлений (что менялось и какие SHA)
 
-**as_of:** 2026-12-16T19:25+03:00 · **stateSha (актуальный):** `484f2bcd1429ea8e897230b106f9aa3078ab6deb0f3c77637438b08dd1dbac2e`
+**as_of:** 2026-12-16T20:15+03:00 · **stateSha (актуальный):** `803a3710120f45a53824f1a364eb05758cc345a36d320a902936798829195a04`
 > Ветка `ceo-view`: commit — заполняет 007Git при пуше (пока «—»).
 
 | дата/время (MSK) | stateSha | что изменилось | zip SHA / commit |
@@ -33,7 +33,9 @@
 
 | 16.12 19:05 | `94ae7fcc…` | **QG F1 v0.2.3 (DRAFT, `a147ba97…`, 402 стр., 66 669 B):** §2.1 «Контуры» + §7.4 SYN baseline + §12 open v0.3; пороги не менялись; v0.2.2 — история; DRAFT/DESIGN INPUT; LP-path и REPLY-03 исправлены; ждёт review OWNER/CEO (по желанию); `05-QG-F1-v0.2/` +v0.2.3; `09-OWNER-DECISIONS` без изменений (§1–21, `3b2cb587…`); commit HEAD = `d7c3f825` | commit `11c7c0be` (007Git, 19:02) |
 
-| 16.12 19:25 | `484f2bcd…` | **CEO REPLY 06 (`6f461d2e…`, 116 стр.) зарегистрирован:** QG v0.2.3 ACCEPT как DRAFT/DESIGN INPUT; §2.1 ACCEPT без замечаний; §12 ACCEPT + уточнения (58/1080 report-only; inherited def + 2 кадра post-silence transient; F1 runtime — отдельный контур); F1 runtime design — 8 рекомендаций CEO + 3 техн. уточнения в след. ред.; новых GO нет; **HEAD исправлен = `11c7c0be`** в 00-README/00-_ceo/01-STATE/04-PENDING/08-CHANGES | commit — (007Git) |
+| 16.12 19:25 | `484f2bcd…` | **CEO REPLY 06 (`6f461d2e…`, 116 стр.) зарегистрирован:** QG v0.2.3 ACCEPT как DRAFT/DESIGN INPUT; §2.1 ACCEPT без замечаний; §12 ACCEPT + уточнения (58/1080 report-only; inherited def + 2 кадра post-silence transient; F1 runtime — отдельный контур); F1 runtime design — 8 рекомендаций CEO + 3 техн. уточнения в след. ред.; новых GO нет; **HEAD исправлен = `11c7c0be`** в 00-README/00-_ceo/01-STATE/04-PENDING/08-CHANGES | commit `a6a30a2` (007Git, 19:14) |
+
+| 16.12 20:15 | `803a3710…` | **OWNER §22–23 (`3f346fe2…`)**: design v0.2 `0727ae15…` APPROVED + CEO rec 1–8; OPEN-ITEMS NOTE `28849703…`; **GO F1 runtime validation**. **006 canonical rerun (runId 20261216b): `81b5da33…`/`7e42bd93…` — PASS 11 / FAIL 1 (SYN-08) → draft FAIL (DRAFT, не gate); провенанс полный; ждёт verify 702_1 (числа provisional).** **Цепочка 001→002→001→009:** `9ec3d11d…`/`d905ba4d…`/`7beb4493…`/`0044d141…` (ОТЛОЖЕНО, PASS с условиями; rerun закрыл 001–003). `09-OWNER-DECISIONS` §1–23 (`3f346fe2…`); `05-QG-F1-v0.2/` +design v0.2/+f1rt/+chain-f1rt | commit — (007Git) |
 
 ## Как узнать, что устарело
 - Сравните `stateSha` в сообщении/пинге с `stateSha` в `00-README.md`/`01-STATE.md`.

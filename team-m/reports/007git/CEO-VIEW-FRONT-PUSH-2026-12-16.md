@@ -207,3 +207,19 @@
 - **src/:** без изменений (`git diff ceo-view~1 ceo-view -- src` = 0 файлов); медиа/png не добавлялись.
 - **Pregate:** `tsc --noEmit` 0 ошибок ✓; `vite build` ✓. Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316) — тот же baseline; push не блокируют.
 - **Remote:** `ceo-view` = `11c7c0b`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).
+
+---
+
+# Update 11 · 2026-12-16 19:14 MSK — REPLY-06 registered (QG v0.2.3 ACCEPT draft, F1 runtime recommendations), commit HEAD sync
+
+- **GO:** OWNER OK через 007 ~19:35 (REPLY-06, state 19:25, commit HEAD sync → 11c7c0be; push только `ceo-view`).
+- **Коммит:** `a6a30a2f9521433126c31b8fb0b2e6a7f365b9e9` (parent `11c7c0b`), message `ceo-view snapshot 2026-12-16 19:14 MSK — REPLY-06 registered (QG v0.2.3 ACCEPT draft, F1 runtime recommendations), commit HEAD sync`, tree `4a17d7084a5d3712b6fe2eca7385046f47e4f743`, 6 253 файла / 110 036 069 B.
+- **Push:** OK `11c7c0b..a6a30a2 ceo-view -> ceo-view` (marker `task=ceo-view-front-2026-12-16-k`); журнал `PUSH ALLOW … sha=a6a30a2…` (19:16:00).
+- **CEO-фронт:** CEO-BRANCH = 54 файла; `SHA256SUMS.txt` = `c8966324f51245c502a87ca78a185b7df1286b40d9beda61282f0d127042f437` (51 запись); docs/ceo-view = 59 записей (54 фронт + 5 архив).
+- **Проверка blob'ов (все через SHA256SUMS, `hash-object --no-filters`):** 51/51 совпали, 0 mismatches. Точечно: `01-STATE.md` = `484f2bcd…1dbac2e` ✓, `00-_ceo.md` = `18b13a67…2741284` ✓, `04-PENDING-APPROVAL.md` = `22f5bf21…5fda394` ✓, `08-CHANGES.md` = `81ed3a41…9d113a7` ✓, `00-README.md` = `16658b93…6653cfa` ✓, `09-OWNER-DECISIONS.md` = `3b2cb587…01de1` (без изменений, §1–21).
+- **stateSha:** живой `team-m/ceo/CEO-VIEW.md` = `484f2bcd1429ea8e897230b106f9aa3078ab6deb0f3c77637438b08dd1dbac2e` = `01-STATE.md`.
+- **commit HEAD sync:** в `00-README/00-_ceo/01-STATE/04-PENDING/08-CHANGES` HEAD = `11c7c0be` (19:02); старые `d7c3f825`/`e6ac5919` фигурируют только как исторические пометки об исправлении.
+- **REPLY-06:** `team-m/ceo/CEO-OUTPUTS/2026-12-16_CEO-REPLY-06.md` = `6f461d2e…d8374a`; зеркало в `team-m/reports/ceo-outputs/`.
+- **src/:** без изменений (`git diff ceo-view~1 ceo-view -- src` = 0 файлов); медиа/png не добавлялись.
+- **Pregate:** `tsc --noEmit` 0 ошибок ✓; `vite build` ✓. Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316) — тот же baseline; push не блокируют.
+- **Remote:** `ceo-view` = `a6a30a2`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).
