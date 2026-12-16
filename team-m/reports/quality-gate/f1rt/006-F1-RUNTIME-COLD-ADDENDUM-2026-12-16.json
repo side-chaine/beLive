@@ -1,0 +1,764 @@
+{
+ "report": "006-F1-RUNTIME-COLD-ADDENDUM-2026-12-16",
+ "author": "006",
+ "date": "2026-12-16",
+ "status": "closes condition 1 of 702_1 verify (cold-context addendum; ensureF1Source without raw pre-call)",
+ "verify": {
+  "file": "team-m/reports/quality-gate/702_1-F1-RUNTIME-VERIFY-2026-12-16.md",
+  "sha256": "d61085c47f9fe1f4012673f58717752e9881915217eee1d8f2d601fc5ff86c47"
+ },
+ "design": "0727ae15f700e1b52cb3734485fcb4a77dfbceee99fd50b4f9cfbbe546bb6fec",
+ "warmRunId": "20261216b",
+ "runId": "20261216c",
+ "scriptSha": "c5dae5991927c2415a2cf250a55da7b00cfe057c13ad905d9777258c94cf382f",
+ "scriptShaEqualsFile": true,
+ "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36",
+ "pageUrl": "http://localhost:3000/beLive/",
+ "locationSearch": "",
+ "rawPreCall": false,
+ "callOrder": [
+  "page.goto http://localhost:3000/beLive/ (fresh browser context, NO raw pre-call)",
+  "import served modules (upcoming-notes, f1-source, ab-variant, dev-diagnostics)",
+  "clearF1Source() + clearVocalsFramesCache() + clearDecodedCache() (caches are empty anyway)",
+  "fetch SYN WAV -> Blob URL (+ sha256 in page)",
+  "ensureF1Source({url: blobUrl, trackId: f1rt-cold-SYN-xx-<runId>, generation:1, opts:{chunkSec:0.25}})  [ONLY call; inside: decodeVocals(cold decode) -> analyzeVocalsFrames(cold analyze) -> stabilizeFrames -> buildF1Source/buildContour]",
+  "analyzeVocalsFrames(blobUrl,{chunkSec:0.25}) AFTER ensure [cache-hit of the frames ensure computed -> saved as raw-frames.json]"
+ ],
+ "breakpoint": {
+  "urlRegex": ".*sandbox702/upcoming-notes\\.ts.*",
+  "lineNumber": 195,
+  "lineText": "  const out = frames.map((f) => ({ ...f }));",
+  "declLine0": 194
+ },
+ "tree": {
+  "before": {
+   "branch": "pitch-solutions-2026-12-10",
+   "head": "37f3240",
+   "headFull": "37f324059dd51200e5c0fd7bff9b0ad76692be74",
+   "dirty": 466,
+   "srcPorcelain": 82
+  },
+  "after": {
+   "branch": "pitch-solutions-2026-12-10",
+   "head": "e07b10b",
+   "headFull": "e07b10bcaa9a619a9717b0ae71296692b1b7fdcb",
+   "dirty": 465,
+   "srcPorcelain": 82
+  }
+ },
+ "treeNote": "HEAD changed during cold run by external _h snapshot commit 007 (37f3240 -> e07b10b; team-m/HANDOFFS/HANDOFF-CURRENT.md only; git diff 37f3240 e07b10b -- src/ empty; src porcelain 82 -> 82)",
+ "startedAt": "2026-12-16T18:20:38.615Z",
+ "endedAt": "2026-12-16T18:21:16.582Z",
+ "asserts": {
+  "cases": 12,
+  "wavSha12": 12,
+  "countsOk": 12,
+  "stabilizeHitsOne": 12,
+  "pauseFunctions": 12,
+  "rawShaColdEqWarm": 12,
+  "framesShaColdEqWarm": 12,
+  "contourShaColdEqWarm": 12,
+  "trackUrlsReadyNull": 12,
+  "readyEventsZero": 12,
+  "allPassed": true,
+  "failures": []
+ },
+ "cases": {
+  "SYN-01": {
+   "trackId": "f1rt-cold-SYN-01-20261216c",
+   "ms": {
+    "fetch": 75,
+    "ensure": 2099,
+    "rawAfterEnsure": 0
+   },
+   "stabilizeHits": 1,
+   "pauseFunctions": [
+    "stabilizeFrames"
+   ],
+   "asserts": {
+    "wavShaOk": true,
+    "rawLenEqFramesLen": true,
+    "framesLenEqPointsLen": true,
+    "pointsLenEqTruthFrames": true,
+    "identitySampleRate": true,
+    "identityHop": true,
+    "identityFrameSize": true,
+    "identityGeneration": true,
+    "variantY": true,
+    "locationSearchEmpty": true,
+    "keysEqual": true,
+    "clearedAll": true,
+    "stabilizeHitsOne": true,
+    "pauseFunctionsStabilize": true,
+    "trackUrlsReadyNull": true,
+    "readyEventsZero": true,
+    "identityNoContentHash": true,
+    "identityNoAlgorithmVersion": true,
+    "rawShaColdEqWarm": true,
+    "framesShaColdEqWarm": true,
+    "contourShaColdEqWarm": true,
+    "rawAfterEnsureCacheHitFast": true
+   },
+   "sha256": {
+    "raw-frames.json": "146041900bb5e4e8b22692a78853a023d1ee4ac0edbeac02d4831dfdf3ad903b",
+    "f1-frames.json": "e3cdcabde0f6ccfc7a888e1a602bf1dcf753e7929da6777f4265d448fdd4e92a",
+    "f1-contour.json": "bdbd5e58120a4c8d2f4254bf8ccae18b74e719c37e38b9652b69dbfc0ff868cb"
+   },
+   "warmSha": {
+    "raw": "146041900bb5e4e8b22692a78853a023d1ee4ac0edbeac02d4831dfdf3ad903b",
+    "frames": "e3cdcabde0f6ccfc7a888e1a602bf1dcf753e7929da6777f4265d448fdd4e92a",
+    "contour": "bdbd5e58120a4c8d2f4254bf8ccae18b74e719c37e38b9652b69dbfc0ff868cb"
+   },
+   "compareWarm": {
+    "rawShaEqual": true,
+    "framesShaEqual": true,
+    "contourShaEqual": true
+   },
+   "readyEvents": 0,
+   "trackUrlsReadyIsNull": true,
+   "idbTotalRecords": 0,
+   "evalAttempts": 1
+  },
+  "SYN-02": {
+   "trackId": "f1rt-cold-SYN-02-20261216c",
+   "ms": {
+    "fetch": 32,
+    "ensure": 874,
+    "rawAfterEnsure": 0
+   },
+   "stabilizeHits": 1,
+   "pauseFunctions": [
+    "stabilizeFrames"
+   ],
+   "asserts": {
+    "wavShaOk": true,
+    "rawLenEqFramesLen": true,
+    "framesLenEqPointsLen": true,
+    "pointsLenEqTruthFrames": true,
+    "identitySampleRate": true,
+    "identityHop": true,
+    "identityFrameSize": true,
+    "identityGeneration": true,
+    "variantY": true,
+    "locationSearchEmpty": true,
+    "keysEqual": true,
+    "clearedAll": true,
+    "stabilizeHitsOne": true,
+    "pauseFunctionsStabilize": true,
+    "trackUrlsReadyNull": true,
+    "readyEventsZero": true,
+    "identityNoContentHash": true,
+    "identityNoAlgorithmVersion": true,
+    "rawShaColdEqWarm": true,
+    "framesShaColdEqWarm": true,
+    "contourShaColdEqWarm": true,
+    "rawAfterEnsureCacheHitFast": true
+   },
+   "sha256": {
+    "raw-frames.json": "70ff834e5bfe7470e85936944a15af86f9f6e8522183075c3341c4b713ea5246",
+    "f1-frames.json": "b332be953e19fba223fb368d1ea43606783690f4483dcc80c5f6ff35d56015b1",
+    "f1-contour.json": "6519babf0221233fd8bcc28bee032247a65812816a0b75ac6d0bf07ebbd765d4"
+   },
+   "warmSha": {
+    "raw": "70ff834e5bfe7470e85936944a15af86f9f6e8522183075c3341c4b713ea5246",
+    "frames": "b332be953e19fba223fb368d1ea43606783690f4483dcc80c5f6ff35d56015b1",
+    "contour": "6519babf0221233fd8bcc28bee032247a65812816a0b75ac6d0bf07ebbd765d4"
+   },
+   "compareWarm": {
+    "rawShaEqual": true,
+    "framesShaEqual": true,
+    "contourShaEqual": true
+   },
+   "readyEvents": 0,
+   "trackUrlsReadyIsNull": true,
+   "idbTotalRecords": 0,
+   "evalAttempts": 1
+  },
+  "SYN-03": {
+   "trackId": "f1rt-cold-SYN-03-20261216c",
+   "ms": {
+    "fetch": 11,
+    "ensure": 141,
+    "rawAfterEnsure": 0
+   },
+   "stabilizeHits": 1,
+   "pauseFunctions": [
+    "stabilizeFrames"
+   ],
+   "asserts": {
+    "wavShaOk": true,
+    "rawLenEqFramesLen": true,
+    "framesLenEqPointsLen": true,
+    "pointsLenEqTruthFrames": true,
+    "identitySampleRate": true,
+    "identityHop": true,
+    "identityFrameSize": true,
+    "identityGeneration": true,
+    "variantY": true,
+    "locationSearchEmpty": true,
+    "keysEqual": true,
+    "clearedAll": true,
+    "stabilizeHitsOne": true,
+    "pauseFunctionsStabilize": true,
+    "trackUrlsReadyNull": true,
+    "readyEventsZero": true,
+    "identityNoContentHash": true,
+    "identityNoAlgorithmVersion": true,
+    "rawShaColdEqWarm": true,
+    "framesShaColdEqWarm": true,
+    "contourShaColdEqWarm": true,
+    "rawAfterEnsureCacheHitFast": true
+   },
+   "sha256": {
+    "raw-frames.json": "9c901fe30ca51ab67e9264f7e2cc6a29074f0905a4c5209f0777fd41299e2354",
+    "f1-frames.json": "30f4eb4bee57e223004649091480ac573a3dc67346bb2e18a929486f602b4ec8",
+    "f1-contour.json": "94ab41ff162e4a312ff226f9f0182d7654b24975d4b6aaee81232dd8cd096d85"
+   },
+   "warmSha": {
+    "raw": "9c901fe30ca51ab67e9264f7e2cc6a29074f0905a4c5209f0777fd41299e2354",
+    "frames": "30f4eb4bee57e223004649091480ac573a3dc67346bb2e18a929486f602b4ec8",
+    "contour": "94ab41ff162e4a312ff226f9f0182d7654b24975d4b6aaee81232dd8cd096d85"
+   },
+   "compareWarm": {
+    "rawShaEqual": true,
+    "framesShaEqual": true,
+    "contourShaEqual": true
+   },
+   "readyEvents": 0,
+   "trackUrlsReadyIsNull": true,
+   "idbTotalRecords": 0,
+   "evalAttempts": 1
+  },
+  "SYN-04": {
+   "trackId": "f1rt-cold-SYN-04-20261216c",
+   "ms": {
+    "fetch": 14,
+    "ensure": 264,
+    "rawAfterEnsure": 0
+   },
+   "stabilizeHits": 1,
+   "pauseFunctions": [
+    "stabilizeFrames"
+   ],
+   "asserts": {
+    "wavShaOk": true,
+    "rawLenEqFramesLen": true,
+    "framesLenEqPointsLen": true,
+    "pointsLenEqTruthFrames": true,
+    "identitySampleRate": true,
+    "identityHop": true,
+    "identityFrameSize": true,
+    "identityGeneration": true,
+    "variantY": true,
+    "locationSearchEmpty": true,
+    "keysEqual": true,
+    "clearedAll": true,
+    "stabilizeHitsOne": true,
+    "pauseFunctionsStabilize": true,
+    "trackUrlsReadyNull": true,
+    "readyEventsZero": true,
+    "identityNoContentHash": true,
+    "identityNoAlgorithmVersion": true,
+    "rawShaColdEqWarm": true,
+    "framesShaColdEqWarm": true,
+    "contourShaColdEqWarm": true,
+    "rawAfterEnsureCacheHitFast": true
+   },
+   "sha256": {
+    "raw-frames.json": "c4f59f24a684a78f045c873aefb247c906b73382e90b2721a776b178d90de220",
+    "f1-frames.json": "55b99e5b8efbbad124e404a8c6eba33cec2ce79987226bf28508596383321a8a",
+    "f1-contour.json": "feefd8502f08e8c5352f65f38be9fd909e71c919a14f5be9f397c0ddc5292cd1"
+   },
+   "warmSha": {
+    "raw": "c4f59f24a684a78f045c873aefb247c906b73382e90b2721a776b178d90de220",
+    "frames": "55b99e5b8efbbad124e404a8c6eba33cec2ce79987226bf28508596383321a8a",
+    "contour": "feefd8502f08e8c5352f65f38be9fd909e71c919a14f5be9f397c0ddc5292cd1"
+   },
+   "compareWarm": {
+    "rawShaEqual": true,
+    "framesShaEqual": true,
+    "contourShaEqual": true
+   },
+   "readyEvents": 0,
+   "trackUrlsReadyIsNull": true,
+   "idbTotalRecords": 0,
+   "evalAttempts": 1
+  },
+  "SYN-05": {
+   "trackId": "f1rt-cold-SYN-05-20261216c",
+   "ms": {
+    "fetch": 23,
+    "ensure": 549,
+    "rawAfterEnsure": 0
+   },
+   "stabilizeHits": 1,
+   "pauseFunctions": [
+    "stabilizeFrames"
+   ],
+   "asserts": {
+    "wavShaOk": true,
+    "rawLenEqFramesLen": true,
+    "framesLenEqPointsLen": true,
+    "pointsLenEqTruthFrames": true,
+    "identitySampleRate": true,
+    "identityHop": true,
+    "identityFrameSize": true,
+    "identityGeneration": true,
+    "variantY": true,
+    "locationSearchEmpty": true,
+    "keysEqual": true,
+    "clearedAll": true,
+    "stabilizeHitsOne": true,
+    "pauseFunctionsStabilize": true,
+    "trackUrlsReadyNull": true,
+    "readyEventsZero": true,
+    "identityNoContentHash": true,
+    "identityNoAlgorithmVersion": true,
+    "rawShaColdEqWarm": true,
+    "framesShaColdEqWarm": true,
+    "contourShaColdEqWarm": true,
+    "rawAfterEnsureCacheHitFast": true
+   },
+   "sha256": {
+    "raw-frames.json": "5c35cffb92f5a001f68186ee7140a733f477385f4f59d106984e9e9f57959577",
+    "f1-frames.json": "af37b42a9216930d78454d9413d7ff64a1a5f7974bd6bf4d14f726dde471f062",
+    "f1-contour.json": "3e46fd05b3087934b5bacae6b1ceaa96f9c24b83f6d8792a47612c39eccb15d9"
+   },
+   "warmSha": {
+    "raw": "5c35cffb92f5a001f68186ee7140a733f477385f4f59d106984e9e9f57959577",
+    "frames": "af37b42a9216930d78454d9413d7ff64a1a5f7974bd6bf4d14f726dde471f062",
+    "contour": "3e46fd05b3087934b5bacae6b1ceaa96f9c24b83f6d8792a47612c39eccb15d9"
+   },
+   "compareWarm": {
+    "rawShaEqual": true,
+    "framesShaEqual": true,
+    "contourShaEqual": true
+   },
+   "readyEvents": 0,
+   "trackUrlsReadyIsNull": true,
+   "idbTotalRecords": 0,
+   "evalAttempts": 1
+  },
+  "SYN-06": {
+   "trackId": "f1rt-cold-SYN-06-20261216c",
+   "ms": {
+    "fetch": 27,
+    "ensure": 549,
+    "rawAfterEnsure": 0
+   },
+   "stabilizeHits": 1,
+   "pauseFunctions": [
+    "stabilizeFrames"
+   ],
+   "asserts": {
+    "wavShaOk": true,
+    "rawLenEqFramesLen": true,
+    "framesLenEqPointsLen": true,
+    "pointsLenEqTruthFrames": true,
+    "identitySampleRate": true,
+    "identityHop": true,
+    "identityFrameSize": true,
+    "identityGeneration": true,
+    "variantY": true,
+    "locationSearchEmpty": true,
+    "keysEqual": true,
+    "clearedAll": true,
+    "stabilizeHitsOne": true,
+    "pauseFunctionsStabilize": true,
+    "trackUrlsReadyNull": true,
+    "readyEventsZero": true,
+    "identityNoContentHash": true,
+    "identityNoAlgorithmVersion": true,
+    "rawShaColdEqWarm": true,
+    "framesShaColdEqWarm": true,
+    "contourShaColdEqWarm": true,
+    "rawAfterEnsureCacheHitFast": true
+   },
+   "sha256": {
+    "raw-frames.json": "3fe8ac0d4772629478aad633574065c0c19d95f2c347088b35847ff268333c50",
+    "f1-frames.json": "30613320e2c1b1a9bda060f9a528612471e4dbcd464fd2b3f341075deb0a47bb",
+    "f1-contour.json": "02a058a8e27dbb105f1416b4167d51bbf6d3024c19dbbb0c62527f1d79cf801a"
+   },
+   "warmSha": {
+    "raw": "3fe8ac0d4772629478aad633574065c0c19d95f2c347088b35847ff268333c50",
+    "frames": "30613320e2c1b1a9bda060f9a528612471e4dbcd464fd2b3f341075deb0a47bb",
+    "contour": "02a058a8e27dbb105f1416b4167d51bbf6d3024c19dbbb0c62527f1d79cf801a"
+   },
+   "compareWarm": {
+    "rawShaEqual": true,
+    "framesShaEqual": true,
+    "contourShaEqual": true
+   },
+   "readyEvents": 0,
+   "trackUrlsReadyIsNull": true,
+   "idbTotalRecords": 0,
+   "evalAttempts": 1
+  },
+  "SYN-07": {
+   "trackId": "f1rt-cold-SYN-07-20261216c",
+   "ms": {
+    "fetch": 24,
+    "ensure": 560,
+    "rawAfterEnsure": 0
+   },
+   "stabilizeHits": 1,
+   "pauseFunctions": [
+    "stabilizeFrames"
+   ],
+   "asserts": {
+    "wavShaOk": true,
+    "rawLenEqFramesLen": true,
+    "framesLenEqPointsLen": true,
+    "pointsLenEqTruthFrames": true,
+    "identitySampleRate": true,
+    "identityHop": true,
+    "identityFrameSize": true,
+    "identityGeneration": true,
+    "variantY": true,
+    "locationSearchEmpty": true,
+    "keysEqual": true,
+    "clearedAll": true,
+    "stabilizeHitsOne": true,
+    "pauseFunctionsStabilize": true,
+    "trackUrlsReadyNull": true,
+    "readyEventsZero": true,
+    "identityNoContentHash": true,
+    "identityNoAlgorithmVersion": true,
+    "rawShaColdEqWarm": true,
+    "framesShaColdEqWarm": true,
+    "contourShaColdEqWarm": true,
+    "rawAfterEnsureCacheHitFast": true
+   },
+   "sha256": {
+    "raw-frames.json": "13bed6e9743f1d58a96adbf311a7c6268e28fb8a5e9226add86bfd1cc73c6241",
+    "f1-frames.json": "495ebd62851e83d1f762efc33afd5bdbfacc0aabf9670aef2879d0667304c435",
+    "f1-contour.json": "b2e9ea7e512af07026301bdfeec708024b92465b8ba6625122998bcd0dce5173"
+   },
+   "warmSha": {
+    "raw": "13bed6e9743f1d58a96adbf311a7c6268e28fb8a5e9226add86bfd1cc73c6241",
+    "frames": "495ebd62851e83d1f762efc33afd5bdbfacc0aabf9670aef2879d0667304c435",
+    "contour": "b2e9ea7e512af07026301bdfeec708024b92465b8ba6625122998bcd0dce5173"
+   },
+   "compareWarm": {
+    "rawShaEqual": true,
+    "framesShaEqual": true,
+    "contourShaEqual": true
+   },
+   "readyEvents": 0,
+   "trackUrlsReadyIsNull": true,
+   "idbTotalRecords": 0,
+   "evalAttempts": 1
+  },
+  "SYN-08": {
+   "trackId": "f1rt-cold-SYN-08-20261216c",
+   "ms": {
+    "fetch": 20,
+    "ensure": 438,
+    "rawAfterEnsure": 0
+   },
+   "stabilizeHits": 1,
+   "pauseFunctions": [
+    "stabilizeFrames"
+   ],
+   "asserts": {
+    "wavShaOk": true,
+    "rawLenEqFramesLen": true,
+    "framesLenEqPointsLen": true,
+    "pointsLenEqTruthFrames": true,
+    "identitySampleRate": true,
+    "identityHop": true,
+    "identityFrameSize": true,
+    "identityGeneration": true,
+    "variantY": true,
+    "locationSearchEmpty": true,
+    "keysEqual": true,
+    "clearedAll": true,
+    "stabilizeHitsOne": true,
+    "pauseFunctionsStabilize": true,
+    "trackUrlsReadyNull": true,
+    "readyEventsZero": true,
+    "identityNoContentHash": true,
+    "identityNoAlgorithmVersion": true,
+    "rawShaColdEqWarm": true,
+    "framesShaColdEqWarm": true,
+    "contourShaColdEqWarm": true,
+    "rawAfterEnsureCacheHitFast": true
+   },
+   "sha256": {
+    "raw-frames.json": "a18a371a1530dab5f0d6990bc4384b28f1b6499acf57070175d2ce2f91d462b8",
+    "f1-frames.json": "31ff537a50140425cb483c1d11f7e683fcf901359b7e1205c2747fcf74d26fb8",
+    "f1-contour.json": "eb5ec695ccc775250b3ab2bbc753fa68725d56351907c23186b98dab820686f0"
+   },
+   "warmSha": {
+    "raw": "a18a371a1530dab5f0d6990bc4384b28f1b6499acf57070175d2ce2f91d462b8",
+    "frames": "31ff537a50140425cb483c1d11f7e683fcf901359b7e1205c2747fcf74d26fb8",
+    "contour": "eb5ec695ccc775250b3ab2bbc753fa68725d56351907c23186b98dab820686f0"
+   },
+   "compareWarm": {
+    "rawShaEqual": true,
+    "framesShaEqual": true,
+    "contourShaEqual": true
+   },
+   "readyEvents": 0,
+   "trackUrlsReadyIsNull": true,
+   "idbTotalRecords": 0,
+   "evalAttempts": 1
+  },
+  "SYN-09": {
+   "trackId": "f1rt-cold-SYN-09-20261216c",
+   "ms": {
+    "fetch": 31,
+    "ensure": 860,
+    "rawAfterEnsure": 0
+   },
+   "stabilizeHits": 1,
+   "pauseFunctions": [
+    "stabilizeFrames"
+   ],
+   "asserts": {
+    "wavShaOk": true,
+    "rawLenEqFramesLen": true,
+    "framesLenEqPointsLen": true,
+    "pointsLenEqTruthFrames": true,
+    "identitySampleRate": true,
+    "identityHop": true,
+    "identityFrameSize": true,
+    "identityGeneration": true,
+    "variantY": true,
+    "locationSearchEmpty": true,
+    "keysEqual": true,
+    "clearedAll": true,
+    "stabilizeHitsOne": true,
+    "pauseFunctionsStabilize": true,
+    "trackUrlsReadyNull": true,
+    "readyEventsZero": true,
+    "identityNoContentHash": true,
+    "identityNoAlgorithmVersion": true,
+    "rawShaColdEqWarm": true,
+    "framesShaColdEqWarm": true,
+    "contourShaColdEqWarm": true,
+    "rawAfterEnsureCacheHitFast": true
+   },
+   "sha256": {
+    "raw-frames.json": "811dfc482d472e6e709c9148eeab021d668540bcbd72f9e0e9d483f0cfa1eb33",
+    "f1-frames.json": "7504678a8b3d2bd1f5508b1cd2bb90a34e9294daa515e26ecffec1e9119954a4",
+    "f1-contour.json": "852944b9c1999fa2d344211fa9fcd7962a10044653c346899ee39dedb6ad1ec6"
+   },
+   "warmSha": {
+    "raw": "811dfc482d472e6e709c9148eeab021d668540bcbd72f9e0e9d483f0cfa1eb33",
+    "frames": "7504678a8b3d2bd1f5508b1cd2bb90a34e9294daa515e26ecffec1e9119954a4",
+    "contour": "852944b9c1999fa2d344211fa9fcd7962a10044653c346899ee39dedb6ad1ec6"
+   },
+   "compareWarm": {
+    "rawShaEqual": true,
+    "framesShaEqual": true,
+    "contourShaEqual": true
+   },
+   "readyEvents": 0,
+   "trackUrlsReadyIsNull": true,
+   "idbTotalRecords": 0,
+   "evalAttempts": 1
+  },
+  "SYN-10": {
+   "trackId": "f1rt-cold-SYN-10-20261216c",
+   "ms": {
+    "fetch": 14,
+    "ensure": 18,
+    "rawAfterEnsure": 0
+   },
+   "stabilizeHits": 1,
+   "pauseFunctions": [
+    "stabilizeFrames"
+   ],
+   "asserts": {
+    "wavShaOk": true,
+    "rawLenEqFramesLen": true,
+    "framesLenEqPointsLen": true,
+    "pointsLenEqTruthFrames": true,
+    "identitySampleRate": true,
+    "identityHop": true,
+    "identityFrameSize": true,
+    "identityGeneration": true,
+    "variantY": true,
+    "locationSearchEmpty": true,
+    "keysEqual": true,
+    "clearedAll": true,
+    "stabilizeHitsOne": true,
+    "pauseFunctionsStabilize": true,
+    "trackUrlsReadyNull": true,
+    "readyEventsZero": true,
+    "identityNoContentHash": true,
+    "identityNoAlgorithmVersion": true,
+    "rawShaColdEqWarm": true,
+    "framesShaColdEqWarm": true,
+    "contourShaColdEqWarm": true,
+    "rawAfterEnsureCacheHitFast": true
+   },
+   "sha256": {
+    "raw-frames.json": "d00b412a2011da76efe7781f1c020011cf6626420bfa4a15178492c3df0034f0",
+    "f1-frames.json": "6b934ab4856c58f93df88c77a0231e1106862650fbac9dcd704f369db0c60849",
+    "f1-contour.json": "e907dd84996001853cbde77ee383f3ad7272da2db6be4238592263a3b99489ed"
+   },
+   "warmSha": {
+    "raw": "d00b412a2011da76efe7781f1c020011cf6626420bfa4a15178492c3df0034f0",
+    "frames": "6b934ab4856c58f93df88c77a0231e1106862650fbac9dcd704f369db0c60849",
+    "contour": "e907dd84996001853cbde77ee383f3ad7272da2db6be4238592263a3b99489ed"
+   },
+   "compareWarm": {
+    "rawShaEqual": true,
+    "framesShaEqual": true,
+    "contourShaEqual": true
+   },
+   "readyEvents": 0,
+   "trackUrlsReadyIsNull": true,
+   "idbTotalRecords": 0,
+   "evalAttempts": 1
+  },
+  "SYN-11": {
+   "trackId": "f1rt-cold-SYN-11-20261216c",
+   "ms": {
+    "fetch": 21,
+    "ensure": 325,
+    "rawAfterEnsure": 0
+   },
+   "stabilizeHits": 1,
+   "pauseFunctions": [
+    "stabilizeFrames"
+   ],
+   "asserts": {
+    "wavShaOk": true,
+    "rawLenEqFramesLen": true,
+    "framesLenEqPointsLen": true,
+    "pointsLenEqTruthFrames": true,
+    "identitySampleRate": true,
+    "identityHop": true,
+    "identityFrameSize": true,
+    "identityGeneration": true,
+    "variantY": true,
+    "locationSearchEmpty": true,
+    "keysEqual": true,
+    "clearedAll": true,
+    "stabilizeHitsOne": true,
+    "pauseFunctionsStabilize": true,
+    "trackUrlsReadyNull": true,
+    "readyEventsZero": true,
+    "identityNoContentHash": true,
+    "identityNoAlgorithmVersion": true,
+    "rawShaColdEqWarm": true,
+    "framesShaColdEqWarm": true,
+    "contourShaColdEqWarm": true,
+    "rawAfterEnsureCacheHitFast": true
+   },
+   "sha256": {
+    "raw-frames.json": "d3577a7f0090507392d2cf14a359eae88904596e3f64822159ca9d2e1b34e5fb",
+    "f1-frames.json": "c70479369e32d2198a1ef42146736e597ea66a94d4e2dc5fe86c7940d74460fa",
+    "f1-contour.json": "ee8ade8289ce6080ac0ea56fc4d5fe9e4cf2abdf56f1ae17180ec962c98e391f"
+   },
+   "warmSha": {
+    "raw": "d3577a7f0090507392d2cf14a359eae88904596e3f64822159ca9d2e1b34e5fb",
+    "frames": "c70479369e32d2198a1ef42146736e597ea66a94d4e2dc5fe86c7940d74460fa",
+    "contour": "ee8ade8289ce6080ac0ea56fc4d5fe9e4cf2abdf56f1ae17180ec962c98e391f"
+   },
+   "compareWarm": {
+    "rawShaEqual": true,
+    "framesShaEqual": true,
+    "contourShaEqual": true
+   },
+   "readyEvents": 0,
+   "trackUrlsReadyIsNull": true,
+   "idbTotalRecords": 0,
+   "evalAttempts": 1
+  },
+  "SYN-12": {
+   "trackId": "f1rt-cold-SYN-12-20261216c",
+   "ms": {
+    "fetch": 18,
+    "ensure": 342,
+    "rawAfterEnsure": 0
+   },
+   "stabilizeHits": 1,
+   "pauseFunctions": [
+    "stabilizeFrames"
+   ],
+   "asserts": {
+    "wavShaOk": true,
+    "rawLenEqFramesLen": true,
+    "framesLenEqPointsLen": true,
+    "pointsLenEqTruthFrames": true,
+    "identitySampleRate": true,
+    "identityHop": true,
+    "identityFrameSize": true,
+    "identityGeneration": true,
+    "variantY": true,
+    "locationSearchEmpty": true,
+    "keysEqual": true,
+    "clearedAll": true,
+    "stabilizeHitsOne": true,
+    "pauseFunctionsStabilize": true,
+    "trackUrlsReadyNull": true,
+    "readyEventsZero": true,
+    "identityNoContentHash": true,
+    "identityNoAlgorithmVersion": true,
+    "rawShaColdEqWarm": true,
+    "framesShaColdEqWarm": true,
+    "contourShaColdEqWarm": true,
+    "rawAfterEnsureCacheHitFast": true
+   },
+   "sha256": {
+    "raw-frames.json": "8b51dd0efce85cc5b3dd39766bad3d3b6d376c75e8706fb539df1b433b146474",
+    "f1-frames.json": "3a0d5aa207e9259bf826d1137a55264dfe64e689cf0baeafbf10f95543fe80a8",
+    "f1-contour.json": "845df758cd396d51eab1e9e8449b1789e8992b2fcf5846086caba2648289a90e"
+   },
+   "warmSha": {
+    "raw": "8b51dd0efce85cc5b3dd39766bad3d3b6d376c75e8706fb539df1b433b146474",
+    "frames": "3a0d5aa207e9259bf826d1137a55264dfe64e689cf0baeafbf10f95543fe80a8",
+    "contour": "845df758cd396d51eab1e9e8449b1789e8992b2fcf5846086caba2648289a90e"
+   },
+   "compareWarm": {
+    "rawShaEqual": true,
+    "framesShaEqual": true,
+    "contourShaEqual": true
+   },
+   "readyEvents": 0,
+   "trackUrlsReadyIsNull": true,
+   "idbTotalRecords": 0,
+   "evalAttempts": 1
+  }
+ },
+ "summary": {
+  "ensureMsCold": {
+   "min": 18,
+   "max": 2099,
+   "sum": 7019
+  },
+  "warmRawMs": {
+   "min": 10,
+   "max": 1698,
+   "sum": 5862
+  },
+  "warmEnsureMs": {
+   "min": 2,
+   "max": 4
+  },
+  "rawAfterEnsureAllZero": true,
+  "rawShaEqWarm": 12,
+  "framesShaEqWarm": 12,
+  "contourShaEqWarm": 12,
+  "stabilizeHitsOne": 12
+ },
+ "proves": [
+  "cold-context ensureF1Source (fresh context per case, NO raw pre-call) executes decodeVocals + analyzeVocalsFrames + stabilizeFrames(1x) + buildF1Source/buildContour itself: ms.ensure 18-2099 ms (~warm raw + overhead), post-ensure analyzeVocalsFrames 0 ms cache-hit with raw SHA == warm raw SHA 12/12, frames/contour SHA == warm 12/12",
+  "condition 1 / 009 (a) closed: ensureF1Source end-to-end (cold decode) confirmed; warm rerun (20261216b) remains valid warm path with decode/analyze cache-hit qualified",
+  "numbers unchanged: same raw/frames/contour SHA; draft §4 11 PASS / 1 FAIL (SYN-08); overall draft FAIL (DRAFT thresholds, not gate)"
+ ],
+ "notVerifiable": [
+  "X variant, live-mic, perf/latency, other sr/hop, A/held-out — not measured",
+  "single cold run (12 cases, dev :3000); served modules 3/13 D1-base (10/13 no D1-base)",
+  "not QG PASS; not gate Phase 3b"
+ ],
+ "sha256": {
+  "cold_addendum.mjs": "c5dae5991927c2415a2cf250a55da7b00cfe057c13ad905d9777258c94cf382f",
+  "out/cold/cold-run.json": "4eeda23f23c8d74982f2908e996bff4de48b5a22514441451ae55b83234e4a97",
+  "report.md": "18c8c183a4c93552d8d4298d003926bf6c600b97121048b109bd585380291b2b"
+ }
+}

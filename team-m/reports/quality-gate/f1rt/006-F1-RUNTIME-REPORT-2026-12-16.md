@@ -1,9 +1,9 @@
 # 006 · F1 RUNTIME KNOWN-TRUTH REPORT · DESIGN v0.2 · 2026-12-16
 
-**Статус:** CANONICAL RERUN (provenance-fixed); отчёт v2 — ответ на CONFIRM WITH CONDITIONS (chain 001→002→001: STAGE3-001-RECONCILE `7beb4493295eb1a9…`, STAGE2-002 `d905ba4de7e761bd…`).
+**Статус:** отчёт v3 — CANONICAL RERUN + **cold-context addendum**; закрывает условия verify 702_1 (`702_1-F1-RUNTIME-VERIFY-2026-12-16.md`, SHA `d61085c47f9fe1f4012673f58717752e9881915217eee1d8f2d601fc5ff86c47`, §5.1–5.5). Ранее: CONFIRM WITH CONDITIONS chain 001→002→001 (STAGE3-001-RECONCILE `7beb4493295eb1a9…`, STAGE2-002 `d905ba4de7e761bd…`).
 **Автор:** 006 · **Основание:** 007 (2026-12-16 ~20:05); OWNER §22 (BLANKET GO); design v0.2 (`team-m/reports/quality-gate/702_1-F1-RUNTIME-KNOWN-TRUTH-VALIDATION-DESIGN-v0.2-2026-12-16.md`, SHA-256 `0727ae15f700e1b52cb3734485fcb4a77dfbceee99fd50b4f9cfbbe546bb6fec`, 132 стр.); CEO REPLY-06 (`6f461d2ee1810bf4…`).
 **Контур:** `F1-runtime` · **вариант:** `Y` · **пороги §4:** **DRAFT** — отчёт даёт «draft-оценку», **не gate / не QG PASS**. R1 (Chrome) — основной; R0 (Node) — контроль; один raw input на пару R1/R0.
-**Путь:** `team-m/reports/quality-gate/f1rt/006-F1-RUNTIME-REPORT-2026-12-16.md` (+`.json`) — **отмечается расхождение с design** (в дизайне указан путь `quality-gate/f1-runtime/`; фактически работали/лежим в `quality-gate/f1rt/`).
+**Путь:** `team-m/reports/quality-gate/f1rt/006-F1-RUNTIME-REPORT-2026-12-16.md` (+`.json`) и аддендум `006-F1-RUNTIME-COLD-ADDENDUM-2026-12-16.md` (+`.json`) — **отмечается расхождение с design** (в дизайне указан путь `quality-gate/f1-runtime/`; фактически работали/лежим в `quality-gate/f1rt/`).
 **Режим:** READ-ONLY для продукта — код/конфиги/`src/`/golden #1/rev 3.4 не менялись; артефакты только в `team-m/reports/quality-gate/f1rt/` (gitignored; не в `src/`, не в git).
 
 ---
@@ -17,6 +17,7 @@
 5. **Определения/метрики (УДАРЫ 2/3/4/6) заморожены:** `e_cents = point.cents − truthMidi*100` (¢), все MAE/bias/пороги в ¢; `truth.voiced = truth.frames[].voiced`; pairing строго по индексу; **hard assert `max|tSec − truth| ≤ 0.5 мс`** (`gridMaxAbsMs = 0.0`); `lag* = 0` фикс (argmin не пересчитывается); V3 events `n≥2/≥3/≥8`, `D_cov=((n−1)·1024+2048)/48000`; E-наборы (interior 50/100; SYN-10/11 — all; SYN-12 — inside truth segments; events — full sequence); F1 voiced = `contour.points[].voiced` (`cents!==null && conf>=0.5`) + отдельно `rowVoiced` и `depth>0.5 dropped`; **F-M6 primary** = design round-run n≥3, плюс отдельная диагностическая таблица **`contour.notes`** (product notes 300/2/128); **F-M7** — matched (overlap ≥50% truth-сегмента по interior-точкам, питч отдельно), gap-glue = точки до и после truth-тишины >50 мс и ≥1 внутри, печатаются `matchedF1Segments`, fragmentation, max unvoiced run; **F-M4b** — все truth-unvoiced + breakdown «край тона / чистая тишина»; **F-M5** — inherited разбивка ведущая/межтоновая, transient — первые 2 truth-grid кадра report-only; у каждого показателя N и знаменатель.
 6. **Отчёт (формулировки):** `served SHA` — **3/13 = D1-база** (`upcoming-notes`, `reference-line-feed`, `useLivePitchFeed`), остальные **10/13 — «нет D1-базы»**; source vs served раздельно; пороги §4 — **DRAFT / draft-оценка** (не gate, не QG PASS); **−6 дБ — KNOWN-S-FINDING** (не gate-FAIL, не блокирует; общий draft-вердикт **FAIL** из-за SYN-08 — формулировано точно); 58/1080 — report-only; SYN-13 нет; X нет; не смешано с offline med7nc/SYN/STAB-01; Phase 3b — NOT-VERIFIABLE / не gate; путь `f1rt/` (расхождение с design `f1-runtime` зафиксировано).
 7. **Числа:** canonical rerun дал те же raw-frames SHA (напр. SYN-01 `146041900bb5e4e8…`), те же R1/R0 frames/contour и те же F-M метрики/вердикты, что provisional-прогон (numbers unchanged; provisional-артефакт заменён).
+8. **Закрытие условий verify 702_1 (отчёт v3):** (a) §5.1/§5.5 — **cold-context addendum** (отдельный отчёт `006-F1-RUNTIME-COLD-ADDENDUM-2026-12-16.md`): свежий context/кейс, **без raw pre-call**, только `ensureF1Source`; ensure исполнил decode+analyze (ms 18–2099), после ensure raw-cache-hit 0 мс, `rawShaCold == rawShaWarm` 12/12, frames/contour SHA cold == warm 12/12, `stabilizeHits=1` — заявление «ensureF1Source end-to-end (cold decode)» подтверждено; (b) §5.2 — явная строка «SYN-08 F-M5 inherited и F-M4b — **одна находка 2/117** (кадры [140,210], t=3.008/4.5013), два статуса: F-M4b report-only; inherited gate FAIL (порог 0)» (в md и json связаны); (c) §5.3 — исправлено: `pageErrors: 0` ×12, но `consoleErrors` содержит `401 Failed to load resource` в **10/12** (dev auth refresh; resource load, не F1-ошибка; не assert); (d) §5.4 — `lag* = 0` помечен как **declared (не measured)**.
 
 ---
 
@@ -33,11 +34,15 @@
 | **`r1_capture.mjs` (scriptSha)** | `c6e761fb1b21d1ee193b24b4be7cda07dbf0834f174cb8ce10e012f44a4a78b1` — == `r1-run.scriptSha` (`c6e761fb1b21d1ee193b24b4be7cda07dbf0834f174cb8ce10e012f44a4a78b1`) |
 | `r0.test.ts` | `6d8c71f860b6c60851439cb7ab0f8d84a390d5b1b8f954dfa6acf45971782001` |
 | `vitest.config.ts` | `21d998f5a7493a8254e21a374d5c117678c8ecc9753177e52e47c25fe4332352` |
-| `validate_f1rt.py` | `05eb1294c75e0e3b1ed30f6030d77b528c1d7e44f663d4daa8a1356ef7f636b8` |
+| `validate_f1rt.py` | `6df5a29c1aac3988ecc418c1a632fca3d759193092c3005648e8f7e98dcd1768` |
 | `out/r1-run.json` | `3aa35c01b52ab178e7d8306867cff465b89a6df0bc36ac8235e14533634c397c` |
 | `out/r0-compare.json` | `49d73fb2b861b00e29e4bd49691c17d94cab742ec983ce0fb5b3ab75dc6a2b50` |
-| `out/validation.json` | `55d3c6701d3c604ec810bcc121e91c3ffe848d8ab71a18623f92c4e129713159` |
+| `out/validation.json` | `6b425ee4f2a0122e3b732757562c25a55703807a47c5e3e8452ede7e8ea6beac` |
 | `out/validation.log` | `60985a3a27dca421b762a44468db1d69da8dc460b89ce54dd9c79bb14a74b936` |
+| `cold_addendum.mjs` | `c5dae5991927c2415a2cf250a55da7b00cfe057c13ad905d9777258c94cf382f` |
+| `out/cold/cold-run.json` | `4eeda23f23c8d74982f2908e996bff4de48b5a22514441451ae55b83234e4a97` |
+| `006-F1-RUNTIME-COLD-ADDENDUM-2026-12-16.md` | `18c8c183a4c93552d8d4298d003926bf6c600b97121048b109bd585380291b2b` |
+| `006-F1-RUNTIME-COLD-ADDENDUM-2026-12-16.json` | `60e3002dc3d8ba8b84326f9990ba8f7bf25179f0941d9e9ab5648dcb2aa87bf9` |
 
 **R1-прогон:** `runId = 20261216b`; started `2026-12-16T16:59:23.826Z` → ended `2026-12-16T16:59:56.656Z`; UA: `Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36`; `pageUrl = http://localhost:3000/beLive/`; `locationSearch = ''`; `rawBeforeEnsure = True`.
 
@@ -79,7 +84,7 @@ python3 team-m/reports/quality-gate/f1rt/validate_f1rt.py                 # F-M1
 - **Счётчик `stabilizeFrames` (CDP):** breakpoint на served `upcoming-notes.ts` (lineNumber 195, `const out = frames.map(...)`); **`stabilizeHits == 1`, `pauseFunctions == ["stabilizeFrames"]` (12/12)**; cache-check: `cacheCheckSameObject == true`, `cacheCheckSameContour == true`, `cacheCheckExtraPauses == 0` → повторный вызов на том же ключе — кэш, без нового stabilize.
 - **Механические assert'ы** (`r1-run.asserts`, `allPassed: true`): wavSha==manifest 12/12; rawLen==framesLen==pointsLen==truthFrames 12/12; stabilizeHits==1 12/12; pauseFunctions 12/12; cacheSameObject 12/12; keysEqual 12/12; trackUrlsReadyNull 12/12; readyEventsZero 12/12; identity 48000/1024/2048/gen1/variant Y/locationSearch=='' — per case; `assert failures: []`.
 - **Изоляция — наблюдения (per case):** `trackUrlsReady == null` (12/12); `belive:track-urls-ready` events == 0 (12/12, слушатель через `addInitScript`); `indexedDB.databases()` = `["TextAppDB","TextAppDB_DEV","beLive_journal"]`; **`idbTotalRecords == 0`** (TextAppDB_DEV: app_state 0 / my_music 0 / temp_audio_files 0 / tracks 0; beLive_journal.practice_log 0; TextAppDB stores[]) → persistent F1-кэш не читался; `installF1Precompute` snapshot: `readReadySnapshot()` = `window.__belive.trackUrlsReady` = null (событий нет → state idle).
-- `pageErrors: 0` ×12; `consoleErrors: 0`; served/source SHA — §1.
+- `pageErrors: 0` ×12; **`consoleErrors`: `Failed to load resource: 401` (dev auth refresh endpoint /auth/refresh) в 10/12 кейсах** (без него: SYN-03, SYN-04) — resource load, не F1-ошибка; в asserts не входит. served/source SHA — §1. (В cold addendum — 401 в 9/12; pageErrors 0.)
 
 | ID | trackId | rawLen=frames=points | truthFrames | segs/notes | fetch/raw/ensure/cacheCheck мс | stabilizeHits | cacheSame | keysEq | wavShaOk | readyEv | idbTotal | raw sha16 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -95,6 +100,13 @@ python3 team-m/reports/quality-gate/f1rt/validate_f1rt.py                 # F-M1
 | SYN-10 | `f1rt-SYN-10-20261216b` | 92/92/92 | 92 | 0/0 | 8/10/2/0 | 1 | true | true | true | 0 | 0 | `d00b412a2011da76` |
 | SYN-11 | `f1rt-SYN-11-20261216b` | 289/289/289 | 289 | 40/10 | 15/354/3/0 | 1 | true | true | true | 0 | 0 | `d3577a7f00905073` |
 | SYN-12 | `f1rt-SYN-12-20261216b` | 280/280/280 | 280 | 7/7 | 15/277/3/0 | 1 | true | true | true | 0 | 0 | `8b51dd0efce85cc5` |
+
+### 3A. Cold-context addendum (условие 1 verify 702_1 / 009 (a)) — отдельный отчёт `006-F1-RUNTIME-COLD-ADDENDUM-2026-12-16.md` (+`.json`)
+
+- **Цель:** закрыть вопрос «круговой схемы»: в warm rerun raw снимался ДО ensure, поэтому внутри ensure `decodeVocals` (pcmCache hit) и `analyzeVocalsFrames` (vocalsFrameCache hit) были cache-hit — ensure исполнял только stabilize+buildContour. **Cold run:** свежий browser context на кейс, **без raw pre-call**, единственный F1-вызов — `ensureF1Source({url: blobUrl, trackId: f1rt-cold-SYN-xx-20261216c, generation: 1, opts: {chunkSec: 0.25}})`.
+- **Результат (12/12, runId `20261216c`, scriptSha `c5dae599…` == файл):** `ms.ensure` **18–2099 мс** (Σ 7019; ≈ warm raw Σ 5862 + оверхед) — cold decode+analyze реально внутри ensure; после ensure `analyzeVocalsFrames` — **0 мс** (cache-hit) и её raw SHA == warm raw SHA **12/12**; frames/contour SHA cold == warm **12/12**; `stabilizeHits == 1` (pause `stabilizeFrames`) 12/12; `cleared` все true; `trackUrlsReady == null` 12/12; events 0 12/12; IDB records 0 12/12; `pageErrors: 0` 12/12 (console 401 9/12); `evalAttempts 1` 12/12; asserts `allPassed: true`.
+- **Вывод:** `ensureF1Source` end-to-end (decode → analyzeVocalsFrames → stabilizeFrames → buildF1Source → buildContour) **подтверждён** cold-context addendum; warm rerun (20261216b) — валидный warm-путь (decode/analyze cache-hit квалифицированы). Числа не менялись.
+- **TREE cold:** before head `37f3240` (dirty 466, src porcelain 82) → after head `e07b10b` (dirty 465, src porcelain 82) — HEAD сменился внешним `_h`-снимком 007 (`team-m/HANDOFFS/HANDOFF-CURRENT.md`; `git diff 37f3240 e07b10b -- src/` пуст; src porcelain 82→82).
 
 ## 4. R0 (Node, контроль) vs R1 — один raw input; identity из call-meta (v2)
 
@@ -123,7 +135,7 @@ Params Y (из identity SYN-01): `{"sampleRateHz": 48000, "hopSamples": 1024, "c
 ## 5. Замороженные определения и знаменатели (design §3 / 002)
 
 - `e_cents_i = point.cents_i − truthMidi_i · 100` **¢**; все пороги/MAE/bias — в ¢ (смешения st/¢ нет). `truthMidi` — `truth.frames[].midi`; `truth.voiced = truth.frames[].voiced` (не переопределяется). **Pairing строго по индексу**; hard assert `max|point.tSec − truth.timeSec| ≤ 0.5 мс` (по всем 12: `gridMaxAbsMs = 0.0`).
-- **`lag* = 0`** зафиксирован (truth на той же сетке; argmin MAE не пересчитывается; ≠0 — только диагностика).
+- **`lag* = 0` — declared (не measured)**: truth на той же сетке (pairing по индексу); argmin MAE не пересчитывался; ≠0 — только диагностика.
 - **F1 voiced** = `contour.points[].voiced` (`cents !== null && conf >= lineConfFloor(0.5)`); отдельно `rowVoiced` = `f1-frames.json` `voiced` (`f1RowsToFrames`: `midi!==null`) и `depth>0.5 dropped` = row voiced c `depth>0.5` (conf<0.5); assert `rowVoiced − depth>0.5 = pointVoiced` (таблица §6.3).
 - **V3 events:** строгие последовательные run парных octave-like точек одного знака (`950 ≤ |e_cents| ≤ 1450`); `n≥2` event / `n≥3` sustained / `n≥8` long; `D_cov = ((n−1)·1024+2048)/48000` мс; octave-like `[950,1450]¢`, gross `200<|e|<950`, far `|e|≥1450`.
 - **E-наборы (заморожены):** interior `[t0+edge, t1−edge]`, edge 50 мс (SYN-02 — 100 мс); SYN-10, SYN-11 — все кадры; SYN-12 — кадры внутри truth-сегментов; frame-метрики — по E; events — по полной последовательности кейса.
@@ -131,7 +143,7 @@ Params Y (из identity SYN-01): `{"sampleRateHz": 48000, "hopSamples": 1024, "c
 - **F-M5 (SYN-08):** gate = первый `contour.points[].voiced` с центром в truth-tone (t ≥ t0), `|e_cents| ≤ 25¢` по повторам (N = 5 tone-сегментов); **inherited** = F1 voiced с центром в truth-unvoiced (разбивка `leading` / `inter_tone`, знаменатель — truth-unvoiced кадры соответствующей тишины); **transient** = первые 2 truth-grid кадра после тишины (report-only, отдельная категория). SYN-12 delay — N=2 truth octave-jump steps.
 - **F-M6 (SYN-11):** primary = design round-run (run voiced F1-точек с постоянным `round(cents/100)`, n≥3; match: overlap ≥50% + |Δmidi|=0 exact / ≤1 near / ≥9.5 octave-note; precision / detected, recall / truth notes); **`contour.notes` (product notes 300/2/128) — отдельная диагностическая таблица, не gate**.
 - **F-M7:** matched truth = F1-сегмент покрывает ≥50 % truth-сегмента по truth-grid кадрам (interior-точки; питч отдельно); gap-glue = F1-сегмент имеет точки до и после truth-тишины >50 мс и ≥1 точку внутри неё (ден. N truth-тишин >50 мс); печатаются `matchedTruthSegments`, `matchedF1Segments`, fragmentation = N F1 / N truth, max unvoiced run (абс.).
-- **F-M8:** `lag* = 0`; `gridMaxAbsMs`; `biasMedianCents = median(e_cents)` / N paired.
+- **F-M8:** `lag* = 0` (declared, not measured); `gridMaxAbsMs`; `biasMedianCents = median(e_cents)` / N paired.
 - **Type-7 quantiles**; один прогон; всё в ¢.
 
 ## 6. Таблицы по 12 кейсам — R1 (F-M, draft-оценка)
@@ -246,6 +258,7 @@ Params Y (из identity SYN-01): `{"sampleRateHz": 48000, "hopSamples": 1024, "c
 | 5 | 80 | 304 | 26.26 | NO | 26.26¢ / 0.8438; 1.68¢ / 0.9804 |
 
 **inherited (gate = 0):** total **2** / 117 truth-unvoiced кадров в тишине; разбивка: **leading** 0 / 23 (0.0 %) · **inter_tone** 2 / 94 (2.1277 %) — индексы [140, 210] (t = [3.008, 4.5013] с).
+- **ОДНА находка — два статуса (verify 702_1 §5.2):** SYN-08 **F-M5 inherited и F-M4b** — одна находка **2/117** (индексы [140,210], t=3.008/4.5013); статусы: **F-M4b — report-only**, **inherited — gate FAIL (порог 0)**. В `validation.json`: `cases['SYN-08'].details.sameFinding`, `F-M4b.sameFinding` и `F-M5.inherited.sameFinding` (sameIndices=true).
 
 ### 7.4 SYN-09 — per-segment (F-M1/F-M4) и SNR0 (report-only INCONCLUSIVE)
 
@@ -304,6 +317,7 @@ F-M6 primary summary: truth notes 40, detected 35, precision 100.0 %, recall 87.
 ## 9. Находки / отклонения (для QG; код не менялся)
 
 - **SYN-08 FAIL (единственный):** (a) первый voiced-кадр после тишины >25 ¢ на 5-м повторе (attack 80 мс): 26.26 ¢ (прочие 7.36 / 13.74 / 6.26 / 11.91); (b) inherited = 2 — оба **межтоновые** (leading 0/23; inter_tone 2/94: кадры 140 @3.008, 210 @4.5013 с — окно 2048 сэмплов (42.67 мс) задевает хвост предыдущей фразы). Прочее: coverage 100 %, F-M1 interior max 0.3829 ¢, gap-glue 0, segment recall 100 %.
+- **SYN-08 — одна находка, два статуса (verify §5.2):** F-M5 inherited и F-M4b — одни и те же кадры 2/117 ([140,210], t=3.008/4.5013); F-M4b — report-only; inherited — gate FAIL (порог 0).
 - **SYN-07 −6 дБ — KNOWN-S-FINDING** (не gate-FAIL): субгармоника f0/2 −6 дБ → октава вниз на всю фразу (178/178 interior, median 1199.996 ¢; 2 sustained octave-down n=93, D_cov 2026.67 мс). Gate −12 дБ PASS. На общий draft-вердикт не влияет (FAIL — по SYN-08).
 - **SYN-01 boundary probes (report-only):** 58 Гц — 0/89 paired; 1080 Гц — 89/89 octave-down 1199.9001 ¢. In-range 12 тонов — PASS (coverage 100 %, max 0.3818 ¢, 0 octave, 0 sustained, recall 100 %).
 - **SYN-09 SNR0 coverage-эффект:** F1 `lineConfFloor 0.5` отбрасывает 136 row-voiced точек (rowVoiced 564 → pointVoiced 428); при SNR0 coverage white 1.12 %, pink 55.06 %; SNR20/10 coverage 100 %. SNR0 — INCONCLUSIVE (report-only).
@@ -314,7 +328,7 @@ F-M6 primary summary: truth notes 40, detected 35, precision 100.0 %, recall 87.
 ## 10. Что доказывает / НЕ доказывает; NOT-VERIFIABLE / ограничения
 
 **Доказывает (F1 runtime known-truth, S):**
-- `ensureF1Source` в реальном Chrome (dev :3000; served-модули; **3/13 = D1-база, 10/13 — нет D1-базы**) вызывается на 12 SYN WAV end-to-end (decode → analyzeVocalsFrames → stabilizeFrames → buildF1Source → buildContour, вариант Y) без правок продукта; результат — `F1Source.frames/contour` с зафиксированными identity/optionsKey/generation; provenance: scriptSha==файл, tree before/after, pageUrl, callOrder, asserts (12/12).
+- `ensureF1Source` в реальном Chrome (dev :3000; served-модули; **3/13 = D1-база, 10/13 — нет D1-базы**) на 12 SYN WAV, вариант Y, без правок продукта; результат — `F1Source.frames/contour` с зафиксированными identity/optionsKey/generation; provenance: scriptSha==файл, tree before/after, pageUrl, callOrder, asserts (12/12). **End-to-end (decode → analyzeVocalsFrames → stabilizeFrames → buildF1Source → buildContour) подтверждён cold-context addendum:** в warm rerun decode/analyze внутри ensure были cache-hit (raw pre-call; keysEqual 12/12), в cold rerun (fresh context, без raw pre-call, только ensure) `ms.ensure` 18–2099 мс — decode+analyze внутри ensure, после ensure raw-cache-hit 0 мс == warm raw SHA 12/12, frames/contour SHA == warm 12/12, stabilizeHits 1.
 - Изоляция R1: свежий context/кейс, явная очистка кэшей, `cleared` все true; trackId уникален; `generation:1`; `locationSearch=""`, DEV=true, variant=Y; trackUrlsReady==null, события `belive:track-urls-ready`=0, IDB пуст (records 0, app_state 0); **`stabilizeFrames` ровно 1 вызов/кейс** (CDP breakpoint; pause fn `stabilizeFrames`); cache-check — тот же объект, без нового pause.
 - **R0 (Node pure tail) от того же raw input (rawShaR1==rawShaR0 12/12) == R1** (frames+contour, SHA-equal, 12/12); identity R0 берёт из call-meta; `ensureF1Source` не вносит отличий относительно pure tail.
 - F-M1..F-M8 посчитаны с раздельными знаменателями; draft-оценка §4: 11 PASS / 1 FAIL (SYN-08); общий draft-вердикт FAIL — draft-оценка (пороги DRAFT, не gate/не QG PASS).
@@ -326,7 +340,7 @@ F-M6 primary summary: truth notes 40, detected 35, precision 100.0 %, recall 87.
 **NOT-VERIFIABLE / ограничения:**
 - X-вариант не запускался (design: только Y для основного QG) → X: NOT-VERIFIABLE. SYN-13 нет.
 - live-mic путь (`yin-processor`/N-02), resize/визуальный рендер, производительность/латентность, другие sr/hop — не измерялись.
-- R1 — один канонический прогон на 12 кейсов (fresh context/кейс); повторный R1 не выполнялся (R0==R1 exact на том же raw). E-политика: interior 50/100 мс; SYN-10/11 all; SYN-12 inside truth segments; events — full sequence; `lag*=0` фиксирован. `raw-frames.json` снят `/analyzeVocalsFrames(blobUrl,{chunkSec:0.25})` ДО `ensureF1Source` — тот же optsKey (`keysEqual` true), поэтому внутри ensure — cache-hit; отдельного независимого capture не было (один raw input по дизайну C).
+- R1 — один канонический warm-прогон на 12 кейсов (fresh context/кейс) + один cold-context addendum прогон (12 кейсов); повторных R1 не было (R0==R1 exact на том же raw). E-политика: interior 50/100 мс; SYN-10/11 all; SYN-12 inside truth segments; events — full sequence; `lag*=0` — declared (не measured). В warm rerun `raw-frames.json` снят `/analyzeVocalsFrames(blobUrl,{chunkSec:0.25})` ДО `ensureF1Source` — тот же optsKey (`keysEqual` true), поэтому внутри ensure decode/analyze — cache-hit (один raw input по дизайну C; cold addendum отдельно доказывает cold decode внутри ensure).
 - `F-M4b false voicing` — по всем truth-unvoiced кадрам кейса (breakdown edge/cleanSilence) — report (не gate, кроме SYN-10 ≤1 %). `contour.notes` — диагностика, не F-M6 gate. `F-M6`-детекция — design round-run (упрощённая реализация QG M8: exact |Δmidi|=0, near ≤1 st отдельно).
 
 ## 11. Артефакты (`team-m/reports/quality-gate/f1rt/`, gitignored)
@@ -334,6 +348,7 @@ F-M6 primary summary: truth notes 40, detected 35, precision 100.0 %, recall 87.
 - Скрипты: `r1_capture.mjs` (sha ниже), `r0.test.ts`, `vitest.config.ts`, `validate_f1rt.py`
 - `out/SYN-xx/`: `raw-frames.json` (вход R0), `f1-frames.json`, `f1-contour.json` (R1), `r0-frames.json`, `r0-contour.json` (R0), `call-meta.json` (trackId/generation/optionsKey/variant/served+source SHA/timings/stabilizeHits/asserts)
 - Свод: `out/r1-run.json`, `out/r0-compare.json`, `out/validation.json`, `out/validation.log`
+- **Cold addendum:** `cold_addendum.mjs`, `out/cold/SYN-xx/{raw-frames,f1-frames,f1-contour,call-meta}.json` (×12), `out/cold/cold-run.json`; отчёт `006-F1-RUNTIME-COLD-ADDENDUM-2026-12-16.md` (+`.json`)
 - Отчёт: `006-F1-RUNTIME-REPORT-2026-12-16.md` (+`.json`); копии — bridge outbox и `board/006/`.
 
 **SHA-256 (ключевые):**
@@ -343,10 +358,14 @@ F-M6 primary summary: truth notes 40, detected 35, precision 100.0 %, recall 87.
 | `r1_capture.mjs` | `c6e761fb1b21d1ee193b24b4be7cda07dbf0834f174cb8ce10e012f44a4a78b1` |
 | `r0.test.ts` | `6d8c71f860b6c60851439cb7ab0f8d84a390d5b1b8f954dfa6acf45971782001` |
 | `vitest.config.ts` | `21d998f5a7493a8254e21a374d5c117678c8ecc9753177e52e47c25fe4332352` |
-| `validate_f1rt.py` | `05eb1294c75e0e3b1ed30f6030d77b528c1d7e44f663d4daa8a1356ef7f636b8` |
+| `validate_f1rt.py` | `6df5a29c1aac3988ecc418c1a632fca3d759193092c3005648e8f7e98dcd1768` |
 | `out/r1-run.json` | `3aa35c01b52ab178e7d8306867cff465b89a6df0bc36ac8235e14533634c397c` |
 | `out/r0-compare.json` | `49d73fb2b861b00e29e4bd49691c17d94cab742ec983ce0fb5b3ab75dc6a2b50` |
-| `out/validation.json` | `55d3c6701d3c604ec810bcc121e91c3ffe848d8ab71a18623f92c4e129713159` |
+| `out/validation.json` | `6b425ee4f2a0122e3b732757562c25a55703807a47c5e3e8452ede7e8ea6beac` |
 | `out/validation.log` | `60985a3a27dca421b762a44468db1d69da8dc460b89ce54dd9c79bb14a74b936` |
+| `cold_addendum.mjs` | `c5dae5991927c2415a2cf250a55da7b00cfe057c13ad905d9777258c94cf382f` |
+| `out/cold/cold-run.json` | `4eeda23f23c8d74982f2908e996bff4de48b5a22514441451ae55b83234e4a97` |
+| `006-F1-RUNTIME-COLD-ADDENDUM-2026-12-16.md` | `18c8c183a4c93552d8d4298d003926bf6c600b97121048b109bd585380291b2b` |
+| `006-F1-RUNTIME-COLD-ADDENDUM-2026-12-16.json` | `60e3002dc3d8ba8b84326f9990ba8f7bf25179f0941d9e9ab5648dcb2aa87bf9` |
 
-— 006, 2026-12-16 (canonical rerun; report v2)
+— 006, 2026-12-16 (report v3: canonical rerun + cold-context addendum; conditions verify 702_1 закрыты)

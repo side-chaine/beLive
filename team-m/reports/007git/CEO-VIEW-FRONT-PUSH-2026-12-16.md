@@ -223,3 +223,21 @@
 - **src/:** без изменений (`git diff ceo-view~1 ceo-view -- src` = 0 файлов); медиа/png не добавлялись.
 - **Pregate:** `tsc --noEmit` 0 ошибок ✓; `vite build` ✓. Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316) — тот же baseline; push не блокируют.
 - **Remote:** `ceo-view` = `a6a30a2`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).
+
+---
+
+# Update 12 · 2026-12-16 20:24 MSK — OWNER §22–23 (design v0.2 accepted, F1 runtime GO), F1 runtime rerun (provisional), chain-f1rt итог
+
+- **GO:** OWNER OK через 007 ~20:20 (OWNER §22–23, design v0.2 accepted, F1 runtime canonical rerun + chain-f1rt итог, state 20:15; push только `ceo-view`).
+- **Коммит:** `c5419b277c385c5a66d5702512e8741d26652c67` (parent `a6a30a2`), message `ceo-view snapshot 2026-12-16 20:24 MSK — OWNER §22–23 (design v0.2 accepted, F1 runtime GO), F1 runtime rerun (provisional), chain-f1rt итог`, tree `6d13cf3bd5e2a36f0739c74d7fd7ffd4d62b354b`, 6 371 файл / 115 785 943 B.
+- **Push:** OK `a6a30a2..c5419b2 ceo-view -> ceo-view` (marker `task=ceo-view-front-2026-12-16-l`); журнал `PUSH ALLOW … sha=c5419b2…` (20:25:31).
+- **CEO-фронт:** CEO-BRANCH = 70 файлов (было 54); `SHA256SUMS.txt` = `563d46ff81744fa6aa9d06a2f750987796ebdebb7661d6616fe60e8cdbd1901f` (67 записей); docs/ceo-view = 75 записей (70 фронт + 5 архив).
+- **Проверка blob'ов (все через SHA256SUMS, `hash-object --no-filters`):** 67/67 совпали, 0 mismatches. Точечно: `01-STATE.md` = `803a3710…195a04` ✓, `00-_ceo.md` = `f19285eb…c1bceb` ✓, `04-PENDING-APPROVAL.md` = `bba49d1c…c9fde73` ✓, `08-CHANGES.md` = `a360b114…0f32af` ✓, `00-README.md` = `386d8201…3b9805` ✓, `09-OWNER-DECISIONS.md` = `3f346fe2…6a94da` ✓ (§1–23).
+- **stateSha:** живой `team-m/ceo/CEO-VIEW.md` = `803a3710120f45a53824f1a364eb05758cc345a36d320a902936798829195a04` = `01-STATE.md`.
+- **Новое в `05-QG-F1-v0.2/`:** `702_1-F1-RUNTIME-KNOWN-TRUTH-VALIDATION-DESIGN-v0.2-2026-12-16.md`, `702_1-QG-F1-v0.2.3-OPEN-ITEMS-NOTE-2026-12-16.md`, `f1rt/` (006 F1-runtime report md+json, `r1_capture`, `r0.test`, `validate`, `vitest.config`, `out/r1-run.json`, `r0-compare`, `validation.json`, `validation.log`), `chain-f1rt/` (STAGE1–4).
+- **Вес/медиа:** в CEO-BRANCH медиа/файлов >2 МБ нет (макс. 148 КБ — `006-F1-RUNTIME-REPORT…json`); WAV в снапшот не попали (0 wav); тяжёлые out из `team-m/reports/quality-gate/**` отсечены фильтром 2 МБ.
+- **commit HEAD sync:** в `00-README/00-_ceo/01-STATE/04-PENDING/08-CHANGES` HEAD = `a6a30a2f` (19:14); строка 19:25 в `08-CHANGES` = commit `a6a30a2`.
+- **Diff:** 89 файлов `team-m/reports` (f1rt/chain-f1rt и пр.), 32 `team-m/ceo`, 25 `docs/ceo-view`.
+- **src/:** без изменений (`git diff ceo-view~1 ceo-view -- src` = 0 файлов).
+- **Pregate:** `tsc --noEmit` 0 ошибок ✓; `vite build` ✓. Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316) — тот же baseline; push не блокируют.
+- **Remote:** `ceo-view` = `c5419b2`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).

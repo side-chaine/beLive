@@ -20,7 +20,7 @@
   "E sets": "interior [t0+edge, t1-edge]: edge 50 ms (SYN-02: 100 ms); SYN-10/11 — all frames; SYN-12 — frames inside truth segments",
   "octave-like": "[950,1450] cents; gross: 200<|e|<950; far: |e|>=1450",
   "events": "V3 strict runs over consecutive point indices (paired, octave-like, same sign): n>=2 event, n>=3 sustained, n>=8 long; D_cov=((n-1)*1024+2048)/48000 ms (computed on the full case sequence)",
-  "lag": "lag* = 0 fixed (truth on the same hop-1024 grid)"
+  "lag": "lag* = 0 — DECLARED (not measured): truth on the same hop-1024 grid; argmin MAE not recomputed"
  },
  "cases": {
   "SYN-01": {
@@ -127,6 +127,8 @@
    },
    "F-M8": {
     "lag": 0,
+    "lagDeclared": true,
+    "lagMeasured": false,
     "gridMaxAbsMs": 0.0,
     "biasMedianCents": 0.0139,
     "N": 1158
@@ -525,6 +527,8 @@
    },
    "F-M8": {
     "lag": 0,
+    "lagDeclared": true,
+    "lagMeasured": false,
     "gridMaxAbsMs": 0.0,
     "biasMedianCents": 0.027,
     "N": 524
@@ -679,6 +683,8 @@
    },
    "F-M8": {
     "lag": 0,
+    "lagDeclared": true,
+    "lagMeasured": false,
     "gridMaxAbsMs": 0.0,
     "biasMedianCents": 6.3298,
     "N": 85
@@ -797,6 +803,8 @@
    },
    "F-M8": {
     "lag": 0,
+    "lagDeclared": true,
+    "lagMeasured": false,
     "gridMaxAbsMs": 0.0,
     "biasMedianCents": 0.0107,
     "N": 178
@@ -913,6 +921,8 @@
    },
    "F-M8": {
     "lag": 0,
+    "lagDeclared": true,
+    "lagMeasured": false,
     "gridMaxAbsMs": 0.0,
     "biasMedianCents": 0.0106,
     "N": 356
@@ -1029,6 +1039,8 @@
    },
    "F-M8": {
     "lag": 0,
+    "lagDeclared": true,
+    "lagMeasured": false,
     "gridMaxAbsMs": 0.0,
     "biasMedianCents": 0.0099,
     "N": 356
@@ -1180,6 +1192,8 @@
    },
    "F-M8": {
     "lag": 0,
+    "lagDeclared": true,
+    "lagMeasured": false,
     "gridMaxAbsMs": 0.0,
     "biasMedianCents": -600.0443,
     "N": 356
@@ -1324,6 +1338,14 @@
       "falseVoiced": 0,
       "pct": 0.0
      }
+    },
+    "sameFinding": {
+     "note": "same finding as F-M5 inherited (SYN-08): 2/117, indices [140,210]; F-M4b report-only; inherited gate FAIL (threshold 0)",
+     "indices": [
+      140,
+      210
+     ],
+     "sameIndicesAsF_M5_inherited": true
     }
    },
    "F-M4c": {
@@ -1333,11 +1355,32 @@
    },
    "F-M8": {
     "lag": 0,
+    "lagDeclared": true,
+    "lagMeasured": false,
     "gridMaxAbsMs": 0.0,
     "biasMedianCents": 0.0165,
     "N": 210
    },
    "details": {
+    "sameFinding": {
+     "note": "SYN-08 F-M5 inherited and F-M4b — ONE finding 2/117 (indices [140,210], t=3.008/4.5013); two statuses: F-M4b report-only; inherited gate FAIL (threshold 0)",
+     "sameFinding": true,
+     "count": 2,
+     "denominator_truthUnvoiced": 117,
+     "indices": [
+      140,
+      210
+     ],
+     "times": [
+      3.008,
+      4.5013
+     ],
+     "sameIndicesAsF_M4b": true,
+     "statuses": {
+      "F_M4b": "report-only",
+      "inherited": "gate FAIL (threshold 0)"
+     }
+    },
     "repeats": [
      {
       "repeat": 1,
@@ -1506,6 +1549,13 @@
    },
    "F-M5": {
     "kind": "boundary_firstVoiced_inherited_transient",
+    "sameFindingAsF_M4b": {
+     "note": "same finding as F-M4b (SYN-08): 2/117, indices [140,210]; inherited gate FAIL (threshold 0); F-M4b report-only",
+     "indices": [
+      140,
+      210
+     ]
+    },
     "firstVoicedECents": [
      7.36,
      13.74,
@@ -1547,6 +1597,25 @@
         4.5013
        ],
        "pct": 2.1277
+      }
+     },
+     "sameFinding": {
+      "note": "SYN-08 F-M5 inherited and F-M4b — ONE finding 2/117 (indices [140,210], t=3.008/4.5013); two statuses: F-M4b report-only; inherited gate FAIL (threshold 0)",
+      "sameFinding": true,
+      "count": 2,
+      "denominator_truthUnvoiced": 117,
+      "indices": [
+       140,
+       210
+      ],
+      "times": [
+       3.008,
+       4.5013
+      ],
+      "sameIndicesAsF_M4b": true,
+      "statuses": {
+       "F_M4b": "report-only",
+       "inherited": "gate FAIL (threshold 0)"
       }
      }
     },
@@ -1694,6 +1763,8 @@
    },
    "F-M8": {
     "lag": 0,
+    "lagDeclared": true,
+    "lagMeasured": false,
     "gridMaxAbsMs": 0.0,
     "biasMedianCents": 2.8894,
     "N": 406
@@ -1918,6 +1989,8 @@
    },
    "F-M8": {
     "lag": 0,
+    "lagDeclared": true,
+    "lagMeasured": false,
     "gridMaxAbsMs": 0.0,
     "biasMedianCents": null,
     "N": 0
@@ -2066,6 +2139,8 @@
    },
    "F-M8": {
     "lag": 0,
+    "lagDeclared": true,
+    "lagMeasured": false,
     "gridMaxAbsMs": 0.0,
     "biasMedianCents": 1.043,
     "N": 142
@@ -2406,6 +2481,8 @@
    },
    "F-M8": {
     "lag": 0,
+    "lagDeclared": true,
+    "lagMeasured": false,
     "gridMaxAbsMs": 0.0,
     "biasMedianCents": 0.0165,
     "N": 197

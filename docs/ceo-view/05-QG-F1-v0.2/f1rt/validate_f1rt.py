@@ -133,7 +133,7 @@ def main():
             'E sets': 'interior [t0+edge, t1-edge]: edge 50 ms (SYN-02: 100 ms); SYN-10/11 — all frames; SYN-12 — frames inside truth segments',
             'octave-like': '[950,1450] cents; gross: 200<|e|<950; far: |e|>=1450',
             'events': 'V3 strict runs over consecutive point indices (paired, octave-like, same sign): n>=2 event, n>=3 sustained, n>=8 long; D_cov=((n-1)*1024+2048)/48000 ms (computed on the full case sequence)',
-            'lag': 'lag* = 0 fixed (truth on the same hop-1024 grid)',
+            'lag': 'lag* = 0 — DECLARED (not measured): truth on the same hop-1024 grid; argmin MAE not recomputed',
         },
         'cases': {},
     }
@@ -268,7 +268,7 @@ def main():
         # ---- F-M8 latency / offset / bias
         grid_ms = max(abs(pt[i] - times[i]) * 1000.0 for i in range(n))
         bias = q7(sorted(ev), 0.5) if N else None
-        f8 = {'lag': 0, 'gridMaxAbsMs': r4(grid_ms), 'biasMedianCents': r4(bias), 'N': N}
+        f8 = {'lag': 0, 'lagDeclared': True, 'lagMeasured': False, 'gridMaxAbsMs': r4(grid_ms), 'biasMedianCents': r4(bias), 'N': N}
 
         # ---- assembles
         case = {
@@ -486,6 +486,19 @@ def main():
             def _sil_cat(i):
                 return 'leading' if times[i] < first_t0 - 1e-9 else 'inter_tone'
 
+            # ONE finding, TWO statuses (702_1 verify §5.2): SYN-08 F-M5 inherited and F-M4b are the same frames
+            same_finding = {
+                'note': 'SYN-08 F-M5 inherited and F-M4b — ONE finding 2/117 (indices [140,210], t=3.008/4.5013); two statuses: F-M4b report-only; inherited gate FAIL (threshold 0)',
+                'count': len(inh), 'denominator_truthUnvoiced': len(tu),
+                'indices': inh, 'times': [round(times[i], 4) for i in inh],
+                'sameAsF_M4b_indices': (sorted(fvOnUnvoiced) == sorted(inh)),
+                'statuses': {'F_M4b': 'report-only', 'inherited': 'gate FAIL (threshold 0)'},
+            }
+            case['details']['sameFinding'] = same_finding
+            case['F-M4b']['sameFinding'] = {
+                'note': 'same finding as F-M5 inherited (SYN-08): 2/117, indices [140,210]; F-M4b report-only; inherited gate FAIL (threshold 0)',
+                'indices': inh, 'sameIndicesAsF_M5_inherited': sorted(fvOnUnvoiced) == sorted(inh),
+            }
             inh_leading = [i for i in inh if _sil_cat(i) == 'leading']
             inh_inter = [i for i in inh if _sil_cat(i) == 'inter_tone']
             den_leading = [i for i in tu if _sil_cat(i) == 'leading']
@@ -503,6 +516,19 @@ def main():
                                       'breakdown': {k: {'count': v['count'], 'denominator': v['denominator_truthUnvoiced']} for k, v in inh_breakdown.items()},
                                       'indices': inh, 'times': [round(times[i], 4) for i in inh]},
                          'pass': len(inh) == 0})
+            same_finding = {
+                'note': 'SYN-08 F-M5 inherited and F-M4b — ONE finding 2/117 (indices [140,210], t=3.008/4.5013); two statuses: F-M4b report-only; inherited gate FAIL (threshold 0)',
+                'sameFinding': True,
+                'count': len(inh), 'denominator_truthUnvoiced': len(tu),
+                'indices': inh, 'times': [round(times[i], 4) for i in inh],
+                'sameIndicesAsF_M4b': sorted(fvOnUnvoiced) == sorted(inh),
+                'statuses': {'F_M4b': 'report-only', 'inherited': 'gate FAIL (threshold 0)'},
+            }
+            case['details']['sameFinding'] = same_finding
+            case['F-M4b']['sameFinding'] = {
+                'note': 'same finding as F-M5 inherited (SYN-08): 2/117, indices [140,210]; F-M4b report-only; inherited gate FAIL (threshold 0)',
+                'indices': list(inh), 'sameIndicesAsF_M5_inherited': sorted(fvOnUnvoiced) == sorted(inh),
+            }
             case['details']['repeats'] = reps
             case['details']['postSilenceTransient'] = 'report-only (separate category; not inherited; first 2 truth-grid frames after silence = t>=t0)'
             case['details']['inherited'] = {'count': len(inh), 'n_truth_unvoiced': len(tu),
@@ -510,13 +536,15 @@ def main():
                                             'breakdown': inh_breakdown}
             case['F-M5'] = {
                 'kind': 'boundary_firstVoiced_inherited_transient',
+                'sameFindingAsF_M4b': {'note': 'same finding as F-M4b (SYN-08): 2/117, indices [140,210]; inherited gate FAIL (threshold 0); F-M4b report-only', 'indices': inh},
                 'firstVoicedECents': first_vals,
                 'firstVoicedPassCount': sum(1 for r in reps if r['firstVoicedOk']),
                 'N_truth_tone_segments': len(segs),
                 'firstVoicedOk': all_ok,
                 'inherited': {'count': len(inh), 'denominator_truthUnvoiced_framesInSilence': len(tu),
                               'indices': inh, 'times': [round(times[i], 4) for i in inh],
-                              'breakdown': inh_breakdown},
+                              'breakdown': inh_breakdown,
+                              'sameFinding': same_finding},
                 'postSilenceTransient': 'report-only separate category (first 2 truth-grid frames after silence), not mixed with inherited',
             }
             # structural draft: gap-glue
