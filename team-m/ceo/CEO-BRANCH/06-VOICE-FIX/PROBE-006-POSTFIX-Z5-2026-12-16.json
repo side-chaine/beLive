@@ -1,0 +1,487 @@
+{
+  "probe": "PROBE-006-POSTFIX-Z5",
+  "author": "006",
+  "date": "2026-12-16",
+  "mode": "read-only runtime re-probe ?s702=1 & pvizSplit=1 (после MICRO-PACK Z5)",
+  "treeId": {
+    "branch": "pitch-solutions-2026-12-10",
+    "head": "37f324059dd51200e5c0fd7bff9b0ad76692be74",
+    "dirty": 465,
+    "srcPorcelainBefore": 82,
+    "srcPorcelainAfter": 82,
+    "shas": {
+      "PitchCanvas.tsx": "6f8ef4a5d0ef9f9402096511cb0de98d03d0f40702c31fb202736a4a57053456",
+      "PitchFullscreen.tsx": "06f6704a254c96665fdc29232aece20ead375cc53c71a07680aa75aa291ae73a",
+      "whole-voice-bricks.test.tsx": "d544c38ece563abfce61d0b9fdde54039a142b63629d3cb54db8d01643fe832c"
+    },
+    "shasPreZ5": {
+      "PitchCanvas.tsx": "de88c6ddd3ebc6cd338edac74d87cb96b759e00662223432f754b67330bcc8b4",
+      "PitchFullscreen.tsx": "e9bf3e15"
+    },
+    "servedMarkers": {
+      "PitchCanvas.tsx": "200 wholeSurface x4 (served sha 4fd4b7105ff0)",
+      "PitchFullscreen.tsx": "200 wholeSurface x1 (served sha 6da68e4697f3)",
+      "app": "200"
+    },
+    "goldenModules": "11/11 unchanged vs phase3a-d1-capture-2026-12-16/capture-result.json treeId.modulesSource",
+    "tests": "voice-render-contract + accept11-axis-independence + whole-voice-bricks = 3 files / 39 tests passed (15:43); whole-voice-bricks alone 2/2 (15:51)"
+  },
+  "buffer": {
+    "seed": 20261216,
+    "voice": {
+      "frames": 1313,
+      "voiced": 583,
+      "null": 730,
+      "spanSec": [
+        0.37,
+        56.25
+      ],
+      "medDtSec": 0.043
+    },
+    "ref": {
+      "frames": 834,
+      "voiced": 773,
+      "firstVoicedRefSec": 0.808
+    },
+    "publish": "pitchVizPublish.publish + publishBridgeState; errs=[]"
+  },
+  "instrumentation": {
+    "method": "monkeypatch CanvasRenderingContext2D.prototype.fill; log fillStyle/globalAlpha/inDialog per call; frames grouped by >4ms gap",
+    "voiceBodyFill": "#ffb020 @ alpha 0.8",
+    "note": "contour columns use fillRect (PitchCanvas.tsx:1310,1425) -> not captured by fill(); contour verified by orangePx + coverage/calc; ref bricks transparent in clean ?s702=1 (rgba(0,0,0,0)@0.95/@0.16)"
+  },
+  "measurements": {
+    "whole_56.46": {
+      "surface": "fullscreen",
+      "canvas": [
+        1256,
+        631
+      ],
+      "view": [
+        -0.3,
+        58.76
+      ],
+      "now": 56.46,
+      "tMax": 58.46,
+      "endBranch": false,
+      "notesDrawn": 196,
+      "dotsDrawn": 27,
+      "byTrack": [
+        {
+          "t": "ref",
+          "n": 98,
+          "d": 4
+        },
+        {
+          "t": "voice",
+          "n": 98,
+          "d": 23
+        }
+      ],
+      "voiceBricksPainted": 0,
+      "voiceBricksEvidence": "fill-instrumentation: 0 voice-fill over 21 and 24 dialog frames (only rgba(0,0,0,0)@0.95/@0.16 ref fills); notesDrawn 196 = measureNotes (PitchCanvas.tsx:1538-1541, no paintNotes)",
+      "coverage": "ok:представлено 1.000 из 583",
+      "medDt": 0.043,
+      "gapLimit": 0.0645,
+      "fpp": 1.0935,
+      "segs": 187,
+      "len1": 56,
+      "len2": 41,
+      "cols": 544,
+      "links": 333,
+      "falseLinks": 0,
+      "maxLinkDt": 0.043,
+      "expectedVoicedXPx": [
+        14,
+        1185
+      ],
+      "orangePx": 1703,
+      "orangeRangePx": [
+        14,
+        1182
+      ],
+      "orangeFracRange": [
+        0.011,
+        0.941
+      ],
+      "checks": {
+        "voice-drawn-coverage": "ok:представлено 1.000 из 583",
+        "voice-no-edge-over-segment": "ok:voice-рёбер 333, сегментов 187",
+        "accept7-no-glue": "ok:рёбер 1075",
+        "N1-notes-not-dust": "ok:плашек в 8 с: 7"
+      },
+      "selfTest": {
+        "pass": 27,
+        "total": 27,
+        "fails": []
+      },
+      "preZ5": {
+        "notesDrawn": 196,
+        "orangePx": 13424,
+        "orangeRangePx": [
+          14,
+          1184
+        ],
+        "orangeFracRange": [
+          0.011,
+          0.943
+        ],
+        "voiceBricksPainted": true
+      },
+      "verdict": "✅"
+    },
+    "whole_0_idle": {
+      "surface": "fullscreen",
+      "canvas": [
+        1256,
+        631
+      ],
+      "view": [
+        -0.3,
+        58.56
+      ],
+      "now": 0,
+      "tMax": 58.26,
+      "horizon": "tMaxDrag (horizonAt(0,tMaxDrag)=tMaxDrag); w1=tMax+0.3",
+      "endBranch": false,
+      "framesInWindow": 1313,
+      "voicedInWindow": 583,
+      "coverage": "ok:представлено 1.000 из 583",
+      "fpp": 1.0898,
+      "cols": 542,
+      "links": 333,
+      "falseLinks": 0,
+      "maxLinkDt": 0.043,
+      "segs": 187,
+      "len1": 56,
+      "len2": 41,
+      "expectedVoicedXPx": [
+        14,
+        1189
+      ],
+      "orangePx": 1720,
+      "orangeRangePx": [
+        14,
+        1186
+      ],
+      "orangeFracRange": [
+        0.011,
+        0.944
+      ],
+      "selfTest": {
+        "pass": 25,
+        "total": 26,
+        "fails": [
+          "accept11-scales"
+        ]
+      },
+      "selfTestNote": "Z1: accept11-scales FAIL only at exact now=0 (word window [-0.75,0.75] has no voiced ref; first voiced ref 0.808s); identical check logic in HEAD — pre-existing, not Z5 regression",
+      "preZ5": {
+        "orangePx": 13453,
+        "orangeRangePx": [
+          14,
+          1188
+        ],
+        "orangeFracRange": [
+          0.011,
+          0.946
+        ],
+        "selfTest": "25/26",
+        "notesDrawn": 196
+      },
+      "verdict": "✅ (с Z1)"
+    },
+    "compact_56.46": {
+      "surface": "compact",
+      "canvas": [
+        640,
+        287
+      ],
+      "view": [
+        53.26,
+        61.26
+      ],
+      "now": 56.46,
+      "tMax": 58.46,
+      "endBranch": false,
+      "notesDrawn": 10,
+      "dotsDrawn": 0,
+      "byTrack": [
+        {
+          "t": "ref",
+          "n": 5,
+          "d": 0
+        },
+        {
+          "t": "voice",
+          "n": 5,
+          "d": 0
+        }
+      ],
+      "voiceBricksPainted": true,
+      "voiceBricksEvidence": "fill-instrumentation: 5 x #ffb020@0.8 per frame over 16-24 frames (+5@0.16 devHi, 5@1); styles rgba(0,0,0,0)@0.16/@0.95, #ffb020@0.8/@0.16/@1",
+      "coverage": "ok:представлено 1.000 из 31",
+      "checks": {
+        "voice-no-edge-over-segment": "ok:voice-рёбер 21, сегментов 187",
+        "accept7-no-glue": "ok:рёбер 60",
+        "N1-notes-not-dust": "ok:плашек в 8 с: 5"
+      },
+      "selfTest": {
+        "pass": 27,
+        "total": 27,
+        "fails": []
+      },
+      "orangePx": 2054,
+      "orangeRangePx": [
+        0,
+        237
+      ],
+      "orangeFracRange": [
+        0.0,
+        0.37
+      ],
+      "preZ5": {
+        "notesDrawn": 10,
+        "selfTest": "27/27",
+        "orangePx": 2069,
+        "orangeRangePx": [
+          0,
+          237
+        ],
+        "orangeFracRange": [
+          0.0,
+          0.37
+        ]
+      },
+      "verdict": "✅"
+    },
+    "split_56.46": {
+      "url": "?s702=1&pvizSplit=1",
+      "surface": "compact",
+      "canvas": [
+        640,
+        287
+      ],
+      "refView": [
+        53.26,
+        61.26
+      ],
+      "now": 56.46,
+      "tMax": 58.46,
+      "endBranch": false,
+      "byTrack": [
+        {
+          "t": "ref",
+          "n": 5,
+          "d": 0
+        },
+        {
+          "t": "voice",
+          "n": 98,
+          "d": 23
+        }
+      ],
+      "notesDrawn": 103,
+      "dotsDrawn": 23,
+      "coverage": "ok:представлено 1.000 из 31 (scope=ref window; Z2)",
+      "ne": "ok:voice-рёбер 0, сегментов 187",
+      "ng": "ok:рёбер 39",
+      "n1": "ok:плашек в 8 с: 5",
+      "selfTest": {
+        "pass": 27,
+        "total": 27,
+        "fails": []
+      },
+      "orangePx": 2271,
+      "orangeRangePx": [
+        0,
+        629
+      ],
+      "orangeFracRange": [
+        0.0,
+        0.983
+      ],
+      "preZ5": {
+        "byTrack": [
+          {
+            "t": "ref",
+            "n": 5,
+            "d": 0
+          },
+          {
+            "t": "voice",
+            "n": 98,
+            "d": 23
+          }
+        ],
+        "orangePx": 2274,
+        "orangeRangePx": [
+          0,
+          629
+        ],
+        "orangeFracRange": [
+          0.0,
+          0.983
+        ],
+        "selfTest": "27/27"
+      },
+      "verdict": "✅"
+    },
+    "denseGap_fixture": {
+      "voiceFrames": 1670,
+      "holeSec": [
+        36.0,
+        37.3
+      ],
+      "now": 74,
+      "surface": "fullscreen",
+      "view": [
+        -0.3,
+        76.3
+      ],
+      "tMax": 76,
+      "endBranch": false,
+      "segs": [
+        826,
+        844
+      ],
+      "segBoundsSec": [
+        [
+          0.5,
+          35.975
+        ],
+        [
+          37.308,
+          73.557
+        ]
+      ],
+      "medDt": 0.043,
+      "gapLimit": 0.0645,
+      "fpp": 1.4183,
+      "cols": 1178,
+      "links": 685,
+      "crossGapLinks": 0,
+      "falseLinks": 0,
+      "maxLinkDt": 0.043,
+      "coverage": "ok:представлено 1.000 из 1670",
+      "voiceNoEdgeOverSegment": "ok:voice-рёбер 685, сегментов 2",
+      "selfTest": {
+        "pass": 22,
+        "total": 22,
+        "fails": []
+      },
+      "notesDrawn": 116,
+      "dotsDrawn": 1,
+      "orangePx": 4079,
+      "orangeRangePx": [
+        13,
+        1210
+      ],
+      "preZ5": {
+        "orangePx": 40959,
+        "orangeRangePx": [
+          13,
+          1210
+        ]
+      },
+      "verdict": "✅"
+    },
+    "ceoFixtures": {
+      "a_emptyRef": {
+        "coverage": "1.000 из 583",
+        "cols": 544,
+        "links": 333,
+        "falseLinks": 0,
+        "orangePx": 1583,
+        "orangeRangePx": [
+          14,
+          1182
+        ],
+        "selfTest": "22/22",
+        "preZ5OrangePx": 13424
+      },
+      "b_shortRefLongVoice": {
+        "refFrames": 71,
+        "refVoiced": 59,
+        "coverage": "1.000 из 583",
+        "notesDrawn": 105,
+        "byTrack": "ref 7/d1, voice 98/d23",
+        "cols": 544,
+        "links": 333,
+        "falseLinks": 0,
+        "orangePx": 1703,
+        "orangeRangePx": [
+          14,
+          1182
+        ],
+        "selfTest": "24/24",
+        "preZ5OrangePx": 13424
+      },
+      "c_longRefShortVoice": {
+        "voiceFrames": 109,
+        "voiceVoiced": 43,
+        "coverage": "1.000 из 43",
+        "cols": 40,
+        "links": 25,
+        "falseLinks": 0,
+        "fpp": 1.0935,
+        "expectedXPx": [
+          14,
+          111
+        ],
+        "orangePx": 172,
+        "orangeRangePx": [
+          14,
+          111
+        ],
+        "notes": "ref 98/d4, voice 7/d4",
+        "selfTest": "27/27",
+        "preZ5OrangePx": 837
+      },
+      "d_singletonsAndShort": {
+        "frames": 15,
+        "segs": 5,
+        "len1": 1,
+        "len2": 2,
+        "cols": 15,
+        "links": 0,
+        "fpp": 0.8073,
+        "expectedXPx": [
+          297,
+          1182
+        ],
+        "orangePx": 211,
+        "orangeRangePx": [
+          295,
+          1182
+        ],
+        "selfTest": "22/22",
+        "notesDrawn": 2,
+        "dotsDrawn": 3,
+        "preZ5OrangePx": 355
+      }
+    }
+  },
+  "notes": {
+    "Z1": "selfTest now=0 = 25/26 FAIL accept11-scales — pre-existing (HEAD logic; word window [-0.75,0.75] no voiced ref, first 0.808s), passes at now=0.81; not Z5 regression",
+    "Z2": "split voice-drawn-coverage scope = ref window (31 voiced); full layerVoice proven by byTrack voice 98/23 + orange across 98.3% width",
+    "measureVsPaint": "whole notesDrawn 196 / byTrack voice 98 — measureNotes (PitchCanvas.tsx:1538-1541) only, zero paintNotes/fill calls with #ffb020@0.8 in dialog",
+    "compactPixelDrift": "2069 -> 2054 (-15 px / 0.7%) same [0,237] range, 5 voice fills/frame; within tolerance, >=1424"
+  },
+  "notVerifiable": [
+    "fill() instrumentation does not cover fillRect contour columns; contour verified by pixels/coverage/calc",
+    "live microphone / bridge live session (reconstructed probe buffer only; headless MicAcquireError permission-denied)",
+    "real seek, resize, FPS/performance",
+    "fullscreen opened via DOM click on 'весь трек' (dialog aria-label 'Пич: весь трек'), no pointer events and no manual owner review",
+    "tsc and full test suite not re-run by 006 (3 files 39/39 + whole-voice-bricks 2/2; golden 11/11 via SHA)"
+  ],
+  "screenshots": {
+    "dir": "team-m/reports/voice-fix/probe-postfix-2026-12-16/",
+    "whole-56.46-postz5.png": "e700b75d692fc4d20e7ccb7abb08600337a6b30538e09e17c77a569e42597e5d",
+    "whole-0-idle-postz5.png": "adf10b1428e825e3bca0341273757579af87d30d0ea1a7210624c29edfbdf40c",
+    "compact-56.46-postz5.png": "48704254dc8e920727bec0528da7d937e9a4f7b2eff721d0cc327ab41e76f901",
+    "split-compact-56.46-postz5.png": "a68011d3c6449598bc192b5ca47fb7ef93fed2f631996872349e392911f9c649",
+    "whole-dense-gap-postz5.png": "8a07dbb9b5942811ac0f948874949a437b86eb01650252f2906096047956d351"
+  },
+  "verdict": "Z5 исправлен: voice-кирпичи в fullscreen whole фактически не рисуются (0 voice-fill), контур полный (583/583, cols 544/links 333, falseLinks 0, maxLinkDt 0.043, 27/27); compact/split без регрессий"
+}

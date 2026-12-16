@@ -83,3 +83,17 @@
 - **src/:** без изменений (Voice fix v3 уже в ветке с 4094b74).
 - **Pregate:** `tsc --noEmit` 0 ошибок ✓; `vite build` ✓. Baseline-тесты: 4 файла / 9 тестов красных, 2 305 passed (2 314), 52 s — тот же baseline; push не блокируют.
 - **Remote:** `ceo-view` = `b271066`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).
+
+---
+
+# Update 4 · 2026-12-16 14:28 MSK — errata APPROVED, Q1–Q6=A, QG v0.2.2, PENDING closed
+
+- **GO:** OWNER через 007 ~14:30 (CEO-MIRROR обновил фронт после errata APPROVED + Q1–Q6=A + QG v0.2.2; push только `ceo-view`).
+- **Коммит:** `8f07e71aa91236358bb96fef37937fb5b96f5424` (parent `b271066`), message `ceo-view snapshot 2026-12-16 14:28 MSK — errata APPROVED, Q1–Q6=A, QG v0.2.2, PENDING closed`, tree `261ffdbeef9dc5e00d99e5c8514621f2b70678aa`, 6 121 файл / 107 570 772 B.
+- **Push:** OK `b271066..8f07e71 ceo-view -> ceo-view` (marker `task=ceo-view-front-2026-12-16-d`); журнал `PUSH ALLOW … sha=8f07e71…`.
+- **CEO-фронт:** CEO-BRANCH = 26 файлов; `SHA256SUMS.txt` = `88f09713c98efb1a4958016c7be417f39ce8636231946f1bbb64834a4f889033`; docs/ceo-view = 31 запись (26 фронт + 5 архив).
+- **Проверка blob'ов (все через SHA256SUMS, `hash-object --no-filters`):** 24/24 совпали, 0 mismatches. Точечно: `01-STATE.md` = `99c6ffad…913a3` ✓, `00-_ceo.md` = `c8df0530…390a` ✓, `04-PENDING-APPROVAL.md` = `0fb7035a…1b64` ✓, `07-ERRATA/…ERRATA-2026-12-16.md` (APPROVED) = `62b0ae7e…ed76` ✓, `05-QG-F1-v0.2/…v0.2.2` = `6289c591…8119` ✓.
+- **stateSha:** живой `team-m/ceo/CEO-VIEW.md` = `99c6ffad7d89856cb142af908ef46f8255cf57ea1ba69337a679ffca810913a3` — совпадает с `01-STATE.md`.
+- **src/:** без изменений (`git diff ceo-view~1 ceo-view -- src` = 0 файлов).
+- **Pregate:** `tsc --noEmit` 0 ошибок ✓; `vite build` ✓. Baseline-тесты: 4 файла / 9 тестов красных, 2 305 passed (2 314), 56 s — тот же baseline; push не блокируют.
+- **Remote:** `ceo-view` = `8f07e71`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).

@@ -81,3 +81,6 @@ stateSha на момент сборки: `fbaf4c40b289923c1a643148bd67bdca28b8e8
 
 ## 9. Обновление 16.12 14:25 (errata APPROVED + QG v0.2.2)
 - stateSha `99c6ffad…`; errata rev 3.4 APPROVED OWNER (`62b0ae7e…`, `CEO-BRANCH/07-ERRATA/`); QG F1 v0.2.2 (`6289c591…`) + OWNER-ANSWERS (`8e687be6…`); 04-PENDING пересобран (`0fb7035a…`); `_ceo.md` (`c8df0530…`); CEO-BRANCH 26 файлов, SHA256SUMS `88f09713…`.
+
+## 10. Обновление 16.12 16:15 (Voice runtime CONFIRMED)
+- stateSha `b9b55aee…`; verify-Z5 `002c9f5a…` (CONFIRMED), 006 Z5 `83aef027…`, postfix `84db2093…`, PRE-Z5 verify `6596a9f8…` (PARTIAL — история); OWNER §17 `585f68c5…`; `06-VOICE-FIX/` +6 файлов; `04-PENDING` все 4 CLOSED (`4e6f1ba8…`); `_ceo.md` (`273dcfe1…`); CEO-BRANCH 32 файла, SHA256SUMS `385e2558…`.

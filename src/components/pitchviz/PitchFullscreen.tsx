@@ -86,6 +86,7 @@ export function PitchFullscreen({ data, explicitPayload, f1Reference, f1Loading,
           perfTag={mode}
           presentationMode={presentationMode}
           viewport={viewport}
+          wholeSurface={mode === 'whole'}
         />
       </div>
       <div className={styles.foot}>

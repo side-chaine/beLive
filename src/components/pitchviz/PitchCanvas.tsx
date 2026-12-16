@@ -64,6 +64,8 @@ interface Props {
   getDur?: () => number
   /** жёсткое окно (фуллскрин «весь трек»): перебивает уровни зума */
   forceWindow?: [number, number]
+  /** фактический fullscreen-режим whole; включает whole-ветку отключения voice-кирпичей */
+  wholeSurface?: boolean
   /** явный демо-клок (плашка), не транспорт */
   demoClock?: boolean
   /** DEV-only: какой полотне разрешено писать замер (?perf=<tag>) */
@@ -135,7 +137,7 @@ export function shouldScheduleRaf(paused: boolean | undefined, active: boolean):
   return !paused && active
 }
 
-export function PitchCanvas({ level, explicitPayload, data, f1Reference, f1Loading, f1Error, getNow, getDur, forceWindow, demoClock, perfTag, paused, presentationMode, viewport, onStatus }: Props) {
+export function PitchCanvas({ level, explicitPayload, data, f1Reference, f1Loading, f1Error, getNow, getDur, forceWindow, wholeSurface, demoClock, perfTag, paused, presentationMode, viewport, onStatus }: Props) {
   const hostRef = useRef<HTMLDivElement | null>(null)
   const cvRef = useRef<HTMLCanvasElement | null>(null)
   const [payload, setPayload] = useState<{ data: PitchVizData; plaques: Plaque[] } | null>(data ? { data, plaques: [] } : null)
@@ -144,8 +146,8 @@ export function PitchCanvas({ level, explicitPayload, data, f1Reference, f1Loadi
   const cleanRef = useRef(false)
   const perfOn = perfMatches(perfTag ?? 'canvas')
 
-  const propsRef = useRef({ level, getNow, getDur, forceWindow, demoClock, f1Reference, f1Loading, f1Error, paused, presentationMode, viewport })
-  propsRef.current = { level, getNow, getDur, forceWindow, demoClock, f1Reference, f1Loading, f1Error, paused, presentationMode, viewport }
+  const propsRef = useRef({ level, getNow, getDur, forceWindow, wholeSurface, demoClock, f1Reference, f1Loading, f1Error, paused, presentationMode, viewport })
+  propsRef.current = { level, getNow, getDur, forceWindow, wholeSurface, demoClock, f1Reference, f1Loading, f1Error, paused, presentationMode, viewport }
   const payRef = useRef(payload)
   payRef.current = payload
   const sizeRef = useRef({ w: 0, h: 0, dpr: 1 })
@@ -544,7 +546,7 @@ export function PitchCanvas({ level, explicitPayload, data, f1Reference, f1Loadi
       if (perfOn) { perfEnter(perfTag ?? 'canvas') }
       draw(ctx, W, H, p, viewRef.current, targetRef.current, nowRef.current, hoverRef.current, hatchRef.current,
         drawnRef, notesRef.current, rawFlag, propsRef.current.getDur ? propsRef.current.getDur() : 0,
-        !!propsRef.current.forceWindow, a8Flag, a8CacheRef, a8RawSnapRef, octFlag, octTierFlag, octDebugFlag, jitterRef, soloFlag,
+        !!propsRef.current.forceWindow || !!propsRef.current.wholeSurface, a8Flag, a8CacheRef, a8RawSnapRef, octFlag, octTierFlag, octDebugFlag, jitterRef, soloFlag,
         (i) => { r43InputRef.current = i }, propsRef.current.f1Reference, propsRef.current.presentationMode)
       if (perfOn) {
         perfLeave()
