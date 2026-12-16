@@ -191,4 +191,19 @@
 - **Новое в `05-QG-F1-v0.2/`:** `702_1-SYN-VERIFY-2026-12-16.md`, `702_1-QG-F1-CONTOURS-ADDENDUM-2026-12-16.md`, `702_1-F1-RUNTIME-KNOWN-TRUTH-VALIDATION-DESIGN-2026-12-16.md`, 006 SYN report (md/json), `syn/` лёгкие (manifest, validation, gen/capture/validate скрипты) — WAV/большие не добавлялись.
 - **Замечание (сборка):** temp index дважды ловил stale lock / терял вывод команды; пересобрано на чистом index12 без потери данных. Канон (реальный индекс) не трогался.
 - **src/:** без изменений (`git diff ceo-view~1 ceo-view -- src` = 0 файлов).
-- **Pregate:** `tsc --noEmit` 0 ошибок ✓; `vite build` ✓. Baseline-тесты: <заполняется>.
+- **Pregate:** `tsc --noEmit` 0 ошибок ✓; `vite build` ✓. Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316) — тот же baseline; push не блокируют.
+
+---
+
+# Update 10 · 2026-12-16 19:02 MSK — QG F1 v0.2.3 DRAFT registered (contours + SYN baseline, thresholds unchanged)
+
+- **GO:** OWNER через 007 ~19:15 (QG F1 v0.2.3 DRAFT зафиксирована, state 19:05; push только `ceo-view`).
+- **Коммит:** `11c7c0beb8a44a7e2c2b3401ec1213a486463d06` (parent `d7c3f82`), message `ceo-view snapshot 2026-12-16 19:02 MSK — QG F1 v0.2.3 DRAFT registered (contours + SYN baseline, thresholds unchanged)`, tree `c12a5f3e43ed4cc0000150b9df31ca49b4c55cb4`, 6 251 файл / 109 970 867 B.
+- **Push:** OK `d7c3f82..11c7c0b ceo-view -> ceo-view` (marker `task=ceo-view-front-2026-12-16-j`); журнал `PUSH ALLOW … sha=11c7c0b…` (19:03:23).
+- **CEO-фронт:** CEO-BRANCH = 54 файла (было 53); `SHA256SUMS.txt` = `22fa3389631b06285b8df59db0a5a459163b7104b4a53d9babb3f85df2282cef` (51 запись); docs/ceo-view = 59 записей (54 фронт + 5 архив).
+- **Проверка blob'ов (все через SHA256SUMS, `hash-object --no-filters`):** 51/51 совпали, 0 mismatches. Точечно: `01-STATE.md` = `94ae7fcc…407707` ✓, `00-_ceo.md` = `31df47ea…daf1f19` ✓, `04-PENDING-APPROVAL.md` = `7b450e11…3ac9cd` ✓, `08-CHANGES.md` = `1b92cd4d…840105` ✓, `05-QG-F1-v0.2/702_1-QUALITY-GATE-F1-v0.2.3-2026-12-16.md` = `a147ba97…b1bac63` ✓.
+- **stateSha:** живой `team-m/ceo/CEO-VIEW.md` = `94ae7fcc60e13cec96df445d47d1f05e190168b3034533eed6b39f5886407707` = `01-STATE.md`.
+- **Новое в `05-QG-F1-v0.2/`:** `702_1-QUALITY-GATE-F1-v0.2.3-2026-12-16.md` (DRAFT; contours + SYN baseline, thresholds unchanged).
+- **src/:** без изменений (`git diff ceo-view~1 ceo-view -- src` = 0 файлов); медиа/png не добавлялись.
+- **Pregate:** `tsc --noEmit` 0 ошибок ✓; `vite build` ✓. Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316) — тот же baseline; push не блокируют.
+- **Remote:** `ceo-view` = `11c7c0b`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).

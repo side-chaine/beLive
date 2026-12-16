@@ -99,3 +99,6 @@ stateSha на момент сборки: `fbaf4c40b289923c1a643148bd67bdca28b8e8
 
 ## 15. Обновление 16.12 19:05 (QG F1 v0.2.3 DRAFT)
 - stateSha `94ae7fcc…`; QG v0.2.3 `a147ba97…` (402 стр., 66 669 B; §2.1 «Контуры» + §7.4 SYN baseline + §12 open v0.3; пороги не менялись; DRAFT/DESIGN INPUT); commit HEAD `d7c3f825`; `04-PENDING` `7b450e11…`; `_ceo.md` `31df47ea…`; `08-CHANGES` `1b92cd4d…` (+строка 19:05; строка 18:45 commit=`d7c3f825`); `00-README` `9a762a72…`; `09-OWNER-DECISIONS` без изменений (`3b2cb587…`); CEO-BRANCH 54 файла, SHA256SUMS `22fa3389…`.
+
+## 16. Обновление 16.12 19:25 (CEO REPLY 06 — QG v0.2.3 ACCEPT as DRAFT; HEAD sync)
+- stateSha `484f2bcd…`; REPLY-06 `6f461d2e…` (116 стр., 9 269 B); QG v0.2.3 — ACCEPT as DRAFT/DESIGN INPUT (§2.1/§12 ACCEPT + уточнения); F1 runtime design — 8 рекомендаций CEO + 3 техн. уточнения (след. ред. 702_1); commit HEAD исправлен `11c7c0be`; `04-PENDING` `22f5bf21…`; `_ceo.md` `18b13a67…`; `08-CHANGES` `81ed3a41…` (+строка 19:25; строка 19:05 commit=`11c7c0be`); `00-README` `16658b93…`; INDEX `302c4290…`; CEO-BRANCH 54 файла, SHA256SUMS `c8966324f51245c502a87ca78a185b7df1286b40d9beda61282f0d127042f437`.

@@ -1,6 +1,6 @@
 # 08 · CHANGES · журнал обновлений (что менялось и какие SHA)
 
-**as_of:** 2026-12-16T19:05+03:00 · **stateSha (актуальный):** `94ae7fcc60e13cec96df445d47d1f05e190168b3034533eed6b39f5886407707`
+**as_of:** 2026-12-16T19:25+03:00 · **stateSha (актуальный):** `484f2bcd1429ea8e897230b106f9aa3078ab6deb0f3c77637438b08dd1dbac2e`
 > Ветка `ceo-view`: commit — заполняет 007Git при пуше (пока «—»).
 
 | дата/время (MSK) | stateSha | что изменилось | zip SHA / commit |
@@ -31,7 +31,9 @@
 
 | 16.12 18:45 | `7a8d7bab…` | **SYN verify CONFIRMED 702_1 18:28** (`5f88e44a…`, 95 стр.; 006 report `6ba3387f…`/`14fdb240…`; PASS 9/FAIL 3/INC 0; findings SYN-01/07/08; errata `capture-run.json` `815a401a…`); **«Контуры» addendum `5e73301c…`** → QG v0.2.3; **F1 runtime validation DESIGN ONLY `c7ed3074…`**; OWNER §21 (`3b2cb587…`) GO QG v0.2.3 draft, приоритет A→held-out→QG validation; `09-OWNER-DECISIONS` §1–21; `05-QG-F1-v0.2/` +SYN verify/addendum/design/006 report/`syn/` лёгкие | commit `d7c3f825` (007Git, 18:54) |
 
-| 16.12 19:05 | `94ae7fcc…` | **QG F1 v0.2.3 (DRAFT, `a147ba97…`, 402 стр., 66 669 B):** §2.1 «Контуры» + §7.4 SYN baseline + §12 open v0.3; пороги не менялись; v0.2.2 — история; DRAFT/DESIGN INPUT; LP-path и REPLY-03 исправлены; ждёт review OWNER/CEO (по желанию); `05-QG-F1-v0.2/` +v0.2.3; `09-OWNER-DECISIONS` без изменений (§1–21, `3b2cb587…`); commit HEAD = `d7c3f825` | commit — (007Git) |
+| 16.12 19:05 | `94ae7fcc…` | **QG F1 v0.2.3 (DRAFT, `a147ba97…`, 402 стр., 66 669 B):** §2.1 «Контуры» + §7.4 SYN baseline + §12 open v0.3; пороги не менялись; v0.2.2 — история; DRAFT/DESIGN INPUT; LP-path и REPLY-03 исправлены; ждёт review OWNER/CEO (по желанию); `05-QG-F1-v0.2/` +v0.2.3; `09-OWNER-DECISIONS` без изменений (§1–21, `3b2cb587…`); commit HEAD = `d7c3f825` | commit `11c7c0be` (007Git, 19:02) |
+
+| 16.12 19:25 | `484f2bcd…` | **CEO REPLY 06 (`6f461d2e…`, 116 стр.) зарегистрирован:** QG v0.2.3 ACCEPT как DRAFT/DESIGN INPUT; §2.1 ACCEPT без замечаний; §12 ACCEPT + уточнения (58/1080 report-only; inherited def + 2 кадра post-silence transient; F1 runtime — отдельный контур); F1 runtime design — 8 рекомендаций CEO + 3 техн. уточнения в след. ред.; новых GO нет; **HEAD исправлен = `11c7c0be`** в 00-README/00-_ceo/01-STATE/04-PENDING/08-CHANGES | commit — (007Git) |
 
 ## Как узнать, что устарело
 - Сравните `stateSha` в сообщении/пинге с `stateSha` в `00-README.md`/`01-STATE.md`.

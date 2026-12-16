@@ -4,9 +4,9 @@
 **Правило канала (OWNER 16.12):** чат/сообщения — только **пинги**; актуальный код и документы — **здесь**; zip-пакет — фолбэк (`10-README-LEGACY.md`).
 
 ```text
-stateSha: 94ae7fcc60e13cec96df445d47d1f05e190168b3034533eed6b39f5886407707
-as_of:    2026-12-16T19:05+03:00
-commit:   ceo-view d7c3f825 (18:54 — SYN verify CONFIRMED, «Контуры», F1 runtime design); новый commit — после пуша 007Git
+stateSha: 484f2bcd1429ea8e897230b106f9aa3078ab6deb0f3c77637438b08dd1dbac2e
+as_of:    2026-12-16T19:25+03:00
+commit:   ceo-view 11c7c0be (19:02 — QG F1 v0.2.3 DRAFT registered); новый commit — после пуша 007Git
 дата:     2026-12-16
 автор:    CEO-MIRROR (контекст-зеркало; единственный сборщик материалов для CEO)
 ```
@@ -16,7 +16,7 @@ commit:   ceo-view d7c3f825 (18:54 — SYN verify CONFIRMED, «Контуры»,
 ## Как читать (порядок)
 1. `00-_ceo.md` — первое сообщение при канале (цикл, что в ветке, что ждём).
 2. `01-STATE.md` — **канон текущего статуса** (история — `01-STATE-HISTORY.md`, не актуально).
-3. `04-PENDING-APPROVAL.md` — **все 4 CLOSED (приняты CEO REPLY 04), новых пунктов на CEO нет** + «QG validation»: STAB-01 DONE + ACCEPT CEO; **SYN DONE CONFIRMED (PASS9/FAIL3/INC0)**; **QG v0.2.3 draft ready** (`a147ba97…`, review по желанию); A — OWNER окна; held-out позже; F1 runtime validation — design only.
+3. `04-PENDING-APPROVAL.md` — **все 4 CLOSED (приняты CEO REPLY 04), новых пунктов на CEO нет** + «QG validation»: STAB-01 DONE + ACCEPT CEO; SYN DONE CONFIRMED; **QG v0.2.3 — CEO ACCEPT как DRAFT (REPLY 06), §2.1/§12 ACCEPT**; A — OWNER окна; held-out позже; F1 runtime validation — design only (8 рекомендаций CEO + 3 уточнения).
 4. `02-DECISIONS.md` — журнал решений OWNER/CEO; `03-OPEN-QUESTIONS.md` — вопросы (Q1…Q18; Q18 — QG validation).
 5. `05-QG-F1-v0.2/` — **v0.2.3 (`a147ba97…`, 402 стр.: §2.1 «Контуры» + §7.4 SYN baseline + §12 open v0.3; пороги не менялись; DRAFT/DESIGN INPUT)**; v0.2/v0.2.1/v0.2.2 — история; OWNER-ANSWERS, Q/V лист; STAB-01 (протокол, report md/json, verify `23ed4ded…`, `stab01/`); SYN (spec `4dd367a9…`, 006 report md/json, verify `5f88e44a…`, `syn/`); «Контуры» addendum `5e73301c…`; F1 runtime design `c7ed3074…`.
 6. `06-VOICE-FIX/` — contract v2 (`19c6e102…`), v3-ERRATA (`131e9cd4…`), STAGE4-009 review (`89a46423…`); **runtime: verify-Z5 `702_1-PROBE-006-POSTFIX-VERIFY-Z5-2026-12-16.md` (`002c9f5a…`, CONFIRMED)**, 006 Z5 `PROBE-006-POSTFIX-Z5-2026-12-16.md`/`.json` (`83aef027…`/`fe0b0419…`), postfix `PROBE-006-POSTFIX-2026-12-16.md`/`.json` (`84db2093…`/`94e30d8a…`), PRE-Z5 verify `702_1-PROBE-006-POSTFIX-VERIFY-2026-12-16.md` (`6596a9f8…`, PARTIAL — история).
@@ -25,7 +25,8 @@ commit:   ceo-view d7c3f825 (18:54 — SYN verify CONFIRMED, «Контуры»,
 8. `08-CHANGES.md` — журнал обновлений (дата/время, stateSha, commit); `09-OWNER-DECISIONS.md` (`1892d446…`, §1–20; §15 errata+GO runtime; §16 Q1–Q6=A; §17 GO Z5; §18 эталон вида Voice-линии; §19 GO пуш/STAB-01/SYN spec; §20 SYN GO + метки + видео); `10-README-LEGACY.md` — фолбэк.
 9. `SHA256SUMS.txt` — SHA-256 всех файлов каталога. Код/исходники — сама ветка `ceo-view` (snapshot; HEAD `37f3240`, DIRTY 465 / `src/` 82 на 17:38).
 
-## Что сейчас важно (16.12 19:05)
+## Что сейчас важно (16.12 19:25)
+- **CEO REPLY 06 (~19:10, `6f461d2e…`, 116 стр.):** **QG F1 v0.2.3 — ACCEPT как DRAFT/DESIGN INPUT**; **§2.1 «Контуры» — ACCEPT без замечаний**; **§12 — ACCEPT + уточнения** (SYN-01 58/1080 report-only; inherited def + первые 2 кадра post-silence transient отдельно; F1 runtime — отдельный контур/вердикт/артефакты; A → held-out commitment → QG validation); **F1 runtime design: 8 рекомендаций CEO** (R1 основной/R0 контроль; пороги §4 draft; 58/1080 report-only; −6 dB KNOWN-S-FINDING не блокирующий PASS; inherited def; SYN-13 не добавлять; только Y; не gate Phase 3b) **+ 3 технических уточнения в след. ред. (702_1)** (изоляция R1; знаменатели F-M1–F-M7; R0/R1 одинаковый raw input; отдельно SHA исходных/served-модулей); новых GO нет; **HEAD исправлен = `11c7c0be`**.
 - **QG F1 v0.2.3 (DRAFT) — `a147ba97…`, 402 стр., 66 669 B (16.12 ~18:50; сверено 007):** §2.1 «Контуры» (addendum `5e73301c…`, 8 условий; offline golden-метрики ≠ свидетельство точности F1 runtime); §7.4 SYN offline baseline (PASS 9/FAIL 3/INC 0; findings SYN-01/07/08/06/09/11); §12 open для v0.3 (boundary probes 58/1080 Гц, inherited def, F1 runtime design only + 8 вопросов, A + held-out). Пороги/канон V3/margins/Q/V **не менялись**; Q1–Q6 OWNER A; V1–V5 CEO; v0.2.2 — история; **DRAFT/DESIGN INPUT (не gate)**; LP-path и ссылка REPLY-03 (`c274e797…`) исправлены; ждёт review OWNER/CEO (по желанию; не блокирует).
 - **SYN (S-source, offline-путь) — DONE, CONFIRMED 702_1 18:28:** verify `5f88e44a…` (95 стр.), 006 report `6ba3387f…`/`14fdb240…`; **PASS 9 / FAIL 3 / INC 0**; независимый пересчёт совпал; **FAIL-ы валидны, S-findings о детекторе:** SYN-01 (58 Гц 0 % voiced; 1080 Гц −1199.9 ¢ — вне диапазона [65.04, 1066.67] Гц, `upcoming-notes.ts:220-223`; 12 тонов ≤0.382 ¢), SYN-07 (субгармоника −6 дБ → октава вниз, 220/311 Гц; −12 дБ точно), SYN-08 (first voiced 26.261 ¢ > 25 на 5-м повторе + 2 inherited; хвост 2048; L 0.0); SYN-06 2×n=1; пороги Q2-A не меняем; errata: `out/capture-run.json` факт `815a401a…` (в MD 007 — опечатка `54c2a6ee…`); **SYN PASS ≠ QG PASS; не F1 runtime.**
 - **«Контуры» addendum `5e73301c…` (50 стр.)** → QG v0.2.3 (v0.2.2 не переписывается); **F1 runtime known-truth validation — DESIGN ONLY** `c7ed3074…` (88 стр., 8 открытых вопросов §7, не запуск).
