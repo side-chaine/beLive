@@ -1,0 +1,65 @@
+{
+ "case": "BTH-2M10",
+ "layer": "UPPER-BRANCHES-PROBE",
+ "runner": "upper_probe_runner.mjs",
+ "scriptSha": "ed174e535a8966062133068ba7c1c666bf3466c6fff5bf3703c2d3c0713cd3b0",
+ "sliceMetaSha256": "da8ed17fbe53bc269c55598a9b1dca930026e6660612ce4c19b76f38427f62ae",
+ "slice": {
+  "start_s": 125,
+  "dur_s": 10,
+  "wavSha256": "b6a59be59d18ecabb6ad443e3e0213ceaa026d599cecdec28abe295485bcab82",
+  "expectedWavSha256": "b6a59be59d18ecabb6ad443e3e0213ceaa026d599cecdec28abe295485bcab82",
+  "sliceShaOk": true
+ },
+ "optsRequested": {
+  "chunkSec": 0.25,
+  "octMode": "off",
+  "octaveDipLift": false
+ },
+ "freshBrowser": true,
+ "freshContext": true,
+ "tree": {
+  "before": {
+   "branch": "pitch-solutions-2026-12-10",
+   "head": "b44d2b1",
+   "dirty": 465,
+   "srcPorcelain": 82
+  },
+  "after": {
+   "branch": "pitch-solutions-2026-12-10",
+   "head": "b44d2b1",
+   "dirty": 465,
+   "srcPorcelain": 82
+  },
+  "same": true
+ },
+ "errors": [],
+ "rowsLen": 467,
+ "directLen": 467,
+ "identity": {
+  "optionsKeyRaw": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0"
+ },
+ "algorithmVersion": "f1-v2-2026-12-11-ab",
+ "variant": "Y",
+ "clears": {
+  "f1Source": true,
+  "vocalsFramesCache": true,
+  "decodedCache": true
+ },
+ "urlFlags": {
+  "search": "",
+  "href": "http://localhost:3000/beLive/"
+ },
+ "pcm": {
+  "length": 480000
+ },
+ "pageErrors": [],
+ "consoleErrors": [
+  "Failed to load resource: the server responded with a status of 401 ()"
+ ],
+ "sha256": {
+  "raw-rows.json": "01c536d57583f3d788e4729e7f4701be700ed84cfae83756b4ef70c17aca4e0a",
+  "stab-rows.json": "0c908f6eea6cb9384fb6fc460cfd6040479a2008227f0e87e6d7980c9d5b1522",
+  "frames.ndjson": "6d05158b1037f686427200c51039134a5e3ae05e6354a4e0b755c2e34fab8d27"
+ }
+}

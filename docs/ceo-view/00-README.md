@@ -4,9 +4,9 @@
 **Правило канала (OWNER 16.12):** чат/сообщения — только **пинги**; актуальный код и документы — **здесь**; zip-пакет — фолбэк (`10-README-LEGACY.md`).
 
 ```text
-stateSha: 4f1de901ca9c410f672e81b7de0fd510f6d3180a032c2d42eee95e380325410b
-as_of:    2026-12-17T18:55+03:00
-commit:   snapshot поверх 78fb873ab5a6fd560dbd05474a4d495e5901537a (17.12 18:45, последний запушенный); этот snapshot — новый commit, см. ветку ceo-view
+stateSha: 1f59fc888105d0f6b0220eb9b9c9ec3e9c7c44a5fcd8d255cbfc0796efe57caa
+as_of:    2026-12-18T01:05+03:00
+commit:   основа ceo-view 43f01ad (17.12 18:53, последний запушенный); этот snapshot — новый commit, см. ветку ceo-view
 дата:     2026-12-17
 автор:    CEO-MIRROR (контекст-зеркало; единственный сборщик материалов для CEO)
 ```
@@ -14,7 +14,7 @@ commit:   snapshot поверх 78fb873ab5a6fd560dbd05474a4d495e5901537a (17.12 
 > Процитируйте `stateSha` в ответе; если не совпал — контекст мог устареть (см. `08-CHANGES.md`).
 
 ## Как читать (порядок)
-1. `00-_ceo.md` — первое сообщение при канале (цикл, что в ветке, что ждём).
+1. `00-_ceo.md` — первое сообщение при канале (цикл, что в ветке, что ждём); **`14-TECH-BRIEF-OCTAVE-JUMPS/00-BRIEF-CEO.md`** — технический бриф по октавным отскокам (OWNER просит архитектурный вклад CEO).
 2. `01-STATE.md` — **канон текущего статуса** (история — `01-STATE-HISTORY.md`, не актуально).
 3. `04-PENDING-APPROVAL.md` — **PENDING 1–4 CLOSED (приняты CEO REPLY 04); новых пунктов на CEO нет** + блок «QG validation»: STAB-01 CONFIRMED; SYN CONFIRMED; QG v0.2.3 — CEO ACCEPT as DRAFT; F1 runtime — CONFIRMED 702_1 + CEO ACCEPT (REPLY 07; draft FAIL SYN-08); **A-корпус — ACCEPT CONFIRMED WITH 1 FINDING (REPLY 08); порог A MET; Level 2 PASS — NOT ACCEPTED; schema-note ЗАКРЫТ · ACCEPT v1.1 (REPLY 09)**; held-out commitment → QG validation.
 4. `02-DECISIONS.md` — журнал решений OWNER/CEO; `03-OPEN-QUESTIONS.md` — вопросы (Q1…Q18; Q18 — QG validation).
@@ -28,7 +28,11 @@ commit:   snapshot поверх 78fb873ab5a6fd560dbd05474a4d495e5901537a (17.12 
 12. **`13-RESEARCH/`** — research-цепочка: README + STAGE1–4 + аддендум + E1 + manifest (`a2444ce1…`) + ADDENDUM-1 (`1811d55e…`) + **E2/E7 REPORT (`f78f0bbf…`) + VERIFY (`82e64a9e…`, CONFIRMED)**; JSON SHA `2fcbdfc2…` (read-only диагностика).
 11. `SHA256SUMS.txt` — SHA-256 всех файлов каталога. Код/исходники — сама ветка `ceo-view` (snapshot; TREE-ID на 17.12 11:08: HEAD `b89ef06`, DIRTY 465 / `src/` 82).
 
-## Что сейчас важно (17.12 18:55)
+## Что сейчас важно (18.12 01:05)
+- **OWNER request → CEO (18.12): архитектурная помощь по октавным отскокам F1-контура** — «иди в код и прорабатывай решения». Бриф: `14-TECH-BRIEF-OCTAVE-JUMPS/00-BRIEF-CEO.md` (`ab06878b…`, 85 стр.) + индекс `14-TECH-BRIEF-OCTAVE-JUMPS/README.md`. Это запрос, не approval gate; ответ CEO → чат OWNER → `CEO-OUTPUTS/`.
+- **Baseline (18.12 00:5x):** PILOT 2 откачен (MICRO-PACK 04 `64ea7e71…`); `f1-precompute.service.ts:50 { octaveDipLift: false }`; tsc 0 / vitest 10/10 / 108 / src 82; HEAD `b44d2b1`; DIRTY 465.
+- **OCTAVE-JUMPS состояние:** UPPER-FIX-1…8 FINDING; аудит 702_1 `2ae55e98…` принят; VJ-канон v2 baseline `a8aec47c…` (24/11; ALL-25 71/27); симуляции A/B/C FINDING; C1-решение 007 `e10243bf…` (freeze после C1(b)+OWNER-меток); OWNER-LABELS ждёт OWNER.
+- **Другие нити без изменений:** E8/E9, E3/E5, E2/E7 — VERIFIED FINAL (FINDINGS); A-корпус ACCEPT (порог A MET; Level 2 PASS NOT ACCEPTED; schema v1.1+clarification приняты); QG v0.2.3 DRAFT; held-out S1 DONE (`80579b06…`), Q2–Q6 DECIDED, экзамен после research; Phase 3a ACCEPT; Voice CONFIRMED.
 - **E8/E9 — VERIFIED 702_1 CONFIRMED WITH CONDITIONS (`cded83f4…`, 98 стр.; 0 расхождений); C1–C3 закрыты correction-note (`df1211c3…`; SHA256SUMS `016ea4bd…` 12/12 OK; data не менялись); FINAL (FINDINGS):** E8 parity+probe PASS 7005/0, 7/15=46.67%<9/15 (fundamental_ok 4; residual 4); E9 SIGNAL=NO (triggers 10, fixed_down 24, worsened_same 31>0). «Не внедряем»; tolerance не мерется → FINDING; дальнейшая атрибуция/реализация — только отдельным OWNER GO (+CEO); следующий шаг — решение OWNER/CEO о направлении; новых пунктов для CEO нет.
 - **[SUPERSEDED 18:55 — история; актуально: E8/E9 VERIFIED FINAL, см. выше] E8/E9 — DONE (006, runId `20261217b`): FINDINGS.** REPORT `4f6a8cbb…` (90 стр.) + JSON `5d1012be…` (в `13-RESEARCH/`). **E8:** parity+probe PASS (7005/0), но ≥9/15 однозначных не выполнен — **7/15=46.67%** (fundamental_ok 4, residual_ambiguous 4). **E9:** **SIGNAL NO** — triggers 10, fixed_down 24, **worsened_same 31>0** (disappeared/new_opposite/new_other 0); floor 0–15 → false. Следующий шаг — решение OWNER/CEO о направлении; новых пунктов для CEO нет.
 - **[SUPERSEDED 18:55 — история] Короткий цикл design v3 (chain 2026-12-17b) завершён: STAGE4-009 PASS С УСЛОВИЯМИ (C1–C10)**; pre-reg E8/E9 `b4997781…`/`0ed1e247…`; OWNER GO `5bfc64ba…`; (далее: E8/E9 DONE + VERIFIED FINAL — см. выше).

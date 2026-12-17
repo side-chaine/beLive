@@ -55,3 +55,17 @@ zip:      CEO-MIRROR-TO-CEO-PACKAGE-2026-12-16.zip 1252a26c… (фолбэк)
 | P4 / Phase 3b | ⛔ OPEN / не начата |
 | Mic-latency #1 | ✅ closed (PR #105 `2206273c`) |
 | Оптимус | 🟡 P2 read-only baseline; ждёт видео OWNER |
+# 2026-12-18 01:05 (v34)
+
+```
+as_of:    2026-12-18T01:05+03:00
+stateSha: 65de89031c8a1fe01d80b879dddd52daaf90e477ad2eb16965f796444ffbc869
+```
+## Зафиксировано
+- OWNER REQUEST CEO: архитектурная помощь по октавным отскокам F1-контура (CEO-бриф `14-TECH-BRIEF-OCTAVE-JUMPS/00-BRIEF-CEO.md`, `ab06878b…`); experience loop: PILOT 1 отвергнут, PILOT 2 откачен (MICRO-PACK 04 `64ea7e71…`), baseline восстановлен (`f1-precompute.service.ts:50 {octaveDipLift:false}`, tsc 0/vitest 10/10/108, src 82, HEAD `b44d2b1`).
+- UPPER-FIX-1…8 (006) — все FINDING; аудит 702_1 `2ae55e98…` принят (VJ v2 канон `a8aec47c…`: OWNER-6 `VJ_core 24`/`VJ_confirmed 11`; ALL-25 `71/27`); симуляции A/B/C FINDING; решение 007 C1 `e10243bf…` (freeze после C1(b)+OWNER-меток).
+- E8/E9 VERIFIED FINAL (FINDINGS; `cded83f4…`, C1–C3 closed `df1211c3…`); E3/E5 VERIFIED FINAL (FINDING; `05d7c0da…`, F1 closed `30b5be53…`); E2/E7 FINDING CONFIRMED (`82e64a9e…`); A-корпус ACCEPT (порог A MET; Level 2 PASS NOT ACCEPTED); held-out S1 DONE (`80579b06…`).
+
+## 2026-12-18 01:05 · новый канон v34
+- Предыдущий канон v33 (17.12 18:55, stateSha `4f1de901…`) — архив в git: commit `43f01ad` ветки `ceo-view` (`docs/ceo-view/01-STATE.md`).
+- Ключевое на 18.12 01:05: OWNER request → CEO по октавным отскокам (`14-TECH-BRIEF-OCTAVE-JUMPS/`, бриф `ab06878b…`); baseline восстановлен (`octaveDipLift:false`, HEAD `b44d2b1`); UPPER-FIX-1…8 FINDING; аудит 702_1 принят; VJ-канон v2 (24/11); C1-решение 007; ждут OWNER-метки и архитектурный вклад CEO.

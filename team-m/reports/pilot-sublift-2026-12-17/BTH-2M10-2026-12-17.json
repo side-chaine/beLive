@@ -1,0 +1,1340 @@
+{
+ "probe": "BTH-2M10",
+ "localization": "team-m/reports/pilot-sublift-2026-12-17/BTH-2M10-2026-12-17.md / .json; slices under bth-2m10/",
+ "window": {
+  "id": "BTH-2M10",
+  "time": "2:10",
+  "time_s": 130.0,
+  "section": "Bridge/Chorus 2 (2:10)",
+  "note": "новое окно OWNER RETEST-01c (вне 9 BTH-full и вне A-корпуса)",
+  "owner_observation": "OWNER 22:05: «2:10 — два верхних рядом на месте!» (скрин в чате; OWNER_CONFIRMED по скрину; техническая атрибуция NEEDS_REVIEW/OBSERVATION)"
+ },
+ "source": {
+  "path_windows": "C:\\Users\\nikit\\Desktop\\Референсы\\Linkin Park - Breaking the Habit_vocals.mp3",
+  "path_wsl": "/mnt/c/Users/nikit/Desktop/Референсы/Linkin Park - Breaking the Habit_vocals.mp3",
+  "sha256": "14f04e7b52f66f7499f92f736ad0d74e2b12bba9ceae912fff6b8082c4ad7c41",
+  "sha_ok": true
+ },
+ "slice": {
+  "start_s": 125.0,
+  "dur_s": 10.0,
+  "format": "48 kHz mono float32le (wav pcm_f32le + raw f32)",
+  "files": {
+   "wav": "bth-2m10/slices/BTH-2M10-slice.wav",
+   "f32": "bth-2m10/slices/BTH-2M10-slice.f32"
+  },
+  "sizes": {
+   "wav": 1920092,
+   "f32": 1920000
+  },
+  "sha256": {
+   "wav": "b6a59be59d18ecabb6ad443e3e0213ceaa026d599cecdec28abe295485bcab82",
+   "f32": "8ec11a5e052092fd4fefaab8172d60759c74348c04454ead5a0cb2b88204cec7"
+  },
+  "frames_expected": 467
+ },
+ "run": {
+  "runner": "bth-2m10/bth2m10_runner.mjs",
+  "scriptSha": "94e07eee9e6ed5705e22779bdedc54daf7ac4c403ac89eede09c05ebaff3a6e5",
+  "runMetaSha256": "e0af6a013309814edf38a0f67b74a475972c82dc72764edc0261a153576385fb",
+  "freshBrowserPerArm": true,
+  "tree": {
+   "branch": "pitch-solutions-2026-12-10",
+   "head": "c83c4ee",
+   "dirty": 465,
+   "srcPorcelain": 82
+  },
+  "cases": {
+   "baseline": {
+    "rowsLen": 467,
+    "optionsKeyRaw": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+    "expectKeyOk": true,
+    "algorithmVersion": "f1-v2-2026-12-11-ab",
+    "sliceShaOk": true,
+    "pageErrors": 0,
+    "rawSha256": "01c536d57583f3d788e4729e7f4701be700ed84cfae83756b4ef70c17aca4e0a",
+    "stabSha256": "9db6ca235aaccc6c75cbfca855506b114fd82ff880809ef5a26c465dff6947eb",
+    "callMetaSha256": "f1b34c38ade866ecb4591a058ea7324411ca54fc67ed5afa0cd6d00b3fad737d"
+   },
+   "subharmonicLift": {
+    "rowsLen": 467,
+    "optionsKeyRaw": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub1:|leg0|dip0|spk0",
+    "expectKeyOk": true,
+    "algorithmVersion": "f1-v2-2026-12-11-ab",
+    "sliceShaOk": true,
+    "pageErrors": 0,
+    "rawSha256": "7c7afee3febfdaa07f56f5149318347d279b8df298dd44f0230f32adb32e6347",
+    "stabSha256": "ccb667091b0f1e70d979b919888099b25145c4ffac3d128db97c6b0f0173bf70",
+    "callMetaSha256": "48760957f2af248f5f412c513fc8e79373b2d5fc6866887031dc30154f5d1e92"
+   }
+  },
+  "asserts": {
+   "cases": 2,
+   "errors": 0
+  },
+  "urlFlagsEmpty": false
+ },
+ "baseline": "harm1 default (chunkSec 0.25, octMode off, octaveDipLift:false, octaveEvidence off, subharmonicLift off)",
+ "arm": "subharmonicLift:true (raw opts)",
+ "midi_reference": {
+  "sha256": "938050d28d34add696aba48e54b134c658bc57042035f1b2402f96bc606477b1",
+  "notes": 388
+ },
+ "arms": {
+  "baseline": {
+   "primary": {
+    "n": 47,
+    "classes": {
+     "out_while_ref_gap": 31,
+     "silence": 6,
+     "ok": 9,
+     "far": 1
+    },
+    "oct": 0,
+    "refActive": 10,
+    "anomaly": 1
+   },
+   "stab_primary": {
+    "n": 47,
+    "classes": {
+     "out_while_ref_gap": 31,
+     "silence": 6,
+     "ok": 9,
+     "gross": 1
+    },
+    "oct": 0
+   },
+   "slice": {
+    "n": 422,
+    "classes": {
+     "ok": 214,
+     "octave_up": 41,
+     "octave_down": 16,
+     "small": 18,
+     "out_while_ref_gap": 120,
+     "silence": 9,
+     "far": 4
+    },
+    "oct_down": 16,
+    "oct_up": 41,
+    "refActive": 293,
+    "anomaly": 62,
+    "branches": {
+     "octave_2tau_other": 25,
+     "onset_tail": 33,
+     "depth_conf_fail": 2,
+     "other_or_ambiguous": 2
+    }
+   },
+   "stab_slice": {
+    "n": 422,
+    "oct_down": 12,
+    "oct_up": 21
+   },
+   "primary_octave_events": [],
+   "stab_primary_octave_events": [],
+   "slice_octave_events": [
+    {
+     "tAbs": 125.597,
+     "class": "octave_up",
+     "e": 1201.5,
+     "midiF": 79.01,
+     "refMidi": 67,
+     "branch": "octave_2tau_other",
+     "depth": 0.063,
+     "rms": 0.138
+    },
+    {
+     "tAbs": 125.683,
+     "class": "octave_up",
+     "e": 1206.94,
+     "midiF": 79.07,
+     "refMidi": 67,
+     "branch": "onset_tail",
+     "depth": 0.092,
+     "rms": 0.073
+    },
+    {
+     "tAbs": 125.704,
+     "class": "octave_up",
+     "e": 1211.89,
+     "midiF": 79.12,
+     "refMidi": 67,
+     "branch": "onset_tail",
+     "depth": 0.136,
+     "rms": 0.077
+    },
+    {
+     "tAbs": 125.725,
+     "class": "octave_down",
+     "e": -1198.09,
+     "midiF": 67.02,
+     "refMidi": 79,
+     "branch": "onset_tail",
+     "depth": 0.047,
+     "rms": 0.079
+    },
+    {
+     "tAbs": 125.747,
+     "class": "octave_down",
+     "e": -1200.79,
+     "midiF": 66.99,
+     "refMidi": 79,
+     "branch": "onset_tail",
+     "depth": 0.047,
+     "rms": 0.082
+    },
+    {
+     "tAbs": 125.768,
+     "class": "octave_down",
+     "e": -1198.52,
+     "midiF": 67.01,
+     "refMidi": 79,
+     "branch": "octave_2tau_other",
+     "depth": 0.047,
+     "rms": 0.105
+    },
+    {
+     "tAbs": 125.853,
+     "class": "octave_up",
+     "e": 1300.19,
+     "midiF": 79.0,
+     "refMidi": 66,
+     "branch": "onset_tail",
+     "depth": 0.044,
+     "rms": 0.219
+    },
+    {
+     "tAbs": 125.875,
+     "class": "octave_up",
+     "e": 1305.5,
+     "midiF": 79.06,
+     "refMidi": 66,
+     "branch": "onset_tail",
+     "depth": 0.058,
+     "rms": 0.2
+    },
+    {
+     "tAbs": 125.896,
+     "class": "octave_up",
+     "e": 1294.76,
+     "midiF": 78.95,
+     "refMidi": 66,
+     "branch": "octave_2tau_other",
+     "depth": 0.071,
+     "rms": 0.151
+    },
+    {
+     "tAbs": 126.195,
+     "class": "octave_up",
+     "e": 1254.44,
+     "midiF": 78.54,
+     "refMidi": 66,
+     "branch": "onset_tail",
+     "depth": 0.222,
+     "rms": 0.062
+    },
+    {
+     "tAbs": 126.216,
+     "class": "octave_up",
+     "e": 1305.5,
+     "midiF": 79.05,
+     "refMidi": 66,
+     "branch": "onset_tail",
+     "depth": 0.096,
+     "rms": 0.061
+    },
+    {
+     "tAbs": 126.237,
+     "class": "octave_up",
+     "e": 1272.54,
+     "midiF": 78.73,
+     "refMidi": 66,
+     "branch": "onset_tail",
+     "depth": 0.371,
+     "rms": 0.097
+    },
+    {
+     "tAbs": 126.259,
+     "class": "octave_up",
+     "e": 1248.77,
+     "midiF": 78.49,
+     "refMidi": 66,
+     "branch": "depth_conf_fail",
+     "depth": 0.515,
+     "rms": 0.117
+    },
+    {
+     "tAbs": 127.709,
+     "class": "octave_up",
+     "e": 1216.1,
+     "midiF": 67.16,
+     "refMidi": 55,
+     "branch": "onset_tail",
+     "depth": 0.304,
+     "rms": 0.131
+    },
+    {
+     "tAbs": 127.731,
+     "class": "octave_up",
+     "e": 1208.8,
+     "midiF": 67.09,
+     "refMidi": 55,
+     "branch": "onset_tail",
+     "depth": 0.326,
+     "rms": 0.13
+    },
+    {
+     "tAbs": 127.795,
+     "class": "octave_up",
+     "e": 1196.28,
+     "midiF": 66.96,
+     "refMidi": 55,
+     "branch": "octave_2tau_other",
+     "depth": 0.185,
+     "rms": 0.125
+    },
+    {
+     "tAbs": 127.816,
+     "class": "octave_up",
+     "e": 1196.18,
+     "midiF": 66.96,
+     "refMidi": 55,
+     "branch": "octave_2tau_other",
+     "depth": 0.087,
+     "rms": 0.122
+    },
+    {
+     "tAbs": 127.837,
+     "class": "octave_up",
+     "e": 1190.03,
+     "midiF": 66.9,
+     "refMidi": 55,
+     "branch": "octave_2tau_other",
+     "depth": 0.205,
+     "rms": 0.109
+    },
+    {
+     "tAbs": 127.859,
+     "class": "octave_up",
+     "e": 1195.35,
+     "midiF": 66.95,
+     "refMidi": 55,
+     "branch": "onset_tail",
+     "depth": 0.216,
+     "rms": 0.114
+    },
+    {
+     "tAbs": 127.88,
+     "class": "octave_up",
+     "e": 1199.82,
+     "midiF": 67.0,
+     "refMidi": 55,
+     "branch": "onset_tail",
+     "depth": 0.161,
+     "rms": 0.117
+    },
+    {
+     "tAbs": 127.901,
+     "class": "octave_up",
+     "e": 1194.64,
+     "midiF": 66.95,
+     "refMidi": 55,
+     "branch": "onset_tail",
+     "depth": 0.137,
+     "rms": 0.122
+    },
+    {
+     "tAbs": 127.965,
+     "class": "octave_down",
+     "e": -1197.97,
+     "midiF": 55.02,
+     "refMidi": 67,
+     "branch": "octave_2tau_other",
+     "depth": 0.152,
+     "rms": 0.114
+    },
+    {
+     "tAbs": 127.987,
+     "class": "octave_down",
+     "e": -1191.85,
+     "midiF": 55.08,
+     "refMidi": 67,
+     "branch": "octave_2tau_other",
+     "depth": 0.118,
+     "rms": 0.107
+    },
+    {
+     "tAbs": 131.528,
+     "class": "octave_down",
+     "e": -1173.09,
+     "midiF": 55.27,
+     "refMidi": 67,
+     "branch": "octave_2tau_other",
+     "depth": 0.277,
+     "rms": 0.137
+    },
+    {
+     "tAbs": 131.571,
+     "class": "octave_up",
+     "e": 1235.59,
+     "midiF": 79.36,
+     "refMidi": 67,
+     "branch": "octave_2tau_other",
+     "depth": 0.325,
+     "rms": 0.136
+    },
+    {
+     "tAbs": 131.891,
+     "class": "octave_up",
+     "e": 1230.0,
+     "midiF": 79.3,
+     "refMidi": 67,
+     "branch": "onset_tail",
+     "depth": 0.076,
+     "rms": 0.122
+    },
+    {
+     "tAbs": 132.061,
+     "class": "octave_up",
+     "e": 1221.93,
+     "midiF": 81.22,
+     "refMidi": 69,
+     "branch": "onset_tail",
+     "depth": 0.076,
+     "rms": 0.126
+    },
+    {
+     "tAbs": 132.168,
+     "class": "octave_down",
+     "e": -1190.6,
+     "midiF": 57.09,
+     "refMidi": 69,
+     "branch": "octave_2tau_other",
+     "depth": 0.21,
+     "rms": 0.106
+    },
+    {
+     "tAbs": 132.637,
+     "class": "octave_up",
+     "e": 1255.41,
+     "midiF": 81.55,
+     "refMidi": 69,
+     "branch": "octave_2tau_other",
+     "depth": 0.048,
+     "rms": 0.207
+    },
+    {
+     "tAbs": 132.659,
+     "class": "octave_up",
+     "e": 1237.43,
+     "midiF": 81.37,
+     "refMidi": 69,
+     "branch": "octave_2tau_other",
+     "depth": 0.105,
+     "rms": 0.217
+    },
+    {
+     "tAbs": 132.808,
+     "class": "octave_up",
+     "e": 1228.45,
+     "midiF": 81.28,
+     "refMidi": 69,
+     "branch": "onset_tail",
+     "depth": 0.137,
+     "rms": 0.139
+    },
+    {
+     "tAbs": 132.829,
+     "class": "octave_up",
+     "e": 1324.08,
+     "midiF": 82.24,
+     "refMidi": 69,
+     "branch": "onset_tail",
+     "depth": 0.391,
+     "rms": 0.079
+    },
+    {
+     "tAbs": 132.979,
+     "class": "octave_up",
+     "e": 1230.83,
+     "midiF": 81.31,
+     "refMidi": 69,
+     "branch": "octave_2tau_other",
+     "depth": 0.075,
+     "rms": 0.201
+    },
+    {
+     "tAbs": 133.043,
+     "class": "octave_down",
+     "e": -1174.57,
+     "midiF": 57.25,
+     "refMidi": 69,
+     "branch": "octave_2tau_other",
+     "depth": 0.114,
+     "rms": 0.158
+    },
+    {
+     "tAbs": 133.064,
+     "class": "octave_up",
+     "e": 1244.39,
+     "midiF": 81.44,
+     "refMidi": 69,
+     "branch": "octave_2tau_other",
+     "depth": 0.102,
+     "rms": 0.148
+    },
+    {
+     "tAbs": 133.171,
+     "class": "octave_up",
+     "e": 1246.8,
+     "midiF": 81.47,
+     "refMidi": 69,
+     "branch": "onset_tail",
+     "depth": 0.123,
+     "rms": 0.197
+    },
+    {
+     "tAbs": 133.192,
+     "class": "octave_down",
+     "e": -1182.72,
+     "midiF": 69.17,
+     "refMidi": 81,
+     "branch": "onset_tail",
+     "depth": 0.015,
+     "rms": 0.207
+    },
+    {
+     "tAbs": 133.235,
+     "class": "octave_down",
+     "e": -1175.97,
+     "midiF": 69.24,
+     "refMidi": 81,
+     "branch": "octave_2tau_other",
+     "depth": 0.01,
+     "rms": 0.245
+    },
+    {
+     "tAbs": 133.256,
+     "class": "octave_down",
+     "e": -1183.07,
+     "midiF": 69.17,
+     "refMidi": 81,
+     "branch": "onset_tail",
+     "depth": 0.01,
+     "rms": 0.204
+    },
+    {
+     "tAbs": 133.277,
+     "class": "octave_down",
+     "e": -1187.19,
+     "midiF": 69.13,
+     "refMidi": 81,
+     "branch": "onset_tail",
+     "depth": 0.03,
+     "rms": 0.141
+    },
+    {
+     "tAbs": 133.299,
+     "class": "octave_down",
+     "e": -1195.07,
+     "midiF": 69.05,
+     "refMidi": 81,
+     "branch": "onset_tail",
+     "depth": 0.061,
+     "rms": 0.141
+    },
+    {
+     "tAbs": 133.32,
+     "class": "octave_down",
+     "e": -1178.45,
+     "midiF": 69.22,
+     "refMidi": 81,
+     "branch": "onset_tail",
+     "depth": 0.025,
+     "rms": 0.204
+    },
+    {
+     "tAbs": 133.341,
+     "class": "octave_down",
+     "e": -1175.49,
+     "midiF": 69.25,
+     "refMidi": 81,
+     "branch": "onset_tail",
+     "depth": 0.019,
+     "rms": 0.203
+    },
+    {
+     "tAbs": 133.384,
+     "class": "octave_down",
+     "e": -1182.49,
+     "midiF": 69.18,
+     "refMidi": 81,
+     "branch": "onset_tail",
+     "depth": 0.016,
+     "rms": 0.172
+    },
+    {
+     "tAbs": 133.405,
+     "class": "octave_up",
+     "e": 1228.48,
+     "midiF": 81.28,
+     "refMidi": 69,
+     "branch": "onset_tail",
+     "depth": 0.039,
+     "rms": 0.175
+    },
+    {
+     "tAbs": 133.427,
+     "class": "octave_up",
+     "e": 1230.12,
+     "midiF": 81.3,
+     "refMidi": 69,
+     "branch": "onset_tail",
+     "depth": 0.049,
+     "rms": 0.159
+    },
+    {
+     "tAbs": 133.448,
+     "class": "octave_up",
+     "e": 1224.04,
+     "midiF": 81.24,
+     "refMidi": 69,
+     "branch": "onset_tail",
+     "depth": 0.037,
+     "rms": 0.16
+    },
+    {
+     "tAbs": 133.512,
+     "class": "octave_up",
+     "e": 1212.6,
+     "midiF": 81.13,
+     "refMidi": 69,
+     "branch": "octave_2tau_other",
+     "depth": 0.15,
+     "rms": 0.181
+    },
+    {
+     "tAbs": 133.64,
+     "class": "octave_up",
+     "e": 1215.22,
+     "midiF": 81.15,
+     "refMidi": 69,
+     "branch": "onset_tail",
+     "depth": 0.086,
+     "rms": 0.159
+    },
+    {
+     "tAbs": 133.768,
+     "class": "octave_up",
+     "e": 1231.52,
+     "midiF": 81.32,
+     "refMidi": 69,
+     "branch": "onset_tail",
+     "depth": 0.142,
+     "rms": 0.159
+    },
+    {
+     "tAbs": 133.853,
+     "class": "octave_up",
+     "e": 1212.91,
+     "midiF": 81.13,
+     "refMidi": 69,
+     "branch": "octave_2tau_other",
+     "depth": 0.044,
+     "rms": 0.189
+    },
+    {
+     "tAbs": 134.024,
+     "class": "octave_up",
+     "e": 1245.89,
+     "midiF": 81.46,
+     "refMidi": 69,
+     "branch": "octave_2tau_other",
+     "depth": 0.144,
+     "rms": 0.181
+    },
+    {
+     "tAbs": 134.259,
+     "class": "octave_up",
+     "e": 1222.73,
+     "midiF": 81.23,
+     "refMidi": 69,
+     "branch": "octave_2tau_other",
+     "depth": 0.137,
+     "rms": 0.128
+    },
+    {
+     "tAbs": 134.344,
+     "class": "octave_up",
+     "e": 1233.2,
+     "midiF": 81.33,
+     "refMidi": 69,
+     "branch": "octave_2tau_other",
+     "depth": 0.203,
+     "rms": 0.162
+    },
+    {
+     "tAbs": 134.365,
+     "class": "octave_up",
+     "e": 1217.48,
+     "midiF": 81.17,
+     "refMidi": 69,
+     "branch": "octave_2tau_other",
+     "depth": 0.054,
+     "rms": 0.185
+    },
+    {
+     "tAbs": 134.472,
+     "class": "octave_up",
+     "e": 1234.99,
+     "midiF": 81.35,
+     "refMidi": 69,
+     "branch": "octave_2tau_other",
+     "depth": 0.103,
+     "rms": 0.142
+    },
+    {
+     "tAbs": 134.493,
+     "class": "octave_up",
+     "e": 1230.55,
+     "midiF": 81.31,
+     "refMidi": 69,
+     "branch": "octave_2tau_other",
+     "depth": 0.13,
+     "rms": 0.139
+    }
+   ],
+   "v3_runs_ge2_slice": [
+    {
+     "dir": "up",
+     "tStart": 125.68,
+     "tEnd": 125.7,
+     "n": 2,
+     "DcovMs": 64.0
+    },
+    {
+     "dir": "down",
+     "tStart": 125.73,
+     "tEnd": 125.77,
+     "n": 3,
+     "DcovMs": 85.3
+    },
+    {
+     "dir": "up",
+     "tStart": 125.85,
+     "tEnd": 125.9,
+     "n": 3,
+     "DcovMs": 85.3
+    },
+    {
+     "dir": "up",
+     "tStart": 126.19,
+     "tEnd": 126.26,
+     "n": 4,
+     "DcovMs": 106.7
+    },
+    {
+     "dir": "up",
+     "tStart": 127.71,
+     "tEnd": 127.73,
+     "n": 2,
+     "DcovMs": 64.0
+    },
+    {
+     "dir": "up",
+     "tStart": 127.79,
+     "tEnd": 127.9,
+     "n": 6,
+     "DcovMs": 149.3
+    },
+    {
+     "dir": "down",
+     "tStart": 127.97,
+     "tEnd": 127.99,
+     "n": 2,
+     "DcovMs": 64.0
+    },
+    {
+     "dir": "up",
+     "tStart": 132.64,
+     "tEnd": 132.66,
+     "n": 2,
+     "DcovMs": 64.0
+    },
+    {
+     "dir": "up",
+     "tStart": 132.81,
+     "tEnd": 132.83,
+     "n": 2,
+     "DcovMs": 64.0
+    },
+    {
+     "dir": "down",
+     "tStart": 133.23,
+     "tEnd": 133.34,
+     "n": 6,
+     "DcovMs": 149.3
+    },
+    {
+     "dir": "up",
+     "tStart": 133.41,
+     "tEnd": 133.45,
+     "n": 3,
+     "DcovMs": 85.3
+    },
+    {
+     "dir": "up",
+     "tStart": 134.34,
+     "tEnd": 134.37,
+     "n": 2,
+     "DcovMs": 64.0
+    },
+    {
+     "dir": "up",
+     "tStart": 134.47,
+     "tEnd": 134.49,
+     "n": 2,
+     "DcovMs": 64.0
+    }
+   ],
+   "v3_runs_ge3_slice": [
+    {
+     "dir": "down",
+     "tStart": 125.73,
+     "tEnd": 125.77,
+     "n": 3,
+     "DcovMs": 85.3
+    },
+    {
+     "dir": "up",
+     "tStart": 125.85,
+     "tEnd": 125.9,
+     "n": 3,
+     "DcovMs": 85.3
+    },
+    {
+     "dir": "up",
+     "tStart": 126.19,
+     "tEnd": 126.26,
+     "n": 4,
+     "DcovMs": 106.7
+    },
+    {
+     "dir": "up",
+     "tStart": 127.79,
+     "tEnd": 127.9,
+     "n": 6,
+     "DcovMs": 149.3
+    },
+    {
+     "dir": "down",
+     "tStart": 133.23,
+     "tEnd": 133.34,
+     "n": 6,
+     "DcovMs": 149.3
+    },
+    {
+     "dir": "up",
+     "tStart": 133.41,
+     "tEnd": 133.45,
+     "n": 3,
+     "DcovMs": 85.3
+    }
+   ],
+   "v3_runs_ge2_stab_slice": [
+    {
+     "dir": "down",
+     "tStart": 125.73,
+     "tEnd": 125.77,
+     "n": 3,
+     "DcovMs": 85.3
+    },
+    {
+     "dir": "up",
+     "tStart": 125.85,
+     "tEnd": 125.9,
+     "n": 3,
+     "DcovMs": 85.3
+    },
+    {
+     "dir": "up",
+     "tStart": 126.19,
+     "tEnd": 126.26,
+     "n": 4,
+     "DcovMs": 106.7
+    },
+    {
+     "dir": "up",
+     "tStart": 127.71,
+     "tEnd": 127.9,
+     "n": 10,
+     "DcovMs": 234.7
+    },
+    {
+     "dir": "down",
+     "tStart": 133.19,
+     "tEnd": 133.36,
+     "n": 9,
+     "DcovMs": 213.3
+    },
+    {
+     "dir": "up",
+     "tStart": 133.41,
+     "tEnd": 133.47,
+     "n": 4,
+     "DcovMs": 106.7
+    }
+   ]
+  },
+  "subharmonicLift": {
+   "primary": {
+    "n": 47,
+    "classes": {
+     "out_while_ref_gap": 31,
+     "silence": 6,
+     "ok": 10
+    },
+    "oct": 0,
+    "refActive": 10,
+    "anomaly": 0
+   },
+   "stab_primary": {
+    "n": 47,
+    "classes": {
+     "out_while_ref_gap": 31,
+     "silence": 6,
+     "ok": 10
+    },
+    "oct": 0
+   },
+   "slice": {
+    "n": 422,
+    "classes": {
+     "ok": 242,
+     "octave_down": 11,
+     "octave_up": 18,
+     "small": 22,
+     "out_while_ref_gap": 120,
+     "silence": 9
+    },
+    "oct_down": 11,
+    "oct_up": 18,
+    "refActive": 293,
+    "anomaly": 30,
+    "branches": {
+     "onset_tail": 21,
+     "octave_2tau_other": 7,
+     "depth_conf_fail": 2
+    }
+   },
+   "stab_slice": {
+    "n": 422,
+    "oct_down": 11,
+    "oct_up": 17
+   },
+   "primary_octave_events": [],
+   "stab_primary_octave_events": [],
+   "slice_octave_events": [
+    {
+     "tAbs": 125.725,
+     "class": "octave_down",
+     "e": -1198.09,
+     "midiF": 67.02,
+     "refMidi": 79,
+     "branch": "onset_tail",
+     "depth": 0.047,
+     "rms": 0.079
+    },
+    {
+     "tAbs": 125.853,
+     "class": "octave_up",
+     "e": 1300.19,
+     "midiF": 79.0,
+     "refMidi": 66,
+     "branch": "onset_tail",
+     "depth": 0.044,
+     "rms": 0.219
+    },
+    {
+     "tAbs": 125.875,
+     "class": "octave_up",
+     "e": 1305.5,
+     "midiF": 79.06,
+     "refMidi": 66,
+     "branch": "onset_tail",
+     "depth": 0.058,
+     "rms": 0.2
+    },
+    {
+     "tAbs": 125.896,
+     "class": "octave_up",
+     "e": 1294.76,
+     "midiF": 78.95,
+     "refMidi": 66,
+     "branch": "octave_2tau_other",
+     "depth": 0.071,
+     "rms": 0.151
+    },
+    {
+     "tAbs": 126.259,
+     "class": "octave_up",
+     "e": 1248.77,
+     "midiF": 78.49,
+     "refMidi": 66,
+     "branch": "depth_conf_fail",
+     "depth": 0.515,
+     "rms": 0.117
+    },
+    {
+     "tAbs": 127.709,
+     "class": "octave_up",
+     "e": 1216.1,
+     "midiF": 67.16,
+     "refMidi": 55,
+     "branch": "onset_tail",
+     "depth": 0.304,
+     "rms": 0.131
+    },
+    {
+     "tAbs": 127.731,
+     "class": "octave_up",
+     "e": 1208.8,
+     "midiF": 67.09,
+     "refMidi": 55,
+     "branch": "onset_tail",
+     "depth": 0.326,
+     "rms": 0.13
+    },
+    {
+     "tAbs": 127.752,
+     "class": "octave_up",
+     "e": 1196.18,
+     "midiF": 66.96,
+     "refMidi": 55,
+     "branch": "onset_tail",
+     "depth": 0.26,
+     "rms": 0.126
+    },
+    {
+     "tAbs": 127.773,
+     "class": "octave_up",
+     "e": 1196.03,
+     "midiF": 66.96,
+     "refMidi": 55,
+     "branch": "octave_2tau_other",
+     "depth": 0.254,
+     "rms": 0.118
+    },
+    {
+     "tAbs": 127.795,
+     "class": "octave_up",
+     "e": 1196.28,
+     "midiF": 66.96,
+     "refMidi": 55,
+     "branch": "octave_2tau_other",
+     "depth": 0.185,
+     "rms": 0.125
+    },
+    {
+     "tAbs": 127.816,
+     "class": "octave_up",
+     "e": 1196.18,
+     "midiF": 66.96,
+     "refMidi": 55,
+     "branch": "octave_2tau_other",
+     "depth": 0.087,
+     "rms": 0.122
+    },
+    {
+     "tAbs": 127.837,
+     "class": "octave_up",
+     "e": 1190.03,
+     "midiF": 66.9,
+     "refMidi": 55,
+     "branch": "octave_2tau_other",
+     "depth": 0.205,
+     "rms": 0.109
+    },
+    {
+     "tAbs": 127.859,
+     "class": "octave_up",
+     "e": 1195.35,
+     "midiF": 66.95,
+     "refMidi": 55,
+     "branch": "onset_tail",
+     "depth": 0.216,
+     "rms": 0.114
+    },
+    {
+     "tAbs": 127.88,
+     "class": "octave_up",
+     "e": 1199.82,
+     "midiF": 67.0,
+     "refMidi": 55,
+     "branch": "onset_tail",
+     "depth": 0.161,
+     "rms": 0.117
+    },
+    {
+     "tAbs": 127.901,
+     "class": "octave_up",
+     "e": 1194.64,
+     "midiF": 66.95,
+     "refMidi": 55,
+     "branch": "onset_tail",
+     "depth": 0.137,
+     "rms": 0.122
+    },
+    {
+     "tAbs": 133.192,
+     "class": "octave_down",
+     "e": -1175.97,
+     "midiF": 69.24,
+     "refMidi": 81,
+     "branch": "onset_tail",
+     "depth": 0.015,
+     "rms": 0.207
+    },
+    {
+     "tAbs": 133.213,
+     "class": "octave_down",
+     "e": -1175.97,
+     "midiF": 69.24,
+     "refMidi": 81,
+     "branch": "onset_tail",
+     "depth": 0.039,
+     "rms": 0.233
+    },
+    {
+     "tAbs": 133.235,
+     "class": "octave_down",
+     "e": -1175.97,
+     "midiF": 69.24,
+     "refMidi": 81,
+     "branch": "octave_2tau_other",
+     "depth": 0.01,
+     "rms": 0.245
+    },
+    {
+     "tAbs": 133.256,
+     "class": "octave_down",
+     "e": -1183.07,
+     "midiF": 69.17,
+     "refMidi": 81,
+     "branch": "onset_tail",
+     "depth": 0.01,
+     "rms": 0.204
+    },
+    {
+     "tAbs": 133.277,
+     "class": "octave_down",
+     "e": -1187.19,
+     "midiF": 69.13,
+     "refMidi": 81,
+     "branch": "onset_tail",
+     "depth": 0.03,
+     "rms": 0.141
+    },
+    {
+     "tAbs": 133.299,
+     "class": "octave_down",
+     "e": -1195.07,
+     "midiF": 69.05,
+     "refMidi": 81,
+     "branch": "onset_tail",
+     "depth": 0.061,
+     "rms": 0.141
+    },
+    {
+     "tAbs": 133.32,
+     "class": "octave_down",
+     "e": -1178.45,
+     "midiF": 69.22,
+     "refMidi": 81,
+     "branch": "onset_tail",
+     "depth": 0.025,
+     "rms": 0.204
+    },
+    {
+     "tAbs": 133.341,
+     "class": "octave_down",
+     "e": -1175.49,
+     "midiF": 69.25,
+     "refMidi": 81,
+     "branch": "onset_tail",
+     "depth": 0.019,
+     "rms": 0.203
+    },
+    {
+     "tAbs": 133.363,
+     "class": "octave_down",
+     "e": -1174.59,
+     "midiF": 69.25,
+     "refMidi": 81,
+     "branch": "onset_tail",
+     "depth": 0.062,
+     "rms": 0.167
+    },
+    {
+     "tAbs": 133.384,
+     "class": "octave_down",
+     "e": -1174.59,
+     "midiF": 69.25,
+     "refMidi": 81,
+     "branch": "onset_tail",
+     "depth": 0.016,
+     "rms": 0.172
+    },
+    {
+     "tAbs": 133.405,
+     "class": "octave_up",
+     "e": 1228.48,
+     "midiF": 81.28,
+     "refMidi": 69,
+     "branch": "onset_tail",
+     "depth": 0.039,
+     "rms": 0.175
+    },
+    {
+     "tAbs": 133.427,
+     "class": "octave_up",
+     "e": 1230.12,
+     "midiF": 81.3,
+     "refMidi": 69,
+     "branch": "onset_tail",
+     "depth": 0.049,
+     "rms": 0.159
+    },
+    {
+     "tAbs": 133.448,
+     "class": "octave_up",
+     "e": 1224.04,
+     "midiF": 81.24,
+     "refMidi": 69,
+     "branch": "onset_tail",
+     "depth": 0.037,
+     "rms": 0.16
+    },
+    {
+     "tAbs": 133.469,
+     "class": "octave_up",
+     "e": 1211.11,
+     "midiF": 81.11,
+     "refMidi": 69,
+     "branch": "octave_2tau_other",
+     "depth": 0.03,
+     "rms": 0.141
+    }
+   ],
+   "v3_runs_ge2_slice": [
+    {
+     "dir": "up",
+     "tStart": 125.85,
+     "tEnd": 125.9,
+     "n": 3,
+     "DcovMs": 85.3
+    },
+    {
+     "dir": "up",
+     "tStart": 127.71,
+     "tEnd": 127.9,
+     "n": 10,
+     "DcovMs": 234.7
+    },
+    {
+     "dir": "down",
+     "tStart": 133.19,
+     "tEnd": 133.38,
+     "n": 10,
+     "DcovMs": 234.7
+    },
+    {
+     "dir": "up",
+     "tStart": 133.41,
+     "tEnd": 133.47,
+     "n": 4,
+     "DcovMs": 106.7
+    }
+   ],
+   "v3_runs_ge3_slice": [
+    {
+     "dir": "up",
+     "tStart": 125.85,
+     "tEnd": 125.9,
+     "n": 3,
+     "DcovMs": 85.3
+    },
+    {
+     "dir": "up",
+     "tStart": 127.71,
+     "tEnd": 127.9,
+     "n": 10,
+     "DcovMs": 234.7
+    },
+    {
+     "dir": "down",
+     "tStart": 133.19,
+     "tEnd": 133.38,
+     "n": 10,
+     "DcovMs": 234.7
+    },
+    {
+     "dir": "up",
+     "tStart": 133.41,
+     "tEnd": 133.47,
+     "n": 4,
+     "DcovMs": 106.7
+    }
+   ],
+   "v3_runs_ge2_stab_slice": [
+    {
+     "dir": "up",
+     "tStart": 125.85,
+     "tEnd": 125.9,
+     "n": 3,
+     "DcovMs": 85.3
+    },
+    {
+     "dir": "up",
+     "tStart": 127.71,
+     "tEnd": 127.9,
+     "n": 10,
+     "DcovMs": 234.7
+    },
+    {
+     "dir": "down",
+     "tStart": 133.19,
+     "tEnd": 133.38,
+     "n": 10,
+     "DcovMs": 234.7
+    },
+    {
+     "dir": "up",
+     "tStart": 133.41,
+     "tEnd": 133.47,
+     "n": 4,
+     "DcovMs": 106.7
+    }
+   ]
+  }
+ },
+ "summary": {
+  "baseline_vs_arm": {
+   "primary_oct": "0→0",
+   "stab_primary_oct": "0→0",
+   "slice_oct_down": "16→11",
+   "slice_oct_up": "41→18",
+   "slice_v3_ge2": "13→4",
+   "slice_v3_ge3": "6→4"
+  },
+  "verdict_primary": "unchanged (0→0; в ±0.5 c вокруг 130.0 у обоих нет octave-событий; refActive baseline/arm 10/10)",
+  "verdict_slice": "arm снижает slice oct (down 16→11, up 41→18), но верхние события В СРЕЗЕ остаются: arm up-раны 125.85–125.90 (n3), 127.71–127.90 (n10), 133.41–133.47 (n4) + одиночные; baseline также имел up-кластер 132.64–133.17, который arm убрал, но появился новый down-ран 133.19–133.38 (n10). Primary ±0.5 c — unchanged 0→0.",
+  "owner_vs_fact": "OWNER «два верхних рядом на месте!» — НЕ противоречит: в ±0.5 c octave пусто у обоих (MIDI-пауза/refActive низкий), но в видимой области среза ±5 c у arm остаются верхние серии (127.71–127.90 n10, 133.41–133.47 n4, 125.85–125.90 n3); а также новый нижний ран 133.19–133.38 n10. Точные времена — slice_octave_events; атрибуция к «двум верхним рядом» — NEEDS_REVIEW (вероятно 127.7–127.9 / 133.4–133.5; уточнить скрин/таймкод).",
+  "branch_hints": "slice anomaly ветки: baseline {octave_2tau_other:25, onset_tail:33, depth_conf_fail:2, other_or_ambiguous:2}; arm {onset_tail:21, octave_2tau_other:7, depth_conf_fail:2} — подсказка по кодам, не атрибуция.",
+  "links": {
+   "ledger": "team-m/reports/pilot-sublift-2026-12-17/RETEST-01c-2026-12-17.md",
+   "levers": "team-m/reports/bug-profiles/bth-full-2026-12-17/LEVERS-SWEEP-2026-12-17.md"
+  }
+ }
+}

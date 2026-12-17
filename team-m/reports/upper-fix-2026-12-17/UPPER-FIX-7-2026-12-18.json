@@ -1,0 +1,88 @@
+{
+ "id": "UPPER-FIX-7-2026-12-18",
+ "author": "006 (Диагност, WSL/Linux)",
+ "to": "007 / OWNER",
+ "created_at": "2026-12-18T00:14:42+03:00",
+ "status": "FINDING — гармоническая улика (odd-comb на f/2, f, 2f) проверена; harmfold(ratio1.0) OWNER VJ_oct 19→10 (newVJ 0), но ref worsened 9 окон / ref_run 119; чистой победы нет.",
+ "task": "007 00:12: финальный заход — harmonic salience для выбора октавы сегмента; чистый winner без collateral.",
+ "data": "out/feat-stab-harm.json — per-frame для 25 срезов (stab): oddCombScore на f/2, f, 2f (oH/oF/oU) + peakProminence (pH/pF/pU).",
+ "evidence_problem_segments": {
+  "1:04 62.84-62.883 (67, ctx 78/79, ref 79)": "sOwn 23.3 vs sCtx(oU) 170.8 → за 79 (совпадает с ref)",
+  "1:04 62.989-63.053 (67)": "sOwn 45.5-97.2 vs sCtx 205-283 → за 79",
+  "1:04 63.331-63.373 (67)": "sOwn 14.4-26.4 vs sCtx 136-219 → за 79",
+  "1:04 63.779-63.885 (78, ctx 66)": "sOwn 295.3 vs sCtx 29.1 → за 78 (не трогать)",
+  "1:04 68.6-68.707 (78, ctx 66/67)": "sOwn 262.6 vs sCtx 35.7 → за 78",
+  "2:10 127.795-127.901 (67, ref 55)": "oF 32-134, oH 0.2-2.7, oU 50-156 → 67/79-ряд сильнее; 55-эталон не поддержан (ref-артефакт)",
+  "2:10 125.789-125.896 (79, ctx 66/67)": "sOwn 117.0 vs sCtx 36.4 (sOther 134.1) → за 79 (run), НЕ за контекст",
+  "2:10 126.195-126.259 (79)": "sOwn 42.9 vs sCtx 9.0 → за 79 (run)",
+  "2:10 133.384-133.469 (81, ctx 70/69)": "sOwn 493.3 vs sCtx 36.8 → за 81 (run)",
+  "ADJ-38 56.1 / ADJ-55 106.69 / ADJ-11 52.10": "(у seg/fold_pc: ADJ-38 (20,0)->(21,0); ADJ-55 (26,1)->(34,0); ADJ-11 (52,10)->(61,10)); в harmfold ratio1.0 ADJ-38/55 worsened, ADJ-11 фикс"
+ },
+ "prototypes": {
+  "harmfold(ratio=0.8)": {
+   "OWNER_VJ_oct": "19→11",
+   "newVJ": 0,
+   "changed": 506
+  },
+  "harmfold(ratio=1.0)": {
+   "OWNER_VJ_oct": "19→10",
+   "newVJ": 0,
+   "changed": 426,
+   "changed_kind": {
+    "VJ": 126,
+    "ref_run": 119,
+    "ref_gap": 177,
+    "other": 4
+   },
+   "ref": "fixed 10 / worsened 9 (BTH-FULL-01, 05, 07, ADJ-27, 28, 29, 38, 55, 71)"
+  },
+  "harmfold(ratio=1.5)": {
+   "OWNER_VJ_oct": "19→13",
+   "newVJ": 0,
+   "changed": 307
+  },
+  "harmfold(ratio=2.0)": {
+   "OWNER_VJ_oct": "19→13",
+   "newVJ": 0,
+   "changed": 271
+  },
+  "seg_octave_harm (segment-level harmonic unify)": {
+   "OWNER_VJ_oct": "19→22-27 (хуже)",
+   "newVJ": "много (BTH-FULL-06 5→16, BTH-FULL-07 11→19, BTH-2M10 3→7 и др.)"
+  }
+ },
+ "remaining_after_harmfold_ratio1": {
+  "BTH-FULL-01": [
+   "63.779 n6 78",
+   "66.125 n3 54",
+   "68.6 n6 78"
+  ],
+  "BTH-FULL-04": [
+   "90.709 n5 68"
+  ],
+  "BTH-FULL-05": [
+   "118.453 n4 54",
+   "121.397 n4 78",
+   "125.792 n6 79"
+  ],
+  "BTH-2M10": [
+   "125.789 n6 79",
+   "126.195 n4 79",
+   "133.384 n5 81"
+  ],
+  "note": "во всех — гармоника поддерживает RUN, а не контекст (sOwn > sCtx)"
+ },
+ "conclusion": "FINDING: harmfold(ratio1.0) снижает OWNER VJ_oct 19→10 без новых VJ; но VJ-нуля нет — оставшиеся 10 серий гармоника поддерживает (2:10 125.79/126.2/133.4, 1:04 63.78/68.6, 2:01 118.45/121.4/125.79, 1:33 90.71), а по ref они VJ; кроме того ref worsened 9 окон + 119 кадров ref_run. seg_octave_harm хуже (22–27). Harmonic не различает в чередующихся октавах (2:10 125.79: 79-ряд сильнее, но OWNER видит верхний отскок). Чистого winner нет.",
+ "diff_plan": null,
+ "risks": [
+  "harmfold меняет 426 кадров; ref worsened 9 окон",
+  "часть «VJ» по ref — по гармонике run (ref-артефакты/иное)",
+  "порог ratio чувствителен (0.8→11, 1.0→10, 1.5→13, 2.0→13)."
+ ],
+ "artifacts": {
+  "feat-stab-harm.json": "out/feat-stab-harm.json",
+  "vj_harm.py": "vj_harm.py",
+  "vj_harm2.py": "vj_harm2.py",
+  "feat_harm.mjs": "feat_harm.mjs"
+ }
+}

@@ -1,6 +1,6 @@
 # 08 · CHANGES · журнал обновлений (что менялось и какие SHA)
 
-**as_of:** 2026-12-17T18:55+03:00 · **stateSha (актуальный):** `4f1de901ca9c410f672e81b7de0fd510f6d3180a032c2d42eee95e380325410b`
+**as_of:** 2026-12-18T01:05+03:00 · **stateSha (актуальный):** `1f59fc888105d0f6b0220eb9b9c9ec3e9c7c44a5fcd8d255cbfc0796efe57caa`
 > Ветка `ceo-view`: commit — заполняет 007Git при пуше (пока «—»).
 
 | дата/время (MSK) | stateSha | что изменилось | zip SHA / commit |
@@ -74,6 +74,8 @@
 | 17.12 18:45 | `b5f799c3…` | **E8/E9 REPORT DONE (006, runId `20261217b`): FINDINGS** — `4f6a8cbb…` (90 стр.)/JSON `5d1012be…`; **E8 FINDING:** parity+probe PASS (7005/0), но ≥9/15 однозначных не выполнен — 7/15=46.67%; **E9 FINDING:** SIGNAL NO — triggers 10, fixed_down 24, worsened_same 31>0 (disappeared/new_opposite/new_other 0; floor 0–15 → false); verify 702_1 PENDING; следующий шаг — решение OWNER/CEO о направлении; +`13-RESEARCH/` REPORT/JSON; новых пунктов для CEO нет | commit `78fb873a` (007Git, 17.12 18:43) |
 
 | 17.12 18:55 | `988b9661…` | **702_1 verify E8/E9 CONFIRMED WITH CONDITIONS (`cded83f4…`, 98 стр., 0 расхождений) + correction-note 006 (`df1211c3…`, 51 стр.; C1–C3 закрыты: SHA256SUMS `016ea4bd…` 12/12 OK; C2 сокращение; C3 ownerGo SHA) → E8/E9 FINAL (FINDINGS):** E8 7/15=46.67%<9/15 (parity+probe PASS 7005/0); E9 SIGNAL=NO (worsened_same 31>0; fixed_down 24; triggers 10); «не внедряем»; tolerance не мерется → FINDING; дальнейшая атрибуция/реализация — только отдельным OWNER GO (+CEO); следующий шаг — решение OWNER/CEO о направлении; +`13-RESEARCH/` VERIFY/CORRECTION-1 | commit — (будет после push) |
+
+| 18.12 01:05 | `1f59fc88…` | **OWNER request → CEO: архитектурная помощь по октавным отскокам F1** (CEO-бриф `14-TECH-BRIEF-OCTAVE-JUMPS/00-BRIEF-CEO.md`, `ab06878b…`); experience loop: PILOT 2 откачен (`64ea7e71…`), baseline восстановлен (`octaveDipLift:false`, HEAD `b44d2b1`); UPPER-FIX-1…8 FINDING; аудит 702_1 `2ae55e98…` принят; VJ-канон v2 (24/11, ALL-25 71/27, baseline `a8aec47c…`); симуляции A/B/C FINDING; C1-решение 007 `e10243bf…`; OWNER-LABELS ждёт OWNER; +`14-TECH-BRIEF-OCTAVE-JUMPS/`; `01-STATE` v34 (stateSha `1f59fc88…`); history append | commit — (будет после push; основа `43f01ad`) |
 
 ## Как узнать, что устарело
 - Сравните `stateSha` в сообщении/пинге с `stateSha` в `00-README.md`/`01-STATE.md`.

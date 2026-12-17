@@ -1,0 +1,1993 @@
+{
+ "id": "UPPER-BRANCHES-2026-12-17",
+ "author": "006 (Диагност, WSL/Linux)",
+ "to": "007 / OWNER",
+ "created_at": "2026-12-17T22:47:38+03:00",
+ "status": "read-only разбор; без правок кода, без новых параметров/порогов",
+ "context": "OWNER decision 17.12 ~22:35: PILOT 2 (subharmonicLift:true) REVERTED (operator MICRO-PACK 04); baseline restored",
+ "scope_windows": [
+  "1:20",
+  "1:27",
+  "1:33",
+  "2:01",
+  "2:10"
+ ],
+ "sources": {
+  "triage_manifest": {
+   "path": "team-m/reports/bug-profiles/bth-full-2026-12-17/manifest.json",
+   "sha256": "932c9acc431d6c443aee59c24292a93b705f66f95fb909f40a6f40d158f42e42"
+  },
+  "triage_frames_note": "BTH-FULL TRIAGE frames.ndjson (baseline analyzeVocalsFrames + direct probeHarm/probeTol0, octDebug)",
+  "bth_2m10_probe": {
+   "runner": "upper-branches/upper_probe_runner.mjs",
+   "runner_sha256": "ed174e535a8966062133068ba7c1c666bf3466c6fff5bf3703c2d3c0713cd3b0",
+   "call_meta_sha256": "ae4af8e8772be10af6254caf0ffd0313912a5865b504b25ab1d0cc04c804fd97",
+   "frames_sha256": "6d05158b1037f686427200c51039134a5e3ae05e6354a4e0b755c2e34fab8d27",
+   "slice_wav_sha256": "b6a59be59d18ecabb6ad443e3e0213ceaa026d599cecdec28abe295485bcab82",
+   "sliceShaOk": true,
+   "optsKey": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+   "urlSearch": "",
+   "algorithmVersion": "f1-v2-2026-12-11-ab",
+   "freshBrowser": true,
+   "freshContext": true,
+   "tree_same": true,
+   "srcPorcelain": 82,
+   "pageErrors": 0
+  },
+  "levers_sweep": {
+   "path": "team-m/reports/bug-profiles/bth-full-2026-12-17/LEVERS-SWEEP-2026-12-17.json",
+   "sha256": "d9f3635ae1d5330ae5c2f203ee2a8867f75771ab42fa9cb3c368387244e1e3b9"
+  },
+  "bth_2m10_report": {
+   "path": "team-m/reports/pilot-sublift-2026-12-17/BTH-2M10-2026-12-17.json",
+   "sha256": "1138de883db6fcb2185447faf09e5a112c1805b236b0c9f5c48846937a961b7f"
+  },
+  "midi_reference": {
+   "path": "BTH_vocals Melody.mid",
+   "sha256": "938050d28d34add696aba48e54b134c658bc57042035f1b2402f96bc606477b1"
+  }
+ },
+ "method": "E3/E5 classifier (e3e5_analyze.classify_frame: MIN_RMS=0.012, |e| bands 950..1450 octave, branch priority range_edge → depth_conf_fail → missed → onset_tail (ref start/end ±0.05 s или тихий сосед) → probes (harm/tol0) → octave_*_tolerance_first_min / octave_*_prefer_harmonic / octave_2tau_other). Stabilize layer = stab rows из frames.ndjson. Без новых порогов.",
+ "windows": {
+  "BTH-FULL-02": {
+   "id": "BTH-FULL-02",
+   "time": "1:20",
+   "time_s": 80.0,
+   "slice": {
+    "start_s": 75.0,
+    "dur_s": 10.0,
+    "frames": {
+     "path": "triage/out/BTH-FULL-02/frames.ndjson",
+     "sha256": "f6bcb48c9b94ed72a169d6fc343ed9f3a7bb70f5a63bd81938b151cf5f662173",
+     "source": "BTH-FULL TRIAGE (baseline frames + probes)"
+    }
+   },
+   "raw": {
+    "slice_up_count": 15,
+    "slice_up_share_pct": 3.6,
+    "slice_up_branches": {
+     "onset_tail": 12,
+     "octave_up_tolerance_first_min": 2,
+     "depth_conf_fail": 1
+    },
+    "slice_up_runs": [
+     {
+      "start_i": 145,
+      "end_i": 145,
+      "n": 1,
+      "tStart": 78.1147,
+      "tEnd": 78.1147,
+      "durMs": 42.7,
+      "medE": 1170.52,
+      "branches": {
+       "onset_tail": 1
+      },
+      "depthMed": 0.14,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 156,
+      "end_i": 156,
+      "n": 1,
+      "tStart": 78.3493,
+      "tEnd": 78.3493,
+      "durMs": 42.7,
+      "medE": 1231.06,
+      "branches": {
+       "onset_tail": 1
+      },
+      "depthMed": 0.07,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 187,
+      "end_i": 188,
+      "n": 2,
+      "tStart": 79.0107,
+      "tEnd": 79.032,
+      "durMs": 64.0,
+      "medE": 1274.62,
+      "branches": {
+       "onset_tail": 2
+      },
+      "depthMed": 0.27,
+      "inPrimary": false,
+      "stabSurviveFrames": 1
+     },
+     {
+      "start_i": 190,
+      "end_i": 190,
+      "n": 1,
+      "tStart": 79.0747,
+      "tEnd": 79.0747,
+      "durMs": 42.7,
+      "medE": 1147.66,
+      "branches": {
+       "onset_tail": 1
+      },
+      "depthMed": 0.27,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 203,
+      "end_i": 203,
+      "n": 1,
+      "tStart": 79.352,
+      "tEnd": 79.352,
+      "durMs": 42.7,
+      "medE": 1131.89,
+      "branches": {
+       "onset_tail": 1
+      },
+      "depthMed": 0.24,
+      "inPrimary": false,
+      "stabSurviveFrames": 1
+     },
+     {
+      "start_i": 211,
+      "end_i": 211,
+      "n": 1,
+      "tStart": 79.5227,
+      "tEnd": 79.5227,
+      "durMs": 42.7,
+      "medE": 1145.95,
+      "branches": {
+       "onset_tail": 1
+      },
+      "depthMed": 0.29,
+      "inPrimary": true,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 278,
+      "end_i": 279,
+      "n": 2,
+      "tStart": 80.952,
+      "tEnd": 80.9733,
+      "durMs": 64.0,
+      "medE": 1236.9,
+      "branches": {
+       "depth_conf_fail": 1,
+       "onset_tail": 1
+      },
+      "depthMed": 0.39,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 283,
+      "end_i": 284,
+      "n": 2,
+      "tStart": 81.0587,
+      "tEnd": 81.08,
+      "durMs": 64.0,
+      "medE": 1188.07,
+      "branches": {
+       "octave_up_tolerance_first_min": 1,
+       "onset_tail": 1
+      },
+      "depthMed": 0.08,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 394,
+      "end_i": 394,
+      "n": 1,
+      "tStart": 83.4267,
+      "tEnd": 83.4267,
+      "durMs": 42.7,
+      "medE": 1131.63,
+      "branches": {
+       "onset_tail": 1
+      },
+      "depthMed": 0.13,
+      "inPrimary": false,
+      "stabSurviveFrames": 1
+     },
+     {
+      "start_i": 418,
+      "end_i": 420,
+      "n": 3,
+      "tStart": 83.9387,
+      "tEnd": 83.9813,
+      "durMs": 85.3,
+      "medE": 1236.69,
+      "branches": {
+       "onset_tail": 2,
+       "octave_up_tolerance_first_min": 1
+      },
+      "depthMed": 0.1,
+      "inPrimary": false,
+      "stabSurviveFrames": 3
+     }
+    ],
+    "primary_up_count": 1,
+    "primary_up_branches": {
+     "onset_tail": 1
+    },
+    "primary_up_runs": [
+     {
+      "start_i": 211,
+      "end_i": 211,
+      "n": 1,
+      "tStart": 79.5227,
+      "tEnd": 79.5227,
+      "durMs": 42.7,
+      "medE": 1145.95,
+      "branches": {
+       "onset_tail": 1
+      },
+      "depthMed": 0.29
+     }
+    ],
+    "onset_tail_split": {
+     "at_ref_boundary_0p05": 12,
+     "adjacent_quiet_only": 0
+    },
+    "tauPick_over_trueTau_median": 0.502,
+    "probe_fixes_on_up_frames": {
+     "tol0_fixes": 2
+    }
+   },
+   "stab": {
+    "slice_up_count": 7,
+    "slice_up_runs": [
+     {
+      "start_i": 188,
+      "end_i": 189,
+      "n": 2,
+      "tStart": 79.032,
+      "tEnd": 79.0533,
+      "durMs": 64.0,
+      "medE": 1355.48,
+      "branches": {
+       "onset_tail": 2
+      },
+      "depthMed": 0.3
+     },
+     {
+      "start_i": 203,
+      "end_i": 203,
+      "n": 1,
+      "tStart": 79.352,
+      "tEnd": 79.352,
+      "durMs": 42.7,
+      "medE": 1131.89,
+      "branches": {
+       "onset_tail": 1
+      },
+      "depthMed": 0.24
+     },
+     {
+      "start_i": 394,
+      "end_i": 394,
+      "n": 1,
+      "tStart": 83.4267,
+      "tEnd": 83.4267,
+      "durMs": 42.7,
+      "medE": 1131.63,
+      "branches": {
+       "onset_tail": 1
+      },
+      "depthMed": 0.13
+     },
+     {
+      "start_i": 418,
+      "end_i": 420,
+      "n": 3,
+      "tStart": 83.9387,
+      "tEnd": 83.9813,
+      "durMs": 85.3,
+      "medE": 1236.69,
+      "branches": {
+       "onset_tail": 2,
+       "octave_up_tolerance_first_min": 1
+      },
+      "depthMed": 0.1
+     }
+    ],
+    "primary_up_count": 0,
+    "note": "stabilizeFrames: median-5 по midi (только голосовые) + сворачивание midiF в ±6 полутонов от медианы; изолированные спайки уходят, серии ≥3–5 кадров в окне выживают"
+   }
+  },
+  "BTH-FULL-03": {
+   "id": "BTH-FULL-03",
+   "time": "1:27",
+   "time_s": 87.0,
+   "slice": {
+    "start_s": 82.0,
+    "dur_s": 10.0,
+    "frames": {
+     "path": "triage/out/BTH-FULL-03/frames.ndjson",
+     "sha256": "bd931a4f1cdca5dc49f709e2f019ccb70f1bc199737e2a5a85bd446a37174364",
+     "source": "BTH-FULL TRIAGE (baseline frames + probes)"
+    }
+   },
+   "raw": {
+    "slice_up_count": 29,
+    "slice_up_share_pct": 6.9,
+    "slice_up_branches": {
+     "onset_tail": 15,
+     "depth_conf_fail": 7,
+     "octave_up_tolerance_first_min": 6,
+     "octave_2tau_other": 1
+    },
+    "slice_up_runs": [
+     {
+      "start_i": 65,
+      "end_i": 66,
+      "n": 2,
+      "tStart": 83.408,
+      "tEnd": 83.4293,
+      "durMs": 64.0,
+      "medE": 1163.74,
+      "branches": {
+       "onset_tail": 2
+      },
+      "depthMed": 0.16,
+      "inPrimary": false,
+      "stabSurviveFrames": 2
+     },
+     {
+      "start_i": 90,
+      "end_i": 92,
+      "n": 3,
+      "tStart": 83.9413,
+      "tEnd": 83.984,
+      "durMs": 85.3,
+      "medE": 1227.05,
+      "branches": {
+       "onset_tail": 2,
+       "octave_up_tolerance_first_min": 1
+      },
+      "depthMed": 0.1,
+      "inPrimary": false,
+      "stabSurviveFrames": 3
+     },
+     {
+      "start_i": 101,
+      "end_i": 101,
+      "n": 1,
+      "tStart": 84.176,
+      "tEnd": 84.176,
+      "durMs": 42.7,
+      "medE": 1210.03,
+      "branches": {
+       "onset_tail": 1
+      },
+      "depthMed": 0.4,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 121,
+      "end_i": 123,
+      "n": 3,
+      "tStart": 84.6027,
+      "tEnd": 84.6453,
+      "durMs": 85.3,
+      "medE": 1166.01,
+      "branches": {
+       "onset_tail": 3
+      },
+      "depthMed": 0.13,
+      "inPrimary": false,
+      "stabSurviveFrames": 3
+     },
+     {
+      "start_i": 127,
+      "end_i": 127,
+      "n": 1,
+      "tStart": 84.7307,
+      "tEnd": 84.7307,
+      "durMs": 42.7,
+      "medE": 1311.75,
+      "branches": {
+       "depth_conf_fail": 1
+      },
+      "depthMed": 0.73,
+      "inPrimary": false,
+      "stabSurviveFrames": 1
+     },
+     {
+      "start_i": 176,
+      "end_i": 178,
+      "n": 3,
+      "tStart": 85.776,
+      "tEnd": 85.8187,
+      "durMs": 85.3,
+      "medE": 1200.49,
+      "branches": {
+       "onset_tail": 3
+      },
+      "depthMed": 0.07,
+      "inPrimary": false,
+      "stabSurviveFrames": 3
+     },
+     {
+      "start_i": 296,
+      "end_i": 296,
+      "n": 1,
+      "tStart": 88.336,
+      "tEnd": 88.336,
+      "durMs": 42.7,
+      "medE": 1239.17,
+      "branches": {
+       "octave_up_tolerance_first_min": 1
+      },
+      "depthMed": 0.22,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 320,
+      "end_i": 320,
+      "n": 1,
+      "tStart": 88.848,
+      "tEnd": 88.848,
+      "durMs": 42.7,
+      "medE": 1121.73,
+      "branches": {
+       "onset_tail": 1
+      },
+      "depthMed": 0.3,
+      "inPrimary": false,
+      "stabSurviveFrames": 1
+     },
+     {
+      "start_i": 331,
+      "end_i": 331,
+      "n": 1,
+      "tStart": 89.0827,
+      "tEnd": 89.0827,
+      "durMs": 42.7,
+      "medE": 1232.86,
+      "branches": {
+       "octave_up_tolerance_first_min": 1
+      },
+      "depthMed": 0.11,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 380,
+      "end_i": 380,
+      "n": 1,
+      "tStart": 90.128,
+      "tEnd": 90.128,
+      "durMs": 42.7,
+      "medE": 1178.09,
+      "branches": {
+       "onset_tail": 1
+      },
+      "depthMed": 0.09,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 405,
+      "end_i": 406,
+      "n": 2,
+      "tStart": 90.6613,
+      "tEnd": 90.6827,
+      "durMs": 64.0,
+      "medE": 1205.42,
+      "branches": {
+       "octave_up_tolerance_first_min": 1,
+       "depth_conf_fail": 1
+      },
+      "depthMed": 0.55,
+      "inPrimary": false,
+      "stabSurviveFrames": 2
+     },
+     {
+      "start_i": 409,
+      "end_i": 411,
+      "n": 3,
+      "tStart": 90.7467,
+      "tEnd": 90.7893,
+      "durMs": 85.3,
+      "medE": 1222.94,
+      "branches": {
+       "onset_tail": 2,
+       "depth_conf_fail": 1
+      },
+      "depthMed": 0.19,
+      "inPrimary": false,
+      "stabSurviveFrames": 3
+     },
+     {
+      "start_i": 427,
+      "end_i": 427,
+      "n": 1,
+      "tStart": 91.1307,
+      "tEnd": 91.1307,
+      "durMs": 42.7,
+      "medE": 1170.26,
+      "branches": {
+       "octave_up_tolerance_first_min": 1
+      },
+      "depthMed": 0.13,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 432,
+      "end_i": 437,
+      "n": 6,
+      "tStart": 91.2373,
+      "tEnd": 91.344,
+      "durMs": 149.3,
+      "medE": 1193.91,
+      "branches": {
+       "depth_conf_fail": 4,
+       "octave_up_tolerance_first_min": 1,
+       "octave_2tau_other": 1
+      },
+      "depthMed": 0.75,
+      "inPrimary": false,
+      "stabSurviveFrames": 6
+     }
+    ],
+    "primary_up_count": 0,
+    "primary_up_branches": {},
+    "primary_up_runs": [],
+    "onset_tail_split": {
+     "at_ref_boundary_0p05": 14,
+     "adjacent_quiet_only": 1
+    },
+    "tauPick_over_trueTau_median": 0.498,
+    "probe_fixes_on_up_frames": {
+     "tol0_fixes": 6,
+     "neither_fixes": 1
+    }
+   },
+   "stab": {
+    "slice_up_count": 24,
+    "slice_up_runs": [
+     {
+      "start_i": 65,
+      "end_i": 66,
+      "n": 2,
+      "tStart": 83.408,
+      "tEnd": 83.4293,
+      "durMs": 64.0,
+      "medE": 1163.74,
+      "branches": {
+       "onset_tail": 2
+      },
+      "depthMed": 0.16
+     },
+     {
+      "start_i": 90,
+      "end_i": 92,
+      "n": 3,
+      "tStart": 83.9413,
+      "tEnd": 83.984,
+      "durMs": 85.3,
+      "medE": 1227.05,
+      "branches": {
+       "onset_tail": 2,
+       "octave_up_tolerance_first_min": 1
+      },
+      "depthMed": 0.1
+     },
+     {
+      "start_i": 121,
+      "end_i": 123,
+      "n": 3,
+      "tStart": 84.6027,
+      "tEnd": 84.6453,
+      "durMs": 85.3,
+      "medE": 1166.01,
+      "branches": {
+       "onset_tail": 3
+      },
+      "depthMed": 0.13
+     },
+     {
+      "start_i": 127,
+      "end_i": 127,
+      "n": 1,
+      "tStart": 84.7307,
+      "tEnd": 84.7307,
+      "durMs": 42.7,
+      "medE": 1311.75,
+      "branches": {
+       "depth_conf_fail": 1
+      },
+      "depthMed": 0.73
+     },
+     {
+      "start_i": 176,
+      "end_i": 178,
+      "n": 3,
+      "tStart": 85.776,
+      "tEnd": 85.8187,
+      "durMs": 85.3,
+      "medE": 1200.49,
+      "branches": {
+       "onset_tail": 3
+      },
+      "depthMed": 0.07
+     },
+     {
+      "start_i": 320,
+      "end_i": 320,
+      "n": 1,
+      "tStart": 88.848,
+      "tEnd": 88.848,
+      "durMs": 42.7,
+      "medE": 1121.73,
+      "branches": {
+       "onset_tail": 1
+      },
+      "depthMed": 0.3
+     },
+     {
+      "start_i": 405,
+      "end_i": 406,
+      "n": 2,
+      "tStart": 90.6613,
+      "tEnd": 90.6827,
+      "durMs": 64.0,
+      "medE": 1205.42,
+      "branches": {
+       "octave_up_tolerance_first_min": 1,
+       "depth_conf_fail": 1
+      },
+      "depthMed": 0.55
+     },
+     {
+      "start_i": 409,
+      "end_i": 411,
+      "n": 3,
+      "tStart": 90.7467,
+      "tEnd": 90.7893,
+      "durMs": 85.3,
+      "medE": 1222.94,
+      "branches": {
+       "onset_tail": 2,
+       "depth_conf_fail": 1
+      },
+      "depthMed": 0.19
+     },
+     {
+      "start_i": 432,
+      "end_i": 437,
+      "n": 6,
+      "tStart": 91.2373,
+      "tEnd": 91.344,
+      "durMs": 149.3,
+      "medE": 1193.91,
+      "branches": {
+       "depth_conf_fail": 4,
+       "octave_up_tolerance_first_min": 1,
+       "octave_2tau_other": 1
+      },
+      "depthMed": 0.75
+     }
+    ],
+    "primary_up_count": 0,
+    "note": "stabilizeFrames: median-5 по midi (только голосовые) + сворачивание midiF в ±6 полутонов от медианы; изолированные спайки уходят, серии ≥3–5 кадров в окне выживают"
+   }
+  },
+  "BTH-FULL-04": {
+   "id": "BTH-FULL-04",
+   "time": "1:33",
+   "time_s": 93.0,
+   "slice": {
+    "start_s": 88.0,
+    "dur_s": 10.0,
+    "frames": {
+     "path": "triage/out/BTH-FULL-04/frames.ndjson",
+     "sha256": "735abe44f8baf05a3e259d423ccdbcfcbc455784268218750bcbf56d73046a76",
+     "source": "BTH-FULL TRIAGE (baseline frames + probes)"
+    }
+   },
+   "raw": {
+    "slice_up_count": 22,
+    "slice_up_share_pct": 5.2,
+    "slice_up_branches": {
+     "octave_up_tolerance_first_min": 10,
+     "onset_tail": 5,
+     "depth_conf_fail": 5,
+     "octave_2tau_other": 2
+    },
+    "slice_up_runs": [
+     {
+      "start_i": 26,
+      "end_i": 26,
+      "n": 1,
+      "tStart": 88.576,
+      "tEnd": 88.576,
+      "durMs": 42.7,
+      "medE": 1204.9,
+      "branches": {
+       "onset_tail": 1
+      },
+      "depthMed": 0.31,
+      "inPrimary": false,
+      "stabSurviveFrames": 1
+     },
+     {
+      "start_i": 99,
+      "end_i": 99,
+      "n": 1,
+      "tStart": 90.1333,
+      "tEnd": 90.1333,
+      "durMs": 42.7,
+      "medE": 1175.2,
+      "branches": {
+       "onset_tail": 1
+      },
+      "depthMed": 0.1,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 111,
+      "end_i": 111,
+      "n": 1,
+      "tStart": 90.3893,
+      "tEnd": 90.3893,
+      "durMs": 42.7,
+      "medE": 1160.75,
+      "branches": {
+       "octave_up_tolerance_first_min": 1
+      },
+      "depthMed": 0.38,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 124,
+      "end_i": 124,
+      "n": 1,
+      "tStart": 90.6667,
+      "tEnd": 90.6667,
+      "durMs": 42.7,
+      "medE": 1258.66,
+      "branches": {
+       "octave_2tau_other": 1
+      },
+      "depthMed": 0.41,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 128,
+      "end_i": 130,
+      "n": 3,
+      "tStart": 90.752,
+      "tEnd": 90.7947,
+      "durMs": 85.3,
+      "medE": 1243.42,
+      "branches": {
+       "onset_tail": 2,
+       "depth_conf_fail": 1
+      },
+      "depthMed": 0.26,
+      "inPrimary": false,
+      "stabSurviveFrames": 3
+     },
+     {
+      "start_i": 145,
+      "end_i": 146,
+      "n": 2,
+      "tStart": 91.1147,
+      "tEnd": 91.136,
+      "durMs": 64.0,
+      "medE": 1174.49,
+      "branches": {
+       "octave_up_tolerance_first_min": 2
+      },
+      "depthMed": 0.17,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 151,
+      "end_i": 156,
+      "n": 6,
+      "tStart": 91.2427,
+      "tEnd": 91.3493,
+      "durMs": 149.3,
+      "medE": 1238.01,
+      "branches": {
+       "depth_conf_fail": 4,
+       "octave_up_tolerance_first_min": 1,
+       "octave_2tau_other": 1
+      },
+      "depthMed": 0.77,
+      "inPrimary": false,
+      "stabSurviveFrames": 6
+     },
+     {
+      "start_i": 238,
+      "end_i": 239,
+      "n": 2,
+      "tStart": 93.0987,
+      "tEnd": 93.12,
+      "durMs": 64.0,
+      "medE": 1195.39,
+      "branches": {
+       "octave_up_tolerance_first_min": 2
+      },
+      "depthMed": 0.23,
+      "inPrimary": true,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 243,
+      "end_i": 243,
+      "n": 1,
+      "tStart": 93.2053,
+      "tEnd": 93.2053,
+      "durMs": 42.7,
+      "medE": 1250.89,
+      "branches": {
+       "octave_up_tolerance_first_min": 1
+      },
+      "depthMed": 0.38,
+      "inPrimary": true,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 247,
+      "end_i": 247,
+      "n": 1,
+      "tStart": 93.2907,
+      "tEnd": 93.2907,
+      "durMs": 42.7,
+      "medE": 1248.96,
+      "branches": {
+       "octave_up_tolerance_first_min": 1
+      },
+      "depthMed": 0.34,
+      "inPrimary": true,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 255,
+      "end_i": 255,
+      "n": 1,
+      "tStart": 93.4613,
+      "tEnd": 93.4613,
+      "durMs": 42.7,
+      "medE": 1230.91,
+      "branches": {
+       "onset_tail": 1
+      },
+      "depthMed": 0.04,
+      "inPrimary": true,
+      "stabSurviveFrames": 1
+     },
+     {
+      "start_i": 266,
+      "end_i": 266,
+      "n": 1,
+      "tStart": 93.696,
+      "tEnd": 93.696,
+      "durMs": 42.7,
+      "medE": 1208.2,
+      "branches": {
+       "octave_up_tolerance_first_min": 1
+      },
+      "depthMed": 0.37,
+      "inPrimary": false,
+      "stabSurviveFrames": 1
+     },
+     {
+      "start_i": 268,
+      "end_i": 268,
+      "n": 1,
+      "tStart": 93.7387,
+      "tEnd": 93.7387,
+      "durMs": 42.7,
+      "medE": 1202.69,
+      "branches": {
+       "octave_up_tolerance_first_min": 1
+      },
+      "depthMed": 0.2,
+      "inPrimary": false,
+      "stabSurviveFrames": 1
+     }
+    ],
+    "primary_up_count": 5,
+    "primary_up_branches": {
+     "octave_up_tolerance_first_min": 4,
+     "onset_tail": 1
+    },
+    "primary_up_runs": [
+     {
+      "start_i": 238,
+      "end_i": 239,
+      "n": 2,
+      "tStart": 93.0987,
+      "tEnd": 93.12,
+      "durMs": 64.0,
+      "medE": 1195.39,
+      "branches": {
+       "octave_up_tolerance_first_min": 2
+      },
+      "depthMed": 0.23
+     },
+     {
+      "start_i": 243,
+      "end_i": 243,
+      "n": 1,
+      "tStart": 93.2053,
+      "tEnd": 93.2053,
+      "durMs": 42.7,
+      "medE": 1250.89,
+      "branches": {
+       "octave_up_tolerance_first_min": 1
+      },
+      "depthMed": 0.38
+     },
+     {
+      "start_i": 247,
+      "end_i": 247,
+      "n": 1,
+      "tStart": 93.2907,
+      "tEnd": 93.2907,
+      "durMs": 42.7,
+      "medE": 1248.96,
+      "branches": {
+       "octave_up_tolerance_first_min": 1
+      },
+      "depthMed": 0.34
+     },
+     {
+      "start_i": 255,
+      "end_i": 255,
+      "n": 1,
+      "tStart": 93.4613,
+      "tEnd": 93.4613,
+      "durMs": 42.7,
+      "medE": 1230.91,
+      "branches": {
+       "onset_tail": 1
+      },
+      "depthMed": 0.04
+     }
+    ],
+    "onset_tail_split": {
+     "at_ref_boundary_0p05": 5,
+     "adjacent_quiet_only": 0
+    },
+    "tauPick_over_trueTau_median": 0.496,
+    "probe_fixes_on_up_frames": {
+     "tol0_fixes": 10,
+     "neither_fixes": 2
+    }
+   },
+   "stab": {
+    "slice_up_count": 15,
+    "slice_up_runs": [
+     {
+      "start_i": 26,
+      "end_i": 26,
+      "n": 1,
+      "tStart": 88.576,
+      "tEnd": 88.576,
+      "durMs": 42.7,
+      "medE": 1204.9,
+      "branches": {
+       "onset_tail": 1
+      },
+      "depthMed": 0.31
+     },
+     {
+      "start_i": 128,
+      "end_i": 130,
+      "n": 3,
+      "tStart": 90.752,
+      "tEnd": 90.7947,
+      "durMs": 85.3,
+      "medE": 1243.42,
+      "branches": {
+       "onset_tail": 2,
+       "depth_conf_fail": 1
+      },
+      "depthMed": 0.26
+     },
+     {
+      "start_i": 151,
+      "end_i": 156,
+      "n": 6,
+      "tStart": 91.2427,
+      "tEnd": 91.3493,
+      "durMs": 149.3,
+      "medE": 1238.01,
+      "branches": {
+       "depth_conf_fail": 4,
+       "octave_up_tolerance_first_min": 1,
+       "octave_2tau_other": 1
+      },
+      "depthMed": 0.77
+     },
+     {
+      "start_i": 255,
+      "end_i": 255,
+      "n": 1,
+      "tStart": 93.4613,
+      "tEnd": 93.4613,
+      "durMs": 42.7,
+      "medE": 1230.91,
+      "branches": {
+       "onset_tail": 1
+      },
+      "depthMed": 0.04
+     },
+     {
+      "start_i": 265,
+      "end_i": 268,
+      "n": 4,
+      "tStart": 93.6747,
+      "tEnd": 93.7387,
+      "durMs": 106.7,
+      "medE": 607.92,
+      "branches": {
+       "octave_up_tolerance_first_min": 2
+      },
+      "depthMed": 0.26
+     }
+    ],
+    "primary_up_count": 1,
+    "note": "stabilizeFrames: median-5 по midi (только голосовые) + сворачивание midiF в ±6 полутонов от медианы; изолированные спайки уходят, серии ≥3–5 кадров в окне выживают"
+   }
+  },
+  "BTH-FULL-05": {
+   "id": "BTH-FULL-05",
+   "time": "2:01",
+   "time_s": 121.0,
+   "slice": {
+    "start_s": 116.0,
+    "dur_s": 10.0,
+    "frames": {
+     "path": "triage/out/BTH-FULL-05/frames.ndjson",
+     "sha256": "3744b91f2ca7a891fd2fde0c4c7fb524a5a930d29bb73c090c88284c1fe20051",
+     "source": "BTH-FULL TRIAGE (baseline frames + probes)"
+    }
+   },
+   "raw": {
+    "slice_up_count": 15,
+    "slice_up_share_pct": 3.6,
+    "slice_up_branches": {
+     "onset_tail": 6,
+     "octave_up_tolerance_first_min": 5,
+     "octave_2tau_other": 4
+    },
+    "slice_up_runs": [
+     {
+      "start_i": 62,
+      "end_i": 62,
+      "n": 1,
+      "tStart": 117.344,
+      "tEnd": 117.344,
+      "durMs": 42.7,
+      "medE": 1269.36,
+      "branches": {
+       "octave_up_tolerance_first_min": 1
+      },
+      "depthMed": 0.14,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 133,
+      "end_i": 133,
+      "n": 1,
+      "tStart": 118.8587,
+      "tEnd": 118.8587,
+      "durMs": 42.7,
+      "medE": 1202.54,
+      "branches": {
+       "octave_up_tolerance_first_min": 1
+      },
+      "depthMed": 0.21,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 240,
+      "end_i": 241,
+      "n": 2,
+      "tStart": 121.1413,
+      "tEnd": 121.1627,
+      "durMs": 64.0,
+      "medE": 1210.05,
+      "branches": {
+       "onset_tail": 2
+      },
+      "depthMed": 0.1,
+      "inPrimary": true,
+      "stabSurviveFrames": 2
+     },
+     {
+      "start_i": 252,
+      "end_i": 255,
+      "n": 4,
+      "tStart": 121.3973,
+      "tEnd": 121.4613,
+      "durMs": 106.7,
+      "medE": 1308.8,
+      "branches": {
+       "octave_2tau_other": 4
+      },
+      "depthMed": 0.17,
+      "inPrimary": true,
+      "stabSurviveFrames": 4
+     },
+     {
+      "start_i": 321,
+      "end_i": 321,
+      "n": 1,
+      "tStart": 122.8693,
+      "tEnd": 122.8693,
+      "durMs": 42.7,
+      "medE": 1193.4,
+      "branches": {
+       "onset_tail": 1
+      },
+      "depthMed": 0.24,
+      "inPrimary": false,
+      "stabSurviveFrames": 1
+     },
+     {
+      "start_i": 325,
+      "end_i": 326,
+      "n": 2,
+      "tStart": 122.9547,
+      "tEnd": 122.976,
+      "durMs": 64.0,
+      "medE": 1186.07,
+      "branches": {
+       "octave_up_tolerance_first_min": 2
+      },
+      "depthMed": 0.16,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 329,
+      "end_i": 331,
+      "n": 3,
+      "tStart": 123.04,
+      "tEnd": 123.0827,
+      "durMs": 85.3,
+      "medE": 1197.48,
+      "branches": {
+       "onset_tail": 2,
+       "octave_up_tolerance_first_min": 1
+      },
+      "depthMed": 0.14,
+      "inPrimary": false,
+      "stabSurviveFrames": 3
+     },
+     {
+      "start_i": 431,
+      "end_i": 431,
+      "n": 1,
+      "tStart": 125.216,
+      "tEnd": 125.216,
+      "durMs": 42.7,
+      "medE": 1222.44,
+      "branches": {
+       "onset_tail": 1
+      },
+      "depthMed": 0.33,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     }
+    ],
+    "primary_up_count": 6,
+    "primary_up_branches": {
+     "octave_2tau_other": 4,
+     "onset_tail": 2
+    },
+    "primary_up_runs": [
+     {
+      "start_i": 240,
+      "end_i": 241,
+      "n": 2,
+      "tStart": 121.1413,
+      "tEnd": 121.1627,
+      "durMs": 64.0,
+      "medE": 1210.05,
+      "branches": {
+       "onset_tail": 2
+      },
+      "depthMed": 0.1
+     },
+     {
+      "start_i": 252,
+      "end_i": 255,
+      "n": 4,
+      "tStart": 121.3973,
+      "tEnd": 121.4613,
+      "durMs": 106.7,
+      "medE": 1308.8,
+      "branches": {
+       "octave_2tau_other": 4
+      },
+      "depthMed": 0.17
+     }
+    ],
+    "onset_tail_split": {
+     "at_ref_boundary_0p05": 6,
+     "adjacent_quiet_only": 0
+    },
+    "tauPick_over_trueTau_median": 0.493,
+    "probe_fixes_on_up_frames": {
+     "tol0_fixes": 5,
+     "neither_fixes": 4
+    }
+   },
+   "stab": {
+    "slice_up_count": 12,
+    "slice_up_runs": [
+     {
+      "start_i": 240,
+      "end_i": 241,
+      "n": 2,
+      "tStart": 121.1413,
+      "tEnd": 121.1627,
+      "durMs": 64.0,
+      "medE": 1210.05,
+      "branches": {
+       "onset_tail": 2
+      },
+      "depthMed": 0.1
+     },
+     {
+      "start_i": 252,
+      "end_i": 255,
+      "n": 4,
+      "tStart": 121.3973,
+      "tEnd": 121.4613,
+      "durMs": 106.7,
+      "medE": 1308.8,
+      "branches": {
+       "octave_2tau_other": 4
+      },
+      "depthMed": 0.17
+     },
+     {
+      "start_i": 321,
+      "end_i": 321,
+      "n": 1,
+      "tStart": 122.8693,
+      "tEnd": 122.8693,
+      "durMs": 42.7,
+      "medE": 1193.4,
+      "branches": {
+       "onset_tail": 1
+      },
+      "depthMed": 0.24
+     },
+     {
+      "start_i": 327,
+      "end_i": 331,
+      "n": 5,
+      "tStart": 122.9973,
+      "tEnd": 123.0827,
+      "durMs": 128.0,
+      "medE": 1188.15,
+      "branches": {
+       "onset_tail": 2,
+       "octave_up_tolerance_first_min": 1
+      },
+      "depthMed": 0.11
+     }
+    ],
+    "primary_up_count": 6,
+    "note": "stabilizeFrames: median-5 по midi (только голосовые) + сворачивание midiF в ±6 полутонов от медианы; изолированные спайки уходят, серии ≥3–5 кадров в окне выживают"
+   }
+  },
+  "BTH-2M10": {
+   "id": "BTH-2M10",
+   "time": "2:10",
+   "time_s": 130.0,
+   "slice": {
+    "start_s": 125.0,
+    "dur_s": 10.0,
+    "frames": {
+     "path": "upper-branches/out/BTH-2M10/frames.ndjson",
+     "sha256": "6d05158b1037f686427200c51039134a5e3ae05e6354a4e0b755c2e34fab8d27",
+     "source": "upper_probe_runner.mjs (baseline post-revert + probes)"
+    },
+    "wav_sha256": "b6a59be59d18ecabb6ad443e3e0213ceaa026d599cecdec28abe295485bcab82",
+    "sliceShaOk": true
+   },
+   "raw": {
+    "slice_up_count": 41,
+    "slice_up_share_pct": 9.7,
+    "slice_up_branches": {
+     "onset_tail": 22,
+     "octave_up_tolerance_first_min": 13,
+     "octave_2tau_other": 5,
+     "depth_conf_fail": 1
+    },
+    "slice_up_runs": [
+     {
+      "start_i": 27,
+      "end_i": 27,
+      "n": 1,
+      "tStart": 125.5973,
+      "tEnd": 125.5973,
+      "durMs": 42.7,
+      "medE": 1201.5,
+      "branches": {
+       "octave_up_tolerance_first_min": 1
+      },
+      "depthMed": 0.06,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 31,
+      "end_i": 32,
+      "n": 2,
+      "tStart": 125.6827,
+      "tEnd": 125.704,
+      "durMs": 64.0,
+      "medE": 1209.41,
+      "branches": {
+       "onset_tail": 2
+      },
+      "depthMed": 0.11,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 39,
+      "end_i": 41,
+      "n": 3,
+      "tStart": 125.8533,
+      "tEnd": 125.896,
+      "durMs": 85.3,
+      "medE": 1300.19,
+      "branches": {
+       "onset_tail": 2,
+       "octave_up_tolerance_first_min": 1
+      },
+      "depthMed": 0.06,
+      "inPrimary": false,
+      "stabSurviveFrames": 3
+     },
+     {
+      "start_i": 55,
+      "end_i": 58,
+      "n": 4,
+      "tStart": 126.1947,
+      "tEnd": 126.2587,
+      "durMs": 106.7,
+      "medE": 1263.49,
+      "branches": {
+       "onset_tail": 3,
+       "depth_conf_fail": 1
+      },
+      "depthMed": 0.3,
+      "inPrimary": false,
+      "stabSurviveFrames": 4
+     },
+     {
+      "start_i": 126,
+      "end_i": 127,
+      "n": 2,
+      "tStart": 127.7093,
+      "tEnd": 127.7307,
+      "durMs": 64.0,
+      "medE": 1212.45,
+      "branches": {
+       "onset_tail": 2
+      },
+      "depthMed": 0.32,
+      "inPrimary": false,
+      "stabSurviveFrames": 2
+     },
+     {
+      "start_i": 130,
+      "end_i": 135,
+      "n": 6,
+      "tStart": 127.7947,
+      "tEnd": 127.9013,
+      "durMs": 149.3,
+      "medE": 1195.76,
+      "branches": {
+       "octave_up_tolerance_first_min": 3,
+       "onset_tail": 3
+      },
+      "depthMed": 0.17,
+      "inPrimary": false,
+      "stabSurviveFrames": 6
+     },
+     {
+      "start_i": 307,
+      "end_i": 307,
+      "n": 1,
+      "tStart": 131.5707,
+      "tEnd": 131.5707,
+      "durMs": 42.7,
+      "medE": 1235.59,
+      "branches": {
+       "octave_2tau_other": 1
+      },
+      "depthMed": 0.32,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 322,
+      "end_i": 322,
+      "n": 1,
+      "tStart": 131.8907,
+      "tEnd": 131.8907,
+      "durMs": 42.7,
+      "medE": 1230.0,
+      "branches": {
+       "onset_tail": 1
+      },
+      "depthMed": 0.08,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 330,
+      "end_i": 330,
+      "n": 1,
+      "tStart": 132.0613,
+      "tEnd": 132.0613,
+      "durMs": 42.7,
+      "medE": 1221.93,
+      "branches": {
+       "onset_tail": 1
+      },
+      "depthMed": 0.08,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 357,
+      "end_i": 358,
+      "n": 2,
+      "tStart": 132.6373,
+      "tEnd": 132.6587,
+      "durMs": 64.0,
+      "medE": 1246.42,
+      "branches": {
+       "octave_up_tolerance_first_min": 2
+      },
+      "depthMed": 0.08,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 365,
+      "end_i": 366,
+      "n": 2,
+      "tStart": 132.808,
+      "tEnd": 132.8293,
+      "durMs": 64.0,
+      "medE": 1276.26,
+      "branches": {
+       "onset_tail": 2
+      },
+      "depthMed": 0.26,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 373,
+      "end_i": 373,
+      "n": 1,
+      "tStart": 132.9787,
+      "tEnd": 132.9787,
+      "durMs": 42.7,
+      "medE": 1230.83,
+      "branches": {
+       "octave_2tau_other": 1
+      },
+      "depthMed": 0.07,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 377,
+      "end_i": 377,
+      "n": 1,
+      "tStart": 133.064,
+      "tEnd": 133.064,
+      "durMs": 42.7,
+      "medE": 1244.39,
+      "branches": {
+       "octave_2tau_other": 1
+      },
+      "depthMed": 0.1,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 382,
+      "end_i": 382,
+      "n": 1,
+      "tStart": 133.1707,
+      "tEnd": 133.1707,
+      "durMs": 42.7,
+      "medE": 1246.8,
+      "branches": {
+       "onset_tail": 1
+      },
+      "depthMed": 0.12,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 393,
+      "end_i": 395,
+      "n": 3,
+      "tStart": 133.4053,
+      "tEnd": 133.448,
+      "durMs": 85.3,
+      "medE": 1228.48,
+      "branches": {
+       "onset_tail": 3
+      },
+      "depthMed": 0.04,
+      "inPrimary": false,
+      "stabSurviveFrames": 3
+     },
+     {
+      "start_i": 398,
+      "end_i": 398,
+      "n": 1,
+      "tStart": 133.512,
+      "tEnd": 133.512,
+      "durMs": 42.7,
+      "medE": 1212.6,
+      "branches": {
+       "octave_up_tolerance_first_min": 1
+      },
+      "depthMed": 0.15,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 404,
+      "end_i": 404,
+      "n": 1,
+      "tStart": 133.64,
+      "tEnd": 133.64,
+      "durMs": 42.7,
+      "medE": 1215.22,
+      "branches": {
+       "onset_tail": 1
+      },
+      "depthMed": 0.09,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 410,
+      "end_i": 410,
+      "n": 1,
+      "tStart": 133.768,
+      "tEnd": 133.768,
+      "durMs": 42.7,
+      "medE": 1231.52,
+      "branches": {
+       "onset_tail": 1
+      },
+      "depthMed": 0.14,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 414,
+      "end_i": 414,
+      "n": 1,
+      "tStart": 133.8533,
+      "tEnd": 133.8533,
+      "durMs": 42.7,
+      "medE": 1212.91,
+      "branches": {
+       "octave_up_tolerance_first_min": 1
+      },
+      "depthMed": 0.04,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 422,
+      "end_i": 422,
+      "n": 1,
+      "tStart": 134.024,
+      "tEnd": 134.024,
+      "durMs": 42.7,
+      "medE": 1245.89,
+      "branches": {
+       "octave_up_tolerance_first_min": 1
+      },
+      "depthMed": 0.14,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 433,
+      "end_i": 433,
+      "n": 1,
+      "tStart": 134.2587,
+      "tEnd": 134.2587,
+      "durMs": 42.7,
+      "medE": 1222.73,
+      "branches": {
+       "octave_up_tolerance_first_min": 1
+      },
+      "depthMed": 0.14,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 437,
+      "end_i": 438,
+      "n": 2,
+      "tStart": 134.344,
+      "tEnd": 134.3653,
+      "durMs": 64.0,
+      "medE": 1225.34,
+      "branches": {
+       "octave_up_tolerance_first_min": 1,
+       "octave_2tau_other": 1
+      },
+      "depthMed": 0.13,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     },
+     {
+      "start_i": 443,
+      "end_i": 444,
+      "n": 2,
+      "tStart": 134.472,
+      "tEnd": 134.4933,
+      "durMs": 64.0,
+      "medE": 1232.77,
+      "branches": {
+       "octave_2tau_other": 1,
+       "octave_up_tolerance_first_min": 1
+      },
+      "depthMed": 0.12,
+      "inPrimary": false,
+      "stabSurviveFrames": 0
+     }
+    ],
+    "primary_up_count": 0,
+    "primary_up_branches": {},
+    "primary_up_runs": [],
+    "onset_tail_split": {
+     "at_ref_boundary_0p05": 22,
+     "adjacent_quiet_only": 0
+    },
+    "tauPick_over_trueTau_median": 0.495,
+    "probe_fixes_on_up_frames": {
+     "tol0_fixes": 13,
+     "neither_fixes": 5
+    }
+   },
+   "stab": {
+    "slice_up_count": 21,
+    "slice_up_runs": [
+     {
+      "start_i": 39,
+      "end_i": 41,
+      "n": 3,
+      "tStart": 125.8533,
+      "tEnd": 125.896,
+      "durMs": 85.3,
+      "medE": 1300.19,
+      "branches": {
+       "onset_tail": 2,
+       "octave_up_tolerance_first_min": 1
+      },
+      "depthMed": 0.06
+     },
+     {
+      "start_i": 55,
+      "end_i": 58,
+      "n": 4,
+      "tStart": 126.1947,
+      "tEnd": 126.2587,
+      "durMs": 106.7,
+      "medE": 1263.49,
+      "branches": {
+       "onset_tail": 3,
+       "depth_conf_fail": 1
+      },
+      "depthMed": 0.3
+     },
+     {
+      "start_i": 126,
+      "end_i": 135,
+      "n": 10,
+      "tStart": 127.7093,
+      "tEnd": 127.9013,
+      "durMs": 234.7,
+      "medE": 1195.76,
+      "branches": {
+       "onset_tail": 5,
+       "octave_up_tolerance_first_min": 3
+      },
+      "depthMed": 0.21
+     },
+     {
+      "start_i": 393,
+      "end_i": 396,
+      "n": 4,
+      "tStart": 133.4053,
+      "tEnd": 133.4693,
+      "durMs": 106.7,
+      "medE": 1226.26,
+      "branches": {
+       "onset_tail": 3
+      },
+      "depthMed": 0.04
+     }
+    ],
+    "primary_up_count": 0,
+    "note": "stabilizeFrames: median-5 по midi (только голосовые) + сворачивание midiF в ±6 полутонов от медианы; изолированные спайки уходят, серии ≥3–5 кадров в окне выживают"
+   }
+  }
+ },
+ "aggregate": {
+  "slice_up_total": 122,
+  "slice_up_branches": {
+   "onset_tail": 60,
+   "octave_up_tolerance_first_min": 36,
+   "depth_conf_fail": 14,
+   "octave_2tau_other": 12
+  },
+  "primary_up_total": 12,
+  "primary_up_branches": {
+   "onset_tail": 4,
+   "octave_up_tolerance_first_min": 4,
+   "octave_2tau_other": 4
+  },
+  "stab_slice_up_total": 79,
+  "stab_primary_up_total": 7,
+  "onset_boundary": 59,
+  "onset_quiet": 1,
+  "slice_up_share_pct": {
+   "onset_tail": 49.2,
+   "octave_up_tolerance_first_min": 29.5,
+   "depth_conf_fail": 11.5,
+   "octave_2tau_other": 9.8
+  }
+ },
+ "lever_arms": {
+  "BTH-FULL-02": {
+   "baseline": {
+    "slice_up": 15,
+    "slice_down": 1,
+    "primary_up": 1,
+    "stab_slice_up": 7
+   },
+   "octaveEvidence": {
+    "slice_up": 16,
+    "slice_down": 0,
+    "primary_up": 1,
+    "stab_slice_up": 7
+   },
+   "subharmonicLift": {
+    "slice_up": 4,
+    "slice_down": 0,
+    "primary_up": 0,
+    "stab_slice_up": 3
+   },
+   "octaveDipLift": {
+    "slice_up": 15,
+    "slice_down": 1,
+    "primary_up": 1,
+    "stab_slice_up": 7
+   },
+   "octMode_fundamental": {
+    "slice_up": 9,
+    "slice_down": 3,
+    "primary_up": 0,
+    "stab_slice_up": 6
+   },
+   "preferHarmonicOctave_false": {
+    "slice_up": 18,
+    "slice_down": 1,
+    "primary_up": 2,
+    "stab_slice_up": 10
+   },
+   "evidence_plus_sublift": {
+    "slice_up": 4,
+    "slice_down": 0,
+    "primary_up": 0,
+    "stab_slice_up": 4
+   }
+  },
+  "BTH-FULL-03": {
+   "baseline": {
+    "slice_up": 29,
+    "slice_down": 4,
+    "primary_up": 0,
+    "stab_slice_up": 24
+   },
+   "octaveEvidence": {
+    "slice_up": 33,
+    "slice_down": 4,
+    "primary_up": 0,
+    "stab_slice_up": 26
+   },
+   "subharmonicLift": {
+    "slice_up": 20,
+    "slice_down": 0,
+    "primary_up": 0,
+    "stab_slice_up": 19
+   },
+   "octaveDipLift": {
+    "slice_up": 29,
+    "slice_down": 4,
+    "primary_up": 0,
+    "stab_slice_up": 24
+   },
+   "octMode_fundamental": {
+    "slice_up": 14,
+    "slice_down": 8,
+    "primary_up": 0,
+    "stab_slice_up": 12
+   },
+   "preferHarmonicOctave_false": {
+    "slice_up": 36,
+    "slice_down": 4,
+    "primary_up": 0,
+    "stab_slice_up": 28
+   },
+   "evidence_plus_sublift": {
+    "slice_up": 22,
+    "slice_down": 0,
+    "primary_up": 0,
+    "stab_slice_up": 22
+   }
+  },
+  "BTH-FULL-04": {
+   "baseline": {
+    "slice_up": 22,
+    "slice_down": 2,
+    "primary_up": 5,
+    "stab_slice_up": 15
+   },
+   "octaveEvidence": {
+    "slice_up": 31,
+    "slice_down": 0,
+    "primary_up": 6,
+    "stab_slice_up": 22
+   },
+   "subharmonicLift": {
+    "slice_up": 24,
+    "slice_down": 0,
+    "primary_up": 0,
+    "stab_slice_up": 20
+   },
+   "octaveDipLift": {
+    "slice_up": 22,
+    "slice_down": 2,
+    "primary_up": 5,
+    "stab_slice_up": 15
+   },
+   "octMode_fundamental": {
+    "slice_up": 16,
+    "slice_down": 2,
+    "primary_up": 2,
+    "stab_slice_up": 13
+   },
+   "preferHarmonicOctave_false": {
+    "slice_up": 31,
+    "slice_down": 1,
+    "primary_up": 5,
+    "stab_slice_up": 18
+   },
+   "evidence_plus_sublift": {
+    "slice_up": 30,
+    "slice_down": 0,
+    "primary_up": 0,
+    "stab_slice_up": 25
+   }
+  },
+  "BTH-FULL-05": {
+   "baseline": {
+    "slice_up": 15,
+    "slice_down": 16,
+    "primary_up": 6,
+    "stab_slice_up": 12
+   },
+   "octaveEvidence": {
+    "slice_up": 26,
+    "slice_down": 9,
+    "primary_up": 6,
+    "stab_slice_up": 20
+   },
+   "subharmonicLift": {
+    "slice_up": 11,
+    "slice_down": 6,
+    "primary_up": 0,
+    "stab_slice_up": 11
+   },
+   "octaveDipLift": {
+    "slice_up": 15,
+    "slice_down": 16,
+    "primary_up": 6,
+    "stab_slice_up": 12
+   },
+   "octMode_fundamental": {
+    "slice_up": 4,
+    "slice_down": 46,
+    "primary_up": 3,
+    "stab_slice_up": 3
+   },
+   "preferHarmonicOctave_false": {
+    "slice_up": 16,
+    "slice_down": 12,
+    "primary_up": 6,
+    "stab_slice_up": 12
+   },
+   "evidence_plus_sublift": {
+    "slice_up": 11,
+    "slice_down": 4,
+    "primary_up": 0,
+    "stab_slice_up": 11
+   }
+  },
+  "BTH-2M10": {
+   "baseline": {
+    "slice_up": 41,
+    "slice_down": 16,
+    "primary_up": 0,
+    "stab_slice_up": 21
+   },
+   "subharmonicLift": {
+    "slice_up": 18,
+    "slice_down": 11,
+    "primary_up": 0,
+    "stab_slice_up": 17
+   }
+  }
+ },
+ "code_refs": {
+  "detectFrameMidi_tolerance_first_min": "src/sandbox702/upcoming-notes.ts:234-238 (tolerance=opts.tolerance??0.10 :234; цикл первого локального минимума :236-238)",
+  "preferHarmonicOctave_lengthen": "src/sandbox702/upcoming-notes.ts:244-248 (2τ если fundamentalAbsent)",
+  "octMode_fundamental": "src/sandbox702/upcoming-notes.ts:307-327 (descentByPeriodGain ±k: спуск вниз, :319)",
+  "stabilizeFrames": "src/sandbox702/upcoming-notes.ts:405-470 (медиана-5 midi :410-421; midiF в ±6 от midi :423-436; octaveDipLift :450-469)",
+  "subharmonicLift_layer": "src/sandbox702/pitch/subharmonic-lift.ts:155-262 (Проход 1 rC :167-188; подъём +12 :216-223; деспайк медианой-5 :233-258)",
+  "depth_gate": "src/sandbox702/upcoming-notes.ts:214 (maxDepth = opts.maxDepth ?? 0.8)",
+  "DEPTH_MAX_conf": "src/sandbox702/pitch/subharmonic-lift.ts:94 (DEPTH_MAX = 0.5 — константа слоя, не baseline)"
+ }
+}

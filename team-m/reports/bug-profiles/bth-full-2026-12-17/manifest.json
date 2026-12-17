@@ -1,0 +1,355 @@
+{
+ "manifest_id": "BTH-FULL-WINDOWS-2026-12-17",
+ "created_at": "2026-12-17T20:53:59+03:00",
+ "author": "006 (Диагност, WSL/Linux)",
+ "purpose": "Материал для следующего триажа OWNER RETEST-01 BTH full-наблюдений (1:04,1:20,1:27,1:33,2:01,2:14,2:16,2:25,3:00). НИКАКИХ новых прогонов/классификаций/выводов на этом шаге; в E-логику не вмешивать.",
+ "read_only_source": true,
+ "source": {
+  "path_windows": "C:\\Users\\nikit\\Desktop\\Референсы\\Linkin Park - Breaking the Habit_vocals.mp3",
+  "path_wsl": "/mnt/c/Users/nikit/Desktop/Референсы/Linkin Park - Breaking the Habit_vocals.mp3",
+  "sha256": "14f04e7b52f66f7499f92f736ad0d74e2b12bba9ceae912fff6b8082c4ad7c41",
+  "sha_expected": "14f04e7b52f66f7499f92f736ad0d74e2b12bba9ceae912fff6b8082c4ad7c41",
+  "duration_s": 196.107,
+  "format": "mp3 vocals stem"
+ },
+ "ffmpeg_version": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
+ "window_count": 9,
+ "slice_count": 9,
+ "slices_format": "48 kHz mono float32le (wav pcm_f32le + raw .f32); ffmpeg -i mp3 -ss <start> -t <dur> -vn -map 0:a:0 -ac 1 -ar 48000 -c:a pcm_f32le",
+ "slices_dir": "team-m/reports/bug-profiles/bth-full-2026-12-17/slices/",
+ "owner_screens_in_repo": false,
+ "owner_screens_note": "12 скриншотов OWNER в чате (17.12 ~20:xx MSK); файлы в репо не сохранялись; тайм-коды прочитаны со скринов.",
+ "status": "PREPARED_MATERIAL_ONLY — no new runs, no classification, no findings; next step only after OWNER word/GO",
+ "windows": [
+  {
+   "id": "BTH-FULL-01",
+   "time": "1:04",
+   "time_s": 64.0,
+   "section": "Chorus 1",
+   "bp": [
+    "BP-02"
+   ],
+   "owner_comments": [
+    "«вот тут есть нижние отскоки - 3 подряд! видишь?»"
+   ],
+   "status": "OWNER_CONFIRMED",
+   "screens": [
+    2
+   ],
+   "type": "slice_±5s",
+   "note": "нижние отскоки 3 подряд",
+   "slice": {
+    "start_s": 59.0,
+    "dur_s": 10.0,
+    "format": "48 kHz mono float32le (wav pcm_f32le + raw f32)",
+    "files": {
+     "wav": "slices/BTH-FULL-01_104_slice.wav",
+     "f32": "slices/BTH-FULL-01_104_slice.f32"
+    },
+    "sha256": {
+     "wav": "3c47c859bc83f801acded6a34d154ed43b72676efc227e4851ce1d9a7c2d4bc3",
+     "f32": "2bcce65cc7b6cb210c4dbbd81869157127598ff2c165ef8a6e553504c3e23b32"
+    },
+    "sizes": {
+     "wav": 1920092,
+     "f32": 1920000
+    },
+    "frames_expected": 467
+   }
+  },
+  {
+   "id": "BTH-FULL-02",
+   "time": "1:20",
+   "time_s": 80.0,
+   "section": "Verse 2",
+   "bp": [
+    "BP-01"
+   ],
+   "owner_comments": [
+    "«- верхний отскок»"
+   ],
+   "status": "OWNER_CONFIRMED",
+   "screens": [
+    3
+   ],
+   "type": "slice_±5s",
+   "note": "верхний отскок",
+   "slice": {
+    "start_s": 75.0,
+    "dur_s": 10.0,
+    "format": "48 kHz mono float32le (wav pcm_f32le + raw f32)",
+    "files": {
+     "wav": "slices/BTH-FULL-02_120_slice.wav",
+     "f32": "slices/BTH-FULL-02_120_slice.f32"
+    },
+    "sha256": {
+     "wav": "87f46dc98450b6b89b1e1ed48a4c010aa03e0faa9cb648ff3968fd10137232f8",
+     "f32": "0665534778285972cf31750e7e6cf703eb9164485999606e3b3ebc428add2580"
+    },
+    "sizes": {
+     "wav": 1920092,
+     "f32": 1920000
+    },
+    "frames_expected": 467
+   }
+  },
+  {
+   "id": "BTH-FULL-03",
+   "time": "1:27",
+   "time_s": 87.0,
+   "section": "Verse 2",
+   "bp": [
+    "BP-01"
+   ],
+   "owner_comments": [
+    "«- верхний отскок»"
+   ],
+   "status": "OWNER_CONFIRMED",
+   "screens": [
+    5
+   ],
+   "type": "slice_±5s",
+   "note": "верхний отскок",
+   "slice": {
+    "start_s": 82.0,
+    "dur_s": 10.0,
+    "format": "48 kHz mono float32le (wav pcm_f32le + raw f32)",
+    "files": {
+     "wav": "slices/BTH-FULL-03_127_slice.wav",
+     "f32": "slices/BTH-FULL-03_127_slice.f32"
+    },
+    "sha256": {
+     "wav": "f0edbe7a925d75b761f7b415c0efce42b2478b8a9d1d054300a840ad70873e80",
+     "f32": "c7541a70515d04174104e0653482ebb79f561d30b822a37584cd99691a3ecc49"
+    },
+    "sizes": {
+     "wav": 1920092,
+     "f32": 1920000
+    },
+    "frames_expected": 467
+   }
+  },
+  {
+   "id": "BTH-FULL-04",
+   "time": "1:33",
+   "time_s": 93.0,
+   "section": "Verse 2",
+   "bp": [
+    "BP-01"
+   ],
+   "owner_comments": [
+    "«- верхний отскок»"
+   ],
+   "status": "OWNER_CONFIRMED",
+   "screens": [
+    6
+   ],
+   "type": "slice_±5s",
+   "note": "верхний отскок",
+   "slice": {
+    "start_s": 88.0,
+    "dur_s": 10.0,
+    "format": "48 kHz mono float32le (wav pcm_f32le + raw f32)",
+    "files": {
+     "wav": "slices/BTH-FULL-04_133_slice.wav",
+     "f32": "slices/BTH-FULL-04_133_slice.f32"
+    },
+    "sha256": {
+     "wav": "c2445e1f29ac96ebeb00f1ce9e83fedca9a53e63b3865488abd3caba5c52cf71",
+     "f32": "bc77edbdd9fc04f71d2da2920483b7beeb53e137465915c2cfbabb3ad33b262b"
+    },
+    "sizes": {
+     "wav": 1920092,
+     "f32": 1920000
+    },
+    "frames_expected": 467
+   }
+  },
+  {
+   "id": "BTH-FULL-05",
+   "time": "2:01",
+   "time_s": 121.0,
+   "section": "Chorus 2",
+   "bp": [
+    "BP-02",
+    "BP-01"
+   ],
+   "owner_comments": [
+    "«- нижний отскок» (скрин 7)",
+    "«- верхний отскок» (скрин 8)"
+   ],
+   "status": "OWNER_CONFIRMED",
+   "screens": [
+    7,
+    8
+   ],
+   "type": "slice_±5s",
+   "note": "в одном окне 2:01 — нижний и верхний отскоки (два скрина)",
+   "slice": {
+    "start_s": 116.0,
+    "dur_s": 10.0,
+    "format": "48 kHz mono float32le (wav pcm_f32le + raw f32)",
+    "files": {
+     "wav": "slices/BTH-FULL-05_201_slice.wav",
+     "f32": "slices/BTH-FULL-05_201_slice.f32"
+    },
+    "sha256": {
+     "wav": "6014670428ef2e895d30507c9550d6e80127d14f336289f7344e157c5f121717",
+     "f32": "e060ad1e74e320a78fc07a58e55b5efc2ac5696a7df2e289c8878db5bf7a5a65"
+    },
+    "sizes": {
+     "wav": 1920092,
+     "f32": 1920000
+    },
+    "frames_expected": 467
+   }
+  },
+  {
+   "id": "BTH-FULL-06",
+   "time": "2:14",
+   "time_s": 134.0,
+   "section": "Bridge/Chorus 2",
+   "bp": [
+    "BP-01"
+   ],
+   "owner_comments": [
+    "«- верхний»"
+   ],
+   "status": "OWNER_CONFIRMED",
+   "screens": [
+    9
+   ],
+   "type": "slice_±5s",
+   "note": "верхний",
+   "slice": {
+    "start_s": 129.0,
+    "dur_s": 10.0,
+    "format": "48 kHz mono float32le (wav pcm_f32le + raw f32)",
+    "files": {
+     "wav": "slices/BTH-FULL-06_214_slice.wav",
+     "f32": "slices/BTH-FULL-06_214_slice.f32"
+    },
+    "sha256": {
+     "wav": "01bbec29882dcb32b0e8d1c149a7eab6cb2e83308675189d643c43e3e4e82ecc",
+     "f32": "618a8238f5339d9856c0839df4d9b0fbaa824f08f9476107415bc6b4aad80e97"
+    },
+    "sizes": {
+     "wav": 1920092,
+     "f32": 1920000
+    },
+    "frames_expected": 467
+   }
+  },
+  {
+   "id": "BTH-FULL-07",
+   "time": "2:16",
+   "time_s": 136.0,
+   "section": "Bridge",
+   "bp": [
+    "BP-01"
+   ],
+   "owner_comments": [
+    "«- верхний»"
+   ],
+   "status": "OWNER_CONFIRMED",
+   "screens": [
+    10
+   ],
+   "type": "slice_±5s",
+   "note": "верхний",
+   "slice": {
+    "start_s": 131.0,
+    "dur_s": 10.0,
+    "format": "48 kHz mono float32le (wav pcm_f32le + raw f32)",
+    "files": {
+     "wav": "slices/BTH-FULL-07_216_slice.wav",
+     "f32": "slices/BTH-FULL-07_216_slice.f32"
+    },
+    "sha256": {
+     "wav": "ebd8f1946250ffba5a91c4d78e8d92473d3ba52983a2f14f67972c22642103a3",
+     "f32": "b9d488de4e2c21ebb4aaa0e2d037cbc81b52e483d2a60cdb309bb5b58d8d90af"
+    },
+    "sizes": {
+     "wav": 1920092,
+     "f32": 1920000
+    },
+    "frames_expected": 467
+   }
+  },
+  {
+   "id": "BTH-FULL-08",
+   "time": "2:25",
+   "time_s": 145.0,
+   "section": "Bridge",
+   "bp": [
+    "BP-02"
+   ],
+   "owner_comments": [
+    "«- на октаву ниже»"
+   ],
+   "status": "OWNER_CONFIRMED",
+   "screens": [
+    11
+   ],
+   "type": "slice_±5s",
+   "note": "на октаву ниже",
+   "slice": {
+    "start_s": 140.0,
+    "dur_s": 10.0,
+    "format": "48 kHz mono float32le (wav pcm_f32le + raw f32)",
+    "files": {
+     "wav": "slices/BTH-FULL-08_225_slice.wav",
+     "f32": "slices/BTH-FULL-08_225_slice.f32"
+    },
+    "sha256": {
+     "wav": "70f0a3d0ee33c8bc8bc44eff803f3182f140c0a48510efbec6da2c527661ac46",
+     "f32": "00ec3f44aee6aa7d2d04e2aa2d6e04611737e139ff14f10e67b62c7bed29bac7"
+    },
+    "sizes": {
+     "wav": 1920092,
+     "f32": 1920000
+    },
+    "frames_expected": 467
+   }
+  },
+  {
+   "id": "BTH-FULL-09",
+   "time": "3:00",
+   "time_s": 180.0,
+   "section": "Chorus 3 / конец трека",
+   "bp": [
+    "BP-04",
+    "BP-07"
+   ],
+   "owner_comments": [
+    "«- вот тут в конце шум !»"
+   ],
+   "status": "OBSERVATION",
+   "screens": [
+    12
+   ],
+   "type": "end_slice_2m50-3m16",
+   "note": "атрибуция не установлена; кандидат на триаж; вне A-корпуса (A до 2:55); срез конца трека 2:50–3:16",
+   "slice": {
+    "start_s": 170.0,
+    "dur_s": 26.106667,
+    "format": "48 kHz mono float32le (wav pcm_f32le + raw f32)",
+    "files": {
+     "wav": "slices/BTH-FULL-09_0300_end_2m50-3m16.wav",
+     "f32": "slices/BTH-FULL-09_0300_end_2m50-3m16.f32"
+    },
+    "sha256": {
+     "wav": "0ab69de8ff188a84c3c13ddcf67bcb4d20880dce84ae39f3863fe4cc19e2accf",
+     "f32": "c621d3b08acf9a7e2fa4de8ff6770bb29b952c0e3932b0fea59d4855f078fbbb"
+    },
+    "sizes": {
+     "wav": 5012572,
+     "f32": 5012480
+    },
+    "frames_expected": 1222
+   }
+  }
+ ],
+ "ledger_ref": "team-m/reports/pilot-contour-2026-12-17/RETEST-01-2026-12-17.md (§6 OWNER RETEST-01)",
+ "artifacts_note": "Старые A-артефакты/cases/registry/_WINDOWS/90 png не тронуты; BTH full-окна вне A-корпуса (A до 2:55)."
+}

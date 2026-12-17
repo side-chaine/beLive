@@ -1,0 +1,689 @@
+{
+ "manifest_id": "RETEST-01c-PILOT-2-SUBLIFT-2026-12-17",
+ "created_at": "2026-12-17T21:58:59+03:00",
+ "author": "006 (Диагност, WSL/Linux)",
+ "to": "007 / OWNER",
+ "basis": "OWNER GO ~21:56 (через 007) → PILOT 2 применён оператором: src/sandbox702/pitchline/f1-precompute.service.ts:50 BASE_PRECOMPUTE_OPTIONS = { octaveDipLift: false, subharmonicLift: true } as const; проверено 007: tsc exit 0; vitest 10/10 файлов, 108 тестов passed, 0 failed; src/ porcelain 82; новых файлов нет; F1_ALGORITHM_VERSION/дефолты-кроме-этого/тесты/конфиги/golden не тронуты; не закоммичено; dev :3000 Vite подхватил.",
+ "status": "PILOT_2_REVERTED (OWNER 17.12 ~22:35; operator MICRO-PACK 04) — baseline restored; UPPER-BRANCHES разбор приложен; ждём OWNER по кандидатам",
+ "protocol": "fixed/worsened/new/unchanged по сравнению с baseline (harm1 default) на тех же окнах RETEST-01/RETEST-01b; статусы окон: NEEDS_REVIEW (ожидает OWNER) / OWNER_CONFIRMED (после слова OWNER). Поля observation заполняет 006 после скринов/слов OWNER; скрины OWNER — новыми именами RETEST-01c-* (чат или _inbox), старые не переписывать.",
+ "expectation_source": {
+  "levers_md": {
+   "path": "team-m/reports/bug-profiles/bth-full-2026-12-17/LEVERS-SWEEP-2026-12-17.md",
+   "sha256": "c8442624096bd4087f8674415e4195c631af28559842e5c6a249598a08340912"
+  },
+  "levers_json": {
+   "path": "team-m/reports/bug-profiles/bth-full-2026-12-17/LEVERS-SWEEP-2026-12-17.json",
+   "sha256": "d9f3635ae1d5330ae5c2f203ee2a8867f75771ab42fa9cb3c368387244e1e3b9"
+  },
+  "regress_a": {
+   "path": "team-m/reports/bug-profiles/bth-full-2026-12-17/levers/out/regress-a-result.json",
+   "sha256": "88fdcbcd26c50085c9218af9cad29e2fe37171f03d2b1f77bb3f60f3fb083770"
+  },
+  "baseline": "harm1 default (octMode off, octaveDipLift:false, octaveEvidence off, subharmonicLift off); arm: subharmonicLift:true (raw ±0.5 c и inner slice; V3 n≥3)",
+  "note": "Ожидания — из exploratory LEVERS-SWEEP; это НЕ gate. A-15 мини-регресс — exploratory, не полный регресс."
+ },
+ "pilot_2_code_state": {
+  "file": "src/sandbox702/pitchline/f1-precompute.service.ts",
+  "line": 50,
+  "change": "BASE_PRECOMPUTE_OPTIONS = { octaveDipLift: false, subharmonicLift: true } as const",
+  "file_sha256": "88f031e42f32dcc4a4300023f2fa084fe395200a6ce6beaaa082bc1b479f2575",
+  "other_files": {
+   "src/sandbox702/pitchline/f1-source.ts": "76a67a6bc29437d726f84bc0a7e2fb53578e7c78ee49305209c6d67b9349890a",
+   "src/sandbox702/upcoming-notes.ts": "ec4e4f900e7fbe27017e9396760c5ee1a1dd732a0d1b8e5c5e8c0f646045ccf4",
+   "src/sandbox702/pitchline/f1-persistent-cache.ts": "5eb4228111ddc384f00eeb6989facc34eb88106a55466ae49c8fe92d01c92b9b"
+  },
+  "f1_algorithm_version": "f1-v2-2026-12-11-ab (не менялся)",
+  "checks_from_007": {
+   "tsc": "exit 0",
+   "vitest": "10/10 файлов, 108 тестов passed; 0 failed",
+   "srcPorcelain": 82,
+   "newFiles": false,
+   "committed": false
+  },
+  "note": "Изменение сделал оператор (PILOT 2); 006 read-only, src/ не трогал"
+ },
+ "global_expectations": {
+  "raw_primary_scoring_8": {
+   "fixed": 6,
+   "worsened": 0,
+   "unchanged": 2,
+   "fixed_windows": [
+    "1:20",
+    "1:33",
+    "2:01",
+    "2:14",
+    "2:16",
+    "2:25"
+   ],
+   "unchanged_windows": [
+    "1:04",
+    "1:27"
+   ],
+   "oct_base": 40,
+   "oct_arm": 11,
+   "delta_pct": -72.5
+  },
+  "raw_slice_scoring_8": {
+   "fixed": 7,
+   "worsened": 0,
+   "unchanged": 1,
+   "unchanged_windows": [
+    "1:33"
+   ],
+   "oct_base": 389,
+   "oct_arm": 291,
+   "delta_pct": -25.2
+  },
+  "stab": {
+   "primary_fixed": 3,
+   "primary_worsened": 0,
+   "slice_fixed": 6,
+   "slice_worsened": 2,
+   "slice_worsened_windows": [
+    "BTH-FULL-04 (15→20)",
+    "BTH-FULL-06 (67→68)"
+   ]
+  },
+  "contour_primary": {
+   "fixed": 6,
+   "worsened": 0,
+   "oct_base": 39,
+   "oct_arm": 10
+  },
+  "v3_sustained_n3": {
+   "primary": "2→1",
+   "slice": "46→31"
+  },
+  "three_00": {
+   "primary": "0→0 unchanged (47/47 out_while_ref_gap)",
+   "slice": "17→11 fixed (14↓/3↑→1↓/10↑); не scoring"
+  },
+  "caveats": [
+   "BTH-FULL-05 (2:01): 4 новых octave_down из ok (120.523–120.907 c; e +7.1…+14.7¢→−1195.9…−1197.4¢) при нетто 12→5 fixed — WATCH!",
+   "BTH-FULL-01 (1:04): far +2 primary (7→9), far +1 slice (10→11)",
+   "slice: clean→oct 86 кадров (в т.ч. 1:33 newU17 при нетто 24→24; 2:14 newD11/newU11; 2:16 newD24/newU9); новые sustained up-раны slice 1:33 (95.42 n3, 95.51 n7)",
+   "stab slice worsened: 1:33 15→20, 2:14 67→68",
+   "A-15 мини-регресс (exploratory, не gate): primary fixed 9/15, worsened 1 (ADJ-93 11→12; new_up3), unchanged 5; slice fixed 12/15, worsened 1 (ADJ-55 31→40; new_up17); clean→oct 5/58"
+  ]
+ },
+ "windows": [
+  {
+   "id": "BTH-FULL-01",
+   "adj": "BTH-FULL-01",
+   "time": "1:04",
+   "time_s": 64.0,
+   "section": "Chorus 1",
+   "bp": [
+    "BP-02"
+   ],
+   "what_to_watch": "октавные отскоки/серия нижних; far-странности",
+   "owner_history": "RETEST-01: «нижние отскоки — 3 подряд» / RETEST-01b: «серия нижних»",
+   "expectation": {
+    "primary": "unchanged 6→6 (down 0→0, up 6→6); far 7→9 (+2, ok→far) — НЕ ухудшение octave",
+    "slice": "fixed 46→33 (down 16→8, up 30→25); far 10→11 (+1)",
+    "expected_verdict": "unchanged (primary); slice fixed",
+    "caveat": "primary far +2; slice far +1; новых octave-кадров в primary нет; slice есть перераспределение (newD 7/newU 2); stab slice fixed"
+   },
+   "observation": {
+    "owner_more_fewer": "не меньще (OWNER видит те же отскоки)",
+    "owner_new_strange": null,
+    "owner_comment": "серия нижних отскоков (ранее: «до этого момента всё отлично!»)",
+    "owner_verdict": "unchanged / not fixed",
+    "screenshot": null,
+    "screenshot_sha256": null,
+    "checked": true,
+    "owner_status": "OWNER_CONFIRMED",
+    "fact_check": "arm P down0/up6 = baseline (unchanged); slice down16→8/up30→25; lower series persists: arm slice down-runs 62.93–62.97 (n3), 63.05–63.10 (n3), 63.44–63.46 (n2); far +2 P / +1 S",
+    "note": "1:04 — серия нижних осталась; not fixed; до 1:04 всё отлично (ранее)"
+   },
+   "status": "OWNER_CONFIRMED",
+   "owner_confirmation": "OWNER_CONFIRMED",
+   "note": "OWNER 22:05; см. fact_check §8: sweep-расхождение из-за ±0.5 c vs видимой области/среза",
+   "verdict_class": "unchanged"
+  },
+  {
+   "id": "BTH-FULL-02",
+   "adj": "BTH-FULL-02",
+   "time": "1:20",
+   "time_s": 80.0,
+   "section": "Verse 2",
+   "bp": [
+    "BP-01"
+   ],
+   "what_to_watch": "верхний отскок",
+   "owner_history": "RETEST-01: «верхний отскок»",
+   "expectation": {
+    "primary": "fixed 1→0 (up 1→0; ok 30→30, small 1→2)",
+    "slice": "fixed 16→4 (down 1→0, up 15→4)",
+    "expected_verdict": "fixed",
+    "caveat": "чисто в primary; slice 4 up остаются; stab slice fixed 7→3"
+   },
+   "observation": {
+    "owner_more_fewer": "не меньще (OWNER видит те же отскоки)",
+    "owner_new_strange": null,
+    "owner_comment": "верх!",
+    "owner_verdict": "unchanged / not fixed",
+    "screenshot": null,
+    "screenshot_sha256": null,
+    "checked": true,
+    "owner_status": "OWNER_CONFIRMED",
+    "fact_check": "sweep: P up 1→0; OWNER видит верх; arm P up0/down0; arm slice up4: 79.35 (Δ−0.65), 80.95 (Δ+0.95), 83.94–83.96 (n2) — baseline slice up15; в ±0.5 c arm 0; верхние остаются в срезе",
+    "note": "not fixed по OWNER; sweep-fixed только по primary ±0.5 c"
+   },
+   "status": "OWNER_CONFIRMED",
+   "owner_confirmation": "OWNER_CONFIRMED",
+   "note": "OWNER 22:05; см. fact_check §8: sweep-расхождение из-за ±0.5 c vs видимой области/среза",
+   "verdict_class": "unchanged (not fixed)"
+  },
+  {
+   "id": "BTH-FULL-03",
+   "adj": "BTH-FULL-03",
+   "time": "1:27",
+   "time_s": 87.0,
+   "section": "Verse 2",
+   "bp": [
+    "BP-01"
+   ],
+   "what_to_watch": "верхний отскок (в ±0.5 c baseline 0 событий; смотреть срез)",
+   "owner_history": "RETEST-01: «верхний отскок» (частично вне ±0.5 c)",
+   "expectation": {
+    "primary": "unchanged 0→0",
+    "slice": "fixed 33→20 (down 4→0, up 29→20)",
+    "expected_verdict": "unchanged (primary); slice fixed",
+    "caveat": "в ±0.5 c без изменений; в срезе меньше; newU 1"
+   },
+   "observation": {
+    "owner_more_fewer": "не меньще (OWNER видит те же отскоки)",
+    "owner_new_strange": null,
+    "owner_comment": "верх!",
+    "owner_verdict": "unchanged / not fixed",
+    "screenshot": null,
+    "screenshot_sha256": null,
+    "checked": true,
+    "owner_status": "OWNER_CONFIRMED",
+    "fact_check": "P 0→0 у обоих; arm slice up20 (base up29): runs 83.41–83.43 n2, 84.60–84.65 n3, 85.78–85.82 n3, 90.75–90.77 n2, 91.22–91.34 n7; ближайший к 87: 85.78–85.82 (Δ−1.22 c) — верхние остаются в срезе",
+    "note": "not fixed; верхние persist в срезе"
+   },
+   "status": "OWNER_CONFIRMED",
+   "owner_confirmation": "OWNER_CONFIRMED",
+   "note": "OWNER 22:05; см. fact_check §8: sweep-расхождение из-за ±0.5 c vs видимой области/среза",
+   "verdict_class": "unchanged (not fixed)"
+  },
+  {
+   "id": "BTH-FULL-04",
+   "adj": "BTH-FULL-04",
+   "time": "1:33",
+   "time_s": 93.0,
+   "section": "Verse 2",
+   "bp": [
+    "BP-01"
+   ],
+   "what_to_watch": "верхний отскок",
+   "owner_history": "RETEST-01: «верхний отскок»",
+   "expectation": {
+    "primary": "fixed 7→0 (down 2→0, up 5→0; ok 17→23)",
+    "slice": "unchanged 24→24 (down 2→0, up 22→24; newU 17, clean→oct 9)",
+    "expected_verdict": "fixed (primary); slice unchanged",
+    "caveat": "stab slice worsened 15→20; новые up-кадры/раны в slice (V3 up n≥3 2→3, 95.42/95.51)"
+   },
+   "observation": {
+    "owner_more_fewer": "не меньще (OWNER видит те же отскоки)",
+    "owner_new_strange": null,
+    "owner_comment": "два верхних рядом",
+    "owner_verdict": "unchanged / not fixed",
+    "screenshot": null,
+    "screenshot_sha256": null,
+    "checked": true,
+    "owner_status": "OWNER_CONFIRMED",
+    "fact_check": "arm P up0/down0 (sweep 7→0), но arm slice up24 (base up22): runs 91.20–91.35 (n8), 93.76–93.78 (n2), 95.42–95.47 (n3), 95.51–95.64 (n7); ближайшие к 93: 91.2 (Δ−1.8), 93.76 (Δ+0.76); в ±0.5 c 0 — OWNER видит «два верхних рядом» в срезе/шире",
+    "note": "not fixed; sweep↔OWNER: primary 0, slice up24 persists"
+   },
+   "status": "OWNER_CONFIRMED",
+   "owner_confirmation": "OWNER_CONFIRMED",
+   "note": "OWNER 22:05; см. fact_check §8: sweep-расхождение из-за ±0.5 c vs видимой области/среза",
+   "verdict_class": "unchanged (not fixed)"
+  },
+  {
+   "id": "BTH-FULL-05",
+   "adj": "BTH-FULL-05",
+   "time": "2:01",
+   "time_s": 121.0,
+   "section": "Chorus 2",
+   "bp": [
+    "BP-02",
+    "BP-01"
+   ],
+   "what_to_watch": "нижний+верхний отскок; ВНИМАТЕЛЬНО: новые lower в 120.5–120.9!",
+   "owner_history": "RETEST-01: «нижний отскок» + «верхний отскок» (два скрина)",
+   "expectation": {
+    "primary": "fixed 12→5 (down 6→5, up 6→0; small 1→9); НО 4 новых octave_down из ok на 120.523/120.672/120.693/120.907 c (e +7.1…+14.7¢ → −1195.9…−1197.4¢)",
+    "slice": "fixed 31→17 (down 16→6, up 15→11); newD 4 / newU 5",
+    "expected_verdict": "fixed по нетто, но NEW down 4 (смотреть!)",
+    "caveat": "NEW octave_down 4 (ok→down) в primary; возможно появление коротких нижних штрихов около 2:01; newD/newU в slice; stab primary fixed 8→5"
+   },
+   "observation": {
+    "owner_more_fewer": "не меньще (OWNER видит те же отскоки)",
+    "owner_new_strange": "новые down 4 в primary (120.52–120.91)",
+    "owner_comment": "нижний на месте!",
+    "owner_verdict": "unchanged / not fixed (lower persists)",
+    "screenshot": null,
+    "screenshot_sha256": null,
+    "checked": true,
+    "owner_status": "OWNER_CONFIRMED",
+    "fact_check": "arm P down5/up0 (base down6/up6); lower persists: 120.523, 120.672, 120.693, 120.885, 120.907 (e −1196…−1197; 4 new from ok); slice down6/up11 (base 16/15); OWNER прав — нижний остался",
+    "note": "not fixed; верх ушёл из ±0.5, нижний на месте"
+   },
+   "status": "OWNER_CONFIRMED",
+   "owner_confirmation": "OWNER_CONFIRMED",
+   "note": "OWNER 22:05; см. fact_check §8: sweep-расхождение из-за ±0.5 c vs видимой области/среза",
+   "verdict_class": "unchanged (not fixed)"
+  },
+  {
+   "id": "BTH-FULL-06",
+   "adj": "BTH-FULL-06",
+   "time": "2:14",
+   "time_s": 134.0,
+   "section": "Bridge/Chorus 2",
+   "bp": [
+    "BP-01"
+   ],
+   "what_to_watch": "верхний отскок (главная цель: 9 up→0)",
+   "owner_history": "RETEST-01: «верхний»",
+   "expectation": {
+    "primary": "fixed 10→0 (down 1→0, up 9→0; ok 37→47)",
+    "slice": "fixed 82→69 (down 38→45, up 44→24)",
+    "expected_verdict": "fixed",
+    "caveat": "stab slice worsened 67→68 (+1); newD 11/newU 11 в slice (перераспределение)"
+   },
+   "observation": {
+    "owner_more_fewer": null,
+    "owner_new_strange": null,
+    "owner_comment": null,
+    "owner_verdict": null,
+    "screenshot": null,
+    "screenshot_sha256": null,
+    "checked": false
+   },
+   "status": "NEEDS_REVIEW",
+   "owner_confirmation": null,
+   "note": " | OWNER 22:05 не упомянул это окно (рабочий набор OWNER: 1:04,1:20,1:27,1:33,2:01,2:10)",
+   "owner_scope_note": "не в фокусе OWNER 22:05; рабочий набор OWNER: 1:04,1:20,1:27,1:33,2:01,2:10 («работаем пока по этим!»)"
+  },
+  {
+   "id": "BTH-FULL-07",
+   "adj": "BTH-FULL-07",
+   "time": "2:16",
+   "time_s": 136.0,
+   "section": "Bridge",
+   "bp": [
+    "BP-01"
+   ],
+   "what_to_watch": "верхний отскок",
+   "owner_history": "RETEST-01: «верхний»",
+   "expectation": {
+    "primary": "fixed 3→0 (up 3→0; ok 15→18)",
+    "slice": "fixed 124→110 (down 72→90, up 52→20)",
+    "expected_verdict": "fixed",
+    "caveat": "stab primary 2→0; stab slice 111→110; slice newD 24/newU 9"
+   },
+   "observation": {
+    "owner_more_fewer": null,
+    "owner_new_strange": null,
+    "owner_comment": null,
+    "owner_verdict": null,
+    "screenshot": null,
+    "screenshot_sha256": null,
+    "checked": false
+   },
+   "status": "NEEDS_REVIEW",
+   "owner_confirmation": null,
+   "note": " | OWNER 22:05 не упомянул это окно (рабочий набор OWNER: 1:04,1:20,1:27,1:33,2:01,2:10)",
+   "owner_scope_note": "не в фокусе OWNER 22:05; рабочий набор OWNER: 1:04,1:20,1:27,1:33,2:01,2:10 («работаем пока по этим!»)"
+  },
+  {
+   "id": "BTH-FULL-08",
+   "adj": "BTH-FULL-08",
+   "time": "2:25",
+   "time_s": 145.0,
+   "section": "Bridge",
+   "bp": [
+    "BP-02"
+   ],
+   "what_to_watch": "на октаву ниже",
+   "owner_history": "RETEST-01: «на октаву ниже»",
+   "expectation": {
+    "primary": "fixed 1→0 (down 1→0; ok 32→33)",
+    "slice": "fixed 33→14 (down 16→0, up 17→14)",
+    "expected_verdict": "fixed",
+    "caveat": "stab slice 22→13 fixed; slice newU 5"
+   },
+   "observation": {
+    "owner_more_fewer": null,
+    "owner_new_strange": null,
+    "owner_comment": null,
+    "owner_verdict": null,
+    "screenshot": null,
+    "screenshot_sha256": null,
+    "checked": false
+   },
+   "status": "NEEDS_REVIEW",
+   "owner_confirmation": null,
+   "note": " | OWNER 22:05 не упомянул это окно (рабочий набор OWNER: 1:04,1:20,1:27,1:33,2:01,2:10)",
+   "owner_scope_note": "не в фокусе OWNER 22:05; рабочий набор OWNER: 1:04,1:20,1:27,1:33,2:01,2:10 («работаем пока по этим!»)"
+  },
+  {
+   "id": "ADJ-80",
+   "adj": "ADJ-80",
+   "time": "0:53",
+   "time_s": 53.0,
+   "section": "Chorus 1/BTH 0:53",
+   "bp": [
+    "BP-02"
+   ],
+   "what_to_watch": "нижний отскок (OWNER скрин 0:53; окно из 15 A-срезов, не из 9 BTH-full)",
+   "owner_history": "RETEST-01b (OWNER 21:0x): «нижний» (скрин 0:53)",
+   "expectation": {
+    "primary": "fixed 4→0 (из A-15 мини-регресса sublift vs E3/E5 baseline; ADJ-80 BTH 0:53 down)",
+    "slice": "fixed 11→0 (down 8→0, up 3→0; newD/newU 0/0)",
+    "expected_verdict": "fixed",
+    "caveat": "A-15 exploratory, не gate; источник e3e5 baseline vs regress-a sublift"
+   },
+   "observation": {
+    "owner_more_fewer": null,
+    "owner_new_strange": null,
+    "owner_comment": null,
+    "owner_verdict": null,
+    "screenshot": null,
+    "screenshot_sha256": null,
+    "checked": false
+   },
+   "status": "NEEDS_REVIEW",
+   "owner_confirmation": null,
+   "note": " | OWNER 22:05 не упомянул это окно (рабочий набор OWNER: 1:04,1:20,1:27,1:33,2:01,2:10)",
+   "owner_scope_note": "не в фокусе OWNER 22:05; рабочий набор OWNER: 1:04,1:20,1:27,1:33,2:01,2:10 («работаем пока по этим!»)"
+  },
+  {
+   "id": "BTH-FULL-09",
+   "adj": "BTH-FULL-09",
+   "time": "3:00",
+   "time_s": 180.0,
+   "section": "Chorus 3 / конец трека",
+   "bp": [
+    "BP-04",
+    "BP-07"
+   ],
+   "what_to_watch": "3:00 end: не octave-кандидат (факт/unchanged); смотреть, не стало ли хуже/шумнее",
+   "owner_history": "RETEST-01: «вот тут в конце шум !»; OWNER 21:0x: «шума нет!»",
+   "expectation": {
+    "primary": "unchanged 0→0 (47/47 out_while_ref_gap, MIDI-пауза 177.66–180.63; anomaly 0)",
+    "slice": "slice 17→11 (down 14→1, up 3→10; новый up-акцент в slice 09, вне ±0.5 c)",
+    "expected_verdict": "unchanged (primary); slice fixed (fact, не scoring)",
+    "caveat": "не octave-кандидат; primary не меняется; в slice меньше oct, но direction down→up"
+   },
+   "observation": {
+    "owner_more_fewer": null,
+    "owner_new_strange": null,
+    "owner_comment": null,
+    "owner_verdict": null,
+    "screenshot": null,
+    "screenshot_sha256": null,
+    "checked": false
+   },
+   "status": "NEEDS_REVIEW",
+   "owner_confirmation": null,
+   "note": " | OWNER 22:05 не упомянул это окно (рабочий набор OWNER: 1:04,1:20,1:27,1:33,2:01,2:10)",
+   "owner_scope_note": "не в фокусе OWNER 22:05; рабочий набор OWNER: 1:04,1:20,1:27,1:33,2:01,2:10 («работаем пока по этим!»)"
+  },
+  {
+   "id": "BTH-2M10",
+   "adj": "BTH-2M10",
+   "time": "2:10",
+   "time_s": 130.0,
+   "section": "Bridge/Chorus 2 (2:10)",
+   "bp": [
+    "BP-01"
+   ],
+   "what_to_watch": "новое окно OWNER (не в списке 10): «два верхних рядом на месте!»",
+   "owner_history": "OWNER RETEST-01c ~22:05: «два верхних рядом на месте!» (новое окно)",
+   "expectation": {
+    "primary": "baseline P 0/0 (±0.5 c 129.5–130.5; out_while_ref_gap 31/47, silence 6, ok 9, far 1; refActive 10/47); arm P 0/0 (ok 10; refActive 10/47) — 0 octave у обоих; stab P 0→0",
+    "slice": "slice 125.5–134.5: baseline 16 down/41 up=57 → arm 11 down/18 up=29; arm up runs n≥2: 125.85–125.90 n3, 127.71–127.90 n10, 133.41–133.47 n4; down run 133.19–133.38 n10; ближайшие к 130: up 127.71–127.90 (Δ−2.2 c), 133.41–133.47 (Δ+3.4 c); ветки baseline onset_tail33/octave_2tau_other25/depth_conf_fail2/other2; arm onset_tail21/octave_2tau_other7/depth_conf_fail2",
+    "expected_verdict": "OBSERVATION / NEEDS_REVIEW (новое окно, вне A-корпуса)",
+    "caveat": "OWNER-наблюдение согласуется с верхними в срезе; ±0.5 c пуст у обоих"
+   },
+   "observation": {
+    "owner_comment": "«два верхних рядом на месте!»",
+    "owner_verdict": "OBSERVATION / NEEDS_REVIEW",
+    "owner_status": "OWNER_CONFIRMED (визуально) / tech NEEDS_REVIEW",
+    "checked": true,
+    "screenshot": null,
+    "screenshot_sha256": null,
+    "fact_check": "±0.5 c: 0 oct у обоих (out_while_ref_gap 31/47; refActive 10/47); slice base 16↓/41↑=57 → arm 11↓/18↑=29; arm up runs 125.85–125.90 n3, 127.71–127.90 n10, 133.41–133.47 n4; down run 133.19–133.38 n10; ветки baseline onset_tail33/octave_2tau_other25/depth_conf_fail2; arm onset_tail21/octave_2tau_other7/depth_conf_fail2"
+   },
+   "status": "OBSERVATION / NEEDS_REVIEW",
+   "owner_confirmation": "OWNER_CONFIRMED (визуально) / technical NEEDS_REVIEW",
+   "note": "новое окно OWNER; вне 9 BTH-full и вне A-корпуса; отчёт BTH-2M10-2026-12-17.md/json; timestamp/привязка «двух верхних рядом» — NEEDS_REVIEW"
+  },
+  {
+   "id": "BTH-2M10",
+   "adj": "BTH-2M10",
+   "time": "2:10",
+   "time_s": 130.0,
+   "section": "Bridge/Chorus 2 (2:10)",
+   "bp": [
+    "BP-01"
+   ],
+   "what_to_watch": "новое окно OWNER (не в списке 10): «два верхних рядом на месте!»",
+   "owner_history": "OWNER 22:05: «2:10 — два верхних рядом на месте!» (скрин в чате)",
+   "expectation": {
+    "primary": "baseline P ±0.5 c: 0 octave (classes out_while_ref_gap 31/47, refActive 10/47); arm P: 0 octave (same refActive 10/47) — unchanged 0→0",
+    "slice": "baseline slice oct_down 16/oct_up 41; arm slice oct_down 11/oct_up 18 (arm up-раны 125.85–125.90 n3, 127.71–127.90 n10, 133.41–133.47 n4; новый down-ран 133.19–133.38 n10); baseline up-кластер 132.64–133.17 снят, но up в срезе остаются",
+    "expected_verdict": "OBSERVATION / NEEDS_REVIEW (новое окно, вне A-корпуса)",
+    "caveat": "в ±0.5 c octave пусто у обоих (MIDI-пауза/низкий refActive); OWNER видит верхние в видимой области среза; точный таймкод «двух верхних» — NEEDS_REVIEW"
+   },
+   "observation": {
+    "owner_more_fewer": null,
+    "owner_new_strange": "новое окно (2:10) — «два верхних рядом на месте!»",
+    "owner_comment": "два верхних рядом на месте!",
+    "owner_verdict": "OBSERVATION / NEEDS_REVIEW",
+    "checked": true,
+    "screenshot": null,
+    "screenshot_sha256": null
+   },
+   "status": "NEEDS_REVIEW",
+   "owner_confirmation": "OWNER_CONFIRMED (визуально; скрин в чате); tech NEEDS_REVIEW",
+   "note": "Отчёт: BTH-2M10-2026-12-17.md SHA f233c8ed1ecb9dc7d65aead38b9652d3414910facc7459b8c12737a224d44404 / .json SHA 1138de883db6fcb2185447faf09e5a112c1805b236b0c9f5c48846937a961b7f"
+  }
+ ],
+ "owner_checklist": [
+  "1. Обнови страницу dev http://localhost:3000/beLive/ (FULL, вариант Y). Refresh обязателен: lastKey precompute не содержит optionsKey; после reload F1 пересчитает; persistent cache key изменится на …|sub1:|… — ручная очистка не нужна.",
+  "2. Пройди те же окна: 1:04, 1:20, 1:27, 1:33, 2:01 (down+up), 2:14, 2:16, 2:25, 0:53, 3:00.",
+  "3. Смотри: меньше ли октавных отскоков (ожидаемо 2:14 9↑→0, 1:33 7→0, 2:16 3→0, 2:25 1→0, 1:20 1→0, 0:53 4→0); НЕ появились ли новые lower/странности в 2:01 (120.52–120.91; 4 новых down) и far/странности в 1:04; не поплыли ли плашки/кривые/оси/скорость (пилот их не трогает).",
+  "4. Пришли скрины 006 / _inbox (новыми именами RETEST-01c-*, старые не трогаем) или слово по окнам: OWNER_CONFIRMED (совпало) / NEEDS_REVIEW (странность) + комментарий; «пыль»/странности — в заметку.",
+  "5. 006 заведёт скрины/SHA, проставит observation/вердикт fixed/worsened/new/unchanged и обновит ledger/BUG-PROFILES по факту."
+ ],
+ "offline_f1_chain_check": {
+  "status": "CONFIRMED_BY_CODE (read-only; новых прогонов не делалось)",
+  "base_precompute_options": "f1-precompute.service.ts:50 BASE_PRECOMPUTE_OPTIONS = { octaveDipLift: false, subharmonicLift: true } as const",
+  "file_sha256": "88f031e42f32dcc4a4300023f2fa084fe395200a6ce6beaaa082bc1b479f2575",
+  "chain": [
+   "f1-precompute.service.ts:125 opts = { ...BASE_PRECOMPUTE_OPTIONS, octMode } → { octaveDipLift:false, subharmonicLift:true, octMode:off }",
+   "f1-precompute.service.ts:169 optionsKey = analyzeOptionsKey(opts) → 48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub1:|leg0|dip0|spk0 (chunkSec в optsKey не входит; совпадает с LEVERS arm optionsKeyRaw)",
+   "f1-precompute.service.ts:171-178 cacheKey = buildF1CacheKey({trackId,vocalsSha256,optionsKey,algorithmVersion:F1_ALGORITHM_VERSION,params}); f1-persistent-cache.ts:92-113 — optionsKey входит в cacheKey (:111) и проверяется в записи (:60,:72,:75-83) → старые записи (sub0) с новым cacheKey (sub1) не совпадут",
+   "f1-precompute.service.ts:180 loadF1PersistentRecord(cacheKey) — старый persistent record не подхватится; ручная очистка persistent-кэша не нужна",
+   "f1-precompute.service.ts:196 ensureF1Source({url,trackId,generation,opts,signal,onProgress}) → f1-source.ts:142-147 opts = { octMode:\"off\", ...args.opts, octaveDipLift:false } → subharmonicLift:true сохраняется (не перетирается, в отличие от octaveDipLift)",
+   "f1-source.ts:153-160 optionsKey=analyzeOptionsKey(opts); f1SourceKey({...optionsKey,abVariant}) → in-memory F1 cache key меняется на sub1 → пересчёт",
+   "f1-source.ts:165 analyzeVocalsFrames(url, opts) → upcoming-notes.ts:910 evidencePass(frames,pcm,sr,opts) → :690-694 if (opts.subharmonicLift) out=applySubharmonicLift(...) → raw rows со слоем; затем f1-source.ts:169 stabilizeFrames(raw,{octaveDipLift:false}) → :172+ buildF1Source/contour",
+   "f1-precompute.service.ts:147-149 lastKey = trackId|generation|vocalsUrl|octMode|abVariant — НЕ включает optionsKey/subharmonicLift → обязателен refresh страницы (OWNER обновляет); после reload lastKey=\"\"; Vite HMR также перезагрузит модуль"
+  ],
+  "optionsKey_expected": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub1:|leg0|dip0|spk0",
+  "f1_algorithm_version": "f1-v2-2026-12-11-ab (f1-source.ts:14 — без изменений)",
+  "persistent_cache": "optionsKey входит в buildF1CacheKey (f1-persistent-cache.ts:111) → новый ключ (sub1) не совпадёт со старым (sub0); ручная очистка не требуется. In-memory lastKey (f1-precompute:147-149) не включает optionsKey → refresh страницы обязателен (OWNER обновит).",
+  "verdict": "цепочка BASE_PRECOMPUTE_OPTIONS → opts → analyzeOptionsKey (sub1:) → ensureF1Source opts spread → analyzeVocalsFrames → evidencePass → applySubharmonicLift подтверждена по коду; persistent cache сам не подхватит старое; нужен refresh страницы"
+ },
+ "links": {
+  "levers": "team-m/reports/bug-profiles/bth-full-2026-12-17/LEVERS-SWEEP-2026-12-17.md",
+  "levers_json": "team-m/reports/bug-profiles/bth-full-2026-12-17/LEVERS-SWEEP-2026-12-17.json",
+  "retest_01": "team-m/reports/pilot-contour-2026-12-17/RETEST-01-2026-12-17.md",
+  "regress_a": "team-m/reports/bug-profiles/bth-full-2026-12-17/levers/out/regress-a-result.json",
+  "manifest": "team-m/reports/pilot-sublift-2026-12-17/MANIFEST-2026-12-17.json"
+ },
+ "changelog": [
+  {
+   "at": "2026-12-17T21:58:59+03:00",
+   "by": "006",
+   "change": "Создан RETEST-01c ledger под PILOT 2 (subharmonicLift:true в f1-precompute.service.ts:50); ожидания из LEVERS-SWEEP c8442624…/d9f3635a…; все 10 окон NEEDS_REVIEW; offline-проверка цепочки опций/optionsKey/persistent-cache подтверждена; ждём OWNER."
+  },
+  {
+   "at": "2026-12-17T22:14:46+03:00",
+   "by": "006",
+   "change": "OWNER RETEST-01c feedback (~22:05, 5 скринов): 1:04 «серия нижних», 1:20 «верх!», 1:27 «верх!», 1:33 «два верхних рядом», 2:01 «нижний на месте!», 2:10 «два верхних рядом на месте!» (новое окно), «до 1:04 всё отлично!»; 1:04/1:20/1:27/1:33/2:01 → unchanged/not fixed (OWNER_CONFIRMED), 2:10 → OBSERVATION/NEEDS_REVIEW; факт-проверка sweep↔OWNER (1:20 arm slice up4, 1:27 up20, 1:33 up24, 2:01 down5, 2:10 slice 57→29 oct up18); добавлен BTH-2M10 report; PILOT 2 no visible gain; decision pending OWNER."
+  },
+  {
+   "at": "2026-12-17T22:15:01+03:00",
+   "by": "006",
+   "change": "OWNER RETEST-01c feedback (5 скринов, 22:05): 1:04 серия нижних, 1:20 верх, 1:27 верх, 1:33 два верхних рядом, 2:01 нижний на месте, 2:10 два верхних рядом на месте (новое окно); «до 1:04 всё отлично»; «работаем пока по этим!». Fact-check: sweep ±0.5 c vs OWNER видимая область/срез: arm up остаются в slice (1:20 up4; 1:27 up20; 1:33 up24 incl новые up-раны 95.42/95.51; 2:10 up18 incl 127.71–127.90 n10, 133.41–133.47 n4); 2:01 down5 остаются (4 новых down). Классификация: unchanged/not fixed на 5 окнах (OWNER_CONFIRMED); 2:10 — OBSERVATION/NEEDS_REVIEW (новое окно, вне A-корпуса; отчёт BTH-2M10-2026-12-17.md/.json). PILOT 2 visible gain: none on OWNER windows; decision PENDING OWNER (rollback/keep); 006 не откатывает."
+  },
+  {
+   "at": "2026-12-17T22:50:49+03:00",
+   "by": "006",
+   "change": "OWNER decision ~22:35 «откат» → PILOT 2 (subharmonicLift:true) REVERTED оператором (MICRO-PACK 04, SHA 64ea7e710e9101e6…); f1-precompute.service.ts:50 = { octaveDipLift: false } (baseline restored). Verify 007: tsc 0; vitest 10/10 108/108; src porcelain 82; subharmonicLift в git diff нет; не закоммичено (HEAD b44d2b1). Итог PILOT 2: rejected/reverted (visible gain none на окнах OWNER). UPPER-BRANCHES отчёт добавлен (md 4a035081470cda9a…)."
+  }
+ ],
+ "owner_retest_01c": {
+  "received_at": "2026-12-17T22:15:01+03:00",
+  "source": "OWNER 17.12 ~22:05: 5 скринов BTH FULL Y, dev (после PILOT 2 subharmonicLift:true); скрины в чате (файлы в репо не сохранялись)",
+  "owner_quotes": [
+   "1:04 — «серия нижних отскоков»; ранее «до этого момента всё отлично!»",
+   "1:20 — «верх!»",
+   "1:27 — «верх!»",
+   "1:33 — «два верхних рядом»",
+   "2:01 — «нижний на месте!»",
+   "2:10 — «два верхних рядом на месте!»",
+   "итог: «работаем пока по этим!» (рабочий набор окон)"
+  ],
+  "working_set": [
+   "1:04",
+   "1:20",
+   "1:27",
+   "1:33",
+   "2:01",
+   "2:10"
+  ],
+  "global_notes": [
+   "«до этого момента всё отлично!» — до 1:04 новых проблем OWNER не видит (ранее сказано)",
+   "«работаем пока по этим!» — OWNER выбирает рабочий набор: 1:04, 1:20, 1:27, 1:33, 2:01, 2:10"
+  ],
+  "windows_owner": [
+   {
+    "id": "BTH-FULL-01",
+    "time": "1:04",
+    "quote": "«серия нижних отскоков»",
+    "owner_status": "OWNER_CONFIRMED",
+    "owner_verdict": "unchanged / not fixed"
+   },
+   {
+    "id": "BTH-FULL-02",
+    "time": "1:20",
+    "quote": "«верх!»",
+    "owner_status": "OWNER_CONFIRMED",
+    "owner_verdict": "unchanged / not fixed"
+   },
+   {
+    "id": "BTH-FULL-03",
+    "time": "1:27",
+    "quote": "«верх!»",
+    "owner_status": "OWNER_CONFIRMED",
+    "owner_verdict": "unchanged / not fixed"
+   },
+   {
+    "id": "BTH-FULL-04",
+    "time": "1:33",
+    "quote": "«два верхних рядом»",
+    "owner_status": "OWNER_CONFIRMED",
+    "owner_verdict": "unchanged / not fixed"
+   },
+   {
+    "id": "BTH-FULL-05",
+    "time": "2:01",
+    "quote": "«нижний на месте!»",
+    "owner_status": "OWNER_CONFIRMED",
+    "owner_verdict": "unchanged / not fixed (lower persists)"
+   },
+   {
+    "id": "BTH-2M10",
+    "time": "2:10",
+    "quote": "«два верхних рядом на месте!»",
+    "owner_status": "OWNER_CONFIRMED (визуально; скрин в чате)",
+    "owner_verdict": "OBSERVATION / NEEDS_REVIEW — новое окно, вне A-корпуса"
+   }
+  ],
+  "fact_check_sweep_vs_owner": [
+   {
+    "id": "BTH-FULL-01",
+    "time": "1:04",
+    "owner_quote": "«серия нижних отскоков»",
+    "sweep_vs_owner": "unchanged/not fixed (нижние остаются): baseline P up6/down0 → arm up6/down0; slice base down16/up30 → arm down8/up25; arm down-раны в срезе 62.93–62.97 (n3), 63.05–63.10 (n3), 63.44–63.46 (n2) — серия нижних видна; «до этого момента всё отлично» = до 1:04 новых проблем нет."
+   },
+   {
+    "id": "BTH-FULL-02",
+    "time": "1:20",
+    "owner_quote": "«верх!»",
+    "sweep_vs_owner": "расхождение по окну: sweep fixed 1→0 в ±0.5 c (baseline P up1 на 79.523; arm P up0/down0), но в arm-срезе up4 (79.35, 80.95, 83.94–83.96 run n2) и baseline slice up15 → OWNER видит верх в видимой области/вне ±0.5 c; классификация: unchanged/not fixed (OWNER_CONFIRMED)."
+   },
+   {
+    "id": "BTH-FULL-03",
+    "time": "1:27",
+    "owner_quote": "«верх!»",
+    "sweep_vs_owner": "unchanged/not fixed: P base 0→arm 0 (в ±0.5 c пусто); slice base up29/down4 → arm up20/down0; arm up-раны 83.41–83.43 (n2), 84.60–84.65 (n3), 85.78–85.82 (n3), 90.75–90.77 (n2), 91.22–91.34 (n7) — верхние остаются."
+   },
+   {
+    "id": "BTH-FULL-04",
+    "time": "1:33",
+    "owner_quote": "«два верхних рядом»",
+    "sweep_vs_owner": "sweep fixed P 7→0 (down2+up5→0), но OWNER видит два верхних рядом: arm slice up24/down0 (base up22/down2); arm up-раны 91.20–91.35 (n8), 93.76–93.78 (n2; +одиночные 93.63/93.65?), 95.42–95.47 (n3), 95.51–95.64 (n7) — в т.ч. сразу за ±0.5 c (93.5+); новые sustained up-раны 95.42/95.51; stab slice 15→20 worsened → unchanged/not fixed."
+   },
+   {
+    "id": "BTH-FULL-05",
+    "time": "2:01",
+    "owner_quote": "«нижний на месте!»",
+    "sweep_vs_owner": "not fixed (нижний остаётся): P base down6/up6 → arm down5/up0 (net 12→5, но down5); arm down frames 120.523, 120.672, 120.693, 120.885, 120.907 (из них 4 ok→down — новые); slice base down16/up15 → arm down6/up11; baseline down-раны тоже были; OWNER_CONFIRMED lower persist."
+   }
+  ],
+  "pilot_2_conclusion": "видимого выигрыша на OWNER-окнах нет: верхние отскоки остались (1:20/1:27/1:33/2:10), 2:01 нижний на месте, 1:04 серия нижних на месте. Sweep-расхождение объясняется окном ±0.5 c vs видимая область/срез ±5 c: у arm в срезе остаются up-события (1:20 up4; 1:27 up20; 1:33 up24 + новые up-раны 95.42/95.51; 2:10 up18 incl 127.71–127.90 n10, 133.41–133.47 n4).",
+  "decision": "PENDING OWNER — откат / оставить; 006 сам не откатывает. Новое окно 2:10 — OBSERVATION/NEEDS_REVIEW (вне A-корпуса).",
+  "new_window_2m10": {
+   "path": "team-m/reports/pilot-sublift-2026-12-17/BTH-2M10-2026-12-17.md",
+   "sha256": "f233c8ed1ecb9dc7d65aead38b9652d3414910facc7459b8c12737a224d44404",
+   "json_sha256": "1138de883db6fcb2185447faf09e5a112c1805b236b0c9f5c48846937a961b7f"
+  },
+  "screenshots_in_repo": false,
+  "screenshots_note": "5 скринов OWNER — в чате; файлы в репо не сохранялись; старые 90 png/_WINDOWS.md/cases/registry не тронуты."
+ },
+ "pilot_2_visible_gain": "none on these OWNER windows: верхние остались (1:20/1:27/1:33/2:10), 2:01 нижний на месте, 1:04 серия нижних; ждём решение OWNER об откате/оставлении",
+ "pilot_2_revert": {
+  "owner_decision": "OWNER 17.12 ~22:35 — «откат» (после RETEST-01c: на окнах OWNER видимого выигрыша нет)",
+  "operator_micropack": {
+   "file": "team-m/reports/pilot-contour-2026-12-17/OPERATOR-MICRO-PACK-04-REVERT-PILOT2.md",
+   "sha256": "64ea7e710e9101e6013d90ebbc3ebe70b50c65758733cb31ad33721cb4207fbb"
+  },
+  "reverted_at": "2026-12-17 ~22:35 (MICRO-PACK 04)",
+  "code_state": "src/sandbox702/pitchline/f1-precompute.service.ts:50 = const BASE_PRECOMPUTE_OPTIONS = { octaveDipLift: false } as const (baseline restored; только эта 1 строка изменена обратно; прочие dirty-правки файла не тронуты)",
+  "f1_precompute_sha256": "b01a2a2c31bbe9c3f033bed2a9055f2027e2f5a4e8136897973ce6680938a446",
+  "verify_007": "tsc exit 0; vitest 10/10 файлов, 108/108 passed; src/ porcelain 82; subharmonicLift в git diff НЕТ; не закоммичено; HEAD b44d2b1 (_h-снимок 22:30)",
+  "own_check_006": {
+   "line50_ok": true,
+   "subharmonicLift_in_file": false,
+   "head": "b44d2b1",
+   "src_porcelain": 82,
+   "tree_dirty": 465
+  },
+  "pilot_2_outcome": "rejected/reverted: на окнах OWNER (1:04/1:20/1:27/1:33/2:01/2:10) видимого выигрыша не было; baseline restored 22:35",
+  "upper_branches": {
+   "md": "team-m/reports/bug-profiles/bth-full-2026-12-17/upper-branches/UPPER-BRANCHES-2026-12-17.md",
+   "md_sha256": "4a035081470cda9afa02c76a51b35b8db8865c72485732369a6caf5b60fb9643",
+   "json": "team-m/reports/bug-profiles/bth-full-2026-12-17/upper-branches/UPPER-BRANCHES-2026-12-17.json",
+   "json_sha256": "e0095d721a2ece85eb948c4addedee69c37346b6db668182da29d8eed567288b"
+  }
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "id": "UPPER-FIX-5-2026-12-17",
+ "author": "006 (Диагност, WSL/Linux)",
+ "to": "007 / OWNER",
+ "created_at": "2026-12-18T00:02:49+03:00",
+ "status": "FINDING — fold_pc даёт VJ_oct 19→0 на 6 окнах OWNER без новых VJ, НО ref-метрика worsened 3 окна (BTH-FULL-06, ADJ-38, ADJ-55) и 73 изменённых кадра попадают в ref_run (эталон подтверждает скачок) → collateral/риск ложных срабатываний; fold_major (W16 L8) 19→1 и тоже worsened 3. Не winner.",
+ "task": "007 23:58: VJ-ориентированный fold (pitch-class контекст), дожать VJ до 0 на 6 окнах OWNER без новых VJ на BTH-9/A-15.",
+ "vj_metric": "stab-строки: серия ≤16 кадров одной высоты; соседние серии согласны (|prev−next|≤2); |серия−ctx|≥9 полутонов; VJ = ref подтверждает контекст, не серию. VJ_oct = VJ с pitch class run ≈ pitch class ctx (mod 12, ≤2 полутона) — октавные отскоки (цель).",
+ "baseline": {
+  "VJ_all_owner": 23,
+  "VJ_oct_owner": 19,
+  "per_window_VJ_oct": {
+   "1:04": 7,
+   "1:20": 1,
+   "1:27": 3,
+   "1:33": 2,
+   "2:01": 3,
+   "2:10": 3
+  }
+ },
+ "candidates": {
+  "fold_pc(Lmax=7,pctol=2,one_side=False,gap_max=4) on stab": {
+   "OWNER_VJ_oct": "19→0",
+   "new_VJ_BTH9_A15": 0,
+   "changed_frames": 438,
+   "changed_kind": {
+    "VJ": 154,
+    "ref_gap": 176,
+    "ref_run": 73,
+    "other": 7,
+    "none": 28
+   },
+   "ref_metric": "fixed 15 / worsened 3 (BTH-FULL-06, ADJ-38, ADJ-55)"
+  },
+  "fold_major(W=16,Lmax=8,min_ratio=1.5) on stab": {
+   "OWNER_VJ_oct": "19→1 (остаётся BTH-FULL-03 83.408 n1 midi 64, ctx 55/54)",
+   "new_VJ": 0,
+   "changed_frames": 687,
+   "ref_metric": "worsened 3 (ADJ-11, ADJ-38, ADJ-55)"
+  },
+  "combo fold_major→fold_pc": {
+   "OWNER_VJ_oct": "19→1",
+   "new_VJ": 0,
+   "changed_frames": 786
+  }
+ },
+ "sensitivity": {
+  "fold_pc_Lmax": {
+   "L5": 12,
+   "L6": 8,
+   "L7": 7,
+   "L8": 7
+  },
+  "note": "значения — VJ_all (23→N) для pctol=1/one-side; при pctol=2, one_side=False, gap=4: L6 6, L7 4 (все 4 — не-октавные pc>2 → VJ_oct 0), L8 4. Lmax=7 ≈ 0.15 c (0.25 c ≈ 12 кадров)."
+ },
+ "conclusion": "FINDING: VJ-нуля на 6 окнах OWNER можно добиться fold_pc(L7,pc2,gap4) на stab (VJ_oct 19→0, новых VJ 0), но цена — 438 изменённых кадров, из них 73 в ref_run (эталон подтверждает скачок = реальный мелодический скачок), и ref-метрика worsened на 3 окнах (BTH-FULL-06, ADJ-38, ADJ-55). Это collateral: правило без ref не отличает «отскок» от настоящего октавного скачка в чередующихся сериях 67/79; fold_major (W16,L8) мягче (19→1), но тоже worsened 3 и VJ не 0. По критерию (VJ 0 + новых VJ 0 + ref worsened 0/артефакты) winner нет.",
+ "diff_plan": {
+  "candidate": "fold_pc(Lmax=7, pctol=2, one_side=False, gap_max=4) — пост-фильтр stab в f1-source.ts после stabilizeFrames (строка ~169) или в stabilizeFrames; без новой опции → optionsKey не меняется.",
+  "status": "НЕ применять: ref worsened 3 окна + 73 ref_run кадра → не winner. Требует доработки (исключить схлопывание реальных скачков) или решения OWNER/007."
+ },
+ "artifacts": {
+  "vj_fold.py": "vj_fold.py",
+  "vj_major.py": "vj_major.py",
+  "out/vj-oct-eval.json": "out/vj-oct-eval.json",
+  "out/vj-winner-stats.json": "out/vj-winner-stats.json",
+  "out/vj-per-case.json": "out/vj-per-case.json"
+ }
+}

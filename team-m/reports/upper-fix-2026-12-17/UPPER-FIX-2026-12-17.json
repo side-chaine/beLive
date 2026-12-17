@@ -1,0 +1,1059 @@
+{
+ "id": "UPPER-FIX-2026-12-17",
+ "author": "006 (Диагност, WSL/Linux)",
+ "to": "007 / OWNER",
+ "created_at": "2026-12-17T23:32:35+03:00",
+ "status": "FINDING — offline-перебор 18 вариантов (+base): ни один не выполнил критерий победы (0 up-серий на 6 окнах OWNER + BTH-9 worsened 0 + A-15 worsened 0)",
+ "task": "007 ~22:58/23:07 — offline-проработка решения под верхние отскоки; OWNER кандидатов не показываем",
+ "context": "baseline restored (PILOT 2 откачен 17.12 ~22:35, MICRO-PACK 04); f1-precompute.service.ts:50 = { octaveDipLift: false }",
+ "read_only": {
+  "src_untouched": true,
+  "golden_4_signed_untouched": true,
+  "all_in_scratch": "team-m/reports/upper-fix-2026-12-17/"
+ },
+ "harness": {
+  "scratch_structure": {
+   "srcbase": "scratch/srcbase/{upcoming-notes.ts,pitch/{yin-core,octave-evidence,subharmonic-lift,period-gain,odd-comb}.ts} (копия src read-only)",
+   "variants": "scratch/variants/<id>/ (копия + строковые патчи)",
+   "bundles": "scratch/build/<id>.mjs (esbuild --bundle --format=esm --platform=node)",
+   "out": "out/<id>/<dataset>/<case>/{raw-rows.json,stab-rows.json}"
+  },
+  "scripts_sha256": {
+   "build_variants.mjs": "38d5046c8d40afe295e1c0b4d366e74a44a17fe3b28f7fbe419711b0cf8b525d",
+   "run.mjs": "a603f408ba5e9eb1d4e885e874392e5755b9d8739aa3a2ec442778cfdff3fb01",
+   "analyze.py": "2c6bd9108670a8be32110a5dd4b8a6a502ea25b5f481badd04ff103cfc4124b4",
+   "variants.json": "10a36ac51d01253a5742df6b843e9fac8b982fae7c4dcdae8c9724d37e550616",
+   "out/analysis.json": "0f53a3c1b510277018b32b0609735c53068675e255f521009015e991fabea8ce",
+   "out/parity-check.json": "bd13d28d63dd1ad3d93e1cb64dd8a6d7417a58b8820a491c4613ba37f53e8341"
+  },
+  "method": "Node: frame loop 2048/1024 @48k — detectFrameMidi(pcm f32, {octMode:off, octaveDipLift:false, ...opts}) → raw rows; stabilizeFrames(raw,{octaveDipLift:false}) → stab rows. Классификация — тот же E3/E5 classifier (MIN_RMS 0.012, oct 950..1450, primary ±0.5 c, slice inner ±4.5 c, V3 runs n≥2/n≥3, вердикт fixed/worsened/unchanged по oct_total).",
+  "cases": {
+   "BTH-9": "1:04/1:20/1:27/1:33/2:01/2:14/2:16/2:25/3:00",
+   "BTH-2M10": "2:10",
+   "A-15": "ADJ-11/26/27/28/29/33/38/55/59/71/75/76/80/92/93",
+   "total": 25
+  },
+  "parity_check": {
+   "status": "PASS 25/25",
+   "detail": "base-вариант = существующий baseline 1:1 по всем полям (timeSec,midi,midiF,rms,depth,amb,octFlag): raw diff=0, stab diff=0; 467 кадров на окно; BTH-9 + 2:10 + A-15"
+  }
+ },
+ "baseline_owner_windows": {
+  "BTH-FULL-01": {
+   "time": "1:04",
+   "raw_primary": {
+    "up": 6,
+    "down": 0
+   },
+   "raw_slice": {
+    "up": 30,
+    "down": 16,
+    "up_runs_ge2": 5,
+    "up_runs_ge3": 3
+   },
+   "stab_slice": {
+    "up": 26,
+    "down": 13,
+    "up_runs_ge2": 4
+   },
+   "stab_primary": {
+    "up": 6
+   }
+  },
+  "BTH-FULL-02": {
+   "time": "1:20",
+   "raw_primary": {
+    "up": 1,
+    "down": 0
+   },
+   "raw_slice": {
+    "up": 15,
+    "down": 1,
+    "up_runs_ge2": 4,
+    "up_runs_ge3": 1
+   },
+   "stab_slice": {
+    "up": 7,
+    "down": 0,
+    "up_runs_ge2": 2
+   },
+   "stab_primary": {
+    "up": 0
+   }
+  },
+  "BTH-FULL-03": {
+   "time": "1:27",
+   "raw_primary": {
+    "up": 0,
+    "down": 0
+   },
+   "raw_slice": {
+    "up": 29,
+    "down": 4,
+    "up_runs_ge2": 7,
+    "up_runs_ge3": 5
+   },
+   "stab_slice": {
+    "up": 24,
+    "down": 4,
+    "up_runs_ge2": 7
+   },
+   "stab_primary": {
+    "up": 0
+   }
+  },
+  "BTH-FULL-04": {
+   "time": "1:33",
+   "raw_primary": {
+    "up": 5,
+    "down": 2
+   },
+   "raw_slice": {
+    "up": 22,
+    "down": 2,
+    "up_runs_ge2": 4,
+    "up_runs_ge3": 2
+   },
+   "stab_slice": {
+    "up": 15,
+    "down": 0,
+    "up_runs_ge2": 3
+   },
+   "stab_primary": {
+    "up": 1
+   }
+  },
+  "BTH-FULL-05": {
+   "time": "2:01",
+   "raw_primary": {
+    "up": 6,
+    "down": 6
+   },
+   "raw_slice": {
+    "up": 15,
+    "down": 16,
+    "up_runs_ge2": 4,
+    "up_runs_ge3": 2
+   },
+   "stab_slice": {
+    "up": 12,
+    "down": 6,
+    "up_runs_ge2": 3
+   },
+   "stab_primary": {
+    "up": 6
+   }
+  },
+  "BTH-2M10": {
+   "time": "2:10",
+   "raw_primary": {
+    "up": 0,
+    "down": 0
+   },
+   "raw_slice": {
+    "up": 41,
+    "down": 16,
+    "up_runs_ge2": 10,
+    "up_runs_ge3": 4
+   },
+   "stab_slice": {
+    "up": 21,
+    "down": 12,
+    "up_runs_ge2": 4
+   },
+   "stab_primary": {
+    "up": 0
+   }
+  }
+ },
+ "variants_summary": {
+  "deep2tau": {
+   "opts": {},
+   "patches": [
+    "deep2tau"
+   ],
+   "raw_primary": {
+    "fixed": 7,
+    "worsened": 9,
+    "worsened_ids": [
+     "BTH-FULL-05",
+     "BTH-FULL-08",
+     "BTH-2M10",
+     "ADJ-27",
+     "ADJ-33",
+     "ADJ-59",
+     "ADJ-75",
+     "ADJ-92",
+     "ADJ-93"
+    ]
+   },
+   "raw_slice": {
+    "fixed": 10,
+    "worsened": 15,
+    "worsened_ids": [
+     "BTH-FULL-01",
+     "BTH-FULL-05",
+     "BTH-FULL-08",
+     "BTH-FULL-09",
+     "ADJ-26",
+     "ADJ-27",
+     "ADJ-28",
+     "ADJ-33",
+     "ADJ-38",
+     "ADJ-59",
+     "ADJ-75",
+     "ADJ-76",
+     "ADJ-92",
+     "ADJ-93",
+     "ADJ-80"
+    ]
+   },
+   "stab_primary": {
+    "fixed": 14,
+    "worsened": 4,
+    "worsened_ids": [
+     "BTH-FULL-05",
+     "ADJ-33",
+     "ADJ-75",
+     "ADJ-93"
+    ]
+   },
+   "stab_slice": {
+    "fixed": 18,
+    "worsened": 7,
+    "worsened_ids": [
+     "BTH-FULL-01",
+     "BTH-FULL-05",
+     "ADJ-33",
+     "ADJ-59",
+     "ADJ-75",
+     "ADJ-76",
+     "ADJ-93"
+    ]
+   }
+  },
+  "deep2tau_tol005": {
+   "opts": {
+    "tolerance": 0.05
+   },
+   "patches": [
+    "deep2tau"
+   ],
+   "raw_primary": {
+    "fixed": 9,
+    "worsened": 8,
+    "worsened_ids": [
+     "BTH-FULL-05",
+     "BTH-FULL-08",
+     "BTH-2M10",
+     "ADJ-33",
+     "ADJ-59",
+     "ADJ-75",
+     "ADJ-92",
+     "ADJ-93"
+    ]
+   },
+   "raw_slice": {
+    "fixed": 12,
+    "worsened": 13,
+    "worsened_ids": [
+     "BTH-FULL-01",
+     "BTH-FULL-05",
+     "BTH-FULL-08",
+     "BTH-FULL-09",
+     "ADJ-27",
+     "ADJ-33",
+     "ADJ-38",
+     "ADJ-59",
+     "ADJ-75",
+     "ADJ-76",
+     "ADJ-92",
+     "ADJ-93",
+     "ADJ-80"
+    ]
+   },
+   "stab_primary": {
+    "fixed": 15,
+    "worsened": 4,
+    "worsened_ids": [
+     "BTH-FULL-05",
+     "ADJ-33",
+     "ADJ-75",
+     "ADJ-93"
+    ]
+   },
+   "stab_slice": {
+    "fixed": 17,
+    "worsened": 8,
+    "worsened_ids": [
+     "BTH-FULL-01",
+     "BTH-FULL-05",
+     "ADJ-33",
+     "ADJ-38",
+     "ADJ-59",
+     "ADJ-75",
+     "ADJ-76",
+     "ADJ-93"
+    ]
+   }
+  },
+  "guardup": {
+   "opts": {},
+   "patches": [
+    "guardup"
+   ],
+   "raw_primary": {
+    "fixed": 9,
+    "worsened": 2,
+    "worsened_ids": [
+     "BTH-FULL-08",
+     "ADJ-92"
+    ]
+   },
+   "raw_slice": {
+    "fixed": 20,
+    "worsened": 0,
+    "worsened_ids": []
+   },
+   "stab_primary": {
+    "fixed": 14,
+    "worsened": 1,
+    "worsened_ids": [
+     "ADJ-80"
+    ]
+   },
+   "stab_slice": {
+    "fixed": 25,
+    "worsened": 0,
+    "worsened_ids": []
+   }
+  },
+  "guardup_d05": {
+   "opts": {
+    "maxDepth": 0.5
+   },
+   "patches": [
+    "guardup"
+   ],
+   "raw_primary": {
+    "fixed": 10,
+    "worsened": 2,
+    "worsened_ids": [
+     "BTH-FULL-08",
+     "ADJ-92"
+    ]
+   },
+   "raw_slice": {
+    "fixed": 22,
+    "worsened": 0,
+    "worsened_ids": []
+   },
+   "stab_primary": {
+    "fixed": 15,
+    "worsened": 1,
+    "worsened_ids": [
+     "ADJ-80"
+    ]
+   },
+   "stab_slice": {
+    "fixed": 25,
+    "worsened": 0,
+    "worsened_ids": []
+   }
+  },
+  "guardup_deep2tau": {
+   "opts": {},
+   "patches": [
+    "guardup",
+    "deep2tau"
+   ],
+   "raw_primary": {
+    "fixed": 8,
+    "worsened": 5,
+    "worsened_ids": [
+     "BTH-FULL-08",
+     "BTH-2M10",
+     "ADJ-33",
+     "ADJ-75",
+     "ADJ-92"
+    ]
+   },
+   "raw_slice": {
+    "fixed": 13,
+    "worsened": 11,
+    "worsened_ids": [
+     "BTH-FULL-01",
+     "BTH-FULL-05",
+     "BTH-FULL-09",
+     "ADJ-27",
+     "ADJ-33",
+     "ADJ-38",
+     "ADJ-59",
+     "ADJ-75",
+     "ADJ-76",
+     "ADJ-93",
+     "ADJ-80"
+    ]
+   },
+   "stab_primary": {
+    "fixed": 14,
+    "worsened": 3,
+    "worsened_ids": [
+     "ADJ-33",
+     "ADJ-75",
+     "ADJ-80"
+    ]
+   },
+   "stab_slice": {
+    "fixed": 17,
+    "worsened": 7,
+    "worsened_ids": [
+     "BTH-FULL-05",
+     "BTH-FULL-09",
+     "ADJ-33",
+     "ADJ-59",
+     "ADJ-75",
+     "ADJ-76",
+     "ADJ-80"
+    ]
+   }
+  },
+  "guardup_k2": {
+   "opts": {},
+   "patches": [
+    "guardup_k2"
+   ],
+   "raw_primary": {
+    "fixed": 0,
+    "worsened": 2,
+    "worsened_ids": [
+     "BTH-FULL-08",
+     "ADJ-92"
+    ]
+   },
+   "raw_slice": {
+    "fixed": 4,
+    "worsened": 5,
+    "worsened_ids": [
+     "BTH-FULL-01",
+     "BTH-FULL-08",
+     "ADJ-59",
+     "ADJ-92",
+     "ADJ-93"
+    ]
+   },
+   "stab_primary": {
+    "fixed": 15,
+    "worsened": 1,
+    "worsened_ids": [
+     "ADJ-93"
+    ]
+   },
+   "stab_slice": {
+    "fixed": 24,
+    "worsened": 0,
+    "worsened_ids": []
+   }
+  },
+  "guardup_tol005": {
+   "opts": {
+    "tolerance": 0.05
+   },
+   "patches": [
+    "guardup"
+   ],
+   "raw_primary": {
+    "fixed": 13,
+    "worsened": 3,
+    "worsened_ids": [
+     "BTH-FULL-08",
+     "ADJ-33",
+     "ADJ-92"
+    ]
+   },
+   "raw_slice": {
+    "fixed": 21,
+    "worsened": 3,
+    "worsened_ids": [
+     "ADJ-33",
+     "ADJ-38",
+     "ADJ-76"
+    ]
+   },
+   "stab_primary": {
+    "fixed": 16,
+    "worsened": 2,
+    "worsened_ids": [
+     "ADJ-33",
+     "ADJ-80"
+    ]
+   },
+   "stab_slice": {
+    "fixed": 24,
+    "worsened": 0,
+    "worsened_ids": []
+   }
+  },
+  "lowprom": {
+   "opts": {},
+   "patches": [
+    "lowprom"
+   ],
+   "raw_primary": {
+    "fixed": 9,
+    "worsened": 9,
+    "worsened_ids": [
+     "BTH-FULL-05",
+     "BTH-FULL-08",
+     "BTH-2M10",
+     "ADJ-27",
+     "ADJ-28",
+     "ADJ-11",
+     "ADJ-33",
+     "ADJ-92",
+     "ADJ-93"
+    ]
+   },
+   "raw_slice": {
+    "fixed": 7,
+    "worsened": 17,
+    "worsened_ids": [
+     "BTH-FULL-01",
+     "BTH-FULL-05",
+     "BTH-FULL-08",
+     "BTH-FULL-09",
+     "ADJ-26",
+     "ADJ-27",
+     "ADJ-28",
+     "ADJ-29",
+     "ADJ-38",
+     "ADJ-55",
+     "ADJ-59",
+     "ADJ-71",
+     "ADJ-75",
+     "ADJ-76",
+     "ADJ-92",
+     "ADJ-93",
+     "ADJ-80"
+    ]
+   },
+   "stab_primary": {
+    "fixed": 12,
+    "worsened": 6,
+    "worsened_ids": [
+     "BTH-FULL-05",
+     "BTH-FULL-08",
+     "ADJ-27",
+     "ADJ-28",
+     "ADJ-92",
+     "ADJ-93"
+    ]
+   },
+   "stab_slice": {
+    "fixed": 16,
+    "worsened": 9,
+    "worsened_ids": [
+     "BTH-FULL-01",
+     "BTH-FULL-08",
+     "BTH-FULL-09",
+     "ADJ-26",
+     "ADJ-27",
+     "ADJ-28",
+     "ADJ-29",
+     "ADJ-92",
+     "ADJ-93"
+    ]
+   }
+  },
+  "lowprom_shallow": {
+   "opts": {},
+   "patches": [
+    "lowprom_shallow"
+   ],
+   "raw_primary": {
+    "fixed": 9,
+    "worsened": 6,
+    "worsened_ids": [
+     "BTH-FULL-05",
+     "BTH-FULL-08",
+     "ADJ-27",
+     "ADJ-33",
+     "ADJ-92",
+     "ADJ-93"
+    ]
+   },
+   "raw_slice": {
+    "fixed": 14,
+    "worsened": 8,
+    "worsened_ids": [
+     "BTH-FULL-01",
+     "BTH-FULL-05",
+     "BTH-FULL-08",
+     "BTH-FULL-09",
+     "ADJ-38",
+     "ADJ-59",
+     "ADJ-92",
+     "ADJ-93"
+    ]
+   },
+   "stab_primary": {
+    "fixed": 14,
+    "worsened": 4,
+    "worsened_ids": [
+     "BTH-FULL-05",
+     "BTH-FULL-08",
+     "ADJ-92",
+     "ADJ-93"
+    ]
+   },
+   "stab_slice": {
+    "fixed": 21,
+    "worsened": 4,
+    "worsened_ids": [
+     "BTH-FULL-01",
+     "BTH-FULL-08",
+     "ADJ-92",
+     "ADJ-93"
+    ]
+   }
+  },
+  "maxdepth05": {
+   "opts": {
+    "maxDepth": 0.5
+   },
+   "patches": [],
+   "raw_primary": {
+    "fixed": 2,
+    "worsened": 0,
+    "worsened_ids": []
+   },
+   "raw_slice": {
+    "fixed": 10,
+    "worsened": 2,
+    "worsened_ids": [
+     "BTH-FULL-07",
+     "ADJ-93"
+    ]
+   },
+   "stab_primary": {
+    "fixed": 17,
+    "worsened": 1,
+    "worsened_ids": [
+     "ADJ-93"
+    ]
+   },
+   "stab_slice": {
+    "fixed": 24,
+    "worsened": 1,
+    "worsened_ids": [
+     "ADJ-93"
+    ]
+   }
+  },
+  "oddlen": {
+   "opts": {},
+   "patches": [
+    "oddlen"
+   ],
+   "raw_primary": {
+    "fixed": 0,
+    "worsened": 3,
+    "worsened_ids": [
+     "BTH-FULL-05",
+     "BTH-FULL-08",
+     "ADJ-92"
+    ]
+   },
+   "raw_slice": {
+    "fixed": 5,
+    "worsened": 7,
+    "worsened_ids": [
+     "BTH-FULL-01",
+     "BTH-FULL-05",
+     "BTH-FULL-08",
+     "ADJ-27",
+     "ADJ-59",
+     "ADJ-92",
+     "ADJ-93"
+    ]
+   },
+   "stab_primary": {
+    "fixed": 14,
+    "worsened": 2,
+    "worsened_ids": [
+     "BTH-FULL-05",
+     "ADJ-93"
+    ]
+   },
+   "stab_slice": {
+    "fixed": 23,
+    "worsened": 2,
+    "worsened_ids": [
+     "BTH-FULL-01",
+     "ADJ-93"
+    ]
+   }
+  },
+  "oddlen_nocond": {
+   "opts": {},
+   "patches": [
+    "oddlen_nocond"
+   ],
+   "raw_primary": {
+    "fixed": 0,
+    "worsened": 3,
+    "worsened_ids": [
+     "BTH-FULL-05",
+     "BTH-FULL-08",
+     "ADJ-92"
+    ]
+   },
+   "raw_slice": {
+    "fixed": 6,
+    "worsened": 9,
+    "worsened_ids": [
+     "BTH-FULL-01",
+     "BTH-FULL-05",
+     "BTH-FULL-08",
+     "ADJ-27",
+     "ADJ-28",
+     "ADJ-59",
+     "ADJ-71",
+     "ADJ-92",
+     "ADJ-93"
+    ]
+   },
+   "stab_primary": {
+    "fixed": 14,
+    "worsened": 2,
+    "worsened_ids": [
+     "BTH-FULL-05",
+     "ADJ-93"
+    ]
+   },
+   "stab_slice": {
+    "fixed": 23,
+    "worsened": 2,
+    "worsened_ids": [
+     "BTH-FULL-01",
+     "ADJ-93"
+    ]
+   }
+  },
+  "tol0": {
+   "opts": {
+    "tolerance": 0
+   },
+   "patches": [],
+   "raw_primary": {
+    "fixed": 13,
+    "worsened": 7,
+    "worsened_ids": [
+     "BTH-FULL-05",
+     "BTH-FULL-08",
+     "BTH-2M10",
+     "ADJ-33",
+     "ADJ-75",
+     "ADJ-76",
+     "ADJ-92"
+    ]
+   },
+   "raw_slice": {
+    "fixed": 13,
+    "worsened": 10,
+    "worsened_ids": [
+     "BTH-FULL-01",
+     "BTH-FULL-05",
+     "BTH-FULL-08",
+     "BTH-FULL-09",
+     "ADJ-38",
+     "ADJ-59",
+     "ADJ-75",
+     "ADJ-76",
+     "ADJ-92",
+     "ADJ-93"
+    ]
+   },
+   "stab_primary": {
+    "fixed": 14,
+    "worsened": 7,
+    "worsened_ids": [
+     "BTH-FULL-05",
+     "BTH-FULL-08",
+     "BTH-2M10",
+     "ADJ-33",
+     "ADJ-75",
+     "ADJ-76",
+     "ADJ-92"
+    ]
+   },
+   "stab_slice": {
+    "fixed": 18,
+    "worsened": 7,
+    "worsened_ids": [
+     "BTH-FULL-01",
+     "BTH-FULL-05",
+     "ADJ-33",
+     "ADJ-38",
+     "ADJ-75",
+     "ADJ-76",
+     "ADJ-93"
+    ]
+   }
+  },
+  "tol002": {
+   "opts": {
+    "tolerance": 0.02
+   },
+   "patches": [],
+   "raw_primary": {
+    "fixed": 12,
+    "worsened": 4,
+    "worsened_ids": [
+     "BTH-FULL-05",
+     "ADJ-33",
+     "ADJ-76",
+     "ADJ-93"
+    ]
+   },
+   "raw_slice": {
+    "fixed": 17,
+    "worsened": 7,
+    "worsened_ids": [
+     "BTH-FULL-01",
+     "BTH-FULL-05",
+     "BTH-FULL-09",
+     "ADJ-33",
+     "ADJ-38",
+     "ADJ-76",
+     "ADJ-93"
+    ]
+   },
+   "stab_primary": {
+    "fixed": 15,
+    "worsened": 3,
+    "worsened_ids": [
+     "BTH-FULL-05",
+     "ADJ-33",
+     "ADJ-93"
+    ]
+   },
+   "stab_slice": {
+    "fixed": 20,
+    "worsened": 5,
+    "worsened_ids": [
+     "BTH-FULL-01",
+     "BTH-FULL-05",
+     "ADJ-33",
+     "ADJ-76",
+     "ADJ-93"
+    ]
+   }
+  },
+  "tol003": {
+   "opts": {
+    "tolerance": 0.03
+   },
+   "patches": [],
+   "raw_primary": {
+    "fixed": 11,
+    "worsened": 3,
+    "worsened_ids": [
+     "BTH-FULL-05",
+     "ADJ-33",
+     "ADJ-93"
+    ]
+   },
+   "raw_slice": {
+    "fixed": 19,
+    "worsened": 5,
+    "worsened_ids": [
+     "BTH-FULL-01",
+     "BTH-FULL-05",
+     "ADJ-33",
+     "ADJ-76",
+     "ADJ-93"
+    ]
+   },
+   "stab_primary": {
+    "fixed": 15,
+    "worsened": 3,
+    "worsened_ids": [
+     "BTH-FULL-05",
+     "ADJ-26",
+     "ADJ-33"
+    ]
+   },
+   "stab_slice": {
+    "fixed": 21,
+    "worsened": 4,
+    "worsened_ids": [
+     "BTH-FULL-01",
+     "BTH-FULL-05",
+     "ADJ-33",
+     "ADJ-76"
+    ]
+   }
+  },
+  "tol005": {
+   "opts": {
+    "tolerance": 0.05
+   },
+   "patches": [],
+   "raw_primary": {
+    "fixed": 10,
+    "worsened": 2,
+    "worsened_ids": [
+     "BTH-FULL-05",
+     "ADJ-33"
+    ]
+   },
+   "raw_slice": {
+    "fixed": 19,
+    "worsened": 5,
+    "worsened_ids": [
+     "BTH-FULL-01",
+     "BTH-FULL-05",
+     "ADJ-33",
+     "ADJ-38",
+     "ADJ-76"
+    ]
+   },
+   "stab_primary": {
+    "fixed": 14,
+    "worsened": 2,
+    "worsened_ids": [
+     "BTH-FULL-05",
+     "ADJ-33"
+    ]
+   },
+   "stab_slice": {
+    "fixed": 22,
+    "worsened": 0,
+    "worsened_ids": []
+   }
+  },
+  "tol007": {
+   "opts": {
+    "tolerance": 0.07
+   },
+   "patches": [],
+   "raw_primary": {
+    "fixed": 6,
+    "worsened": 3,
+    "worsened_ids": [
+     "BTH-FULL-05",
+     "ADJ-33",
+     "ADJ-93"
+    ]
+   },
+   "raw_slice": {
+    "fixed": 17,
+    "worsened": 5,
+    "worsened_ids": [
+     "BTH-FULL-08",
+     "ADJ-33",
+     "ADJ-38",
+     "ADJ-76",
+     "ADJ-92"
+    ]
+   },
+   "stab_primary": {
+    "fixed": 14,
+    "worsened": 2,
+    "worsened_ids": [
+     "BTH-FULL-01",
+     "BTH-FULL-05"
+    ]
+   },
+   "stab_slice": {
+    "fixed": 25,
+    "worsened": 0,
+    "worsened_ids": []
+   }
+  },
+  "tol0_pick": {
+   "opts": {},
+   "patches": [],
+   "raw_primary": {
+    "fixed": 8,
+    "worsened": 9,
+    "worsened_ids": [
+     "BTH-FULL-05",
+     "BTH-FULL-08",
+     "BTH-2M10",
+     "ADJ-27",
+     "ADJ-33",
+     "ADJ-59",
+     "ADJ-75",
+     "ADJ-76",
+     "ADJ-92"
+    ]
+   },
+   "raw_slice": {
+    "fixed": 10,
+    "worsened": 12,
+    "worsened_ids": [
+     "BTH-FULL-01",
+     "BTH-FULL-05",
+     "BTH-FULL-08",
+     "BTH-FULL-09",
+     "ADJ-27",
+     "ADJ-38",
+     "ADJ-59",
+     "ADJ-75",
+     "ADJ-76",
+     "ADJ-92",
+     "ADJ-93",
+     "ADJ-80"
+    ]
+   },
+   "stab_primary": {
+    "fixed": 14,
+    "worsened": 7,
+    "worsened_ids": [
+     "BTH-FULL-05",
+     "BTH-FULL-08",
+     "BTH-2M10",
+     "ADJ-33",
+     "ADJ-75",
+     "ADJ-76",
+     "ADJ-92"
+    ]
+   },
+   "stab_slice": {
+    "fixed": 15,
+    "worsened": 10,
+    "worsened_ids": [
+     "BTH-FULL-01",
+     "BTH-FULL-05",
+     "BTH-FULL-09",
+     "ADJ-33",
+     "ADJ-38",
+     "ADJ-59",
+     "ADJ-75",
+     "ADJ-76",
+     "ADJ-93",
+     "ADJ-80"
+    ]
+   }
+  }
+ },
+ "why_no_winner": [
+  "«Глубокий» выбор (tol0/tol002..007/tol0pick/deep2tau + комбинации): режут up, но создают массовый octave_down — 1:04 raw slice down 16→65, 2:01 down 16→55, 2:10 down 16→34..36; A-15 worsened 5-15 окон. Причина: CMND в рыке имеет глубокий минимум на 2τ; допуск 0.10 существует именно для этого.",
+  "tolerance-свип (0.02/0.03/0.05/0.07): лучший компромисс tol005 — rawS 19 fixed / 5 worsened (1:04, 2:01, ADJ-33, ADJ-38, ADJ-76), stabS 22/0; на OWNER up остаётся (rawS up 20/9/20/12/7/23 vs base 30/15/29/22/15/41). Ни один не выполнил 0 up на OWNER + 0 worsened одновременно.",
+  "guardup (existing odd-comb guardUp: score ≥ PI_ODD под g/k → спуск к гипотезе g/k): лучший частичный — rawS 20 fixed / 0 worsened, stabS 25/0, stabP 14/1, но rawP 9 fixed / 2 worsened (BTH-FULL-08, ADJ-92) и OWNER up остаётся (19/10/21/14/10/18). Критерий не выполнен.",
+  "guardup_d05 (guardup + maxDepth 0.5): rawS 22/0, stabS 25/0, но rawP 10/2 worsened те же (BTH-FULL-08, ADJ-92); OWNER up остаётся (18/9/14/9/10/17).",
+  "oddlen / oddlen_nocond (lengthenAllowed), lowprom / lowprom_shallow (peakProminence f/2 ≥ PI_DEFAULT), guardup_k2 (только k=2), guardup_tol005, guardup_deep2tau, deep2tau_tol005 — worsened или up остаётся.",
+  "maxdepth05 (гейт уверенности depth>0.5): rawS 10/2, stabS 24/1, OWNER up не меняется (лечит только depth_conf_fail 11.5%).",
+  "Структура (UPPER-BRANCHES `4a035081…`): onset_tail 49.2% (границы нот ±0.05 c — окно 2048 нахлёстывает соседнюю ноту), tolerance_first_min 29.5% (локальный минимум на τ/2; tolerance:0 чинит 36/36, но глобально ломает down), depth_conf_fail 11.5%, octave_2tau_other 9.8%. Правило выбора picked не адресует onset-границы без создания новых ошибок."
+ ],
+ "conclusion": "FINDING: одной минимальной правкой задача «0 up-серий на 6 окнах OWNER + BTH-9 worsened 0 + A-15 worsened 0» не решается. Нужен отдельный слой/дизайн под границы нот (onset_tail, 49%) и/или пересмотр окна на границах — решение уровня OWNER/007 и отдельной волны. Без слова OWNER кандидаты не отдаём.",
+ "risks_notes": [
+  "scratсh только; src/ не тронут (porcelain 82)",
+  "baseline parity подтверждён 25/25",
+  "все цифры воспроизводимы: build_variants.mjs → run.mjs → analyze.py",
+  "не тюнинговали под A-15 (кроме проверки worsened)",
+  "использованы только существующие константы (PI_ODD, PI_DEFAULT, tolerance, maxDepth); новых «магических» порогов не вводили"
+ ]
+}

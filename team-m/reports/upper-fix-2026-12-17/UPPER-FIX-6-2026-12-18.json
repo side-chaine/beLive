@@ -1,0 +1,73 @@
+{
+ "id": "UPPER-FIX-6-2026-12-18",
+ "author": "006 (Диагност, WSL/Linux)",
+ "to": "007 / OWNER",
+ "created_at": "2026-12-18T00:08:38+03:00",
+ "status": "FINDING — note-segment majority unify: OWNER VJ_oct 19→0 достижим (seg pct1 → fold_pc), но collateral остаётся: ref worsened 3 окна (BTH-FULL-06, ADJ-38, ADJ-55) и 70 кадров в ref_run. Чистого winner нет.",
+ "task": "007 00:06: дожать коллатераль fold_pc — нужен чистый winner без сворачивания настоящих скачков.",
+ "collateral_analysis": {
+  "fold_pc ref_run 73": {
+   "examples": "1:04 62.84–63.47 — чередование 67/79 при ref=79 (истинная нота 79); fold_pc по ближайшим соседям местами свернул 79→67. Также 1:27 (6), 1:33 (2:01 5), 2:14 14, 2:16 9, ADJ-55 10, ADJ-71 7, ADJ-59 7.",
+   "природа": "правило без ref не отличает отскок от настоящего скачка в чередующихся сериях; порядок поштучных сдвигов усугубляет."
+  },
+  "fold_major worsened": {
+   "ADJ-11": "(52,10)->(61,10) — 9 новых up (переходы 69/81)",
+   "ADJ-38": "(20,0)->(21,0) — кадр 56.1 53→65 (ref 53, стало octave_up)",
+   "ADJ-55": "(26,1)->(30,0) — 106.69–107.35 46→58 (ref 46 — стало octave_up)",
+   "BTH-FULL-06": "(25,42)->(27,48) — 133.39 81→69 (ref 81) и 135.14+ 69→81 (ref 69)"
+  }
+ },
+ "prototypes": {
+  "seg_major(pc_tol=1, thresh=0.66, Lmax=7) alone": {
+   "OWNER_VJ_oct": "19→7 (1:04 6, 2:01 1; 1:20/1:27/1:33/2:10 = 0)",
+   "changed": 538,
+   "ref": "fixed 13 / worsened 6 (BTH-FULL-05, 06, ADJ-11, ADJ-38, ADJ-55, ADJ-71)"
+  },
+  "seg_major(pct1) → fold_pc(L7,pc2,gap4)": {
+   "OWNER_VJ_oct": "19→0",
+   "new_VJ": "0 (BTH-9/A-15)",
+   "changed": 705,
+   "changed_kind": {
+    "VJ": 158,
+    "ref_gap": 204,
+    "none": 270,
+    "ref_run": 70,
+    "other": 3
+   },
+   "ref": "fixed 16 / worsened 3 (BTH-FULL-06, ADJ-38, ADJ-55)"
+  },
+  "seg_major(pct1) → fold_major(W16,L8)": {
+   "OWNER_VJ_oct": "19→0",
+   "changed": 836,
+   "ref": "fixed 17 / worsened 4 (ADJ-28, ADJ-11, ADJ-38, ADJ-55)"
+  },
+  "seg_major(pct1) → seg_major(pct2)": {
+   "OWNER_VJ_oct": "19→7",
+   "changed": 644,
+   "ref": "worsened 6 (как одиночный)"
+  },
+  "seg_major(pct1) → fold_pc(L4)": {
+   "OWNER_VJ_oct": "19→2",
+   "changed": 654,
+   "ref": "worsened 6"
+  }
+ },
+ "sensitivity": {
+  "seg_major pct2": "th0.55 → 10; th0.66 → 10; th0.75 → 11; L10 ≈ L7 (10)",
+  "seg_major pct0": "th0.55/0.66 → 11; th0.75 → 14",
+  "seg_major pct1": "th0.55/0.66 → 7; th0.75 → 11",
+  "note": "VJ_oct после, OWNER 6 окон (baseline 19)"
+ },
+ "conclusion": "FINDING: кандидат C (note-segment majority unify, pct1) + fold_pc даёт OWNER VJ_oct 19→0 без новых VJ, но коллатераль не ушла: ref worsened 3 окна (BTH-FULL-06 2:14, ADJ-38, ADJ-55) + 70 кадров в ref_run, всего 705 изменённых. Чистого winner (VJ 0 + новых VJ 0 + ref worsened 0/артефакты + ref_run 0) нет: в местах чередования двух октав (69/81, 53/65, 46/58) сегментное большинство принимает за «большинство» октаву, которую ref подтверждает не всегда (в BTH-FULL-06 ref смешанный 69/81); без опоры на мелодический контекст ошибка неотличима.",
+ "diff_plan": null,
+ "risks": [
+  "все кандидаты меняют 538–836 кадров из ~11.7k (4.6–7%)",
+  "есть окна, где сегментное большинство ошибается (BTH-FULL-06, ADJ-38, ADJ-55)",
+  "текущее направление (безрефные правила) упирается в неотличимость чередующихся октав — возможно, нужна внешняя мелодическая модель/выход на OWNER-решение."
+ ],
+ "artifacts": {
+  "vj_seg.py": "vj_seg.py",
+  "vj_fold.py": "vj_fold.py",
+  "vj_major.py": "vj_major.py"
+ }
+}

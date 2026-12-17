@@ -1,0 +1,932 @@
+{
+ "manifest_id": "RETEST-01-2026-12-17",
+ "created_at": "2026-12-17T20:31:46+03:00",
+ "author": "006 (Диагност, WSL/Linux)",
+ "to": "007 / OWNER",
+ "basis": {
+  "pilot_applied": "team-m/reports/pilot-contour-2026-12-17/PILOT-01-APPLIED-2026-12-17.md",
+  "pilot_applied_sha256": "4dd93179f9d8f0bd17e8e50b7b449ce429314b9c9a735edbe035f9cd6ba36262",
+  "files_sha256": {
+   "src/components/pitchviz/core.ts": "4c6e8dfffa1b3010c02201e41c9009ef37ab7c42c644a9b947ba6b1abb6cc238",
+   "src/components/pitchviz/PitchCanvas.tsx": "7ccc05be18b427b6d1d4a4f80cd8634c5e88cf47154df9bc799f7fe324ce1e7d",
+   "src/components/pitchviz/__tests__/f1-fragments.test.ts": "9c4fb756c8625320033978e388a039b3833e9210af2b305b6253bf14f096b548"
+  },
+  "owner_go": "OWNER 17.12 ~19:00 «идем с тестами…»; P1 применён оператором (007 19:20)"
+ },
+ "protocol": {
+  "type": "RETEST-01 (совместный проход OWNER + автономная пред-проверка 006)",
+  "scheme": {
+   "fixed": "тонкий голубой штрих виден в коротком/фрагментированном окне без ноты и соответствует ожиданию; плашки/кривые/коридор/ось не изменились",
+   "worsened": "визуальная «пыль»/конфликт с плашками/ломает контракт (плашки/кривые/коридор/ось поехали)",
+   "new": "новый дефект (не ожидался пилотом)",
+   "unchanged": "до/после не отличается (штриха нет или он не про этот дефект)"
+  },
+  "statuses": [
+   "OWNER_CONFIRMED",
+   "NEEDS_REVIEW"
+  ],
+  "files": "старые A-артефакты (cases/ADJ-*.json, ADJ-REGISTRY.md, старые 90 png, _WINDOWS.md) НЕ переписываются; новые скрины OWNER — в _inbox или 006 заводит в этот ledger (отдельные имена RETEST-01-*).",
+  "owner_checklist": [
+   "1. Обнови страницу dev `http://localhost:3000/beLive/` (Vite подхватил пилот P1; трек FULL, вариант Y).",
+   "2. Остановись на окнах: ITE 0:54; BTH 2:25; BTH 2:28; BTH 0:28 (и на любых коротких/фрагментированных участках — приметил «пыль»?).",
+   "3. Смотри: появился ли тонкий голубой штрих в коротком/фрагментированном voiced-сегменте без ноты; плашки/кривые/коридор/ось — как раньше? Ноты не пропали?",
+   "4. Что считается: fixed (штрих виден в ожидаемом окне, остальное 1:1) / worsened (пыль, конфликт с плашками, поехали кривые/ось) / new (новый дефект) / unchanged (без изменений).",
+   "5. Скрины пришли 006 в чат или положи в `_inbox` (новые файлы, старые не трогаем) — 006 заведёт их в RETEST-01 ledger и проставит статус; старые 90 png/_WINDOWS/cases/registry не меняем."
+  ]
+ },
+ "windows": [
+  {
+   "id": "RT01-01",
+   "adj": "ADJ-38",
+   "track": "ITE",
+   "time": "0:54",
+   "time_s": 54.0,
+   "what": "no-signal/start-of-chorus (BP-05); voiced/refActive в E3/E5: refAct 1/47",
+   "expectation": "unchanged — ожидаем, что тонкого штриха не будет (подтверждает «не фрагментация, а нет voiced»); если штрих виден — зафиксировать как наблюдение (следующий шаг depth/rms/отдельно)",
+   "offline_logic_probe": {
+    "available": true,
+    "inPrimary": 4,
+    "total": 45,
+    "primarySegments": [
+     {
+      "pointIndexStart": 222,
+      "pointIndexEndExclusive": 225,
+      "voiced": 3,
+      "tStartAbs": 53.757,
+      "tEndAbs": 53.8,
+      "durationS": 0.043,
+      "inPrimary±0.5s": true
+     },
+     {
+      "pointIndexStart": 238,
+      "pointIndexEndExclusive": 241,
+      "voiced": 3,
+      "tStartAbs": 54.099,
+      "tEndAbs": 54.141,
+      "durationS": 0.043,
+      "inPrimary±0.5s": true
+     },
+     {
+      "pointIndexStart": 243,
+      "pointIndexEndExclusive": 246,
+      "voiced": 3,
+      "tStartAbs": 54.205,
+      "tEndAbs": 54.248,
+      "durationS": 0.043,
+      "inPrimary±0.5s": true
+     },
+     {
+      "pointIndexStart": 254,
+      "pointIndexEndExclusive": 256,
+      "voiced": 2,
+      "tStartAbs": 54.44,
+      "tEndAbs": 54.461,
+      "durationS": 0.021,
+      "inPrimary±0.5s": true
+     }
+    ],
+    "contour_sha256": "0d4d0d2fbe3fb4932cf0c0e249ebb3ab5e71ba88ab57642e7306ce38491a4e23"
+   },
+   "observation": {
+    "stroke_seen": null,
+    "plaques_curves_axis_unchanged": null,
+    "owner_comment": null,
+    "checked": false
+   },
+   "status": "NEEDS_REVIEW",
+   "screenshot": null,
+   "screenshot_sha256": null,
+   "verdict": null,
+   "note": "Оффлайн logic probe по подписанному slice-контуру E3/E5: 4 unnoted-сегмента в ±0.5с (53.757–53.800, 54.099–54.141, 54.205–54.248, 54.440–54.461; voiced 2–3; 21–43 мс) → ВОЗМОЖЕН тонкий штрих в UI; refAct 1/47 — покрытие MIDI-эталона, а не отсутствие voiced выхода. Нужна визуальная проверка OWNER."
+  },
+  {
+   "id": "RT01-02",
+   "adj": "ADJ-92",
+   "track": "BTH",
+   "time": "2:25",
+   "time_s": 145.0,
+   "what": "missed lower notes (BP-06); short/fragmented voiced-без-ноты",
+   "expectation": "fixed-кандидат: если есть короткие/фрагментированные voiced-сегменты без ноты → ожидаем тонкий голубой штрих; если voiced нет → unchanged",
+   "offline_logic_probe": {
+    "available": true,
+    "inPrimary": 4,
+    "total": 19,
+    "primarySegments": [
+     {
+      "pointIndexStart": 245,
+      "pointIndexEndExclusive": 247,
+      "voiced": 2,
+      "tStartAbs": 145.248,
+      "tEndAbs": 145.269,
+      "durationS": 0.021,
+      "inPrimary±0.5s": true
+     },
+     {
+      "pointIndexStart": 249,
+      "pointIndexEndExclusive": 251,
+      "voiced": 2,
+      "tStartAbs": 145.333,
+      "tEndAbs": 145.355,
+      "durationS": 0.021,
+      "inPrimary±0.5s": true
+     },
+     {
+      "pointIndexStart": 251,
+      "pointIndexEndExclusive": 255,
+      "voiced": 4,
+      "tStartAbs": 145.376,
+      "tEndAbs": 145.44,
+      "durationS": 0.064,
+      "inPrimary±0.5s": true
+     },
+     {
+      "pointIndexStart": 256,
+      "pointIndexEndExclusive": 259,
+      "voiced": 3,
+      "tStartAbs": 145.483,
+      "tEndAbs": 145.525,
+      "durationS": 0.043,
+      "inPrimary±0.5s": true
+     }
+    ],
+    "contour_sha256": "41ad0cba82ab1cfec236bb75483fbf83c903992920bd54cb89fd59760884c830"
+   },
+   "observation": {
+    "stroke_seen": null,
+    "plaques_curves_axis_unchanged": null,
+    "owner_comment": null,
+    "checked": false
+   },
+   "status": "NEEDS_REVIEW",
+   "screenshot": null,
+   "screenshot_sha256": null,
+   "verdict": null,
+   "note": "Offline logic probe: 4 unnoted-сегмента в ±0.5с (145.248–145.269, 145.333–145.355, 145.376–145.440, 145.483–145.525; voiced 2/2/4/3; 21–64 мс) → предсказан тонкий штрих; визуально подтвердить OWNER."
+  },
+  {
+   "id": "RT01-03",
+   "adj": "ADJ-93",
+   "track": "BTH",
+   "time": "2:28",
+   "time_s": 148.0,
+   "what": "missed lower notes (BP-06)",
+   "expectation": "fixed-кандидат/unchanged: штрих если есть короткие voiced-сегменты без ноты; иначе unchanged",
+   "offline_logic_probe": {
+    "available": true,
+    "inPrimary": 0,
+    "total": 14,
+    "primarySegments": [],
+    "contour_sha256": "167fd6b023e43e5aebbf02a76453428622ef5d1e04361399f9d20a3a39841b9c"
+   },
+   "observation": {
+    "stroke_seen": null,
+    "plaques_curves_axis_unchanged": null,
+    "owner_comment": null,
+    "checked": false
+   },
+   "status": "NEEDS_REVIEW",
+   "screenshot": null,
+   "screenshot_sha256": null,
+   "verdict": null,
+   "note": "Offline logic probe: 0 unnoted-сегментов в ±0.5с (14 по всему срезу) → предсказан unchanged в точке 2:28; OWNER подтверждает визуально."
+  },
+  {
+   "id": "RT01-04",
+   "adj": "ADJ-77",
+   "track": "BTH",
+   "time": "0:28",
+   "time_s": 28.0,
+   "what": "contour display/axis/«скученность» (BP-07)",
+   "expectation": "unchanged — пилот НЕ трогает axis/скученность/скорость; если изменилось — worsened/new (не ожидается)",
+   "offline_logic_probe": {
+    "available": false,
+    "inPrimary": null,
+    "total": null,
+    "primarySegments": []
+   },
+   "observation": {
+    "stroke_seen": null,
+    "plaques_curves_axis_unchanged": null,
+    "owner_comment": null,
+    "checked": false
+   },
+   "status": "NEEDS_REVIEW",
+   "screenshot": null,
+   "screenshot_sha256": null,
+   "verdict": null,
+   "note": "ADJ-77 не входит в 15-оконную выборку E3/E5 (нет подписанного slice-контура для logic probe). Пилот меняет только штрихи unnoted-сегментов; ось/коридор не трогает. Нужен скрин OWNER (продуктовый трек BP-07)."
+  },
+  {
+   "id": "RT01-05",
+   "adj": "ADJ-76",
+   "track": "BTH",
+   "time": "0:25",
+   "time_s": 25.0,
+   "what": "short fragments / «вот она» (BP-06); короткие voiced-без-ноты",
+   "expectation": "ожидаем тонкий штрих (если сегмент без ноты в окне)",
+   "offline_logic_probe": {
+    "available": true,
+    "inPrimary": 1,
+    "total": 6,
+    "primarySegments": [
+     {
+      "pointIndexStart": 244,
+      "pointIndexEndExclusive": 246,
+      "voiced": 2,
+      "tStartAbs": 25.227,
+      "tEndAbs": 25.248,
+      "durationS": 0.021,
+      "inPrimary±0.5s": true
+     }
+    ],
+    "contour_sha256": "a166c877c1df6b22fc5e57fc63a9b21a843f8fa57566fb94ddc7c8f846e7467e"
+   },
+   "observation": {
+    "stroke_seen": null,
+    "plaques_curves_axis_unchanged": null,
+    "owner_comment": null,
+    "checked": false
+   },
+   "status": "NEEDS_REVIEW",
+   "screenshot": null,
+   "screenshot_sha256": null,
+   "verdict": null,
+   "note": "Offline logic probe: 1 unnoted-сегмент в ±0.5с (25.227–25.248; voiced 2; 21 мс) → предсказан тонкий штрих; OWNER визуально подтверждает."
+  },
+  {
+   "id": "RT01-06",
+   "adj": "ADJ-75",
+   "track": "BTH",
+   "time": "0:22",
+   "time_s": 22.0,
+   "what": "missed lower note (BP-06)",
+   "expectation": "fixed-кандидат/unchanged",
+   "offline_logic_probe": {
+    "available": true,
+    "inPrimary": 0,
+    "total": 3,
+    "primarySegments": [],
+    "contour_sha256": "f65db57343899824be9506579cd32e5f606d4adc1cc4773b866208f4533d0b53"
+   },
+   "observation": {
+    "stroke_seen": null,
+    "plaques_curves_axis_unchanged": null,
+    "owner_comment": null,
+    "checked": false
+   },
+   "status": "NEEDS_REVIEW",
+   "screenshot": null,
+   "screenshot_sha256": null,
+   "verdict": null,
+   "note": "Offline logic probe: 0 unnoted-сегментов в ±0.5с (3 по срезу) → предсказан unchanged в точке 0:22; проверка OWNER — контекст BTH 0:22→0:25."
+  },
+  {
+   "id": "RT01-OWNER-01",
+   "adj": null,
+   "track": "любой (FTI/ITE/BTH)",
+   "time": null,
+   "time_s": null,
+   "what": "любое окно, где OWNER увидит «пыль»/конфликт тонких штрихов с плашками или кривыми",
+   "expectation": "worsened/new — описать, что именно; если не видно — не заполнять",
+   "offline_logic_probe": {
+    "available": false
+   },
+   "observation": {
+    "stroke_seen": null,
+    "plaques_curves_axis_unchanged": null,
+    "owner_comment": null,
+    "checked": false
+   },
+   "status": "NEEDS_REVIEW",
+   "screenshot": null,
+   "screenshot_sha256": null,
+   "verdict": null,
+   "note": "поле для находок OWNER; старые A-артефакты не трогаем."
+  }
+ ],
+ "short_fragment_candidates": {
+  "rule": "окна 15-выборки E3/E5, где offline logic probe (unnotedSegments на подписанном slice-контуре) нашёл ≥1 unnoted-сегмент в ±0.5с",
+  "rows": [
+   {
+    "adj": "ADJ-11",
+    "track": "FTI",
+    "time": "0:53",
+    "time_s": 53.0,
+    "inPrimary": 2,
+    "total": 27,
+    "primarySegments": [
+     {
+      "pointIndexStart": 214,
+      "pointIndexEndExclusive": 219,
+      "voiced": 5,
+      "tStartAbs": 52.587,
+      "tEndAbs": 52.672,
+      "durationS": 0.085,
+      "inPrimary±0.5s": true
+     },
+     {
+      "pointIndexStart": 221,
+      "pointIndexEndExclusive": 224,
+      "voiced": 3,
+      "tStartAbs": 52.736,
+      "tEndAbs": 52.779,
+      "durationS": 0.043,
+      "inPrimary±0.5s": true
+     }
+    ]
+   },
+   {
+    "adj": "ADJ-26",
+    "track": "FTI",
+    "time": "2:46",
+    "time_s": 166.0,
+    "inPrimary": 4,
+    "total": 25,
+    "primarySegments": [
+     {
+      "pointIndexStart": 226,
+      "pointIndexEndExclusive": 229,
+      "voiced": 3,
+      "tStartAbs": 165.843,
+      "tEndAbs": 165.885,
+      "durationS": 0.043,
+      "inPrimary±0.5s": true
+     },
+     {
+      "pointIndexStart": 248,
+      "pointIndexEndExclusive": 251,
+      "voiced": 3,
+      "tStartAbs": 166.312,
+      "tEndAbs": 166.355,
+      "durationS": 0.043,
+      "inPrimary±0.5s": true
+     },
+     {
+      "pointIndexStart": 251,
+      "pointIndexEndExclusive": 255,
+      "voiced": 4,
+      "tStartAbs": 166.376,
+      "tEndAbs": 166.44,
+      "durationS": 0.064,
+      "inPrimary±0.5s": true
+     },
+     {
+      "pointIndexStart": 255,
+      "pointIndexEndExclusive": 257,
+      "voiced": 2,
+      "tStartAbs": 166.461,
+      "tEndAbs": 166.483,
+      "durationS": 0.021,
+      "inPrimary±0.5s": true
+     }
+    ]
+   },
+   {
+    "adj": "ADJ-33",
+    "track": "ITE",
+    "time": "0:29",
+    "time_s": 29.0,
+    "inPrimary": 6,
+    "total": 36,
+    "primarySegments": [
+     {
+      "pointIndexStart": 224,
+      "pointIndexEndExclusive": 226,
+      "voiced": 2,
+      "tStartAbs": 28.8,
+      "tEndAbs": 28.821,
+      "durationS": 0.021,
+      "inPrimary±0.5s": true
+     },
+     {
+      "pointIndexStart": 226,
+      "pointIndexEndExclusive": 228,
+      "voiced": 2,
+      "tStartAbs": 28.843,
+      "tEndAbs": 28.864,
+      "durationS": 0.021,
+      "inPrimary±0.5s": true
+     },
+     {
+      "pointIndexStart": 229,
+      "pointIndexEndExclusive": 231,
+      "voiced": 2,
+      "tStartAbs": 28.907,
+      "tEndAbs": 28.928,
+      "durationS": 0.021,
+      "inPrimary±0.5s": true
+     },
+     {
+      "pointIndexStart": 233,
+      "pointIndexEndExclusive": 236,
+      "voiced": 3,
+      "tStartAbs": 28.992,
+      "tEndAbs": 29.035,
+      "durationS": 0.043,
+      "inPrimary±0.5s": true
+     },
+     {
+      "pointIndexStart": 242,
+      "pointIndexEndExclusive": 246,
+      "voiced": 4,
+      "tStartAbs": 29.184,
+      "tEndAbs": 29.248,
+      "durationS": 0.064,
+      "inPrimary±0.5s": true
+     },
+     {
+      "pointIndexStart": 249,
+      "pointIndexEndExclusive": 253,
+      "voiced": 4,
+      "tStartAbs": 29.333,
+      "tEndAbs": 29.397,
+      "durationS": 0.064,
+      "inPrimary±0.5s": true
+     }
+    ]
+   },
+   {
+    "adj": "ADJ-38",
+    "track": "ITE",
+    "time": "0:54",
+    "time_s": 54.0,
+    "inPrimary": 4,
+    "total": 45,
+    "primarySegments": [
+     {
+      "pointIndexStart": 222,
+      "pointIndexEndExclusive": 225,
+      "voiced": 3,
+      "tStartAbs": 53.757,
+      "tEndAbs": 53.8,
+      "durationS": 0.043,
+      "inPrimary±0.5s": true
+     },
+     {
+      "pointIndexStart": 238,
+      "pointIndexEndExclusive": 241,
+      "voiced": 3,
+      "tStartAbs": 54.099,
+      "tEndAbs": 54.141,
+      "durationS": 0.043,
+      "inPrimary±0.5s": true
+     },
+     {
+      "pointIndexStart": 243,
+      "pointIndexEndExclusive": 246,
+      "voiced": 3,
+      "tStartAbs": 54.205,
+      "tEndAbs": 54.248,
+      "durationS": 0.043,
+      "inPrimary±0.5s": true
+     },
+     {
+      "pointIndexStart": 254,
+      "pointIndexEndExclusive": 256,
+      "voiced": 2,
+      "tStartAbs": 54.44,
+      "tEndAbs": 54.461,
+      "durationS": 0.021,
+      "inPrimary±0.5s": true
+     }
+    ]
+   },
+   {
+    "adj": "ADJ-55",
+    "track": "ITE",
+    "time": "1:49",
+    "time_s": 109.0,
+    "inPrimary": 6,
+    "total": 43,
+    "primarySegments": [
+     {
+      "pointIndexStart": 213,
+      "pointIndexEndExclusive": 215,
+      "voiced": 2,
+      "tStartAbs": 108.565,
+      "tEndAbs": 108.587,
+      "durationS": 0.021,
+      "inPrimary±0.5s": true
+     },
+     {
+      "pointIndexStart": 215,
+      "pointIndexEndExclusive": 217,
+      "voiced": 2,
+      "tStartAbs": 108.608,
+      "tEndAbs": 108.629,
+      "durationS": 0.021,
+      "inPrimary±0.5s": true
+     },
+     {
+      "pointIndexStart": 219,
+      "pointIndexEndExclusive": 222,
+      "voiced": 3,
+      "tStartAbs": 108.693,
+      "tEndAbs": 108.736,
+      "durationS": 0.043,
+      "inPrimary±0.5s": true
+     },
+     {
+      "pointIndexStart": 238,
+      "pointIndexEndExclusive": 240,
+      "voiced": 2,
+      "tStartAbs": 109.099,
+      "tEndAbs": 109.12,
+      "durationS": 0.021,
+      "inPrimary±0.5s": true
+     },
+     {
+      "pointIndexStart": 243,
+      "pointIndexEndExclusive": 245,
+      "voiced": 2,
+      "tStartAbs": 109.205,
+      "tEndAbs": 109.227,
+      "durationS": 0.021,
+      "inPrimary±0.5s": true
+     },
+     {
+      "pointIndexStart": 256,
+      "pointIndexEndExclusive": 261,
+      "voiced": 5,
+      "tStartAbs": 109.483,
+      "tEndAbs": 109.568,
+      "durationS": 0.085,
+      "inPrimary±0.5s": true
+     }
+    ]
+   },
+   {
+    "adj": "ADJ-59",
+    "track": "ITE",
+    "time": "2:04",
+    "time_s": 124.0,
+    "inPrimary": 2,
+    "total": 16,
+    "primarySegments": [
+     {
+      "pointIndexStart": 244,
+      "pointIndexEndExclusive": 246,
+      "voiced": 2,
+      "tStartAbs": 124.227,
+      "tEndAbs": 124.248,
+      "durationS": 0.021,
+      "inPrimary±0.5s": true
+     },
+     {
+      "pointIndexStart": 246,
+      "pointIndexEndExclusive": 248,
+      "voiced": 2,
+      "tStartAbs": 124.269,
+      "tEndAbs": 124.291,
+      "durationS": 0.021,
+      "inPrimary±0.5s": true
+     }
+    ]
+   },
+   {
+    "adj": "ADJ-76",
+    "track": "BTH",
+    "time": "0:25",
+    "time_s": 25.0,
+    "inPrimary": 1,
+    "total": 6,
+    "primarySegments": [
+     {
+      "pointIndexStart": 244,
+      "pointIndexEndExclusive": 246,
+      "voiced": 2,
+      "tStartAbs": 25.227,
+      "tEndAbs": 25.248,
+      "durationS": 0.021,
+      "inPrimary±0.5s": true
+     }
+    ]
+   },
+   {
+    "adj": "ADJ-92",
+    "track": "BTH",
+    "time": "2:25",
+    "time_s": 145.0,
+    "inPrimary": 4,
+    "total": 19,
+    "primarySegments": [
+     {
+      "pointIndexStart": 245,
+      "pointIndexEndExclusive": 247,
+      "voiced": 2,
+      "tStartAbs": 145.248,
+      "tEndAbs": 145.269,
+      "durationS": 0.021,
+      "inPrimary±0.5s": true
+     },
+     {
+      "pointIndexStart": 249,
+      "pointIndexEndExclusive": 251,
+      "voiced": 2,
+      "tStartAbs": 145.333,
+      "tEndAbs": 145.355,
+      "durationS": 0.021,
+      "inPrimary±0.5s": true
+     },
+     {
+      "pointIndexStart": 251,
+      "pointIndexEndExclusive": 255,
+      "voiced": 4,
+      "tStartAbs": 145.376,
+      "tEndAbs": 145.44,
+      "durationS": 0.064,
+      "inPrimary±0.5s": true
+     },
+     {
+      "pointIndexStart": 256,
+      "pointIndexEndExclusive": 259,
+      "voiced": 3,
+      "tStartAbs": 145.483,
+      "tEndAbs": 145.525,
+      "durationS": 0.043,
+      "inPrimary±0.5s": true
+     }
+    ]
+   }
+  ],
+  "note": "прогноз по подписанному slice-контуру E3/E5 (variant Y, ±5с), НЕ UI-скриншот; точное совпадение с full-track контуром в окне ожидается, но визуально подтверждает OWNER."
+ },
+ "render_probe": {
+  "autonomous_ui_attempt": {
+   "result": "manual_owner_required",
+   "why": "dev :3000 на чистом контексте открывает welcome/auth-поверхность (html class bl-surface-welcome, 0 canvas, HTTP 200; 401 в консоли — нет сессии); залогиненный OWNER-контекст с загруженным треком автономно недоступен",
+   "file": "render-probe/app-root-probe.json",
+   "screenshot": "render-probe/app-root.png",
+   "screenshot_sha256": "c16c4fe48436567ffd37e88a96159d339ec20891688ceeb63cdb77bc0afb70a2"
+  },
+  "offline_logic_probe": {
+   "ethod": "pilot unnotedSegments() применён к подписанным E3/E5 slice-контурам (contour.json, variant Y); predicts наличие тонких штрихов; НЕ UI-скриншот",
+   "file": "render-probe/unnoted-segments-probe.json",
+   "sha256": "c24b1afb883968a2f5d8b4236b1a14bd19d113856a088d77d8bba229c35f7322",
+   "per_window_inPrimary": {
+    "ADJ-11": 2,
+    "ADJ-26": 4,
+    "ADJ-27": 0,
+    "ADJ-28": 0,
+    "ADJ-29": 0,
+    "ADJ-33": 6,
+    "ADJ-38": 4,
+    "ADJ-55": 6,
+    "ADJ-59": 2,
+    "ADJ-71": 0,
+    "ADJ-75": 0,
+    "ADJ-76": 1,
+    "ADJ-80": 0,
+    "ADJ-92": 4,
+    "ADJ-93": 0
+   },
+   "finding": "ADJ-38 (ITE 0:54): в ±0.5с 4 unnoted-сегмента (21–43 мс, voiced 2–3) → возможен тонкий штрих, хотя refAct 1/47; refAct — покрытие MIDI-эталона, а не voiced выхода. ADJ-92 4, ADJ-93 0, ADJ-75 0, ADJ-76 1."
+  }
+ },
+ "artifacts": {
+  "ledger_md": "team-m/reports/pilot-contour-2026-12-17/RETEST-01-2026-12-17.md",
+  "ledger_json": "team-m/reports/pilot-contour-2026-12-17/RETEST-01-2026-12-17.json",
+  "pilot_applied_sha256": "4dd93179f9d8f0bd17e8e50b7b449ce429314b9c9a735edbe035f9cd6ba36262",
+  "render_probe_dir": "team-m/reports/pilot-contour-2026-12-17/render-probe/"
+ },
+ "changelog": [
+  {
+   "at": "2026-12-17T20:31:46+03:00",
+   "by": "006",
+   "change": "создан RETEST-01 ledger; автономная UI-проба — welcome/auth (нужен ручной проход OWNER); offline logic probe по подписанным slice-контурам выполнен (см. findings); BUG-PROFILES обновлены (BP-06/BP-07, append-only)."
+  },
+  {
+   "at": "2026-12-17T20:47:17+03:00",
+   "by": "006",
+   "change": "OWNER RETEST-01 feedback (12 скринов): пилот P1 → worsened (лишние линии, убрать); BTH full observations: 1:04 нижние 3 подряд, 1:20/1:27/1:33/2:01/2:14/2:16 верхние, 2:01/2:25 нижние, 3:00 шум. Статусы окон P1: worsened; full-track наблюдения — OWNER_CONFIRMED (скрины в чате, файлы не в репо)."
+  },
+  {
+   "at": "2026-12-17T20:52:32+03:00",
+   "by": "006",
+   "change": "P1 откатан оператором (MICRO-PACK 02, проверен 007): unnotedSegments удалён из core.ts, штрихи/импорт из PitchCanvas.tsx, f1-fragments.test.ts удалён; tsc 0; 7 файлов/81 тест passed; src porcelain 82; grep unnotedSegments/f1-fragments=0; dev подхватил. P1 = rejected/worsened → REVERTED; не закреплять. Ожидание OWNER после refresh: линии ушли, полотно как до пилота (unchanged vs baseline); OWNER_CONFIRMED после его слова."
+  },
+  {
+   "at": "2026-12-17T20:52:39+03:00",
+   "by": "006",
+   "change": "RETEST-01b / rollback: P1 rejected/worsened (OWNER 0:45/1:21 лишние линии) → откат выполнен оператором (MICRO-PACK 02, verified 007): unnotedSegments/цикл штрихов/f1-fragments.test.ts удалены; grep=0; src porcelain 82; tsc 0; vitest 7 файлов/81 тест passed; owner expectation после refresh — линии ушли, unchanged vs baseline; статус подтверждения OWNER: PENDING_OWNER_REFRESH."
+  },
+  {
+   "at": "2026-12-17T21:13:25+03:00",
+   "by": "006",
+   "change": "OWNER RETEST-01b (refresh, 17.12 ~21:0x): «уже лучше», «шума нет! линии убрали! красавчик!» → P1 откат подтверждён (OWNER_CONFIRMED; линии ушли; шум/3:00 как аудио-факт не подтверждён). Новые скрины: 0:53 «нижний» (BP-02; ADJ-80 E5 reproduced Δ+0.44 n=3 medE -1203.87¢), 1:04 «серия нижних» (BP-02; BTH-FULL-01 серия oct-down 62.84–63.37, в ±0.5 c 0 down). Вопрос OWNER о сборе отскоков: откат render-only детектор не менял; 9 окон триажа разобраны."
+  }
+ ],
+ "owner_retest_01": {
+  "received_at": "2026-12-17T20:47:17+03:00",
+  "source": "OWNER в чате: 12 скриншотов плеера (dev :3000, BTH «Breaking the Habit», FULL, вариант Y; тайм-коды — с плеера на скринах)",
+  "screenshots_in_repo": false,
+  "screenshot_note": "Файлы скринов в репо не сохранялись (вставлены OWNER в чат); если нужно — OWNER кладёт в `_inbox`/шлёт 006, 006 заведёт SHA. Старые 90 png/`_WINDOWS.md`/cases/registry не трогаются.",
+  "pilot_p1_verdict": "worsened",
+  "pilot_p1_owner_quotes": [
+   "0:45 «появились какие-то линии»",
+   "1:21 «лишне линии нужно убрать»"
+  ],
+  "pilot_p1_conclusion": "Тонкие штрихи P1 (unnotedSegments) воспринимаются как лишние линии/пыль на полотне → пилот P1 render-only НЕ принят; OWNER требует убрать линии (откат/переработка render-штрихов). Код 006 не правит — решение/оператор через 007.",
+  "observations": [
+   {
+    "img": 1,
+    "time": "0:45",
+    "section": "Pre-Chorus",
+    "owner_comment": "«появились какие-то линии»",
+    "classification": "pilot_lines — worsened (лишние тонкие линии; собранные/новые артефакты P1)",
+    "bp": "BP-07/BP-06",
+    "note": "на полотне видны тонкие случайные штрихи (P1) — OWNER просит убрать"
+   },
+   {
+    "img": 2,
+    "time": "1:04",
+    "section": "Chorus 1",
+    "owner_comment": "«вот тут есть нижние отскоки — 3 подряд! видишь?»",
+    "classification": "observation (detector octave-down; OWNER_CONFIRMED by screenshot)",
+    "bp": "BP-02",
+    "note": "BTH full, 3 подряд нижних отскока; подтверждено визуально по скрину"
+   },
+   {
+    "img": 3,
+    "time": "1:20",
+    "section": "Verse 2",
+    "owner_comment": "«- верхний отскок»",
+    "classification": "observation (octave-up)",
+    "bp": "BP-01",
+    "note": ""
+   },
+   {
+    "img": 4,
+    "time": "1:21",
+    "section": "Verse 2",
+    "owner_comment": "«лишне линии нужно убрать»",
+    "classification": "pilot_lines — worsened (лишние тонкие линии P1; требуется убрать)",
+    "bp": "BP-06",
+    "note": "тонкие штрихи по полотну; OWNER требует убрать"
+   },
+   {
+    "img": 5,
+    "time": "1:27",
+    "section": "Verse 2",
+    "owner_comment": "«- верхний отскок»",
+    "classification": "observation (octave-up)",
+    "bp": "BP-01",
+    "note": ""
+   },
+   {
+    "img": 6,
+    "time": "1:33",
+    "section": "Verse 2",
+    "owner_comment": "«- верхний отскок»",
+    "classification": "observation (octave-up)",
+    "bp": "BP-01",
+    "note": ""
+   },
+   {
+    "img": 7,
+    "time": "2:01",
+    "section": "Chorus 2",
+    "owner_comment": "«- нижний отскок»",
+    "classification": "observation (octave-down)",
+    "bp": "BP-02",
+    "note": ""
+   },
+   {
+    "img": 8,
+    "time": "2:01",
+    "section": "Chorus 2",
+    "owner_comment": "«- верхний отскок»",
+    "classification": "observation (octave-up)",
+    "bp": "BP-01",
+    "note": ""
+   },
+   {
+    "img": 9,
+    "time": "2:14",
+    "section": "Bridge/Chorus 2",
+    "owner_comment": "«- верхний»",
+    "classification": "observation (octave-up)",
+    "bp": "BP-01",
+    "note": ""
+   },
+   {
+    "img": 10,
+    "time": "2:16",
+    "section": "Bridge",
+    "owner_comment": "«- верхний»",
+    "classification": "observation (octave-up)",
+    "bp": "BP-01",
+    "note": ""
+   },
+   {
+    "img": 11,
+    "time": "2:25",
+    "section": "Bridge",
+    "owner_comment": "«- на октаву ниже»",
+    "classification": "observation (octave-down / octave lower)",
+    "bp": "BP-02",
+    "note": ""
+   },
+   {
+    "img": 12,
+    "time": "3:00",
+    "section": "Chorus 3 (конец трека)",
+    "owner_comment": "«- вот тут в конце шум !»",
+    "classification": "observation (noise/шум в конце; атрибуция не установлена)",
+    "bp": "BP-04/BP-07",
+    "note": "шум на концовке BTH; вне A-корпуса (A до 2:55)"
+   }
+  ],
+  "classification_counts": {
+   "pilot_lines_worsened": 2,
+   "octave_up_obs": 6,
+   "octave_down_obs": 3,
+   "noise_end": 1
+  },
+  "summary": {
+   "pilot_p1": "worsened (лишние линии; убрать)",
+   "full_track_BTH_observations": "1:04 — нижние 3 подряд (BP-02); 1:20,1:27,1:33,2:01,2:14,2:16 — верхние (BP-01); 2:01, 2:25 — нижние (BP-02); 3:00 — шум в конце (BP-04/BP-07). Это наблюдения OWNER на полном BTH (FULL, Y), не только 15-окночная выборка; требуют триажа/проработки.",
+   "next": [
+    "P1: убрать render-штрихи (откат/переработка) — решение 007/OWNER; после — RETEST-01b (0:45,1:21 + окна P1)",
+    "BTH full-track наблюдения 1:04/1:20/1:27/1:33/2:01/2:14/2:16/2:25/3:00 — завести в BP-01/BP-02/BP-04/BP-07 как OWNER_CONFIRMED (скрины в чате); при необходимости 006 готовит срезы ±5 с/окна для триажа"
+   ]
+  }
+ },
+ "retest_01b_rollback": {
+  "at": "2026-12-17T20:52:39+03:00",
+  "event": "P1 reverted by operator (MICRO-PACK 02, verified 007); P1 = rejected/worsened",
+  "pilot_p1_verdict": "rejected/worsened",
+  "owner_reason": "OWNER: «появились какие-то линии» (0:45), «лишне линии нужно убрать» (1:21) — лишние тонкие линии render-штрихов unnotedSegments",
+  "rollback": {
+   "executed_by": "operator (MICRO-PACK 02)",
+   "verified_by": "007 17.12 ~20:52",
+   "changes": [
+    "core.ts: unnotedSegments удалён",
+    "PitchCanvas.tsx: импорт+цикл тонких штрихов удалён",
+    "f1-fragments.test.ts удалён"
+   ],
+   "post_rollback_sha256": {
+    "src/components/pitchviz/core.ts": "9606ec37b34b42c21c60ff5a6c61a943b314729026fb24ac91bb7509913a209a",
+    "src/components/pitchviz/PitchCanvas.tsx": "6f8ef4a5d0ef9f9402096511cb0de98d03d0f40702c31fb202736a4a57053456",
+    "f1-fragments.test.ts": "absent (deleted)"
+   },
+   "grep_src_unnotedSegments_f1_fragments": 0,
+   "src_porcelain": 82,
+   "tsc": "npx tsc --noEmit exit 0",
+   "vitest": "7 files / 81 tests passed, 0 failed",
+   "dev_vite": "dev :3000 подхватил откат (OWNER обновит страницу)"
+  },
+  "owner_expectation": "после refresh: тонкие линии (P1) ушли; полотно как до пилота — ожидание unchanged vs baseline; если линии/новый дефект остались — worsened/new (сообщить 006)",
+  "owner_confirmation": {
+   "status": "OWNER_CONFIRMED",
+   "confirmed": true,
+   "confirmed_at": "2026-12-17T21:13:25+03:00",
+   "owner_quote": "«уже лучше», «шума нет! линии убрали! красавчик!»",
+   "line": "OWNER_CONFIRMED: линии ушли, полотно как до пилота — 17.12 ~21:0x"
+  },
+  "next": "OWNER refresh страницы dev → подтверждение словом (OWNER_CONFIRMED) или фиксация нового дефекта; 006 заносит в ledger; P1 rejected/не закреплять; BTH full-наблюдения OWNER (1:04,1:20,1:27,1:33,2:01,2:14,2:16,2:25,3:00) — материал готов (bug-profiles/bth-full-2026-12-17/), новых прогонов/выводов нет — ждём слово OWNER"
+ },
+ "owner_retest_01b": {
+  "received_at": "2026-12-17T21:13:25+03:00",
+  "source": "OWNER в чате, 17.12 ~21:0x MSK: 2 новых скриншота плеера (0:53 / 3:16 и 1:04 / 3:16) + слова «уже лучше», «шума нет! линии убрали! красавчик!»",
+  "owner_quotes": [
+   "уже лучше",
+   "шума нет! линии убрали! красавчик!"
+  ],
+  "owner_questions": [
+   "или не нужно пока собирать отскоки? они наверное пока будут так-же?"
+  ],
+  "pilot_p1_rollback_confirmed": true,
+  "pilot_p1_verdict_after_refresh": "OWNER_CONFIRMED — линии ушли; полотно как до пилота; P1 rejected/reverted",
+  "noise_3m00_owner": "OWNER: «шума нет» после отката P1 (ранее 3:00 «шум» — как аудио-факт не подтверждён; триаж: тональный голос + хвост/тишина; вероятно визуальные P1-штрихи)",
+  "new_observations": [
+   {
+    "img": 1,
+    "time": "0:53",
+    "section": "Chorus 1",
+    "owner_comment": "«нижний»",
+    "classification": "observation: octave-down (OWNER_CONFIRMED by screenshot; in chat)",
+    "bp": "BP-02",
+    "note": "совпадает с ADJ-80 (BTH 0:53, E3/E5: E5 reproduced — match octdir n=3, 53.44–53.4827 c, Δ=+0.44 c, medianE=-1203.87¢; refAct 25/47; ветки ambiguous_probes_both 3, onset_tail 1, other 1; contour ↓3/↑1; stab ↓3/↑0) — 0:53 не в 9-оконном BTH-full триаже"
+   },
+   {
+    "img": 2,
+    "time": "1:04",
+    "section": "Chorus 1",
+    "owner_comment": "«серия нижних»",
+    "classification": "observation: series octave-down (OWNER_CONFIRMED by screenshot; in chat)",
+    "bp": "BP-02",
+    "note": "соответствует BTH-FULL-01: серия oct-down в срезе 62.84–63.37 (4 серии подряд: n=3/4/2/3 = 12 кадров, medE -1199…-1204¢) + 66.13–66.17 (n=3); в ±0.5 c от 64.0 — 0 down (там 6 up + 7 far) → частично"
+   }
+  ],
+  "triage_link": {
+   "md": "team-m/reports/bug-profiles/bth-full-2026-12-17/TRIAGE-2026-12-17.md",
+   "mdSha256": "73b8f5a54afd737d579ffbefc30941c09726f5c4f17bf5876c92e54d6f29f9c5",
+   "json": "team-m/reports/bug-profiles/bth-full-2026-12-17/TRIAGE-2026-12-17.json",
+   "jsonSha256": "91c6fa6336bcfdb4d96a8283b2601bd562635abbb07860cb6c26127c2eed1b10"
+  },
+  "screenshots_in_repo": false,
+  "screenshots_note": "2 новых скриншота OWNER — в чате (17.12 ~21:0x); файлы в репо не сохранялись; старые 90 png/_WINDOWS.md/cases/registry не тронуты.",
+  "answer_question_fact": "Откат P1 был render-only (штрихи unnotedSegments); детектор не менялся → raw-октавные события остаются те же. Триаж 9 окон BTH-full: 6/8 octave-окон совпали с OWNER в ±0.5 c; 1:04/1:27 — partial (событие в срезе вне ±0.5 c). Новые скрины OWNER для триажа не обязательны; решение о сборе — OWNER/007."
+ }
+}

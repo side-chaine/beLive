@@ -1,0 +1,172 @@
+{
+ "manifest_id": "PILOT-2-SUBLIFT-MANIFEST-2026-12-17",
+ "created_at": "2026-12-17T22:00:24+03:00",
+ "author": "006 (Диагност, WSL/Linux)",
+ "to": "007 / OWNER",
+ "pilot": "PILOT 2 — subharmonicLift:true in F1 precompute (f1-precompute.service.ts:50)",
+ "status": "AWAITING_OWNER_RETEST",
+ "code_state": {
+  "file": "src/sandbox702/pitchline/f1-precompute.service.ts",
+  "line": 50,
+  "change": "BASE_PRECOMPUTE_OPTIONS = { octaveDipLift: false, subharmonicLift: true } as const",
+  "shas": {
+   "src/sandbox702/pitchline/f1-precompute.service.ts": "88f031e42f32dcc4a4300023f2fa084fe395200a6ce6beaaa082bc1b479f2575",
+   "src/sandbox702/pitchline/f1-source.ts": "76a67a6bc29437d726f84bc0a7e2fb53578e7c78ee49305209c6d67b9349890a",
+   "src/sandbox702/upcoming-notes.ts": "ec4e4f900e7fbe27017e9396760c5ee1a1dd732a0d1b8e5c5e8c0f646045ccf4",
+   "src/sandbox702/pitchline/f1-persistent-cache.ts": "5eb4228111ddc384f00eeb6989facc34eb88106a55466ae49c8fe92d01c92b9b"
+  },
+  "f1_algorithm_version": "f1-v2-2026-12-11-ab"
+ },
+ "tree": {
+  "branch": "pitch-solutions-2026-12-10",
+  "head": "c83c4ee",
+  "headFull": "c83c4eebbb95af31ad7d1206c4ada35c02be5ce9",
+  "dirty": 465,
+  "srcPorcelain": 82
+ },
+ "artifacts": {
+  "RETEST-01c-2026-12-17.md": {
+   "path": "team-m/reports/pilot-sublift-2026-12-17/RETEST-01c-2026-12-17.md",
+   "sha256": "7481c0b2f5b098838ec0d6e138728ad09ac7645567743a36ffe3d0f9ecbcd0aa"
+  },
+  "RETEST-01c-2026-12-17.json": {
+   "path": "team-m/reports/pilot-sublift-2026-12-17/RETEST-01c-2026-12-17.json",
+   "sha256": "f041e0ce7e67e08fe5594d1eb1b3b5f1e263f812f00b92a6280b6ff7a51cb5dd"
+  },
+  "BUG-PROFILES-2026-12-17.md": {
+   "path": "team-m/reports/bug-profiles/BUG-PROFILES-2026-12-17.md",
+   "sha256": "8da8f6354ca54cbdcb6dd7e09ac9442b01474ce440fbd4dbfce97db4adf0a00e"
+  },
+  "BUG-PROFILES-2026-12-17.json": {
+   "path": "team-m/reports/bug-profiles/BUG-PROFILES-2026-12-17.json",
+   "sha256": "37a86d2124d1e81276e46b29a7440f143a2ea868abcbee7b2650518c43723cbe"
+  },
+  "LEVERS-SWEEP-2026-12-17.md": {
+   "path": "team-m/reports/bug-profiles/bth-full-2026-12-17/LEVERS-SWEEP-2026-12-17.md",
+   "sha256": "c8442624096bd4087f8674415e4195c631af28559842e5c6a249598a08340912"
+  },
+  "LEVERS-SWEEP-2026-12-17.json": {
+   "path": "team-m/reports/bug-profiles/bth-full-2026-12-17/LEVERS-SWEEP-2026-12-17.json",
+   "sha256": "d9f3635ae1d5330ae5c2f203ee2a8867f75771ab42fa9cb3c368387244e1e3b9"
+  },
+  "regress-a-result.json": {
+   "path": "team-m/reports/bug-profiles/bth-full-2026-12-17/levers/out/regress-a-result.json",
+   "sha256": "88fdcbcd26c50085c9218af9cad29e2fe37171f03d2b1f77bb3f60f3fb083770"
+  }
+ },
+ "windows": [
+  {
+   "id": "BTH-FULL-01",
+   "adj": "BTH-FULL-01",
+   "time": "1:04",
+   "section": "Chorus 1",
+   "bp": [
+    "BP-02"
+   ],
+   "expected_verdict": "unchanged (primary); slice fixed",
+   "status": "NEEDS_REVIEW"
+  },
+  {
+   "id": "BTH-FULL-02",
+   "adj": "BTH-FULL-02",
+   "time": "1:20",
+   "section": "Verse 2",
+   "bp": [
+    "BP-01"
+   ],
+   "expected_verdict": "fixed",
+   "status": "NEEDS_REVIEW"
+  },
+  {
+   "id": "BTH-FULL-03",
+   "adj": "BTH-FULL-03",
+   "time": "1:27",
+   "section": "Verse 2",
+   "bp": [
+    "BP-01"
+   ],
+   "expected_verdict": "unchanged (primary); slice fixed",
+   "status": "NEEDS_REVIEW"
+  },
+  {
+   "id": "BTH-FULL-04",
+   "adj": "BTH-FULL-04",
+   "time": "1:33",
+   "section": "Verse 2",
+   "bp": [
+    "BP-01"
+   ],
+   "expected_verdict": "fixed (primary); slice unchanged",
+   "status": "NEEDS_REVIEW"
+  },
+  {
+   "id": "BTH-FULL-05",
+   "adj": "BTH-FULL-05",
+   "time": "2:01",
+   "section": "Chorus 2",
+   "bp": [
+    "BP-02",
+    "BP-01"
+   ],
+   "expected_verdict": "fixed по нетто, но NEW down 4 (смотреть!)",
+   "status": "NEEDS_REVIEW"
+  },
+  {
+   "id": "BTH-FULL-06",
+   "adj": "BTH-FULL-06",
+   "time": "2:14",
+   "section": "Bridge/Chorus 2",
+   "bp": [
+    "BP-01"
+   ],
+   "expected_verdict": "fixed",
+   "status": "NEEDS_REVIEW"
+  },
+  {
+   "id": "BTH-FULL-07",
+   "adj": "BTH-FULL-07",
+   "time": "2:16",
+   "section": "Bridge",
+   "bp": [
+    "BP-01"
+   ],
+   "expected_verdict": "fixed",
+   "status": "NEEDS_REVIEW"
+  },
+  {
+   "id": "BTH-FULL-08",
+   "adj": "BTH-FULL-08",
+   "time": "2:25",
+   "section": "Bridge",
+   "bp": [
+    "BP-02"
+   ],
+   "expected_verdict": "fixed",
+   "status": "NEEDS_REVIEW"
+  },
+  {
+   "id": "ADJ-80",
+   "adj": "ADJ-80",
+   "time": "0:53",
+   "section": "Chorus 1/BTH 0:53",
+   "bp": [
+    "BP-02"
+   ],
+   "expected_verdict": "fixed",
+   "status": "NEEDS_REVIEW"
+  },
+  {
+   "id": "BTH-FULL-09",
+   "adj": "BTH-FULL-09",
+   "time": "3:00",
+   "section": "Chorus 3 / конец трека",
+   "bp": [
+    "BP-04",
+    "BP-07"
+   ],
+   "expected_verdict": "unchanged (primary); slice fixed (fact, не scoring)",
+   "status": "NEEDS_REVIEW"
+  }
+ ],
+ "notes": "Скрины OWNER — новыми именами RETEST-01c-* (чат/_inbox), старые 90 png/_WINDOWS/cases/registry не трогать; ожидания — LEVERS-SWEEP exploratory (не gate); 006 src/ не менял."
+}

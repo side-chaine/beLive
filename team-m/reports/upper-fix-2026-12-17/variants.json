@@ -1,0 +1,178 @@
+[
+ {
+  "id": "base",
+  "opts": {},
+  "patches": [],
+  "desc": "",
+  "bundle": "team-m/reports/upper-fix-2026-12-17/scratch/build/base.mjs"
+ },
+ {
+  "id": "tol0",
+  "opts": {
+   "tolerance": 0
+  },
+  "patches": [],
+  "desc": "",
+  "bundle": "team-m/reports/upper-fix-2026-12-17/scratch/build/tol0.mjs"
+ },
+ {
+  "id": "tol0pick",
+  "opts": {},
+  "patches": [
+   "tol0pick"
+  ],
+  "desc": "",
+  "bundle": "team-m/reports/upper-fix-2026-12-17/scratch/build/tol0pick.mjs"
+ },
+ {
+  "id": "deep2tau",
+  "opts": {},
+  "patches": [
+   "deep2tau"
+  ],
+  "desc": "",
+  "bundle": "team-m/reports/upper-fix-2026-12-17/scratch/build/deep2tau.mjs"
+ },
+ {
+  "id": "maxdepth05",
+  "opts": {
+   "maxDepth": 0.5
+  },
+  "patches": [],
+  "desc": "",
+  "bundle": "team-m/reports/upper-fix-2026-12-17/scratch/build/maxdepth05.mjs"
+ },
+ {
+  "id": "oddlen",
+  "opts": {},
+  "patches": [
+   "oddlen"
+  ],
+  "desc": "",
+  "bundle": "team-m/reports/upper-fix-2026-12-17/scratch/build/oddlen.mjs"
+ },
+ {
+  "id": "oddlen_nocond",
+  "opts": {},
+  "patches": [
+   "oddlen_nocond"
+  ],
+  "desc": "",
+  "bundle": "team-m/reports/upper-fix-2026-12-17/scratch/build/oddlen_nocond.mjs"
+ },
+ {
+  "id": "guardup",
+  "opts": {},
+  "patches": [
+   "guardup"
+  ],
+  "desc": "",
+  "bundle": "team-m/reports/upper-fix-2026-12-17/scratch/build/guardup.mjs"
+ },
+ {
+  "id": "tol002",
+  "opts": {
+   "tolerance": 0.02
+  },
+  "patches": [],
+  "desc": "",
+  "bundle": "team-m/reports/upper-fix-2026-12-17/scratch/build/tol002.mjs"
+ },
+ {
+  "id": "tol003",
+  "opts": {
+   "tolerance": 0.03
+  },
+  "patches": [],
+  "desc": "",
+  "bundle": "team-m/reports/upper-fix-2026-12-17/scratch/build/tol003.mjs"
+ },
+ {
+  "id": "tol005",
+  "opts": {
+   "tolerance": 0.05
+  },
+  "patches": [],
+  "desc": "",
+  "bundle": "team-m/reports/upper-fix-2026-12-17/scratch/build/tol005.mjs"
+ },
+ {
+  "id": "tol007",
+  "opts": {
+   "tolerance": 0.07
+  },
+  "patches": [],
+  "desc": "",
+  "bundle": "team-m/reports/upper-fix-2026-12-17/scratch/build/tol007.mjs"
+ },
+ {
+  "id": "lowprom",
+  "opts": {},
+  "patches": [
+   "lowprom"
+  ],
+  "desc": "",
+  "bundle": "team-m/reports/upper-fix-2026-12-17/scratch/build/lowprom.mjs"
+ },
+ {
+  "id": "lowprom_shallow",
+  "opts": {},
+  "patches": [
+   "lowprom_shallow"
+  ],
+  "desc": "",
+  "bundle": "team-m/reports/upper-fix-2026-12-17/scratch/build/lowprom_shallow.mjs"
+ },
+ {
+  "id": "guardup_k2",
+  "opts": {},
+  "patches": [
+   "guardup_k2"
+  ],
+  "desc": "",
+  "bundle": "team-m/reports/upper-fix-2026-12-17/scratch/build/guardup_k2.mjs"
+ },
+ {
+  "id": "guardup_d05",
+  "opts": {
+   "maxDepth": 0.5
+  },
+  "patches": [
+   "guardup"
+  ],
+  "desc": "",
+  "bundle": "team-m/reports/upper-fix-2026-12-17/scratch/build/guardup_d05.mjs"
+ },
+ {
+  "id": "guardup_tol005",
+  "opts": {
+   "tolerance": 0.05
+  },
+  "patches": [
+   "guardup"
+  ],
+  "desc": "",
+  "bundle": "team-m/reports/upper-fix-2026-12-17/scratch/build/guardup_tol005.mjs"
+ },
+ {
+  "id": "guardup_deep2tau",
+  "opts": {},
+  "patches": [
+   "guardup",
+   "deep2tau"
+  ],
+  "desc": "",
+  "bundle": "team-m/reports/upper-fix-2026-12-17/scratch/build/guardup_deep2tau.mjs"
+ },
+ {
+  "id": "deep2tau_tol005",
+  "opts": {
+   "tolerance": 0.05
+  },
+  "patches": [
+   "deep2tau"
+  ],
+  "desc": "",
+  "bundle": "team-m/reports/upper-fix-2026-12-17/scratch/build/deep2tau_tol005.mjs"
+ }
+]

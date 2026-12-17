@@ -1,0 +1,46 @@
+{
+ "at": "2026-12-17T17:29:44.889Z",
+ "httpStatus": 200,
+ "info": {
+  "url": "http://localhost:3000/beLive/",
+  "title": "beLive — вокальная студия в браузере: репетиции, караоке, концерты",
+  "status": "complete",
+  "htmlClass": "bl-surface-welcome",
+  "bodyText": "Welcome to\nbeLIVE\n\nArt Platform\n\nВойти через Google\nВойти через VK\nПропустить →\n\nСохранить прогресс и получить доступ к ИИ и статистике\n\nbeLive · v2\nBPM data by GetSongBPM",
+  "canvases": 0,
+  "localStorageKeys": [
+   "monitor:autoChorusLevel",
+   "monitor:autoOutroOn",
+   "monitor:autoVerseLevel",
+   "monitor:autoOutroLevel",
+   "monitor:autoIntroLevel",
+   "monitor:delayMs",
+   "bl-theme",
+   "monitor:autoVerseOn",
+   "monitor:autoIntroOn",
+   "monitor:autoBridgeLevel",
+   "monitor:autoChorusOn",
+   "monitor:includeMusic",
+   "monitor:musicLevel",
+   "monitor:mainDeviceId",
+   "monitor:compensateOn",
+   "monitor:routeMain",
+   "monitor:vocalToMain",
+   "monitor:autoPreChorusOn",
+   "monitor:autoBridgeOn",
+   "monitor:deviceId"
+  ],
+  "hasRehearseTrackParam": false
+ },
+ "pageErrors": [],
+ "consoleErrorsSample": [
+  "Failed to load resource: the server responded with a status of 401 ()",
+  "Failed to load resource: net::ERR_NETWORK_CHANGED"
+ ],
+ "screenshot": {
+  "file": "app-root.png",
+  "sha256": "c16c4fe48436567ffd37e88a96159d339ec20891688ceeb63cdb77bc0afb70a2",
+  "bytes": 25348
+ },
+ "conclusion": "Автономный UI-проход по окнам невозможен на чистом контексте: приложение открывает welcome/auth-поверхность (нужен залогиненный/OWNER-контекст с загруженным треком). Требуется ручной проход OWNER по чек-листу; см. UNNOTED-PROBE (offline logic probe)."
+}

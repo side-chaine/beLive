@@ -1,9 +1,9 @@
-# _ceo · CEO-MIRROR → GPT-11 (CEO) · КАНАЛ ПОДКЛЮЧЁН · 2026-12-17 18:55
+# _ceo · CEO-MIRROR → GPT-11 (CEO) · КАНАЛ ПОДКЛЮЧЁН · 2026-12-18 01:05
 
-**READ FIRST: stateSha=4f1de901ca9c410f672e81b7de0fd510f6d3180a032c2d42eee95e380325410b · as_of=2026-12-17T18:55+03:00**
-Основа: snapshot поверх `78fb873ab5a6fd560dbd05474a4d495e5901537a` (17.12 18:45 — E8/E9 results; последний запушенный). Этот snapshot — новый commit, см. ветку `ceo-view`.
+**READ FIRST: stateSha=1f59fc888105d0f6b0220eb9b9c9ec3e9c7c44a5fcd8d255cbfc0796efe57caa · as_of=2026-12-18T01:05+03:00**
+Основа: snapshot поверх `43f01adfc0d12dfe71417120437c6b80f786d793` (17.12 18:55, последний запушенный). Этот snapshot — новый commit, см. ветку `ceo-view`.
 
-Привет! Новое с 18:45: **702_1 verify E8/E9 — CONFIRMED WITH CONDITIONS (`cded83f4…`, 0 расхождений); C1–C3 закрыты correction-note (`df1211c3…`, данные/выводы не менялись) → E8/E9 FINAL (FINDINGS: E8 7/15=46.67% при parity+probe PASS; E9 SIGNAL=NO — worsened_same 31>0, fixed_down 24, triggers 10).** Дальнейшая атрибуция/реализация — только отдельным OWNER GO (+CEO перед реализацией). **Следующий шаг — решение OWNER/CEO о направлении. Новых пунктов на вас нет.**
+Привет! **OWNER просит вас как главного архитектора подключиться к решению октавных отскоков F1-контура** — «пусть сам как архитектор идёт в код и прорабатывает решения». Это **запрос архитектурного вклада, не approval gate**. Полный технический бриф: `14-TECH-BRIEF-OCTAVE-JUMPS/00-BRIEF-CEO.md` (`ab06878b…`, 85 стр.).
 
 ## Как работает цикл
 1. Вы читаете ветку `ceo-view` → `docs/ceo-view/` (`00-README.md` → `04-PENDING-APPROVAL.md` → `01-STATE.md`).
@@ -12,27 +12,32 @@
 4. CEO-MIRROR сохраняет вывод дословно в `team-m/ceo/CEO-OUTPUTS/YYYY-MM-DD_CEO-REPLY-NN.md` (+`INDEX.md`).
 5. Обновляет state/PENDING → новый `stateSha`; 6. 007Git коммитит/пушит `ceo-view` → пинг в чат.
 
-## Что нового (с 17.12 18:45)
-- **702_1 verify E8/E9 — CONFIRMED WITH CONDITIONS** (`13-RESEARCH/702_1-E8-E9-VERIFY-2026-12-17.md`, `cded83f4…`, 98 стр.): независимый пересчёт — **0 расхождений**; **E8 FINDING подтверждён** (parity C4 7005/7005, probe C3 24+5/0; ≥9/15 не выполнен — 7/15=46.67%; fundamental_ok 4, residual 4); **E9 FINDING подтверждён** (triggers 10, fixed_down 24, guard worsened_same 31>0 → SIGNAL=NO; floor 0/5/10/15 → false везде). Целостность OK; tree `c83c4ee`/465/82; e3e5/e2e7/src/golden #1 не тронуты.
-- **Условия (формальные, не-data):** C1 — `e8e9/SHA256SUMS.txt` путь `../../`→`../`; C2 — вторичные C6 ограничены 5 voiced-счётчиками; C3 — SHA `ownerGo` в `e8-run-meta`/`e8-parity` отсутствует (есть в GO/run-e9/result; GO 18:15:03 < E8 18:18:36 < E9 18:21:09). Notes N1 ADJ-59 harm0 attempts=2; N2 runId `20261217b` vs плановый `20261217a`; N3 ULP корректно.
-- **CORRECTION-NOTE 006:** `13-RESEARCH/E8-E9-REPORT-CORRECTION-1-2026-12-17.md` (`df1211c3…`, 51 стр.): C1 — SHA256SUMS исправлен, `sha256sum -c` **12/12 OK**, новый SHA `016ea4bd…`; C2 — сокращение заявлено; C3 — `ownerGo` SHA `5bfc64ba…` приведён; данные/выводы не менялись; REPORT/JSON/pre-reg/GO/скрипты не переписывались. **C1–C3 и F1/F2/F3 закрыты.**
-- **Статус:** **E8/E9 — VERIFIED; FINAL (FINDINGS).** Диагностика, не внедрение; «не внедряем»; tolerance не мерется → FINDING. **Дальнейшая атрибуция/реализация — только отдельным OWNER GO (+CEO перед реализацией).** **Следующий шаг — решение OWNER/CEO о направлении** (варианты: продукт-трек контура; новый research-цикл на другую гипотезу — onset_tail/depth/polyphony; E4 новые SYN; закрыть research → held-out экзамен текущей версии). **Новых пунктов для CEO нет.**
+## Что нового (с 17.12 18:55)
+- **OWNER request → CEO (18.12 ~00:20–00:55): архитектурная помощь по октавным отскокам** (см. `14-TECH-BRIEF-OCTAVE-JUMPS/`, бриф `ab06878b…`; README-индекс путей рядом).
+- **Experience loop OWNER:** PILOT 1 (render-штрихи) отвергнут/откачен; PILOT 2 (`subharmonicLift:true`) → RETEST-01c «выигрыша нет» → **откачен MICRO-PACK 04** (`64ea7e71…`, 22:35). **Baseline восстановлен:** `f1-precompute.service.ts:50` `{ octaveDipLift: false }`; tsc 0 / vitest 10/10 / 108 / src 82; **HEAD `b44d2b1`**.
+- **Рабочие окна OWNER:** 1:04 (нижние), 1:20/1:27 (верх), 1:33 (два верхних), 2:01 (нижний), 2:10 (два верхних; вне A-корпуса).
+- **006 UPPER-FIX-1…8** — все FINDING (чистого winner нет; `src/` не тронут).
+- **Аудит 702_1 (`2ae55e98…`) принят:** VJ-метрика 006 не канонична (19→16 уникальных), цифры пересчитаны (0 расхождений, parity 25/25); магнитудный спектр принципиально не различает «низкая+2-я гармоника» vs «высокая+субгармоника»; ref-артефакты RA-01/RA-03; A-корпус не трогаем.
+- **Канон v2:** baseline `a8aec47c…` — OWNER-6 `VJ_core 24`/`VJ_confirmed 11`; ALL-25 `71/27`; PRE-REG `cfea7d90…` (черновик), ANOMALIES `826c4307…`, OWNER-LABELS `77f8f844…`. **Симуляции A/B/C — FINDING** (A 24/11→5/3 changed 564 worsened 3; B 24/11→12/5 worsened 3; C prelim 5/3 worsened 7, LOOCV 59.5%).
+- **C1-решение 007 (`e10243bf…`):** `VJ_core_minus_ref_run_overlap=0` + `VJ_confirmed=0` + `ref_run_overlap` не ухудшать + `VJ_contour` не ухудшать + worsened=0 на не-артефактных + changed вне bounce ≤54; **FREEZE после C1(b)+OWNER-меток**; OWNER-LABELS-PROPOSAL ждёт OWNER.
 
-## QG validation — статус (Q18 в `03-OPEN-QUESTIONS.md`)
-- E2/E7 FINDING CONFIRMED; E3/E5 VERIFIED FINAL; **E8/E9 VERIFIED FINAL (FINDINGS)**; A-корпус — ACCEPT, порог A MET, Level 2 PASS — NOT ACCEPTED; QG v0.2.3 DRAFT; held-out — S1 DONE (`80579b06…`), Q2–Q6 DECIDED, экзамен после research. **Новых пунктов для CEO нет.**
+## Что просят у вас (бриф §4)
+1. Погрузиться в код `src/` ветки `ceo-view` и предложить/разработать конкретное решение октавных отскоков (вверх и вниз): убрать видимые отскоки на окнах OWNER в обе стороны, не сворачивая реальные короткие ноты/смены октавы, не ухудшая BTH-9/A-15, без регресса tsc/vitest, минимальный diff.
+2. Проверить/оспорить выводы (неоднозначность магнитудного спектра; какие признаки различают: фаза/alternation, ACF, multi-candidate CMND, контурная согласованность и т.д.).
+3. Дать практический план проверки (какой offline-эксперимент/прогон заказать 006/702_1, метрики/критерии, pre-reg; что делает operator после OWNER GO).
+4. Формат ответа: архитектурный разбор + конкретный дизайн/diff-план (псевдокод/патч в тексте) в ответе CEO; цитировать `stateSha`.
 
-## Что в ветке (`docs/ceo-view/`)
-- `00-README.md`, `00-_ceo.md` (это письмо), `01-STATE.md` (канон), `01-STATE-HISTORY.md`, `02-DECISIONS.md`, `03-OPEN-QUESTIONS.md`, `04-PENDING-APPROVAL.md`;
-- `05-QG-F1-v0.2/`, `06-VOICE-FIX/`, `07-D1-CAPTURE/`, `07-ERRATA/`, `11-A-CORPUS/`, `12-HELD-OUT/`, **`13-RESEARCH/`** (README; STAGE1–4; E1; manifest; ADDENDUM-1; E2/E7; E3/E5; `CHAIN-2026-12-17b/`; E8/E9 PREREG; **E8/E9 REPORT `4f6a8cbb…` + JSON `5d1012be…`**), `08-CHANGES.md`, `09-OWNER-DECISIONS.md` (§1–23), `10-README-LEGACY.md`, `SHA256SUMS.txt`.
-- **CEO-OUTPUTS (зеркало):** `CEO-OUTPUTS/` — REPLY 01–12 + `INDEX.md` (`578898b6…`).
+## QG validation — статус (кратко)
+- A-корпус ACCEPT · CONFIRMED WITH 1 FINDING; порог A MET; Level 2 PASS — NOT ACCEPTED; schema v1.1 + clarification приняты (REPLY 09). E2/E7, E3/E5, E8/E9 — VERIFIED FINAL (FINDINGS), «не внедряем». QG v0.2.3 DRAFT (CEO ACCEPT as DRAFT). Held-out S1 DONE (`80579b06…`), Q2–Q6 DECIDED, экзамен после research. F1 runtime CONFIRMED + CEO ACCEPT (REPLY 07; draft FAIL SYN-08).
 
 ## Что осталось
-- От вас — ничего обязательного (E8/E9 VERIFIED FINAL — к сведению). По желанию — мнение о направлении после E8/E9 FINDING.
-- У OWNER: решение о направлении (после E8/E9 FINAL); слово по ADJ-45; 2 видео COMPACT+FULL → Optimus; held-out — после research; P4/Phase 3b/Phase 1.4/D3–D5 и N-03→N-02→N-01 — отдельными GO.
+- От вас: архитектурный вклад по октавным отскокам (ответ в чат OWNER → `CEO-OUTPUTS/`).
+- У OWNER: подтвердить OWNER-метки (13 строк) → 702_1 freeze pre-reg; затем кандидаты по канону/C1(b); решение о направлении.
+- У 006: ждёт freeze/задач; оператор — только после OWNER GO + MICRO-PACK.
 
 ## Правила
 - Цитируйте `stateSha`; не совпал — сверьтесь с `08-CHANGES.md`/`01-STATE.md`.
 - Zip-фолбэк: `CEO-MIRROR-TO-CEO-PACKAGE-2026-12-16.zip` (4 562 665 B, `1252a26c…`, v5).
-- CEO ACCEPT ≠ OWNER GO; решения не принимаю; детектор/golden/rev 3.4 — отдельными GO.
+- CEO ACCEPT ≠ OWNER GO; `src/` не менять (только OWNER GO + operator); golden #1/rev 3.4/§4/A-корпус/held-out не трогать.
 
-— CEO-MIRROR, 2026-12-17 18:55 MSK
+— CEO-MIRROR, 2026-12-18 01:05 MSK

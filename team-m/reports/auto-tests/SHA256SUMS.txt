@@ -1,0 +1,9 @@
+182a53b092a4c45cd3cb65c264270be8cc3968b0fbb4c8c92d6ad93d223b9a77  team-m/reports/auto-tests/guard.py
+95a571702d0d6c866c02309ebde4d72ee6cb17622caa81efd80ac4f1a540784e  team-m/reports/auto-tests/make_digest.py
+de4681ff94e4d5eb0c1f4bd2b289c598b082b66d14bb8c11654e77a154d237f8  team-m/reports/auto-tests/midi_metrics.py
+7eb5696418904164c468462d8d7d5544775614cbf734cc67071e6ff063092fff  team-m/reports/auto-tests/regression_readonly.py
+ab31150ce124742e6964f9480ce39de45a674e0fca1226ea097ae4eed03dcd8e  team-m/reports/auto-tests/scan_references.py
+dc6d349b8255ef8e4ce9e0e0123b743196e8daaaec83d2893606b9865ba56552  team-m/reports/auto-tests/acorpus_probe.mjs
+7f5e1b273eab716c4c6bf4cb62224c62122b432d34c7f76f435fadbd73eb3b20  team-m/reports/auto-tests/nightly.sh
+692d125906892dddb4b64ce036cbf2c43640d949c1d3c0425a5d148ee3b3e7c2  team-m/reports/auto-tests/AUTO-TEST-PLAN-2026-12-17.md
+167da6de8c5eb9a11dbd40451c8333ca93237b56cd84d4a32fd5f8005a685d50  team-m/reports/auto-tests/NIGHTLY-DIGEST-TEMPLATE.md

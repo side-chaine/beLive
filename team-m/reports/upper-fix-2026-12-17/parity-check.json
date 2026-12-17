@@ -1,0 +1,168 @@
+{
+ "startedAt": "2026-12-17T20:30:54.299Z",
+ "tree": {},
+ "cases": [
+  {
+   "id": "BTH-FULL-01",
+   "dataset": "BTH9",
+   "time": "1:04",
+   "f32Sha": "2bcce65cc7b6cb210c4dbbd81869157127598ff2c165ef8a6e553504c3e23b32"
+  },
+  {
+   "id": "BTH-FULL-02",
+   "dataset": "BTH9",
+   "time": "1:20",
+   "f32Sha": "0665534778285972cf31750e7e6cf703eb9164485999606e3b3ebc428add2580"
+  },
+  {
+   "id": "BTH-FULL-03",
+   "dataset": "BTH9",
+   "time": "1:27",
+   "f32Sha": "c7541a70515d04174104e0653482ebb79f561d30b822a37584cd99691a3ecc49"
+  },
+  {
+   "id": "BTH-FULL-04",
+   "dataset": "BTH9",
+   "time": "1:33",
+   "f32Sha": "bc77edbdd9fc04f71d2da2920483b7beeb53e137465915c2cfbabb3ad33b262b"
+  },
+  {
+   "id": "BTH-FULL-05",
+   "dataset": "BTH9",
+   "time": "2:01",
+   "f32Sha": "e060ad1e74e320a78fc07a58e55b5efc2ac5696a7df2e289c8878db5bf7a5a65"
+  },
+  {
+   "id": "BTH-FULL-06",
+   "dataset": "BTH9",
+   "time": "2:14",
+   "f32Sha": "618a8238f5339d9856c0839df4d9b0fbaa824f08f9476107415bc6b4aad80e97"
+  },
+  {
+   "id": "BTH-FULL-07",
+   "dataset": "BTH9",
+   "time": "2:16",
+   "f32Sha": "b9d488de4e2c21ebb4aaa0e2d037cbc81b52e483d2a60cdb309bb5b58d8d90af"
+  },
+  {
+   "id": "BTH-FULL-08",
+   "dataset": "BTH9",
+   "time": "2:25",
+   "f32Sha": "00ec3f44aee6aa7d2d04e2aa2d6e04611737e139ff14f10e67b62c7bed29bac7"
+  },
+  {
+   "id": "BTH-FULL-09",
+   "dataset": "BTH9",
+   "time": "3:00",
+   "f32Sha": "c621d3b08acf9a7e2fa4de8ff6770bb29b952c0e3932b0fea59d4855f078fbbb"
+  },
+  {
+   "id": "BTH-2M10",
+   "dataset": "BTH-2M10",
+   "time": "2:10",
+   "f32Sha": "8ec11a5e052092fd4fefaab8172d60759c74348c04454ead5a0cb2b88204cec7"
+  },
+  {
+   "id": "ADJ-26",
+   "dataset": "A-15",
+   "time": "2:46 / 2:55",
+   "f32Sha": "816a98b91b30e80be0c184b5ee048baf6efda1b339e1a14d77adacf4d35a6e51"
+  },
+  {
+   "id": "ADJ-27",
+   "dataset": "A-15",
+   "time": "2:47 / 2:55",
+   "f32Sha": "412c02970930674f6489ed24044e14e45bd98496ba562ea8885ec87e135b3fed"
+  },
+  {
+   "id": "ADJ-28",
+   "dataset": "A-15",
+   "time": "2:48 / 2:55",
+   "f32Sha": "304915df5cffe43b0bbc861ccc9e62e8fc0cf8e860a87b4305765e7bf8de69bb"
+  },
+  {
+   "id": "ADJ-29",
+   "dataset": "A-15",
+   "time": "2:50 / 2:55",
+   "f32Sha": "b51e46b16299e7057e48d8496f29ea080786e743daa2c21324a8a3069c165078"
+  },
+  {
+   "id": "ADJ-11",
+   "dataset": "A-15",
+   "time": "0:53 / 2:55",
+   "f32Sha": "3c4df7f1b20d44f09d59f76de5c334e67482c4c00ebe46fa9b20974a41f0e396"
+  },
+  {
+   "id": "ADJ-33",
+   "dataset": "A-15",
+   "time": "0:29 / 3:36",
+   "f32Sha": "47f5fa2a7a6aee6cdb3fb1aea173b00f328db45cfcc00732f38d88d88477bbab"
+  },
+  {
+   "id": "ADJ-38",
+   "dataset": "A-15",
+   "time": "0:54 / 3:36",
+   "f32Sha": "553101d68e38a3d557da0ee870e3497d890a2d91bcb7323b4ea0f18123f3770b"
+  },
+  {
+   "id": "ADJ-55",
+   "dataset": "A-15",
+   "time": "1:49 / 3:36",
+   "f32Sha": "990f736b5988409c33bc5559a6252d3d24d9722da9dfb7b9683294a6e5583b11"
+  },
+  {
+   "id": "ADJ-59",
+   "dataset": "A-15",
+   "time": "2:04 / 3:36",
+   "f32Sha": "b16fe3eb9ac60f617d049c46e14be1f2da45b8050365584204c3634425510c41"
+  },
+  {
+   "id": "ADJ-71",
+   "dataset": "A-15",
+   "time": "2:55 / 3:36",
+   "f32Sha": "6a6241430837a81a726b9c5140fddbd4c42cd90b619bf0966643fa99969e3c02"
+  },
+  {
+   "id": "ADJ-75",
+   "dataset": "A-15",
+   "time": "0:22 / 3:16",
+   "f32Sha": "e4eedd60d7a27d27891d98626d3634abcf5b08cce092ee263a2ebeeba3870832"
+  },
+  {
+   "id": "ADJ-76",
+   "dataset": "A-15",
+   "time": "0:25 / 3:16",
+   "f32Sha": "add613a0486fc1753825e0e843b4b6fec96cfc6f2799fd2e4a9a97c40aa2128d"
+  },
+  {
+   "id": "ADJ-92",
+   "dataset": "A-15",
+   "time": "2:25 / 3:16",
+   "f32Sha": "00ec3f44aee6aa7d2d04e2aa2d6e04611737e139ff14f10e67b62c7bed29bac7"
+  },
+  {
+   "id": "ADJ-93",
+   "dataset": "A-15",
+   "time": "2:28 / 3:16",
+   "f32Sha": "2679c3621ff0962a2521cbcaa99c26c941145b3bfc14b6fb6bbf05aac6ab457d"
+  },
+  {
+   "id": "ADJ-80",
+   "dataset": "A-15",
+   "time": "0:53 / 3:16",
+   "f32Sha": "2d167bd644a5ca09ffaae0a707451a160b8c72ce9a7344add130fada78a9b639"
+  }
+ ],
+ "variants": {
+  "base": {
+   "opts": {
+    "octMode": "off",
+    "octaveDipLift": false
+   },
+   "parityRawDiff": 0,
+   "parityStabDiff": 0,
+   "failing": 0
+  }
+ },
+ "parity": {}
+}

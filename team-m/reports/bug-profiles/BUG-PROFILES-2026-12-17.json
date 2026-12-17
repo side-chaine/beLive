@@ -1,0 +1,1450 @@
+{
+ "manifest_id": "BUG-PROFILES-2026-12-17",
+ "created_at": "2026-12-17T19:10:46+03:00",
+ "author": "006 (Диагност, WSL/Linux)",
+ "read_only": true,
+ "source_note": "Профили собраны из существующих отчётов/реестров (E1–E9, ADJ-REGISTRY); новых догадок нет; всё непроверенное помечено «не проверено». Append-only журнал изменений §changelog.",
+ "changelog": [
+  {
+   "at": "2026-12-17T19:10:46+03:00",
+   "by": "006",
+   "change": "создан файл; 8 профилей (BP-01..BP-08) из E1–E9/ADJ-REGISTRY"
+  },
+  {
+   "at": "2026-12-17T20:32:11+03:00",
+   "by": "006",
+   "change": "Pilot P1 applied (operator) → RETEST-01 ledger создан (pending/частично): BP-06 (short fragments/missed notes) — fixed-кандидаты ADJ-92/ADJ-76, unchanged-кандидаты ADJ-93/ADJ-75; BP-07 (contour display) — пилот НЕ трогает axis/скорость/«скученность», BTH 0:28 ожидается unchanged. UI-проход за OWNER (fresh context = welcome/auth); offline logic probe выполнен по подписанным E3/E5 slice-контурам. Ссылки: PILOT-01-APPLIED SHA 4dd93179f9d8f0bd…, RETEST-01 ef7717580bf349fb…"
+  },
+  {
+   "at": "2026-12-17T20:47:17+03:00",
+   "by": "006",
+   "change": "OWNER RETEST-01 (12 скринов, BTH FULL Y): пилот P1 → worsened — лишние тонкие линии на 0:45/1:21, OWNER требует убрать (P1 render-only не принят); новые OWNER_CONFIRMED наблюдения полного BTH: 1:04 нижние 3 подряд (BP-02); 1:20/1:27/1:33/2:01/2:14/2:16 верхние (BP-01); 2:01/2:25 нижние (BP-02); 3:00 шум (BP-04/BP-07). Скрины в чате; старые артефакты не тронуты."
+  },
+  {
+   "at": "2026-12-17T20:52:32+03:00",
+   "by": "006",
+   "change": "RETEST-01b/rollback: P1 (unnotedSegments штрихи) — OWNER worsened → REVERTED оператором (MICRO-PACK 02); rejected, не закреплять; core.ts 9606ec37…, PitchCanvas.tsx 6f8ef4a5…, f1-fragments.test.ts DELETED; tsc 0, vitest 7/81, src porcelain 82; ждём OWNER_CONFIRMED после refresh. BTH full наблюдения OWNER внесены: BP-01 (1:20,1:27,1:33,2:01,2:14,2:16 — OWNER_CONFIRMED), BP-02 (1:04 3 подряд OWNER_CONFIRMED; 2:01; 2:25), BP-04/BP-07 (3:00 шум — OBSERVATION, кандидат на триаж; вне A-корпуса). Подготовлены срезы ±5с + манифест в bug-profiles/bth-full-2026-12-17/ (без прогонов/выводов). Evidence: RETEST-01 14fa48453da1f404…"
+  },
+  {
+   "at": "2026-12-17T21:14:27+03:00",
+   "by": "006",
+   "change": "BTH-full triage 9 окон (OWNER GO 21:00) + OWNER confirmation 21:0x: TRIAGE-2026-12-17.md 73b8f5a5… / .json 91c6fa63…; 6/8 octave-окон совпали ±0.5 c (1:20,1:33,2:01,2:14,2:16,2:25); 1:04/1:27 partial (событие в срезе вне ±0.5 c: 1:04 серия down 62.84–63.37, в ±0.5 6 up+7 far; 1:27 ближайшая up 85.78 Δ−1.22); 3:00 — тональный голос+хвост/тишина, не шум, MIDI-пауза (refAct 0/47, 47/47 out_while_ref_gap, anomaly 0), хвост без voiced; OWNER 21:0x «шума нет! линии убрали! красавчик!» → P1 откат OWNER_CONFIRMED; новые скрины 0:53 «нижний» (=ADJ-80 E5 reproduced) и 1:04 «серия нижних»; статусы BP-01 open, BP-02 known-finding, BP-04 open (шум не подтв.), BP-06/07 open (P1 rejected/reverted OWNER_CONFIRMED)."
+  },
+  {
+   "at": "2026-12-17T22:00:24+03:00",
+   "by": "006",
+   "change": "PILOT 2 (subharmonicLift:true в F1 precompute; f1-precompute.service.ts:50) — operator applied ~21:56, 007 verified (tsc 0, vitest 10/10/108 passed, src porcelain 82, F1_ALGORITHM_VERSION unchanged, not committed); RETEST-01c ledger создан (pilot-sublift-2026-12-17), все окна NEEDS_REVIEW; ожидания из LEVERS-SWEEP c8442624…/d9f3635a…; caveat 2:01 new down 4, 1:04 far+2, A-15 worsened 1 (ADJ-93 P 11→12, ADJ-55 S 31→40); статусы BP-01/BP-02 = active/testing. Offline-проверка цепочки BASE_PRECOMPUTE_OPTIONS→opts→optionsKey(sub1:)→ensureF1Source→analyzeVocalsFrames→evidencePass→applySubharmonicLift подтверждена; persistent cache key включает optionsKey (ручная очистка не нужна), refresh страницы обязателен (lastKey не содержит optionsKey)."
+  },
+  {
+   "at": "2026-12-17T22:15:56+03:00",
+   "by": "006",
+   "change": "OWNER RETEST-01c feedback (~22:05, 5 скринов): BP-01 — 1:20/1:27/1:33 верхние остались (slice up4/20/24; OWNER_CONFIRMED), 2:10 новое окно OBSERVATION/NEEDS_REVIEW (±0.5 0 oct у обоих; slice 57→29; arm up18 vs base41; runs 127.71–127.90 n10, 133.41–133.47 n4); BP-02 — 1:04 серия нижних persists (down8; runs 62.93–62.97/63.05–63.10/63.44–63.46), 2:01 нижний на месте (down5 incl 4 new from ok 120.523–120.907); PILOT 2 applied — no visible gain on these OWNER windows; decision pending OWNER; 2:10 отчёт BTH-2M10-2026-12-17.md SHA f233c8ed1ecb9dc7…; ledger RETEST-01c SHA 3a9b13554fef4a94…"
+  },
+  {
+   "at": "2026-12-17T22:16:27+03:00",
+   "by": "006",
+   "change": "OWNER RETEST-01c feedback (~22:05, 5 скринов BTH FULL Y, после PILOT 2): 1:04 «серия нижних», 1:20 «верх!», 1:27 «верх!», 1:33 «два верхних рядом», 2:01 «нижний на месте!», 2:10 «два верхних рядом на месте!» (новое окно, вне A), «до 1:04 всё отлично!», «работаем пока по этим!». Классификация: 1:04/1:20/1:27/1:33/2:01 = unchanged/not fixed (OWNER_CONFIRMED); 2:10 = OBSERVATION/NEEDS_REVIEW. Факт-проверка: sweep ±0.5 c vs OWNER видимая область/срез — arm up остаются в slice (1:20 up4; 1:27 up20; 1:33 up24; 2:10 up18 incl 127.71–127.90 n10, 133.41–133.47 n4); 2:01 down5 остаются (4 новых из ok). PILOT 2: applied, no visible gain on OWNER windows; decision pending OWNER. BP-01/BP-02 статусы active/testing; добавлены owner_retest_01c_2026_12_17 records; 2:10 — OBSERVATION, вне A-корпуса. Ledger SHA 3a9b13554fef4a94…; BTH-2M10 f233c8ed1ecb9dc7…"
+  },
+  {
+   "at": "2026-12-17T22:50:49+03:00",
+   "by": "006",
+   "change": "OWNER decision 17.12 ~22:35 «откат» → PILOT 2 (subharmonicLift:true) REVERTED оператором (MICRO-PACK 04, SHA 64ea7e710e9101e6…); f1-precompute.service.ts:50 = { octaveDipLift: false } (baseline restored 22:35). Verify 007: tsc 0; vitest 10/10 108/108; src porcelain 82; subharmonicLift в git diff нет; не закоммичено (HEAD b44d2b1). BP-01 → open (верхние остаются; нужен новый кандидат); BP-02 → known-finding/open (1:04 серия нижних; 2:01 lower). 2:10 — OBSERVATION/NEEDS_REVIEW как было. UPPER-BRANCHES: onset_tail 60/122 (49.2%), tolerance_first_min 36/122 (29.5%), depth_conf_fail 14/122 (11.5%), 2tau_other 12/122 (9.8%); primary 12 (onset 4, tol 4, 2tau 4)."
+  },
+  {
+   "at": "2026-12-17T23:33:25+03:00",
+   "by": "006",
+   "change": "UPPER-FIX offline (18 вариантов (+base), scratch): parity PASS 25/25; winner нет — FINDING. Лучший частичный guardup (rawS 20/0, stabS 25/0, rawP 9/2 worsened BTH-FULL-08/ADJ-92; OWNER up остаётся). tolerance<0.10/deep2tau/oddlen множат down; maxdepth05 лечит лишь depth_conf_fail. Статусы BP-01 open / BP-02 known-finding/open без изменений. Отчёт a6c3fa1711b18fb2… / 269aa97197bfd9ac…"
+  },
+  {
+   "at": "2026-12-17T23:39:29+03:00",
+   "by": "006",
+   "change": "UPPER-FIX-2 (post-processing fold): 24 конфигурации; лучший fold_raw (mr=8): P 14/0 worsened, S 22/1 worsened (BTH-FULL-07), 399 кадров; 1:04 down 16→3, 2:10 41→20, но не до нуля; guardup+fold 6/0,16/0 worsened но OWNER up 13/10/15/14/9/15. FINDING — winner нет. Отчёт 287e7da959ff36de…/2a2f5783c46c828f…"
+  },
+  {
+   "at": "2026-12-17T23:48:45+03:00",
+   "by": "006",
+   "change": "UPPER-FIX-3 (segment reassignment + odd-comb evidence): признаки посчитаны по 25 срезам (out/feat-all.json); на проблемных 2:10 127.8 odd-ряд сильнее у верхней октавы (oF 32–134 vs oH 0.2–2.7) → признак не поддерживает эталон 55; seg_odd/seg_ratio fixed 0 / worsened 21–23 из 25. FINDING — winner нет. Отчёт bb5dc19f81c7325d… / a38b932dbf567f74…"
+  },
+  {
+   "at": "2026-12-17T23:55:14+03:00",
+   "by": "006",
+   "change": "UPPER-FIX-4 (VJ-метрика на stab): база 23 VJ на 6 окнах OWNER; fold_raw 23→13 без новых VJ; guardup→stab 47; BTH-FULL-07 VJ 11→8 (ref worsened — артефакт); 2:10 127.795–127.901 подтверждено ref-аномалия (не VJ). FINDING — VJ-нуля нет. Отчёт 87e6aaf8eda68c8c…/f98a0316ae2212f0…"
+  },
+  {
+   "at": "2026-12-18T00:03:22+03:00",
+   "by": "006",
+   "change": "UPPER-FIX-5 (VJ-ориентированный fold): fold_pc(L7,pc2,gap4) на stab — OWNER VJ_oct 19→0, newVJ 0, changed 438 (в т.ч. 73 ref_run), ref worsened 3 (BTH-FULL-06, ADJ-38, ADJ-55); fold_major(W16,L8) 19→1, changed 687; FINDING — не winner (collateral). Отчёт bd5b83d7c1ed9d52…/d38e68ec462ce219…"
+  },
+  {
+   "at": "2026-12-18T00:09:11+03:00",
+   "by": "006",
+   "change": "UPPER-FIX-6 (segment majority unify): seg_major(pct1,th0.66,L7)→fold_pc OWNER VJ_oct 19→0, changed 705, ref worsened 3 (BTH-FULL-06, ADJ-38, ADJ-55), ref_run 70; seg alone 19→7; FINDING — collateral не ушёл, winner нет. Отчёт e2afcb76b0239ee4…/6e0a6eb579a9fd40…"
+  },
+  {
+   "at": "2026-12-18T00:15:08+03:00",
+   "by": "006",
+   "change": "UPPER-FIX-7 (гармоническая улика): feat-stab-harm.json (oddComb f/2,f,2f + prominence, 25 срезов); harmfold(ratio1.0) OWNER VJ_oct 19→10, newVJ 0, changed 426, ref worsened 9; остаток 10 — гармоника за run; seg_octave_harm хуже. FINDING — winner нет. Отчёт cac22d3b26116f0f…/9382d8a696aa4aad…"
+  },
+  {
+   "at": "2026-12-18T00:19:10+03:00",
+   "by": "006",
+   "change": "UPPER-FIX-8 (peak-lattice fit): 1:04 67→79 ✓ (sc+12 0.44–0.62 vs sc0 0.11–0.43); 2:10 125.79/126.2/133.4 решётка выбирает 79/81 (797≈784+28c, k=1 vs k=2); 127.8 → 67; segment-level lattice_fold 19→22–29 (newVJ много). FINDING — winner нет. Отчёт 12fe42b81695fbbc…/caf838e7c575a7be…"
+  }
+ ],
+ "profiles": [
+  {
+   "id": "BP-01",
+   "name": "octave-up (ошибка вверх на октаву)",
+   "direction": "up",
+   "status": "open — PILOT 2 rejected/reverted; baseline restored 22:35; верхние остаются (1:20/1:27/1:33/2:10); нужен новый кандидат (UPPER-BRANCHES-2026-12-17)",
+   "symptoms": "Выход звучит на октаву ВЫШЕ реальной ноты (контур уезжает вверх на ~+1200 ¢).",
+   "evidence": {
+    "A": [
+     "ADJ-26..29 (FTI-C8 «You ×3», up ×4; notes: мешкование детектора, записано на октаву выше)",
+     "ADJ-01..06 (legacy REG-01..06: up ×5, down ×1)",
+     "BTH-K4..K6/K8 (up 7)",
+     "ITE-K11 ADJ-71 (up)"
+    ],
+    "SYN": [
+     "E1 F1RT: 0 in-range octave-up на 12 SYN; E3/E5: ADJ-71 octave_up_tolerance_first_min"
+    ],
+    "reports": [
+     "E1-OUTPUT-CLASSIFICATION-2026-12-17.md cf734f3e…",
+     "E3-E5-REPORT-2026-12-17.md 5003f4c1… (correction 1)",
+     "E8-E9-REPORT-2026-12-17.md 4f6a8cbb…"
+    ],
+    "clusters": [
+     "FTI-C8",
+     "BTH-K4",
+     "BTH-K5",
+     "BTH-K6",
+     "BTH-K8",
+     "ITE-K11",
+     "LEGACY-REG-01..04,06"
+    ]
+   },
+   "frequency_severity": "A: 26 новых up-окна (+5 legacy) из 90; на SYN не воспроизводится (0 in-range oct-up в F1RT). Severity: высокая по слышимости, причинность не установлена.",
+   "tested": [
+    {
+     "test": "E2 A1 preferHarmonicOctave:false",
+     "outcome": "0 изменений на 12 SYN (контуры = baseline)"
+    },
+    {
+     "test": "E2 A2 tolerance:0.05 / A3 tolerance:0.07",
+     "outcome": "SYN-09 регрессия (new oct-down), цель не сдвинута"
+    },
+    {
+     "test": "E7 B1–B6 стабилизация",
+     "outcome": "SYN-06 new 2 oct-up у B1/B3/B4/B5/B6; цель не сдвинута"
+    },
+    {
+     "test": "E3/E5 A-окна",
+     "outcome": "ADJ-26 AMBIGUOUS (HCF 2/5; probe tol0 фиксит 4 кадра); ADJ-27/29 unambiguous H_fired (E8); ADJ-28 residual onset_tail"
+    },
+    {
+     "test": "E8 зеркало",
+     "outcome": "ADJ-27/29: H_fired; ADJ-26 residual (H_cond_fa_false 2/5); ADJ-71 residual (ничья H_fired/HCF)"
+    },
+    {
+     "test": "E9 harm0",
+     "outcome": "FINDING: worsened_same 31>0, signal=NO"
+    }
+   ],
+   "candidate_next": [
+    {
+     "lever": "preferHarmonicOctave-ветка (:244-247) на up-окнах FTI-C8: вызывает ли H_fired уезд вверх?",
+     "status": "частично проверено (E8: H_fired доминирует на ADJ-27/29, но критерий E8 FINDING 7/15)"
+    },
+    {
+     "lever": "если H_fired подтверждён на up: проверить, не является ли 2τ-условие ложным для высоких ж., напр. 1080 Гц SYN-01 s14 range-octdown",
+     "status": "не проверено"
+    },
+    {
+     "lever": "сравнить FTI-C8 с MIDI-эталоном на slice-wide ±5 с (You×3 событие на ~166.31 с)",
+     "status": "не проверено"
+    }
+   ],
+   "who": "006 (диагностика), 007 (оркестрация)",
+   "next_action": "после OWNER-решения: продолжить по BP-списку или закрыть FINDING",
+   "retest_01": [
+    {
+     "at": "2026-12-17T20:47:17+03:00",
+     "event": "OWNER RETEST-01 full-track BTH observations",
+     "owner_obs": [
+      "1:20 Verse2 — верхний отскок",
+      "1:27 Verse2 — верхний отскок",
+      "1:33 Verse2 — верхний отскок",
+      "2:01 — верхний отскок",
+      "2:14 — верхний",
+      "2:16 — верхний"
+     ],
+     "status_note": "новые OWNER_CONFIRMED наблюдения на полном BTH (не только 15-выборка); требуют проработки/триажа",
+     "evidence": "OWNER chat screenshots 17.12 ~20:xx MSK; RETEST-01 ledger §6"
+    }
+   ],
+   "retest_01_final": [
+    {
+     "at": "2026-12-17T20:52:32+03:00",
+     "event": "OWNER RETEST-01 BTH full-наблюдения (внесено; 12 скринов в чате; файлы не сохранены)",
+     "owner_obs": [
+      "1:20 Verse 2 — верхний отскок",
+      "1:27 Verse 2 — верхний отскок",
+      "1:33 Verse 2 — верхний отскок",
+      "2:01 — верхний отскок",
+      "2:14 — верхний",
+      "2:16 Bridge — верхний"
+     ],
+     "status_obs": "OWNER_CONFIRMED (screens in chat; files not saved)",
+     "evidence": {
+      "path": "team-m/reports/pilot-contour-2026-12-17/RETEST-01-2026-12-17.md",
+      "sha256": "14fa48453da1f404537ca42f19acb24b514436d8cebc8b0fc8272e7f8d4f9eb2",
+      "section": "§6 OWNER RETEST-01 + §7 RETEST-01b/rollback"
+     },
+     "next_test": "срезы ±5с BTH full подготовлены в team-m/reports/bug-profiles/bth-full-2026-12-17/ (материал; прогонов/выводов нет)"
+    }
+   ],
+   "triage_2026_12_17": [
+    {
+     "at": "2026-12-17T21:14:27+03:00",
+     "event": "OWNER GO 21:00 → BTH-full triage 9 windows (1:04,1:20,1:27,1:33,2:01,2:14,2:16,2:25,3:00)",
+     "evidence": {
+      "triage_md": {
+       "path": "team-m/reports/bug-profiles/bth-full-2026-12-17/TRIAGE-2026-12-17.md",
+       "sha256": "73b8f5a54afd737d579ffbefc30941c09726f5c4f17bf5876c92e54d6f29f9c5"
+      },
+      "triage_json": {
+       "path": "team-m/reports/bug-profiles/bth-full-2026-12-17/TRIAGE-2026-12-17.json",
+       "sha256": "91c6fa6336bcfdb4d96a8283b2601bd562635abbb07860cb6c26127c2eed1b10"
+      },
+      "retest_01_md": {
+       "path": "team-m/reports/pilot-contour-2026-12-17/RETEST-01-2026-12-17.md",
+       "sha256": "822359292a9bb6696591c8de7a72d205c863a8183c58b15a8273570eceedbd29",
+       "section": "§8 OWNER RETEST-01b/refresh"
+      },
+      "retest_01_json": {
+       "path": "team-m/reports/pilot-contour-2026-12-17/RETEST-01-2026-12-17.json",
+       "sha256": "69fc359cfcb62de278ed2dbe4eb5186ab9c31cd9a48b34e8cc56501b8308976a"
+      }
+     },
+     "facts": [
+      "up-события совпали с OWNER в ±0.5 c: 1:20 (1 кадр, 79.5227 c, e=+1145.95¢, Δ-0.47 c), 1:33 (5 кадров 93.099–93.461, e=+1193…+1251¢; ветка octave_up_tolerance_first_min 4/7=57.1%), 2:01 (6 кадров 121.141–121.461, e=+1210…+1335¢; ветка octave_2tau_other 7/12=58.3%), 2:14 (9 кадров 133.629–134.461, e=+1211…+1251¢; ветка octave_up_tolerance_first_min 6/10=60%, refAct 47/47=100%), 2:16 (3 кадра 135.523/136.440/136.461, e=+1207…+1234¢; ветка onset_tail 4/4=100%, refAct 20/47=42.6%)",
+      "1:27 — partial: в ±0.5 c 0 событий (refAct 13/47=27.7%), ближайшая up-серия 85.776–85.819 (n=3, medE +1200.49¢, Δ-1.22 c); в срезе 29 up-кадров",
+      "contour Y совпадает с raw в 8/9 окон; stabilizeFrames подавляет up-события: 1:20 1→0, 1:33 5→1, 2:14 9→0, 2:16 3→2"
+     ],
+     "status_note": "open; fresh observation candidates: BTH-FULL-02 (1:20), 04 (1:33), 05 (2:01), 06 (2:14), 07 (2:16); предложение след. кандидата — 06 (2:14) и 04 (1:33) (не делать без слова OWNER)"
+    }
+   ],
+   "pilot_2_2026_12_17": [
+    {
+     "at": "2026-12-17T22:00:24+03:00",
+     "event": "PILOT 2 applied (subharmonicLift:true in F1 precompute) — RETEST-01c pending",
+     "pilot_2": {
+      "code": "src/sandbox702/pitchline/f1-precompute.service.ts:50 BASE_PRECOMPUTE_OPTIONS = { octaveDipLift:false, subharmonicLift:true } as const; operator applied ~21:56; 007 verified: tsc 0, vitest 10/10 files/108 tests passed, src porcelain 82, F1_ALGORITHM_VERSION unchanged, not committed",
+      "candidate_basis": "LEVERS-SWEEP MD c8442624096bd4087f8674415e4195c631af28559842e5c6a249598a08340912 / JSON d9f3635ae1d5330ae5c2f203ee2a8867f75771ab42fa9cb3c368387244e1e3b9",
+      "expected": "BP-01 windows (LEVERS-SWEEP raw ±0.5 c, arm subharmonicLift vs baseline harm1): 1:20 1→0 fixed; 1:33 5 up→0 (P 7→0/0) fixed; 2:01 up 6→0 (но 4 новых down из ok 120.52–120.91); 2:14 9 up→0 fixed; 2:16 3 up→0 fixed; 1:27 0→0 unchanged; slice 389→291 fixed 7/8; A-15 exploratory: primary fixed 9/15, worsened 1 (ADJ-93 11→12; new_up3)",
+      "caveats": [
+       "2:01: 4 новых octave_down из ok (120.523–120.907 c; e +7.1…+14.7¢→−1195.9…−1197.4¢) при нетто 12→5 fixed",
+       "1:04: far +2 primary (far +1 slice)",
+       "slice clean→oct 86; новые sustained up-раны slice 1:33; stab slice worsened 1:33 15→20, 2:14 67→68",
+       "A-15: primary worsened 1 (ADJ-93 11→12); slice worsened 1 (ADJ-55 31→40)"
+      ],
+      "next_test": "RETEST-01c (team-m/reports/pilot-sublift-2026-12-17/RETEST-01c-2026-12-17.md) — OWNER manual pass 1:04/1:20/1:27/1:33/2:01/2:14/2:16/2:25/0:53/3:00; refresh dev page обязателен"
+     },
+     "evidence": {
+      "ledger": {
+       "path": "team-m/reports/pilot-sublift-2026-12-17/RETEST-01c-2026-12-17.md",
+       "sha256": "7481c0b2f5b098838ec0d6e138728ad09ac7645567743a36ffe3d0f9ecbcd0aa"
+      },
+      "ledger_json": {
+       "path": "team-m/reports/pilot-sublift-2026-12-17/RETEST-01c-2026-12-17.json",
+       "sha256": "f041e0ce7e67e08fe5594d1eb1b3b5f1e263f812f00b92a6280b6ff7a51cb5dd"
+      },
+      "levers_md": "c8442624096bd4087f8674415e4195c631af28559842e5c6a249598a08340912",
+      "levers_json": "d9f3635ae1d5330ae5c2f203ee2a8867f75771ab42fa9cb3c368387244e1e3b9",
+      "regress_a": "88fdcbcd26c50085c9218af9cad29e2fe37171f03d2b1f77bb3f60f3fb083770"
+     },
+     "status_note": "active/testing — PILOT 2 applied, RETEST-01c pending"
+    }
+   ],
+   "owner_retest_01c": [
+    {
+     "at": "2026-12-17T22:15:56+03:00",
+     "event": "OWNER RETEST-01c (~22:05, 5 скринов BTH FULL Y): верхние отскоки остались (1:20, 1:27, 1:33) + новое окно 2:10 «два верхних рядом на месте!»; PILOT 2 (subharmonicLift) — no visible gain",
+     "owner_observations": [
+      {
+       "time": "1:20",
+       "quote": "«верх!»",
+       "status": "OWNER_CONFIRMED",
+       "fact": "sweep predicted P up 1→0, но arm slice up4: 79.35 (Δ−0.65), 80.95 (Δ+0.95), 83.94–83.96; baseline slice up15; в ±0.5 c arm 0 — OWNER видит верх в срезе/шире",
+       "verdict": "unchanged/not fixed"
+      },
+      {
+       "time": "1:27",
+       "quote": "«верх!»",
+       "status": "OWNER_CONFIRMED",
+       "fact": "P 0→0; arm slice up20 (base up29): runs 83.41–83.43,84.60–84.65,85.78–85.82,90.75–90.77,91.22–91.34; ближайший 85.78–85.82 (Δ−1.22 c)",
+       "verdict": "unchanged/not fixed"
+      },
+      {
+       "time": "1:33",
+       "quote": "«два верхних рядом»",
+       "status": "OWNER_CONFIRMED",
+       "fact": "arm P up0/down0 (sweep 7→0), но arm slice up24 (base up22): runs 91.20–91.35 n8, 93.76–93.78 n2, 95.42–95.47 n3, 95.51–95.64 n7; ближайшие 91.2 (Δ−1.8), 93.76 (Δ+0.76)",
+       "verdict": "unchanged/not fixed"
+      },
+      {
+       "time": "2:10",
+       "quote": "«два верхних рядом на месте!»",
+       "status": "OBSERVATION / NEEDS_REVIEW (OWNER_CONFIRMED визуально; tech NEEDS_REVIEW; вне A-корпуса)",
+       "fact": "±0.5 c 0 oct у обоих (out_while_ref_gap 31/47; refActive 10/47); slice base 16 down/41 up=57 → arm 11 down/18 up=29; arm up runs 125.85–125.90 n3, 127.71–127.90 n10, 133.41–133.47 n4; down run 133.19–133.38 n10; ветки base onset_tail33/octave_2tau_other25; arm onset_tail21/octave_2tau_other7",
+       "report": "BTH-2M10-2026-12-17.md",
+       "new_window": true
+      }
+     ],
+     "status_note": "PILOT 2 (subharmonicLift:true in F1 precompute) applied; no visible gain on these OWNER windows (1:20/1:27/1:33/2:10 up persist); decision pending OWNER (откат/оставление)",
+     "evidence": {
+      "ledger_md": {
+       "path": "team-m/reports/pilot-sublift-2026-12-17/RETEST-01c-2026-12-17.md",
+       "sha256": "3a9b13554fef4a943709039b3d8b4636d134dd9eb476452d1bafe81899939c6d"
+      },
+      "ledger_json": {
+       "path": "team-m/reports/pilot-sublift-2026-12-17/RETEST-01c-2026-12-17.json",
+       "sha256": "f2090d5260184406369d6a78ff7311b98ca039c539ab18bbf479c651fcf6ffb6"
+      },
+      "bth_2m10_md": {
+       "path": "team-m/reports/pilot-sublift-2026-12-17/BTH-2M10-2026-12-17.md",
+       "sha256": "f233c8ed1ecb9dc7d65aead38b9652d3414910facc7459b8c12737a224d44404"
+      },
+      "bth_2m10_json": {
+       "path": "team-m/reports/pilot-sublift-2026-12-17/BTH-2M10-2026-12-17.json",
+       "sha256": "1138de883db6fcb2185447faf09e5a112c1805b236b0c9f5c48846937a961b7f"
+      }
+     }
+    }
+   ],
+   "owner_retest_01c_2026_12_17": [
+    {
+     "at": "2026-12-17T22:16:27+03:00",
+     "event": "OWNER RETEST-01c feedback (~22:05, 5 скринов BTH FULL Y) — PILOT 2: no visible gain; up persist 1:20/1:27/1:33/2:10",
+     "owner_observations": [
+      "1:20 — «верх!» (верхние остались; OWNER_CONFIRMED)",
+      "1:27 — «верх!» (OWNER_CONFIRMED)",
+      "1:33 — «два верхних рядом» (OWNER_CONFIRMED)",
+      "2:10 — «два верхних рядом на месте!» (новое окно; OWNER_CONFIRMED визуально / OBSERVATION / NEEDS_REVIEW)",
+      "до 1:04 всё отлично! (ранее) — новых проблем до 1:04 нет"
+     ],
+     "facts": [
+      "1:20: sweep P up 1→0, но arm slice up4 (79.35 Δ−0.65, 80.95 Δ+0.95, 83.94–83.96 n2; baseline slice up15); в ±0.5 c arm 0 → OWNER видит верх в срезе/вне ±0.5 c",
+      "1:27: P 0→0; arm slice up20 (base up29): runs 83.41–83.43 n2, 84.60–84.65 n3, 85.78–85.82 n3, 90.75–90.77 n2, 91.22–91.34 n7",
+      "1:33: arm P up0/down0 (sweep 7→0), но arm slice up24 (base up22): runs 91.20–91.35 n8, 93.76–93.78 n2, 95.42–95.47 n3, 95.51–95.64 n7; stab slice 15→20 worsened",
+      "2:10 (новое окно): ±0.5 c 0 oct у baseline и arm (refActive 10/47; out_while_ref_gap 31/47); slice baseline down16/up41 → arm down11/up18; arm up runs 125.85–125.90 n3, 127.71–127.90 n10, 133.41–133.47 n4; down run 133.19–133.38 n10; ветки arm onset_tail21/octave_2tau_other7/depth_conf_fail2"
+     ],
+     "new_observation_2m10": {
+      "id": "BTH-2M10",
+      "time": "2:10",
+      "time_s": 130.0,
+      "classification": "OBSERVATION",
+      "status": "NEEDS_REVIEW",
+      "owner_quote": "«два верхних рядом на месте!»",
+      "a_corpus": false,
+      "note": "вне 9 BTH-full и вне A-корпуса; новый срез ±5 c 125–135 c; ±0.5 c пуст у обоих; в срезе верхние остаются у arm (up18 vs base41; runs 127.71–127.90 n10, 133.41–133.47 n4); точный таймкод — NEEDS_REVIEW",
+      "report_md": {
+       "path": "team-m/reports/pilot-sublift-2026-12-17/BTH-2M10-2026-12-17.md",
+       "sha256": "f233c8ed1ecb9dc7d65aead38b9652d3414910facc7459b8c12737a224d44404"
+      },
+      "report_json": {
+       "path": "team-m/reports/pilot-sublift-2026-12-17/BTH-2M10-2026-12-17.json",
+       "sha256": "1138de883db6fcb2185447faf09e5a112c1805b236b0c9f5c48846937a961b7f"
+      }
+     },
+     "pilot_2_status": "applied, no visible gain on these OWNER windows; decision pending OWNER (rollback/keep; 006 не откатывает)",
+     "evidence": {
+      "ledger_md": {
+       "path": "team-m/reports/pilot-sublift-2026-12-17/RETEST-01c-2026-12-17.md",
+       "sha256": "3a9b13554fef4a943709039b3d8b4636d134dd9eb476452d1bafe81899939c6d"
+      },
+      "ledger_json": {
+       "path": "team-m/reports/pilot-sublift-2026-12-17/RETEST-01c-2026-12-17.json",
+       "sha256": "f2090d5260184406369d6a78ff7311b98ca039c539ab18bbf479c651fcf6ffb6"
+      },
+      "bth_2m10_md": {
+       "path": "team-m/reports/pilot-sublift-2026-12-17/BTH-2M10-2026-12-17.md",
+       "sha256": "f233c8ed1ecb9dc7d65aead38b9652d3414910facc7459b8c12737a224d44404"
+      },
+      "bth_2m10_json": {
+       "path": "team-m/reports/pilot-sublift-2026-12-17/BTH-2M10-2026-12-17.json",
+       "sha256": "1138de883db6fcb2185447faf09e5a112c1805b236b0c9f5c48846937a961b7f"
+      }
+     },
+     "status_note": "active/testing — PILOT 2 applied, no visible gain on these OWNER windows (1:20/1:27/1:33/2:10 up persist); decision pending"
+    }
+   ],
+   "pilot_2_revert_2026_12_17": [
+    {
+     "at": "2026-12-17T22:50:49+03:00",
+     "owner_decision": "OWNER 17.12 ~22:35 — «откат»",
+     "operator_micropack": "MICRO-PACK 04 (OPERATOR-MICRO-PACK-04-REVERT-PILOT2.md)",
+     "micropack_sha256": "64ea7e710e9101e6013d90ebbc3ebe70b50c65758733cb31ad33721cb4207fbb",
+     "baseline_restored": true,
+     "restored_at": "2026-12-17 ~22:35",
+     "verify_007": "tsc 0; vitest 10/10 108/108; src porcelain 82; subharmonicLift в git diff нет; не закоммичено (HEAD b44d2b1)",
+     "pilot_2_outcome": "rejected/reverted — visible gain none на окнах OWNER (1:04/1:20/1:27/1:33/2:01/2:10)",
+     "status_after": "open — PILOT 2 rejected/reverted; baseline restored 22:35; верхние остаются (1:20/1:27/1:33/2:10); нужен новый кандидат (UPPER-BRANCHES-2026-12-17)",
+     "note": "PILOT 2 (subharmonicLift:true) rejected/reverted by OWNER 17.12 ~22:35; operator MICRO-PACK 04; baseline restored. Верхние persist; разбор веток — UPPER-BRANCHES-2026-12-17 (onset_tail 49.2%, tolerance_first_min 29.5%, depth_conf_fail 11.5%, 2tau_other 9.8%).",
+     "upper_branches": {
+      "md": "team-m/reports/bug-profiles/bth-full-2026-12-17/upper-branches/UPPER-BRANCHES-2026-12-17.md",
+      "sha256": "4a035081470cda9afa02c76a51b35b8db8865c72485732369a6caf5b60fb9643",
+      "json_sha256": "e0095d721a2ece85eb948c4addedee69c37346b6db668182da29d8eed567288b"
+     },
+     "ledger": {
+      "md": "team-m/reports/pilot-sublift-2026-12-17/RETEST-01c-2026-12-17.md",
+      "sha256": "c2d5087c87166871baada73cb4af5c9ef64f9c107402c3b4854eda9cb660a4d3",
+      "json_sha256": "ef1259a6017b8f64fdb26fae4cb6b485d94717e45ced23169737d25c5264e245"
+     }
+    }
+   ],
+   "upper_fix_2026_12_17": [
+    {
+     "at": "2026-12-17T23:33:25+03:00",
+     "event": "UPPER-FIX offline-проработка (007 ~22:58/23:07): 18 вариантов (+base) в scratch; FINDING — winner нет",
+     "report": {
+      "md": "team-m/reports/upper-fix-2026-12-17/UPPER-FIX-2026-12-17.md",
+      "sha256": "c48c392e4da551749cb52093287e332fc7990f4b9dc0b1760bac925c87248379",
+      "json_sha256": "db418a2de24bcd5d5bb54e5e97383f48f3e96c557ece81a5599a725f976b5dae"
+     },
+     "parity_check": "PASS 25/25 (BTH-9 + BTH-2M10 + A-15; raw diff 0, stab diff 0)",
+     "variants_tried": 18,
+     "winner": null,
+     "best_partial": "guardup (existing odd-comb guardUp): rawS 20 fixed / 0 worsened, stabS 25/0, rawP 9/2 worsened (BTH-FULL-08, ADJ-92); OWNER up остаётся (19/10/21/14/10/18 vs 30/15/29/22/15/41) — критерий не выполнен",
+     "why": "up = onset_tail 49% (границы нот ±0.05 c) + tolerance_first_min 29% (τ/2) + depth_conf_fail 11% + 2tau_other 10%; tolerance<0.10/deep2tau/oddlen множат octave_down (субгармоника); одной правкой не решается",
+     "status_after": "BP-01 open (без изменений), BP-02 known-finding/open (без изменений); FINDING — нужен отдельный слой/дизайн под onset_tail; OWNER кандидатов не показываем"
+    }
+   ],
+   "upper_fix_2_2026_12_17": [
+    {
+     "at": "2026-12-17T23:39:29+03:00",
+     "event": "UPPER-FIX-2 post-processing (fold октавных серий) — FINDING: чистого winner нет",
+     "report": {
+      "md": "team-m/reports/upper-fix-2026-12-17/UPPER-FIX-2-2026-12-17.md",
+      "sha256": "287e7da959ff36de282ed326b44e33ccb4a14a392931ec0e5cb32467fbbfc206",
+      "json_sha256": "2a2f5783c46c828f9db147ed7c6b73c5b0975bdfd1829010a73c260f85d329ac"
+     },
+     "tried": "fold серий одинаковой высоты (midi ±1, ≤Lmax) между согласными соседями в другой октаве → ±12 (midi/midiF); 24 конфигурации; raw и stab; 1–3 итерации; связка с guardup.",
+     "best": "fold_raw (mr=8, exact, ctx_min=3): P fix 14/0 worsened; S fix 22/1 worsened (BTH-FULL-07); изменено 399 кадров из ~11.7k (3.4%); 1:04 down 16→3, 1:33 22/2→15/0, 2:01 15/16→10/10, 2:10 41/16→20/16, 1:27 29/4→17/7, 1:20 15/1→13/1 — не до нуля.",
+     "guardup_fold": "P 6/0, S 16/0 worsened, но OWNER up остаётся 13/10/15/14/9/15.",
+     "winner": null,
+     "status_after": "BP-01 open / BP-02 known-finding-open — без изменений; FINDING: post-processing fold частично снимает, но не обнуляет OWNER-окна без worsened; нужно решение 007/OWNER."
+    }
+   ],
+   "upper_fix_3_2026_12_17": [
+    {
+     "at": "2026-12-17T23:48:45+03:00",
+     "event": "UPPER-FIX-3 (note/segment-level reassignment + harmonic evidence) — FINDING: winner нет",
+     "report": {
+      "md": "team-m/reports/upper-fix-2026-12-17/UPPER-FIX-3-2026-12-17.md",
+      "sha256": "bb5dc19f81c7325d784b6d09862c76d7d27adccf57f2fcabe7d4a07b6bd9d40d",
+      "json_sha256": "a38b932dbf567f74998a5ad996346942391306ad5ded36959e9b6745e9aeb8fe"
+     },
+     "features": "out/feat-all.json (oF/oH/oU oddCombScore при f, f/2, 2f; pF/pH peakProminence)",
+     "tried": "seg_odd / seg_ratio: сегменты по pitch class (гэп ≤2), агрегат odd-evidence → −12/+12",
+     "result": "fixed 0 / worsened 21–23 из 25; changed 943–2572; OWNER up растёт (1:04 30→69 и т.д.)",
+     "finding": "на проблемных кадрах гармонический ряд сильнее у ВЕРХНЕЙ октавы (2:10 127.8: oF 32–134, oH 0.2–2.7, oU 50–156), т.е. признак НЕ поддерживает сдвиг к эталону 55 — похоже на артефакт границы/октавы MIDI-эталона; 1:33/1:27 смесь; 2:01 нижней октавы в спектре почти нет",
+     "winner": null,
+     "status_after": "BP-01 open / BP-02 known-finding-open — без изменений"
+    }
+   ],
+   "upper_fix_4_2026_12_17": [
+    {
+     "at": "2026-12-17T23:55:14+03:00",
+     "event": "UPPER-FIX-4: VJ-метрика на stab-контуре (что видит OWNER) — FINDING (VJ-нуля нет; fold_raw 23→13 без новых VJ)",
+     "report": {
+      "md": "team-m/reports/upper-fix-2026-12-17/UPPER-FIX-4-2026-12-17.md",
+      "sha256": "87e6aaf8eda68c8cdfda2778dd9d93fc32c146ff794638e982e0acc77412e917",
+      "json_sha256": "f98a0316ae2212f0c435e69a7053050940c681e2edacc7db9e1adcb75bae4c57"
+     },
+     "vj_baseline": "6 окон OWNER (stab): 1:04 7, 1:20 1, 1:27 3, 1:33 5, 2:01 4, 2:10 3 = 23 VJ",
+     "ref_anomalies": "2:10 127.795–127.901 (raw 67 / ref 55) — в stab непрерывный 67, ref-расхождение (не VJ); 1:33 93.099–93.461 в stab почти исчез; 1:27 91.237–91.344 и 1:33 91.243–91.349 — серии 66 (ref 55) в stab формально VJ",
+     "fold_raw_vj": "23→13 (4/1/2/3/2/1), новых VJ 0; BTH-FULL-07 VJ 11→8 (улучшение — ref worsened 124→125 артефакт); A-15 без ухудшения (ADJ-59 6→2, ADJ-71 2→1, ADJ-80 1→0)",
+     "guardup_vj": "47 VJ (хуже base 23)",
+     "winner": null,
+     "status_after": "BP-01 open / BP-02 known-finding-open — без изменений"
+    }
+   ],
+   "upper_fix_5_2026_12_17": [
+    {
+     "at": "2026-12-18T00:03:22+03:00",
+     "event": "UPPER-FIX-5: VJ-ориентированный fold (fold_pc/fold_major) — FINDING (VJ_oct→0 с collateral)",
+     "report": {
+      "md": "team-m/reports/upper-fix-2026-12-17/UPPER-FIX-5-2026-12-17.md",
+      "sha256": "bd5b83d7c1ed9d526697197dca6d3a17a65d877a20d98720078d8c5d7c0b1f75",
+      "json_sha256": "d38e68ec462ce21917331abef6c189ec1e5f0bc57955896899b9392e2b385b52"
+     },
+     "facts": "VJ_oct baseline 19 (1:04 7, 1:20 1, 1:27 3, 1:33 2, 2:01 3, 2:10 3); fold_pc(L7,pc2,gap4) 19→0, newVJ 0, changed 438 (VJ 154, ref_gap 176, ref_run 73); ref worsened 3 (BTH-FULL-06, ADJ-38, ADJ-55); fold_major(W16,L8) 19→1, changed 687, worsened 3",
+     "winner": null,
+     "status_after": "BP-01 open / BP-02 known-finding-open — без изменений"
+    }
+   ],
+   "upper_fix_6_2026_12_18": [
+    {
+     "at": "2026-12-18T00:09:11+03:00",
+     "event": "UPPER-FIX-6: note-segment majority unify — FINDING (OWNER VJ_oct 19→0, но ref worsened 3 + ref_run 70; чисто нет)",
+     "report": {
+      "md": "team-m/reports/upper-fix-2026-12-17/UPPER-FIX-6-2026-12-18.md",
+      "sha256": "e2afcb76b0239ee40292354ebf7cecfdb410a359a1f96b54913f6ae7334ccb8c",
+      "json_sha256": "6e0a6eb579a9fd4020eed664dade3ef592085acc47e6c5ec9168525c4419b1da"
+     },
+     "facts": "seg_major(pct1,th0.66,L7)→fold_pc: OWNER VJ_oct 19→0, newVJ 0, changed 705 (VJ 158, ref_gap 204, none 270, ref_run 70, other 3), ref fixed 16/worsened 3 (BTH-FULL-06, ADJ-38, ADJ-55); seg alone 19→7; seg→fold_major 19→0, worsened 4",
+     "winner": null,
+     "status_after": "BP-01 open / BP-02 known-finding-open — без изменений"
+    }
+   ],
+   "upper_fix_7_2026_12_18": [
+    {
+     "at": "2026-12-18T00:15:08+03:00",
+     "event": "UPPER-FIX-7: гармоническая улика (odd-comb f/2,f,2f) — FINDING (harmfold 19→10, ref worsened 9, ref_run 119)",
+     "report": {
+      "md": "team-m/reports/upper-fix-2026-12-17/UPPER-FIX-7-2026-12-18.md",
+      "sha256": "cac22d3b26116f0f308e4b2d3004f28d92bf531b8ed7bad2182c794819b03a9c",
+      "json_sha256": "9382d8a696aa4aadeab79e35a9e4a623df737f7e905e4f52083a9fc61eb7ff9a"
+     },
+     "facts": "harmfold(ratio1.0): OWNER VJ_oct 19→10, newVJ 0, changed 426 (VJ 126, ref_run 119, ref_gap 177, other 4), ref fixed 10 / worsened 9; остаток 10 — гармоника за run (2:10 125.79/126.2/133.4; 1:04 63.78/68.6; 2:01 118.45/121.4/125.79; 1:33 90.71); 1:04 67-раны гармоника → 79 ✓; seg_octave_harm хуже (22–27)",
+     "winner": null,
+     "status_after": "BP-01 open / BP-02 known-finding-open — без изменений"
+    }
+   ],
+   "upper_fix_8_2026_12_18": [
+    {
+     "at": "2026-12-18T00:19:10+03:00",
+     "event": "UPPER-FIX-8: peak-lattice fit — FINDING (1:04 67→79 ✓; 2:10 125.79/126.2/133.4 решётка берёт верх; segment-level 19→22–28)",
+     "report": {
+      "md": "team-m/reports/upper-fix-2026-12-17/UPPER-FIX-8-2026-12-18.md",
+      "sha256": "12fe42b81695fbbcc3011540f9d14ab22eb4ed19d56aa3d25c01da687fc36ebf",
+      "json_sha256": "caf838e7c575a7bedb3c6eced57698b74280f63f1220ed38554d9e44fbd3a814"
+     },
+     "facts": "lattice score (FFT 2048 Hann, peaks 80–4000, Σmag/k −0.5·unexp): 1:04 67-кадры sc+12(79) 0.25–0.62 > sc0 0.11–0.43 → 79 ✓; 2:10 125.789 sc0 0.61–0.73 vs sc−12 0.38–0.42 → 79 (run); 126.2 sc0 0.86–1.0; 133.4 sc0 0.55–0.65 → 81; 127.8 sc0 0.10–0.19 vs sc−12 −0.04…0.06 → 67; segment lattice_fold: VJ_oct 19→22–29, много newVJ",
+     "winner": null,
+     "status_after": "BP-01 open / BP-02 known-finding-open — без изменений"
+    }
+   ]
+  },
+  {
+   "id": "BP-02",
+   "name": "octave-down (ошибка вниз на октаву / субгармоника)",
+   "direction": "down",
+   "status": "known-finding/open — PILOT 2 rejected/reverted; baseline restored 22:35; 1:04 — серия нижних остаётся; 2:01 lower остаётся",
+   "symptoms": "Выход звучит на октаву НИЖЕ реальной ноты (−1200 ¢), часто на субгармонике/полифонии.",
+   "evidence": {
+    "A": [
+     "ADJ-11 (FTI C2 down)",
+     "ADJ-59 (ITE-K7)",
+     "ADJ-80 (BTH-K2)",
+     "ADJ-57,66,68,72 (ITE down)",
+     "ADJ-85,94,95,96 (BTH down)",
+     "ADJ-05 (legacy)",
+     "ADJ-17 (FTI C5 down)"
+    ],
+    "SYN": [
+     "SYN-07 sub−6: 178 oct-down E-кадров, 2 sustained (baseline, KNOWN-S-FINDING)",
+     "SYN-01 s14 1080 Гц range-octdown 89/89",
+     "SYN-12 octave_jump контекст"
+    ],
+    "reports": [
+     "E2-SYN-E7-REPORT-2026-12-17.md",
+     "E8-E9-REPORT-2026-12-17.md 4f6a8cbb…"
+    ],
+    "clusters": [
+     "FTI-C2",
+     "ITE-K7",
+     "ITE-K12",
+     "BTH-K2",
+     "BTH-K10"
+    ]
+   },
+   "frequency_severity": "A: 13 новых down-окна (+1 legacy) из 90; SYN-07 sub−6 — 178/375 кадров (2 sustained). Severity: высокая (sustained).",
+   "tested": [
+    {
+     "test": "E2 A1/A2/A3",
+     "outcome": "SYN-07 sub−6 не сдвинут (178/2); A2 ухудшил sub−12 (178 oct-like, 2 new sustained)"
+    },
+    {
+     "test": "E7 B1–B6",
+     "outcome": "SYN-07 sub−6 не сдвинут; стабилизация гасит одиночные кадры в ADJ-11/33/71/92/27/28/29"
+    },
+    {
+     "test": "E3/E5",
+     "outcome": "ADJ-11/59/71/80 AMBIGUOUS в E3; E8: ADJ-11/59/80 unambiguous H_fired (9/16 на ADJ-59)"
+    },
+    {
+     "test": "E8 parity",
+     "outcome": "7005/7005, probe 24+5/0"
+    },
+    {
+     "test": "E9 harm0",
+     "outcome": "FINDING: fixed_down 24, worsened_same 31 → signal NO"
+    }
+   ],
+   "candidate_next": [
+    {
+     "lever": "H_fired доминирует на down-окнах A (ADJ-11/59/80) — проверить, не в H-ветке ли уезд вниз",
+     "status": "частично проверено (E8)"
+    },
+    {
+     "lever": "tolerance/первый минимум (octave_down_tolerance_first_min) на SYN-07 sub−6: срезать SYN-07 и прогнать зеркало (не входит в 15 A-окон)",
+     "status": "не проверено"
+    },
+    {
+     "lever": "subharmonic-lift/odd-comb пороги (не дефолт бим)",
+     "status": "не проверено"
+    }
+   ],
+   "who": "006",
+   "next_action": "FINDING до нового рычага; ждёт решения OWNER",
+   "retest_01": [
+    {
+     "at": "2026-12-17T20:47:17+03:00",
+     "event": "OWNER RETEST-01 full-track BTH observations",
+     "owner_obs": [
+      "1:04 Chorus1 — нижние отскоки 3 подряд",
+      "2:01 — нижний отскок",
+      "2:25 — на октаву ниже"
+     ],
+     "status_note": "новые OWNER_CONFIRMED наблюдения на полном BTH; 1:04 — 3 подряд",
+     "evidence": "OWNER chat screenshots 17.12 ~20:xx MSK; RETEST-01 ledger §6"
+    }
+   ],
+   "retest_01_final": [
+    {
+     "at": "2026-12-17T20:52:32+03:00",
+     "event": "OWNER RETEST-01 BTH full-наблюдения (внесено; 12 скринов в чате)",
+     "owner_obs": [
+      "1:04 Chorus 1 — нижние отскоки 3 подряд (OWNER_CONFIRMED)",
+      "2:01 — нижний отскок",
+      "2:25 Bridge — на октаву ниже"
+     ],
+     "status_obs": "OWNER_CONFIRMED (screens in chat; files not saved)",
+     "evidence": {
+      "path": "team-m/reports/pilot-contour-2026-12-17/RETEST-01-2026-12-17.md",
+      "sha256": "14fa48453da1f404537ca42f19acb24b514436d8cebc8b0fc8272e7f8d4f9eb2",
+      "section": "§6 OWNER RETEST-01 + §7 RETEST-01b/rollback"
+     },
+     "next_test": "срезы ±5с BTH full подготовлены в team-m/reports/bug-profiles/bth-full-2026-12-17/ (материал; прогонов/выводов нет)"
+    }
+   ],
+   "triage_2026_12_17": [
+    {
+     "at": "2026-12-17T21:14:27+03:00",
+     "event": "OWNER GO 21:00 → BTH-full triage + OWNER screens 0:53/1:04 (~21:0x)",
+     "evidence": {
+      "triage_md": {
+       "path": "team-m/reports/bug-profiles/bth-full-2026-12-17/TRIAGE-2026-12-17.md",
+       "sha256": "73b8f5a54afd737d579ffbefc30941c09726f5c4f17bf5876c92e54d6f29f9c5"
+      },
+      "triage_json": {
+       "path": "team-m/reports/bug-profiles/bth-full-2026-12-17/TRIAGE-2026-12-17.json",
+       "sha256": "91c6fa6336bcfdb4d96a8283b2601bd562635abbb07860cb6c26127c2eed1b10"
+      },
+      "retest_01_md": {
+       "path": "team-m/reports/pilot-contour-2026-12-17/RETEST-01-2026-12-17.md",
+       "sha256": "822359292a9bb6696591c8de7a72d205c863a8183c58b15a8273570eceedbd29",
+       "section": "§8 OWNER RETEST-01b/refresh"
+      },
+      "retest_01_json": {
+       "path": "team-m/reports/pilot-contour-2026-12-17/RETEST-01-2026-12-17.json",
+       "sha256": "69fc359cfcb62de278ed2dbe4eb5186ab9c31cd9a48b34e8cc56501b8308976a"
+      }
+     },
+     "facts": [
+      "2:01 — down совпал: 6 кадров 120.565–121.099 c (e −1236.5…−1195.9¢, consec≤2); в том же окне также up 121.141–121.461 (6 кадров) — оба комментария OWNER",
+      "2:25 — down совпал: 1 кадр 144.9707 c (e=−1169.54¢; ref 81→midiF 69.30; Δ−0.021 c); ветка octave_down_prefer_harmonic 1/1=100%; contour Y ↓1; stabilize ↓0",
+      "1:04 — partial: в ±0.5 c 0 down (там 6 кадров octave_up 63.78–63.89 + 7 far 64.33–64.48); серия oct-down в срезе 62.84–63.37: 4 серии подряд (n=3/4/2/3=12 кадров, medE −1199…−1204¢) + 66.13–66.17 (n=3), ближайшая Δ−0.66 c",
+      "0:53 (новый скрин OWNER «нижний») — OWNER_CONFIRMED; совпадает с ADJ-80 (BTH 0:53, E3/E5): E5 reproduced — match octdir n=3, 53.44–53.4827 c, Δ+0.44 c, medianE −1203.87¢, inPrimary=true; raw primary octave_down 3 (ok17, small3, far1, octave_up1, silence8, out_while_ref_gap14; anomaly5); ветки ambiguous_probes_both 3/onset_tail1/other1 → E3 AMBIGUOUS; refAct 25/47=53.2%; contour ↓3/↑1; stab ↓3/↑0"
+     ],
+     "status_note": "known-finding; 1:04/1:27 — partial; 0:53 — OWNER_CONFIRMED (ADJ-80)",
+     "owner_retest_01b": "скрин 0:53 «нижний», скрин 1:04 «серия нижних» (в чате; файлы в репо не сохранялись); см. RETEST-01 §8"
+    }
+   ],
+   "pilot_2_2026_12_17": [
+    {
+     "at": "2026-12-17T22:00:24+03:00",
+     "event": "PILOT 2 applied (subharmonicLift:true in F1 precompute) — RETEST-01c pending",
+     "pilot_2": {
+      "code": "src/sandbox702/pitchline/f1-precompute.service.ts:50 BASE_PRECOMPUTE_OPTIONS = { octaveDipLift:false, subharmonicLift:true } as const; operator applied ~21:56; 007 verified: tsc 0, vitest 10/10 files/108 tests passed, src porcelain 82, F1_ALGORITHM_VERSION unchanged, not committed",
+      "candidate_basis": "LEVERS-SWEEP MD c8442624096bd4087f8674415e4195c631af28559842e5c6a249598a08340912 / JSON d9f3635ae1d5330ae5c2f203ee2a8867f75771ab42fa9cb3c368387244e1e3b9",
+      "expected": "BP-02 windows: 2:01 down 6→5 (up 6→0; net 12→5 fixed, но 4 новых down из ok 120.52–120.91 + small 1→9); 2:25 1 down→0 fixed; 0:53 (ADJ-80, A-15) primary 4→0, slice 11→0 fixed; slice overall 389→291 (fixed 7/8); A-15 exploratory: slice worsened 1 (ADJ-55 31→40; new_up17), primary ADJ-93 11→12",
+      "caveats": [
+       "2:01: 4 новых octave_down из ok (120.523–120.907 c; e +7.1…+14.7¢→−1195.9…−1197.4¢) — смотреть!",
+       "0:53 ADJ-80: fixed 4→0 P / 11→0 S (A-15 exploratory)",
+       "2:25: 1→0 fixed",
+       "A-15 slice worsened ADJ-55 31→40; primary ADJ-93 11→12",
+       "stab slice worsened 1:33 15→20, 2:14 67→68 (общий caveat sublift)"
+      ],
+      "next_test": "RETEST-01c (team-m/reports/pilot-sublift-2026-12-17/RETEST-01c-2026-12-17.md) — OWNER manual pass; 2:01 watch new lower/странности; 0:53 проверить; refresh dev page"
+     },
+     "evidence": {
+      "ledger": {
+       "path": "team-m/reports/pilot-sublift-2026-12-17/RETEST-01c-2026-12-17.md",
+       "sha256": "7481c0b2f5b098838ec0d6e138728ad09ac7645567743a36ffe3d0f9ecbcd0aa"
+      },
+      "ledger_json": {
+       "path": "team-m/reports/pilot-sublift-2026-12-17/RETEST-01c-2026-12-17.json",
+       "sha256": "f041e0ce7e67e08fe5594d1eb1b3b5f1e263f812f00b92a6280b6ff7a51cb5dd"
+      },
+      "levers_md": "c8442624096bd4087f8674415e4195c631af28559842e5c6a249598a08340912",
+      "levers_json": "d9f3635ae1d5330ae5c2f203ee2a8867f75771ab42fa9cb3c368387244e1e3b9",
+      "regress_a": "88fdcbcd26c50085c9218af9cad29e2fe37171f03d2b1f77bb3f60f3fb083770"
+     },
+     "status_note": "active/testing — PILOT 2 applied, RETEST-01c pending"
+    }
+   ],
+   "owner_retest_01c": [
+    {
+     "at": "2026-12-17T22:15:56+03:00",
+     "event": "OWNER RETEST-01c (~22:05, 5 скринов BTH FULL Y): нижние остались — 1:04 «серия нижних отскоков», 2:01 «нижний на месте!»; PILOT 2 (subharmonicLift) — no visible gain",
+     "owner_observations": [
+      {
+       "time": "1:04",
+       "quote": "«серия нижних отскоков»; «до этого момента всё отлично!» (ранее)",
+       "status": "OWNER_CONFIRMED",
+       "fact": "arm P down0/up6 = baseline (6→6 unchanged); slice down16→8/up30→25; lower series persists: down-runs 62.93–62.97 n3, 63.05–63.10 n3, 63.44–63.46 n2; far +2 P/+1 S",
+       "verdict": "unchanged/not fixed"
+      },
+      {
+       "time": "2:01",
+       "quote": "«нижний на месте!»",
+       "status": "OWNER_CONFIRMED",
+       "fact": "arm P down5/up0 (base down6/up6); lower persists: 120.523,120.672,120.693,120.885,120.907 (e −1196…−1197; 4 new down from ok); slice down6/up11 (base 16/15); OWNER прав",
+       "verdict": "unchanged/not fixed"
+      }
+     ],
+     "status_note": "PILOT 2 (subharmonicLift:true in F1 precompute) applied; no visible gain on these OWNER windows (1:04/2:01 lower persist); decision pending OWNER (откат/оставление)",
+     "evidence": {
+      "ledger_md": {
+       "path": "team-m/reports/pilot-sublift-2026-12-17/RETEST-01c-2026-12-17.md",
+       "sha256": "3a9b13554fef4a943709039b3d8b4636d134dd9eb476452d1bafe81899939c6d"
+      },
+      "ledger_json": {
+       "path": "team-m/reports/pilot-sublift-2026-12-17/RETEST-01c-2026-12-17.json",
+       "sha256": "f2090d5260184406369d6a78ff7311b98ca039c539ab18bbf479c651fcf6ffb6"
+      },
+      "bth_2m10_md": {
+       "path": "team-m/reports/pilot-sublift-2026-12-17/BTH-2M10-2026-12-17.md",
+       "sha256": "f233c8ed1ecb9dc7d65aead38b9652d3414910facc7459b8c12737a224d44404"
+      },
+      "bth_2m10_json": {
+       "path": "team-m/reports/pilot-sublift-2026-12-17/BTH-2M10-2026-12-17.json",
+       "sha256": "1138de883db6fcb2185447faf09e5a112c1805b236b0c9f5c48846937a961b7f"
+      }
+     }
+    }
+   ],
+   "owner_retest_01c_2026_12_17": [
+    {
+     "at": "2026-12-17T22:16:27+03:00",
+     "event": "OWNER RETEST-01c feedback (~22:05, 5 скринов BTH FULL Y) — PILOT 2: no visible gain; lower persist 1:04/2:01",
+     "owner_observations": [
+      "1:04 — «серия нижних отскоков»; «до 1:04 всё отлично!» (ранее)",
+      "2:01 — «нижний на месте!»",
+      "рабочий набор OWNER: 1:04,1:20,1:27,1:33,2:01,2:10 («работаем пока по этим!»)"
+     ],
+     "facts": [
+      "1:04: arm P down0/up6 = baseline 6→6 unchanged; slice down16→8/up30→25; lower series persists: down-runs 62.93–62.97 n3, 63.05–63.10 n3, 63.44–63.46 n2; far +2 P / +1 S",
+      "2:01: arm P down5/up0 (base down6/up6); lower persists at 120.523, 120.672, 120.693, 120.885, 120.907 (e −1196…−1197; 4 new from ok); slice down6/up11 (base 16/15); OWNER прав — «нижний на месте»",
+      "2:10: slice upper events persist (см. BP-01); ±0.5 c 0 у обоих"
+     ],
+     "pilot_2_status": "applied, no visible gain on these OWNER windows; decision pending OWNER (rollback/keep; 006 не откатывает)",
+     "evidence": {
+      "ledger_md": {
+       "path": "team-m/reports/pilot-sublift-2026-12-17/RETEST-01c-2026-12-17.md",
+       "sha256": "3a9b13554fef4a943709039b3d8b4636d134dd9eb476452d1bafe81899939c6d"
+      },
+      "ledger_json": {
+       "path": "team-m/reports/pilot-sublift-2026-12-17/RETEST-01c-2026-12-17.json",
+       "sha256": "f2090d5260184406369d6a78ff7311b98ca039c539ab18bbf479c651fcf6ffb6"
+      },
+      "bth_2m10_md": {
+       "path": "team-m/reports/pilot-sublift-2026-12-17/BTH-2M10-2026-12-17.md",
+       "sha256": "f233c8ed1ecb9dc7d65aead38b9652d3414910facc7459b8c12737a224d44404"
+      },
+      "bth_2m10_json": {
+       "path": "team-m/reports/pilot-sublift-2026-12-17/BTH-2M10-2026-12-17.json",
+       "sha256": "1138de883db6fcb2185447faf09e5a112c1805b236b0c9f5c48846937a961b7f"
+      }
+     },
+     "status_note": "active/testing — PILOT 2 applied, no visible gain on these OWNER windows (1:04/2:01 lower persist); decision pending"
+    }
+   ],
+   "pilot_2_revert_2026_12_17": [
+    {
+     "at": "2026-12-17T22:50:49+03:00",
+     "owner_decision": "OWNER 17.12 ~22:35 — «откат»",
+     "operator_micropack": "MICRO-PACK 04 (OPERATOR-MICRO-PACK-04-REVERT-PILOT2.md)",
+     "micropack_sha256": "64ea7e710e9101e6013d90ebbc3ebe70b50c65758733cb31ad33721cb4207fbb",
+     "baseline_restored": true,
+     "restored_at": "2026-12-17 ~22:35",
+     "verify_007": "tsc 0; vitest 10/10 108/108; src porcelain 82; subharmonicLift в git diff нет; не закоммичено (HEAD b44d2b1)",
+     "pilot_2_outcome": "rejected/reverted — visible gain none на окнах OWNER (1:04/1:20/1:27/1:33/2:01/2:10)",
+     "status_after": "known-finding/open — PILOT 2 rejected/reverted; baseline restored 22:35; 1:04 — серия нижних остаётся; 2:01 lower остаётся",
+     "note": "PILOT 2 (subharmonicLift:true) rejected/reverted by OWNER 17.12 ~22:35; operator MICRO-PACK 04; baseline restored. 1:04 серия нижних; 2:01 lower; unchanged/not fixed.",
+     "upper_branches": {
+      "md": "team-m/reports/bug-profiles/bth-full-2026-12-17/upper-branches/UPPER-BRANCHES-2026-12-17.md",
+      "sha256": "4a035081470cda9afa02c76a51b35b8db8865c72485732369a6caf5b60fb9643",
+      "json_sha256": "e0095d721a2ece85eb948c4addedee69c37346b6db668182da29d8eed567288b"
+     },
+     "ledger": {
+      "md": "team-m/reports/pilot-sublift-2026-12-17/RETEST-01c-2026-12-17.md",
+      "sha256": "c2d5087c87166871baada73cb4af5c9ef64f9c107402c3b4854eda9cb660a4d3",
+      "json_sha256": "ef1259a6017b8f64fdb26fae4cb6b485d94717e45ced23169737d25c5264e245"
+     }
+    }
+   ],
+   "upper_fix_2026_12_17": [
+    {
+     "at": "2026-12-17T23:33:25+03:00",
+     "event": "UPPER-FIX offline-проработка (007 ~22:58/23:07): 18 вариантов (+base) в scratch; FINDING — winner нет",
+     "report": {
+      "md": "team-m/reports/upper-fix-2026-12-17/UPPER-FIX-2026-12-17.md",
+      "sha256": "c48c392e4da551749cb52093287e332fc7990f4b9dc0b1760bac925c87248379",
+      "json_sha256": "db418a2de24bcd5d5bb54e5e97383f48f3e96c557ece81a5599a725f976b5dae"
+     },
+     "parity_check": "PASS 25/25 (BTH-9 + BTH-2M10 + A-15; raw diff 0, stab diff 0)",
+     "variants_tried": 18,
+     "winner": null,
+     "best_partial": "guardup (existing odd-comb guardUp): rawS 20 fixed / 0 worsened, stabS 25/0, rawP 9/2 worsened (BTH-FULL-08, ADJ-92); OWNER up остаётся (19/10/21/14/10/18 vs 30/15/29/22/15/41) — критерий не выполнен",
+     "why": "up = onset_tail 49% (границы нот ±0.05 c) + tolerance_first_min 29% (τ/2) + depth_conf_fail 11% + 2tau_other 10%; tolerance<0.10/deep2tau/oddlen множат octave_down (субгармоника); одной правкой не решается",
+     "status_after": "BP-01 open (без изменений), BP-02 known-finding/open (без изменений); FINDING — нужен отдельный слой/дизайн под onset_tail; OWNER кандидатов не показываем"
+    }
+   ],
+   "upper_fix_2_2026_12_17": [
+    {
+     "at": "2026-12-17T23:39:29+03:00",
+     "event": "UPPER-FIX-2 post-processing (fold октавных серий) — FINDING: чистого winner нет",
+     "report": {
+      "md": "team-m/reports/upper-fix-2026-12-17/UPPER-FIX-2-2026-12-17.md",
+      "sha256": "287e7da959ff36de282ed326b44e33ccb4a14a392931ec0e5cb32467fbbfc206",
+      "json_sha256": "2a2f5783c46c828f9db147ed7c6b73c5b0975bdfd1829010a73c260f85d329ac"
+     },
+     "tried": "fold серий одинаковой высоты (midi ±1, ≤Lmax) между согласными соседями в другой октаве → ±12 (midi/midiF); 24 конфигурации; raw и stab; 1–3 итерации; связка с guardup.",
+     "best": "fold_raw (mr=8, exact, ctx_min=3): P fix 14/0 worsened; S fix 22/1 worsened (BTH-FULL-07); изменено 399 кадров из ~11.7k (3.4%); 1:04 down 16→3, 1:33 22/2→15/0, 2:01 15/16→10/10, 2:10 41/16→20/16, 1:27 29/4→17/7, 1:20 15/1→13/1 — не до нуля.",
+     "guardup_fold": "P 6/0, S 16/0 worsened, но OWNER up остаётся 13/10/15/14/9/15.",
+     "winner": null,
+     "status_after": "BP-01 open / BP-02 known-finding-open — без изменений; FINDING: post-processing fold частично снимает, но не обнуляет OWNER-окна без worsened; нужно решение 007/OWNER."
+    }
+   ],
+   "upper_fix_3_2026_12_17": [
+    {
+     "at": "2026-12-17T23:48:45+03:00",
+     "event": "UPPER-FIX-3 (note/segment-level reassignment + harmonic evidence) — FINDING: winner нет",
+     "report": {
+      "md": "team-m/reports/upper-fix-2026-12-17/UPPER-FIX-3-2026-12-17.md",
+      "sha256": "bb5dc19f81c7325d784b6d09862c76d7d27adccf57f2fcabe7d4a07b6bd9d40d",
+      "json_sha256": "a38b932dbf567f74998a5ad996346942391306ad5ded36959e9b6745e9aeb8fe"
+     },
+     "features": "out/feat-all.json (oF/oH/oU oddCombScore при f, f/2, 2f; pF/pH peakProminence)",
+     "tried": "seg_odd / seg_ratio: сегменты по pitch class (гэп ≤2), агрегат odd-evidence → −12/+12",
+     "result": "fixed 0 / worsened 21–23 из 25; changed 943–2572; OWNER up растёт (1:04 30→69 и т.д.)",
+     "finding": "на проблемных кадрах гармонический ряд сильнее у ВЕРХНЕЙ октавы (2:10 127.8: oF 32–134, oH 0.2–2.7, oU 50–156), т.е. признак НЕ поддерживает сдвиг к эталону 55 — похоже на артефакт границы/октавы MIDI-эталона; 1:33/1:27 смесь; 2:01 нижней октавы в спектре почти нет",
+     "winner": null,
+     "status_after": "BP-01 open / BP-02 known-finding-open — без изменений"
+    }
+   ],
+   "upper_fix_4_2026_12_17": [
+    {
+     "at": "2026-12-17T23:55:14+03:00",
+     "event": "UPPER-FIX-4: VJ-метрика на stab-контуре (что видит OWNER) — FINDING (VJ-нуля нет; fold_raw 23→13 без новых VJ)",
+     "report": {
+      "md": "team-m/reports/upper-fix-2026-12-17/UPPER-FIX-4-2026-12-17.md",
+      "sha256": "87e6aaf8eda68c8cdfda2778dd9d93fc32c146ff794638e982e0acc77412e917",
+      "json_sha256": "f98a0316ae2212f0c435e69a7053050940c681e2edacc7db9e1adcb75bae4c57"
+     },
+     "vj_baseline": "6 окон OWNER (stab): 1:04 7, 1:20 1, 1:27 3, 1:33 5, 2:01 4, 2:10 3 = 23 VJ",
+     "ref_anomalies": "2:10 127.795–127.901 (raw 67 / ref 55) — в stab непрерывный 67, ref-расхождение (не VJ); 1:33 93.099–93.461 в stab почти исчез; 1:27 91.237–91.344 и 1:33 91.243–91.349 — серии 66 (ref 55) в stab формально VJ",
+     "fold_raw_vj": "23→13 (4/1/2/3/2/1), новых VJ 0; BTH-FULL-07 VJ 11→8 (улучшение — ref worsened 124→125 артефакт); A-15 без ухудшения (ADJ-59 6→2, ADJ-71 2→1, ADJ-80 1→0)",
+     "guardup_vj": "47 VJ (хуже base 23)",
+     "winner": null,
+     "status_after": "BP-01 open / BP-02 known-finding-open — без изменений"
+    }
+   ],
+   "upper_fix_5_2026_12_17": [
+    {
+     "at": "2026-12-18T00:03:22+03:00",
+     "event": "UPPER-FIX-5: VJ-ориентированный fold (fold_pc/fold_major) — FINDING (VJ_oct→0 с collateral)",
+     "report": {
+      "md": "team-m/reports/upper-fix-2026-12-17/UPPER-FIX-5-2026-12-17.md",
+      "sha256": "bd5b83d7c1ed9d526697197dca6d3a17a65d877a20d98720078d8c5d7c0b1f75",
+      "json_sha256": "d38e68ec462ce21917331abef6c189ec1e5f0bc57955896899b9392e2b385b52"
+     },
+     "facts": "VJ_oct baseline 19 (1:04 7, 1:20 1, 1:27 3, 1:33 2, 2:01 3, 2:10 3); fold_pc(L7,pc2,gap4) 19→0, newVJ 0, changed 438 (VJ 154, ref_gap 176, ref_run 73); ref worsened 3 (BTH-FULL-06, ADJ-38, ADJ-55); fold_major(W16,L8) 19→1, changed 687, worsened 3",
+     "winner": null,
+     "status_after": "BP-01 open / BP-02 known-finding-open — без изменений"
+    }
+   ],
+   "upper_fix_6_2026_12_18": [
+    {
+     "at": "2026-12-18T00:09:11+03:00",
+     "event": "UPPER-FIX-6: note-segment majority unify — FINDING (OWNER VJ_oct 19→0, но ref worsened 3 + ref_run 70; чисто нет)",
+     "report": {
+      "md": "team-m/reports/upper-fix-2026-12-17/UPPER-FIX-6-2026-12-18.md",
+      "sha256": "e2afcb76b0239ee40292354ebf7cecfdb410a359a1f96b54913f6ae7334ccb8c",
+      "json_sha256": "6e0a6eb579a9fd4020eed664dade3ef592085acc47e6c5ec9168525c4419b1da"
+     },
+     "facts": "seg_major(pct1,th0.66,L7)→fold_pc: OWNER VJ_oct 19→0, newVJ 0, changed 705 (VJ 158, ref_gap 204, none 270, ref_run 70, other 3), ref fixed 16/worsened 3 (BTH-FULL-06, ADJ-38, ADJ-55); seg alone 19→7; seg→fold_major 19→0, worsened 4",
+     "winner": null,
+     "status_after": "BP-01 open / BP-02 known-finding-open — без изменений"
+    }
+   ],
+   "upper_fix_7_2026_12_18": [
+    {
+     "at": "2026-12-18T00:15:08+03:00",
+     "event": "UPPER-FIX-7: гармоническая улика (odd-comb f/2,f,2f) — FINDING (harmfold 19→10, ref worsened 9, ref_run 119)",
+     "report": {
+      "md": "team-m/reports/upper-fix-2026-12-17/UPPER-FIX-7-2026-12-18.md",
+      "sha256": "cac22d3b26116f0f308e4b2d3004f28d92bf531b8ed7bad2182c794819b03a9c",
+      "json_sha256": "9382d8a696aa4aadeab79e35a9e4a623df737f7e905e4f52083a9fc61eb7ff9a"
+     },
+     "facts": "harmfold(ratio1.0): OWNER VJ_oct 19→10, newVJ 0, changed 426 (VJ 126, ref_run 119, ref_gap 177, other 4), ref fixed 10 / worsened 9; остаток 10 — гармоника за run (2:10 125.79/126.2/133.4; 1:04 63.78/68.6; 2:01 118.45/121.4/125.79; 1:33 90.71); 1:04 67-раны гармоника → 79 ✓; seg_octave_harm хуже (22–27)",
+     "winner": null,
+     "status_after": "BP-01 open / BP-02 known-finding-open — без изменений"
+    }
+   ],
+   "upper_fix_8_2026_12_18": [
+    {
+     "at": "2026-12-18T00:19:10+03:00",
+     "event": "UPPER-FIX-8: peak-lattice fit — FINDING (1:04 67→79 ✓; 2:10 125.79/126.2/133.4 решётка берёт верх; segment-level 19→22–28)",
+     "report": {
+      "md": "team-m/reports/upper-fix-2026-12-17/UPPER-FIX-8-2026-12-18.md",
+      "sha256": "12fe42b81695fbbcc3011540f9d14ab22eb4ed19d56aa3d25c01da687fc36ebf",
+      "json_sha256": "caf838e7c575a7bedb3c6eced57698b74280f63f1220ed38554d9e44fbd3a814"
+     },
+     "facts": "lattice score (FFT 2048 Hann, peaks 80–4000, Σmag/k −0.5·unexp): 1:04 67-кадры sc+12(79) 0.25–0.62 > sc0 0.11–0.43 → 79 ✓; 2:10 125.789 sc0 0.61–0.73 vs sc−12 0.38–0.42 → 79 (run); 126.2 sc0 0.86–1.0; 133.4 sc0 0.55–0.65 → 81; 127.8 sc0 0.10–0.19 vs sc−12 −0.04…0.06 → 67; segment lattice_fold: VJ_oct 19→22–29, много newVJ",
+     "winner": null,
+     "status_after": "BP-01 open / BP-02 known-finding-open — без изменений"
+    }
+   ]
+  },
+  {
+   "id": "BP-03",
+   "name": "polyphony / hesitation (мешкование, полифония)",
+   "direction": "na",
+   "status": "open",
+   "symptoms": "На многоголосии/переходах детектор «мечется» между октавами, тормозит, выход фрагментирован.",
+   "evidence": {
+    "A": [
+     "ADJ-10,14 (FTI two_voice)",
+     "ADJ-16 (FTI split)",
+     "ITE полифония/мешкование 15 окон (seq 03,04,05,06,07,09,12,17,18,20,21,23,24,25,26)",
+     "BTH na/наблюдения 10 (seq 01–06,17–20)",
+     "ADJ-45 (ITE-16 NEEDS_REVIEW)"
+    ],
+    "SYN": [
+     "SYN-09 (полифония/рык, 193 other в F1RT)",
+     "SYN-11 (28 inherited)"
+    ],
+    "reports": [
+     "E1 cf734f3e…",
+     "E3-E5-REPORT 5003f4c1…"
+    ],
+    "clusters": [
+     "FTI-C1",
+     "FTI-C5",
+     "ITE-K1..K6",
+     "BTH-K1",
+     "BTH-K8"
+    ]
+   },
+   "frequency_severity": "A: 51 новых не-октавных окон (двуголосье 2, расщепление 1, наблюдения 48); SYN-09 — largest other bucket. Severity: средняя/высокая (на экране «мешкование»).",
+   "tested": [
+    {
+     "test": "E3/E5 на A (ADJ-55 «не может отойти от полифонии»)",
+     "outcome": "E3: fundamental_ok (0 event в ±0.5с, refAct 7/47=14.9% — ниже floor); E5 partial (предикат в срезе Δ−1.61 с)"
+    },
+    {
+     "test": "E8/E9",
+     "outcome": "E8 ADJ-55 fundamental_ok (не в числителе); E9 unchanged 7/7 кадров, no effect"
+    }
+   ],
+   "candidate_next": [
+    {
+     "lever": "MIDI-эталон на полифонических местах разрежен → нужна multi-note reference политика (сейчас приоритет длиннейшая/tie выше)",
+     "status": "не проверено"
+    },
+    {
+     "lever": "двуголосые FTI ADJ-10/14 (two_voice, не вошли в 15) прогнать срезами",
+     "status": "не проверено"
+    },
+    {
+     "lever": "сравнить raw vs contour/stabilize на полифонии (в E3 stab-колонка)",
+     "status": "частично (stab-колонка есть в JSON)"
+    }
+   ],
+   "who": "006",
+   "next_action": "расширить выборку A на two_voice/split при следующем GO"
+  },
+  {
+   "id": "BP-04",
+   "name": "rasp / bridge (рык, бридж)",
+   "direction": "na",
+   "status": "open (3:00-шум-наблюдение не подтверждён: аудио не шум; OWNER «шума нет» после отката P1)",
+   "symptoms": "На рычащих/хриплых участках (бридж FTI 2:03/2:11) детектор даёт скачки октав/пустоту.",
+   "evidence": {
+    "A": [
+     "FTI ADJ-10 (2:03? по реестру seq 4 0:47 two_voice), ADJ-14 (1:31 two_voice)",
+     "_WINDOWS.md FTI 2:03/2:11 отметки OWNER (см. notes)"
+    ],
+    "SYN": [
+     "SYN-09 (рык/полифония)",
+     "SYN-11"
+    ],
+    "reports": [
+     "E1 cf734f3e…",
+     "upcoming-notes.ts комментарий :211-213 (рычащие участки, depth 0.44–0.53)"
+    ],
+    "clusters": [
+     "FTI-C1",
+     "FTI-C4"
+    ]
+   },
+   "frequency_severity": "точно не установлено (2 FTI окна + SYN-09); severity средняя.",
+   "tested": [
+    {
+     "test": "E2/E7 на SYN-09",
+     "outcome": "A2/A3: SYN-09 регрессия; B1–B6: SYN-09 пограничные изменения"
+    },
+    {
+     "test": "E3/E5 ADJ-33 (FTI 0:29?)",
+     "outcome": "n/a"
+    }
+   ],
+   "candidate_next": [
+    {
+     "lever": "отдельный срез FTI 2:03/2:11 + raw/st树的 depth/amb/rms профиль (не проверено)",
+     "status": "не проверено"
+    },
+    {
+     "lever": "maxDepth 0.8 и depth>0.5 conf-обрезка на рыке (в E3 depth_conf_fail счётчик есть)",
+     "status": "не проверено"
+    }
+   ],
+   "who": "006",
+   "next_action": "нужен срез FTI 2:03/2:11 (не в 15 выборке)",
+   "retest_01": [
+    {
+     "at": "2026-12-17T20:47:17+03:00",
+     "event": "OWNER RETEST-01: шум в конце BTH 3:00",
+     "owner_obs": [
+      "3:00 (конец трека, после 2:55 A-выборки) — «вот тут в конце шум!»"
+     ],
+     "status_note": "наблюдение OWNER; атрибуция не установлена (BP-04/BP-07); вне A-корпуса",
+     "evidence": "OWNER chat screenshot; RETEST-01 ledger §6"
+    }
+   ],
+   "retest_01_final": [
+    {
+     "at": "2026-12-17T20:52:32+03:00",
+     "event": "OWNER RETEST-01: 3:00 «в конце трека шум» — отдельное наблюдение (кандидат на триаж)",
+     "owner_obs": [
+      "3:00 (конец трека, вне A-корпуса: A до 2:55) — «вот тут в конце шум!»"
+     ],
+     "status_obs": "OBSERVATION; атрибуция не установлена; кандидат на триаж (BP-04/BP-07)",
+     "evidence": {
+      "path": "team-m/reports/pilot-contour-2026-12-17/RETEST-01-2026-12-17.md",
+      "sha256": "14fa48453da1f404537ca42f19acb24b514436d8cebc8b0fc8272e7f8d4f9eb2",
+      "section": "§6 OWNER RETEST-01 + §7 RETEST-01b/rollback"
+     },
+     "next_test": "для 3:00 подготовлен отдельный срез конца трека 2:50–3:16 в bth-full-2026-12-17/slices/ (материал; без прогонов/выводов)"
+    }
+   ],
+   "triage_2026_12_17": [
+    {
+     "at": "2026-12-17T21:14:27+03:00",
+     "event": "BTH-full triage 3:00 end (2:50–3:16) + OWNER 21:0x «шума нет»",
+     "evidence": {
+      "triage_md": {
+       "path": "team-m/reports/bug-profiles/bth-full-2026-12-17/TRIAGE-2026-12-17.md",
+       "sha256": "73b8f5a54afd737d579ffbefc30941c09726f5c4f17bf5876c92e54d6f29f9c5"
+      },
+      "triage_json": {
+       "path": "team-m/reports/bug-profiles/bth-full-2026-12-17/TRIAGE-2026-12-17.json",
+       "sha256": "91c6fa6336bcfdb4d96a8283b2601bd562635abbb07860cb6c26127c2eed1b10"
+      },
+      "retest_01_md": {
+       "path": "team-m/reports/pilot-contour-2026-12-17/RETEST-01-2026-12-17.md",
+       "sha256": "822359292a9bb6696591c8de7a72d205c863a8183c58b15a8273570eceedbd29",
+       "section": "§8 OWNER RETEST-01b/refresh"
+      },
+      "retest_01_json": {
+       "path": "team-m/reports/pilot-contour-2026-12-17/RETEST-01-2026-12-17.json",
+       "sha256": "69fc359cfcb62de278ed2dbe4eb5186ab9c31cd9a48b34e8cc56501b8308976a"
+      }
+     },
+     "facts": [
+      "3:00 end (BTH-FULL-09): на 179.5–180.5 c — тональный голос/звук (RMS 0.043–0.084; FFT-пики ~1.55–1.63 кГц; flatness 0.086–0.24), аудио-шума/глитча нет",
+      "MIDI-эталон в паузе (177.66–180.63): refAct 0/47 → 47/47 кадров out_while_ref_gap, anomaly 0, octave-аномалий в ±0.5 c нет; детектор voiced 47/47 с нестабильной высотой (midi 40–81, 12 уникальных, 34 смены/47 кадров, 26 скачков ≥6 полутонов) — факт, не octave-аномалия",
+      "хвост: последний voiced 183.632 c (MIDI last note 183.378); RMS<0.012 после 183.5 c (0.0112), <0.002 к 184.9 c, ≈0 с 190 c; voiced/аномалий в хвосте 0; весь срез: 32 anomaly-кадра (14 oct↓, 3 oct↑, 8 gross, 5 far) на 170.62–182.33 при активных нотах, не в хвосте",
+      "OWNER 21:0x после отката P1: «шума нет! линии убрали! красавчик!» — 3:00-«шум» как аудио-факт не подтверждён (вероятно визуальные P1-штрихи; атрибуция не установлена)"
+     ],
+     "status_note": "open (3:00-шум-наблюдение не подтверждён: аудио не шум; OWNER «шума нет» после отката P1)"
+    }
+   ]
+  },
+  {
+   "id": "BP-05",
+   "name": "onset/tail / no-signal / start-of-chorus (начало сигнала, пропуск старта)",
+   "direction": "na",
+   "status": "open",
+   "symptoms": "На старте фразы/припева сигнал отсутствует или хвост окна даёт ложный voiced; first-voiced после тишины с ошибкой.",
+   "evidence": {
+    "A": [
+     "ITE ADJ-38 (0:54 «начинает петь, сигнала нет»)",
+     "ITE ADJ-33 (0:29 «не может быстро вернуться назад»)",
+     "ITE ADJ-55 (1:49)",
+     "BTH ADJ-75/76 (0:22→0:25 нижняя нота)"
+    ],
+    "SYN": [
+     "SYN-08 (5 повторов; first-voiced [7.36,13.74,6.26,11.91,26.26]¢, 5-й >25; inherited 2/117)",
+     "SYN-11 inherited 28"
+    ],
+    "reports": [
+     "E8-E9-REPORT 4f6a8cbb… (§ SYN-08 отдельно)",
+     "702_1-E3-E5-VERIFY 05d7c0da…"
+    ],
+    "clusters": [
+     "ITE-K1",
+     "ITE-K3",
+     "ITE-K6",
+     "BTH-K1"
+    ]
+   },
+   "frequency_severity": "SYN-08: baseline FAIL (1 из 5 повторов >25¢); A: 7 na-окна в выборке; severity средняя/высокая.",
+   "tested": [
+    {
+     "test": "E3/E5 A",
+     "outcome": "ADJ-38 E3 fundamental_ok при refAct 1/47 (MIDI-разрыв), E5 partial; ADJ-33 E5 reproduced (D2, n=2, Δ−0.20); ADJ-75/76 E3 fundamental_ok, E5 ADJ-76 reproduced OK2"
+    },
+    {
+     "test": "E8/E9",
+     "outcome": "E8 ADJ-93 onset_tail 11/12 (residual); E9 нет octave-переходов"
+    },
+    {
+     "test": "E2/E7",
+     "outcome": "SYN-08 не изменился ни одним плечом A1–A3/B1–B6"
+    }
+   ],
+   "candidate_next": [
+    {
+     "lever": "first-voiced порог/стартовая задержка (start-of-chorus) — проверить lineConfFloor на первых кадрах",
+     "status": "не проверено"
+    },
+    {
+     "lever": "inherited frames (2/117) — хвост окна 2048 на границе ноты; проверить отсечку хвоста",
+     "status": "не проверено"
+    },
+    {
+     "lever": "ADJ-38/55 низкое MIDI-покрытие → нужен FULL-прогон трека (не заявлен в E5)",
+     "status": "не проверено"
+    }
+   ],
+   "who": "006",
+   "next_action": "нужны решения OWNER: full-track прогон A или новая SYN-спека onset"
+  },
+  {
+   "id": "BP-06",
+   "name": "missed lower notes / short fragments (пропуск нижних нот, короткие фрагменты)",
+   "direction": "down",
+   "status": "open (P1 rejected→REVERTED; OWNER_CONFIRMED откат; missed notes/short fragments открыт)",
+   "symptoms": "Нижняя нота не зафиксирована (missed) или короткий фрагмент пропадает; на следующей фразе нота есть.",
+   "evidence": {
+    "A": [
+     "BTH ADJ-75 (0:22 «нижнюю ноту пропустил»)",
+     "ADJ-76 (0:25 «вот она»)",
+     "ADJ-92 (2:25)",
+     "ADJ-93 (2:28)"
+    ],
+    "SYN": [
+     "SYN-08 missed-кадры",
+     "SYN-09 missed 128 (F1RT)"
+    ],
+    "reports": [
+     "E3-E5-REPORT 5003f4c1…",
+     "E8-E9-REPORT 4f6a8cbb…"
+    ],
+    "clusters": [
+     "BTH-K1",
+     "BTH-K8"
+    ]
+   },
+   "frequency_severity": "A: 4 окна в 15; severity средняя.",
+   "tested": [
+    {
+     "test": "E3/E5",
+     "outcome": "ADJ-75/76 E3 fundamental_ok (0 event); E5 ADJ-76 reproduced OK2, ADJ-75 partial"
+    },
+    {
+     "test": "E8",
+     "outcome": "ADJ-76 fundamental_ok; ADJ-93 onset_tail residual; E9 missed 0 во всех 15"
+    }
+   ],
+   "candidate_next": [
+    {
+     "lever": "minRms 0.012 / depth>0.5 на коротких нижних нотах (missed при rms низком?)",
+     "status": "не проверено"
+    },
+    {
+     "lever": "BTH 0:22→0:25: увеличить выборку/сравнить raw vs stab (stab-колонка)",
+     "status": "частично"
+    }
+   ],
+   "who": "006",
+   "next_action": "при следующем GO: срезы BTH 0:22–0:25, 2:25–2:28 с ref MIDI",
+   "retest_01": [
+    {
+     "at": "2026-12-17T20:32:11+03:00",
+     "event": "Pilot P1 applied (operator) → RETEST-01 pending/частично",
+     "status": "active_retest_pending",
+     "details": "Пилот P1 (render-only: core.ts unnotedSegments + PitchCanvas тонкие штрихи для коротких voiced-сегментов без ноты) применён оператором. Ожидания RETEST-01: ADJ-92 BTH 2:25 (offline probe: 4 unnoted-сегмента в ±0.5с → штрих ожидается, fixed-кандидат); ADJ-93 BTH 2:28 (0 в ±0.5с → unchanged-кандидат); ADJ-75 0:22 (0); ADJ-76 0:25 (1 → штрих). UI-проход не выполнен (fresh context = welcome/auth) — нужен OWNER. BP-06 фикс-критерий = штрих в коротком/фрагментированном окне; worsened = «пыль»/конфликт с плашками.",
+     "evidence": {
+      "PILOT-01-APPLIED": {
+       "path": "team-m/reports/pilot-contour-2026-12-17/PILOT-01-APPLIED-2026-12-17.md",
+       "sha256": "4dd93179f9d8f0bd17e8e50b7b449ce429314b9c9a735edbe035f9cd6ba36262"
+      },
+      "RETEST-01": {
+       "path": "team-m/reports/pilot-contour-2026-12-17/RETEST-01-2026-12-17.md",
+       "sha256": "ef7717580bf349fb8c0061c0c314295f84400915602ab8a282cafca3153cadb0"
+      },
+      "render-probe": "team-m/reports/pilot-contour-2026-12-17/render-probe/unnoted-segments-probe.json"
+     }
+    },
+    {
+     "at": "2026-12-17T20:47:17+03:00",
+     "event": "Pilot P1 OWNER RETEST-01 verdict: worsened (лишние линии)",
+     "owner_obs": [
+      "0:45 — «появились какие-то линии»",
+      "1:21 — «лишне линии нужно убрать»"
+     ],
+     "status_note": "P1 render-only штрихи `unnotedSegments` отвергнуты OWNER (лишние тонкие линии/пыль); требуется убрать/переработать (решение 007/OWNER); RETEST-01 статус: worsened",
+     "evidence": "PILOT-01-APPLIED SHA 4dd93179…; RETEST-01 ledger §6; OWNER chat screenshots"
+    }
+   ],
+   "retest_01_final": [
+    {
+     "at": "2026-12-17T20:52:32+03:00",
+     "event": "Pilot P1 (тонкие штрихи unnotedSegments): OWNER tested → worsened → REVERTED; rejected; не закреплять",
+     "owner_obs": [
+      "0:45 — «появились какие-то линии»",
+      "1:21 — «лишне линии нужно убрать»"
+     ],
+     "rollback": {
+      "core.ts": "9606ec37…",
+      "PitchCanvas.tsx": "6f8ef4a5…",
+      "f1-fragments.test.ts": "DELETED",
+      "tsc": "0",
+      "vitest": "7 files / 81 tests passed",
+      "srcPorcelain": 82
+     },
+     "evidence": {
+      "path": "team-m/reports/pilot-contour-2026-12-17/RETEST-01-2026-12-17.md",
+      "sha256": "14fa48453da1f404537ca42f19acb24b514436d8cebc8b0fc8272e7f8d4f9eb2",
+      "section": "§6 OWNER RETEST-01 + §7 RETEST-01b/rollback"
+     },
+     "next_test": "жду OWNER_CONFIRMED после refresh (линии ушли; unchanged vs baseline); к P1 не возвращаться без нового дизайна/GO"
+    }
+   ],
+   "triage_2026_12_17": [
+    {
+     "at": "2026-12-17T21:14:27+03:00",
+     "event": "Pilot P1 (штрихи unnotedSegments) — OWNER подтвердил откат (17.12 ~21:0x): «шума нет! линии убрали! красавчик!»",
+     "evidence": {
+      "triage_md": {
+       "path": "team-m/reports/bug-profiles/bth-full-2026-12-17/TRIAGE-2026-12-17.md",
+       "sha256": "73b8f5a54afd737d579ffbefc30941c09726f5c4f17bf5876c92e54d6f29f9c5"
+      },
+      "triage_json": {
+       "path": "team-m/reports/bug-profiles/bth-full-2026-12-17/TRIAGE-2026-12-17.json",
+       "sha256": "91c6fa6336bcfdb4d96a8283b2601bd562635abbb07860cb6c26127c2eed1b10"
+      },
+      "retest_01_md": {
+       "path": "team-m/reports/pilot-contour-2026-12-17/RETEST-01-2026-12-17.md",
+       "sha256": "822359292a9bb6696591c8de7a72d205c863a8183c58b15a8273570eceedbd29",
+       "section": "§8 OWNER RETEST-01b/refresh"
+      },
+      "retest_01_json": {
+       "path": "team-m/reports/pilot-contour-2026-12-17/RETEST-01-2026-12-17.json",
+       "sha256": "69fc359cfcb62de278ed2dbe4eb5186ab9c31cd9a48b34e8cc56501b8308976a"
+      }
+     },
+     "facts": [
+      "P1 rejected/worsened → REVERTED (MICRO-PACK 02): линии ушли; полотно как до пилота; OWNER_CONFIRMED 17.12 ~21:0x",
+      "missed lower notes / short fragments: исправление не принято; P1 не закреплять; проблема остаётся открытой",
+      "BTH full triage 9 окон: fresh observation candidates — 02/04/05/06/07/08; 01/03 partial; 09 end"
+     ],
+     "status_note": "open (P1 rejected→REVERTED; OWNER_CONFIRMED откат; missed notes/short fragments открыт)"
+    }
+   ]
+  },
+  {
+   "id": "BP-07",
+   "name": "contour display / axis / corridor («скученность» контура)",
+   "direction": "na",
+   "status": "open (P1 rejected→REVERTED; OWNER_CONFIRMED откат; axis/скорость не менялись; contour display открыт)",
+   "symptoms": "Видимый контур «скучен»/прижат по вертикали (BTH 0:28), ось/коридор отображения не отражает реальный разброс.",
+   "evidence": {
+    "A": [
+     "BTH ADJ-77 (0:28 na)",
+     "_WINDOWS.md BTH примечания"
+    ],
+    "SYN": [
+     "SYN-10/11 контекст (контурные параметры variant Y)"
+    ],
+    "reports": [
+     "E1 cf734f3e… (контур variant Y)",
+     "buildContour.ts/f1-source.ts"
+    ],
+    "clusters": [
+     "BTH-K1"
+    ]
+   },
+   "frequency_severity": "1 наблюдение OWNER; severity низкая/средняя (продуктовое отображение, не детектор).",
+   "tested": [
+    {
+     "test": "E3 stab/contour колонки (вторично)",
+     "outcome": "stab гасит одиночные октавы; contour в основном повторяет raw"
+    }
+   ],
+   "candidate_next": [
+    {
+     "lever": "проверить сжатие/ось LineV2 на BTH 0:28 (продуктовый трек, не детектор)",
+     "status": "не проверено"
+    },
+    {
+     "lever": "сравнить point.cents vs midiF по кадрам на этом участке",
+     "status": "не проверено"
+    }
+   ],
+   "who": "006 + OWNER (скрин)",
+   "next_action": "отдельный продуктовый трек; нужен скрин BTH 0:28",
+   "retest_01": [
+    {
+     "at": "2026-12-17T20:32:11+03:00",
+     "event": "Pilot P1 applied (operator) → RETEST-01 pending/частично",
+     "status": "open_product_not_covered",
+     "details": "Пилот P1 — render-only штрихи unnoted-сегментов; **axis/скорость/«скученность»/коридор НЕ трогает**. Окно BTH 0:28 (ADJ-77) в RETEST-01 ожидается unchanged; если изменилось — worsened/new (не ожидается). ADJ-77 не входит в 15-выборку E3/E5 → offline logic probe для него не строился; нужен скрин OWNER (продуктовый трек).",
+     "evidence": {
+      "PILOT-01-APPLIED": {
+       "path": "team-m/reports/pilot-contour-2026-12-17/PILOT-01-APPLIED-2026-12-17.md",
+       "sha256": "4dd93179f9d8f0bd17e8e50b7b449ce429314b9c9a735edbe035f9cd6ba36262"
+      },
+      "RETEST-01": {
+       "path": "team-m/reports/pilot-contour-2026-12-17/RETEST-01-2026-12-17.md",
+       "sha256": "ef7717580bf349fb8c0061c0c314295f84400915602ab8a282cafca3153cadb0"
+      }
+     }
+    },
+    {
+     "at": "2026-12-17T20:47:17+03:00",
+     "event": "Pilot P1 OWNER RETEST-01 verdict: worsened (лишние линии); axis/скученность не трогались",
+     "owner_obs": [
+      "0:45 — «появились какие-то линии»",
+      "1:21 — «лишне линии нужно убрать»",
+      "3:00 — шум в конце (BP-04/BP-07)"
+     ],
+     "status_note": "P1 штрихи (render-only) отвергнуты OWNER (лишние линии); axis/скорость/«скученность» пилот НЕ менял; 0:28 (ADJ-77) в скринах OWNER не фигурирует; требуется откат/переработка штрихов",
+     "evidence": "RETEST-01 ledger §6; OWNER chat screenshots"
+    }
+   ],
+   "retest_01_final": [
+    {
+     "at": "2026-12-17T20:52:32+03:00",
+     "event": "Pilot P1 (тонкие штрихи unnotedSegments): OWNER tested → worsened → REVERTED; rejected; не закреплять (axis/скорость пилот НЕ менял)",
+     "owner_obs": [
+      "0:45 — «появились какие-то линии»",
+      "1:21 — «лишне линии нужно убрать»",
+      "3:00 — шум в конце (BP-04/BP-07; атрибуция не установлена, кандидат на триаж)"
+     ],
+     "rollback": {
+      "core.ts": "9606ec37…",
+      "PitchCanvas.tsx": "6f8ef4a5…",
+      "f1-fragments.test.ts": "DELETED",
+      "tsc": "0",
+      "vitest": "7 files / 81 tests passed",
+      "srcPorcelain": 82
+     },
+     "evidence": {
+      "path": "team-m/reports/pilot-contour-2026-12-17/RETEST-01-2026-12-17.md",
+      "sha256": "14fa48453da1f404537ca42f19acb24b514436d8cebc8b0fc8272e7f8d4f9eb2",
+      "section": "§6 OWNER RETEST-01 + §7 RETEST-01b/rollback"
+     },
+     "next_test": "жду OWNER_CONFIRMED после refresh (линии ушли; полотно как до пилота, unchanged vs baseline); axis/скученность 0:28 отдельно (не покрыто P1)"
+    }
+   ],
+   "triage_2026_12_17": [
+    {
+     "at": "2026-12-17T21:14:27+03:00",
+     "event": "Pilot P1 rejected/reverted OWNER_CONFIRMED (линии ушли) + BTH-full triage 3:00",
+     "evidence": {
+      "triage_md": {
+       "path": "team-m/reports/bug-profiles/bth-full-2026-12-17/TRIAGE-2026-12-17.md",
+       "sha256": "73b8f5a54afd737d579ffbefc30941c09726f5c4f17bf5876c92e54d6f29f9c5"
+      },
+      "triage_json": {
+       "path": "team-m/reports/bug-profiles/bth-full-2026-12-17/TRIAGE-2026-12-17.json",
+       "sha256": "91c6fa6336bcfdb4d96a8283b2601bd562635abbb07860cb6c26127c2eed1b10"
+      },
+      "retest_01_md": {
+       "path": "team-m/reports/pilot-contour-2026-12-17/RETEST-01-2026-12-17.md",
+       "sha256": "822359292a9bb6696591c8de7a72d205c863a8183c58b15a8273570eceedbd29",
+       "section": "§8 OWNER RETEST-01b/refresh"
+      },
+      "retest_01_json": {
+       "path": "team-m/reports/pilot-contour-2026-12-17/RETEST-01-2026-12-17.json",
+       "sha256": "69fc359cfcb62de278ed2dbe4eb5186ab9c31cd9a48b34e8cc56501b8308976a"
+      }
+     },
+     "facts": [
+      "OWNER 21:0x: «уже лучше», «шума нет! линии убрали! красавчик!» → откат P1 подтверждён; axis/скорость/«скученность» пилот не менял",
+      "3:00 (BTH-FULL-09): в ±0.5 c 47/47 out_while_ref_gap (MIDI-пауза), anomaly 0; аудио — тональный голос, хвост→тишина (≈0 с 190 c); voiced/аномалий в хвосте 0; аудио-шум не подтверждён",
+      "BTH full triage: 6/8 octave-окон совпали с OWNER в ±0.5 c (1:20,1:33,2:01,2:14,2:16,2:25); 1:04/1:27 partial (серия/событие в срезе вне ±0.5 c)"
+     ],
+     "status_note": "open (P1 rejected→REVERTED; OWNER_CONFIRMED откат; axis/скорость не менялись; contour display открыт)"
+    }
+   ]
+  },
+  {
+   "id": "BP-08",
+   "name": "product TrackMap / timecode",
+   "direction": "na",
+   "status": "open",
+   "symptoms": "TrackMap показывает не ту секцию, тайм-код расходится (FTI 0:41 / 2:55; серия 1 аннулирована).",
+   "evidence": {
+    "A": [
+     "FTI серия 1 АННУЛИРОВАНА (тайм-код замер 0:41/2:55, TrackMap только Pre-Chorus)",
+     "ADJ-REGISTRY §6 intake"
+    ],
+    "SYN": [],
+    "reports": [
+     "ADJ-REGISTRY d5e6dab1…",
+     "E3-E5-REPORT (time_start_s = экранный тайм-код, не граница аудио)"
+    ],
+    "clusters": []
+   },
+   "frequency_severity": "1 задокументированный случай (FTI серия 1); severity средняя (доверие к отображению).",
+   "tested": [
+    {
+     "test": "E3/E5: time_start_s трактован как координата шкалы с допуском ±0.5 с",
+     "outcome": "You×3 Δ−0.69…−3.70 с вне ±0.5 (partial) — тайм-код/округление возможная причина, не доказано"
+    }
+   ],
+   "candidate_calls": [],
+   "candidate_next": [
+    {
+     "lever": "сверить экранный тайм-код с позицией mp3 (ffprobe/section) на FTI 0:41",
+     "status": "не проверено"
+    },
+    {
+     "lever": "TrackMap секции (Pre-Chorus) vs реальная секция",
+     "status": "не проверено"
+    }
+   ],
+   "who": "006 + OWNER",
+   "next_action": "отдельный продуктовый трек; нужен скрин"
+  }
+ ]
+}
