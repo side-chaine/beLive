@@ -309,3 +309,19 @@
 - **Diff:** 20 `team-m/ceo`, 10 `docs/ceo-view`, 4 `team-m/reports`. Медиа/WAV/PNG нет; `src/` — 0 изменений; канон HEAD `b89ef06`, dirty 465 (не тронут).
 - **Pregate:** `tsc --noEmit` 0 ошибок ✓ (rc 0); `vite build` ✓ (rc 0). Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316) — тот же baseline; push не блокируют.
 - **Remote:** `ceo-view` = `039596b`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).
+
+---
+
+# Update 17 · 2026-12-17 13:50 MSK — CEO REPLY-09 registered (ADJ v1.1 ACCEPT · SUFFICIENT IN SCOPE), clarification note (v1.1 priority over §7.2), 08-CHANGES commit fix
+
+- **GO:** OWNER OK через 007 ~13:55 (CEO REPLY-09 зарегистрирован; clarification-note 702_1; 08-CHANGES commit fix; state 17.12 13:50; push только `ceo-view`).
+- **Коммит:** `e86eed1a72fa2035bc76643f1ff20d760ef45363` (parent `039596b`), message `ceo-view snapshot 2026-12-17 13:50 MSK — CEO REPLY-09 registered (ADJ v1.1 ACCEPT · SUFFICIENT IN SCOPE), clarification note (v1.1 priority over §7.2), 08-CHANGES commit fix`, tree `e4203067af75b364bb186b2bd2a91c16b4b3aa0b`, 6 763 файла / 119 932 337 B.
+- **Push:** OK `039596b..e86eed1 ceo-view -> ceo-view` (marker `task=ceo-view-front-2026-12-17-c`); журнал `PUSH ALLOW … sha=e86eed1…` (13:53:21).
+- **CEO-фронт:** CEO-BRANCH = 180 файлов (было 179); `SHA256SUMS.txt` = `1db74de340ec50c73b5f6191de32822dd3b458aac8775392a5141c82e4b5d635` (176 записей, nonOK=0); docs/ceo-view = 185 записей (180 фронт + 5 архив).
+- **Проверка blob'ов (все через SHA256SUMS, `hash-object --no-filters`):** 176/176 совпали, 0 mismatches. Точечно: `01-STATE.md` = `25a91ed2…a33148a` ✓, `00-_ceo.md` = `56aeeb37…6ce23e5` ✓, `04-PENDING-APPROVAL.md` = `d45cd643…4909d11` ✓, `08-CHANGES.md` = `74030d61…42765b` ✓, `00-README.md` = `0de873ba…5a04` ✓, `11-A-CORPUS/ADJ-SCHEMA-v1.1-CLARIFICATION-2026-12-17.md` = `a82f3a20…0d84cce` ✓ (`cmp` identical).
+- **stateSha:** живой `team-m/ceo/CEO-VIEW.md` = `25a91ed217b5675432b2f934a2875018c61229e24a5954b37d748942ca33148a` = `01-STATE.md`.
+- **REPLY-09 в снапшоте:** `team-m/ceo/CEO-OUTPUTS/2026-12-17_CEO-REPLY-09.md` = `d87f33e6…ce4b9e` ✓, `team-m/reports/ceo-outputs/2026-12-17_CEO-REPLY-09.md` = `d87f33e6…` ✓ (`cmp` identical).
+- **`11-A-CORPUS` в коммите:** 104 файла (`+ADJ-SCHEMA-v1.1-CLARIFICATION-2026-12-17.md`, README обновлён; `cases/` 96 JSON, `ADJ-REGISTRY.md`, verify, addendum v1.1 не тронуты).
+- **Diff:** 20 `team-m/ceo`, 10 `docs/ceo-view`, 4 `team-m/reports`. Медиа/WAV/PNG нет; `src/` — 0 изменений; канон HEAD `b89ef06`, dirty 465 (не тронут).
+- **Pregate:** `tsc --noEmit` 0 ошибок ✓ (rc 0); `vite build` ✓ (rc 0). Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316) — тот же baseline; push не блокируют.
+- **Remote:** `ceo-view` = `e86eed1`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).

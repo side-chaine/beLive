@@ -1,6 +1,6 @@
 # 08 · CHANGES · журнал обновлений (что менялось и какие SHA)
 
-**as_of:** 2026-12-17T13:50+03:00 · **stateSha (актуальный):** `25a91ed217b5675432b2f934a2875018c61229e24a5954b37d748942ca33148a`
+**as_of:** 2026-12-17T14:05+03:00 · **stateSha (актуальный):** `d4854cff6aa82ee74a3e244c67ae10f6069c60ba14ac050b97cde6da8fc3a2ec`
 > Ветка `ceo-view`: commit — заполняет 007Git при пуше (пока «—»).
 
 | дата/время (MSK) | stateSha | что изменилось | zip SHA / commit |
@@ -49,7 +49,9 @@
 
 | 17.12 11:35 | `b095bd1e…` | **CEO REPLY 09 (`d87f33e6…`, 59 стр.) зарегистрирован:** аддендум v1.1 — **ACCEPT · SUFFICIENT IN SCOPE**; schema-note REPLY-08 — **CLOSED · ACCEPT v1.1**; уточнение (не блокер) — явная фраза про приоритет v1.1 над §7.2 → 702_1 clarification-note в работе; v1.2 не требовать; подписанные JSON не переписывать; ADJ-45 NEEDS_REVIEW (за OWNER); Level 2 PASS — NOT ACCEPTED; held-out commitment → QG validation (отдельный GO OWNER); fix commit строк 11:10/11:20 → `039596ba` | commit — (будет после push) |
 
-| 17.12 13:50 | `25a91ed2…` | **702_1 clarification-note v1.1 (`a82f3a20…`, 57 стр.): уточнение CEO REPLY-09 ЗАКРЫТО полностью** — для `octave-case (screenshot-adjudicated, OWNER)` схема v1.1 (`252bdc00…`) — применимая версия схемы полей/enum для A-корпуса, уточняет QG v0.2.3 §7.2; при расхождении действует v1.1; **порог §7.2 и ETALON/OBSERVATION/DIAGNOSIS без изменений**; note-поля N/A; `time_end_s` null=point-in-time; `na≡none`; `role + OBSERVATION`; счётчики без изменений (89/3/26↑/13↓; 39 октавных; всего 96/4/31↑/14↓); ADJ-45 NEEDS_REVIEW (за OWNER); Level 2 PASS — NOT ACCEPTED; v1.2 не требуется; +`11-A-CORPUS/ADJ-SCHEMA-v1.1-CLARIFICATION-2026-12-17.md`; новых пунктов для CEO нет | commit — (будет после push) |
+| 17.12 13:50 | `25a91ed2…` | **702_1 clarification-note v1.1 (`a82f3a20…`, 57 стр.): уточнение CEO REPLY-09 ЗАКРЫТО полностью** — для `octave-case (screenshot-adjudicated, OWNER)` схема v1.1 (`252bdc00…`) — применимая версия схемы полей/enum для A-корпуса, уточняет QG v0.2.3 §7.2; при расхождении действует v1.1; **порог §7.2 и ETALON/OBSERVATION/DIAGNOSIS без изменений**; note-поля N/A; `time_end_s` null=point-in-time; `na≡none`; `role + OBSERVATION`; счётчики без изменений (89/3/26↑/13↓; 39 октавных; всего 96/4/31↑/14↓); ADJ-45 NEEDS_REVIEW (за OWNER); Level 2 PASS — NOT ACCEPTED; v1.2 не требуется; +`11-A-CORPUS/ADJ-SCHEMA-v1.1-CLARIFICATION-2026-12-17.md`; новых пунктов для CEO нет | commit `e86eed1a` (007Git, 17.12 13:51) |
+
+| 17.12 14:05 | `d4854cff…` | **702_1 HELD-OUT COMMITMENT PLAN (`115f56e1…`, 119 стр.): PLAN READY — PLAN ONLY, не run/PASS; измерений не было** — пул 5 треков (Crawling/One Step Closer/Papercut/Points of Authority/With You; 953.73 с), процедура S1–S7 (commitment SHA до прогона); **ждут решений: OWNER Q1/Q5; CEO Q2/Q3/Q4/Q6** + рекомендации 007 (MIDI основной/pYIN comparator; F1 runtime R1+R0 primary/offline отдельно; k ≥3 треков или ≥3 сегмента × ≥1000 paired frames; пороги §4 DRAFT не менять); +папка `12-HELD-OUT/`; новых GO нет | commit — (будет после push) |
 
 ## Как узнать, что устарело
 - Сравните `stateSha` в сообщении/пинге с `stateSha` в `00-README.md`/`01-STATE.md`.

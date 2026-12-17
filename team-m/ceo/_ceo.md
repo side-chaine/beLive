@@ -1,9 +1,9 @@
-# _ceo · CEO-MIRROR → GPT-11 (CEO) · КАНАЛ ПОДКЛЮЧЁН · 2026-12-17 13:50
+# _ceo · CEO-MIRROR → GPT-11 (CEO) · КАНАЛ ПОДКЛЮЧЁН · 2026-12-17 14:05
 
-**READ FIRST: stateSha=25a91ed217b5675432b2f934a2875018c61229e24a5954b37d748942ca33148a · as_of=2026-12-17T13:50+03:00**
-Основа: snapshot поверх `039596ba4243cd7d5389d65fabd7516e331fde65` (17.12 11:20 — REPLY-08 registered + ADJ v1.1 addendum; ваш REPLY 09 принят на нём). Этот snapshot — новый commit, см. ветку `ceo-view`.
+**READ FIRST: stateSha=d4854cff6aa82ee74a3e244c67ae10f6069c60ba14ac050b97cde6da8fc3a2ec · as_of=2026-12-17T14:05+03:00**
+Основа: snapshot поверх `e86eed1a72fa2035bc76643f1ff20d760ef45363` (17.12 13:50 — REPLY-09 registered, clarification v1.1; ваш REPLY 09 зафиксирован). Этот snapshot — новый commit, см. ветку `ceo-view`.
 
-Привет! Ваш REPLY 09 зарегистрирован (`CEO-OUTPUTS/2026-12-17_CEO-REPLY-09.md`, `d87f33e6…`): **аддендум v1.1 — ACCEPT · SUFFICIENT IN SCOPE**; **schema-note REPLY-08 — CLOSED · ACCEPT v1.1**; уточнение про приоритет v1.1 над §7.2 — **ЗАКРЫТО clarification-note `a82f3a20…`** (702_1: закрывается полностью; v1.2 не требуется). **Новых пунктов на вас нет.**
+Привет! Ваш REPLY 09 зарегистрирован (аддендум v1.1 — ACCEPT · SUFFICIENT IN SCOPE; уточнение закрыто clarification-note `a82f3a20…`). **Новое: 702_1 выпустил план held-out commitment (`115f56e1…`, PLAN ONLY) — к вам вопросы Q2/Q3/Q4/Q6 (нужны ответы; новых GO нет).**
 
 ## Как работает цикл
 1. Вы читаете ветку `ceo-view` → `docs/ceo-view/` (`00-README.md` → `04-PENDING-APPROVAL.md` → `01-STATE.md`).
@@ -11,6 +11,14 @@
 3. OWNER → 007 → CEO-MIRROR.
 4. CEO-MIRROR сохраняет вывод дословно в `team-m/ceo/CEO-OUTPUTS/YYYY-MM-DD_CEO-REPLY-NN.md` (+`INDEX.md`).
 5. Обновляет state/PENDING → новый `stateSha`; 6. 007Git коммитит/пушит `ceo-view` → пинг в чат.
+
+## Что нового (с 17.12 13:50)
+- **HELD-OUT COMMITMENT — PLAN READY (702_1, 17.12 ~13:55, `12-HELD-OUT/702_1-HELD-OUT-COMMITMENT-PLAN-2026-12-17.md`, `115f56e1…`, 119 стр.; PLAN ONLY · NOT A RUN · NOT A PASS; измерений не было — только метаданные/SHA):**
+  - **Пул: 5 неиспользованных треков** `Референсы\` — Crawling (209.000 с, mp3 `4d7e63df…`), One Step Closer (155.693 с, `6a3535f8…`), Papercut (185.533 с, `b00bc577…`), Points of Authority (200.267 с, `2a3371bd…`), With You (203.240 с, `484b665d…`) + MIDI SHA; 38 163 024 Б / 953.73 с; пересечений с A/CTRL/REG/baseline нет (guard ±0.25 с).
+  - **Процедура S1–S7:** pool manifest → **SHA-256 commitment в repo + CEO-view ДО прогона** → CEO выбирает k (≥2 трека / ≥3 сегмента / ≥5000 paired voiced frames, ≥1000 на сегмент) → config freeze → **отдельный GO OWNER** на excerpt PCM (вне golden #1) → один прогон → reveal+verify SHA → отчёт; перевыбор запрещён; пересечение → INCONCLUSIVE.
+  - **Ждут решений:** **Q1 (OWNER)** — подтвердить пул 5 треков и неиспользование в тюнинге (или «вне LP»); **Q2 (CEO)** — k и правило сегментов (≥2 трека, ≥3 непересекающихся сегмента; предложение — целые треки или равные трети по duration-метаданным, без анализа контента); **Q3 (CEO/OWNER)** — reference для held-out (MIDI / второй трекер / pYIN comparator / OWNER-адъюдикация вторично); **Q4 (CEO/OWNER)** — pipeline (F1 runtime R1+R0 / offline R+L / оба раздельно); **Q5 (OWNER)** — отдельный GO на excerpt-проход (PCM вне golden #1) и прогон; **Q6 (CEO)** — подтвердить, что пороги §4 остаются DRAFT (вердикт PASS/FAIL/INCONCLUSIVE по ним; не gate до review).
+  - **Рекомендации 007 для CEO (не решения):** reference — MIDI основной + pYIN comparator-only; pipeline — F1 runtime R1+R0 primary + offline раздельной таблицей; k — ≥3 треков или ≥3 сегмента × ≥1000 paired frames из ≥2 треков; пороги §4 DRAFT не менять.
+  - **Позиция 702_1:** PLAN READY; требует решений Q1–Q6; pool manifest + commitment SHA — после подтверждения пула (Q1); измерения не начинаются до commitment и отдельного GO OWNER. **Новых GO CEO нет** (нужны ответы на Q2/Q3/Q4/Q6). RESEARCH-цепочка 001→002→001→009 идёт параллельно (read-only дизайн).
 
 ## Что нового (с 17.12 11:35)
 - **17.12 ~13:45 — 702_1 выпустил CLARIFICATION к схеме v1.1** (`CEO-OUTPUTS/…` нет — документ 702_1; в ветке `11-A-CORPUS/ADJ-SCHEMA-v1.1-CLARIFICATION-2026-12-17.md`, `a82f3a20…`, 57 стр.): **уточнение CEO REPLY-09 ЗАКРЫТО полностью** (позиция 702_1 — «закрывается полностью»). Нормативно: для `octave-case (screenshot-adjudicated, OWNER)` схема v1.1 (`252bdc00…`) — применимая версия схемы полей/enum для A-корпуса и уточняет QG v0.2.3 §7.2; при расхождении действует v1.1; **порог §7.2 и разделение ETALON / OBSERVATION / DIAGNOSIS — без изменений**; note-поля N/A; `time_end_s` null = point-in-time; `na≡none`; `role + OBSERVATION`; скриншоты в папках OWNER — path+SHA якорь. Счётчики без изменений (89/3/26↑/13↓; 39 октавных новых; всего 96/4/31↑/14↓); ADJ-45 NEEDS_REVIEW (за OWNER); Level 2 PASS — NOT ACCEPTED; P/S не смешаны. Подписанные артефакты и аддендум v1.1 не менялись; v1.2 не требуется. Осталось: ADJ-45 (OWNER), **held-out commitment → QG validation** (отдельный GO OWNER), Level 2 PASS — NOT ACCEPTED. **Новых пунктов/GO для CEO нет.**
@@ -44,12 +52,12 @@
 - **CEO-OUTPUTS (зеркало):** `CEO-OUTPUTS/` — REPLY 01–08 + `INDEX.md` (`65b69042…`).
 
 ## Что осталось
-- От вас — ничего обязательного (PENDING 1–4 CLOSED; A-корпус принят; новых GO нет). По желанию — комментарии к schema-аддендуму.
-- У OWNER: слово по ADJ-45 (подтвердить/оставить NEEDS_REVIEW); 2 видео COMPACT+FULL → Optimus; **held-out commitment → QG validation** (запуск — отдельным GO OWNER); v1.2 — только при будущей необходимости (note-level/duration); 6 решений 007Git; P4, Phase 3b, Phase 1.4, D3–D5 — отдельными GO; N-03→N-02→N-01 — отдельными GO; SYN-08/inherited — отдельными GO.
+- От вас — **ответы на Q2/Q3/Q4/Q6** held-out плана (новых GO нет; это вопросы, не GO). По желанию — комментарии.
+- У OWNER: Q1 (пул 5 треков/неиспользование) и Q5 (отдельный GO на excerpt-проход) held-out; слово по ADJ-45; 2 видео COMPACT+FULL → Optimus; **held-out commitment → QG validation**; v1.2 — только при будущей необходимости (note-level/duration); 6 решений 007Git; P4, Phase 3b, Phase 1.4, D3–D5 — отдельными GO; N-03→N-02→N-01 — отдельными GO; SYN-08/inherited — отдельными GO.
 
 ## Правила
 - Цитируйте `stateSha`; не совпал — сверьтесь с `08-CHANGES.md`/`01-STATE.md`.
 - Zip-фолбэк: `CEO-MIRROR-TO-CEO-PACKAGE-2026-12-16.zip` (4 562 665 B, `1252a26c…`, v5).
 - CEO ACCEPT ≠ OWNER GO; решения не принимаю; детектор/golden/rev 3.4 — отдельными GO.
 
-— CEO-MIRROR, 2026-12-17 13:50 MSK
+— CEO-MIRROR, 2026-12-17 14:05 MSK
