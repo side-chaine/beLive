@@ -4,9 +4,9 @@
 **Правило канала (OWNER 16.12):** чат/сообщения — только **пинги**; актуальный код и документы — **здесь**; zip-пакет — фолбэк (`10-README-LEGACY.md`).
 
 ```text
-stateSha: 36a6e37d6a1bb26c03e3c1f3717e64d8ae8a75926dddee6a0ac32dd94d26ac76
-as_of:    2026-12-17T16:45+03:00
-commit:   snapshot поверх b3825908475f0629e0f4ee8afa0529576ab5089c (17.12 16:35 — E3/E5 results; последний запушенный); этот snapshot — новый commit, см. ветку ceo-view
+stateSha: 7875e8bbcc884b742dbca48823c768b3a434b2fa90e8a4c1d733ed50568ec35e
+as_of:    2026-12-17T17:05+03:00
+commit:   snapshot поверх 02dcab06a8d535f16a3cf2f6652363d2d4960fdf (17.12 16:45 — E3/E5 VERIFIED; последний запушенный); этот snapshot — новый commit, см. ветку ceo-view
 дата:     2026-12-17
 автор:    CEO-MIRROR (контекст-зеркало; единственный сборщик материалов для CEO)
 ```
@@ -28,10 +28,11 @@ commit:   snapshot поверх b3825908475f0629e0f4ee8afa0529576ab5089c (17.12 
 12. **`13-RESEARCH/`** — research-цепочка: README + STAGE1–4 + аддендум + E1 + manifest (`a2444ce1…`) + ADDENDUM-1 (`1811d55e…`) + **E2/E7 REPORT (`f78f0bbf…`) + VERIFY (`82e64a9e…`, CONFIRMED)**; JSON SHA `2fcbdfc2…` (read-only диагностика).
 11. `SHA256SUMS.txt` — SHA-256 всех файлов каталога. Код/исходники — сама ветка `ceo-view` (snapshot; TREE-ID на 17.12 11:08: HEAD `b89ef06`, DIRTY 465 / `src/` 82).
 
-## Что сейчас важно (17.12 16:45)
+## Что сейчас важно (17.12 17:05)
+- **E3/E5 — VERIFIED 702_1 CONFIRMED WITH CONDITIONS (`05d7c0da…`, 79 стр.; 0 расхождений); F1 закрыт correction-note (`30b5be53…`); FINAL (FINDING):** E3 8/15=53.33%<60% (7 AMBIGUOUS; `ambiguous_probes_both`); E5 9/6/0; MIDI-покрытие — ограничение. **E3/E5 не доказывает, что preferHarmonicOctave — причина (CEO REPLY-12).**
+- **CEO REPLY-12 (17.12 ~16:56, `af13fb64…`, 73 стр.):** контекст восстановлен (READ-ONLY); роли/полномочия; контуры; E2/E7 FINDING CONFIRMED; E3/E5 VERIFIED FINAL; замечание о doc-рассинхроне → **doc-only cleanup выполнен (E3/E5 PENDING-блоки помечены SUPERSEDED/убраны)**; **CEO-решений не запрошено**.
+- **OWNER GO (17.12 ~16:50) — короткий цикл 001→002→001→009 по design v3** (E8 CMND-зеркало + E9 `preferHarmonicOctave:false` на 15 A-срезах): STAGE1-001 v3; STAGE2-002 ТРЕБУЕТ ПАТЧА; STAGE3-001-RECONCILE ПРИНЯТО С УСЛОВИЯМИ; **STAGE4-009 в работе**; **pre-reg E8/E9 ещё не выпущен**. Порядок: 009 → pre-reg → OWNER OK на SHA → запуск. **Новых пунктов для CEO нет.**
 - **E3/E5 — VERIFIED 702_1 CONFIRMED WITH CONDITIONS (`05d7c0da…`, 79 стр.; 0 расхождений); F1 закрыт correction-note (`30b5be53…`; data не менялись); FINAL (FINDING):** E3 8/15=53.33%<60% (7 AMBIGUOUS; `ambiguous_probes_both`); E5 9/6/0 (down 3/3; MIDI-покрытие — ограничение). Дальнейшая атрибуция — новый pre-reg + OWNER GO; следующий шаг — решение OWNER о направлении; новых пунктов для CEO нет.
-- **E3/E5 — DONE (006, runId `20261217a`; verify 702_1 PENDING):** REPORT `5003f4c1…` (97 стр.) + JSON `f46ab765…` (в `13-RESEARCH/`). **E3 FINDING:** 8/15=53.33% < 60% (7 AMBIGUOUS; `ambiguous_probes_both`; ветки onset_tail 2 / octave_down_prefer_harmonic 2 / fundamental_ok 4; FTI 1/5, ITE 3/5, BTH 4/5). **E5:** reproduced 9 / partial 6 / not 0 (down 3/3; «You ×3» partial вне ±0.5 с; MIDI-покрытие — ограничение). Диагностика; причинность не заявлена; новых пунктов для CEO нет.
-- **E3/E5 — PRE-REG (`58e9f5c5…`/`08a3b2fe…`, 152 стр.) + OWNER OK (~16:12) + RUN LAUNCHED (006, в работе):** выборка **15 A-окон** (FTI/ITE/BTH 5/5/5; up 5/down 3/na 7; octave 8/observation 7; 10 кластеров): ADJ-11, 26–29, 33, 38, 55, 59, 71, 75, 76, 80, 92, 93; pad ±5.0 с; допуск ±0.5 с; **E3 критерий ≥60% (≥9/15) окон с однозначной ветвью**; E5 — reproduced/partial/not_reproduced; диагностика (не внедрение); результаты PENDING (отчёт `E3-E5-REPORT-2026-12-17.md` + verify 702_1); новых пунктов для CEO нет.
 - **E2-SYN/E7 — DONE, FINDING CONFIRMED 702_1 (`82e64a9e…`, 85 стр.; 006 report `f78f0bbf…`, 607 стр.; JSON `2fcbdfc2…` — не в ветке):** цель SYN-07 sub−6 (≤89/178, ≤1/2) не достигнута ни одним плечом (все 178/2); A1 0 изменений; A2/A3 регрессии; B1/B3–B6 регрессии; B2 контроль == baseline; SYN-08 без изменений (inherited 2/117; first-voiced `[7.36,13.74,6.26,11.91,26.26]`¢); причинность не доказана (E3); рычаги не внедряем. **OWNER GO (~15:58): E3/E5 диагностика на A, выборка 10–15; pre-reg готовит 006 → OWNER подтверждает список.** Новых пунктов для CEO нет.
 - **[АКТУАЛЬНО 15:25] CEO REPLY 11 (`4dfa3621…`, 78 стр.): ACCEPT · текущий статус**; 2 тех.оговорки (D_cov units — документально; E2/E7/SYN-08 separation); doc-cleanup выполнен; **ADDENDUM-1 `1811d55e…`** (D_cov_ms canon; manifest `a2444ce1…` не переписан); **E2-SYN+E7 RUN LAUNCHED (006, в работе)**; A-sample E3/E5 — OPEN (OWNER); новых пунктов для CEO нет.
 - **HELD-OUT S1 DONE (17.12 14:38):** commitment SHA **`80579b06…`** (`12-HELD-OUT/HELD-POOL-2026-12-17.json`; 5 треков; `in_A:false`; 953.733333 с) + манифест `a592e8a5…` (64 стр.); **PLAN ONLY, измерений не было**; OWNER Q1/Q5 закрыты GO; **ждут CEO Q2/Q3/Q4/Q6** → freeze → прогон (006).

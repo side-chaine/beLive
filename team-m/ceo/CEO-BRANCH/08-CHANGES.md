@@ -1,6 +1,6 @@
 # 08 · CHANGES · журнал обновлений (что менялось и какие SHA)
 
-**as_of:** 2026-12-17T16:45+03:00 · **stateSha (актуальный):** `36a6e37d6a1bb26c03e3c1f3717e64d8ae8a75926dddee6a0ac32dd94d26ac76`
+**as_of:** 2026-12-17T17:05+03:00 · **stateSha (актуальный):** `7875e8bbcc884b742dbca48823c768b3a434b2fa90e8a4c1d733ed50568ec35e`
 > Ветка `ceo-view`: commit — заполняет 007Git при пуше (пока «—»).
 
 | дата/время (MSK) | stateSha | что изменилось | zip SHA / commit |
@@ -65,7 +65,9 @@
 
 | 17.12 16:35 | `a7e06603…` | **E3/E5 REPORT DONE (006, runId `20261217a`): E3 FINDING (8/15=53.33% < 60%; 7 AMBIGUOUS; `ambiguous_probes_both`; ветки onset_tail 2 / octave_down_prefer_harmonic 2 / fundamental_ok 4; FTI 1/5, ITE 3/5, BTH 4/5); E5 reproduced 9 / partial 6 / not 0 (down 3/3; «You ×3» partial вне ±0.5 с; MIDI-покрытие — ограничение);** причинность не заявлена; verify 702_1 — PENDING; +`13-RESEARCH/E3-E5-REPORT` + `e3e5-result-20261217a.json` (`5003f4c1…`/`f46ab765…`); новых пунктов для CEO нет | commit `b3825908` (007Git, 17.12 16:38) |
 
-| 17.12 16:45 | `36a6e37d…` | **702_1 verify E3/E5 CONFIRMED WITH CONDITIONS (`05d7c0da…`, 79 стр., 0 расхождений) + correction-note 006 (`30b5be53…`, 38 стр.; F1 закрыт, data не менялись) → E3/E5 FINAL (FINDING):** E3 8/15=53.33%<60% (7 AMBIGUOUS; `ambiguous_probes_both`); E5 9/6/0; дальнейшая атрибуция — новый pre-reg + OWNER GO; следующий шаг — решение OWNER о направлении; +`13-RESEARCH/` (VERIFY, CORRECTION-1); новых пунктов для CEO нет | commit — (будет после push) |
+| 17.12 16:45 | `36a6e37d…` | **702_1 verify E3/E5 CONFIRMED WITH CONDITIONS (`05d7c0da…`, 79 стр., 0 расхождений) + correction-note 006 (`30b5be53…`, 38 стр.; F1 закрыт, data не менялись) → E3/E5 FINAL (FINDING):** E3 8/15=53.33%<60% (7 AMBIGUOUS; `ambiguous_probes_both`); E5 9/6/0; дальнейшая атрибуция — новый pre-reg + OWNER GO; следующий шаг — решение OWNER о направлении; +`13-RESEARCH/` (VERIFY, CORRECTION-1); новых пунктов для CEO нет | commit `02dcab06` (007Git, 17.12 16:47) |
+
+| 17.12 17:05 | `7875e8bb…` | **CEO REPLY 12 (`af13fb64…`, 73 стр.): контекст восстановлен (READ-ONLY); замечание о doc-рассинхроне → doc-only cleanup выполнен:** ранние блоки E3/E5 «verify PENDING» в 01-STATE/00-README/13-RESEARCH убраны/помечены [SUPERSEDED — история]; канон — E3/E5 VERIFIED FINAL (CONFIRMED WITH CONDITIONS `05d7c0da…`, F1 closed `30b5be53…`). **OWNER GO (16:50) короткий цикл v3** (E8 CMND-зеркало + E9 `preferHarmonicOctave:false` на 15 A-срезах): STAGE1–3 готовы (002 ТРЕБУЕТ ПАТЧА; 001 reconcile ПРИНЯТО С УСЛОВИЯМИ), **STAGE4-009 в работе**; pre-reg E8/E9 не выпущен; ждём 009 → pre-reg → OWNER OK на SHA; новых пунктов для CEO нет | commit — (будет после push) |
 
 ## Как узнать, что устарело
 - Сравните `stateSha` в сообщении/пинге с `stateSha` в `00-README.md`/`01-STATE.md`.

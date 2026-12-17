@@ -435,3 +435,19 @@
 - **Diff:** 92 `team-m/reports/research-detector-2026-12-17/e3e5/out`, 39 новых файлов всего; `src/` — 0 изменений; медиа/WAV/PNG нет; канон `c83c4ee`, dirty 465 (не тронут).
 - **Pregate (worktree на b382590):** `tsc --noEmit` 0 ошибок ✓ (rc 0); `vite build` ✓ (rc 0). Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316) — тот же baseline; push не блокируют.
 - **Remote:** `ceo-view` = `b382590`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).
+
+---
+
+# Update 25 · 2026-12-17 16:45 MSK — E3/E5 VERIFIED 702_1 CONFIRMED WITH CONDITIONS (05d7c0da), correction note F1 closed, E3/E5 FINAL
+
+- **GO:** OWNER OK через 007 ~16:48 (702_1 verify E3/E5 CONFIRMED WITH CONDITIONS + correction-note F1 closed; E3/E5 FINAL; state 17.12 16:45; push только `ceo-view`).
+- **Коммит:** `02dcab06a8d535f16a3cf2f6652363d2d4960fdf` (parent `b382590`), message `ceo-view snapshot 2026-12-17 16:45 MSK — E3/E5 VERIFIED 702_1 CONFIRMED WITH CONDITIONS (05d7c0da), correction note F1 closed, E3/E5 FINAL`, tree `6856f017399473bfe51905ff63793ff29afdc9e5`, 7 333 файла / 146 937 880 B.
+- **Push:** OK `b382590..02dcab0 ceo-view -> ceo-view` (marker `task=ceo-view-front-2026-12-17-k`); журнал `PUSH ALLOW … sha=02dcab0…` (16:49:16). Повтор — `Everything up-to-date`.
+- **CEO-фронт:** CEO-BRANCH = 201 файл (было 199); `SHA256SUMS.txt` = `52b23c6a267d6822759b7f653e3f60300b8056a84903d36f72dd08533393ea01` (197 записей, verify OK); docs/ceo-view = 206 записей (201 фронт + 5 архив); `13-RESEARCH` = 17 файлов.
+- **Проверка blob'ов (все через SHA256SUMS, `hash-object --no-filters`):** 197/197 совпали, 0 mismatches. Точечно: `01-STATE.md` = `36a6e37d…26ac76` ✓, `00-README.md` = `3a0cbf23…91c3963f` ✓, `00-_ceo.md` = `889abdba…efa1d0a` ✓, `02-DECISIONS.md` = `9c54f320…ea5aefe4` ✓, `03-OPEN-QUESTIONS.md` = `537fb7ad…8528984` ✓, `04-PENDING-APPROVAL.md` = `805ca85f…b5c06ab4` ✓, `08-CHANGES.md` = `d7f8dc21…ca23719e` ✓.
+- **stateSha:** живой `team-m/ceo/CEO-VIEW.md` = `36a6e37d6a1bb26c03e3c1f3717e64d8ae8a75926dddee6a0ac32dd94d26ac76` = `01-STATE.md`.
+- **Verify/correction в снапшоте:** `docs/ceo-view/13-RESEARCH/702_1-E3-E5-VERIFY-2026-12-17.md` = `05d7c0da…bac3378` ✓ (`cmp` identical с `team-m/reports/quality-gate/`), `E3-E5-REPORT-CORRECTION-1-2026-12-17.md` = `30b5be53…ea425a7f` ✓ (`cmp` identical с `team-m/reports/research-detector-2026-12-17/`).
+- **Фильтр:** slices/audio/ndjson не тащились (0 wav/f32; `out/slices/*` исключён), новых медиа нет; `src/` — 0 изменений; канон `c83c4ee`, dirty 465 (не тронут).
+- **Замечание по сборке:** после обрыва сессии temp index досчитан до того же tree (`6856f017…`, стабилен); локальный коммит-дубль заменён, ref = `02dcab0`, на origin один коммит на `b382590`, история не переписывалась.
+- **Pregate (worktree на 02dcab0):** `tsc --noEmit` 0 ошибок ✓ (rc 0); `vite build` ✓ (rc 0). Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316) — тот же baseline; push не блокируют.
+- **Remote:** `ceo-view` = `02dcab0`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).
