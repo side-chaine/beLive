@@ -4,9 +4,9 @@
 **Правило канала (OWNER 16.12):** чат/сообщения — только **пинги**; актуальный код и документы — **здесь**; zip-пакет — фолбэк (`10-README-LEGACY.md`).
 
 ```text
-stateSha: 55551c4aa48ad47d482598e236213e03f59d724123e8a2bbc72ab966791d0af9
-as_of:    2026-12-17T14:45+03:00
-commit:   snapshot поверх 59c974f82ac2f3c40b59f9cb453fc37e5e3cb261 (17.12 14:05 — held-out plan; последний запушенный); этот snapshot — новый commit, см. ветку ceo-view
+stateSha: c9cb233e83af1048103c8ab52863471170b673dd33b1db06b3fdbe7943091bd0
+as_of:    2026-12-17T15:10+03:00
+commit:   snapshot поверх bbe315b85bc72e012d4ab476c7ddd639a9a5b93f (17.12 14:45 — held-out S1 DONE; CEO REPLY 10 принят на нём; последний запушенный); этот snapshot — новый commit, см. ветку ceo-view
 дата:     2026-12-17
 автор:    CEO-MIRROR (контекст-зеркало; единственный сборщик материалов для CEO)
 ```
@@ -28,7 +28,7 @@ commit:   snapshot поверх 59c974f82ac2f3c40b59f9cb453fc37e5e3cb261 (17.12 
 12. **`13-RESEARCH/`** — research-цепочка: README + STAGE1–4 + аддендум + E1 (read-only design; pre-reg на подпись CEO).
 11. `SHA256SUMS.txt` — SHA-256 всех файлов каталога. Код/исходники — сама ветка `ceo-view` (snapshot; TREE-ID на 17.12 11:08: HEAD `b89ef06`, DIRTY 465 / `src/` 82).
 
-## Что сейчас важно (17.12 14:45)
+## Что сейчас важно (17.12 15:10)
 - **HELD-OUT S1 DONE (17.12 14:38):** commitment SHA **`80579b06…`** (`12-HELD-OUT/HELD-POOL-2026-12-17.json`; 5 треков; `in_A:false`; 953.733333 с) + манифест `a592e8a5…` (64 стр.); **PLAN ONLY, измерений не было**; OWNER Q1/Q5 закрыты GO; **ждут CEO Q2/Q3/Q4/Q6** → freeze → прогон (006).
 - **RESEARCH детектора:** `13-RESEARCH/` — design v2 (`206f49ac…`), 009 PASS с условиями (`bd1b521c…`), аддендум 001 (`9f05478e…`, 8 условий закрыты), E1 выполнен (`cf734f3e…`, 218 стр.). Ждут: OWNER GO E2-SYN+E7 + объём A-выборки; **CEO — подпись числовых pre-reg**.
 - **HELD-OUT COMMITMENT — PLAN READY (702_1 `12-HELD-OUT/702_1-HELD-OUT-COMMITMENT-PLAN-2026-12-17.md`, `115f56e1…`, 119 стр.; PLAN ONLY; измерений не было):** пул 5 треков (Crawling, One Step Closer, Papercut, Points of Authority, With You; 953.73 с); процедура S1–S7 (commitment SHA до прогона); **ждут решений: OWNER Q1/Q5; CEO Q2/Q3/Q4/Q6** (k/сегменты; reference; pipeline; пороги §4 DRAFT). Рекомендации 007: MIDI основной + pYIN comparator-only; F1 runtime R1+R0 primary + offline отдельной таблицей; k ≥3 треков или ≥3 сегмента × ≥1000 paired frames из ≥2 треков; пороги §4 DRAFT не менять. **Новых GO CEO нет; нужны ответы на Q2/Q3/Q4/Q6.** commitment/pool manifest — после Q1; до commitment не измеряем.

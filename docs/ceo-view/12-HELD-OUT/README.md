@@ -52,3 +52,11 @@ A-корпус — ACCEPT · CONFIRMED WITH 1 FINDING (порог A MET; Level 2
 - `HELD-POOL-2026-12-17.json` (`80579b06…`) — commitment SHA (pool).
 - `702_1-HELD-OUT-COMMITMENT-2026-12-17.md` (`a592e8a5…`, 64 стр.) — S1 отчёт/манифест.
 - `README.md` — этот файл.
+
+## Q2–Q6 DECIDED (CEO REPLY-10, 17.12 ~15:00; `2edb6821…`) — обновлено 17.12 15:10
+- **Q2 — k и сегменты:** **k=5, весь зафиксированный пул** (CRA, OSC, PAP, POA, WYU); каждый **целый трек = один сегмент**; никакого выбора фрагментов. После единственного прогона: ≥5000 paired voiced frames, ≥1000 минимум в ≥3 сегментах, ≥2 трека — иначе **INCONCLUSIVE**; никаких resegmentation/замен.
+- **Q3 — reference:** **MIDI (MORNINGDAW_MIDI) основной reference**; pYIN — только comparator; OWNER-адъюдикация — дополнительно; MIDI — операционный эталон, не автоматически абсолютная истина (отдельно показать alignment problems / ambiguous notes / MIDI omissions; не путать ошибку MIDI с ошибкой детектора).
+- **Q4 — pipeline:** **F1 runtime R1 primary** (Chrome `ensureF1Source`); R0 — контроль на том же raw; R0/R1 идентичные PCM с зафиксированным SHA; offline R/L — отдельная описательная таблица; никакого объединения offline-S и F1RT; сохранять отдельно SHA исходных и served-модулей + конфигурацию + `F1_ALGORITHM_VERSION`.
+- **Q6 — пороги:** **§4 остаётся DRAFT, пороги не менять**; результат held-out — только проектный PASS/FAIL/INCONCLUSIVE по §4, **не gate и не Level 2 PASS**.
+- **Стратегия:** held-out — **экзамен для версии после research**: 1) E2-SYN+E7 (в работе); 2) при необходимости E3/E5 — после отдельного решения OWNER; 3) при рычаге — отдельный OWNER GO на реализацию; 4) полный регресс-гейт + фиксация версии и SHA; 5) S3 freeze; 6) один held-out прогон на зафиксированной версии. Если research не даёт разрешённых изменений — экзаменуется текущая версия. После раскрытия held-out — никаких исправлений/повторного экзамена на этом пуле.
+- **S1 commitment неизменен:** `80579b06…`. **S3 freeze и прогон — PENDING** (после research/регресс-гейта). **OPEN (OWNER):** объём A-выборки E3/E5 (10–15 окон vs 30).

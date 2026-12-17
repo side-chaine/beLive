@@ -1,15 +1,20 @@
-# CEO-VIEW · beLive · 2026-12-17 14:45 (v23, канон)
+# CEO-VIEW · beLive · 2026-12-17 15:10 (v24, канон)
 
 ```text
-as_of:    2026-12-17T14:45+03:00
+as_of:    2026-12-17T15:10+03:00
 stateSha: = sha256(этот файл) — в ветке см. SHA256SUMS.txt → 01-STATE.md; в зеркале MANIFEST.json
-commit:   snapshot поверх 59c974f82ac2f3c40b59f9cb453fc37e5e3cb261 (17.12 14:05 — held-out plan; последний запушенный); этот snapshot — новый commit, см. ветку ceo-view
+commit:   snapshot поверх bbe315b85bc72e012d4ab476c7ddd639a9a5b93f (17.12 14:45 — held-out S1 DONE; CEO REPLY 10 принят на нём; последний запушенный); этот snapshot — новый commit, см. ветку ceo-view
 history:  01-STATE-HISTORY.md (все прошлые «ОБНОВЛЕНИЯ» — не актуально)
 ```
 
-## ТЕКУЩИЙ СТАТУС (канон, 17.12 14:45)
+## ТЕКУЩИЙ СТАТУС (канон, 17.12 15:10)
 - **Phase 3a — ФИНАЛЬНЫЙ ACCEPT P0–P3 (CEO REPLY 03, 13:56; статус не меняется).** P0 **CLOSED** (golden #1 + D1-capture `g-d1-20261216-006`); P1/P2/P3/§4D/S1 ACCEPT. Границы: не F0 accuracy, не Phase 3b; P4 OPEN; reactCommit/displayDelivery NOT-VERIFIED; stats.det без нового статуса; M4 не запускался; 2/11 post-3a drift — OWNER-confirmed отдельно. Golden #1 `0417a74f…`/rev 3.4 `d4876082…` не тронуты.
 - **Errata rev 3.4 — APPROVED OWNER 14:15** (`62b0ae7e…`; в ветке `07-ERRATA/`).
+- **CEO REPLY 10 (~15:00, `2edb6821…`, 146 стр.; на snapshot `bbe315b8`, stateSha `55551c4a…`): held-out Q2–Q6 DECIDED + E2/E7 pre-reg SIGNED.**
+  - **Q2:** k=5, весь зафиксированный пул (CRA, OSC, PAP, POA, WYU); каждый целый трек = сегмент; никакого выбора фрагментов; после единственного прогона ≥5000 paired voiced frames, ≥1000 минимум в ≥3 сегментах, ≥2 трека — иначе INCONCLUSIVE; никаких resegmentation/замен. **Q3:** MIDI (MORNINGDAW_MIDI) основной reference; pYIN comparator-only; OWNER-адъюдикация дополнительно; MIDI — операционный эталон (показать alignment problems/ambiguous notes/MIDI omissions; не путать ошибку MIDI с ошибкой детектора). **Q4:** F1 runtime R1 primary (Chrome `ensureF1Source`) + R0 контроль на том же raw; идентичные PCM SHA; offline R/L — отдельная описательная таблица; никакого объединения offline-S и F1RT; SHA исходных и served-модулей + конфигурация + `F1_ALGORITHM_VERSION`. **Q6:** §4 остаётся DRAFT, пороги не менять; результат — проектный PASS/FAIL/INCONCLUSIVE по §4, не gate и не Level 2 PASS.
+  - **Стратегия:** held-out — **экзамен для версии после research** (E2-SYN+E7 → при необходимости E3/E5 (отд. решение OWNER) → при рычаге отдельный OWNER GO на реализацию → полный регресс-гейт + фиксация версии/SHA → S3 freeze → один прогон на зафиксированной версии); если research не даёт разрешённых изменений — экзаменуется текущая версия; после раскрытия held-out — никаких исправлений/повторного экзамена. **S1 commitment `80579b06…` неизменен; S3 freeze и прогон — PENDING.**
+  - **E2/E7 pre-reg SIGNED с поправкой:** исходный критерий «≥3/12 SYN» некорректен — octave-down finding сосредоточен в SYN-07 sub−6. **Target: SYN-07 sub−6 — octave-down truth-voiced E-кадров ≤89 (baseline 178) И sustained octave-down событий ≤1 (baseline 2).** Все 12 SYN; primary F1RT; baseline 11 PASS / FAIL SYN-08; offline-S отдельно; **worsening:** любое новое sustained octave-событие (n≥3) — регрессия, new sustained opposite-octave — безусловная, рост кадров >1 или доли >10% vs baseline — ухудшение, baseline 0: 1 кадр — наблюдение, ≥2 — ухудшение; **матрица** Fixed/Worsened same-class/New opposite-octave/New other-class/Unchanged; отрицательный результат = FINDING. **Arms:** E2 — `preferHarmonicOctave:false`; `tolerance 0.05`; `tolerance 0.07`; offline «глубочайший»; E7 — raw / current `stabilizeFrames` / median-3 (gap-fill/midiF-snap зафиксированы). **Граница:** диагностика; даже положительный результат не разрешает менять production default/`F1_ALGORITHM_VERSION`/golden #1/пороги; для реализации — отдельный OWNER GO + регресс-гейт.
+  - **Pre-reg manifest (подпись 007):** `13-RESEARCH/E2-E7-PREREG-MANIFEST-2026-12-17.json` (`a2444ce1…`); **006 получил manifest+SHA и запустил E2-SYN+E7 (в работе)**. **A-выборка E3/E5 (10–15 vs 30) — решение OWNER, OPEN.** **Новых пунктов для CEO нет** (Q2–Q6 и pre-reg закрыты; ждём результатов E2/E7).
 - **HELD-OUT COMMITMENT — S1 DONE (commitment SHA зафиксирован; PLAN ONLY, измерений не было):**
   - **Commitment SHA: `80579b060db284ac4ac0e9a1ab2cb975b23e1721ee4b90565f670b9bf0b57c07`** (`12-HELD-OUT/HELD-POOL-2026-12-17.json`, 5 117 Б; pool_id `HELD-POOL-2026-12-17`; created_at 14:38; 5 треков CRA/OSC/PAP/POA/WYU с mp3/MIDI SHA; `in_A:false`; 38 163 024 Б / 953.733333 с; canonicalization) — зафиксирован в CEO-view ДО прогона. Манифест: `702_1-HELD-OUT-COMMITMENT-2026-12-17.md` (`a592e8a5…`, 64 стр.).
   - **Статус:** S1 DONE · PLAN ONLY; S2–S3 PENDING; S4 — GO Q5 дан (исполнение после S2/S3); S5–S7 NOT STARTED. Пул 5 треков (SHA перепроверены); A/CTRL/REG/baseline и OneDrive/Runaway исключены; пересечений нет. TREE `c83c4eeb`/465/82 (внешний `_h` 14:14, src не тронут).
@@ -20,7 +25,7 @@ history:  01-STATE-HISTORY.md (все прошлые «ОБНОВЛЕНИЯ» �
   - **E1 выполнен (006):** `E1-OUTPUT-CLASSIFICATION-2026-12-17.md` (`cf734f3e…`, 218 стр.) — F1RT и offline-S раздельно; пересчёт 0 расхождений; причину/ветку не доказывает.
   - **План:** P0 = E1 + **E2-SYN** (диагностический раннер без правок продукта: `{preferHarmonicOctave:false}`, `{tolerance:.05/.07}`, offline «глубочайший» через `computeCmnd`/`detectFrameMidi`; все 12 SYN; эталон F1RT-baseline 11 PASS/FAIL 08; **нужен OWNER GO диагностики**) + **E7** (raw / current stabilizeFrames / median-3). P1 = E3/E5 — только после сигнала E2. P2 = E4/E6. Рычаги — только исследование; при смене дефолта — bump `F1_ALGORITHM_VERSION` + полный регресс-гейт; `amb`-veto снят; `octaveDipLift` снаружи не включается.
   - **Pre-reg проект (на подпись CEO):** определения из `validate_f1rt.py:130-139`; кейс = один SYN; **успех** — целевой octave-класс снижен ≥50% относительно baseline в ≥3/12 SYN; **ухудшение** — рост доли любого класса >1 кадра или >10% относительно baseline либо new opposite-octave sustained; матрица ↑↔↓; **отрицательный результат = finding, не внедряем**.
-  - **Ждут:** **OWNER** — GO диагностики **E2-SYN + E7** и объём A-выборки (10–15 vs 30); **CEO** — **подпись числовых pre-reg** + ответы Q2/Q3/Q4/Q6 held-out. **Новых GO у CEO нет.**
+  - **Статус:** **E2/E7 pre-reg SIGNED (CEO REPLY 10); 006 запустил E2-SYN+E7 (в работе)**; manifest `a2444ce1…`. **OWNER GO диагностики дан; A-выборка E3/E5 (10–15 vs 30) — OPEN (OWNER).** Реализация — только после E2 и отдельного OWNER GO + регресс-гейт.
 - **Voice runtime (постфикс + Z5) — CONFIRMED** (702_1 verify-Z5 `002c9f5a…`, 16:04; 006 Z5 `83aef027…`); принято CEO REPLY 04 (`f6dd2d53…`, PENDING 1–4 CLOSED приняты; fill-инструментация = проверенный путь, не «никакой код»; Voice-критерии → проверяемый контракт; NOT-VERIFIED live-mic/seek/resize/perf/pixel-alpha). **OWNER §18: эталон вида = линия-контур.**
 - **CEO REPLY 05 (~17:56, `b372f05c…`):** STAB-01 **ACCEPT/CONFIRMED в пределах scope**; offline `med7nc` ≠ F1 runtime — offline golden-метрики не свидетельство точности F1 runtime; раздел «Контуры»; SYN — по GO; F1 runtime validation — отдельный контур.
 - **CEO REPLY 06 (~19:10, `6f461d2e…`):** **QG F1 v0.2.3 — ACCEPT как DRAFT/DESIGN INPUT**; §2.1 «Контуры» — ACCEPT; §12 — ACCEPT + уточнения (58/1080 report-only; inherited def + первые 2 кадра post-silence transient отдельно; F1 runtime — отдельный контур); 8 рекомендаций CEO + 3 техн. уточнения к design; новых GO нет.
@@ -50,9 +55,9 @@ history:  01-STATE-HISTORY.md (все прошлые «ОБНОВЛЕНИЯ» �
 OWNER Никита = GO · CEO GPT_11 = вердикты · 007 = координатор/мост/producer · 006 = диагностика/runner · 001/002/009 = цепочка · 702_1 = документы/quality-gate · 707 = мост · Оптимус = оптимизация · 007Git = пуш-гейт.
 
 ## Доказательства (ключевые)
-- **CEO REPLY 09:** `CEO-OUTPUTS/2026-12-17_CEO-REPLY-09.md` (`d87f33e6…`, 59 стр., 5 727 B); **REPLY 08** `9bc4772a…`; REPLY 07 `17d4a780…`; `CEO-OUTPUTS/INDEX.md` (`2bd2b4af…`); `CEO-OUTPUTS: REPLY 01–09`.
+- **CEO REPLY 10:** `CEO-OUTPUTS/2026-12-17_CEO-REPLY-10.md` (`2edb6821…`, 146 стр., 13 634 B); **REPLY 09** `d87f33e6…`; **REPLY 08** `9bc4772a…`; `CEO-OUTPUTS/INDEX.md` (`de108763…`); `CEO-OUTPUTS: REPLY 01–10`.
 - **Held-out:** `12-HELD-OUT/` — README + план `115f56e1…` + **commitment `HELD-POOL-2026-12-17.json` (`80579b06…`)** + манифест `702_1-HELD-OUT-COMMITMENT-2026-12-17.md` (`a592e8a5…`, 64 стр.).
-- **Research:** `13-RESEARCH/` — README + STAGE1–4 (`a0c6584a…`/`18b5ba17…`/`206f49ac…`/`9f05478e…`/`bd1b521c…`) + E1 (`cf734f3e…`).
+- **Research:** `13-RESEARCH/` — README + STAGE1–4 (`a0c6584a…`/`18b5ba17…`/`206f49ac…`/`9f05478e…`/`bd1b521c…`) + E1 (`cf734f3e…`) + `E2-E7-PREREG-MANIFEST-2026-12-17.json` (`a2444ce1…`).
 - **A-корпус:** `11-A-CORPUS/` — README; `702_1-A-CORPUS-VERIFY-2026-12-17.md` (`44cb17c4…`, 126 стр.); **`ADJ-SCHEMA-v1.1-ADDENDUM-2026-12-17.md` (`252bdc00…`) + `ADJ-SCHEMA-v1.1-CLARIFICATION-2026-12-17.md` (`a82f3a20…`, 57 стр.)**; `acorpus-006-REPORT-FOR-007-2026-12-17.md` (`68c9d79c…`); `acorpus-006-2026-12-16.md` (`09a69686…`); `ADJ-REGISTRY.md` (`d5e6dab1…`); `cases/` (96 JSON + `SHA256SUMS.txt` `a1dcca73…`).
 - **F1 runtime:** design v0.2 `0727ae15…`; 006 report v3 `a5a8cdd3…`/`43150043…`; cold addendum `18c8c183…`/`60e3002d…`; verify `d61085c4…`; recheck `ee1ece5f…`; `chain-f1rt/STAGE1–4` (`9ec3d11d…`/`d905ba4d…`/`7beb4493…`/`0044d141…`).
 - **STAB-01:** `23ed4ded…` (verify); 006 `34803895…`/`691bbe5d…`; протокол `c5564228…`; `stab01/`.
@@ -61,7 +66,7 @@ OWNER Никита = GO · CEO GPT_11 = вердикты · 007 = координ
 - **Voice:** verify-Z5 `002c9f5a…`; 006 Z5 `83aef027…`/`fe0b0419…`; PRE-Z5 verify `6596a9f8…` — история.
 - **Err APPROVED:** `07-ERRATA/PHASE-3A-CONTRACT-v2-rev3.4-ERRATA-2026-12-16.md` (`62b0ae7e…`). **D1-capture:** `07-D1-CAPTURE/` (`575cd3f6…`, `4b3befb0…`, `f24cab8c…`, `566ca508…`).
 - **OWNER:** `09-OWNER-DECISIONS.md` (`3f346fe2…`, §1–23).
-- **007Git:** последний запушенный `59c974f8` (17.12 14:08; предыдущие `e86eed1a` 13:51, `039596ba` 11:18, `fa0b2de` 10:43).
+- **007Git:** последний запушенный `bbe315b8` (17.12 14:47; предыдущие `59c974f8` 14:08, `e86eed1a` 13:51, `039596ba` 11:18).
 - **Zip-фолбэк:** `CEO-MIRROR-TO-CEO-PACKAGE-2026-12-16.zip` (`1252a26c…`, 4 562 665 B, 1025 файлов).
 
 ## Фазы (кратко)
@@ -70,8 +75,8 @@ OWNER Никита = GO · CEO GPT_11 = вердикты · 007 = координ
 | Phase 3a P0–P3 | ✅ **ФИНАЛЬНЫЙ ACCEPT (CEO REPLY 03); P0 CLOSED** |
 | Post-3a drift | ✅ 2/11 OWNER CONFIRMED; эталон source tree |
 | Errata rev 3.4 | ✅ **APPROVED OWNER 14:15** (`62b0ae7e…`) |
-| QG F1 (v0.2.3) | 🟡 DRAFT/DESIGN INPUT; **v0.2.3 — CEO ACCEPT as DRAFT (REPLY 06)**; STAB-01 CONFIRMED + CEO ACCEPT; SYN CONFIRMED; **F1 runtime — CONFIRMED + CEO ACCEPT (REPLY 07; draft FAIL)**; **A-корпус — ACCEPT CONFIRMED WITH 1 FINDING (REPLY 08); порог A MET; Level 2 PASS — NOT ACCEPTED; schema v1.1 + clarification приняты (REPLY 09)**; **held-out — S1 DONE (commitment `80579b06…`; PLAN ONLY; ждут CEO Q2/Q3/Q4/Q6)** → QG validation |
-| RESEARCH детектора | 🟡 design v2 — 009 PASS с условиями; E1 выполнен; аддендум 001 (8 условий закрыты) | ждут: OWNER GO E2-SYN/E7 + объём A-выборки; CEO подпись pre-reg |
+| QG F1 (v0.2.3) | 🟡 DRAFT/DESIGN INPUT; **v0.2.3 — CEO ACCEPT as DRAFT (REPLY 06)**; STAB-01 CONFIRMED + CEO ACCEPT; SYN CONFIRMED; **F1 runtime — CONFIRMED + CEO ACCEPT (REPLY 07; draft FAIL)**; **A-корпус — ACCEPT CONFIRMED WITH 1 FINDING (REPLY 08); порог A MET; Level 2 PASS — NOT ACCEPTED; schema v1.1 + clarification приняты (REPLY 09)**; **held-out — S1 DONE (commitment `80579b06…`); Q2–Q6 DECIDED (REPLY 10: k=5 весь пул, целые треки; MIDI; F1RT R1+R0; §4 DRAFT); экзамен — ПОСЛЕ research (S3 freeze/прогон PENDING)** → QG validation |
+| RESEARCH детектора | 🟡 design v2 — 009 PASS с условиями; E1 выполнен; **pre-reg SIGNED (manifest `a2444ce1…`); E2-SYN+E7 — RUN LAUNCHED (006, в работе)** | ждут: результаты E2/E7; A-выборка E3/E5 (10–15 vs 30) — OPEN (OWNER); реализация — отдельный OWNER GO + регресс-гейт |
 | Voice fix | ✅ **runtime CONFIRMED 702_1**, принято CEO REPLY 04; эталон вида — OWNER §18; NOT-VERIFIED live-mic/seek/resize/perf/pixel-alpha |
 | N-01..N-03 | ⛔ OPEN/NOT-VERIFIED; отдельные GO |
 | P4 / Phase 3b | ⛔ OPEN / не начата |

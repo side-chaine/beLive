@@ -340,3 +340,21 @@
 - **Diff:** 18 `team-m/ceo`, 10 `docs/ceo-view`, 7 `team-m/reports`. Медиа/WAV/PNG нет; `src/` — 0 изменений; канон HEAD `b89ef06`, dirty 465 (не тронут).
 - **Pregate:** `tsc --noEmit` 0 ошибок ✓ (rc 0); `vite build` ✓ (rc 0). Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316) — тот же baseline; push не блокируют.
 - **Remote:** `ceo-view` = `59c974f`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).
+
+---
+
+# Update 19 · 2026-12-17 14:45 MSK — held-out commitment S1 DONE (HELD-POOL 80579b06), research design v2 + E1, 13-RESEARCH
+
+- **GO:** OWNER OK через 007 ~14:45 (held-out commitment S1 DONE 702_1; commitment SHA `80579b06…`; research design v2 + E1 — папка `13-RESEARCH`; state 17.12 14:45; push только `ceo-view`).
+- **Коммит:** `bbe315b85bc72e012d4ab476c7ddd639a9a5b93f` (parent `59c974f`), message `ceo-view snapshot 2026-12-17 14:45 MSK — held-out commitment S1 DONE (HELD-POOL 80579b06), research design v2 + E1, 13-RESEARCH`, tree `4820b8e2a85451cba92da9e157b053d613c66310`, 6 782 файла / 120 264 820 B.
+- **Push:** OK `59c974f..bbe315b ceo-view -> ceo-view` (marker `task=ceo-view-front-2026-12-17-e`); журнал `PUSH ALLOW … sha=bbe315b…` (14:49:48). Повторная попытка — `Everything up-to-date`.
+- **CEO-фронт:** CEO-BRANCH = 191 файл (было 182); `SHA256SUMS.txt` = `8f3ffc09026a26dc8ead8fde73add7226e4afdac8e80fe3caa0cc5a5d04e5180` (187 записей, verify OK) — **обновился во время сборки** (в задаче был `30f8c4eb…`; CEO-MIRROR переписал `03-OPEN-QUESTIONS.md` + SHA256SUMS в 14:43); docs/ceo-view = 196 записей (191 фронт + 5 архив).
+- **Проверка blob'ов (все через SHA256SUMS, `hash-object --no-filters`):** 187/187 совпали, 0 mismatches. Точечно: `01-STATE.md` = `55551c4a…91d0af9` ✓ (= stateSha), `12-HELD-OUT/HELD-POOL-2026-12-17.json` = `80579b06…b57c07` ✓ (`cmp` identical), `12-HELD-OUT/702_1-HELD-OUT-COMMITMENT-2026-12-17.md` = `a592e8a5…17259d4` ✓ (`cmp` identical).
+- **`13-RESEARCH/` в снапшоте:** 7 файлов (`README.md`, `STAGE1-001.md`, `STAGE2-002.md`, `STAGE3-001-RECONCILE.md`, `STAGE3-ADDENDUM-001.md`, `STAGE4-009.md`, `E1-OUTPUT-CLASSIFICATION-2026-12-17.md`; копии `cmp` identical с `team-m/reports/research-detector-2026-12-17/`).
+- **`12-HELD-OUT/` в снапшоте:** 4 файла (PLAN, COMMITMENT, HELD-POOL json, README).
+- **08-CHANGES:** строка 14:05 → commit `59c974f8` подтверждена в прежнем снапшоте; в текущем фронте строка 14:05 → `59c974f8` и +14:45.
+- **Замечания по сборке:** CEO-BRANCH менялся во время сборки (14:41–14:43) — первый tree получил устаревший `03-OPEN-QUESTIONS.md`; обнаружено сверкой с SHA256SUMS (1 mismatch), пересобрано после стабилизации (двойной хэш CEO-BRANCH с паузой 5 с — stable), итоговый tree проверен 187/187. Прерванные shell-вызовы оставляли stale lock temp index (`/tmp/…lock`) — удалялся только свой temp-lock, канон не тронут. Промежуточные локальные коммиты-дубли (`18d33c2`/`c3a0e3b`/`fb55977`) не пушились и заменены; на origin один коммит `bbe315b` на `59c974f`.
+- **Diff:** 25 `team-m/ceo`, 16 `docs/ceo-view`, 10 `team-m/reports`, 1 `team-m/HANDOFFS`. Медиа/WAV/PNG нет; `src/` — 0 изменений; канон HEAD `c83c4ee`, dirty 465 (не тронут).
+- **Pregate (worktree `bbe315b`):** `tsc --noEmit` 0 ошибок ✓ (rc 0); `vite build` ✓ (rc 0). Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316) — тот же baseline; push не блокируют.
+- **Remote:** `ceo-view` = `bbe315b`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).
+

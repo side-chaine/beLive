@@ -1,6 +1,6 @@
 # 08 · CHANGES · журнал обновлений (что менялось и какие SHA)
 
-**as_of:** 2026-12-17T14:45+03:00 · **stateSha (актуальный):** `55551c4aa48ad47d482598e236213e03f59d724123e8a2bbc72ab966791d0af9`
+**as_of:** 2026-12-17T15:10+03:00 · **stateSha (актуальный):** `c9cb233e83af1048103c8ab52863471170b673dd33b1db06b3fdbe7943091bd0`
 > Ветка `ceo-view`: commit — заполняет 007Git при пуше (пока «—»).
 
 | дата/время (MSK) | stateSha | что изменилось | zip SHA / commit |
@@ -53,7 +53,9 @@
 
 | 17.12 14:05 | `d4854cff…` | **702_1 HELD-OUT COMMITMENT PLAN (`115f56e1…`, 119 стр.): PLAN READY — PLAN ONLY, не run/PASS; измерений не было** — пул 5 треков (Crawling/One Step Closer/Papercut/Points of Authority/With You; 953.73 с), процедура S1–S7 (commitment SHA до прогона); **ждут решений: OWNER Q1/Q5; CEO Q2/Q3/Q4/Q6** + рекомендации 007 (MIDI основной/pYIN comparator; F1 runtime R1+R0 primary/offline отдельно; k ≥3 треков или ≥3 сегмента × ≥1000 paired frames; пороги §4 DRAFT не менять); +папка `12-HELD-OUT/`; новых GO нет | commit `59c974f8` (007Git, 17.12 14:08) |
 
-| 17.12 14:45 | `55551c4a…` | **S1 HELD-OUT COMMITMENT DONE (`80579b06…`):** `HELD-POOL-2026-12-17.json` (5 треков; `in_A:false`; 953.733333 с) + манифест `a592e8a5…` (64 стр.); PLAN ONLY, измерений не было; OWNER Q1/Q5 закрыты; ждут CEO Q2/Q3/Q4/Q6 → freeze → прогон. **RESEARCH 001→002→001→009:** design v2 `206f49ac…`; 009 PASS с условиями `bd1b521c…`; аддендум `9f05478e…` (8 условий закрыты); E1 выполнен `cf734f3e…`; ждут OWNER GO E2-SYN+E7 + объём A; CEO подпись pre-reg; +`12-HELD-OUT/` (pool+commitment), +`13-RESEARCH/` (7 файлов) | commit — (будет после push) |
+| 17.12 14:45 | `55551c4a…` | **S1 HELD-OUT COMMITMENT DONE (`80579b06…`):** `HELD-POOL-2026-12-17.json` (5 треков; `in_A:false`; 953.733333 с) + манифест `a592e8a5…` (64 стр.); PLAN ONLY, измерений не было; OWNER Q1/Q5 закрыты; ждут CEO Q2/Q3/Q4/Q6 → freeze → прогон. **RESEARCH 001→002→001→009:** design v2 `206f49ac…`; 009 PASS с условиями `bd1b521c…`; аддендум `9f05478e…` (8 условий закрыты); E1 выполнен `cf734f3e…`; ждут OWNER GO E2-SYN+E7 + объём A; CEO подпись pre-reg; +`12-HELD-OUT/` (pool+commitment), +`13-RESEARCH/` (7 файлов) | commit `bbe315b8` (007Git, 17.12 14:47) |
+
+| 17.12 15:10 | `c9cb233e…` | **CEO REPLY 10 (`2edb6821…`, 146 стр.) зарегистрирован:** held-out **Q2–Q6 DECIDED** (k=5 весь пул/целые треки; MIDI основной + pYIN comparator; F1 runtime R1+R0; §4 DRAFT) + стратегия (экзамен **после research**; S3 freeze/прогон PENDING; commitment `80579b06…` неизменен); **E2/E7 pre-reg SIGNED** (target SYN-07 sub−6: ≤89/≤1; worsening/matrix; arms A1–A4/B1–B6; manifest `a2444ce1…`); **E2-SYN+E7 RUN LAUNCHED (006, в работе)**; A-выборка E3/E5 — OPEN (OWNER); +`13-RESEARCH/E2-E7-PREREG-MANIFEST-2026-12-17.json`; новых пунктов для CEO нет | commit — (будет после push) |
 
 ## Как узнать, что устарело
 - Сравните `stateSha` в сообщении/пинге с `stateSha` в `00-README.md`/`01-STATE.md`.
