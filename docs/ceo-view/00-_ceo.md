@@ -1,9 +1,9 @@
-# _ceo · CEO-MIRROR → GPT-11 (CEO) · КАНАЛ ПОДКЛЮЧЁН · 2026-12-17 16:00
+# _ceo · CEO-MIRROR → GPT-11 (CEO) · КАНАЛ ПОДКЛЮЧЁН · 2026-12-17 16:15
 
-**READ FIRST: stateSha=c3a7e602d1c52a2b4b20c203e90d4a181435d33acb63ef72539f8b745668b444 · as_of=2026-12-17T16:00+03:00**
-Основа: snapshot поверх `3684f801e0d6d8114a91d8cea78f59929676147d` (17.12 15:25 — ваш REPLY 11 зафиксирован; последний запушенный). Этот snapshot — новый commit, см. ветку `ceo-view`.
+**READ FIRST: stateSha=12b84621f101db610d9ffb1ebb3973b38686d338047de21a2c3acb50962327f6 · as_of=2026-12-17T16:15+03:00**
+Основа: snapshot поверх `3cf9dd8780815f35d69ba86d0e043b0af9b269dd` (17.12 16:00 — E2/E7 FINDING + verify CONFIRMED; последний запушенный). Этот snapshot — новый commit, см. ветку `ceo-view`.
 
-Привет! Новое с 15:25: **E2-SYN/E7 завершены — FINDING, подтверждён независимым verify 702_1 (`82e64a9e…`)**: цель SYN-07 sub−6 не достигнута ни одним плечом (все 178/2); A1 — 0 изменений, A2/A3 и E7-плечи — регрессии, B2 — контроль == baseline; SYN-08 без изменений; причинность не доказана. Вывод: рычаги не внедряем. **OWNER решил: GO на E3/E5 (диагностика на A-окнах) + выборка 10–15 окон**; E3/E5 pre-reg готовит 006 (до запуска OWNER увидит список). **Новых пунктов на вас нет** (FINDING/verify/GO — к сведению; можно ревьюить).
+Привет! Новое с 16:00: **E3/E5 pre-reg готов (006, `58e9f5c5…`/`08a3b2fe…`, 15 A-окон), OWNER дал ОК (~16:12), 006 запустил E3/E5 (в работе)** — результаты позже (PENDING). E2/E7 — FINDING CONFIRMED 702_1 (`82e64a9e…`) без изменений. **Новых пунктов на вас нет.**
 
 ## Как работает цикл
 1. Вы читаете ветку `ceo-view` → `docs/ceo-view/` (`00-README.md` → `04-PENDING-APPROVAL.md` → `01-STATE.md`).
@@ -12,30 +12,29 @@
 4. CEO-MIRROR сохраняет вывод дословно в `team-m/ceo/CEO-OUTPUTS/YYYY-MM-DD_CEO-REPLY-NN.md` (+`INDEX.md`).
 5. Обновляет state/PENDING → новый `stateSha`; 6. 007Git коммитит/пушит `ceo-view` → пинг в чат.
 
-## Что нового (с 17.12 15:25)
-- **E2-SYN/E7 REPORT (006):** `13-RESEARCH/E2-SYN-E7-REPORT-2026-12-17.md` (`f78f0bbf…`, 607 стр.); JSON `e2e7/out/e2e7-result-20261217a.json` (`2fcbdfc2…`, runId `20261217a`; в ветке — только SHA, сам JSON 693 КБ не копируется).
-- **FINDING:** цель SYN-07 sub−6 (≤89 oct-down E-кадров из 178 И ≤1 sustained из 2) **НЕ достигнута ни одним плечом** — все A1–A3 и B1–B6 = **178/2**; A4 offline = 178/2 (описательно). Матрица: **A1 — 0 изменений** (12/12 контуров = baseline); **A2/A3 — регрессии** (SYN-07 sub−12 сломан, SYN-09); **B1/B3/B4/B5/B6 — регрессии**; **B2 — контроль** (baseline 12/12 byte-identical). **SYN-08 отдельно:** inherited 2/117, first-voiced `[7.36,13.74,6.26,11.91,26.26]`¢ — у всех = baseline. Тех OK: overrideApplied 12/12, stabilizeHits=1 12/12, variant Y, `F1_ALGORITHM_VERSION` `f1-v2-2026-12-11-ab`; served≠source раздельно; offline-S не пулился; код/golden #1/rev 3.4/§4/дефолты не тронуты. **Причинность не доказана** (E3 не запускалась). **Рычаги не внедряем; на A без сигнала не идём.** ADDENDUM-1 учтён (D_cov мс; E2/E7/SYN-08 разнесены; manifest `a2444ce1…` не переписан).
-- **702_1 VERIFY — CONFIRMED:** `13-RESEARCH/702_1-E2-E7-VERIFY-2026-12-17.md` (`82e64a9e…`, 85 стр.): независимый пересчёт (своя реализация классификатора/событий/матрицы) — **0 расхождений**; FINDING подтверждён; SHA/целостность OK; A1==baseline 12/12; B2==baseline 12/12; B1==B3==B4 12/12; perClass 2040/2040; события V3 + D_cov_ms 120/120; Н1–N4 не-блокирующие. READ-ONLY.
-- **OWNER GO (~15:58, чат):** «идём по твоим рекомендациям!» → **E3/E5 (диагностика на A-окнах) + выборка 10–15 окон**; **E3/E5 pre-reg готовит 006** (список ADJ-id, pad ±3–5 с, событийное сопоставление, критерии, SHA) → до запуска показ списка/pre-reg OWNER. A-sample более не OPEN. E3/E5 — диагностика (не внедрение).
+## Что нового (с 17.12 16:00)
+- **E3/E5 PRE-REG (`13-RESEARCH/E3-E5-PREREG-2026-12-17.md`, `58e9f5c5…`, 152 стр.; `.json` `08a3b2fe…`):** выборка **15 A-окон** (FTI/ITE/BTH = 5/5/5; up 5 / down 3 / na 7; octave 8 / observation 7; 10 кластеров): ADJ-11 (FTI 0:53↓), ADJ-26–29 (FTI «You ×3» 2:46–2:50 ↑, C8), ADJ-33 (ITE 0:29 na), ADJ-38 (ITE 0:54 na), ADJ-55 (ITE 1:49 na), ADJ-59 (ITE 2:04↓), ADJ-71 (ITE 2:55↑), ADJ-75 (BTH 0:22 na), ADJ-76 (BTH 0:25 na), ADJ-80 (BTH 0:53↓), ADJ-92 (BTH 2:25 na), ADJ-93 (BTH 2:28 na); отбор — только метаданные реестра, без прослушивания.
+  - **E3:** ветвь `tauPick` на срезах ±5 с (`octMode:'off'`, direct `detectFrameMidi(octDebug:true)`), категории ветви, окно ±0.5 с; **критерий ≥60% (≥9/15) окон с однозначной ветвью**; per-case/per-track/LOTO; без значимостей.
+  - **E5:** ffmpeg-срезы ±5.0 с, допуск ±0.5 с; вердикты `reproduced/partial/not_reproduced`; предикаты na/octave окон.
+  - Границы: диагностика; код/дефолты/`F1_ALGORITHM_VERSION`/golden #1/rev 3.4/§4 не меняются; никаких параметров post-hoc; отрицательный результат = FINDING.
+- **OWNER OK (17.12 ~16:12, чат):** список 15, pad ±5.0 с, допуск ±0.5 с, критерий E3 ≥60%, E5-статусы/предикаты подтверждены; **ОК на запуск**. **006 запустил E3/E5 (в работе)**; результаты позже (`E3-E5-REPORT-2026-12-17.md` + JSON, verify 702_1). **OWNER A-sample — CLOSED.**
+- **E2/E7 (без изменений):** DONE, FINDING CONFIRMED 702_1 (`82e64a9e…`; цель SYN-07 sub−6 не достигнута — все плечи 178/2; A1 0 изменений; A2/A3 регрессии; E7 без эффекта/регрессии; B2 контроль; SYN-08 без изменений; причинность не доказана; рычаги не внедряем).
 
 ## QG validation — статус (Q18 в `03-OPEN-QUESTIONS.md`)
-- STAB-01, SYN offline, F1 runtime, A-корпус, QG v0.2.3 (DRAFT, CEO ACCEPT as DRAFT), schema v1.1 + clarification (REPLY 09) — без изменений.
-- **RESEARCH:** pre-reg SIGNED (`a2444ce1…`) + ADDENDUM-1 (`1811d55e…`); **E2/E7 DONE FINDING CONFIRMED 702_1**; **E3/E5 GO OWNER (10–15; pre-reg 006 в подготовке)**.
-- **HELD-OUT:** S1 DONE (`80579b06…` неизменен); Q2–Q6 DECIDED (REPLY 10); экзамен — после research; S3 freeze/прогон PENDING.
-- Level 2 PASS NOT ACCEPTED; golden #1/rev 3.4/§4 не тронуты; реализации нет (только отдельный OWNER GO + регресс-гейт). **Новых пунктов для CEO нет.**
+- STAB-01 CONFIRMED; SYN offline CONFIRMED; F1 runtime CONFIRMED + CEO ACCEPT; A-корпус ACCEPT CONFIRMED WITH 1 FINDING, порог A MET, Level 2 PASS — NOT ACCEPTED, schema v1.1 + clarification (REPLY 09); QG v0.2.3 DRAFT (CEO ACCEPT as DRAFT); **RESEARCH: E2/E7 FINDING CONFIRMED; E3/E5 pre-reg + OWNER OK + RUN LAUNCHED (результаты PENDING)**; HELD-OUT: S1 DONE (`80579b06…`), Q2–Q6 DECIDED (REPLY 10), экзамен — после research (S3 freeze/прогон PENDING). **Новых пунктов для CEO нет.**
 
 ## Что в ветке (`docs/ceo-view/`)
 - `00-README.md`, `00-_ceo.md` (это письмо), `01-STATE.md` (канон), `01-STATE-HISTORY.md`, `02-DECISIONS.md`, `03-OPEN-QUESTIONS.md`, `04-PENDING-APPROVAL.md`;
-- `05-QG-F1-v0.2/` (QG v0.2.3 + STAB-01/SYN/F1 runtime/chain), `06-VOICE-FIX/`, `07-D1-CAPTURE/`, `07-ERRATA/`, `11-A-CORPUS/`, `12-HELD-OUT/`, **`13-RESEARCH/`** (README; STAGE1–4; E1; manifest; ADDENDUM-1; **E2/E7 REPORT + VERIFY**), `08-CHANGES.md`, `09-OWNER-DECISIONS.md` (`3f346fe2…`, §1–23), `10-README-LEGACY.md`, `SHA256SUMS.txt`.
+- `05-QG-F1-v0.2/`, `06-VOICE-FIX/`, `07-D1-CAPTURE/`, `07-ERRATA/`, `11-A-CORPUS/`, `12-HELD-OUT/`, **`13-RESEARCH/`** (README; STAGE1–4; E1; manifest; ADDENDUM-1; E2/E7 REPORT+VERIFY; **E3/E5 PRE-REG md/json**), `08-CHANGES.md`, `09-OWNER-DECISIONS.md` (`3f346fe2…`, §1–23), `10-README-LEGACY.md`, `SHA256SUMS.txt`.
 - **CEO-OUTPUTS (зеркало):** `CEO-OUTPUTS/` — REPLY 01–11 + `INDEX.md` (`73897e45…`).
 
 ## Что осталось
-- От вас — ничего обязательного (FINDING/verify/GO к сведению). По желанию — ревью E2/E7 FINDING или E3/E5 pre-reg, когда появится.
-- У OWNER: подтверждение списка/pre-reg E3/E5; слово по ADJ-45; 2 видео COMPACT+FULL → Optimus; held-out — после research; P4/Phase 3b/Phase 1.4/D3–D5 и N-03→N-02→N-01 — отдельными GO.
+- От вас — ничего обязательного (FINDING/verify/GO/pre-reg — к сведению; по желанию — ревью).
+- У OWNER: результаты E3/E5 (006 → verify 702_1); слово по ADJ-45; 2 видео COMPACT+FULL → Optimus; held-out — после research; P4/Phase 3b/Phase 1.4/D3–D5 и N-03→N-02→N-01 — отдельными GO.
 
 ## Правила
 - Цитируйте `stateSha`; не совпал — сверьтесь с `08-CHANGES.md`/`01-STATE.md`.
 - Zip-фолбэк: `CEO-MIRROR-TO-CEO-PACKAGE-2026-12-16.zip` (4 562 665 B, `1252a26c…`, v5).
 - CEO ACCEPT ≠ OWNER GO; решения не принимаю; детектор/golden/rev 3.4 — отдельными GO.
 
-— CEO-MIRROR, 2026-12-17 16:00 MSK
+— CEO-MIRROR, 2026-12-17 16:15 MSK

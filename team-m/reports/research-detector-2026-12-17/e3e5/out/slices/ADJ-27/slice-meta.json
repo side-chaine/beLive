@@ -1,0 +1,27 @@
+{
+ "case": "ADJ-27",
+ "track_code": "FTI",
+ "track_file": "10-from-the-inside._bs6stem_mt_0_vocals.mp3",
+ "mp3_path": "/mnt/c/Users/nikit/Desktop/Референсы/10-from-the-inside._bs6stem_mt_0_vocals.mp3",
+ "mp3_sha256": "bd8bbe8ac133eb42698ac0d79134e244f03a3d6900322ae6555a6c78c4f1080d",
+ "mp3_sha_expected": "bd8bbe8ac133eb42698ac0d79134e244f03a3d6900322ae6555a6c78c4f1080d",
+ "mp3_sha_ok": true,
+ "duration_sec": 175.5333,
+ "time_start_s": 167.0,
+ "pad_sec": 5.0,
+ "slice_start_s": 162.0,
+ "slice_dur_s": 10.0,
+ "format": "48 kHz mono float32le (wav pcm_f32le + raw .f32)",
+ "ffmpeg_version": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
+ "cmd_wav": "ffmpeg -hide_banner -loglevel error -y -i /mnt/c/Users/nikit/Desktop/Референсы/10-from-the-inside._bs6stem_mt_0_vocals.mp3 -ss 162.000000 -t 10.000000 -vn -map 0:a:0 -ac 1 -ar 48000 -c:a pcm_f32le /home/nikit/projects/beLive/team-m/reports/research-detector-2026-12-17/e3e5/out/slices/ADJ-27/slice.wav",
+ "cmd_f32": "ffmpeg -hide_banner -loglevel error -y -i /mnt/c/Users/nikit/Desktop/Референсы/10-from-the-inside._bs6stem_mt_0_vocals.mp3 -ss 162.000000 -t 10.000000 -vn -map 0:a:0 -ac 1 -ar 48000 -c:a pcm_f32le -f f32le -c:a pcm_f32le /home/nikit/projects/beLive/team-m/reports/research-detector-2026-12-17/e3e5/out/slices/ADJ-27/slice.f32",
+ "slice_sha256": {
+  "slice.wav": "2dbdb51a6d1ba49501e1909ed1ba6d6bf16c9ec5e5b512ce121ab427ad2f4ee4",
+  "slice.f32": "412c02970930674f6489ed24044e14e45bd98496ba562ea8885ec87e135b3fed"
+ },
+ "sizes": {
+  "slice.wav": 1920092,
+  "slice.f32": 1920000
+ },
+ "frames_expected": 467
+}

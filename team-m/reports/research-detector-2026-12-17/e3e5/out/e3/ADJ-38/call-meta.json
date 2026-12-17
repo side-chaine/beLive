@@ -1,0 +1,76 @@
+{
+ "case": "ADJ-38",
+ "runId": "20261217a",
+ "runner": "e3_runner.mjs",
+ "scriptSha": "1b5da6b4b5b79807746c2c833eaa68bcb605e4954befbc18945f7988f6908d88",
+ "attempts": 1,
+ "preReg": "team-m/reports/research-detector-2026-12-17/e3e5/E3-E5-PREREG-2026-12-17.md",
+ "freshBrowserPerTrack": true,
+ "freshContextPerCase": true,
+ "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36",
+ "reqOpts": {
+  "chunkSec": 0.25,
+  "octMode": "off",
+  "octaveDipLift": false
+ },
+ "effectiveOpts": {
+  "octMode": "off",
+  "chunkSec": 0.25,
+  "octaveDipLift": false
+ },
+ "optionsKey": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+ "optionsKeyEffective": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+ "urlFlags": {
+  "search": "",
+  "href": "http://localhost:3000/beLive/"
+ },
+ "algorithmVersion": "f1-v2-2026-12-11-ab",
+ "variant": "Y",
+ "devDiagnostics": true,
+ "slice": {
+  "dir": "e3e5/out/slices/ADJ-38/slice.wav",
+  "sha256": {
+   "slice.wav": "11ed147a5f203309e5765c43feeb741dddde20ecf66f0e7405ebacb6849deb19",
+   "slice.f32": "553101d68e38a3d557da0ee870e3497d890a2d91bcb7323b4ea0f18123f3770b"
+  },
+  "sliceStart": 49,
+  "sliceDur": 10,
+  "mp3ShaOk": true
+ },
+ "parity": {
+  "rowsLen": 467,
+  "directLen": 467,
+  "lenEq": true,
+  "mismatches": 0,
+  "mmSamples": []
+ },
+ "stab": {
+  "stabChanged": 159,
+  "stabMidifChanged": 99
+ },
+ "contourMeta": {
+  "points": 467,
+  "segments": 83,
+  "notes": 17
+ },
+ "ms": 552,
+ "pcmLen": 480000,
+ "decodeRate": 48000,
+ "asserts": {
+  "parityLenEq": true,
+  "parityZeroMismatch": true,
+  "urlSearchEmpty": true,
+  "variantY": true,
+  "sliceShaOk": true,
+  "rowsExpectedLen": true,
+  "optionsKeyHarm1Tol10": true,
+  "octFlagAllZero": true
+ },
+ "pageErrors": [],
+ "sha256": {
+  "raw-rows.json": "3190d90792a5ffb5c2aaf21513df09d50605d663d59d4adf31bd36d14c3de457",
+  "frames.ndjson": "f14c634a680e197227a11a10980a05da374cad75092d1ffae651cb5bc3d8517f",
+  "stab-rows.json": "27e220890d94367d31b44118cd3c706f7b10bad4616b3266cafeb001d428af54",
+  "contour-points.json": "5b222554b637ce30110dd556ab5a63d8e5fec5161f53b15165787467bfccbb5f"
+ }
+}

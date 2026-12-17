@@ -1,0 +1,76 @@
+{
+ "case": "ADJ-92",
+ "runId": "20261217a",
+ "runner": "e3_runner.mjs",
+ "scriptSha": "1b5da6b4b5b79807746c2c833eaa68bcb605e4954befbc18945f7988f6908d88",
+ "attempts": 1,
+ "preReg": "team-m/reports/research-detector-2026-12-17/e3e5/E3-E5-PREREG-2026-12-17.md",
+ "freshBrowserPerTrack": true,
+ "freshContextPerCase": true,
+ "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36",
+ "reqOpts": {
+  "chunkSec": 0.25,
+  "octMode": "off",
+  "octaveDipLift": false
+ },
+ "effectiveOpts": {
+  "octMode": "off",
+  "chunkSec": 0.25,
+  "octaveDipLift": false
+ },
+ "optionsKey": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+ "optionsKeyEffective": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+ "urlFlags": {
+  "search": "",
+  "href": "http://localhost:3000/beLive/"
+ },
+ "algorithmVersion": "f1-v2-2026-12-11-ab",
+ "variant": "Y",
+ "devDiagnostics": true,
+ "slice": {
+  "dir": "e3e5/out/slices/ADJ-92/slice.wav",
+  "sha256": {
+   "slice.wav": "70f0a3d0ee33c8bc8bc44eff803f3182f140c0a48510efbec6da2c527661ac46",
+   "slice.f32": "00ec3f44aee6aa7d2d04e2aa2d6e04611737e139ff14f10e67b62c7bed29bac7"
+  },
+  "sliceStart": 140,
+  "sliceDur": 10,
+  "mp3ShaOk": true
+ },
+ "parity": {
+  "rowsLen": 467,
+  "directLen": 467,
+  "lenEq": true,
+  "mismatches": 0,
+  "mmSamples": []
+ },
+ "stab": {
+  "stabChanged": 129,
+  "stabMidifChanged": 62
+ },
+ "contourMeta": {
+  "points": 467,
+  "segments": 39,
+  "notes": 16
+ },
+ "ms": 566,
+ "pcmLen": 480000,
+ "decodeRate": 48000,
+ "asserts": {
+  "parityLenEq": true,
+  "parityZeroMismatch": true,
+  "urlSearchEmpty": true,
+  "variantY": true,
+  "sliceShaOk": true,
+  "rowsExpectedLen": true,
+  "optionsKeyHarm1Tol10": true,
+  "octFlagAllZero": true
+ },
+ "pageErrors": [],
+ "sha256": {
+  "raw-rows.json": "1856aa89bcf64c01d7134ae51a2c3e3b42e97d749cc799e493b279c97774fe41",
+  "frames.ndjson": "7c096da2f20c73242d88d3305da4722ef3dd81ca8fce98bdd27ef0688dda6b35",
+  "stab-rows.json": "40c3eb9a307d46d516ea657847d5e2bcca30f94bf0f14e8df28ccabb8b867440",
+  "contour-points.json": "84651c517dd768403b4262ab25a974ed3e7bc05e95e5570976c055d6b020e36e"
+ }
+}

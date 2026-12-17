@@ -1,0 +1,27 @@
+{
+ "case": "ADJ-71",
+ "track_code": "ITE",
+ "track_file": "in-the-end._bs6stem_mt_0_vocals.mp3",
+ "mp3_path": "/mnt/c/Users/nikit/Desktop/Референсы/in-the-end._bs6stem_mt_0_vocals.mp3",
+ "mp3_sha256": "463178096bcbeb785cb036974b7cfc1ce528c00101015bbba9dec79ced745583",
+ "mp3_sha_expected": "463178096bcbeb785cb036974b7cfc1ce528c00101015bbba9dec79ced745583",
+ "mp3_sha_ok": true,
+ "duration_sec": 216.2933,
+ "time_start_s": 175.0,
+ "pad_sec": 5.0,
+ "slice_start_s": 170.0,
+ "slice_dur_s": 10.0,
+ "format": "48 kHz mono float32le (wav pcm_f32le + raw .f32)",
+ "ffmpeg_version": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
+ "cmd_wav": "ffmpeg -hide_banner -loglevel error -y -i /mnt/c/Users/nikit/Desktop/Референсы/in-the-end._bs6stem_mt_0_vocals.mp3 -ss 170.000000 -t 10.000000 -vn -map 0:a:0 -ac 1 -ar 48000 -c:a pcm_f32le /home/nikit/projects/beLive/team-m/reports/research-detector-2026-12-17/e3e5/out/slices/ADJ-71/slice.wav",
+ "cmd_f32": "ffmpeg -hide_banner -loglevel error -y -i /mnt/c/Users/nikit/Desktop/Референсы/in-the-end._bs6stem_mt_0_vocals.mp3 -ss 170.000000 -t 10.000000 -vn -map 0:a:0 -ac 1 -ar 48000 -c:a pcm_f32le -f f32le -c:a pcm_f32le /home/nikit/projects/beLive/team-m/reports/research-detector-2026-12-17/e3e5/out/slices/ADJ-71/slice.f32",
+ "slice_sha256": {
+  "slice.wav": "26bed531c6f74f8fc3916f29d0fabf97e24a0a8d39d38dfdbe028a4eb185ca3b",
+  "slice.f32": "6a6241430837a81a726b9c5140fddbd4c42cd90b619bf0966643fa99969e3c02"
+ },
+ "sizes": {
+  "slice.wav": 1920092,
+  "slice.f32": 1920000
+ },
+ "frames_expected": 467
+}

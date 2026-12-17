@@ -1,0 +1,414 @@
+{
+ "probe": "E3/E5",
+ "runId": "20261217a",
+ "runner": "e3_runner.mjs",
+ "scriptSha": "1b5da6b4b5b79807746c2c833eaa68bcb605e4954befbc18945f7988f6908d88",
+ "tree": {
+  "before": {
+   "branch": "pitch-solutions-2026-12-10",
+   "head": "c83c4ee",
+   "headFull": "c83c4eebbb95af31ad7d1206c4ada35c02be5ce9",
+   "dirty": 465,
+   "srcPorcelain": 82
+  },
+  "after": {
+   "branch": "pitch-solutions-2026-12-10",
+   "head": "c83c4ee",
+   "headFull": "c83c4eebbb95af31ad7d1206c4ada35c02be5ce9",
+   "dirty": 465,
+   "srcPorcelain": 82
+  }
+ },
+ "sourceShas": {
+  "src/sandbox702/upcoming-notes.ts": "ec4e4f900e7fbe27017e9396760c5ee1a1dd732a0d1b8e5c5e8c0f646045ccf4",
+  "src/sandbox702/pitch/yin-core.ts": "1382fa6427569402f9f1c45eef0d642896b822cf9c128459f28705b35c82c5fc",
+  "src/sandbox702/pitch/octave-evidence.ts": "11e915f4567efecb578c9661d6b48e0d27ae4046ea5bdc79890cf398645e0e83",
+  "src/sandbox702/pitch/subharmonic-lift.ts": "ebf865131ef65cddf44256dda510904ba383dce11e83963ab10e0beb5635a5fc",
+  "src/sandbox702/pitch/period-gain.ts": "016017b9d178c83e497f659a9258c2ef8f41f3c12dcdac5074b10ecd1e6dae4c",
+  "src/sandbox702/pitch/odd-comb.ts": "01cd0c0fe436ba44d1263505bcc4091f0a1fc1ead99436669068bcb284b557b7",
+  "src/sandbox702/pitchline/f1-source.ts": "76a67a6bc29437d726f84bc0a7e2fb53578e7c78ee49305209c6d67b9349890a",
+  "src/sandbox702/pitchline/buildContour.ts": "6aad1aac756d01227d6acb11c9b005061f0327560131b549128bcccff249ee46",
+  "src/sandbox702/pitchline/ab-variant.ts": "a82ef5d42f4604d1cf9813723e1eeb863980c68724fd65dd2a02986d13781f24",
+  "src/sandbox702/pitchline/dev-diagnostics.ts": "c10df69cd7093f7a930ceee6e3b62793eadef91dcf85e0b0ffdbbcbe2aeec937",
+  "src/sandbox702/pitchline/contract.ts": "e5b1beb03361c9245a0bd56a96c7ed2190d0d6d3ed220f33153b0a0721aef696"
+ },
+ "cases": {
+  "ADJ-11": {
+   "checks": {
+    "parityLenEq": true,
+    "parityZeroMismatch": true,
+    "urlSearchEmpty": true,
+    "variantY": true,
+    "sliceShaOk": true,
+    "rowsExpectedLen": true,
+    "optionsKeyHarm1Tol10": true,
+    "octFlagAllZero": true
+   },
+   "parity": {
+    "rowsLen": 467,
+    "directLen": 467,
+    "lenEq": true,
+    "mismatches": 0,
+    "mmSamples": []
+   },
+   "stab": {
+    "stabChanged": 103,
+    "stabMidifChanged": 79
+   },
+   "rows": 467,
+   "ms": 575
+  },
+  "ADJ-26": {
+   "checks": {
+    "parityLenEq": true,
+    "parityZeroMismatch": true,
+    "urlSearchEmpty": true,
+    "variantY": true,
+    "sliceShaOk": true,
+    "rowsExpectedLen": true,
+    "optionsKeyHarm1Tol10": true,
+    "octFlagAllZero": true
+   },
+   "parity": {
+    "rowsLen": 467,
+    "directLen": 467,
+    "lenEq": true,
+    "mismatches": 0,
+    "mmSamples": []
+   },
+   "stab": {
+    "stabChanged": 125,
+    "stabMidifChanged": 60
+   },
+   "rows": 467,
+   "ms": 506
+  },
+  "ADJ-27": {
+   "checks": {
+    "parityLenEq": true,
+    "parityZeroMismatch": true,
+    "urlSearchEmpty": true,
+    "variantY": true,
+    "sliceShaOk": true,
+    "rowsExpectedLen": true,
+    "optionsKeyHarm1Tol10": true,
+    "octFlagAllZero": true
+   },
+   "parity": {
+    "rowsLen": 467,
+    "directLen": 467,
+    "lenEq": true,
+    "mismatches": 0,
+    "mmSamples": []
+   },
+   "stab": {
+    "stabChanged": 102,
+    "stabMidifChanged": 54
+   },
+   "rows": 467,
+   "ms": 497
+  },
+  "ADJ-28": {
+   "checks": {
+    "parityLenEq": true,
+    "parityZeroMismatch": true,
+    "urlSearchEmpty": true,
+    "variantY": true,
+    "sliceShaOk": true,
+    "rowsExpectedLen": true,
+    "optionsKeyHarm1Tol10": true,
+    "octFlagAllZero": true
+   },
+   "parity": {
+    "rowsLen": 467,
+    "directLen": 467,
+    "lenEq": true,
+    "mismatches": 0,
+    "mmSamples": []
+   },
+   "stab": {
+    "stabChanged": 100,
+    "stabMidifChanged": 58
+   },
+   "rows": 467,
+   "ms": 458
+  },
+  "ADJ-29": {
+   "checks": {
+    "parityLenEq": true,
+    "parityZeroMismatch": true,
+    "urlSearchEmpty": true,
+    "variantY": true,
+    "sliceShaOk": true,
+    "rowsExpectedLen": true,
+    "optionsKeyHarm1Tol10": true,
+    "octFlagAllZero": true
+   },
+   "parity": {
+    "rowsLen": 467,
+    "directLen": 467,
+    "lenEq": true,
+    "mismatches": 0,
+    "mmSamples": []
+   },
+   "stab": {
+    "stabChanged": 72,
+    "stabMidifChanged": 39
+   },
+   "rows": 467,
+   "ms": 375
+  },
+  "ADJ-33": {
+   "checks": {
+    "parityLenEq": true,
+    "parityZeroMismatch": true,
+    "urlSearchEmpty": true,
+    "variantY": true,
+    "sliceShaOk": true,
+    "rowsExpectedLen": true,
+    "optionsKeyHarm1Tol10": true,
+    "octFlagAllZero": true
+   },
+   "parity": {
+    "rowsLen": 467,
+    "directLen": 467,
+    "lenEq": true,
+    "mismatches": 0,
+    "mmSamples": []
+   },
+   "stab": {
+    "stabChanged": 176,
+    "stabMidifChanged": 87
+   },
+   "rows": 467,
+   "ms": 517
+  },
+  "ADJ-38": {
+   "checks": {
+    "parityLenEq": true,
+    "parityZeroMismatch": true,
+    "urlSearchEmpty": true,
+    "variantY": true,
+    "sliceShaOk": true,
+    "rowsExpectedLen": true,
+    "optionsKeyHarm1Tol10": true,
+    "octFlagAllZero": true
+   },
+   "parity": {
+    "rowsLen": 467,
+    "directLen": 467,
+    "lenEq": true,
+    "mismatches": 0,
+    "mmSamples": []
+   },
+   "stab": {
+    "stabChanged": 159,
+    "stabMidifChanged": 99
+   },
+   "rows": 467,
+   "ms": 552
+  },
+  "ADJ-55": {
+   "checks": {
+    "parityLenEq": true,
+    "parityZeroMismatch": true,
+    "urlSearchEmpty": true,
+    "variantY": true,
+    "sliceShaOk": true,
+    "rowsExpectedLen": true,
+    "optionsKeyHarm1Tol10": true,
+    "octFlagAllZero": true
+   },
+   "parity": {
+    "rowsLen": 467,
+    "directLen": 467,
+    "lenEq": true,
+    "mismatches": 0,
+    "mmSamples": []
+   },
+   "stab": {
+    "stabChanged": 157,
+    "stabMidifChanged": 103
+   },
+   "rows": 467,
+   "ms": 561
+  },
+  "ADJ-59": {
+   "checks": {
+    "parityLenEq": true,
+    "parityZeroMismatch": true,
+    "urlSearchEmpty": true,
+    "variantY": true,
+    "sliceShaOk": true,
+    "rowsExpectedLen": true,
+    "optionsKeyHarm1Tol10": true,
+    "octFlagAllZero": true
+   },
+   "parity": {
+    "rowsLen": 467,
+    "directLen": 467,
+    "lenEq": true,
+    "mismatches": 0,
+    "mmSamples": []
+   },
+   "stab": {
+    "stabChanged": 79,
+    "stabMidifChanged": 40
+   },
+   "rows": 467,
+   "ms": 559
+  },
+  "ADJ-71": {
+   "checks": {
+    "parityLenEq": true,
+    "parityZeroMismatch": true,
+    "urlSearchEmpty": true,
+    "variantY": true,
+    "sliceShaOk": true,
+    "rowsExpectedLen": true,
+    "optionsKeyHarm1Tol10": true,
+    "octFlagAllZero": true
+   },
+   "parity": {
+    "rowsLen": 467,
+    "directLen": 467,
+    "lenEq": true,
+    "mismatches": 0,
+    "mmSamples": []
+   },
+   "stab": {
+    "stabChanged": 79,
+    "stabMidifChanged": 43
+   },
+   "rows": 467,
+   "ms": 552
+  },
+  "ADJ-75": {
+   "checks": {
+    "parityLenEq": true,
+    "parityZeroMismatch": true,
+    "urlSearchEmpty": true,
+    "variantY": true,
+    "sliceShaOk": true,
+    "rowsExpectedLen": true,
+    "optionsKeyHarm1Tol10": true,
+    "octFlagAllZero": true
+   },
+   "parity": {
+    "rowsLen": 467,
+    "directLen": 467,
+    "lenEq": true,
+    "mismatches": 0,
+    "mmSamples": []
+   },
+   "stab": {
+    "stabChanged": 61,
+    "stabMidifChanged": 22
+   },
+   "rows": 467,
+   "ms": 428
+  },
+  "ADJ-76": {
+   "checks": {
+    "parityLenEq": true,
+    "parityZeroMismatch": true,
+    "urlSearchEmpty": true,
+    "variantY": true,
+    "sliceShaOk": true,
+    "rowsExpectedLen": true,
+    "optionsKeyHarm1Tol10": true,
+    "octFlagAllZero": true
+   },
+   "parity": {
+    "rowsLen": 467,
+    "directLen": 467,
+    "lenEq": true,
+    "mismatches": 0,
+    "mmSamples": []
+   },
+   "stab": {
+    "stabChanged": 76,
+    "stabMidifChanged": 23
+   },
+   "rows": 467,
+   "ms": 559
+  },
+  "ADJ-80": {
+   "checks": {
+    "parityLenEq": true,
+    "parityZeroMismatch": true,
+    "urlSearchEmpty": true,
+    "variantY": true,
+    "sliceShaOk": true,
+    "rowsExpectedLen": true,
+    "optionsKeyHarm1Tol10": true,
+    "octFlagAllZero": true
+   },
+   "parity": {
+    "rowsLen": 467,
+    "directLen": 467,
+    "lenEq": true,
+    "mismatches": 0,
+    "mmSamples": []
+   },
+   "stab": {
+    "stabChanged": 111,
+    "stabMidifChanged": 35
+   },
+   "rows": 467,
+   "ms": 585
+  },
+  "ADJ-92": {
+   "checks": {
+    "parityLenEq": true,
+    "parityZeroMismatch": true,
+    "urlSearchEmpty": true,
+    "variantY": true,
+    "sliceShaOk": true,
+    "rowsExpectedLen": true,
+    "optionsKeyHarm1Tol10": true,
+    "octFlagAllZero": true
+   },
+   "parity": {
+    "rowsLen": 467,
+    "directLen": 467,
+    "lenEq": true,
+    "mismatches": 0,
+    "mmSamples": []
+   },
+   "stab": {
+    "stabChanged": 129,
+    "stabMidifChanged": 62
+   },
+   "rows": 467,
+   "ms": 566
+  },
+  "ADJ-93": {
+   "checks": {
+    "parityLenEq": true,
+    "parityZeroMismatch": true,
+    "urlSearchEmpty": true,
+    "variantY": true,
+    "sliceShaOk": true,
+    "rowsExpectedLen": true,
+    "optionsKeyHarm1Tol10": true,
+    "octFlagAllZero": true
+   },
+   "parity": {
+    "rowsLen": 467,
+    "directLen": 467,
+    "lenEq": true,
+    "mismatches": 0,
+    "mmSamples": []
+   },
+   "stab": {
+    "stabChanged": 112,
+    "stabMidifChanged": 48
+   },
+   "rows": 467,
+   "ms": 575
+  }
+ },
+ "casesCount": 15,
+ "assertFailures": []
+}

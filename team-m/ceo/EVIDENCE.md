@@ -235,3 +235,4 @@
 | 006 E2-SYN/E7 REPORT — FINDING | `research-detector-2026-12-17/E2-SYN-E7-REPORT-2026-12-17.md` → `CEO-BRANCH/13-RESEARCH/` | `f78f0bbff5cd35d813ad4a368f9b2d8e4e712c33e0e8066afde7a4af0bea4efe` (607 стр., 66 918 B) | **verified** |
 | E2/E7 result JSON (не в ветке) | `research-detector-2026-12-17/e2e7/out/e2e7-result-20261217a.json` | `2fcbdfc2e306a29bf488e4a144106ed9c592484e72d9c6a729cbc42c8169cebb` (runId `20261217a`; 693 КБ; SHA в README) | **verified** |
 | 702_1 E2-E7 VERIFY — CONFIRMED | `quality-gate/702_1-E2-E7-VERIFY-2026-12-17.md` → `13-RESEARCH/` | `82e64a9eb411234c9628c0560221978ef767d48ede5f74a9a8ac19491b797931` (85 стр.; 0 расхождений) | **verified** |
+| 006 E3/E5 PRE-REG | `research-detector-2026-12-17/e3e5/E3-E5-PREREG-2026-12-17.md` + `.json` → `CEO-BRANCH/13-RESEARCH/` | `58e9f5c5683dcc3859df0a62d9f37cc42e02b07b20e3ed739017d5451c3ad5ef` (152 стр., 32 440 B) / `08a3b2fe00c85107d5b28e0a62614c13ee597ff2d7581e6510b567bddc237909` | **verified** |
