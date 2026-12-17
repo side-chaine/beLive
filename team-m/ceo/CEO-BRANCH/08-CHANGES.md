@@ -1,6 +1,6 @@
 # 08 · CHANGES · журнал обновлений (что менялось и какие SHA)
 
-**as_of:** 2026-12-17T18:45+03:00 · **stateSha (актуальный):** `b5f799c3e1b01237fa9d27d59f59a694c17c9157f0e336f447bed26453770823`
+**as_of:** 2026-12-17T18:55+03:00 · **stateSha (актуальный):** `4f1de901ca9c410f672e81b7de0fd510f6d3180a032c2d42eee95e380325410b`
 > Ветка `ceo-view`: commit — заполняет 007Git при пуше (пока «—»).
 
 | дата/время (MSK) | stateSha | что изменилось | zip SHA / commit |
@@ -71,7 +71,9 @@
 
 | 17.12 18:20 | `4accf2b5…` | **Chain v3 (design v3) завершён: STAGE4-009 PASS С УСЛОВИЯМИ (C1–C10)** (`670b4b35…`/`c21f3714…`/`9b74fa23…`/`8c4e8ee6…`); **pre-reg E8/E9 `b4997781…`/`0ed1e247…`** (E8 паритет 7005 кадров + ≥9/15; E9 harm1/harm0 + signal rule + 20% floor); **OWNER GO на точные SHA (`5bfc64ba…`, 18:15); E8/E9 RUN LAUNCHED (006, в работе; результаты PENDING; verify 702_1 PENDING)**; +`13-RESEARCH/CHAIN-2026-12-17b/` +E8/E9 PREREG md/json; новых пунктов для CEO нет | commit `b2d62ba2` (007Git, 17.12 18:32) |
 
-| 17.12 18:45 | `b5f799c3…` | **E8/E9 REPORT DONE (006, runId `20261217b`): FINDINGS** — `4f6a8cbb…` (90 стр.)/JSON `5d1012be…`; **E8 FINDING:** parity+probe PASS (7005/0), но ≥9/15 однозначных не выполнен — 7/15=46.67%; **E9 FINDING:** SIGNAL NO — triggers 10, fixed_down 24, worsened_same 31>0 (disappeared/new_opposite/new_other 0; floor 0–15 → false); verify 702_1 PENDING; следующий шаг — решение OWNER/CEO о направлении; +`13-RESEARCH/` REPORT/JSON; новых пунктов для CEO нет | commit — (будет после push) |
+| 17.12 18:45 | `b5f799c3…` | **E8/E9 REPORT DONE (006, runId `20261217b`): FINDINGS** — `4f6a8cbb…` (90 стр.)/JSON `5d1012be…`; **E8 FINDING:** parity+probe PASS (7005/0), но ≥9/15 однозначных не выполнен — 7/15=46.67%; **E9 FINDING:** SIGNAL NO — triggers 10, fixed_down 24, worsened_same 31>0 (disappeared/new_opposite/new_other 0; floor 0–15 → false); verify 702_1 PENDING; следующий шаг — решение OWNER/CEO о направлении; +`13-RESEARCH/` REPORT/JSON; новых пунктов для CEO нет | commit `78fb873a` (007Git, 17.12 18:43) |
+
+| 17.12 18:55 | `988b9661…` | **702_1 verify E8/E9 CONFIRMED WITH CONDITIONS (`cded83f4…`, 98 стр., 0 расхождений) + correction-note 006 (`df1211c3…`, 51 стр.; C1–C3 закрыты: SHA256SUMS `016ea4bd…` 12/12 OK; C2 сокращение; C3 ownerGo SHA) → E8/E9 FINAL (FINDINGS):** E8 7/15=46.67%<9/15 (parity+probe PASS 7005/0); E9 SIGNAL=NO (worsened_same 31>0; fixed_down 24; triggers 10); «не внедряем»; tolerance не мерется → FINDING; дальнейшая атрибуция/реализация — только отдельным OWNER GO (+CEO); следующий шаг — решение OWNER/CEO о направлении; +`13-RESEARCH/` VERIFY/CORRECTION-1 | commit — (будет после push) |
 
 ## Как узнать, что устарело
 - Сравните `stateSha` в сообщении/пинге с `stateSha` в `00-README.md`/`01-STATE.md`.
