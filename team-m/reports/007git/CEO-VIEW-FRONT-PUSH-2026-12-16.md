@@ -274,3 +274,22 @@
 - **Diff:** 18 `team-m/ceo`, 8 `docs/ceo-view`, 3 `team-m/reports`. Медиа/WAV нет; `src/` — 0 изменений.
 - **Pregate:** `tsc --noEmit` 0 ошибок ✓; `vite build` ✓. Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316) — тот же baseline; push не блокируют.
 - **Remote:** `ceo-view` = `51b8952`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).
+
+---
+
+# Update 15 · 2026-12-17 10:48 MSK — A-corpus adjudicated real (OWNER+006, 96 windows/4 tracks, CONFIRMED WITH 1 FINDING 702_1), 11-A-CORPUS
+
+- **GO:** OWNER OK через 007 ~10:48 (A-корпус adjudicated real: проход OWNER+006, оформление/verify 702_1 — CONFIRMED WITH 1 FINDING; state 17.12 10:45; push только `ceo-view`).
+- **Коммит:** `fa0b2dea6a780720751e505a860a5c0169bb9bb3` (parent `51b8952`), message `ceo-view snapshot 2026-12-17 10:48 MSK — A-corpus adjudicated real (OWNER+006, 96 windows/4 tracks, CONFIRMED WITH 1 FINDING 702_1), 11-A-CORPUS`, tree `863076059436f07e097593eecc4d910e04c7c9f9`, 6 751 файл / 119 759 121 B.
+- **Push:** OK `51b8952..fa0b2de ceo-view -> ceo-view` (marker `task=ceo-view-front-2026-12-17-a`); журнал `PUSH ALLOW … sha=fa0b2de…` (10:56:49). Повторная попытка — `Everything up-to-date`.
+- **CEO-фронт:** CEO-BRANCH = 178 файлов (было 76); `SHA256SUMS.txt` = `b596e573fda61e923eefec7c207ca9cb21f828a2bf2ea96621ebde85c90f735d` (174 записи, nonOK=0); docs/ceo-view = 183 записи (178 фронт + 5 архив).
+- **Проверка blob'ов (все через SHA256SUMS, `hash-object --no-filters`):** 174/174 совпали, 0 mismatches. Точечно: `01-STATE.md` = `f08c9b66…deae873` ✓, `00-_ceo.md` = `64f790b2…dffc6f` ✓, `04-PENDING-APPROVAL.md` = `53f67bbe…3a87c7` ✓, `08-CHANGES.md` = `a958bee7…d84179` ✓, `00-README.md` = `97e027f1…12cbde5` ✓.
+- **stateSha:** живой `team-m/ceo/CEO-VIEW.md` = `f08c9b66799ce953c74de1e738a9b1f41c15448b247218897722270bddeae873` = `01-STATE.md`.
+- **`11-A-CORPUS/` в коммите:** 102 файла — `702_1-A-CORPUS-VERIFY-2026-12-17.md`, `acorpus-006-REPORT-FOR-007-2026-12-17.md`, `acorpus-006-2026-12-16.md`, `ADJ-REGISTRY.md`, `README.md`, `cases/` (96 JSON + `SHA256SUMS.txt`).
+- **Вес/медиа:** в CEO-BRANCH медиа/файлов >2 МБ нет (макс. 173 КБ); WAV/PNG в снапшот не попали (0 wav, 0 png среди добавленных; скриншоты OWNER отсечены фильтром); тяжёлые out из `team-m/**` отсечены лимитом 2 МБ.
+- **Diff:** 118 `team-m/ceo`, 110 `docs/ceo-view`, 105 `team-m/reports`, 2 `team-m/BUGS`, 1 `team-m/HANDOFFS`.
+- **Замечания по сборке:** обрыв сессии ~10:42 — temp index/shell теряли вывод; пересобрано на чистом `index18`, tree стабилен (`8630760…`). Первый `commit-tree` продублировался (`a64d684` сверху `fa0b2de`, то же tree) — ссылка возвращена на `fa0b2de` до пуша; на origin дубль не попал, история не переписывалась. tsc/build/тесты — в worktree на `fa0b2de`.
+- **src/:** без изменений (`git diff ceo-view~1 ceo-view -- src` = 0 файлов). Канон: HEAD `b89ef06`, dirty 465 (не тронут).
+- **Pregate:** `tsc --noEmit` 0 ошибок ✓; `vite build` ✓. Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316) — тот же baseline; push не блокируют.
+- **Remote:** `ceo-view` = `fa0b2de`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).
+

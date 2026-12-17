@@ -1,6 +1,6 @@
 # 08 · CHANGES · журнал обновлений (что менялось и какие SHA)
 
-**as_of:** 2026-12-17T10:45+03:00 · **stateSha (актуальный):** `f08c9b66799ce953c74de1e738a9b1f41c15448b247218897722270bddeae873`
+**as_of:** 2026-12-17T11:20+03:00 · **stateSha (актуальный):** `b9cf3063634e90835c37f7b6c78b885a0e630b6c21c97d38740dbf2d6ac1bbfb`
 > Ветка `ceo-view`: commit — заполняет 007Git при пуше (пока «—»).
 
 | дата/время (MSK) | stateSha | что изменилось | zip SHA / commit |
@@ -41,7 +41,11 @@
 
 | 16.12 22:20 | `0e3671e2…` | **CEO REPLY 07 (`17d4a780…`, 48 стр.) зарегистрирован:** F1 runtime known-truth validation — **ACCEPT · CONFIRMED в пределах scope**; **draft FAIL 11 PASS / 1 FAIL (SYN-08)** — не QG PASS/не gate; границы (не реальная музыка/live-mic/другие варианты/A/held-out; не закрывает QG/P4/Phase 3b; пороги не менять; SYN-08/inherited — отдельное исследование детектора); новых GO нет; fixes: HEAD `206fd012` в 00-README/00-_ceo/01-STATE; 08-CHANGES; 00-README переписан; 04-PENDING provisional → SUPERSEDED; косметика JSON `notVerifiable` — остаточная | commit `51b8952` (007Git, 16.12 22:18) |
 
-| 17.12 10:40 | `f08c9b66…` | **A-корпус (adjudicated real) — DONE, CONFIRMED WITH 1 FINDING 702_1** (`44cb17c4…`, 126 стр.): 96 окон / 4 трека (новые 90/3), ↑31/↓14, 95 OWNER_CONFIRMED + 1 NEEDS_REVIEW (ADJ-45, ITE seq 16, 1:14); **порог A выполнен** (окна 96/4/31↑/14↓ и кластеры 30/12↑/11↓/3; caveat gap≤8с → 18); **Level 2 PASS 702_1 не объявляет — за CEO/009**; 006 report `68c9d79c…`/journal `09a69686…`; `ADJ-REGISTRY.md` `d5e6dab1…`; 96 cases + `SHA256SUMS` `a1dcca73…`; +папка `11-A-CORPUS/`; 90 png — в папках OWNER (SHA 90/90, не дублируются); 12 сквозных наблюдений — кандидаты, не фиксы; новых пунктов для CEO нет | commit — (будет после push) |
+| 17.12 10:40 | `f08c9b66…` | **A-корпус (adjudicated real) — DONE, CONFIRMED WITH 1 FINDING 702_1** (`44cb17c4…`, 126 стр.): 96 окон / 4 трека (новые 90/3), ↑31/↓14, 95 OWNER_CONFIRMED + 1 NEEDS_REVIEW (ADJ-45, ITE seq 16, 1:14); **порог A выполнен** (окна 96/4/31↑/14↓ и кластеры 30/12↑/11↓/3; caveat gap≤8с → 18); **Level 2 PASS 702_1 не объявляет — за CEO/009**; 006 report `68c9d79c…`/journal `09a69686…`; `ADJ-REGISTRY.md` `d5e6dab1…`; 96 cases + `SHA256SUMS` `a1dcca73…`; +папка `11-A-CORPUS/`; 90 png — в папках OWNER (SHA 90/90, не дублируются); 12 сквозных наблюдений — кандидаты, не фиксы; новых пунктов для CEO нет | commit `fa0b2de` (007Git, 17.12 10:43) |
+
+| 17.12 11:10 | `50812d5a…` | **CEO REPLY 08 (`9bc4772a…`, 55 стр.) зарегистрирован:** A-CORPUS — **ACCEPT · CONFIRMED WITH 1 FINDING**; порог A **MET** (89/3/26↑/13↓ без legacy/ADJ-45; окт. 39); ADJ-45 NEEDS_REVIEW; кластеры не независимая выборка (30/18); 12 наблюдений — диагностический материал; **Level 2 PASS — NOT ACCEPTED** (S 3 FAIL, P comparator, A схема-note, held-out впереди); **schema-note §7.2 открыт (702_1 аддендум в работе)**; новых GO нет; HEAD-основа `fa0b2de` | commit — (будет после push) |
+
+| 17.12 11:20 | `b9cf3063…` | **702_1 schema-addendum v1.1 (`252bdc00…`, 137 стр.): schema-note CEO (REPLY-08) ЗАКРЫТ** — octave-case screenshot-adjudicated OWNER: `expected_note`/`observed_note` N/A, `time_end_s=null`=point-in-time, `na≡none`, `is_octave_window` 45 (31↑/14↓; новые 39), `role`+OBSERVATION (51), `label_status` 89+1 NEEDS_REVIEW (ADJ-45), 29 ключей у всех 96, несоответствий v1.1=0; подписанные артефакты не переписывались (registry `d5e6dab1…`, cases `a1dcca73…`, verify `44cb17c4…`); позиция 702_1 — достаточно; +`11-A-CORPUS/ADJ-SCHEMA-v1.1-ADDENDUM-2026-12-17.md`; в `11-A-CORPUS/README.md` добавлена строка; новых пунктов для CEO нет; новых GO нет | commit — (будет после push) |
 
 ## Как узнать, что устарело
 - Сравните `stateSha` в сообщении/пинге с `stateSha` в `00-README.md`/`01-STATE.md`.

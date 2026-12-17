@@ -1,18 +1,18 @@
 {
-  "as_of": "2026-12-17T10:45:00+03:00",
+  "as_of": "2026-12-17T11:20:00+03:00",
   "phase_of_day": "after-merge-package+ceo-md",
   "role": "ceo-mirror",
-  "stateSha": "f08c9b66799ce953c74de1e738a9b1f41c15448b247218897722270bddeae873",
+  "stateSha": "b9cf3063634e90835c37f7b6c78b885a0e630b6c21c97d38740dbf2d6ac1bbfb",
   "stateSha_source": "CEO-VIEW.md",
   "state_files_sha256": {
     "CEO-HANDOFF-2026-12-15-EOD.md": "f4ff1299a05eaa296b63735164a2b4e9039e3cd3d262323e8fadd3d4ea1bb652",
-    "CEO-VIEW.md": "f08c9b66799ce953c74de1e738a9b1f41c15448b247218897722270bddeae873",
-    "DECISIONS.md": "13137300b6752567a817f42e10fac58bcf2cb8971fbf2eb6b595cf5183a33ea4",
+    "CEO-VIEW.md": "b9cf3063634e90835c37f7b6c78b885a0e630b6c21c97d38740dbf2d6ac1bbfb",
+    "DECISIONS.md": "e7bfb5b5534f5dbffb4e8513a607d7a29bb0ac4855f1b8684e94eaa2c5054f83",
     "DEEP-SCAN-2026-12-15.md": "9b2927375f0693b760330ae988c2f26c33cace75a7b12b223bbe4fae2f4f6317",
-    "EVIDENCE.md": "13f5ef86e10bc5a6e01a606864fbb30f36759ffe9ce5da3cb5eed9c666cb05ab",
+    "EVIDENCE.md": "decd2e63d1fb8fa2cde63559eff4208c6264d0a0c8709a9c3b110db2e941c454",
     "ONBOARDING-MAP.md": "e77df6fff73aa99b2c38e6aa3e127ec265139a98089b9d915d53154a0dc23029",
-    "OPEN-QUESTIONS.md": "e8e85c3a5425041b48ccdb7144d3f6acbde2ea741190bd3646b01dc6fbb17517",
-    "PHASES.md": "2315b68844cc39880eaa9f9e6c42f10e777a3d2ec1c5f6bb1d4f1bbc2497354c"
+    "OPEN-QUESTIONS.md": "6b069239438a94350edb2106445fa50b78e8aedf324039e68e83f486eb2aa0cc",
+    "PHASES.md": "d053cfd89d9160287cc9d6c1b427dd5b3b45f0e379d45e5bf6e806cef34843bd"
   },
   "state_files_note": "PACKAGES-REGISTRY.md — вспомогательный (реестр пакетов), в state_files_sha256 не входит; sha см. в самом файле/истории",
   "source_fingerprint": {
@@ -59,8 +59,8 @@
   },
   "ceo_md": {
     "file": "team-m/ceo/_ceo.md",
-    "sha256": "64f790b2c919003bda5b371660ef0dcf33c6310c433bf9cc0c55d3bd11dffc6f",
-    "role": "первое сообщение CEO при канале ceo-view (17.12 10:45)"
+    "sha256": "abbfbea42d7020a19be54290c3504515f6176691e00c3c1bac92f69ea02117aa",
+    "role": "первое сообщение CEO при канале ceo-view (17.12 11:20)"
   },
   "decisions_2026_12_16": [
     "OWNER CONFIRMED adapter post-3a (7957719a… -> c997d79d…), ID OWNER-CONFIRMED-VOICE-ADAPTER-POST-3A",
@@ -117,7 +117,10 @@
     "22:05: F1 runtime known-truth validation CONFIRMED 702_1 recheck (ee1ece5f…), provisional снят; verify d61085c4… (4 условия закрыты); 006 v3 a5a8cdd3… + cold addendum 18c8c183…; draft §4 11 PASS/1 FAIL (SYN-08) → overall draft FAIL (DRAFT, не gate); HEAD c5419b2; stateSha f98e54ac42980c939cfb2a51750b0a835dcfd5617d0738c458acbd7ffdf23e3d",
     "22:20: CEO REPLY 07 (17d4a780…) — F1 runtime known-truth ACCEPT · CONFIRMED в пределах scope; draft FAIL 11 PASS/1 FAIL (SYN-08); не QG PASS/не gate; новых GO нет; fixes HEAD 206fd012, 08-CHANGES, 00-README, 04-PENDING provisional→SUPERSEDED; косметика JSON notVerifiable — остаточная; stateSha 0e3671e21d83a52e2f4510238a252e9714fa76c275f5baa041a15d882447633c",
     "17.12 10:40: A-корпус DONE CONFIRMED WITH 1 FINDING (702_1 44cb17c4…, 126 стр.): 96 окон/4 трека, ↑31/↓14, 95 OWNER_CONFIRMED + 1 NEEDS_REVIEW (ADJ-45 ITE 1:14); порог A выполнен (окна+кластеры), Level 2 PASS — за CEO/009; 006 report 68c9d79c…, journal 09a69686…, ADJ-REGISTRY d5e6dab1…, 96 cases + SHA256SUMS a1dcca73…; 11-A-CORPUS/ добавлена; HEAD базы 51b8952; stateSha 6c5aaaf84297eb8e1bb779cd208f54ae912ec7eb321617c7e930c36c6dbe40f5",
-    "17.12 10:45: финал A-корпус-обновления — SHA256SUMS пересчитан по факту (174 записи, исключены вложенные SHA256SUMS; nonOK=0), MANIFEST ceo_branch 178 файлов, TREE-ID исправлен на HEAD b89ef06 (dirty 465, src 82, main 2206273c); stateSha f08c9b66799ce953c74de1e738a9b1f41c15448b247218897722270bddeae873"
+    "17.12 10:45: финал A-корпус-обновления — SHA256SUMS пересчитан по факту (174 записи, исключены вложенные SHA256SUMS; nonOK=0), MANIFEST ceo_branch 178 файлов, TREE-ID исправлен на HEAD b89ef06 (dirty 465, src 82, main 2206273c); stateSha f08c9b66799ce953c74de1e738a9b1f41c15448b247218897722270bddeae873",
+    "17.12 11:10: CEO REPLY 08 (9bc4772a…) — A-CORPUS ACCEPT · CONFIRMED WITH 1 FINDING; порог A MET; Level 2 PASS — NOT ACCEPTED (S 3 FAIL, P comparator, A schema-note, held-out впереди); schema-note §7.2 (expected_note/observed_note/time_end_s) ОТКРЫТ, 702_1 schema-addendum в работе; ADJ-45 NEEDS_REVIEW; кластеры не независимая выборка (30/18); 12 наблюдений — диагностика, не дефекты; новых GO нет; HEAD-основа fa0b2de; stateSha 50812d5af635154b58301f8df7c3d1bd60ea84a2fe704ba743b5d3da88e49e59",
+    "17.12 11:10: CEO REPLY 08 (9bc4772a…, 55 стр.) — A-CORPUS ACCEPT · CONFIRMED WITH 1 FINDING; порог A MET; ADJ-45 NEEDS_REVIEW; кластеры не независимая выборка; 12 наблюдений — диагностика; Level 2 PASS NOT ACCEPTED; schema-note §7.2 открыт (702_1 аддендум в работе); новых GO нет; HEAD-основа fa0b2de; stateSha 50812d5af635154b58301f8df7c3d1bd60ea84a2fe704ba743b5d3da88e49e59",
+    "17.12 11:20: schema-addendum v1.1 (252bdc00…, 137 стр.) — schema-note CEO REPLY-08 ЗАКРЫТ; подписанные артефакты не переписывались; позиция 702_1 — достаточно; 11-A-CORPUS +addendum; новых пунктов/GO нет; stateSha b9cf3063634e90835c37f7b6c78b885a0e630b6c21c97d38740dbf2d6ac1bbfb"
   ],
   "ceo_delta": {
     "file": "team-m/ceo/CEO-DELTA-2026-12-16-1310.md",
@@ -126,7 +129,7 @@
   },
   "ceo_outputs": {
     "dir": "team-m/ceo/CEO-OUTPUTS/",
-    "index_sha256": "7d3a7a9840592fdf596dbf50d50b030d1673f46e0a47d621a04a0f7e030401a0",
+    "index_sha256": "65b690427823cc768fdf51c02d8c4a3085bdb28853a5b29ad3675a6938b410fa",
     "replies": [
       {
         "file": "CEO-OUTPUTS/2026-12-16_CEO-REPLY-01.md",
@@ -162,6 +165,11 @@
         "file": "CEO-OUTPUTS/2026-12-16_CEO-REPLY-07.md",
         "sha256": "17d4a7801ec6c94772b8c86dacd2630eccf0654b67edbbae97f976e4aa148d7d",
         "date": "2026-12-16"
+      },
+      {
+        "file": "CEO-OUTPUTS/2026-12-17_CEO-REPLY-08.md",
+        "sha256": "9bc4772a6b773cd07fe269c14369c1b21adeef279a34c3cafe0caaeb4eceb4f8",
+        "date": "2026-12-17"
       }
     ]
   },
@@ -194,17 +202,17 @@
     "dir": "team-m/ceo/CEO-BRANCH/",
     "copied_to": "docs/ceo-view/ in branch ceo-view (007Git)",
     "files": {
-      "CEO-BRANCH/00-README.md": "97e027f1ea954e8cb87b44acefb571a48d7c312188f07d4f297aa1a5512cbde5",
-      "CEO-BRANCH/00-_ceo.md": "64f790b2c919003bda5b371660ef0dcf33c6310c433bf9cc0c55d3bd11dffc6f",
+      "CEO-BRANCH/00-README.md": "38c8c8c74844052b69ecb1a36e1ccdffde660bd5426a66efc2144b75ce70458d",
+      "CEO-BRANCH/00-_ceo.md": "abbfbea42d7020a19be54290c3504515f6176691e00c3c1bac92f69ea02117aa",
       "CEO-BRANCH/01-STATE-HISTORY.md": "929716c281a97d6b73d8771eabfd3be085498ba8f31513472ed251bfdb54caa2",
-      "CEO-BRANCH/01-STATE.md": "f08c9b66799ce953c74de1e738a9b1f41c15448b247218897722270bddeae873",
-      "CEO-BRANCH/02-DECISIONS.md": "13137300b6752567a817f42e10fac58bcf2cb8971fbf2eb6b595cf5183a33ea4",
-      "CEO-BRANCH/03-OPEN-QUESTIONS.md": "e8e85c3a5425041b48ccdb7144d3f6acbde2ea741190bd3646b01dc6fbb17517",
-      "CEO-BRANCH/04-PENDING-APPROVAL.md": "53f67bbec4f1493a02de33707a4ce9aeca2b750329438c1bb7560e5f573a87c7",
-      "CEO-BRANCH/08-CHANGES.md": "a958bee7915a477459e979826d7810a6cdb8f2d41bf832cab0a5da9184d84179",
+      "CEO-BRANCH/01-STATE.md": "b9cf3063634e90835c37f7b6c78b885a0e630b6c21c97d38740dbf2d6ac1bbfb",
+      "CEO-BRANCH/02-DECISIONS.md": "e7bfb5b5534f5dbffb4e8513a607d7a29bb0ac4855f1b8684e94eaa2c5054f83",
+      "CEO-BRANCH/03-OPEN-QUESTIONS.md": "6b069239438a94350edb2106445fa50b78e8aedf324039e68e83f486eb2aa0cc",
+      "CEO-BRANCH/04-PENDING-APPROVAL.md": "40d1f9f1b7ce13c35d4baa27c2fab88eb4d739a671acbccf2e310c52a13a319e",
+      "CEO-BRANCH/08-CHANGES.md": "6164c4758e6f273a659621869754ef6fd01c4ccbb0813d62437d1ad4f528baa3",
       "CEO-BRANCH/09-OWNER-DECISIONS.md": "3f346fe20a58741fc106c4b10a0805245229b955aca41be4688e87b03c6a94da",
       "CEO-BRANCH/10-README-LEGACY.md": "b1062d04cdd4da56b262cc077715e118069ac219e4db2322b7d549aefb6115a3",
-      "CEO-BRANCH/SHA256SUMS.txt": "b596e573fda61e923eefec7c207ca9cb21f828a2bf2ea96621ebde85c90f735d",
+      "CEO-BRANCH/SHA256SUMS.txt": "cc4463b7460b05895d1a3527c95d5ea662ff5e207b82c538f47aaff214e37467",
       "CEO-BRANCH/07-D1-CAPTURE/PHASE3A-D1-CAPTURE-VERIFY-007-2026-12-16.md": "566ca5082d2514d31e3af5376976492f6b06e259b739fec5891574e9ff58a24a",
       "CEO-BRANCH/07-D1-CAPTURE/REPORT.md": "575cd3f6bfe76a4feca31391ff1ad7b2c20ce680175e9a35aec6b2151428bea4",
       "CEO-BRANCH/07-D1-CAPTURE/SHA256SUMS.txt": "d8ccfae777801d7f70438529c5d489ccee7271950d0f1f68c394cfbecc653332",
@@ -261,7 +269,8 @@
       "CEO-BRANCH/05-QG-F1-v0.2/stab01/vitest.config.ts": "5f22cfdf17efd02bb34d4854197c84c08d93cde1fe348a45b90c8e9c9e5bbe56",
       "CEO-BRANCH/11-A-CORPUS/702_1-A-CORPUS-VERIFY-2026-12-17.md": "44cb17c4554a258f73e22cbe0065c7f53a6f3c9213a77ab4622b2e1f309090f3",
       "CEO-BRANCH/11-A-CORPUS/ADJ-REGISTRY.md": "d5e6dab16b6de81f666e0069271405fe548409b236e2a3b241f5a3e8fa2df22d",
-      "CEO-BRANCH/11-A-CORPUS/README.md": "1aad50f6f82b11f7186d49a0fdb945d44465fa4457eec6390953c9177405b06c",
+      "CEO-BRANCH/11-A-CORPUS/ADJ-SCHEMA-v1.1-ADDENDUM-2026-12-17.md": "252bdc00e824923e73d8f38b7205638a9426368ed0c98ef7c1746e657a0453b8",
+      "CEO-BRANCH/11-A-CORPUS/README.md": "04f981b96d3583924eb4a636df0aef480c7f06c90fdbba4aa1d0cc0e97056801",
       "CEO-BRANCH/11-A-CORPUS/acorpus-006-2026-12-16.md": "09a69686e9887a46dea054de77ee02025eef006914ec9c1ee60ea85788837c0a",
       "CEO-BRANCH/11-A-CORPUS/acorpus-006-REPORT-FOR-007-2026-12-17.md": "68c9d79c2537153356f11bdc30371490696469323437ad774a36df1fa883f1d2",
       "CEO-BRANCH/11-A-CORPUS/cases/ADJ-01.json": "9da71f6b7785e4d954ebc8ba07f429f1f14128e4ddb88104789e8bef6823bcb9",
@@ -373,7 +382,7 @@
       "CEO-BRANCH/07-ERRATA/PHASE-3A-CONTRACT-v2-rev3.4-ERRATA-2026-12-16.md": "62b0ae7ef56b456d3148e2ba6ae2134d82f7475627cd0d051aa70614a33bed76",
       "CEO-BRANCH/07-ERRATA/PHASE-3A-CONTRACT-v2-rev3.4-ERRATA-DRAFT-2026-12-16.md": "fff1542e3f714d2aabfd8f2f8921a6fd5d1792c3ed90d285a5cc926d4295468c"
     },
-    "sha256sums_sha256": "b596e573fda61e923eefec7c207ca9cb21f828a2bf2ea96621ebde85c90f735d",
-    "stateSha": "f08c9b66799ce953c74de1e738a9b1f41c15448b247218897722270bddeae873"
+    "sha256sums_sha256": "cc4463b7460b05895d1a3527c95d5ea662ff5e207b82c538f47aaff214e37467",
+    "stateSha": "b9cf3063634e90835c37f7b6c78b885a0e630b6c21c97d38740dbf2d6ac1bbfb"
   }
 }
