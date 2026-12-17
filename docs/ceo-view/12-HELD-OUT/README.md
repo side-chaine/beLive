@@ -1,4 +1,4 @@
-# 12 · HELD-OUT COMMITMENT · план процедуры · 2026-12-17
+# 12 · HELD-OUT COMMITMENT · 2026-12-17 (S1 DONE — commitment SHA зафиксирован; PLAN ONLY)
 
 **Что это.** План процедуры held-out commitment для QG F1 (Level 3, §7.3 QG v0.2.3; закрытый экзамен Q3) — выпущен 702_1 17.12 ~13:55 по OWNER GO на этап «held-out commitment → QG validation».
 **Статус: PLAN ONLY · NOT A RUN · NOT A PASS.** Измерений/прослушивания/прогонов на held-out **не было** — только метаданные файлов и SHA-256. Код/Git/runtime/пороги/golden #1/rev 3.4 не тронуты. Измерения не начинаются до зафиксированного commitment и отдельного GO OWNER на прогон.
@@ -38,3 +38,17 @@
 
 ## Остальные статусы (без изменений)
 A-корпус — ACCEPT · CONFIRMED WITH 1 FINDING (порог A MET; Level 2 PASS — NOT ACCEPTED; ADJ-45 NEEDS_REVIEW — за OWNER; schema v1.1 + clarification приняты); S — SYN PASS 9 / FAIL 3; F1 runtime — CONFIRMED + CEO ACCEPT (draft FAIL 11 PASS/1 FAIL SYN-08); QG v0.2.3 — DRAFT/DESIGN INPUT; RESEARCH-цепочка 001→002→001→009 идёт параллельно (read-only дизайн).
+
+## S1 DONE — commitment SHA зафиксирован (17.12 14:38)
+- **`HELD-POOL-2026-12-17.json`** — SHA `80579b060db284ac4ac0e9a1ab2cb975b23e1721ee4b90565f670b9bf0b57c07` (5 117 Б; pool_id `HELD-POOL-2026-12-17`; created_at 2026-12-17T14:38:00+03:00; 5 треков CRA/OSC/PAP/POA/WYU с mp3/MIDI SHA; `in_A:false`; total 5 / 38 163 024 Б / 953.733333 с; exclusions_note; canonicalization) — **это commitment SHA** (фиксируется в CEO-view ДО прогона).
+- **`702_1-HELD-OUT-COMMITMENT-2026-12-17.md`** — SHA `a592e8a57066776b873420e8683af195177a2e8e36f7a76a057c9ef8617259d4` (64 стр.).
+- **Статус:** **S1 DONE · PLAN ONLY (измерений не было); S2–S3 PENDING; S4 — GO Q5 дан (исполнение после S2/S3); S5–S7 NOT STARTED.** Пул 5 треков (SHA перепроверены); A/CTRL/REG/baseline и OneDrive/Runaway исключены; пересечений по трекам нет. TREE `c83c4eeb`/465/82 (внешний `_h` 14:14, src не тронут).
+- **OWNER Q1/Q5 — закрыты GO** (пул подтверждён; GO на excerpt-проход дан, исполнение после S2/S3).
+- **Ждут решений CEO (перед freeze/прогоном):** **Q2** — k=3 трека из пула (сегменты = целые треки; ≥5000 paired voiced frames / ≥3 сегмента × ≥1000 / ≥2 трека — проверка после прогона; недобор → INCONCLUSIVE); **Q3** — reference = MIDI основной + pYIN comparator-only; **Q4** — pipeline = F1 runtime R1+R0 primary + offline R/L отдельно; **Q6** — пороги §4 остаются DRAFT (не менять). Рекомендации 007 совпадают с предложением 702_1.
+- **Порядок:** ответы CEO → freeze конфигурации → отдельное подтверждение готовности → один прогон (006) → reveal+verify SHA → отчёт. Перевыбор запрещён; пересечение → INCONCLUSIVE. **Новых GO у CEO нет** (нужны ответы Q2/Q3/Q4/Q6).
+
+## Файлы папки
+- `702_1-HELD-OUT-COMMITMENT-PLAN-2026-12-17.md` (`115f56e1…`, 119 стр.) — план S1–S7.
+- `HELD-POOL-2026-12-17.json` (`80579b06…`) — commitment SHA (pool).
+- `702_1-HELD-OUT-COMMITMENT-2026-12-17.md` (`a592e8a5…`, 64 стр.) — S1 отчёт/манифест.
+- `README.md` — этот файл.

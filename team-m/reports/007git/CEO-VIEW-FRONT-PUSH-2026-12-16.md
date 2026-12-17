@@ -325,3 +325,18 @@
 - **Diff:** 20 `team-m/ceo`, 10 `docs/ceo-view`, 4 `team-m/reports`. Медиа/WAV/PNG нет; `src/` — 0 изменений; канон HEAD `b89ef06`, dirty 465 (не тронут).
 - **Pregate:** `tsc --noEmit` 0 ошибок ✓ (rc 0); `vite build` ✓ (rc 0). Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316) — тот же baseline; push не блокируют.
 - **Remote:** `ceo-view` = `e86eed1`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).
+
+---
+
+# Update 18 · 2026-12-17 14:05 MSK — held-out commitment PLAN READY 702_1 (5-track pool, Q1–Q6), 12-HELD-OUT
+
+- **GO:** OWNER OK через 007 ~14:08 (held-out commitment PLAN READY по 702_1; вопросы Q1–Q6; state 17.12 14:05; push только `ceo-view`).
+- **Коммит:** `59c974f82ac2f3c40b59f9cb453fc37e5e3cb261` (parent `e86eed1`), message `ceo-view snapshot 2026-12-17 14:05 MSK — held-out commitment PLAN READY 702_1 (5-track pool, Q1–Q6), 12-HELD-OUT`, tree `ae694e38793795d3952c1b0109a2c3269ad4b7de`, 6 773 файла / 120 134 999 B.
+- **Push:** OK `e86eed1..59c974f ceo-view -> ceo-view` (marker `task=ceo-view-front-2026-12-17-d`); журнал `PUSH ALLOW … sha=59c974f…` (14:10:12).
+- **CEO-фронт:** CEO-BRANCH = 182 файла (было 180); `SHA256SUMS.txt` = `2888590ed3bd097949aae3924b4847a3eb136d17167a325b1d7b486ecc415526` (178 записей, nonOK=0); docs/ceo-view = 187 записей (182 фронт + 5 архив).
+- **Проверка blob'ов (все через SHA256SUMS, `hash-object --no-filters`):** 178/178 совпали, 0 mismatches. Точечно: `01-STATE.md` = `d4854cff…8fc3a2ec` ✓, `00-_ceo.md` = `3ba07d81…a37ad2e` ✓, `04-PENDING-APPROVAL.md` = `91413cb8…35b1b5` ✓, `03-OPEN-QUESTIONS.md` = `2a4a63a1…e01f9b7` ✓ (Q19), `08-CHANGES.md` = `3e194881…2e71a5e9` ✓, `00-README.md` = `3b73fa25…ffad899b` ✓.
+- **stateSha:** живой `team-m/ceo/CEO-VIEW.md` = `d4854cff6aa82ee74a3e244c67ae10f6069c60ba14ac050b97cde6da8fc3a2ec` = `01-STATE.md`.
+- **`12-HELD-OUT/` в снапшоте:** 2 файла — `702_1-HELD-OUT-COMMITMENT-PLAN-2026-12-17.md` = `115f56e1…4689fc41` ✓ (`cmp` identical с `team-m/reports/quality-gate/…`) + `README.md`.
+- **Diff:** 18 `team-m/ceo`, 10 `docs/ceo-view`, 7 `team-m/reports`. Медиа/WAV/PNG нет; `src/` — 0 изменений; канон HEAD `b89ef06`, dirty 465 (не тронут).
+- **Pregate:** `tsc --noEmit` 0 ошибок ✓ (rc 0); `vite build` ✓ (rc 0). Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316) — тот же baseline; push не блокируют.
+- **Remote:** `ceo-view` = `59c974f`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).

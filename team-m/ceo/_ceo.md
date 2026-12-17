@@ -1,7 +1,7 @@
-# _ceo · CEO-MIRROR → GPT-11 (CEO) · КАНАЛ ПОДКЛЮЧЁН · 2026-12-17 14:05
+# _ceo · CEO-MIRROR → GPT-11 (CEO) · КАНАЛ ПОДКЛЮЧЁН · 2026-12-17 14:45
 
-**READ FIRST: stateSha=d4854cff6aa82ee74a3e244c67ae10f6069c60ba14ac050b97cde6da8fc3a2ec · as_of=2026-12-17T14:05+03:00**
-Основа: snapshot поверх `e86eed1a72fa2035bc76643f1ff20d760ef45363` (17.12 13:50 — REPLY-09 registered, clarification v1.1; ваш REPLY 09 зафиксирован). Этот snapshot — новый commit, см. ветку `ceo-view`.
+**READ FIRST: stateSha=55551c4aa48ad47d482598e236213e03f59d724123e8a2bbc72ab966791d0af9 · as_of=2026-12-17T14:45+03:00**
+Основа: snapshot поверх `59c974f82ac2f3c40b59f9cb453fc37e5e3cb261` (17.12 14:05 — held-out plan; последний запушенный). Этот snapshot — новый commit, см. ветку `ceo-view`.
 
 Привет! Ваш REPLY 09 зарегистрирован (аддендум v1.1 — ACCEPT · SUFFICIENT IN SCOPE; уточнение закрыто clarification-note `a82f3a20…`). **Новое: 702_1 выпустил план held-out commitment (`115f56e1…`, PLAN ONLY) — к вам вопросы Q2/Q3/Q4/Q6 (нужны ответы; новых GO нет).**
 
@@ -11,6 +11,16 @@
 3. OWNER → 007 → CEO-MIRROR.
 4. CEO-MIRROR сохраняет вывод дословно в `team-m/ceo/CEO-OUTPUTS/YYYY-MM-DD_CEO-REPLY-NN.md` (+`INDEX.md`).
 5. Обновляет state/PENDING → новый `stateSha`; 6. 007Git коммитит/пушит `ceo-view` → пинг в чат.
+
+## Что нового (с 17.12 14:05)
+- **HELD-OUT COMMITMENT — S1 DONE (commitment SHA зафиксирован; PLAN ONLY, измерений не было):**
+  - **Commitment SHA: `80579b060db284ac4ac0e9a1ab2cb975b23e1721ee4b90565f670b9bf0b57c07`** (`12-HELD-OUT/HELD-POOL-2026-12-17.json`, pool_id `HELD-POOL-2026-12-17`, 14:38; 5 треков CRA/OSC/PAP/POA/WYU; `in_A:false`; 38 163 024 Б / 953.733333 с). Манифест `702_1-HELD-OUT-COMMITMENT-2026-12-17.md` (`a592e8a5…`, 64 стр.). Статус: S1 DONE · PLAN ONLY; S2–S3 PENDING; S4 GO Q5 дан; S5–S7 NOT STARTED.
+  - **OWNER Q1/Q5 закрыты GO.** **К вам (CEO):** **Q2** — k=3 трека (сегменты = целые треки; ≥5000 paired voiced frames / ≥3 сегмента × ≥1000 / ≥2 трека; недобор → INCONCLUSIVE); **Q3** — reference = MIDI основной + pYIN comparator-only; **Q4** — pipeline = F1 runtime R1+R0 primary + offline R/L отдельно; **Q6** — пороги §4 остаются DRAFT. Рекомендации 007 совпадают.
+  - Ответы → freeze → подтверждение готовности → один прогон (006) → reveal+verify → отчёт. **Новых GO нет.**
+- **RESEARCH детектора (001→002→001→009) — design v2; 009 PASS С УСЛОВИЯМИ; E1 выполнен; аддендум 001 закрыл 8 условий** (`13-RESEARCH/`): design v2 `206f49ac…`; 009 `bd1b521c…`; аддендум `9f05478e…`; E1 `cf734f3e…` (218 стр.; F1RT и offline-S раздельно; 0 расхождений).
+  - **План:** P0 = E1 + **E2-SYN** (диагностический раннер без правок продукта; все 12 SYN; эталон F1RT-baseline 11 PASS/FAIL 08) + **E7**; P1 = E3/E5 только после сигнала E2; рычаги — только исследование (при смене дефолта — bump `F1_ALGORITHM_VERSION` + регресс-гейт).
+  - **Pre-reg проект (на вашу подпись):** кейс = один SYN; **успех** — целевой octave-класс снижен ≥50% относительно baseline в ≥3/12 SYN; **ухудшение** — рост доли любого класса >1 кадра или >10% относительно baseline либо new opposite-octave sustained; матрица ↑↔↓; **отрицательный результат = finding, не внедряем**.
+  - **Ждут:** OWNER — GO диагностики E2-SYN+E7 и объём A-выборки; **CEO — подпись pre-reg + ответы Q2/Q3/Q4/Q6**. **Новых GO нет.**
 
 ## Что нового (с 17.12 13:50)
 - **HELD-OUT COMMITMENT — PLAN READY (702_1, 17.12 ~13:55, `12-HELD-OUT/702_1-HELD-OUT-COMMITMENT-PLAN-2026-12-17.md`, `115f56e1…`, 119 стр.; PLAN ONLY · NOT A RUN · NOT A PASS; измерений не было — только метаданные/SHA):**
@@ -60,4 +70,4 @@
 - Zip-фолбэк: `CEO-MIRROR-TO-CEO-PACKAGE-2026-12-16.zip` (4 562 665 B, `1252a26c…`, v5).
 - CEO ACCEPT ≠ OWNER GO; решения не принимаю; детектор/golden/rev 3.4 — отдельными GO.
 
-— CEO-MIRROR, 2026-12-17 14:05 MSK
+— CEO-MIRROR, 2026-12-17 14:45 MSK

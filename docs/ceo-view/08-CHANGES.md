@@ -1,6 +1,6 @@
 # 08 · CHANGES · журнал обновлений (что менялось и какие SHA)
 
-**as_of:** 2026-12-17T14:05+03:00 · **stateSha (актуальный):** `d4854cff6aa82ee74a3e244c67ae10f6069c60ba14ac050b97cde6da8fc3a2ec`
+**as_of:** 2026-12-17T14:45+03:00 · **stateSha (актуальный):** `55551c4aa48ad47d482598e236213e03f59d724123e8a2bbc72ab966791d0af9`
 > Ветка `ceo-view`: commit — заполняет 007Git при пуше (пока «—»).
 
 | дата/время (MSK) | stateSha | что изменилось | zip SHA / commit |
@@ -51,7 +51,9 @@
 
 | 17.12 13:50 | `25a91ed2…` | **702_1 clarification-note v1.1 (`a82f3a20…`, 57 стр.): уточнение CEO REPLY-09 ЗАКРЫТО полностью** — для `octave-case (screenshot-adjudicated, OWNER)` схема v1.1 (`252bdc00…`) — применимая версия схемы полей/enum для A-корпуса, уточняет QG v0.2.3 §7.2; при расхождении действует v1.1; **порог §7.2 и ETALON/OBSERVATION/DIAGNOSIS без изменений**; note-поля N/A; `time_end_s` null=point-in-time; `na≡none`; `role + OBSERVATION`; счётчики без изменений (89/3/26↑/13↓; 39 октавных; всего 96/4/31↑/14↓); ADJ-45 NEEDS_REVIEW (за OWNER); Level 2 PASS — NOT ACCEPTED; v1.2 не требуется; +`11-A-CORPUS/ADJ-SCHEMA-v1.1-CLARIFICATION-2026-12-17.md`; новых пунктов для CEO нет | commit `e86eed1a` (007Git, 17.12 13:51) |
 
-| 17.12 14:05 | `d4854cff…` | **702_1 HELD-OUT COMMITMENT PLAN (`115f56e1…`, 119 стр.): PLAN READY — PLAN ONLY, не run/PASS; измерений не было** — пул 5 треков (Crawling/One Step Closer/Papercut/Points of Authority/With You; 953.73 с), процедура S1–S7 (commitment SHA до прогона); **ждут решений: OWNER Q1/Q5; CEO Q2/Q3/Q4/Q6** + рекомендации 007 (MIDI основной/pYIN comparator; F1 runtime R1+R0 primary/offline отдельно; k ≥3 треков или ≥3 сегмента × ≥1000 paired frames; пороги §4 DRAFT не менять); +папка `12-HELD-OUT/`; новых GO нет | commit — (будет после push) |
+| 17.12 14:05 | `d4854cff…` | **702_1 HELD-OUT COMMITMENT PLAN (`115f56e1…`, 119 стр.): PLAN READY — PLAN ONLY, не run/PASS; измерений не было** — пул 5 треков (Crawling/One Step Closer/Papercut/Points of Authority/With You; 953.73 с), процедура S1–S7 (commitment SHA до прогона); **ждут решений: OWNER Q1/Q5; CEO Q2/Q3/Q4/Q6** + рекомендации 007 (MIDI основной/pYIN comparator; F1 runtime R1+R0 primary/offline отдельно; k ≥3 треков или ≥3 сегмента × ≥1000 paired frames; пороги §4 DRAFT не менять); +папка `12-HELD-OUT/`; новых GO нет | commit `59c974f8` (007Git, 17.12 14:08) |
+
+| 17.12 14:45 | `55551c4a…` | **S1 HELD-OUT COMMITMENT DONE (`80579b06…`):** `HELD-POOL-2026-12-17.json` (5 треков; `in_A:false`; 953.733333 с) + манифест `a592e8a5…` (64 стр.); PLAN ONLY, измерений не было; OWNER Q1/Q5 закрыты; ждут CEO Q2/Q3/Q4/Q6 → freeze → прогон. **RESEARCH 001→002→001→009:** design v2 `206f49ac…`; 009 PASS с условиями `bd1b521c…`; аддендум `9f05478e…` (8 условий закрыты); E1 выполнен `cf734f3e…`; ждут OWNER GO E2-SYN+E7 + объём A; CEO подпись pre-reg; +`12-HELD-OUT/` (pool+commitment), +`13-RESEARCH/` (7 файлов) | commit — (будет после push) |
 
 ## Как узнать, что устарело
 - Сравните `stateSha` в сообщении/пинге с `stateSha` в `00-README.md`/`01-STATE.md`.

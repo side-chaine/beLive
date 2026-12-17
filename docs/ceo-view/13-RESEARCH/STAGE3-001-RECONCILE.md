@@ -1,0 +1,39 @@
+## 1) ВЕРДИКТ STAGE3
+**Принято с условиями.** STAGE1 исправлен: SYN-07 убран из доказательства `preferHarmonicOctave` (ветка там не срабатывает; `picked.tau*2 > tauMax`, а при sub −6 дБ не проходит `lowerGate`), разделены конвейеры **S** (`syn/out`: FAIL 01/07/08) и **F1RT** (`f1rt/out`: 11 PASS, FAIL только SYN-08); SYN-07 sub6 = KNOWN-S-FINDING report-only, не PASS и не провал гейта. Д1 понижена до «код-факт без замера»; `amb`-veto снят; E1/E2/E3/E7 переписаны под реальные поля и GO; добавлены pre-reg, матрица ↑↔↓, E7 raw/stabilized/median-3, регресс-гейт, ограничение A-окон. Причинность не заявлена до A/B; файлы не менялись.
+
+## 2) КЛАССИФИКАЦИЯ ВОЗРАЖЕНИЙ 002
+- **ПРИНЯТО (п.1,2,3,5,6,7):** SYN-07 raw: `midi=45`, `depth≈0.0005`, `amb=9`, `octFlag=0`; `872>738`; `odd-comb.ts:47`; гейт только −12 в `validate_f1rt.py:421-451`. В `raw-frames.json` только `timeSec,midi,midiF,rms,depth,amb,octFlag`; `octFlag` в off мёртв; оффлайн из JSON — только stabilize-паритет; `opts` пробрасываются (`f1-source.ts:144`), ключ содержит `preferHarmonicOctave/tolerance` (`upcoming-notes.ts:809,816`), `octaveDipLift` перекрыт (`f1-source.ts:145`); новый runner = GO диагностики. `amb=min(9,second/best)`, `secondDepth=1` при отсутствии второго, `0` при `best≤1e-4` (`:248-254,361`), код сам говорит «как индикатор не годится» (`:171-172`) → veto снят. Ограничение A-окон (тайм-код экрана, pad/событие) принято в E5. Pre-reg/матрица/E7/тесты/кэш (`F1_ALGORITHM_VERSION` bump, иначе `harm1` и старый persistent-кэш) приняты. GO-порядок принят: без GO только E1; E2/E7 — GO диагностики; E3/E6 — dev `:3000`/Playwright/URL; E5 — mp3+ffmpeg; E6 вне вердикта детектора.
+- **ПРИНЯТО ЧАСТИЧНО (п.4):** `analyzeVocalsFrames` отдаёт `rms/depth/midiF/amb/octFlag`, но `tauPick` теряется в `frameStream` (`upcoming-notes.ts:659`) и достижим прямым вызовом `detectFrameMidi(...,{octDebug:true})` (`:383`); F1 теряет `amb/octFlag` в `f1RowsToFrames`; raw и F1 отличаются только `stabilizeFrames` + контур, поэтому E3 доказывает **атрибуцию ветви**, а не «cure».
+
+## 3) ИСПРАВЛЕННЫЙ ДИЗАЙН v2
+**Конвейеры (не смешивать):** S-offline `syn/out` (raw layer-R/L; 9 PASS/3 FAIL); F1RT `f1rt/out` (`ensureF1Source`, stabilize 1×, контур; 11 PASS/FAIL 08); A — 96 окон/30 кластеров/3 новых трека, OWNER-ear, held-out нет.
+- **E1 (P0, без GO):** читать существующие `f1rt/out` и `syn/out` (raw-frames/validation/truth) по SYN-01/07/08/12; классифицировать **выходные** ошибки по сегментам (range / octave-down / onset / tail). Критерий: таблица сегмент→ошибка; SYN-07 sub6 — известный finding. Докажет класс, не причину ветки.
+- **E2-SYN (P0, GO диагностики, без правок продукта):** новый runner/vitest на SYN-WAV: `analyzeVocalsFrames`/`ensureF1Source` с opts `{chunkSec:.25, preferHarmonicOctave:false}`, `{tolerance:.05/.07}`, offline «глубочайший» через `computeCmnd`/`detectFrameMidi` на PCM; свежий контекст, `stabilizeHits=1`. **Pre-reg до прогона:** per-class confusion ↑/↓, interior ±50¢, sustained octave n≥3; матрица fixed/worsened same-class и new opposite-octave; успех = целевой класс уменьшен на ≥2 SYN-кейсах без ухудшения любого класса; отрицательный результат = рычаг не внедряем, finding. Выводы описательные/направленные (per-case), без значимостей.
+- **E7 (P0/P1, тем же GO-раннером):** на тех же raw-кадрах **raw vs stabilized vs median-3**; двойной stabilize — только побочно. Критерий: меньше octave-событий/интерьерной ошибки без новых sustained-octave и без роста потерь voiced. Докажет вклад stabilize, а не идемпотентность.
+- **E3 (P1, GO диагностики + dev `:3000`/Playwright):** на выбранных A-окнах дамп raw-полей + `tauPick` через `detectFrameMidi(octDebug:true)` + выбранный τ vs эталон; `stabilizeFrames` тем же кодом для паритета. Докажет атрибуцию ветви (preferHarmonic / first-min / range / depth), не исправление; критерий доли окон с однозначной ветвью задать до прогона.
+- **E5 (P1, GO: mp3 `/mnt/c/.../Референсы` + ffmpeg):** нарезка 10–15 окон по 3 трекам с pad ±3–5 с; `time_start_s` — экранный тайм-код, не граница аудио; mp3-декод браузера ≠ ffmpeg; сопоставление по событию/окну, не по центру кадра; «вырезка» ≠ экранный экземпляр. Без E3-дампа не начинать; покадровый матч запрещён.
+- **E4 (P2, GO OWNER по SYN-спеке):** новые кейсы `gen_syn.py` (двухголосие, хвост после тишины, слабый H1/крек, −6 дБ субгармоника с формулой); ожидания pre-reg в спеке до генерации.
+- **E6/продукт (P2, GO продукта, вне вердикта детектора):** ось/удержание/коридор/ноты-только; сравнить `confFloor .12` vs `lineConfFloor .5` на «скучненном» окне; TrackMap/тайм-код — отдельный трек. Детектор под «скученность» не подгонять.
+- **Порядок/стоп:** P0 = E1 + E2-SYN (+E7 тем же раннером); если E2-SYN пусто/отрицательно → на A не идём; P1 = E3/E5 только после сигнала E2; P2 = E4/E6. Любая реализация — отдельный GO; golden #1 / rev 3.4 / §4 DRAFT не трогать.
+
+## 4) РЫЧАГИ v2
+- `preferHarmonicOctave` A/B/off — исследовательский, только после E2-SYN + атрибуции E3; цена: потеря верных 2τ-починок, golden/compact/split; при смене дефолта обязателен bump `F1_ALGORITHM_VERSION` (`f1-source.ts:14`), иначе `optsKey` останется `harm1` (`upcoming-notes.ts:809`) и persistent-кэш вернёт старое. GO OWNER; «прорыв» только при матрице без new opposite-octave.
+- `tolerance .05/.07` — тот же статус; риск потерять слабую основную; только исследование до E2/E3.
+- Контур: мост дыры по длине / `gapBreak≥2.5 hop`, `minNoteMs`, depth-зависимый `lineConfFloor` — дешёвые, но product-contour; golden `buildContour.test.ts`/`contract.test.ts`; отдельный GO; точечный фикс, не «прорыв».
+- `amb`-veto — **снят** (самопротиворечив/no-op/опасен); «глубочайший вместо первого» — только диагностика в E2-раннере, не продуктовый рычаг (документированно уводит вниз, `:227`).
+- `octaveEvidence`/`subharmonicLift` в F1 — отдельный дизайн, пороги не калиброваны; сейчас не рычаг. `octaveDipLift` в F1 снаружи недоступен (`f1-source.ts:145`) — не считать рычагом.
+- **Регресс-гейт любого рычага:** `buildContour.test.ts`, `contract.test.ts`, `f1-source.test.ts`, `options-key.test.ts`, `pitch-p1-bench.test.ts:443-456`, `r2.test.ts:142-160`, F1RT/SYN-валидации, cold-addendum (свежий контекст, один `ensureF1Source`, `stabilizeHits=1`).
+
+## 5) ЧЕГО НЕ ХВАТАЕТ / ОТКРЫТО
+1. Диагностический GO на E2-SYN/E7 (runner + `:3000`/Playwright) и объём A-выборки для E3/E5 (10–15 окон vs 30 кластеров) — решение OWNER.
+2. Числовые pre-reg пороги E2/E7 (доля целевого класса, интерьер, отсутствие opposite-octave) подписать у CEO до прогона; без значимостей.
+3. GO E5 на чтение mp3/ffmpeg с фиксацией ограничения pad/event-match; E4 — по порядку GO SYN-спеки.
+4. Продукт-трек E6/TrackMap/тайм-код: приоритет и GO продукта; в вердикт детектора не входит.
+5. Процедура смены дефолта/кэша (`F1_ALGORITHM_VERSION` + пересчёт golden) — отдельный GO; сейчас не запускать.
+
+## 6) ЧТО 009 ОБЯЗАН ПРОВЕРИТЬ
+1. Не смешаны конвейеры: `syn/out` (FAIL 01/07/08) vs `f1rt/out` (только SYN-08); SYN-07 sub6 — KNOWN-S-FINDING report-only; `preferHarmonic` не объявлен причиной SYN-07.
+2. GO-границы: E1 без GO; E2/E7 — GO диагностики; E3/E6 — dev `:3000`/Playwright/URL-флаги; E5 — mp3+ffmpeg; E4 — GO SYN-спеки; E6 вне вердикта детектора.
+3. Фактура E2/E3: opts spread/optsKey работают для `preferHarmonicOctave/tolerance`; `octaveDipLift` снаружи не включается (`:145`); `tauPick` только через `detectFrameMidi(octDebug)`; raw JSON не даёт (a)/(b)/(c); E3 доказывает ветвь, не cure.
+4. E7 = raw vs stabilized vs median-3 (не двойной stabilize); pre-reg-матрица ↑↔↓, per-track/LOTO, без значимостей; отрицательный путь → finding, не внедрение.
+5. Регресс-гейт/кэш: полный список тестов/golden + bump `F1_ALGORITHM_VERSION` при смене дефолта; A-cut pad ±3–5 с и событийное сопоставление зафиксированы как ограничение.
