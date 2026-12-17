@@ -451,3 +451,19 @@
 - **Замечание по сборке:** после обрыва сессии temp index досчитан до того же tree (`6856f017…`, стабилен); локальный коммит-дубль заменён, ref = `02dcab0`, на origin один коммит на `b382590`, история не переписывалась.
 - **Pregate (worktree на 02dcab0):** `tsc --noEmit` 0 ошибок ✓ (rc 0); `vite build` ✓ (rc 0). Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316) — тот же baseline; push не блокируют.
 - **Remote:** `ceo-view` = `02dcab0`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).
+
+---
+
+# Update 26 · 2026-12-17 17:05 MSK — CEO REPLY-12 registered (context restored, READ-ONLY), doc cleanup E3/E5 PENDING removed, OWNER GO short cycle + design v3 chain STAGE1–3
+
+- **GO:** OWNER OK через 007 ~17:08 (CEO REPLY-12 зарегистрирован + doc cleanup E3/E5 PENDING-блоков; OWNER GO короткий цикл + chain v3 STAGE1–3 / STAGE4 в работе; state 17.12 17:05; push только `ceo-view`).
+- **Коммит:** `4b56e321dc441de69e8ed6f508b0b66ad6cf3a8a` (parent `02dcab0`), message `ceo-view snapshot 2026-12-17 17:05 MSK — CEO REPLY-12 registered (context restored, READ-ONLY), doc cleanup E3/E5 PENDING removed, OWNER GO short cycle + design v3 chain STAGE1–3`, tree `4447b9259c00e5efb8019930020f9f1f9a09d65c`, 7 338 файлов / 146 987 812 B.
+- **Push:** OK `02dcab0..4b56e32 ceo-view -> ceo-view` (marker `task=ceo-view-front-2026-12-17-l`); журнал `PUSH ALLOW … sha=4b56e32…` (17:04:12).
+- **CEO-фронт:** CEO-BRANCH = 201 файл; `SHA256SUMS.txt` = `15ef8e0cf85f3dcfa9f90efa3806fe68c66facaad72467bd608e825e3093a2b7` (197 записей, verify OK); docs/ceo-view = 206 записей (201 фронт + 5 архив); `13-RESEARCH` = 17 файлов.
+- **Проверка blob'ов (все через SHA256SUMS, `hash-object --no-filters`):** 197/197 совпали, 0 mismatches. Точечно: `01-STATE.md` = `7875e8bb…8ec35e` ✓, `00-README.md` = `2880218e…c8806443` ✓, `00-_ceo.md` = `ede0159b…dac0e16` ✓, `02-DECISIONS.md` = `a18c85fa…bbfaf17` ✓, `03-OPEN-QUESTIONS.md` = `490bf8c7…19af97f` ✓, `04-PENDING-APPROVAL.md` = `224d316e…e40e8772` ✓, `08-CHANGES.md` = `8884538b…e3b3ad1` ✓.
+- **stateSha:** живой `team-m/ceo/CEO-VIEW.md` = `7875e8bbcc884b742dbca48823c768b3a434b2fa90e8a4c1d733ed50568ec35e` = `01-STATE.md`.
+- **REPLY-12 в снапшоте:** `team-m/ceo/CEO-OUTPUTS/2026-12-17_CEO-REPLY-12.md` = `af13fb64…416e315` ✓; зеркало `team-m/reports/ceo-outputs/2026-12-17_CEO-REPLY-12.md` = `af13fb64…` ✓ (`cmp` identical); `INDEX.md` = `578898b6…0c` ✓.
+- **Doc cleanup (grep):** активных E3/E5 PENDING-блоков в `01-STATE.md`/`00-README.md`/`13-RESEARCH/README.md` нет; в `13-RESEARCH/README.md` только `[SUPERSEDED — история]` (строка 62) + запись о cleanup; в `01-STATE.md` PENDING относится к held-out (S3 freeze), не E3/E5.
+- **Diff:** 33 файла; `src/` — 0 изменений; медиа/WAV/PNG среди добавленных нет; канон `c83c4ee`, dirty 465 (не тронут).
+- **Pregate (worktree на 4b56e32):** `tsc --noEmit` 0 ошибок ✓ (rc 0); `vite build` ✓ (rc 0). Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316) — тот же baseline; push не блокируют.
+- **Remote:** `ceo-view` = `4b56e32`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).

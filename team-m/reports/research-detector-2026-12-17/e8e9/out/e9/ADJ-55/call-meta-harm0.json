@@ -1,0 +1,64 @@
+{
+ "case": "ADJ-55",
+ "arm": "harm0",
+ "layer": "E9",
+ "runner": "e8e9_runner.mjs",
+ "runId": "20261217b",
+ "scriptSha": "74917c1a78a1c0fb6d6358b968e137924abb9b205c0cc5856f46d565d3098c8e",
+ "attempts": 1,
+ "preregMdSha": "b4997781381d9882762d721c08b0bc5052875d5303560d20b33367f3eb8cc3aa",
+ "preregJsonSha": "0ed1e2474f5ee897165a579148714301b640863b1547ab1f3dc5bc63bc450855",
+ "optsRequested": {
+  "chunkSec": 0.25,
+  "octMode": "off",
+  "octaveDipLift": false,
+  "preferHarmonicOctave": false
+ },
+ "optionsKey": "48000|2048|1024|off|harm0|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+ "optionsKeyExpected": "48000|2048|1024|off|harm0|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+ "algorithmVersion": "f1-v2-2026-12-11-ab",
+ "variant": "Y",
+ "devDiagnostics": true,
+ "urlFlags": {
+  "search": "",
+  "href": "http://localhost:3000/beLive/",
+  "octmode": null,
+  "variant": null
+ },
+ "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36",
+ "freshBrowserProcess": true,
+ "freshContext": true,
+ "cachesCleared": {
+  "clearVocalsFramesCache": true,
+  "clearDecodedCache": true,
+  "clearF1Source": true
+ },
+ "slice": {
+  "path": "e3e5/out/slices/ADJ-55/slice.wav",
+  "wavSha256": "9e69cec5dc28997b2d4ed6adb719e2497e9391de1709d1fa3a123d9cfe91634d",
+  "start": 104,
+  "dur": 10
+ },
+ "rowsLen": 467,
+ "contourMeta": {
+  "points": 467,
+  "segments": 78,
+  "notes": 20
+ },
+ "baselineParity": null,
+ "asserts": {
+  "rowsLen467": true,
+  "optionsKeyExpected": true,
+  "algorithmVersionExpected": true,
+  "variantY": true,
+  "urlSearchEmpty": true,
+  "clearedAll": true,
+  "freshProcess": true
+ },
+ "pageErrors": [],
+ "sha256": {
+  "harm0-rows.json": "adca24019c08b93a74b728ab0f781b02e9c6b9b1638486e780899328e365845d",
+  "harm0-contour.json": "2738df4958419ada2d12097485cb67c1bc2dfbed1bc191e0f118b15d9739c1c2",
+  "harm0-stab.json": "8daa9f795041e9627fbfaba46aa85f211255eaf64fc34df9b20a3b589531e949"
+ }
+}

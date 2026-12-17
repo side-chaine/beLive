@@ -4,9 +4,9 @@
 **Правило канала (OWNER 16.12):** чат/сообщения — только **пинги**; актуальный код и документы — **здесь**; zip-пакет — фолбэк (`10-README-LEGACY.md`).
 
 ```text
-stateSha: 7875e8bbcc884b742dbca48823c768b3a434b2fa90e8a4c1d733ed50568ec35e
-as_of:    2026-12-17T17:05+03:00
-commit:   snapshot поверх 02dcab06a8d535f16a3cf2f6652363d2d4960fdf (17.12 16:45 — E3/E5 VERIFIED; последний запушенный); этот snapshot — новый commit, см. ветку ceo-view
+stateSha: 4accf2b520e0cad807c0a5857998674352778af38d2e32ac6ae1bf4b3a13d041
+as_of:    2026-12-17T18:20+03:00
+commit:   snapshot поверх 4b56e321dc441de69e8ed6f508b0b66ad6cf3a8a (17.12 17:05, последний запушенный); этот snapshot — новый commit, см. ветку ceo-view
 дата:     2026-12-17
 автор:    CEO-MIRROR (контекст-зеркало; единственный сборщик материалов для CEO)
 ```
@@ -28,7 +28,8 @@ commit:   snapshot поверх 02dcab06a8d535f16a3cf2f6652363d2d4960fdf (17.12 
 12. **`13-RESEARCH/`** — research-цепочка: README + STAGE1–4 + аддендум + E1 + manifest (`a2444ce1…`) + ADDENDUM-1 (`1811d55e…`) + **E2/E7 REPORT (`f78f0bbf…`) + VERIFY (`82e64a9e…`, CONFIRMED)**; JSON SHA `2fcbdfc2…` (read-only диагностика).
 11. `SHA256SUMS.txt` — SHA-256 всех файлов каталога. Код/исходники — сама ветка `ceo-view` (snapshot; TREE-ID на 17.12 11:08: HEAD `b89ef06`, DIRTY 465 / `src/` 82).
 
-## Что сейчас важно (17.12 17:05)
+## Что сейчас важно (17.12 18:20)
+- **Короткий цикл design v3 (chain 2026-12-17b) завершён: STAGE4-009 PASS С УСЛОВИЯМИ (C1–C10).** Pre-reg E8/E9: `13-RESEARCH/E8-E9-PREREG-2026-12-17.md` (`b4997781…`) / `.json` (`0ed1e247…`) — E8 паритет-гейт 7005 кадров + ≥9/15 однозначных; E9 harm1/harm0 + signal rule + 20% floor. **OWNER GO** на точные SHA (`OWNER-GO-2026-12-17.md`, `5bfc64ba…`, ~18:15) → **E8/E9 RUN LAUNCHED (006, в работе; результаты PENDING; verify 702_1 PENDING)**. Новых пунктов для CEO нет (подпись не требуется).
 - **E3/E5 — VERIFIED 702_1 CONFIRMED WITH CONDITIONS (`05d7c0da…`, 79 стр.; 0 расхождений); F1 закрыт correction-note (`30b5be53…`); FINAL (FINDING):** E3 8/15=53.33%<60% (7 AMBIGUOUS; `ambiguous_probes_both`); E5 9/6/0; MIDI-покрытие — ограничение. **E3/E5 не доказывает, что preferHarmonicOctave — причина (CEO REPLY-12).**
 - **CEO REPLY-12 (17.12 ~16:56, `af13fb64…`, 73 стр.):** контекст восстановлен (READ-ONLY); роли/полномочия; контуры; E2/E7 FINDING CONFIRMED; E3/E5 VERIFIED FINAL; замечание о doc-рассинхроне → **doc-only cleanup выполнен (E3/E5 PENDING-блоки помечены SUPERSEDED/убраны)**; **CEO-решений не запрошено**.
 - **OWNER GO (17.12 ~16:50) — короткий цикл 001→002→001→009 по design v3** (E8 CMND-зеркало + E9 `preferHarmonicOctave:false` на 15 A-срезах): STAGE1-001 v3; STAGE2-002 ТРЕБУЕТ ПАТЧА; STAGE3-001-RECONCILE ПРИНЯТО С УСЛОВИЯМИ; **STAGE4-009 в работе**; **pre-reg E8/E9 ещё не выпущен**. Порядок: 009 → pre-reg → OWNER OK на SHA → запуск. **Новых пунктов для CEO нет.**

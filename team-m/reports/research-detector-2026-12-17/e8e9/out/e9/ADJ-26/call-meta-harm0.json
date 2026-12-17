@@ -1,0 +1,64 @@
+{
+ "case": "ADJ-26",
+ "arm": "harm0",
+ "layer": "E9",
+ "runner": "e8e9_runner.mjs",
+ "runId": "20261217b",
+ "scriptSha": "74917c1a78a1c0fb6d6358b968e137924abb9b205c0cc5856f46d565d3098c8e",
+ "attempts": 1,
+ "preregMdSha": "b4997781381d9882762d721c08b0bc5052875d5303560d20b33367f3eb8cc3aa",
+ "preregJsonSha": "0ed1e2474f5ee897165a579148714301b640863b1547ab1f3dc5bc63bc450855",
+ "optsRequested": {
+  "chunkSec": 0.25,
+  "octMode": "off",
+  "octaveDipLift": false,
+  "preferHarmonicOctave": false
+ },
+ "optionsKey": "48000|2048|1024|off|harm0|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+ "optionsKeyExpected": "48000|2048|1024|off|harm0|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+ "algorithmVersion": "f1-v2-2026-12-11-ab",
+ "variant": "Y",
+ "devDiagnostics": true,
+ "urlFlags": {
+  "search": "",
+  "href": "http://localhost:3000/beLive/",
+  "octmode": null,
+  "variant": null
+ },
+ "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36",
+ "freshBrowserProcess": true,
+ "freshContext": true,
+ "cachesCleared": {
+  "clearVocalsFramesCache": true,
+  "clearDecodedCache": true,
+  "clearF1Source": true
+ },
+ "slice": {
+  "path": "e3e5/out/slices/ADJ-26/slice.wav",
+  "wavSha256": "266458abe568b5dacbb5ca4814ddd4be9db9c193ac446272282062facf88cc30",
+  "start": 161,
+  "dur": 10
+ },
+ "rowsLen": 467,
+ "contourMeta": {
+  "points": 467,
+  "segments": 44,
+  "notes": 14
+ },
+ "baselineParity": null,
+ "asserts": {
+  "rowsLen467": true,
+  "optionsKeyExpected": true,
+  "algorithmVersionExpected": true,
+  "variantY": true,
+  "urlSearchEmpty": true,
+  "clearedAll": true,
+  "freshProcess": true
+ },
+ "pageErrors": [],
+ "sha256": {
+  "harm0-rows.json": "e4551c6a3c5798bffadaa6ec95c9e58f80444e43cad253baf0846317086166d4",
+  "harm0-contour.json": "8bb09bb8771dbbd2f569b73de695346485fbe5e09df68c661994b4c23908c5b7",
+  "harm0-stab.json": "d213c3d06c12aaeefaa29ce1ca614a546d7ee1555e010a07b2278fd6b96ec9f1"
+ }
+}

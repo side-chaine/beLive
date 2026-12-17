@@ -1,0 +1,143 @@
+{
+ "runner": "e8_mirror.test.ts",
+ "frames_total": 7005,
+ "midi_mismatch": 0,
+ "tauPick_mismatch": 0,
+ "midiF_mismatch": 17,
+ "nullReason_mismatch": 0,
+ "coverage_fail": 0,
+ "null_counts": {
+  "pick_none": 192,
+  "rms": 696
+ },
+ "branch_counts": {
+  "H_cond_fa_false": 2743,
+  "deepest_diff": 818,
+  "basal_argmin": 2333,
+  "H_fired": 223
+ },
+ "per_case": {
+  "ADJ-11": {
+   "frames": 467,
+   "midi_ms": 0,
+   "tau_ms": 0,
+   "midiF_ms": 5,
+   "null_ms": 0,
+   "cov": 0
+  },
+  "ADJ-26": {
+   "frames": 467,
+   "midi_ms": 0,
+   "tau_ms": 0,
+   "midiF_ms": 2,
+   "null_ms": 0,
+   "cov": 0
+  },
+  "ADJ-27": {
+   "frames": 467,
+   "midi_ms": 0,
+   "tau_ms": 0,
+   "midiF_ms": 0,
+   "null_ms": 0,
+   "cov": 0
+  },
+  "ADJ-28": {
+   "frames": 467,
+   "midi_ms": 0,
+   "tau_ms": 0,
+   "midiF_ms": 0,
+   "null_ms": 0,
+   "cov": 0
+  },
+  "ADJ-29": {
+   "frames": 467,
+   "midi_ms": 0,
+   "tau_ms": 0,
+   "midiF_ms": 0,
+   "null_ms": 0,
+   "cov": 0
+  },
+  "ADJ-33": {
+   "frames": 467,
+   "midi_ms": 0,
+   "tau_ms": 0,
+   "midiF_ms": 1,
+   "null_ms": 0,
+   "cov": 0
+  },
+  "ADJ-38": {
+   "frames": 467,
+   "midi_ms": 0,
+   "tau_ms": 0,
+   "midiF_ms": 2,
+   "null_ms": 0,
+   "cov": 0
+  },
+  "ADJ-55": {
+   "frames": 467,
+   "midi_ms": 0,
+   "tau_ms": 0,
+   "midiF_ms": 1,
+   "null_ms": 0,
+   "cov": 0
+  },
+  "ADJ-59": {
+   "frames": 467,
+   "midi_ms": 0,
+   "tau_ms": 0,
+   "midiF_ms": 3,
+   "null_ms": 0,
+   "cov": 0
+  },
+  "ADJ-71": {
+   "frames": 467,
+   "midi_ms": 0,
+   "tau_ms": 0,
+   "midiF_ms": 2,
+   "null_ms": 0,
+   "cov": 0
+  },
+  "ADJ-75": {
+   "frames": 467,
+   "midi_ms": 0,
+   "tau_ms": 0,
+   "midiF_ms": 1,
+   "null_ms": 0,
+   "cov": 0
+  },
+  "ADJ-76": {
+   "frames": 467,
+   "midi_ms": 0,
+   "tau_ms": 0,
+   "midiF_ms": 0,
+   "null_ms": 0,
+   "cov": 0
+  },
+  "ADJ-80": {
+   "frames": 467,
+   "midi_ms": 0,
+   "tau_ms": 0,
+   "midiF_ms": 0,
+   "null_ms": 0,
+   "cov": 0
+  },
+  "ADJ-92": {
+   "frames": 467,
+   "midi_ms": 0,
+   "tau_ms": 0,
+   "midiF_ms": 0,
+   "null_ms": 0,
+   "cov": 0
+  },
+  "ADJ-93": {
+   "frames": 467,
+   "midi_ms": 0,
+   "tau_ms": 0,
+   "midiF_ms": 0,
+   "null_ms": 0,
+   "cov": 0
+  }
+ },
+ "tol0": null,
+ "parity_pass": false
+}

@@ -1,0 +1,783 @@
+{
+ "manifest_id": "E8-E9-PREREG-2026-12-17",
+ "status": "PENDING_OWNER_GO — PRE-REG ONLY; НЕ ЗАПУЩЕНО; аудио не декодировалось; срезы/исходники только чтение метаданных/SHA",
+ "created_at": "2026-12-17T17:18:19+03:00",
+ "author": "006 (Диагност, WSL/Linux)",
+ "to": "007 / OWNER / CEO / 702_1",
+ "basis": "007 2026-12-17 ~17:15: короткий цикл 2026-12-17b; STAGE4-009 PASS С УСЛОВИЯМИ (C1–C10); OWNER GO на короткий цикл дан; выпустить pre-reg E8/E9 MD+JSON+SHA без запуска E8/E9; OWNER OK на точный SHA pre-reg запросить после выпуска.",
+ "tree": {
+  "branch": "pitch-solutions-2026-12-10",
+  "head": "c83c4eeb",
+  "head_full": "c83c4eebbb95af31ad7d1206c4ada35c02be5ce9",
+  "dirty": 465,
+  "src_porcelain": 82
+ },
+ "read_only": true,
+ "no_runs": {
+  "E8_run": false,
+  "E9_run": false,
+  "new_slices": false,
+  "audio_decoded": false,
+  "note": "В этом выпуске только pre-reg: E8/E9 НЕ запускались, новые прогоны не выполнялись, срезы не декодировались, аудио не слушалось; читались только метаданные JSON/SHA."
+ },
+ "sources": {
+  "files": {
+   "E3/E5 pre-reg MD": [
+    "/home/nikit/projects/beLive/team-m/reports/research-detector-2026-12-17/e3e5/E3-E5-PREREG-2026-12-17.md",
+    "58e9f5c5683dcc3859df0a62d9f37cc42e02b07b20e3ed739017d5451c3ad5ef"
+   ],
+   "E3/E5 pre-reg JSON": [
+    "/home/nikit/projects/beLive/team-m/reports/research-detector-2026-12-17/e3e5/E3-E5-PREREG-2026-12-17.json",
+    "08a3b2fe00c85107d5b28e0a62614c13ee597ff2d7581e6510b567bddc237909"
+   ],
+   "702_1 E3/E5 verify": [
+    "/home/nikit/projects/beLive/team-m/reports/quality-gate/702_1-E3-E5-VERIFY-2026-12-17.md",
+    "05d7c0da26c4dfdc3295b4c1058bc433fd68d9fad33fd93baec7e5addbac3378"
+   ],
+   "E3/E5 result JSON": [
+    "/home/nikit/projects/beLive/team-m/reports/research-detector-2026-12-17/e3e5/out/e3e5-result-20261217a.json",
+    "f46ab76517f021aa7bce62d2f584f91193bb3c317bc2eae7935412e594ab5a1f"
+   ],
+   "E3/E5 run JSON": [
+    "/home/nikit/projects/beLive/team-m/reports/research-detector-2026-12-17/e3e5/out/run-e3-20261217a.json",
+    "b7caffb103e1d722a099b3051f801e220df0251416d51808614d9acd4f477496"
+   ],
+   "E3/E5 report": [
+    "/home/nikit/projects/beLive/team-m/reports/research-detector-2026-12-17/E3-E5-REPORT-2026-12-17.md",
+    "5003f4c108cb0a52c7092f5f547edf0d7a7eba84e6cc3dcd03ad59b985ab6428"
+   ],
+   "E3/E5 correction note": [
+    "/home/nikit/projects/beLive/team-m/reports/research-detector-2026-12-17/E3-E5-REPORT-CORRECTION-1-2026-12-17.md",
+    "30b5be53395641045d0e816840aa7795dd2976d640ca4c152c31c21fea425a7f"
+   ],
+   "chain STAGE1-001": [
+    "/home/nikit/projects/beLive/team-m/reports/chain/2026-12-17b/chain-research-v3/STAGE1-001.md",
+    "670b4b35e18bd046cf0393e12bd1e888080bc1f225736035e6a0a631189542e7"
+   ],
+   "chain STAGE2-002": [
+    "/home/nikit/projects/beLive/team-m/reports/chain/2026-12-17b/chain-research-v3/STAGE2-002.md",
+    "c21f3714f6fbeb357b807a6014419d25e6a91974bd6f2835919758acb4bf5492"
+   ],
+   "chain STAGE3-001-RECONCILE": [
+    "/home/nikit/projects/beLive/team-m/reports/chain/2026-12-17b/chain-research-v3/STAGE3-001-RECONCILE.md",
+    "9b74fa23a66397052cca28b99886db0437b4673c65641c56926e0d0055224964"
+   ],
+   "chain STAGE4-009": [
+    "/home/nikit/projects/beLive/team-m/reports/chain/2026-12-17b/chain-research-v3/STAGE4-009.md",
+    "8c4e8ee6bba0bab1912b0b3ed0cc0f0874c6fd0e344a84e714efad3261da2c34"
+   ]
+  },
+  "chain_dir": "team-m/reports/chain/2026-12-17b/chain-research-v3/",
+  "E3E5_dir": "team-m/reports/research-detector-2026-12-17/e3e5/",
+  "signed_e3e5_out_frames_total": 7005,
+  "signed_e3e5_verify": "702_1-E3-E5-VERIFY-2026-12-17.md SHA 05d7c0da26c4dfdc3295b4c1058bc433fd68d9fad33fd93baec7e5addbac3378"
+ },
+ "fact_check_009_inesporimost": {
+  "claim": "009: E8 (зеркало, гейт паритета, probeHarm/probeTol0) можно целиком пересчитать на уже подписанных e3e5/out/e3 (7005 кадров с midi/midiF/tauPick/пробами; SHA/verify 702_1 05d7c0da…), а новый прогон делать только для E9 harm0+harm1 — снимает затраты/кэш probe-вызовов и границу «probe не плечо», дизайн не меняя.",
+  "checked": {
+   "e3e5_out_exists_15x467": true,
+   "frames_total": 7005,
+   "raw_rows_json_fields": [
+    "timeSec",
+    "midi",
+    "midiF",
+    "rms",
+    "depth",
+    "amb",
+    "octFlag"
+   ],
+   "direct_frames_json_fields": [
+    "timeSec",
+    "midi",
+    "midiF",
+    "rms",
+    "depth",
+    "amb",
+    "octFlag",
+    "tauPick",
+    "probeHarm{midi,midiF,tauPick,depth}",
+    "probeTol0{midi,midiF,tauPick,depth}"
+   ],
+   "frames_annotated_fields": [
+    "i",
+    "timeSec",
+    "tAbs",
+    "midi",
+    "midiF",
+    "rms",
+    "depth",
+    "amb",
+    "octFlag",
+    "tauPick",
+    "probeHarm",
+    "probeTol0",
+    "refMidi",
+    "refActive",
+    "e",
+    "class",
+    "anomaly",
+    "branch",
+    "flags",
+    "stab",
+    "contour"
+   ],
+   "null_frames_operational_counts": {
+    "rms": 696,
+    "pick_none": 192,
+    "f0_gate": 0,
+    "total_null": 888
+   },
+   "verified_702_1_sha": "05d7c0da26c4dfdc3295b4c1058bc433fd68d9fad33fd93baec7e5addbac3378",
+   "exports_present": {
+    "computeCmnd": "src/sandbox702/pitch/yin-core.ts:16",
+    "parabolicTau": "src/sandbox702/pitch/yin-core.ts:43",
+    "rms": "src/sandbox702/pitch/yin-core.ts:63",
+    "fundamentalAbsent": "src/sandbox702/pitch/odd-comb.ts:36"
+   },
+   "missing_in_e3e5_out": [
+    "cmnd[] per frame (computeCmnd array)",
+    "argmin cmnd index",
+    "H-condition cmnd[2*tau] <= depthMin+tolerance inputs (depthMin, cmnd[2*tau])",
+    "fundamentalAbsent(...,'both').absent result",
+    "picked before/after H intermediate"
+   ],
+   "can_recompute_mirror_from_json_only": false,
+   "why": "C1/C4 требуют точного дерева H_fired > H_cond_fa_false > deepest_diff > basal_argmin и exact :244-247; cmnd/argmin/H-условие/fundamentalAbsent в e3e5/out/e3 не сохранены; вывод их из tauPick/probe полей был бы догадкой, а не зеркалом (нарушение C4 exactness)."
+  },
+  "verdict": "ACCEPTED_IN_PART (валидно как reuse подписанных выходов и отказ от повторных probe/эталонных прогонов; НЕ как «совсем без чтения PCM»: зеркалу нужен read-only mirror-pass по PCM тех же 15 срезов, SHA slice-meta)",
+  "accepted_reuse": [
+   "E8 baseline/parity reference: e3e5/out/e3/ADJ-xx/{raw-rows.json,direct-frames.json} — 7005 кадров signed/verify 702_1 05d7c0da…; read-only; НЕТ повторного product-прогона baseline ради E8",
+   "E8 probe-согласие C3: probeHarm/probeTol0 читаются из подписанного direct-frames.json (7005 кадров); НОВЫХ probe-вызовов нет → probe остаётся диагностикой и не является плечом E9",
+   "вход PCM: те же 15 срезов e3e5/out/slices/ADJ-xx/{slice.wav,slice.f32} read-only по SHA slice-meta; новых срезов/декодирования mp3 нет",
+   "E8 mirror: in-page JS на экспортах computeCmnd/fundamentalAbsent/parabolicTau/rms, сетка 2048/1024 (467×15=7005 кадров), один read-only проход по PCM тех же срезов; parity gate vs signed out; это не product-плечо и не новый probe",
+   "E9: новый браузерный product-прогон только двух плеч harm1(baseline)+harm0(arm) по 15 окнам; baseline harm1 parity по всем полям кадров к e3e5/out/e3/ADJ-xx/raw-rows.json (стоп при расхождении); E8/W8+E9 в одном e8e9-каталоге, один runId"
+  ],
+  "changed_design": "дизайн v3 не меняется: E8-зеркало + E9 одно плечо harm0; reuse e3e5 подписанных выходов и отмена новых probe-вызовов; новый продуктовый прогон — только E9 harm0+harm1.",
+  "note_for_verifier": "факт-чек выполнен по JSON/SHA без декодирования аудио; 7005 кадров 15×467; direct-frames.json содержит probeHarm/probeTol0 у всех кадров (0 пропусков)."
+ },
+ "windows": [
+  {
+   "adj": "ADJ-26",
+   "track_code": "FTI",
+   "seq": 20,
+   "time_start_s": 166.0,
+   "timecode": "2:46 / 2:55",
+   "direction": "up",
+   "window_class": "octave",
+   "cluster": "FTI-C8",
+   "role": "ADJUDICATED_REAL",
+   "notes": "серия 2; **Chorus 3**; спец-кейс «You ×3»: перед тремя нотами мешкование детектора, записал на октаву выше (см. «Спец-находка»). Кластер FTI-C8",
+   "slice_meta_sha256": "328cd549726cfed682ebb51731ab2e2cd32378448f8821d366ebea313cd2cbcf",
+   "slice_wav_sha256": "266458abe568b5dacbb5ca4814ddd4be9db9c193ac446272282062facf88cc30",
+   "slice_f32_sha256": "816a98b91b30e80be0c184b5ee048baf6efda1b339e1a14d77adacf4d35a6e51",
+   "slice_start_s": 161.0,
+   "slice_dur_s": 10.0,
+   "signed_out": {
+    "raw_rows_sha256": "400c8fbb8682713124679f41a49368f76dc25a11b04011054694310180343d05",
+    "direct_frames_sha256": "e671b6176693ad59bf861c2f4b289cb5873b99f164d9b03e78510bf43aeaceb2",
+    "frames_annotated_sha256": "200c1fe8e5537dd061675ef51f5d5dc44806d4c8a136ec59372d4f4ff73d5951",
+    "call_meta_sha256": "3cdb296d40de94069cf8b41b30f3f68d3ce2ee228dfee86713b1291da262f918"
+   },
+   "frames": 467
+  },
+  {
+   "adj": "ADJ-27",
+   "track_code": "FTI",
+   "seq": 21,
+   "time_start_s": 167.0,
+   "timecode": "2:47 / 2:55",
+   "direction": "up",
+   "window_class": "octave",
+   "cluster": "FTI-C8",
+   "role": "ADJUDICATED_REAL",
+   "notes": "серия 2; **Chorus 3**; «You ×3» — YOU №1 (записано на октаву выше). Кластер FTI-C8",
+   "slice_meta_sha256": "e6762ec75f9b7ad7667ffbe696f48b64b5c441a11e486746066205faa91bbd8f",
+   "slice_wav_sha256": "2dbdb51a6d1ba49501e1909ed1ba6d6bf16c9ec5e5b512ce121ab427ad2f4ee4",
+   "slice_f32_sha256": "412c02970930674f6489ed24044e14e45bd98496ba562ea8885ec87e135b3fed",
+   "slice_start_s": 162.0,
+   "slice_dur_s": 10.0,
+   "signed_out": {
+    "raw_rows_sha256": "47eb59da0f5ab3d62c3945ba947421e8ec5797bf31576e75af043b6a44215d38",
+    "direct_frames_sha256": "17162df7e6800f7688e2d05bf878cba0eadff1d5bda1608eb65e610e25aee8fe",
+    "frames_annotated_sha256": "86f82d14040aa57998904cdee977179c642310070f2625ede3b6f5e60364a39e",
+    "call_meta_sha256": "4823f5085cce0332bffed1470c44aee10501c5cdbba64ad96c4312303e1b6f6e"
+   },
+   "frames": 467
+  },
+  {
+   "adj": "ADJ-28",
+   "track_code": "FTI",
+   "seq": 22,
+   "time_start_s": 168.0,
+   "timecode": "2:48 / 2:55",
+   "direction": "up",
+   "window_class": "octave",
+   "cluster": "FTI-C8",
+   "role": "ADJUDICATED_REAL",
+   "notes": "серия 2; **Chorus 3**; «You ×3» — YOU №2 (записано на октаву выше). Кластер FTI-C8",
+   "slice_meta_sha256": "34052f293c711d67ddea13d30376d96f35ab21ef3f5779104893a77af1103ae0",
+   "slice_wav_sha256": "d312c4a587ef3ff2a51afc75f58ae363c6ccb8fc4b20ec967e200bef9f0bf14b",
+   "slice_f32_sha256": "304915df5cffe43b0bbc861ccc9e62e8fc0cf8e860a87b4305765e7bf8de69bb",
+   "slice_start_s": 163.0,
+   "slice_dur_s": 10.0,
+   "signed_out": {
+    "raw_rows_sha256": "ac0448989d86ac156230a9406017443d751f7a4fc5cde40ef66d338b33bf0ab8",
+    "direct_frames_sha256": "3aab0fc9a3c841ac048a15e0222af4234da9a8d6a68dfe3cf39bce9b8fcbed9c",
+    "frames_annotated_sha256": "dfe258a45ae3eaffed40980c2426933d4ebb8d6aefd31832f6893b0cbd4af026",
+    "call_meta_sha256": "72d91391e05d0efd9af46a4a2c338131aa2e22d810fbe415ce92d142dd098184"
+   },
+   "frames": 467
+  },
+  {
+   "adj": "ADJ-29",
+   "track_code": "FTI",
+   "seq": 23,
+   "time_start_s": 170.0,
+   "timecode": "2:50 / 2:55",
+   "direction": "up",
+   "window_class": "octave",
+   "cluster": "FTI-C8",
+   "role": "ADJUDICATED_REAL",
+   "notes": "серия 2; **Chorus 3**; «You ×3» — YOU №3 (записано на октаву выше). Кластер FTI-C8",
+   "slice_meta_sha256": "40e0fb66f548ce7dbb8788ab8a93b6f688bb0b95c127a4708ba032df5c739101",
+   "slice_wav_sha256": "abf83f5c0ee133ba483a4fb46804a479966a3fe452ac30191c029d1f32ac5295",
+   "slice_f32_sha256": "b51e46b16299e7057e48d8496f29ea080786e743daa2c21324a8a3069c165078",
+   "slice_start_s": 165.0,
+   "slice_dur_s": 10.0,
+   "signed_out": {
+    "raw_rows_sha256": "0c01e62945978c3624a10fa4cff963e75a20a7269c62b3dfbfc94854952ad81d",
+    "direct_frames_sha256": "2f28e52d66440d4176cb4efa5bf9ac35eaf0e60982b37458285e22fdeb8b3268",
+    "frames_annotated_sha256": "a1b774323dd04a09c89d26b55f83bef269b202273bf8e23879c10d642c3a707c",
+    "call_meta_sha256": "b8ea4f4e241b5819aa6eef8f1d747064689ed9487eb3da35ec3ca84028498a50"
+   },
+   "frames": 467
+  },
+  {
+   "adj": "ADJ-11",
+   "track_code": "FTI",
+   "seq": 5,
+   "time_start_s": 53.0,
+   "timecode": "0:53 / 2:55",
+   "direction": "down",
+   "window_class": "octave",
+   "cluster": "FTI-C2",
+   "role": "ADJUDICATED_REAL",
+   "notes": "серия 2; **начало припева** (Chorus 1), голос один (Честер); **октавные отскоки вниз**. Кластер FTI-C2 (Chorus 1)",
+   "slice_meta_sha256": "059e6dc5bc27fc91a7948b3672a7d2d46edbf6d3d42ac8754154263cb6b57147",
+   "slice_wav_sha256": "c91536327575c887d6b40dd880fc51be6b59d13ae60c4c64b6970937cf72946f",
+   "slice_f32_sha256": "3c4df7f1b20d44f09d59f76de5c334e67482c4c00ebe46fa9b20974a41f0e396",
+   "slice_start_s": 48.0,
+   "slice_dur_s": 10.0,
+   "signed_out": {
+    "raw_rows_sha256": "9942c0a3a2ab9b0cc0fbf8d8422a1baf7df7119b1add6c8191c937a251bc0236",
+    "direct_frames_sha256": "0afc1a75703853b829b130bfdd51e917f5b826e2dd3884e23df851d0f9b951a8",
+    "frames_annotated_sha256": "9078d9642c2f3a81122bdc01ded233158bcd6b8a9364fc32eb9a2467a005d3e6",
+    "call_meta_sha256": "6eb6dd7310de601f25840c3e9957c0e20c87e61dff64c60d2547eb88ccd0b8a7"
+   },
+   "frames": 467
+  },
+  {
+   "adj": "ADJ-33",
+   "track_code": "ITE",
+   "seq": 4,
+   "time_start_s": 29.0,
+   "timecode": "0:29 / 3:36",
+   "direction": "na",
+   "window_class": "observation",
+   "cluster": "ITE-K1",
+   "role": "OBSERVATION",
+   "notes": "OWNER: «F1 не может быстро вернуться назад, хотя Шинода продолжает тут читать как и читал»",
+   "slice_meta_sha256": "1a86948e31f7e095a2dfe73229d9b971b781f824fad9cb1008725cd2cab5ae23",
+   "slice_wav_sha256": "f866dff6a93781b485efe26c7ca94eb8ae1fcc2d0529424e745089df5972a8c0",
+   "slice_f32_sha256": "47f5fa2a7a6aee6cdb3fb1aea173b00f328db45cfcc00732f38d88d88477bbab",
+   "slice_start_s": 24.0,
+   "slice_dur_s": 10.0,
+   "signed_out": {
+    "raw_rows_sha256": "228e2489abd9199082c498a058ec07679f4af9e5198d4ebc7b5ea4404b7ff222",
+    "direct_frames_sha256": "4baaaf0993d8c78db9c1707cc0dfcfded347d462c3d5b6036dcb1aedbf3415ad",
+    "frames_annotated_sha256": "50edf262b0e2b075d30a39abea4ea5580bb7aefcba3bc2e6f2a26e2f399e7345",
+    "call_meta_sha256": "58f37bc10eceb4780a9e3a481e161d152915a9838c305ad6659c72e65f58b7d4"
+   },
+   "frames": 467
+  },
+  {
+   "adj": "ADJ-38",
+   "track_code": "ITE",
+   "seq": 9,
+   "time_start_s": 54.0,
+   "timecode": "0:54 / 3:36",
+   "direction": "na",
+   "window_class": "observation",
+   "cluster": "ITE-K3",
+   "role": "OBSERVATION",
+   "notes": "OWNER: «тут припев и Честер именно тут начинает петь, но сигнала нет совсем, хотя нота понятная»",
+   "slice_meta_sha256": "a7af024d19505bae6a6780428d4c3baf7e6bcca3f351aeb45256f929d7a2fa19",
+   "slice_wav_sha256": "11ed147a5f203309e5765c43feeb741dddde20ecf66f0e7405ebacb6849deb19",
+   "slice_f32_sha256": "553101d68e38a3d557da0ee870e3497d890a2d91bcb7323b4ea0f18123f3770b",
+   "slice_start_s": 49.0,
+   "slice_dur_s": 10.0,
+   "signed_out": {
+    "raw_rows_sha256": "bedfd5944c7e284a10526882dbe1175a2fec906f0b0431cf176fded4ee7680be",
+    "direct_frames_sha256": "e01c69056c5800d4d5cac1263016a211eb3185d9415406f7b3cb67557245088d",
+    "frames_annotated_sha256": "34d68fe74efd8c5130a18640e29b5910813feb98ae96cf1758e7073c75d4111e",
+    "call_meta_sha256": "2f5e7da9c651231fa63a23efab64eaf2d69f44a8efefd3eda089c950ffeda486"
+   },
+   "frames": 467
+  },
+  {
+   "adj": "ADJ-55",
+   "track_code": "ITE",
+   "seq": 26,
+   "time_start_s": 109.0,
+   "timecode": "1:49 / 3:36",
+   "direction": "na",
+   "window_class": "observation",
+   "cluster": "ITE-K6",
+   "role": "OBSERVATION",
+   "notes": "OWNER: «снова начало припева, Честер один, но движок видимо не может отойти от полифонии»",
+   "slice_meta_sha256": "a184291bd5119ede54b6b325e37dc9961f93fe96ff0eafe04e19b1c211a8c3dd",
+   "slice_wav_sha256": "9e69cec5dc28997b2d4ed6adb719e2497e9391de1709d1fa3a123d9cfe91634d",
+   "slice_f32_sha256": "990f736b5988409c33bc5559a6252d3d24d9722da9dfb7b9683294a6e5583b11",
+   "slice_start_s": 104.0,
+   "slice_dur_s": 10.0,
+   "signed_out": {
+    "raw_rows_sha256": "22bfc263c0cca5023f31b14ffc40ceed5a65fd25425a3b07d40172995c048b05",
+    "direct_frames_sha256": "28ddd08d608dbd8f62ab05162dbebbf548661b705fd9b770c10e3eb7e01a7f75",
+    "frames_annotated_sha256": "bf350087f7b1dde4046450dc6611fe8bb089c0b3cdabe8c15703f695246cbad8",
+    "call_meta_sha256": "f6ba287cd145f7ed7efc1d549c6cf5bce292a963c53e4cff47bf497bfc76cd50"
+   },
+   "frames": 467
+  },
+  {
+   "adj": "ADJ-59",
+   "track_code": "ITE",
+   "seq": 30,
+   "time_start_s": 124.0,
+   "timecode": "2:04 / 3:36",
+   "direction": "down",
+   "window_class": "octave",
+   "cluster": "ITE-K7",
+   "role": "ADJUDICATED_REAL",
+   "notes": "OWNER: «отскок вниз»",
+   "slice_meta_sha256": "40010e37db33cc09ba5188402f85e4fe915bfb04f63ca53c3ae3c14a9ac05b44",
+   "slice_wav_sha256": "4a51e391baf735af927f8d728ac3d0ea35492ebeb6d092b35ac8f64383f08c39",
+   "slice_f32_sha256": "b16fe3eb9ac60f617d049c46e14be1f2da45b8050365584204c3634425510c41",
+   "slice_start_s": 119.0,
+   "slice_dur_s": 10.0,
+   "signed_out": {
+    "raw_rows_sha256": "e2db36ee60e90bf2631bcf447122fdea0cc30591cb81d25be937fb6f4ecca6de",
+    "direct_frames_sha256": "139dfb58b83add70efdf4a5759f4c55983ea5eb145296adaabc1cf80ec7148b6",
+    "frames_annotated_sha256": "d4423a0b4684e744f8eabcef86991ce475770f088b8e2daf4b22865415e0923b",
+    "call_meta_sha256": "9561275b6631f36a3ca49de32dc03291241345eef5fd42401ccc1c0795d453b9"
+   },
+   "frames": 467
+  },
+  {
+   "adj": "ADJ-71",
+   "track_code": "ITE",
+   "seq": 42,
+   "time_start_s": 175.0,
+   "timecode": "2:55 / 3:36",
+   "direction": "up",
+   "window_class": "octave",
+   "cluster": "ITE-K11",
+   "role": "ADJUDICATED_REAL",
+   "notes": "OWNER: «отскок наверх и далее будет отскок вниз, совсем рядом»",
+   "slice_meta_sha256": "3560bd356bcef8200462e1c9ceaf2680ce1f9ff7fbd3428cdf8fa1a1d1464bcb",
+   "slice_wav_sha256": "26bed531c6f74f8fc3916f29d0fabf97e24a0a8d39d38dfdbe028a4eb185ca3b",
+   "slice_f32_sha256": "6a6241430837a81a726b9c5140fddbd4c42cd90b619bf0966643fa99969e3c02",
+   "slice_start_s": 170.0,
+   "slice_dur_s": 10.0,
+   "signed_out": {
+    "raw_rows_sha256": "e88a85112240251eb3a09b8d64544c61248eac15b497116ef9478bb8d3f377f5",
+    "direct_frames_sha256": "f185b3f6b7613e33b5f608f9830105d2fcb2f6b9df5a6189fc7b848acad441ff",
+    "frames_annotated_sha256": "245b9b7c1966ee462479e123a86585f581cdf526041c9a3392d8bd298db22e73",
+    "call_meta_sha256": "8d640ec054cdd593ed278c3caeb68e76371151da524c68c666a8a936ba4c4b92"
+   },
+   "frames": 467
+  },
+  {
+   "adj": "ADJ-75",
+   "track_code": "BTH",
+   "seq": 2,
+   "time_start_s": 22.0,
+   "timecode": "0:22 / 3:16",
+   "direction": "na",
+   "window_class": "observation",
+   "cluster": "BTH-K1",
+   "role": "OBSERVATION",
+   "notes": "OWNER: «всё норм, но вот тут нижнюю ноту пропустил, а на следующей фразе она есть!»",
+   "slice_meta_sha256": "9f71a06e1d4d5eb5b5b7143893df3f62111ae73e066620573248ae7d8c246e06",
+   "slice_wav_sha256": "4b76085c1cb24b68be96151510eefbd8413907a44593ad3c0680949590a6f13f",
+   "slice_f32_sha256": "e4eedd60d7a27d27891d98626d3634abcf5b08cce092ee263a2ebeeba3870832",
+   "slice_start_s": 17.0,
+   "slice_dur_s": 10.0,
+   "signed_out": {
+    "raw_rows_sha256": "e98818284a4811219803a988f0acbf1df27c831bc01327030a1885ac9d97fd8d",
+    "direct_frames_sha256": "4088a02e7522476691efd232a85ba4d01e83097f4ba2896439267baee843dadf",
+    "frames_annotated_sha256": "ddfb0ad37d2cd6ddf8eef98ca651a476dae129a208391606b334ca7c669eb3e8",
+    "call_meta_sha256": "fcfe6f57168ea58518a6808ac0fbdfe31adba02f38536b3f83f59cb418a7e2f7"
+   },
+   "frames": 467
+  },
+  {
+   "adj": "ADJ-76",
+   "track_code": "BTH",
+   "seq": 3,
+   "time_start_s": 25.0,
+   "timecode": "0:25 / 3:16",
+   "direction": "na",
+   "window_class": "observation",
+   "cluster": "BTH-K1",
+   "role": "OBSERVATION",
+   "notes": "OWNER: «вот она» (нижняя нота в следующей фразе)",
+   "slice_meta_sha256": "7b78909fafa6bc001e388732af6528382b6f0587fa7cd07723631232661a8dc5",
+   "slice_wav_sha256": "d1130c016c8b9f46ccb570b8f1610c63aac598b116b7712b88b1a7328a3e64db",
+   "slice_f32_sha256": "add613a0486fc1753825e0e843b4b6fec96cfc6f2799fd2e4a9a97c40aa2128d",
+   "slice_start_s": 20.0,
+   "slice_dur_s": 10.0,
+   "signed_out": {
+    "raw_rows_sha256": "0737497eb79162b83ed6a6a3b2df16fd7e78615d1e068f6b05f58db5050c3f65",
+    "direct_frames_sha256": "dc8996dbc0c6020df425c3977dcf962faf74f4f712b25bc513333efbe70c04c9",
+    "frames_annotated_sha256": "c978592e4e21ca628d4a872b419d70b68584d09b23da1e70a658c31076339f2e",
+    "call_meta_sha256": "7c0a74b8777498408c35c6d3c904ef766915bcb0283b8ce57a27ef06f4640ebb"
+   },
+   "frames": 467
+  },
+  {
+   "adj": "ADJ-92",
+   "track_code": "BTH",
+   "seq": 19,
+   "time_start_s": 145.0,
+   "timecode": "2:25 / 3:16",
+   "direction": "na",
+   "window_class": "observation",
+   "cluster": "BTH-K8",
+   "role": "OBSERVATION",
+   "notes": "OWNER: «вот тут нет нижних нот, на словах and this is how — нет совсем»",
+   "slice_meta_sha256": "f91bf42d1ef3c5d5455cf8ee7287e6cf414967513a856fea9dac09ce68df7309",
+   "slice_wav_sha256": "70f0a3d0ee33c8bc8bc44eff803f3182f140c0a48510efbec6da2c527661ac46",
+   "slice_f32_sha256": "00ec3f44aee6aa7d2d04e2aa2d6e04611737e139ff14f10e67b62c7bed29bac7",
+   "slice_start_s": 140.0,
+   "slice_dur_s": 10.0,
+   "signed_out": {
+    "raw_rows_sha256": "eb06afbee7a317c180d54c8e3d34ee7106c1de21c182551d8b4728495e85b967",
+    "direct_frames_sha256": "5f5a11fd26de2307fd8cbe4f78f4457eab1c7bab5a5430286a02e129e0df6ad6",
+    "frames_annotated_sha256": "ea7fff1c5b46c031220edb355af0f227d4c31ebdf6c35388ff918b8189d02003",
+    "call_meta_sha256": "02bd10162e4351a1a851b9d1a0f4e77be929f55d0dd24eb491a55dcd37af5e72"
+   },
+   "frames": 467
+  },
+  {
+   "adj": "ADJ-93",
+   "track_code": "BTH",
+   "seq": 20,
+   "time_start_s": 148.0,
+   "timecode": "2:28 / 3:16",
+   "direction": "na",
+   "window_class": "observation",
+   "cluster": "BTH-K8",
+   "role": "OBSERVATION",
+   "notes": "OWNER: «I don't тоже не зафиксировал, хотя они там же, где и следующие слова припева»",
+   "slice_meta_sha256": "92cbb48cdc714c95f38af5454ea44650beaf1fa4df32a2e949b04609ca7bd028",
+   "slice_wav_sha256": "19b211f25060a945ffc47d522ebfbb1170d79736bb4d8511596b010663ce20a4",
+   "slice_f32_sha256": "2679c3621ff0962a2521cbcaa99c26c941145b3bfc14b6fb6bbf05aac6ab457d",
+   "slice_start_s": 143.0,
+   "slice_dur_s": 10.0,
+   "signed_out": {
+    "raw_rows_sha256": "04048acd23321d6f85afb3d384592e2d02230b2b49bd35d80c26d8a09a6c2921",
+    "direct_frames_sha256": "7284a72c9698079469e4dec26794342d20c32d0a1e4a4bd0176a611067af9897",
+    "frames_annotated_sha256": "cb77043bf015d363be879396892cf275433159c708dfe71470fb32cb3b311960",
+    "call_meta_sha256": "1b34b64f569b0d8af7a82c10c6b1bcd3e113d73932d07f3a4e5ec959de918450"
+   },
+   "frames": 467
+  },
+  {
+   "adj": "ADJ-80",
+   "track_code": "BTH",
+   "seq": 7,
+   "time_start_s": 53.0,
+   "timecode": "0:53 / 3:16",
+   "direction": "down",
+   "window_class": "octave",
+   "cluster": "BTH-K2",
+   "role": "ADJUDICATED_REAL",
+   "notes": "OWNER: «нижний отскок»",
+   "slice_meta_sha256": "30546d98b603159935ac8c1e99df5f7e24babce84419d27bf1eed9cd57b11ed3",
+   "slice_wav_sha256": "db72a48033724ba99f5dd14e11483ce6fb5b40e0ca2a41e092cbe3cacfff469f",
+   "slice_f32_sha256": "2d167bd644a5ca09ffaae0a707451a160b8c72ce9a7344add130fada78a9b639",
+   "slice_start_s": 48.0,
+   "slice_dur_s": 10.0,
+   "signed_out": {
+    "raw_rows_sha256": "34495cec5eecb490c3af4138f15d98fdea5d96208fa70291f89e31fbfdab6e2a",
+    "direct_frames_sha256": "b79ec15914a3ce15d5e5a06c232e077fef4ade34ddf40f384a7e9c0c4b424abb",
+    "frames_annotated_sha256": "0a2284168cf2da4eb5dd1d342a8f73aaaab2092840e2c8b636db91443d3344c6",
+    "call_meta_sha256": "f2cb6da8c679978916787cc0e78e56af72afe2694aeef4602acc2bd8ea2628a0"
+   },
+   "frames": 467
+  }
+ ],
+ "opt_reference_E3E5": {
+  "chunkSec": 0.25,
+  "octMode": "off",
+  "octaveDipLift": false,
+  "preferHarmonicOctave_harm1": "default true (baseline)",
+  "preferHarmonicOctave_harm0": "false (arm E9)",
+  "tolerance": "default 0.10 (NOT an arm; tolerance-branch NOT measured)",
+  "minRms": "default 0.012",
+  "maxDepth": "default 0.8",
+  "frameSize": 2048,
+  "hopSize": 1024,
+  "sampleRateHz": 48000,
+  "variant": "Y (contour secondary)",
+  "octDebug": "true only where product tauPick baseline/parity reference needs it; E9 analyzeVocalsFrames rows have no tauPick"
+ },
+ "E8_mirror": {
+  "goal": "Ортогональная атрибуция ветви кода на 15 A-окнах: исключить неортогональность probeHarm/probeTol0 из E3; определить, какая ветка кода порождает аномальные кадры, и проверить точным паритетом с продуктом.",
+  "inputs": "PCM тех же 15 срезов (e3e5/out/slices/ADJ-xx/slice.wav; SHA = slice-meta; read-only); продукт НЕ вызывается: только экспорты computeCmnd/parabolicTau/rms (yin-core.ts:16,43,63) и fundamentalAbsent (odd-comb.ts:36) в in-page JS (page.evaluate). Reference-выходы продукта (parity) — signed e3e5/out/e3/ADJ-xx/{raw-rows.json,direct-frames.json} (read-only).",
+  "fixed_opts": {
+   "sampleRateHz": 48000,
+   "frameSize": 2048,
+   "hopSize": 1024,
+   "minRms": 0.012,
+   "maxDepth": 0.8,
+   "tolerance": 0.1,
+   "preferHarmonicOctave": true,
+   "octMode": "off",
+   "octaveDipLift": false
+  },
+  "grid": "frame = pcm.subarray(off, off+2048), off = 0,1024,…; centre timeSec = (off+1024)/48000; same 467 frames per slice, 15 slices = 7005 frames (совпадает с e3e5/out/e3).",
+  "exact_implementation": {
+   "code_anchors": {
+    "rms_gate": "upcoming-notes.ts:217-218",
+    "tau_bounds": ":221-222",
+    "computeCmnd": ":223",
+    "depthMin_loop": ":230-233",
+    "tolerance_loop": ":236-240",
+    "H_condition_branch": ":244-247",
+    "tauPreLengthen_tauPick": ":282,:383",
+    "argmin_domain": "local-min candidates [tauMin+1, tauMax-1] loop-условия (cmnd[t]<=cmnd[t-1] && cmnd[t]<=cmnd[t+1]) && cmnd[t]<maxDepth; tie: smallest tau",
+    "octMode_off": ":278",
+    "pick_none_return": ":362",
+    "f0_gate": ":364-365",
+    "midiF": ":370",
+    "midi_round": ":381"
+   },
+   "H_condition": "preferHarmonicOctave(default true) && picked !== null && picked.tau*2 < tauMax && cmnd[picked.tau*2] <= depthMin + tolerance. ВАЖНО (C1): для 2τ НЕТ maxDepth-check (exact :244-247).",
+   "H_fired": "H_condition && fundamentalAbsent(frame, sampleRate, sampleRate/picked.tau, 'both').absent === true → picked = {tau: picked.tau*2, depth: cmnd[picked.tau*2]}.",
+   "H_cond_fa_false": "H_condition && fundamentalAbsent(...,'both').absent === false → picked не меняется.",
+   "argmin": "argmin_tau := первый (наименьший) t ∈ [tauMin+1, tauMax-1] среди локальных минимумов (cmnd[t]<=cmnd[t-1] && cmnd[t]<=cmnd[t+1]) с cmnd[t] < maxDepth, минимизирующий cmnd[t] (tie → smallest t); candidate set = тот же, что у tolerance-loop :236-239; для midi!==null набор непуст (picked сам ему принадлежит).",
+   "branch_tree": "Для midi!==null (после H-проверок): приоритет H_fired > H_cond_fa_false > deepest_diff > basal_argmin; deepest_diff ⇔ picked.tau !== argmin (после H); basal_argmin ⇔ picked.tau === argmin (после H). Взаимоисключающе по if/elif; assert coverage 100% всех 7005 кадров (ни один кадр не без branch/null_reason).",
+   "null_reason": "Для midi===null приоритет (код порядок): rms :218 (frameRms < minRms) > pick_none :362 (picked===null после tolerance-loop и H; rms>=minRms) > f0_gate :365 (picked существует, f0= sampleRate/parabolicTau(cmnd,picked.tau) не finite или f0<60 или f0>1200).",
+   "branch_vs_null_priority": "null_reason назначается ТОЛЬКО когда midi===null; branch — ТОЛЬКО когда midi!==null; никогда оба; null_reason/branch не пересекаются."
+  },
+  "parity_gate_C4": {
+   "scope": "все 7005 кадров (15×467) всех 15 срезов; сверить зеркало с signed e3e5/out/e3/ADJ-xx/{raw-rows.json,direct-frames.json} (read-only); любой mismatch → STOP: E8 не считается, не трактовать, зеркало не подстраивать.",
+   "checks": [
+    "mirror.midi === product.midi (включая null) — 7005/7005",
+    "mirror.tauPick === product.tauPick на всех кадрах с product.midi !== null (product tauPick из direct-frames.json; product octDebug:true; tauPick = picked.tau :282,:383) — 0 расхождений",
+    "для product.midi === null: mirror.null_reason === product_null_reason, где product_null_reason операционально: rms если product.rms < 0.012; иначе f0_gate если product.octFlag === null (поле отсутствует в :365-возврате); иначе pick_none (octFlag=0 из :362-возврата); проверить также, что все ненулевые product.midi имеют octFlag===0 (octMode off)",
+    "coverage tree: на 7005/7005 кадрах ровно один из {null_reason(rms|pick_none|f0_gate)} или {branch(H_fired|H_cond_fa_false|deepest_diff|basal_argmin)}; assert 100%",
+    "mirror.midiF === product.midiF на всех midi!==null (exact; 0 расхождений; та же формула :370/parabolicTau) — дополнительная точная проверка; любой mismatch → STOP",
+    "gate имеет нулевой допуск (никаких «с допуском»); SHA mirror-кода/анализатора фиксируются до прогона и попадают в run-meta; при провале любое расхождение пишется как STOP/FINDING без подгонки"
+   ]
+  },
+  "probe_agreement_C3": {
+   "sources": "product probeHarm/probeTol0 из signed e3e5/out/e3/ADJ-xx/direct-frames.json (read-only; НЕ новые вызовы; НЕ плечи E9/НЕ результаты); baseline = direct-frames.json harm1 (midi/midiF/tauPick); mirror(tol=0) = та же зеркальная реализация с tolerance=0, preferHarmonicOctave=true.",
+   "scope": "все event-кадры C2 по всем 15 окнам; >0 несовпадений на применимых event-кадрах → E8 не считается (STOP/FINDING).",
+   "H_fired_check": "для event-кадра с mirror.branch === H_fired: probeHarm.midiF и baseline.midiF оба non-null и abs((probeHarm.midiF − baseline.midiF) − 12.0) <= 1.0 semitones (знак зафиксирован: probeHarm выше baseline на +12; допуск ±1 semitone, НЕ строгое |Δmidi|=12).",
+   "deepest_diff_check": "для event-кадра с mirror.branch === deepest_diff: probeTol0 == mirror(tol=0) (равенство: midi exact; tauPick exact где non-null; midiF ±1e-9 semitone) И (probeTol0 != baseline ИЛИ mirror(tol=0).tauPick === argmin); где baseline/probeTol0 equality defined same fields (midi/tauPick/midiF ±1e-9).",
+   "other_branches": "для event-кадров с иными branch probe-поля показываются в кросс-таблице описательно, без гейта.",
+   "note": "probeHarm/probeTol0 — только диагностика кода; не плечи E9; в E9-критерий не входят."
+  },
+  "event_frames_C2": {
+   "window": "47 кадров окна: tAbs ∈ [time_start_s−0.5−1e-9, time_start_s+0.5+1e-9] (та же нарезка/индексация, что в E3/E5; tAbs = slice_start_s + timeSec)",
+   "predicate": "точный предикат e3e5_analyze.py:171-175 (E3 pre-reg §2.2): anomaly = refActive && rms>=0.012 && ( (paired && |e|>=200) || (out_voiced && depth>0.5) || (!out_voiced) ); paired := refActive && midi!==null && midiF!==null; e := midiF*100 − refMidi*100; refMidi/refActive — signed E3/E5 MIDI reference (frames-annotated.ndjson, read-only; cross-check тем же SMF-парсером).",
+   "event_set_parity": "event-кадры окна должны совпасть 1:1 с signed frames-annotated.ndjson anomaly==true (event counts: {\"ADJ-26\": 5, \"ADJ-27\": 4, \"ADJ-28\": 1, \"ADJ-29\": 1, \"ADJ-11\": 1, \"ADJ-33\": 2, \"ADJ-38\": 0, \"ADJ-55\": 0, \"ADJ-59\": 16, \"ADJ-71\": 2, \"ADJ-75\": 0, \"ADJ-76\": 0, \"ADJ-92\": 1, \"ADJ-93\": 12, \"ADJ-80\": 5}; всего 50 event-кадров); расхождение → STOP; refUncovered=47−refAct публикуется колонкой.",
+   "E3_label_R": "E3-метка кадра = поле branch из signed frames-annotated.ndjson (в STAGE4 обозначено ref-class). R = исключения из числителя (5 классов): {range_edge, depth_conf_fail, missed, onset_tail, octave_2tau_other}. Допустимые (остальные E3-метки): {octave_down_prefer_harmonic, octave_up_prefer_harmonic, octave_down_tolerance_first_min, octave_up_tolerance_first_min, ambiguous_probes_both, other_or_ambiguous}; ref-class (class: ok/small/octave_down/octave_up/gross/far/missed/silence/out_while_ref_gap) — только описательная кросс-таблица."
+  },
+  "window_rule_C2": "den = count(все event-кадры окна). Для b ∈ {H_fired, H_cond_fa_false, deepest_diff, basal_argmin}: num_b = count(event-кадры с mirror.branch==b И E3_label ∉ R). Однозначно (unambiguous) ⇔ event≥1 ∧ max_b num_b/den ≥ 0.5 ∧ num_b* >0 ∧ нет ничьей за максимум (если равный max у 2+ ветвей → residual/ambiguous). Иначе (event≥1, но <0.5/ничья/нет) → residual_ambiguous. event==0 → fundamental_ok ОТДЕЛЬНОЙ колонкой, НЕ в числитель и НЕ в unambiguous/unambiguous count.",
+  "criterion": "E8 success ⇔ parity gate C4 PASS (0/7005 расхождений, 100% coverage tree) ∧ probe agreement C3 PASS (>0 несовпадений = FAIL) ∧ unambiguous windows ≥ 9/15 (≥60%, тот же порог; event≥1 и share≥0.5 по формуле C2). <9/15 → FINDING; пороги/ветки не менять post-hoc. Доказывает: какая ветка кода порождает аномальные кадры на A-окнах; НЕ доказывает перенос/причинность вне полей кода.",
+  "reporting": {
+   "per_window_columns": [
+    "ADJ",
+    "track_code",
+    "time_start_s",
+    "direction",
+    "window_class",
+    "cluster",
+    "refAct (refActive/47)",
+    "refUncovered (47-refAct)",
+    "event (count)",
+    "branch_counts_raw (4 code branches)",
+    "branch_counts_excluded_R",
+    "dominant_branch",
+    "dominant_share (num/den)",
+    "share_formula",
+    "unambiguous (bool)",
+    "fundamental_ok (0-event column)",
+    "parity_ok",
+    "probe_agreement_ok"
+   ],
+   "cross_table": "code_branch × E3_label (branch) counts по всем event-кадрам (описательно, 6 допустимых + 5 R + null), includes `class` описательно",
+   "aggregates": [
+    "unambiguous_count/15",
+    "%",
+    "criterion_met (>=9/15)",
+    "by_track FTI/ITE/BTH",
+    "by_direction up/down/na",
+    "LOTO leave-one-track-out описательно",
+    "list unambiguous/residual/fundamental_ok windows"
+   ],
+   "no_significance": "без значимостей/CI; n=15; кластеры не независимы (FTI-C8×4, BTH-K1×2, BTH-K8×2) — описательно"
+  }
+ },
+ "E9_arm": {
+  "goal": "Одно плечо preferHarmonicOctave:false (harm0) vs baseline harm1 на всех 15 A-окнах (raw-путь как E3/E5); описание переходов/матрица/сигнал; описательный n=15 без CI.",
+  "arms": [
+   "harm1_baseline: preferHarmonicOctave default true",
+   "harm0_arm: preferHarmonicOctave:false"
+  ],
+  "fixed_opts": {
+   "chunkSec": 0.25,
+   "octMode": "off",
+   "octaveDipLift": false,
+   "tolerance": "default 0.10 (НЕ плечо; tolerance-ветка НЕ измеряется — FINDING)",
+   "minRms": "default 0.012",
+   "maxDepth": "default 0.8",
+   "frameSize": 2048,
+   "hopSize": 1024,
+   "sampleRateHz": 48000,
+   "variant": "Y (для contour secondary)",
+   "octDebug": false
+  },
+  "optionsKey_expected": {
+   "harm1_baseline": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+   "harm0_arm": "48000|2048|1024|off|harm0|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+   "note": "optionsKey снимается analyzeOptionsKey(reqOpts) в прогоне; harm1/harm0 различаются по [4]"
+  },
+  "provenance_C7": {
+   "F1_ALGORITHM_VERSION": "f1-v2-2026-12-11-ab",
+   "URL_flags": "пусты (location.search==\"\", ?octmode/?variant не используются; urlFlags фиксируются)",
+   "fresh_browser_context": "fresh chromium process + fresh context на каждое окно/плечо (15×2=30 контекстов)",
+   "caches": "clearVocalsFramesCache(); clearDecodedCache(); clearF1Source() (если есть) перед каждым вызовом; ключ кэша analyzeVocalsFrames включает optsKey (harm1 vs harm0 различаются)",
+   "slices": "read-only: e3e5/out/slices/ADJ-xx/slice.wav, SHA сверяется с slice-meta до прогона; никаких новых срезов/декодирования mp3",
+   "baseline_parity": "harm1 rows по всем полям (timeSec,midi,midiF,rms,depth,amb,octFlag) == signed e3e5/out/e3/ADJ-xx/raw-rows.json на всех 467×15=7005 кадрах; любое расхождение → STOP (сравнение невалидно)",
+   "full_prog": "absent (полного A-прогона нет)",
+   "tree": "before==after; SHA-манифест артефактов; verify 702_1 обязателен",
+   "run_meta": "optionsKey/opts/UA/URL flags/tree/slice SHA/script SHA/frames SHA в run-meta"
+  },
+  "primary_definitions": {
+   "window": "47 кадров ±0.5 с (tAbs ∈ [time_start_s−0.5−1e-9, time_start_s+0.5+1e-9]); refActive/refMidi — signed E3/E5 MIDI reference (frames-annotated.ndjson read-only); refUncovered=47−refAct публикуется.",
+   "primary_voiced": "raw path: voiced := midi !== null (depth>0.5 НЕ исключать; это операциональное определение C6). paired arm: refActive && arm.midi!==null && arm.midiF!==null. e_arm := arm.midiF*100 − refMidi*100 (¢); e_base аналогично.",
+   "class": "octave := |e| >= 950 (включает far: отличие от E3-диапазона [950,1450] записать и использовать только для E9); octave_down := e <= −950; octave_up := e >= +950; non-octave := |e| < 950.",
+   "denominators": {
+    "U": "refActive frames в ±0.5 с (refAct); все переходы считаются по U",
+    "paired_baseline": "refActive ∧ harm1 paired (bp)",
+    "paired_arm": "refActive ∧ harm0 paired (ap)",
+    "paired_both": "refActive ∧ bp ∧ ap",
+    "missed_column": "refActive ∧ rms>=0.012 ∧ (baseline.midi===null ИЛИ arm.midi===null) — отдельная колонка, НЕ в paired-знаменателе; публикуются missed_baseline/missed_arm/any",
+    "rates": "доли octave↓/↑ и переходов по соответствующим paired-знаменателям (paired_baseline/paired_arm/paired_both), не pooled"
+   },
+   "transitions_priority_C5": "Полный приоритетный раздел по U (без двойного счёта; ровно одна метка на кадр; сумма = |U|): 1) disappeared := bp ∧ !ap; 2) если bp ∧ ap: 2a) new_opposite := baseOct ∧ armOct ∧ (armDir ≠ baseDir) (down↔up/знак-смена); 2b) worsened_same := (baseOct ∧ armOct ∧ armDir==baseDir ∧ |e_arm| >= |e_base|) ИЛИ (!baseOct ∧ armOct) (baseline non-octave → arm octave любое); 2c) fixed_down / fixed_up := baseline octave (baseOct) ∧ arm paired (ap) ∧ |e_arm| < 950; раздельно fixed_down (baseDir=down) / fixed_up (baseDir=up) (fixed := baseline octave ∧ arm paired ∧ |e_arm|<950); 2d) new_other := (baseOct ∧ armOct ∧ armDir==baseDir ∧ |e_arm| < |e_base|) [закрытие дыры C5a: same-dir уменьшение, но всё ещё octave] ИЛИ (!bp ∧ ap) [появившийся paired на месте baseline-missed] ; 2e) unchanged := оба paired non-octave (и прочие bp∧ap без класса). 3) !bp ∧ !ap → unchanged. Приоритет: disappeared > new_opposite > worsened_same > fixed_down/up > new_other > unchanged. Каждое окно публикует counts и rates; сумма переходов = refAct (проверка на 100%).",
+   "na_predicates": "na-предикаты D/M/octave/OK те же, что E5 pre-reg §2.4 (для okon na), по arm harm0 и baseline harm1 отдельно; формулы E5 сохраняются (D: >=2 подряд paired |e|>=100; M: >=2 подряд refActive & rms>=0.012 & (midi===null или depth>0.5); octave-any; OK: >=2 подряд paired |e|<=50) — описательно."
+  },
+  "signal_rule_C6": "Окно-сигнал: любое окно (primary_set: refAct>=10 = пол 20% от 47) с baseline_octave_down_count (refActive ∧ bp ∧ octave_down) >=1 И fixed_down (transition fixed_down на этом окне) >=1 И суммарно по ВСЕМ 15 окнам (без исключений, вкл. ADJ-38/55/75/76 и low-coverage) worsened_same=0 ∧ new_opposite=0 ∧ new_other=0 ∧ disappeared=0 → E9 SIGNAL. Иначем (в т.ч. 0 fixed_down/0 baseline down) → FINDING. «≥2 окна» как отдельный порог снят (post-hoc); отчёт даёт число/список окон с fixed_down и baseline down. n=15 описательный, без CI; пороги не двигать.",
+  "floor_20pct": "20% refAct = floor: refAct>=10 из 47 (20% от 47 = 9.4 → <10 кадров = ниже floor). Primary_set = окна с refAct>=10; low_coverage = refAct<10 (по signed E3/E5 это ADJ-38 1/47=2.1%, ADJ-55 7/47=14.9%) — вне primary-арифметики, но в таблице; worsening-guard по сигналу всё равно проверяется по всем 15 (без исключения). Таблица чувствительности: та же таблица по всем 15 без исключения (включая low_coverage) рядом с primary-only — не критерий; порог 20% фиксирован до прогона (не подгонка).",
+  "secondary_columns_C6": {
+   "all_voiced_raw": "all-voiced := raw midi!==null (без требования refActive; depth>0.5 не исключать); per window ±0.5 с: all_voiced_both_n = count(harm1.midi!==null ∧ harm0.midi!==null), octave_shift_11_13st_n = count(оба voiced ∧ (harm0.midiF − harm1.midiF) ∈ [11,13] semitones ∧ >0) (эффект H-ветки: harm0 выше baseline, знак зафиксирован); описательно, не критерий.",
+   "contour": "buildContour(f1RowsToFrames(rows,48000), variantContourParams(f1Params(48000,1024),'Y')) для обоих плеч тем же кодом; point.voiced := cents!==null && conf>=lineConfFloor(0.5) (buildContour.ts:87); secondary: contour_both_voiced_n = count(point.voiced обоих), contour_shift_1100_1300c_n = count(оба voiced ∧ (cents_harm0 − cents_harm1) ∈ [1100,1300] ¢ ∧ >0); опубликовать октавные классы против ref по point.cents где voiced; не критерий.",
+   "stabilize": "stabilizeFrames(rows,{octaveDipLift:false}) для обоих плеч тем же кодом; secondary: stab_both_voiced_n, stab_shift_11_13st_n = count(оба midi!==null ∧ (stab.midiF_harm0 − stab.midiF_harm1)∈[11,13] semitones ∧ >0); не критерий.",
+   "slice_wide_context": "контекст-колонка ±5 с: тот же переходный раздел C5 на всех кадрах внутренней зоны среза [sliceStart+0.5, sliceStart+sliceDur−0.5] с refActive (per window; Δ относительно окна не смешивается); НЕ критерий; сюда попадает FTI C8 You×3 (E5 Δ −0.69…−3.70 с) — только контекст."
+  },
+  "reporting_columns": [
+   "ADJ",
+   "track_code",
+   "time_start_s",
+   "direction",
+   "window_class",
+   "refAct/47",
+   "refUncovered",
+   "paired_baseline",
+   "paired_arm",
+   "paired_both",
+   "missed_baseline",
+   "missed_arm",
+   "baseline_octave_down",
+   "baseline_octave_up",
+   "arm_octave_down",
+   "arm_octave_up",
+   "transitions: disappeared/new_opposite/worsened_same/fixed_down/fixed_up/new_other/unchanged (counts+rates)",
+   "fixed_down_rate_of_baseline_down",
+   "signal_window bool",
+   "low_coverage floor flag",
+   "secondary all-voiced/contour/stabilize counts",
+   "slice_wide ±5s context transitions"
+  ],
+  "status_if": "E9 result: SIGNAL iff signal_rule_C6 satisfied; иначе FINDING; negative=FINDING, no cleanup/tuning; E9 описательный n=15 без CI, не подтверждающий."
+ },
+ "criteria_summary": {
+  "E8": {
+   "success": "parity C4 PASS 7005/7005 (0 mismatches) ∧ probe C3 PASS (>0 mismatches = fail) ∧ unambiguous windows >=9/15 (>=60%)",
+   "fail": "любое из: parity mismatch>0 → STOP; probe mismatch>0 → E8 not counted; unambiguous<9/15 → FINDING",
+   "no_posthoc": "ветки/пороги не выдумывать, зеркало не подстраивать; при провале — FINDING"
+  },
+  "E9": {
+   "success": "SIGNAL iff × окно primary_set (refAct>=10) с baseline paired octave_down>=1 ∧ fixed_down>=1 AND по всем 15 окнам worsened_same=0 ∧ new_opposite=0 ∧ new_other=0 ∧ disappeared=0; иначе FINDING",
+   "descriptive": "n=15, без CI; не подтверждающий; одна рука harm0 vs harm1; tolerance-ветка НЕ мерется (FINDING)"
+  }
+ },
+ "limits_C8": [
+  "tolerance-ветка не мерется (E9 только preferHarmonicOctave:false vs default true; tolerance=0.10 фиксирован; tolerance-плечи не добавлять) — FINDING",
+  "You×3 (FTI C8) E5 Δ −0.69…−3.70 с вне ±0.5 — только контекст (slice-wide ±5 с колонка), не критерий",
+  "ADJ-38 (refAct 1/47=2.1%) и ADJ-55 (7/47=14.9%) — below 20% floor, вне primary; только таблица/чувствительность/secondary; worsening-guard всё равно по всем 15",
+  "выводы E8/E9 не переносятся на held-out/причинность 4–7 AMBIGUOUS-окон E3; 15 окон просмотрены ранее (не независимая выборка); без значимостей/CI",
+  "отрицательный результат = FINDING; ветки/пороги не выдумывать; E8 не получает права подстраивать зеркало под product после расхождения (только STOP); probeHarm/probeTol0 — диагностика, не плечи E9 и не результат E9",
+  "SYN/offline-S не смешиваются; full_prog=absent; A-артефакты и подписанные e3e5/e2e7/verify/correction/cases/registry/pre-reg E3/E5 не переписываются"
+ ],
+ "protocol_C9": {
+  "owner_go_required": true,
+  "owner_go_on": "exact SHA of E8-E9-PREREG-2026-12-17.md and .json",
+  "ceo_signature_required": false,
+  "ceo_note": "CEO информируется (прецедент E3/E5); CEO-решение понадобится только перед реализацией/сменой дефолтов/tolerance/версии.",
+  "owner_go_status": "PENDING (на момент выпуска pre-reg OWNER OK на точный SHA ещё не получен)",
+  "owner_go_record": "GO фиксируется в e8e9/OWNER-GO-2026-12-17.md (текст/дата/точные SHA MD+JSON) и в run-meta до запуска; запуск без OWNER GO на точный SHA запрещён.",
+  "sequence": "выпуск pre-reg MD+JSON (этот) → 007/OWNER показ текста и SHA → OWNER GO на точный SHA → запуск 006 (один прогон e8e9) → verify 702_1 + SHA-манифест → отчёт."
+ },
+ "boundaries_C10": [
+  "только новый каталог team-m/reports/research-detector-2026-12-17/e8e9/; e3e5/*, e2e7/*, verify/correction/cases/registry/pre-reg E3/E5 не переписывать",
+  "src/ и дефолты, tolerance, F1_ALGORITHM_VERSION=f1-v2-2026-12-11-ab, golden #1, rev 3.4, §4 не трогать",
+  "SYN/offline-S не смешивать; implementation/любой сдвиг — отдельный OWNER GO + CEO; в буфер/Downloads/CEO-пакет не класть; verify 702_1 обязателен",
+  "до запуска E8/E9: никаких новых прогонов/декодирования аудио; в этом выпуске только pre-reg MD+JSON+SHA"
+ ],
+ "planned_artifacts_after_GO": {
+  "dir": "team-m/reports/research-detector-2026-12-17/e8e9/",
+  "scripts": [
+   "e8e9_runner.mjs (in-page JS mirror + harm1/harm0 fresh contexts; read-only slices)",
+   "e8e9_analyze.py (safe standalone JSON analyzer; parity/probe agreement/R transitions/C5-C6 tables)",
+   "make_e8e9_report.py"
+  ],
+  "outputs": [
+   "out/e8e9-result-20261217a.json",
+   "out/run-e8e9-20261217a.json (optionsKey/UA/URL/tree/slice SHA/script SHA/parity/probe)",
+   "out/e8/ADJ-xx/{frames-annotated.ndjson,call-meta.json}",
+   "out/e9/ADJ-xx/{harm1-rows.json,harm0-rows.json,harm1-contour.json,harm0-contour.json,harm1-stab.json,harm0-stab.json,call-meta.json}",
+   "E8-E9-REPORT-2026-12-17.md",
+   "SHA256SUMS.txt"
+  ],
+  "freeze": "код зеркала/анализатора замораживается до прогона; SHA в run-meta и SHA256SUMS; после OWNER GO на точный SHA pre-reg — без изменений кода/параметров"
+ },
+ "owner_go": {
+  "required": true,
+  "status": "PENDING_OWNER_GO",
+  "exact_sha_required": true,
+  "md_sha": null,
+  "json_sha": null,
+  "decision": null,
+  "note": "точные SHA MD+JSON фиксируются после записи (в докладе 007); GO на точный SHA — обязателен до запуска"
+ },
+ "file_paths": {
+  "md": "team-m/reports/research-detector-2026-12-17/e8e9/E8-E9-PREREG-2026-12-17.md",
+  "json": "team-m/reports/research-detector-2026-12-17/e8e9/E8-E9-PREREG-2026-12-17.json"
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "case": "ADJ-27",
+ "arm": "harm1_baseline",
+ "layer": "E9",
+ "runner": "e8e9_runner.mjs",
+ "runId": "20261217b",
+ "scriptSha": "74917c1a78a1c0fb6d6358b968e137924abb9b205c0cc5856f46d565d3098c8e",
+ "attempts": 1,
+ "preregMdSha": "b4997781381d9882762d721c08b0bc5052875d5303560d20b33367f3eb8cc3aa",
+ "preregJsonSha": "0ed1e2474f5ee897165a579148714301b640863b1547ab1f3dc5bc63bc450855",
+ "optsRequested": {
+  "chunkSec": 0.25,
+  "octMode": "off",
+  "octaveDipLift": false,
+  "preferHarmonicOctave": true
+ },
+ "optionsKey": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+ "optionsKeyExpected": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+ "algorithmVersion": "f1-v2-2026-12-11-ab",
+ "variant": "Y",
+ "devDiagnostics": true,
+ "urlFlags": {
+  "search": "",
+  "href": "http://localhost:3000/beLive/",
+  "octmode": null,
+  "variant": null
+ },
+ "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36",
+ "freshBrowserProcess": true,
+ "freshContext": true,
+ "cachesCleared": {
+  "clearVocalsFramesCache": true,
+  "clearDecodedCache": true,
+  "clearF1Source": true
+ },
+ "slice": {
+  "path": "e3e5/out/slices/ADJ-27/slice.wav",
+  "wavSha256": "2dbdb51a6d1ba49501e1909ed1ba6d6bf16c9ec5e5b512ce121ab427ad2f4ee4",
+  "start": 162,
+  "dur": 10
+ },
+ "rowsLen": 467,
+ "contourMeta": {
+  "points": 467,
+  "segments": 47,
+  "notes": 16
+ },
+ "baselineParity": {
+  "frames": 467,
+  "fields": [
+   "timeSec",
+   "midi",
+   "midiF",
+   "rms",
+   "depth",
+   "amb",
+   "octFlag"
+  ],
+  "mismatches": 0,
+  "examples": []
+ },
+ "asserts": {
+  "rowsLen467": true,
+  "optionsKeyExpected": true,
+  "algorithmVersionExpected": true,
+  "variantY": true,
+  "urlSearchEmpty": true,
+  "clearedAll": true,
+  "freshProcess": true,
+  "baselineParityOk": true
+ },
+ "pageErrors": [],
+ "sha256": {
+  "harm1_baseline-rows.json": "47eb59da0f5ab3d62c3945ba947421e8ec5797bf31576e75af043b6a44215d38",
+  "harm1_baseline-contour.json": "9fc3dcbb871c39dc30fe325392f1a3efbf48e370b465682437790ec7efcb1920",
+  "harm1_baseline-stab.json": "a989f459f9c6f6ac75f8eb60ea6c097544bba00011d08d69bbc4a7d65b992bc4"
+ }
+}

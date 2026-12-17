@@ -1,0 +1,99 @@
+{
+ "probe": "E8",
+ "runId": "20261217b",
+ "script": "e8_mirror.mjs",
+ "scriptSha": "2d5346b550eb4231c4784dcdc38db673e6822790c6646c7dcae5cc2c348c28bd",
+ "preregMdSha": "b4997781381d9882762d721c08b0bc5052875d5303560d20b33367f3eb8cc3aa",
+ "preregJsonSha": "0ed1e2474f5ee897165a579148714301b640863b1547ab1f3dc5bc63bc450855",
+ "tree": {
+  "before": {
+   "branch": "pitch-solutions-2026-12-10",
+   "head": "c83c4ee",
+   "headFull": "c83c4eebbb95af31ad7d1206c4ada35c02be5ce9",
+   "dirty": 465,
+   "srcPorcelain": 82
+  },
+  "after": {
+   "branch": "pitch-solutions-2026-12-10",
+   "head": "c83c4ee",
+   "headFull": "c83c4eebbb95af31ad7d1206c4ada35c02be5ce9",
+   "dirty": 465,
+   "srcPorcelain": 82
+  }
+ },
+ "slices": {
+  "ADJ-11": {
+   "wavSha256": "c91536327575c887d6b40dd880fc51be6b59d13ae60c4c64b6970937cf72946f",
+   "f32Sha256": "3c4df7f1b20d44f09d59f76de5c334e67482c4c00ebe46fa9b20974a41f0e396"
+  },
+  "ADJ-26": {
+   "wavSha256": "266458abe568b5dacbb5ca4814ddd4be9db9c193ac446272282062facf88cc30",
+   "f32Sha256": "816a98b91b30e80be0c184b5ee048baf6efda1b339e1a14d77adacf4d35a6e51"
+  },
+  "ADJ-27": {
+   "wavSha256": "2dbdb51a6d1ba49501e1909ed1ba6d6bf16c9ec5e5b512ce121ab427ad2f4ee4",
+   "f32Sha256": "412c02970930674f6489ed24044e14e45bd98496ba562ea8885ec87e135b3fed"
+  },
+  "ADJ-28": {
+   "wavSha256": "d312c4a587ef3ff2a51afc75f58ae363c6ccb8fc4b20ec967e200bef9f0bf14b",
+   "f32Sha256": "304915df5cffe43b0bbc861ccc9e62e8fc0cf8e860a87b4305765e7bf8de69bb"
+  },
+  "ADJ-29": {
+   "wavSha256": "abf83f5c0ee133ba483a4fb46804a479966a3fe452ac30191c029d1f32ac5295",
+   "f32Sha256": "b51e46b16299e7057e48d8496f29ea080786e743daa2c21324a8a3069c165078"
+  },
+  "ADJ-33": {
+   "wavSha256": "f866dff6a93781b485efe26c7ca94eb8ae1fcc2d0529424e745089df5972a8c0",
+   "f32Sha256": "47f5fa2a7a6aee6cdb3fb1aea173b00f328db45cfcc00732f38d88d88477bbab"
+  },
+  "ADJ-38": {
+   "wavSha256": "11ed147a5f203309e5765c43feeb741dddde20ecf66f0e7405ebacb6849deb19",
+   "f32Sha256": "553101d68e38a3d557da0ee870e3497d890a2d91bcb7323b4ea0f18123f3770b"
+  },
+  "ADJ-55": {
+   "wavSha256": "9e69cec5dc28997b2d4ed6adb719e2497e9391de1709d1fa3a123d9cfe91634d",
+   "f32Sha256": "990f736b5988409c33bc5559a6252d3d24d9722da9dfb7b9683294a6e5583b11"
+  },
+  "ADJ-59": {
+   "wavSha256": "4a51e391baf735af927f8d728ac3d0ea35492ebeb6d092b35ac8f64383f08c39",
+   "f32Sha256": "b16fe3eb9ac60f617d049c46e14be1f2da45b8050365584204c3634425510c41"
+  },
+  "ADJ-71": {
+   "wavSha256": "26bed531c6f74f8fc3916f29d0fabf97e24a0a8d39d38dfdbe028a4eb185ca3b",
+   "f32Sha256": "6a6241430837a81a726b9c5140fddbd4c42cd90b619bf0966643fa99969e3c02"
+  },
+  "ADJ-75": {
+   "wavSha256": "4b76085c1cb24b68be96151510eefbd8413907a44593ad3c0680949590a6f13f",
+   "f32Sha256": "e4eedd60d7a27d27891d98626d3634abcf5b08cce092ee263a2ebeeba3870832"
+  },
+  "ADJ-76": {
+   "wavSha256": "d1130c016c8b9f46ccb570b8f1610c63aac598b116b7712b88b1a7328a3e64db",
+   "f32Sha256": "add613a0486fc1753825e0e843b4b6fec96cfc6f2799fd2e4a9a97c40aa2128d"
+  },
+  "ADJ-80": {
+   "wavSha256": "db72a48033724ba99f5dd14e11483ce6fb5b40e0ca2a41e092cbe3cacfff469f",
+   "f32Sha256": "2d167bd644a5ca09ffaae0a707451a160b8c72ce9a7344add130fada78a9b639"
+  },
+  "ADJ-92": {
+   "wavSha256": "70f0a3d0ee33c8bc8bc44eff803f3182f140c0a48510efbec6da2c527661ac46",
+   "f32Sha256": "00ec3f44aee6aa7d2d04e2aa2d6e04611737e139ff14f10e67b62c7bed29bac7"
+  },
+  "ADJ-93": {
+   "wavSha256": "19b211f25060a945ffc47d522ebfbb1170d79736bb4d8511596b010663ce20a4",
+   "f32Sha256": "2679c3621ff0962a2521cbcaa99c26c941145b3bfc14b6fb6bbf05aac6ab457d"
+  }
+ },
+ "parity_pass": true,
+ "framesTotal": 7005,
+ "nullCounts": {
+  "pick_none": 192,
+  "rms": 696
+ },
+ "branchCounts": {
+  "H_cond_fa_false": 2743,
+  "deepest_diff": 818,
+  "basal_argmin": 2333,
+  "H_fired": 223
+ },
+ "e8ParitySha256": "ea5e9a19344b6949047a44598fab7ed46bffa0ec1dc05748dd3075cd06e67db1"
+}
