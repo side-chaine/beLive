@@ -1,6 +1,6 @@
 # 08 · CHANGES · журнал обновлений (что менялось и какие SHA)
 
-**as_of:** 2026-12-17T16:35+03:00 · **stateSha (актуальный):** `a7e06603f06210170664b5628f434a74cb14c7bff34a7b4e50ff8b8616a058de`
+**as_of:** 2026-12-17T16:45+03:00 · **stateSha (актуальный):** `36a6e37d6a1bb26c03e3c1f3717e64d8ae8a75926dddee6a0ac32dd94d26ac76`
 > Ветка `ceo-view`: commit — заполняет 007Git при пуше (пока «—»).
 
 | дата/время (MSK) | stateSha | что изменилось | zip SHA / commit |
@@ -63,7 +63,9 @@
 
 | 17.12 16:15 | `12b84621…` | **E3/E5 PRE-REG (`58e9f5c5…` md / `08a3b2fe…` json, 152 стр.) + OWNER OK (~16:12) + RUN LAUNCHED (006, в работе):** выборка 15 A-окон (FTI/ITE/BTH 5/5/5; up5/down3/na7; octave 8/obs 7): ADJ-11, 26–29, 33, 38, 55, 59, 71, 75, 76, 80, 92, 93; pad ±5.0/±0.5; E3 ≥60% (≥9/15); E5 reproduced/partial/not; диагностика; результаты PENDING; +`13-RESEARCH/` (pre-reg md/json); новых пунктов для CEO нет | commit `7e14f912` (007Git, 17.12 16:18) |
 
-| 17.12 16:35 | `a7e06603…` | **E3/E5 REPORT DONE (006, runId `20261217a`): E3 FINDING (8/15=53.33% < 60%; 7 AMBIGUOUS; `ambiguous_probes_both`; ветки onset_tail 2 / octave_down_prefer_harmonic 2 / fundamental_ok 4; FTI 1/5, ITE 3/5, BTH 4/5); E5 reproduced 9 / partial 6 / not 0 (down 3/3; «You ×3» partial вне ±0.5 с; MIDI-покрытие — ограничение);** причинность не заявлена; verify 702_1 — PENDING; +`13-RESEARCH/E3-E5-REPORT` + `e3e5-result-20261217a.json` (`5003f4c1…`/`f46ab765…`); новых пунктов для CEO нет | commit — (будет после push) |
+| 17.12 16:35 | `a7e06603…` | **E3/E5 REPORT DONE (006, runId `20261217a`): E3 FINDING (8/15=53.33% < 60%; 7 AMBIGUOUS; `ambiguous_probes_both`; ветки onset_tail 2 / octave_down_prefer_harmonic 2 / fundamental_ok 4; FTI 1/5, ITE 3/5, BTH 4/5); E5 reproduced 9 / partial 6 / not 0 (down 3/3; «You ×3» partial вне ±0.5 с; MIDI-покрытие — ограничение);** причинность не заявлена; verify 702_1 — PENDING; +`13-RESEARCH/E3-E5-REPORT` + `e3e5-result-20261217a.json` (`5003f4c1…`/`f46ab765…`); новых пунктов для CEO нет | commit `b3825908` (007Git, 17.12 16:38) |
+
+| 17.12 16:45 | `36a6e37d…` | **702_1 verify E3/E5 CONFIRMED WITH CONDITIONS (`05d7c0da…`, 79 стр., 0 расхождений) + correction-note 006 (`30b5be53…`, 38 стр.; F1 закрыт, data не менялись) → E3/E5 FINAL (FINDING):** E3 8/15=53.33%<60% (7 AMBIGUOUS; `ambiguous_probes_both`); E5 9/6/0; дальнейшая атрибуция — новый pre-reg + OWNER GO; следующий шаг — решение OWNER о направлении; +`13-RESEARCH/` (VERIFY, CORRECTION-1); новых пунктов для CEO нет | commit — (будет после push) |
 
 ## Как узнать, что устарело
 - Сравните `stateSha` в сообщении/пинге с `stateSha` в `00-README.md`/`01-STATE.md`.
