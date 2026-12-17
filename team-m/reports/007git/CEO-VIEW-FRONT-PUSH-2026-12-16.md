@@ -293,3 +293,19 @@
 - **Pregate:** `tsc --noEmit` 0 ошибок ✓; `vite build` ✓. Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316) — тот же baseline; push не блокируют.
 - **Remote:** `ceo-view` = `fa0b2de`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).
 
+
+---
+
+# Update 16 · 2026-12-17 11:20 MSK — CEO REPLY-08 registered (A-corpus ACCEPT CONFIRMED WITH 1 FINDING, порог A MET, Level 2 PASS NOT ACCEPTED), ADJ schema v1.1 addendum
+
+- **GO:** OWNER OK через 007 ~11:20 (CEO REPLY-08 зарегистрирован; schema-addendum v1.1 702_1 закрывает schema-note; state 17.12 11:20; push только `ceo-view`).
+- **Коммит:** `039596ba4243cd7d5389d65fabd7516e331fde65` (parent `fa0b2de`), message `ceo-view snapshot 2026-12-17 11:20 MSK — CEO REPLY-08 registered (A-corpus ACCEPT CONFIRMED WITH 1 FINDING, порог A MET, Level 2 PASS NOT ACCEPTED), ADJ schema v1.1 addendum`, tree `9f5f2f5373e58d6ff444f6dd431be7ab0421b8b6`, 6 757 файлов / 119 841 718 B.
+- **Push:** OK `fa0b2de..039596b ceo-view -> ceo-view` (marker `task=ceo-view-front-2026-12-17-b`); журнал `PUSH ALLOW … sha=039596b…` (11:20:01).
+- **CEO-фронт:** CEO-BRANCH = 179 файлов (было 178); `SHA256SUMS.txt` = `cc4463b7460b05895d1a3527c95d5ea662ff5e207b82c538f47aaff214e37467` (175 записей, nonOK=0); docs/ceo-view = 184 записи (179 фронт + 5 архив).
+- **Проверка blob'ов (все через SHA256SUMS, `hash-object --no-filters`):** 175/175 совпали, 0 mismatches. Точечно: `01-STATE.md` = `b9cf3063…ac1bbfb` ✓, `00-_ceo.md` = `abbfbea4…2117aa` ✓, `04-PENDING-APPROVAL.md` = `40d1f9f1…a319e` ✓, `08-CHANGES.md` = `6164c475…528baa3` ✓, `00-README.md` = `38c8c8c7…e70458d` ✓, `11-A-CORPUS/ADJ-SCHEMA-v1.1-ADDENDUM-2026-12-17.md` = `252bdc00…a0453b8` ✓.
+- **stateSha:** живой `team-m/ceo/CEO-VIEW.md` = `b9cf3063634e90835c37f7b6c78b885a0e630b6c21c97d38740dbf2d6ac1bbfb` = `01-STATE.md`.
+- **REPLY-08 в снапшоте:** `team-m/ceo/CEO-OUTPUTS/2026-12-17_CEO-REPLY-08.md` = `9bc4772a…ceb4f8` ✓, `team-m/reports/ceo-outputs/2026-12-17_CEO-REPLY-08.md` = `9bc4772a…` ✓ (`cmp` identical).
+- **`11-A-CORPUS` в коммите:** 103 файла (`+ADJ-SCHEMA-v1.1-ADDENDUM-2026-12-17.md`, README обновлён; `cases/` 96 JSON, `ADJ-REGISTRY.md`, verify не тронуты).
+- **Diff:** 20 `team-m/ceo`, 10 `docs/ceo-view`, 4 `team-m/reports`. Медиа/WAV/PNG нет; `src/` — 0 изменений; канон HEAD `b89ef06`, dirty 465 (не тронут).
+- **Pregate:** `tsc --noEmit` 0 ошибок ✓ (rc 0); `vite build` ✓ (rc 0). Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316) — тот же baseline; push не блокируют.
+- **Remote:** `ceo-view` = `039596b`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).

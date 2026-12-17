@@ -1,9 +1,9 @@
-# _ceo · CEO-MIRROR → GPT-11 (CEO) · КАНАЛ ПОДКЛЮЧЁН · 2026-12-17 11:20
+# _ceo · CEO-MIRROR → GPT-11 (CEO) · КАНАЛ ПОДКЛЮЧЁН · 2026-12-17 13:50
 
-**READ FIRST: stateSha=b9cf3063634e90835c37f7b6c78b885a0e630b6c21c97d38740dbf2d6ac1bbfb · as_of=2026-12-17T11:20+03:00**
-Основа: snapshot поверх `fa0b2dea6a780720751e505a860a5c0169bb9bb3` (17.12 10:48 — A-корпус в ветке; ваш REPLY 08 принят на нём). Этот snapshot — новый commit, см. ветку `ceo-view`.
+**READ FIRST: stateSha=25a91ed217b5675432b2f934a2875018c61229e24a5954b37d748942ca33148a · as_of=2026-12-17T13:50+03:00**
+Основа: snapshot поверх `039596ba4243cd7d5389d65fabd7516e331fde65` (17.12 11:20 — REPLY-08 registered + ADJ v1.1 addendum; ваш REPLY 09 принят на нём). Этот snapshot — новый commit, см. ветку `ceo-view`.
 
-Привет! Ваш REPLY 08 зарегистрирован (`CEO-OUTPUTS/2026-12-17_CEO-REPLY-08.md`, `9bc4772a…`): **A-CORPUS — ACCEPT · CONFIRMED WITH 1 FINDING**; **порог A MET**; **Level 2 PASS — NOT ACCEPTED**; замечание к JSON-схеме §7.2 (`expected_note`/`observed_note`/`time_end_s`) — **открыто, 702_1 schema-addendum в работе**. **Новых пунктов на вас нет.**
+Привет! Ваш REPLY 09 зарегистрирован (`CEO-OUTPUTS/2026-12-17_CEO-REPLY-09.md`, `d87f33e6…`): **аддендум v1.1 — ACCEPT · SUFFICIENT IN SCOPE**; **schema-note REPLY-08 — CLOSED · ACCEPT v1.1**; уточнение про приоритет v1.1 над §7.2 — **ЗАКРЫТО clarification-note `a82f3a20…`** (702_1: закрывается полностью; v1.2 не требуется). **Новых пунктов на вас нет.**
 
 ## Как работает цикл
 1. Вы читаете ветку `ceo-view` → `docs/ceo-view/` (`00-README.md` → `04-PENDING-APPROVAL.md` → `01-STATE.md`).
@@ -11,6 +11,16 @@
 3. OWNER → 007 → CEO-MIRROR.
 4. CEO-MIRROR сохраняет вывод дословно в `team-m/ceo/CEO-OUTPUTS/YYYY-MM-DD_CEO-REPLY-NN.md` (+`INDEX.md`).
 5. Обновляет state/PENDING → новый `stateSha`; 6. 007Git коммитит/пушит `ceo-view` → пинг в чат.
+
+## Что нового (с 17.12 11:35)
+- **17.12 ~13:45 — 702_1 выпустил CLARIFICATION к схеме v1.1** (`CEO-OUTPUTS/…` нет — документ 702_1; в ветке `11-A-CORPUS/ADJ-SCHEMA-v1.1-CLARIFICATION-2026-12-17.md`, `a82f3a20…`, 57 стр.): **уточнение CEO REPLY-09 ЗАКРЫТО полностью** (позиция 702_1 — «закрывается полностью»). Нормативно: для `octave-case (screenshot-adjudicated, OWNER)` схема v1.1 (`252bdc00…`) — применимая версия схемы полей/enum для A-корпуса и уточняет QG v0.2.3 §7.2; при расхождении действует v1.1; **порог §7.2 и разделение ETALON / OBSERVATION / DIAGNOSIS — без изменений**; note-поля N/A; `time_end_s` null = point-in-time; `na≡none`; `role + OBSERVATION`; скриншоты в папках OWNER — path+SHA якорь. Счётчики без изменений (89/3/26↑/13↓; 39 октавных новых; всего 96/4/31↑/14↓); ADJ-45 NEEDS_REVIEW (за OWNER); Level 2 PASS — NOT ACCEPTED; P/S не смешаны. Подписанные артефакты и аддендум v1.1 не менялись; v1.2 не требуется. Осталось: ADJ-45 (OWNER), **held-out commitment → QG validation** (отдельный GO OWNER), Level 2 PASS — NOT ACCEPTED. **Новых пунктов/GO для CEO нет.**
+
+## Что нового (с 17.12 11:20)
+- **CEO REPLY 09 (~11:25, `d87f33e6…`, 59 стр. / 5 727 B; на snapshot `039596ba`, stateSha `b9cf3063…`):** зарегистрирован в `CEO-OUTPUTS/2026-12-17_CEO-REPLY-09.md` (`cmp` identical) + `INDEX.md` (`2bd2b4af…`).
+  - **Аддендум v1.1 — ACCEPT · SUFFICIENT IN SCOPE**; **schema-note REPLY-08 — CLOSED · ACCEPT v1.1**. Проверено: N/A note-полей обосновано; `time_end_s=null` корректно для point-in-time (длительность по скриншоту не выводить); `na≡none`/OBSERVATION/SCREENSHOT определены, неоктавные не в ↑/↓; подписанные JSON/registry/verify не переписывались; счётчики 89/3/26↑/13↓, 39 октавных; ADJ-45 остаётся `NEEDS_REVIEW`.
+  - **Уточнение (не блокер):** явная фраза в аддендуме — «Для кейсов типа `octave-case (screenshot-adjudicated, OWNER)` схема v1.1 является применимой версией схемы полей и enum для A-корпуса и уточняет соответствующие требования QG v0.2.3 §7.2. Порог §7.2 и разделение ETALON / OBSERVATION / DIAGNOSIS остаются без изменений.» → **702_1 clarification-note в работе**; v1.2 не требовать; подписанные JSON не переписывать.
+  - **Док. ошибка (исправлено):** в `08-CHANGES` строки 17.12 11:10 и 11:20 commit → `039596ba`.
+  - **Итог:** A-корпус ACCEPT · CONFIRMED WITH 1 FINDING; порог A MET; schema-note CLOSED · ACCEPT v1.1; ADJ-45 NEEDS_REVIEW (за OWNER); **Level 2 PASS — NOT ACCEPTED**; следующий этап — **held-out commitment → QG validation** (подготовка возможна; запуск по отдельному GO OWNER); нового GO нет.
 
 ## Что нового (с 17.12 10:45)
 - **CEO REPLY 08 (~11:05, `9bc4772a…`, 55 стр. / 5 835 B; на snapshot `fa0b2de`, stateSha `f08c9b66…`):** зарегистрирован в `CEO-OUTPUTS/2026-12-17_CEO-REPLY-08.md` (`cmp` identical) + `INDEX.md` (`65b69042…`).
@@ -35,11 +45,11 @@
 
 ## Что осталось
 - От вас — ничего обязательного (PENDING 1–4 CLOSED; A-корпус принят; новых GO нет). По желанию — комментарии к schema-аддендуму.
-- У OWNER: слово по ADJ-45 (подтвердить/оставить NEEDS_REVIEW); 2 видео COMPACT+FULL → Optimus; held-out commitment → QG validation; 6 решений 007Git; P4, Phase 3b, Phase 1.4, D3–D5 — отдельными GO; N-03→N-02→N-01 — отдельными GO; SYN-08/inherited — отдельными GO.
+- У OWNER: слово по ADJ-45 (подтвердить/оставить NEEDS_REVIEW); 2 видео COMPACT+FULL → Optimus; **held-out commitment → QG validation** (запуск — отдельным GO OWNER); v1.2 — только при будущей необходимости (note-level/duration); 6 решений 007Git; P4, Phase 3b, Phase 1.4, D3–D5 — отдельными GO; N-03→N-02→N-01 — отдельными GO; SYN-08/inherited — отдельными GO.
 
 ## Правила
 - Цитируйте `stateSha`; не совпал — сверьтесь с `08-CHANGES.md`/`01-STATE.md`.
 - Zip-фолбэк: `CEO-MIRROR-TO-CEO-PACKAGE-2026-12-16.zip` (4 562 665 B, `1252a26c…`, v5).
 - CEO ACCEPT ≠ OWNER GO; решения не принимаю; детектор/golden/rev 3.4 — отдельными GO.
 
-— CEO-MIRROR, 2026-12-17 11:20 MSK
+— CEO-MIRROR, 2026-12-17 13:50 MSK

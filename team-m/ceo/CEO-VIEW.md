@@ -1,13 +1,13 @@
-# CEO-VIEW · beLive · 2026-12-17 11:20 (v19, канон)
+# CEO-VIEW · beLive · 2026-12-17 13:50 (v21, канон)
 
 ```text
-as_of:    2026-12-17T11:20+03:00
+as_of:    2026-12-17T13:50+03:00
 stateSha: = sha256(этот файл) — в ветке см. SHA256SUMS.txt → 01-STATE.md; в зеркале MANIFEST.json
-commit:   snapshot поверх fa0b2dea6a780720751e505a860a5c0169bb9bb3 (17.12 10:48 — A-корпус в ветке; CEO REPLY 08 принят на нём; последний запушенный); этот snapshot — новый commit, см. ветку ceo-view
+commit:   snapshot поверх 039596ba4243cd7d5389d65fabd7516e331fde65 (17.12 11:20 — REPLY-08 registered + ADJ v1.1 addendum; CEO REPLY 09 принят на нём; последний запушенный); этот snapshot — новый commit, см. ветку ceo-view
 history:  01-STATE-HISTORY.md (все прошлые «ОБНОВЛЕНИЯ» — не актуально)
 ```
 
-## ТЕКУЩИЙ СТАТУС (канон, 17.12 11:20)
+## ТЕКУЩИЙ СТАТУС (канон, 17.12 13:50)
 - **Phase 3a — ФИНАЛЬНЫЙ ACCEPT P0–P3 (CEO REPLY 03, 13:56; статус не меняется).** P0 **CLOSED** (golden #1 + D1-capture `g-d1-20261216-006`); P1/P2/P3/§4D/S1 ACCEPT. Границы: не F0 accuracy, не Phase 3b; P4 OPEN; reactCommit/displayDelivery NOT-VERIFIED; stats.det без нового статуса; M4 не запускался; 2/11 post-3a drift — OWNER-confirmed отдельно. Golden #1 `0417a74f…`/rev 3.4 `d4876082…` не тронуты.
 - **Errata rev 3.4 — APPROVED OWNER 14:15** (`62b0ae7e…`; в ветке `07-ERRATA/`).
 - **Voice runtime (постфикс + Z5) — CONFIRMED** (702_1 verify-Z5 `002c9f5a…`, 16:04; 006 Z5 `83aef027…`); принято CEO REPLY 04 (`f6dd2d53…`, PENDING 1–4 CLOSED приняты; fill-инструментация = проверенный путь, не «никакой код»; Voice-критерии → проверяемый контракт; NOT-VERIFIED live-mic/seek/resize/perf/pixel-alpha). **OWNER §18: эталон вида = линия-контур.**
@@ -26,10 +26,10 @@ history:  01-STATE-HISTORY.md (все прошлые «ОБНОВЛЕНИЯ» �
   - **ADJ-45 (ITE seq 16 / 1:14) `NEEDS_REVIEW` — корректно:** подпись OWNER не подтверждена → понижен; исключён из подтверждённой выборки; не уменьшает ↑/↓.
   - **Кластеризацию нельзя выдавать за независимую выборку** (gap≤5с — 30, gap≤8с — 18; никаких заявлений о статистической независимости; формальный оконный порог §7.2 не отменяется).
   - **12 сквозных наблюдений 006 — отдельный материал для диагностики, НЕ автоматически доказанные дефекты детектора.**
-  - **Замечание CEO к оформлению (ЗАКРЫТО аддендумом v1.1 `252bdc00…`, 137 стр.):** 702_1 выпустил `11-A-CORPUS/ADJ-SCHEMA-v1.1-ADDENDUM-2026-12-17.md` — схема adjudicated-real v1.1 для octave-case (screenshot-adjudicated OWNER): `expected_note`/`observed_note`/per-case MIDI — **N/A** (MIDI на уровне трека — SHA в `_WINDOWS.md`); `time_end_s = null` — **point-in-time** (90/90 новых; legacy 6/6 — числа); `direction: na ≡ none`; `window_class`/`is_octave_window` (октавные 45: 31↑/14↓; новые 39); `role` +`OBSERVATION` (51 не-окт.: two_voice 2, split 1, observation 48); `label_status` 89 + 1 NEEDS_REVIEW (ADJ-45); совместимость legacy↔новые — 29 ключей у всех 96, несоответствий v1.1 — 0. **Подписанные артефакты не переписывались** (registry `d5e6dab1…`, cases `a1dcca73…` 96/96, verify `44cb17c4…`). Следствие: A поддерживает presence/direction/time-of-deviation/порог §7.2; duration/end-time и note-level не заявляются (v1.2 при необходимости). **Позиция 702_1: аддендума достаточно для измерительного использования A в scope.** Осталось: слово OWNER по ADJ-45; held-out; Level 2 PASS (не сейчас).
+  - **Замечание CEO к оформлению (ЗАКРЫТО аддендумом v1.1 `252bdc00…`, 137 стр.):** 702_1 выпустил `11-A-CORPUS/ADJ-SCHEMA-v1.1-ADDENDUM-2026-12-17.md` — схема adjudicated-real v1.1 для octave-case (screenshot-adjudicated OWNER): `expected_note`/`observed_note`/per-case MIDI — **N/A** (MIDI на уровне трека — SHA в `_WINDOWS.md`); `time_end_s = null` — **point-in-time** (90/90 новых; legacy 6/6 — числа); `direction: na ≡ none`; `window_class`/`is_octave_window` (октавные 45: 31↑/14↓; новые 39); `role` +`OBSERVATION` (51 не-окт.: two_voice 2, split 1, observation 48); `label_status` 89 + 1 NEEDS_REVIEW (ADJ-45); совместимость legacy↔новые — 29 ключей у всех 96, несоответствий v1.1 — 0. **Подписанные артефакты не переписывались** (registry `d5e6dab1…`, cases `a1dcca73…` 96/96, verify `44cb17c4…`). Следствие: A поддерживает presence/direction/time-of-deviation/порог §7.2; duration/end-time и note-level не заявляются (v1.2 при необходимости). **Позиция 702_1: аддендума достаточно; CEO REPLY 09: ACCEPT · SUFFICIENT IN SCOPE; уточнение CEO (приоритет v1.1 над §7.2) — ЗАКРЫТО clarification-note `a82f3a20…` (57 стр.; 702_1: «закрывается полностью»; v1.2 не требуется; порог §7.2 и ETALON/OBSERVATION/DIAGNOSIS без изменений).** Осталось: слово OWNER по ADJ-45; **held-out commitment → QG validation** (запуск по отдельному GO OWNER); Level 2 PASS — NOT ACCEPTED.
   - **Level 2 PASS — NOT ACCEPTED** (по §7.1 нужны S + A + P и отсутствие регрессий: S — SYN baseline 3 FAIL; P — comparator не даёт основания; A — замечание к схеме; held-out впереди — условие Level 3). A-корпус — большой полезный шаг.
   - **Файлы:** 006 REPORT `acorpus-006-REPORT-FOR-007-2026-12-17.md` (`68c9d79c…`, 110 стр.) + JOURNAL `acorpus-006-2026-12-16.md` (`09a69686…`, 173 стр.); `ADJ-REGISTRY.md` (`d5e6dab1…`, 105 стр.); `cases/ADJ-01..96.json` (6 legacy + 90 новых) + `cases/SHA256SUMS.txt` (`a1dcca73…`, 96/96 OK); в ветке — `11-A-CORPUS/`. **90 png — в папках OWNER (`Референсы\<трек>\`; SHA 90/90, 0 дублей; 1920×869/1020), в репо/ветку не дублируются**; серия 1 FTI (7 кадров) аннулирована (0:41/TrackMap).
-  - **Дальше:** OWNER — слово по ADJ-45 + 2 видео COMPACT+FULL → Optimus; **held-out commitment → QG validation по полной процедуре**; SYN-08/inherited — кандидаты отдельного детектор-исследования; v1.2 — при необходимости; **новых GO нет; детектор/пороги/golden #1/Phase 3a не трогать; новых пунктов для CEO нет.**
+  - **Дальше:** OWNER — слово по ADJ-45 + 2 видео COMPACT+FULL → Optimus; **held-out commitment → QG validation** (подготовка возможна; запуск — отдельным GO OWNER); SYN-08/inherited — кандидаты отдельного детектор-исследования; **новых GO нет; детектор/пороги/golden #1/Phase 3a не трогать; новых пунктов для CEO нет.**
 - **QG F1 v0.2.3 (DRAFT/DESIGN INPUT, не gate; CEO ACCEPT as DRAFT REPLY 06)** — `a147ba97…`, 402 стр.: §2.1 «Контуры», §7.4 SYN baseline, §12 open v0.3. STAB-01 — CONFIRMED 702_1 + CEO ACCEPT (`23ed4ded…`); SYN (offline-путь) — CONFIRMED 702_1 (`5f88e44a…`; PASS 9 / FAIL 3 / INC 0; findings SYN-01/07/08); пороги не менялись; Q1–Q6 OWNER A; V1–V5 CEO.
 - **Post-3a drift:** 2/11 OWNER-confirmed; эталон SHA = source tree. **N-01/N-02/N-03:** OPEN/NOT-VERIFIED, отдельные GO.
 - **Канал:** ветка `ceo-view` (`docs/ceo-view/`); чат — пинги; zip — фолбэк (`1252a26c…`, v5). **Основа snapshot — `fa0b2de` (17.12 10:48, последний запушенный)**; этот snapshot — новый commit, см. ветку `ceo-view`.
@@ -39,8 +39,8 @@ history:  01-STATE-HISTORY.md (все прошлые «ОБНОВЛЕНИЯ» �
 OWNER Никита = GO · CEO GPT_11 = вердикты · 007 = координатор/мост/producer · 006 = диагностика/runner · 001/002/009 = цепочка · 702_1 = документы/quality-gate · 707 = мост · Оптимус = оптимизация · 007Git = пуш-гейт.
 
 ## Доказательства (ключевые)
-- **CEO REPLY 08:** `CEO-OUTPUTS/2026-12-17_CEO-REPLY-08.md` (`9bc4772a…`, 55 стр., 5 835 B); **REPLY 07** `17d4a780…`; **REPLY 06** `6f461d2e…`; `CEO-OUTPUTS/INDEX.md` (`65b69042…`); `CEO-OUTPUTS: REPLY 01–08`.
-- **A-корпус:** `11-A-CORPUS/` — README; `702_1-A-CORPUS-VERIFY-2026-12-17.md` (`44cb17c4…`, 126 стр.); `acorpus-006-REPORT-FOR-007-2026-12-17.md` (`68c9d79c…`); `acorpus-006-2026-12-16.md` (`09a69686…`); `ADJ-REGISTRY.md` (`d5e6dab1…`); `cases/` (96 JSON + `SHA256SUMS.txt` `a1dcca73…`).
+- **CEO REPLY 09:** `CEO-OUTPUTS/2026-12-17_CEO-REPLY-09.md` (`d87f33e6…`, 59 стр., 5 727 B); **REPLY 08** `9bc4772a…`; REPLY 07 `17d4a780…`; `CEO-OUTPUTS/INDEX.md` (`2bd2b4af…`); `CEO-OUTPUTS: REPLY 01–09`.
+- **A-корпус:** `11-A-CORPUS/` — README; `702_1-A-CORPUS-VERIFY-2026-12-17.md` (`44cb17c4…`, 126 стр.); **`ADJ-SCHEMA-v1.1-ADDENDUM-2026-12-17.md` (`252bdc00…`) + `ADJ-SCHEMA-v1.1-CLARIFICATION-2026-12-17.md` (`a82f3a20…`, 57 стр.)**; `acorpus-006-REPORT-FOR-007-2026-12-17.md` (`68c9d79c…`); `acorpus-006-2026-12-16.md` (`09a69686…`); `ADJ-REGISTRY.md` (`d5e6dab1…`); `cases/` (96 JSON + `SHA256SUMS.txt` `a1dcca73…`).
 - **F1 runtime:** design v0.2 `0727ae15…`; 006 report v3 `a5a8cdd3…`/`43150043…`; cold addendum `18c8c183…`/`60e3002d…`; verify `d61085c4…`; recheck `ee1ece5f…`; `chain-f1rt/STAGE1–4` (`9ec3d11d…`/`d905ba4d…`/`7beb4493…`/`0044d141…`).
 - **STAB-01:** `23ed4ded…` (verify); 006 `34803895…`/`691bbe5d…`; протокол `c5564228…`; `stab01/`.
 - **SYN:** spec `4dd367a9…`; 006 `6ba3387f…`/`14fdb240…`; verify `5f88e44a…`; `syn/`.
@@ -48,7 +48,7 @@ OWNER Никита = GO · CEO GPT_11 = вердикты · 007 = координ
 - **Voice:** verify-Z5 `002c9f5a…`; 006 Z5 `83aef027…`/`fe0b0419…`; PRE-Z5 verify `6596a9f8…` — история.
 - **Err APPROVED:** `07-ERRATA/PHASE-3A-CONTRACT-v2-rev3.4-ERRATA-2026-12-16.md` (`62b0ae7e…`). **D1-capture:** `07-D1-CAPTURE/` (`575cd3f6…`, `4b3befb0…`, `f24cab8c…`, `566ca508…`).
 - **OWNER:** `09-OWNER-DECISIONS.md` (`3f346fe2…`, §1–23).
-- **007Git:** последний запушенный `fa0b2de` (17.12 10:48; предыдущие `51b8952` 16.12 22:22, `206fd012` 22:07, `c5419b2` 20:24).
+- **007Git:** последний запушенный `039596ba` (17.12 11:18; предыдущие `fa0b2de` 10:43, `51b8952` 16.12 22:22, `206fd012` 22:07).
 - **Zip-фолбэк:** `CEO-MIRROR-TO-CEO-PACKAGE-2026-12-16.zip` (`1252a26c…`, 4 562 665 B, 1025 файлов).
 
 ## Фазы (кратко)
@@ -57,7 +57,7 @@ OWNER Никита = GO · CEO GPT_11 = вердикты · 007 = координ
 | Phase 3a P0–P3 | ✅ **ФИНАЛЬНЫЙ ACCEPT (CEO REPLY 03); P0 CLOSED** |
 | Post-3a drift | ✅ 2/11 OWNER CONFIRMED; эталон source tree |
 | Errata rev 3.4 | ✅ **APPROVED OWNER 14:15** (`62b0ae7e…`) |
-| QG F1 (v0.2.3) | 🟡 DRAFT/DESIGN INPUT; **v0.2.3 — CEO ACCEPT as DRAFT (REPLY 06)**; STAB-01 CONFIRMED + CEO ACCEPT; SYN CONFIRMED; **F1 runtime — CONFIRMED 702_1 + CEO ACCEPT · CONFIRMED (REPLY 07; draft FAIL 11 PASS/1 FAIL SYN-08)**; **A-корпус — ACCEPT CONFIRMED WITH 1 FINDING (REPLY 08); порог A MET; Level 2 PASS — NOT ACCEPTED; schema-note ЗАКРЫТ аддендумом v1.1 `252bdc00…`**; held-out commitment → QG validation |
+| QG F1 (v0.2.3) | 🟡 DRAFT/DESIGN INPUT; **v0.2.3 — CEO ACCEPT as DRAFT (REPLY 06)**; STAB-01 CONFIRMED + CEO ACCEPT; SYN CONFIRMED; **F1 runtime — CONFIRMED 702_1 + CEO ACCEPT · CONFIRMED (REPLY 07; draft FAIL 11 PASS/1 FAIL SYN-08)**; **A-корпус — ACCEPT CONFIRMED WITH 1 FINDING (REPLY 08); порог A MET; Level 2 PASS — NOT ACCEPTED; schema-note ЗАКРЫТ · ACCEPT v1.1 (REPLY 09)**; held-out commitment → QG validation (отдельный GO OWNER) |
 | Voice fix | ✅ **runtime CONFIRMED 702_1**, принято CEO REPLY 04; эталон вида — OWNER §18; NOT-VERIFIED live-mic/seek/resize/perf/pixel-alpha |
 | N-01..N-03 | ⛔ OPEN/NOT-VERIFIED; отдельные GO |
 | P4 / Phase 3b | ⛔ OPEN / не начата |
