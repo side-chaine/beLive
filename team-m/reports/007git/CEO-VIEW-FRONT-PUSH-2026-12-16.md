@@ -467,3 +467,19 @@
 - **Diff:** 33 файла; `src/` — 0 изменений; медиа/WAV/PNG среди добавленных нет; канон `c83c4ee`, dirty 465 (не тронут).
 - **Pregate (worktree на 4b56e32):** `tsc --noEmit` 0 ошибок ✓ (rc 0); `vite build` ✓ (rc 0). Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316) — тот же baseline; push не блокируют.
 - **Remote:** `ceo-view` = `4b56e32`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).
+
+---
+
+# Update 27 · 2026-12-17 18:20 MSK — chain v3 STAGE1–4 (009 PASS C1–C10), E8/E9 pre-reg + OWNER GO + RUN LAUNCHED 006
+
+- **GO:** OWNER OK через 007 ~18:23 (chain v3 STAGE1–4 зарегистрирована; pre-reg E8/E9; OWNER GO на точный SHA + RUN LAUNCHED 006; state 17.12 18:20; push только `ceo-view`).
+- **Коммит:** `b2d62ba2d05b3baaaed33914c712e26f562df8de` (parent `4b56e32`), message `ceo-view snapshot 2026-12-17 18:20 MSK — chain v3 STAGE1–4 (009 PASS C1–C10), E8/E9 pre-reg + OWNER GO + RUN LAUNCHED 006`, tree `9f05a5fbc59e1ede5949285b505c687fdb30e4ba`, 7 488 файлов / 153 107 254 B.
+- **Push:** OK `4b56e32..b2d62ba ceo-view -> ceo-view` (marker `task=ceo-view-front-2026-12-17-m`); журнал `PUSH ALLOW … sha=b2d62ba…` (18:33:57). Повторный push отклонён как stale-ref (`is at b2d62ba but expected 4b56e32`) — ожидаемо после успешного первого; force не применялся, origin = b2d62ba.
+- **CEO-фронт:** CEO-BRANCH = 207 файлов (было 201); `SHA256SUMS.txt` = `b757517be5ba1d195547599ea4de4c116db93816f3395c52a549f74d83b92eac` (203 записи, verify OK); docs/ceo-view = 212 записей (207 фронт + 5 архив); `13-RESEARCH` = 23 файла.
+- **Проверка blob'ов (все через SHA256SUMS, `hash-object --no-filters`):** 203/203 совпали, 0 mismatches. Точечно: `01-STATE.md` = `4accf2b5…a13d041` ✓, `00-README.md` = `944e4d59…5a649` ✓, `00-_ceo.md` = `69cf64f8…025ef` ✓, `02-DECISIONS.md` = `e6b79e94…834f1` ✓, `03-OPEN-QUESTIONS.md` = `a9e0e729…5e8ad` ✓, `04-PENDING-APPROVAL.md` = `c3539f81…806414` ✓, `08-CHANGES.md` = `f6e96014…908350` ✓.
+- **stateSha:** живой `team-m/ceo/CEO-VIEW.md` = `4accf2b520e0cad807c0a5857998674352778af38d2e32ac6ae1bf4b3a13d041` = `01-STATE.md`.
+- **Pre-reg/chain в снапшоте:** `13-RESEARCH/E8-E9-PREREG-2026-12-17.md` = `b4997781…8cc3aa` ✓, `.json` = `0ed1e247…450855` ✓ (`cmp` identical с `team-m/reports/research-detector-2026-12-17/e8e9/`); `13-RESEARCH/CHAIN-2026-12-17b/` = 4 файла: STAGE1-001 `670b4b35…`, STAGE2-002 `c21f3714…`, STAGE3-001-RECONCILE `9b74fa23…`, STAGE4-009 `8c4e8ee6…` ✓.
+- **Фильтр:** slices/audio/ndjson не тащились (0 wav/f32; `out/slices/*` исключён); новых медиа нет; новые e8e9 out JSON (136 файлов в диффе, макс. ~70 КБ) включены как отчёты/артефакты.
+- **src/:** без изменений (`git diff ceo-view~1 ceo-view -- src` = 0 файлов); канон `c83c4ee`, dirty 465 (не тронут).
+- **Pregate (worktree на b2d62ba):** `tsc --noEmit` 0 ошибок ✓ (rc 0); `vite build` ✓ (rc 0). Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316) — тот же baseline; push не блокируют.
+- **Remote:** `ceo-view` = `b2d62ba`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).

@@ -1,13 +1,19 @@
-# CEO-VIEW · beLive · 2026-12-17 18:20 (v31, канон)
+# CEO-VIEW · beLive · 2026-12-17 18:45 (v32, канон)
 
 ```text
-as_of:    2026-12-17T18:20+03:00
+as_of:    2026-12-17T18:45+03:00
 stateSha: = sha256(этот файл) — в ветке см. SHA256SUMS.txt → 01-STATE.md; в зеркале MANIFEST.json
-commit:   snapshot поверх 4b56e321dc441de69e8ed6f508b0b66ad6cf3a8a (17.12 17:05, последний запушенный); этот snapshot — новый commit, см. ветку ceo-view
+commit:   snapshot поверх b2d62ba2d05b3baaaed33914c712e26f562df8de (17.12 18:20 — chain v3 + E8/E9 pre-reg; последний запушенный); этот snapshot — новый commit, см. ветку ceo-view
 history:  01-STATE-HISTORY.md (все прошлые «ОБНОВЛЕНИЯ» — не актуально)
 ```
 
-## ТЕКУЩИЙ СТАТУС (канон, 17.12 18:20)
+## ТЕКУЩИЙ СТАТУС (канон, 17.12 18:45)
+- **E8/E9 — DONE (006, runId `20261217b`; pre-reg `b4997781…`/`0ed1e247…`, OWNER GO `5bfc64ba…`); FINDINGS; verify 702_1 PENDING:**
+  - **Файлы:** `13-RESEARCH/E8-E9-REPORT-2026-12-17.md` (`4f6a8cbb…`, 90 стр., 17 215 B); JSON `e8e9-result-20261217b.json` (`5d1012be…`).
+  - **E8 (зеркало CMND) — FINDING:** parity gate C4 PASS (**7005/7005**: mirror.midi 0 mismatch вкл. null; mirror_tauPick 0 на `midi!==null`; mirror.midiF 0 exact; null-причины 0; coverage 0; rms 696/pick_none 192/f0_gate 0; ветки `H_cond_fa_false 2743 / deepest_diff 818 / basal_argmin 2333 / H_fired 223`); probe-согласие C3 PASS (event 50: H_fired 24, deepest_diff 5 — 0 несовпадений; probeHarm−baseline=+12±1); **НО критерий ≥9/15 однозначных НЕ выполнен: 7/15 = 46.67% → FINDING.** Однозначные ADJ-11,27,29,33,59,80,92; `fundamental_ok` (0 event) ADJ-38,55,75,76; `residual_ambiguous`: ADJ-26, ADJ-28, ADJ-71, ADJ-93. По трекам FTI 3/5, ITE 2/5, BTH 2/5; по направлениям up 2/5, down 3/3, na 2/7; LOTO 4/10, 5/10, 5/10. Вспомогательный offline Node-тест: 17/7005 midiF 1-ULP (libm Node vs Chromium Math.log2) — в официальный результат не входит.
+  - **E9 (`preferHarmonicOctave:false` harm0 vs harm1; 15 окон × 2 плеча; baseline parity harm1 7005/7005 к `e3e5/out/e3/ADJ-xx/raw-rows.json`, 0 расхождений) — FINDING:** `disappeared 0, new_opposite 0, worsened_same 31, fixed_down 24, fixed_up 0, new_other 0, unchanged 330`; missed 0; **triggers 10** (ADJ-11,27,28,29,33,59,71,80,92,93); **worsening guard: worsened_same 31 > 0 ⇒ E9 SIGNAL = NO → FINDING** (harm0 переводит часть paired-кадров в худшую октаву: FTI 8, ITE 9, BTH 14); чувствительность floor |U| 0/5/10/15: eligible 15/14/13/13, trigger 10/10/10/10, guard_sum 31/31/31/31 → false на всех floors. Вторичные: all-voiced voiced_lost 0/voiced_gained 0; slice-wide ±5 с — контекст; contour/stabilize тем же кодом.
+  - **Пределы:** tolerance-ветка не мерется → FINDING; You×3 вне ±0.5 — контекст; ADJ-38/55 (2.1/14.9%) вне primary; причинность — только ветка кода; не переносить на held-out; negative=FINDING; код/дефолты/`tolerance`/`F1_ALGORITHM_VERSION`/golden #1/rev 3.4/§4 не менялись; TREE `c83c4ee`/465/82; `e3e5`/`e2e7` не переписывались.
+  - **Статус:** E8/E9 DONE; FINDINGS; диагностика, не внедрение; новых рычагов не подтверждено. **verify 702_1 — PENDING** (промт передан OWNER). **Следующий шаг — решение OWNER/CEO о направлении** после E8/E9 FINDING (варианты: продуктовый трек контура, E4 новые SYN, новый research-цикл; held-out — после research). **Новых пунктов для CEO нет.**
 - **Короткий цикл design v3 (chain 2026-12-17b) — ЗАВЕРШЁН: STAGE4-009 PASS С УСЛОВИЯМИ (C1–C10); pre-reg E8/E9 + OWNER GO + RUN LAUNCHED:**
   - Chain: STAGE1-001 `670b4b35…` (design v3: E8-зеркало ортогональной атрибуции по CMND + E9 `preferHarmonicOctave:false` на 15 A-срезах) → STAGE2-002 `c21f3714…` (ТРЕБУЕТ ПАТЧА, 5 ударов) → STAGE3-001-RECONCILE `9b74fa23…` (ПРИНЯТО С УСЛОВИЯМИ; все 5 вшиты) → **STAGE4-009 `8c4e8ee6…` PASS С УСЛОВИЯМИ (C1–C10)**. «Неоспоримость» принята: E8-паритет/probe на подписанном `e3e5/out/e3` (7005 кадров; 0 пропусков), зеркало — offline-JS по подписанным срезам (read-only по SHA); **новый продукт-прогон — только E9 harm1+harm0**.
   - **Pre-reg E8/E9 (006):** `13-RESEARCH/E8-E9-PREREG-2026-12-17.md` (`b4997781…`) / `.json` (`0ed1e247…`). **E8:** гейт паритета на всех 7005 кадрах (STOP при расхождении), дерево ветвей взаимоисключающее, **успех: паритет+probe 100% и ≥9/15 окон однозначно** (<9 → FINDING). **E9:** harm1 (baseline) + harm0 в одном прогоне, **baseline parity harm1 к E3/E5 raw-rows (стоп)**, переходы по приоритету, **signal:** baseline octave-down ≥1 ∧ fixed_down ≥1 и 0 disappeared/worsened_same/new_opposite/new_other по всем 15; 20% floor + чувствительность; octave := |e|≥950. **Пределы:** tolerance-ветка не мерется → FINDING; You×3 Δ вне ±0.5 — контекст; ADJ-38/55 вне primary; negative=FINDING.
@@ -27,8 +33,8 @@ history:  01-STATE-HISTORY.md (все прошлые «ОБНОВЛЕНИЯ» �
 - **Phase 3a — ФИНАЛЬНЫЙ ACCEPT P0–P3 (CEO REPLY 03); P0 CLOSED** (golden #1 + D1-capture `g-d1-20261216-006`); границы: не F0 accuracy, не Phase 3b; P4 OPEN; reactCommit/displayDelivery NOT-VERIFIED; M4 не запускался; 2/11 drift — OWNER-confirmed.
 - **Errata rev 3.4 — APPROVED OWNER 16.12 14:15** (`62b0ae7e…`); golden #1 `0417a74f…`/rev 3.4 `d4876082…` не тронуты. **Voice runtime** — CONFIRMED (`002c9f5a…`), принято REPLY 04; OWNER §18: эталон — линия-контур; NOT-VERIFIED live-mic/seek/resize/perf/pixel-alpha.
 - **OWNER §22–23 (`3f346fe2…`):** design v0.2 F1 runtime APPROVED + рекомендации CEO 1–8; субагенты/цепочка/operator — только 007, 702_1 — доки/QG/verify. **Post-3a drift:** 2/11 OWNER-confirmed. **N-01..N-03:** OPEN, отдельные GO.
-- **Канал:** ветка `ceo-view` (`docs/ceo-view/`); чат — пинги; zip — фолбэк (`1252a26c…`, v5). **Основа snapshot — `4b56e321` (17.12 17:05)**; этот snapshot — новый commit, см. ветку `ceo-view`.
-- **TREE-ID (17.12 18:21):** branch `pitch-solutions-2026-12-10` · HEAD локальный `c83c4eeb` · **DIRTY 465** · `src/` porcelain 82 · `main`=`origin/main`=`2206273c`.
+- **Канал:** ветка `ceo-view` (`docs/ceo-view/`); чат — пинги; zip — фолбэк (`1252a26c…`, v5). **Основа snapshot — `b2d62ba2` (17.12 18:20)**; этот snapshot — новый commit, см. ветку `ceo-view`.
+- **TREE-ID (17.12 18:39):** branch `pitch-solutions-2026-12-10` · HEAD локальный `c83c4eeb` · **DIRTY 465** · `src/` porcelain 82 · `main`=`origin/main`=`2206273c`.
 
 ## Роли
 OWNER Никита = GO · CEO GPT_11 = вердикты · 007 = координатор/мост/producer · 006 = диагностика/runner · 001/002/009 = цепочка · 702_1 = документы/quality-gate · 707 = мост · Оптимус = оптимизация · 007Git = пуш-гейт.
@@ -42,7 +48,7 @@ OWNER Никита = GO · CEO GPT_11 = вердикты · 007 = координ
 - **F1 runtime:** design v0.2 `0727ae15…`; report v3 `a5a8cdd3…`/`43150043…`; cold addendum `18c8c183…`/`60e3002d…`; verify `d61085c4…`; recheck `ee1ece5f…`; chain `9ec3d11d…`/`d905ba4d…`/`7beb4493…`/`0044d141…`.
 - **STAB-01:** `23ed4ded…`. **SYN:** `5f88e44a…`. **QG v0.2.3:** `a147ba97…`, NOTE `28849703…`, addendum `5e73301c…`. **Voice:** `002c9f5a…`. **Err:** `62b0ae7e…`. **D1:** `07-D1-CAPTURE/`.
 - **CEO:** REPLY 12 `af13fb64…`; REPLY 11 `4dfa3621…`; REPLY 10 `2edb6821…`; `CEO-OUTPUTS/INDEX.md` (`578898b6…`); `CEO-OUTPUTS: REPLY 01–12`.
-- **OWNER:** `09-OWNER-DECISIONS.md` (`3f346fe2…`, §1–23); OWNER GO E8/E9 `5bfc64ba…`. **007Git:** последний запушенный `4b56e321` (17:02; предыдущие `02dcab06` 16:47, `b3825908` 16:38, `7e14f912` 16:18).
+- **OWNER:** `09-OWNER-DECISIONS.md` (`3f346fe2…`, §1–23); OWNER GO E8/E9 `5bfc64ba…`. **007Git:** последний запушенный `b2d62ba2` (17.12 18:32; предыдущие `4b56e321` 17:02, `02dcab06` 16:47, `b3825908` 16:38).
 - **Zip-фолбэк:** `CEO-MIRROR-TO-CEO-PACKAGE-2026-12-16.zip` (`1252a26c…`, 4 562 665 B, 1025 файлов).
 
 ## Фазы (кратко)
@@ -52,7 +58,7 @@ OWNER Никита = GO · CEO GPT_11 = вердикты · 007 = координ
 | Post-3a drift | ✅ 2/11 OWNER CONFIRMED |
 | Errata rev 3.4 | ✅ APPROVED OWNER (`62b0ae7e…`) |
 | QG F1 (v0.2.3) | 🟡 DRAFT; v0.2.3 CEO ACCEPT as DRAFT; STAB-01/SYN/F1 runtime/A-корпус — приняты; Level 2 PASS — NOT ACCEPTED |
-| RESEARCH детектора | 🟡 design v3 chain завершён (009 PASS с условиями C1–C10); pre-reg E8/E9 + OWNER GO; E8/E9 RUN LAUNCHED (006, в работе) | E2/E7 FINDING CONFIRMED; E3/E5 VERIFIED FINAL (FINDING); E8/E9 результаты PENDING; verify 702_1 PENDING; подпись CEO не требуется |
+| RESEARCH детектора | 🟡 design v3 chain завершён (009 PASS с условиями C1–C10); **E8/E9 — DONE (006, runId `20261217b`): E8 FINDING (parity+probe PASS 7005/0; 7/15=46.67%<9/15); E9 FINDING (signal NO; triggers 10; fixed_down 24; worsened_same 31>0)**; verify 702_1 PENDING | диагностика; причинность не заявлена; Level 2 PASS NOT ACCEPTED; следующее — решение OWNER/CEO о направлении |
 | HELD-OUT | 📄 S1 DONE (`80579b06…`); Q2–Q6 DECIDED; экзамен после research (S3 freeze/прогон PENDING) |
 | Voice fix | ✅ CONFIRMED (`002c9f5a…`); эталон — OWNER §18 |
 | N-01..N-03 | ⛔ OPEN; отдельные GO |

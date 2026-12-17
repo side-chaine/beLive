@@ -244,3 +244,5 @@
 | chain v3 STAGE1–4 (2026-12-17b) | `chain/2026-12-17b/chain-research-v3/` → `CEO-BRANCH/13-RESEARCH/CHAIN-2026-12-17b/` | `670b4b35…` / `c21f3714…` / `9b74fa23…` / `8c4e8ee6…` (009 — PASS С УСЛОВИЯМИ C1–C10) | **verified** |
 | E8/E9 PRE-REG | `research-detector-2026-12-17/e8e9/E8-E9-PREREG-2026-12-17.md` + `.json` → `13-RESEARCH/` | `b4997781381d9882762d721c08b0bc5052875d5303560d20b33367f3eb8cc3aa` / `0ed1e2474f5ee897165a579148714301b640863b1547ab1f3dc5bc63bc450855` | **verified** |
 | OWNER GO E8/E9 (точный SHA) | `research-detector-2026-12-17/e8e9/OWNER-GO-2026-12-17.md` | `5bfc64ba764fa102b0df543632cd0d9bd2231fa20900945c706e8e3c0b9bd286` (17.12 ~18:15; 006 запущен) | **verified** |
+| 006 E8/E9 REPORT — DONE (E8 FINDING; E9 FINDING) | `research-detector-2026-12-17/E8-E9-REPORT-2026-12-17.md` → `CEO-BRANCH/13-RESEARCH/` | `4f6a8cbb0042e22485cb4da670cd5eff1772ae374c597dfa58f0e035527695a6` (90 стр., 17 215 B) | **verified** |
+| E8/E9 result JSON (runId `20261217b`) | `research-detector-2026-12-17/e8e9/out/e8e9-result-20261217b.json` → `13-RESEARCH/` | `5d1012bec96f13eb0b47f0df79eb14a383a22dc70e355c468325c2012aea7029` | **verified** |
