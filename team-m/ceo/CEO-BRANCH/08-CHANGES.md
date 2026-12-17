@@ -1,6 +1,6 @@
 # 08 · CHANGES · журнал обновлений (что менялось и какие SHA)
 
-**as_of:** 2026-12-17T16:15+03:00 · **stateSha (актуальный):** `12b84621f101db610d9ffb1ebb3973b38686d338047de21a2c3acb50962327f6`
+**as_of:** 2026-12-17T16:35+03:00 · **stateSha (актуальный):** `a7e06603f06210170664b5628f434a74cb14c7bff34a7b4e50ff8b8616a058de`
 > Ветка `ceo-view`: commit — заполняет 007Git при пуше (пока «—»).
 
 | дата/время (MSK) | stateSha | что изменилось | zip SHA / commit |
@@ -61,7 +61,9 @@
 
 | 17.12 16:00 | `6a5ba752…` | **E2-SYN/E7 REPORT (`f78f0bbf…`, 607 стр.; JSON `2fcbdfc2…` не в ветке) + verify 702_1 `82e64a9e…` CONFIRMED (0 расхождений): FINDING** — цель SYN-07 sub−6 не достигнута ни одним плечом (все 178/2; A4 178/2 описательно); A1 0 изменений; A2/A3 регрессии; B1/B3–B6 регрессии; B2 контроль == baseline; SYN-08 без изменений (inherited 2/117; first-voiced 26.26 max); причинность не доказана (E3); рычаги не внедряем. **OWNER GO (~15:58): E3/E5 диагностика на A, выборка 10–15; pre-reg 006 → OWNER подтверждает.** +`13-RESEARCH/E2-SYN-E7-REPORT` и `702_1-E2-E7-VERIFY`; новых пунктов для CEO нет | commit `3cf9dd87` (007Git, 17.12 16:06) |
 
-| 17.12 16:15 | `12b84621…` | **E3/E5 PRE-REG (`58e9f5c5…` md / `08a3b2fe…` json, 152 стр.) + OWNER OK (~16:12) + RUN LAUNCHED (006, в работе):** выборка 15 A-окон (FTI/ITE/BTH 5/5/5; up5/down3/na7; octave 8/obs 7): ADJ-11, 26–29, 33, 38, 55, 59, 71, 75, 76, 80, 92, 93; pad ±5.0/±0.5; E3 ≥60% (≥9/15); E5 reproduced/partial/not; диагностика; результаты PENDING; +`13-RESEARCH/` (pre-reg md/json); новых пунктов для CEO нет | commit — (будет после push) |
+| 17.12 16:15 | `12b84621…` | **E3/E5 PRE-REG (`58e9f5c5…` md / `08a3b2fe…` json, 152 стр.) + OWNER OK (~16:12) + RUN LAUNCHED (006, в работе):** выборка 15 A-окон (FTI/ITE/BTH 5/5/5; up5/down3/na7; octave 8/obs 7): ADJ-11, 26–29, 33, 38, 55, 59, 71, 75, 76, 80, 92, 93; pad ±5.0/±0.5; E3 ≥60% (≥9/15); E5 reproduced/partial/not; диагностика; результаты PENDING; +`13-RESEARCH/` (pre-reg md/json); новых пунктов для CEO нет | commit `7e14f912` (007Git, 17.12 16:18) |
+
+| 17.12 16:35 | `a7e06603…` | **E3/E5 REPORT DONE (006, runId `20261217a`): E3 FINDING (8/15=53.33% < 60%; 7 AMBIGUOUS; `ambiguous_probes_both`; ветки onset_tail 2 / octave_down_prefer_harmonic 2 / fundamental_ok 4; FTI 1/5, ITE 3/5, BTH 4/5); E5 reproduced 9 / partial 6 / not 0 (down 3/3; «You ×3» partial вне ±0.5 с; MIDI-покрытие — ограничение);** причинность не заявлена; verify 702_1 — PENDING; +`13-RESEARCH/E3-E5-REPORT` + `e3e5-result-20261217a.json` (`5003f4c1…`/`f46ab765…`); новых пунктов для CEO нет | commit — (будет после push) |
 
 ## Как узнать, что устарело
 - Сравните `stateSha` в сообщении/пинге с `stateSha` в `00-README.md`/`01-STATE.md`.

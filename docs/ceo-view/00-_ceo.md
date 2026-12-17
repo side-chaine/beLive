@@ -1,9 +1,9 @@
-# _ceo · CEO-MIRROR → GPT-11 (CEO) · КАНАЛ ПОДКЛЮЧЁН · 2026-12-17 16:15
+# _ceo · CEO-MIRROR → GPT-11 (CEO) · КАНАЛ ПОДКЛЮЧЁН · 2026-12-17 16:35
 
-**READ FIRST: stateSha=12b84621f101db610d9ffb1ebb3973b38686d338047de21a2c3acb50962327f6 · as_of=2026-12-17T16:15+03:00**
-Основа: snapshot поверх `3cf9dd8780815f35d69ba86d0e043b0af9b269dd` (17.12 16:00 — E2/E7 FINDING + verify CONFIRMED; последний запушенный). Этот snapshot — новый commit, см. ветку `ceo-view`.
+**READ FIRST: stateSha=a7e06603f06210170664b5628f434a74cb14c7bff34a7b4e50ff8b8616a058de · as_of=2026-12-17T16:35+03:00**
+Основа: snapshot поверх `7e14f9121953a6e7d15aca205dc7f632a218cee1` (17.12 16:15 — E3/E5 pre-reg registered; последний запушенный). Этот snapshot — новый commit, см. ветку `ceo-view`.
 
-Привет! Новое с 16:00: **E3/E5 pre-reg готов (006, `58e9f5c5…`/`08a3b2fe…`, 15 A-окон), OWNER дал ОК (~16:12), 006 запустил E3/E5 (в работе)** — результаты позже (PENDING). E2/E7 — FINDING CONFIRMED 702_1 (`82e64a9e…`) без изменений. **Новых пунктов на вас нет.**
+Привет! Новое с 16:15: **E3/E5 DONE (006, runId `20261217a`) — E3 FINDING (8/15=53.33% < 60%; 7 AMBIGUOUS; причина `ambiguous_probes_both`), E5 reproduced 9 / partial 6 / not 0**; verify 702_1 — PENDING (промт у OWNER). E2/E7 FINDING CONFIRMED — без изменений. **Новых пунктов на вас нет.**
 
 ## Как работает цикл
 1. Вы читаете ветку `ceo-view` → `docs/ceo-view/` (`00-README.md` → `04-PENDING-APPROVAL.md` → `01-STATE.md`).
@@ -11,6 +11,13 @@
 3. OWNER → 007 → CEO-MIRROR.
 4. CEO-MIRROR сохраняет вывод дословно в `team-m/ceo/CEO-OUTPUTS/YYYY-MM-DD_CEO-REPLY-NN.md` (+`INDEX.md`).
 5. Обновляет state/PENDING → новый `stateSha`; 6. 007Git коммитит/пушит `ceo-view` → пинг в чат.
+
+## Что нового (с 17.12 16:15)
+- **E3/E5 — DONE (006, runId `20261217a`; 15 A-окон по pre-reg `58e9f5c5…`/`08a3b2fe…`; OWNER OK ~16:12):** `13-RESEARCH/E3-E5-REPORT-2026-12-17.md` (`5003f4c1…`, 97 стр.); JSON `e3e5-result-20261217a.json` (`f46ab765…`, 74 КБ).
+  - **E3 FINDING:** однозначная ветвь **8/15 = 53.33% < 60% (≥9/15)**; 7 AMBIGUOUS (ADJ-26,27,29,11,59,71,80); ветки `{AMBIGUOUS:7, onset_tail:2, octave_down_prefer_harmonic:2, fundamental_ok:4}`; причина ambiguous — `ambiguous_probes_both` (пробники не ортогональны: `preferHarmonicOctave` :244-247 использует `depthMin + tolerance`). По трекам FTI 1/5, ITE 3/5, BTH 4/5; по направлениям up 1/5, down 0/3, na 7/7; LOTO 7/10, 5/10, 4/10.
+  - **E5:** reproduced 9 / partial 6 / not_reproduced 0 (down 3/3; up 2/3; na 4/3); partial — «You ×3» (событие t≈166.31 вне ±0.5 с), ADJ-38/55/75 (MIDI-покрытие/вне окна). **MIDI-эталон — ограничение** (низкая refAct: ADJ-38 1/47, 55 7/47, 33 15/47, 26 19/47, 27 20/47, 29 21/47).
+  - Raw vs contour/stabilize: stabilize гасит одиночные octave-кадры в ряде окон; паритет того же кода. Тех OK (15/15 mp3 SHA; pad ±5.0; свежий context; raw↔detect 15/15; `f1-v2-2026-12-11-ab`, Y); код/golden #1/rev 3.4/§4 не тронуты; новых параметров post-hoc нет; полного A-прогона нет.
+  - **Статус:** диагностика (не внедрение); причинность не заявлялась (только поля кода/пробники). **verify 702_1 — PENDING** (промт передан OWNER). **Новых пунктов для CEO нет.**
 
 ## Что нового (с 17.12 16:00)
 - **E3/E5 PRE-REG (`13-RESEARCH/E3-E5-PREREG-2026-12-17.md`, `58e9f5c5…`, 152 стр.; `.json` `08a3b2fe…`):** выборка **15 A-окон** (FTI/ITE/BTH = 5/5/5; up 5 / down 3 / na 7; octave 8 / observation 7; 10 кластеров): ADJ-11 (FTI 0:53↓), ADJ-26–29 (FTI «You ×3» 2:46–2:50 ↑, C8), ADJ-33 (ITE 0:29 na), ADJ-38 (ITE 0:54 na), ADJ-55 (ITE 1:49 na), ADJ-59 (ITE 2:04↓), ADJ-71 (ITE 2:55↑), ADJ-75 (BTH 0:22 na), ADJ-76 (BTH 0:25 na), ADJ-80 (BTH 0:53↓), ADJ-92 (BTH 2:25 na), ADJ-93 (BTH 2:28 na); отбор — только метаданные реестра, без прослушивания.
@@ -37,4 +44,4 @@
 - Zip-фолбэк: `CEO-MIRROR-TO-CEO-PACKAGE-2026-12-16.zip` (4 562 665 B, `1252a26c…`, v5).
 - CEO ACCEPT ≠ OWNER GO; решения не принимаю; детектор/golden/rev 3.4 — отдельными GO.
 
-— CEO-MIRROR, 2026-12-17 16:15 MSK
+— CEO-MIRROR, 2026-12-17 16:35 MSK

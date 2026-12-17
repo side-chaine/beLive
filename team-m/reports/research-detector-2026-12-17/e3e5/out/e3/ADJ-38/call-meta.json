@@ -1,76 +1,76 @@
 {
  "case": "ADJ-38",
- "runId": "20261217a",
+ "layer": "E3/E5",
  "runner": "e3_runner.mjs",
- "scriptSha": "1b5da6b4b5b79807746c2c833eaa68bcb605e4954befbc18945f7988f6908d88",
- "attempts": 1,
- "preReg": "team-m/reports/research-detector-2026-12-17/e3e5/E3-E5-PREREG-2026-12-17.md",
- "freshBrowserPerTrack": true,
- "freshContextPerCase": true,
- "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36",
- "reqOpts": {
+ "scriptSha": "907ecb8b8632a4b955c8d69cade65cb945eb76192a623f137c5c8d0d33cde3ad",
+ "runId": "20261217a",
+ "slice": {
+  "start_s": 49,
+  "dur_s": 10,
+  "wavSha256": "11ed147a5f203309e5765c43feeb741dddde20ecf66f0e7405ebacb6849deb19",
+  "f32Sha256": "553101d68e38a3d557da0ee870e3497d890a2d91bcb7323b4ea0f18123f3770b",
+  "mp3Sha256": "463178096bcbeb785cb036974b7cfc1ce528c00101015bbba9dec79ced745583",
+  "mp3ShaOk": true
+ },
+ "optsRequested": {
   "chunkSec": 0.25,
   "octMode": "off",
   "octaveDipLift": false
  },
- "effectiveOpts": {
-  "octMode": "off",
-  "chunkSec": 0.25,
-  "octaveDipLift": false
+ "identity": {
+  "optionsKeyRaw": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+  "optionsKeyDbg": "48000|2048|1024|off|harm1|res0|off|dbg1|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+  "optionsKeyEffective": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0"
  },
- "optionsKey": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
- "optionsKeyEffective": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
  "urlFlags": {
   "search": "",
-  "href": "http://localhost:3000/beLive/"
+  "href": "http://localhost:3000/beLive/",
+  "octmode": null,
+  "variant": null
  },
  "algorithmVersion": "f1-v2-2026-12-11-ab",
  "variant": "Y",
  "devDiagnostics": true,
- "slice": {
-  "dir": "e3e5/out/slices/ADJ-38/slice.wav",
-  "sha256": {
-   "slice.wav": "11ed147a5f203309e5765c43feeb741dddde20ecf66f0e7405ebacb6849deb19",
-   "slice.f32": "553101d68e38a3d557da0ee870e3497d890a2d91bcb7323b4ea0f18123f3770b"
-  },
-  "sliceStart": 49,
-  "sliceDur": 10,
-  "mp3ShaOk": true
+ "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36",
+ "freshBrowserPerWindow": true,
+ "freshContextPerWindow": true,
+ "pcm": {
+  "length": 480000,
+  "sampleRate": 48000
  },
+ "rowsLen": 467,
+ "directLen": 467,
  "parity": {
   "rowsLen": 467,
   "directLen": 467,
-  "lenEq": true,
-  "mismatches": 0,
-  "mmSamples": []
+  "mismatch": 0,
+  "maxAbsDiff": {
+   "midiF": 0,
+   "rms": 0,
+   "depth": 0
+  },
+  "timeMaxDiff": 0,
+  "examples": []
  },
- "stab": {
-  "stabChanged": 159,
-  "stabMidifChanged": 99
- },
- "contourMeta": {
-  "points": 467,
-  "segments": 83,
-  "notes": 17
- },
- "ms": 552,
- "pcmLen": 480000,
- "decodeRate": 48000,
- "asserts": {
-  "parityLenEq": true,
-  "parityZeroMismatch": true,
-  "urlSearchEmpty": true,
-  "variantY": true,
-  "sliceShaOk": true,
-  "rowsExpectedLen": true,
-  "optionsKeyHarm1Tol10": true,
-  "octFlagAllZero": true
- },
+ "octFlagValues": [
+  0
+ ],
+ "tauPickPresent": 455,
+ "stabRowsLen": 467,
+ "contourPoints": 467,
+ "contourSegments": 83,
+ "contourNotes": 17,
  "pageErrors": [],
+ "consoleErrors": [
+  "Failed to load resource: the server responded with a status of 401 ()",
+  "Failed to load resource: net::ERR_NETWORK_CHANGED"
+ ],
+ "ms": null,
  "sha256": {
-  "raw-rows.json": "3190d90792a5ffb5c2aaf21513df09d50605d663d59d4adf31bd36d14c3de457",
-  "frames.ndjson": "f14c634a680e197227a11a10980a05da374cad75092d1ffae651cb5bc3d8517f",
-  "stab-rows.json": "27e220890d94367d31b44118cd3c706f7b10bad4616b3266cafeb001d428af54",
-  "contour-points.json": "5b222554b637ce30110dd556ab5a63d8e5fec5161f53b15165787467bfccbb5f"
+  "raw-rows.json": "bedfd5944c7e284a10526882dbe1175a2fec906f0b0431cf176fded4ee7680be",
+  "direct-frames.json": "e01c69056c5800d4d5cac1263016a211eb3185d9415406f7b3cb67557245088d",
+  "frames.ndjson": "270fb55c5fd2be32291632db43cae9bf3739ddc3b56a288709ef5ac7633e368b",
+  "contour.json": "0d4d0d2fbe3fb4932cf0c0e249ebb3ab5e71ba88ab57642e7306ce38491a4e23",
+  "stab-rows.json": "9d184518204be4a1765f406585fb69493c6efa27580f9b83fc9b759a04c81c14"
  }
 }
