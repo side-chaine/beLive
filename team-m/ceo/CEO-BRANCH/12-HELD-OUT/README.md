@@ -21,20 +21,20 @@
 - Дословные §7.3/R6 — в плане; reference/pipeline/пороги фиксируются до прогона.
 - Метрики: N треков/сегментов/paired voiced frames, octave-like, sustained n≥3 observed vs expected ≥20; **пороги §4 — DRAFT**; INCONCLUSIVE при <5000 / <3 сегмента / <2 трека / пересечении.
 
-## Вопросы (ждут решений; **ответы нужны — новых GO у CEO нет**)
-- **Q1 (OWNER):** подтвердить пул 5 треков (Crawling, One Step Closer, Papercut, Points of Authority, With You) и что они **не использовались в baseline/тюнинге**; или выбрать «вне LP» (OWNER предоставляет трек/срез).
-- **Q2 (CEO):** k и правило сегментов (≥2 трека, ≥3 непересекающихся сегмента; предложение — целые треки или равные трети по duration-метаданным, без анализа контента).
-- **Q3 (CEO/OWNER):** reference для held-out — MIDI / второй трекер / pYIN comparator / OWNER-адъюдикация (вторично).
-- **Q4 (CEO/OWNER):** pipeline — F1 runtime R1+R0 / offline R+L / оба раздельно.
-- **Q5 (OWNER):** отдельный GO на excerpt-проход (PCM вне golden #1) и прогон.
-- **Q6 (CEO):** подтвердить, что пороги §4 остаются DRAFT и вердикт held-out — PASS/FAIL/INCONCLUSIVE по ним (не gate до review).
+## Вопросы — **[SUPERSEDED 17.12 15:10: Q2–Q6 DECIDED (CEO REPLY 10), Q1/Q5 закрыты OWNER GO; актуальное — раздел «Q2–Q6 DECIDED» ниже]**. История:
+- ~~Q1 (OWNER):~~ подтвердить пул 5 треков (Crawling, One Step Closer, Papercut, Points of Authority, With You) и что они **не использовались в baseline/тюнинге**; или выбрать «вне LP» (OWNER предоставляет трек/срез).
+- ~~Q2 (CEO):~~ k и правило сегментов (≥2 трека, ≥3 непересекающихся сегмента; предложение — целые треки или равные трети по duration-метаданным, без анализа контента).
+- ~~Q3 (CEO/OWNER):~~ reference для held-out — MIDI / второй трекер / pYIN comparator / OWNER-адъюдикация (вторично).
+- ~~Q4 (CEO/OWNER):~~ pipeline — F1 runtime R1+R0 / offline R+L / оба раздельно.
+- ~~Q5 (OWNER):~~ отдельный GO на excerpt-проход (PCM вне golden #1) и прогон.
+- ~~Q6 (CEO):~~ подтвердить, что пороги §4 остаются DRAFT и вердикт held-out — PASS/FAIL/INCONCLUSIVE по ним (не gate до review).
 
 ## Рекомендации 007 для CEO (не решения; для ответа на Q2/Q3/Q4/Q6)
 - **Q3 reference:** MIDI — основной; pYIN — только comparator (comparator-only); OWNER-адъюдикация — вторично.
 - **Q4 pipeline:** F1 runtime R1+R0 — primary; offline R/L — раздельной таблицей, не смешивать.
 - **Q2 k:** ≥3 трека **или** ≥3 сегмента × ≥1000 paired voiced frames из ≥2 треков.
 - **Q6:** пороги §4 **DRAFT — не менять**; вердикт по ним PASS/FAIL/INCONCLUSIVE, не gate.
-- **Позиция 702_1:** PLAN READY; требует решений Q1–Q6; pool manifest + commitment SHA — после подтверждения пула (Q1); измерения не начинаются до commitment и отдельного GO OWNER.
+- **Позиция 702_1 (история):** PLAN READY; pool manifest + commitment SHA выпущены (S1 DONE `80579b06…`).
 
 ## Остальные статусы (без изменений)
 A-корпус — ACCEPT · CONFIRMED WITH 1 FINDING (порог A MET; Level 2 PASS — NOT ACCEPTED; ADJ-45 NEEDS_REVIEW — за OWNER; schema v1.1 + clarification приняты); S — SYN PASS 9 / FAIL 3; F1 runtime — CONFIRMED + CEO ACCEPT (draft FAIL 11 PASS/1 FAIL SYN-08); QG v0.2.3 — DRAFT/DESIGN INPUT; RESEARCH-цепочка 001→002→001→009 идёт параллельно (read-only дизайн).

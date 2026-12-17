@@ -358,3 +358,18 @@
 - **Pregate (worktree `bbe315b`):** `tsc --noEmit` 0 ошибок ✓ (rc 0); `vite build` ✓ (rc 0). Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316) — тот же baseline; push не блокируют.
 - **Remote:** `ceo-view` = `bbe315b`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).
 
+
+---
+
+# Update 20 · 2026-12-17 15:10 MSK — CEO REPLY-10 registered (Q2–Q6 DECIDED, held-out exam after research), E2/E7 pre-reg SIGNED + manifest a2444ce1, 006 E2/E7 running
+
+- **GO:** OWNER OK через 007 ~15:12 (CEO REPLY-10 зарегистрирован: held-out Q2–Q6 DECIDED, стратегия — экзамен после research; E2/E7 pre-reg SIGNED, manifest `a2444ce1…`; state 17.12 15:10; push только `ceo-view`).
+- **Коммит:** `9b64ce41260bd7ebabf44a704d63fc99664c063d` (parent `bbe315b`), message `ceo-view snapshot 2026-12-17 15:10 MSK — CEO REPLY-10 registered (Q2–Q6 DECIDED, held-out exam after research), E2/E7 pre-reg SIGNED + manifest a2444ce1, 006 E2/E7 running`, tree `b9b3ad53146700a7011089e7a1fe5d9825dd300b`, 6 806 файлов / 120 601 298 B.
+- **Push:** OK `bbe315b..9b64ce4 ceo-view -> ceo-view` (marker `task=ceo-view-front-2026-12-17-f`); журнал `PUSH ALLOW … sha=9b64ce4…`.
+- **CEO-фронт:** CEO-BRANCH = 192 файла (было 191); `SHA256SUMS.txt` = `9f9e1bfe712e64f1882db4c287e28a130531decfe878d5970b3e99204a937dce` (188 записей, verify OK); docs/ceo-view = 197 записей (192 фронт + 5 архив).
+- **Проверка blob'ов (все через SHA256SUMS, `hash-object --no-filters`):** 188/188 совпали, 0 mismatches. Точечно: `01-STATE.md` = `c9cb233e…091bd0` ✓, `00-_ceo.md` = `41f36bf6…3927f4` ✓, `04-PENDING-APPROVAL.md` = `d884eef6…ce2cd` ✓, `03-OPEN-QUESTIONS.md` = `8428d423…6e6e4` ✓, `02-DECISIONS.md` = `6f878fce…f0385c` ✓, `08-CHANGES.md` = `0fcf2ff2…823fd16` ✓, `00-README.md` = `9930f180…ec2d2b0` ✓.
+- **stateSha:** живой `team-m/ceo/CEO-VIEW.md` = `c9cb233e83af1048103c8ab52863471170b673dd33b1db06b3fdbe7943091bd0` = `01-STATE.md`.
+- **Снапшот-проверки:** `docs/ceo-view/13-RESEARCH/E2-E7-PREREG-MANIFEST-2026-12-17.json` = `a2444ce1…beb951` ✓ (8 файлов в 13-RESEARCH); `team-m/ceo/CEO-OUTPUTS/2026-12-17_CEO-REPLY-10.md` = `2edb6821…5184398` ✓; `team-m/reports/ceo-outputs/2026-12-17_CEO-REPLY-10.md` = `2edb6821…` ✓ (`cmp` identical).
+- **Diff:** 29 `team-m/ceo`, 13 `team-m/reports`, 11 `docs/ceo-view`. Медиа/WAV/PNG нет; `src/` — 0 изменений; канон `c83c4ee`, dirty 465 (не тронут).
+- **Pregate (worktree на 9b64ce4):** `tsc --noEmit` 0 ошибок ✓ (rc 0); `vite build` ✓ (rc 0). Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316) — тот же baseline; push не блокируют.
+- **Remote:** `ceo-view` = `9b64ce4`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).

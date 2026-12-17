@@ -1,0 +1,57 @@
+{
+ "case": "SYN-08",
+ "arm": "B2",
+ "runId": "20261217a",
+ "scriptSha": "2028533e67750c0b600012d6af762c2dad83af8b660776151b59435fe870eed2",
+ "inputRaw": {
+  "path": "team-m/reports/quality-gate/f1rt/out/SYN-08/raw-frames.json",
+  "sha256": "a18a371a1530dab5f0d6990bc4384b28f1b6499acf57070175d2ce2f91d462b8",
+  "runsMatch": true
+ },
+ "steps": [
+  "product stabilizeFrames(rows,{octaveDipLift:false})"
+ ],
+ "rows": 350,
+ "frames": 350,
+ "points": 350,
+ "segments": 5,
+ "notes": 5,
+ "params": {
+  "sampleRateHz": 48000,
+  "hopSamples": 1024,
+  "confFloor": 0.12,
+  "lineConfFloor": 0.5,
+  "jumpCents": 300,
+  "confirmFrames": 2,
+  "gapBreakMs": 32,
+  "minNoteMs": 128,
+  "windowMs": 149.33333333333331,
+  "depthScale": 1,
+  "transitionMs": 0
+ },
+ "algorithmVersion": "f1-v2-2026-12-11-ab",
+ "identity": {
+  "sampleRateHz": 48000,
+  "hopSamples": 1024,
+  "frameSize": 2048,
+  "generation": 1,
+  "variant": "Y"
+ },
+ "optionsKeyFixed": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+ "sha256": {
+  "f1-frames.json": "31ff537a50140425cb483c1d11f7e683fcf901359b7e1205c2747fcf74d26fb8",
+  "f1-contour.json": "eb5ec695ccc775250b3ab2bbc753fa68725d56351907c23186b98dab820686f0"
+ },
+ "baselineSha256": {
+  "f1-frames.json": "31ff537a50140425cb483c1d11f7e683fcf901359b7e1205c2747fcf74d26fb8",
+  "f1-contour.json": "eb5ec695ccc775250b3ab2bbc753fa68725d56351907c23186b98dab820686f0"
+ },
+ "equalsBaseline": {
+  "frames": true,
+  "contour": true
+ },
+ "b2ControlOk": true,
+ "freshProcessPerArm": true,
+ "freshContextPerCase": "stateless pure recomputation per SYN",
+ "ms": null
+}

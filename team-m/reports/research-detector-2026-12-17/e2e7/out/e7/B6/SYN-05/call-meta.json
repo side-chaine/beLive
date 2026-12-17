@@ -1,0 +1,59 @@
+{
+ "case": "SYN-05",
+ "arm": "B6",
+ "runId": "20261217a",
+ "scriptSha": "2028533e67750c0b600012d6af762c2dad83af8b660776151b59435fe870eed2",
+ "inputRaw": {
+  "path": "team-m/reports/quality-gate/f1rt/out/SYN-05/raw-frames.json",
+  "sha256": "5c35cffb92f5a001f68186ee7140a733f477385f4f59d106984e9e9f57959577",
+  "runsMatch": true
+ },
+ "steps": [
+  "median-3 (±1, win 3 voiced)",
+  "gap-fill <=2 before===after",
+  "midiF snap ±6 st"
+ ],
+ "rows": 420,
+ "frames": 420,
+ "points": 420,
+ "segments": 4,
+ "notes": 4,
+ "params": {
+  "sampleRateHz": 48000,
+  "hopSamples": 1024,
+  "confFloor": 0.12,
+  "lineConfFloor": 0.5,
+  "jumpCents": 300,
+  "confirmFrames": 2,
+  "gapBreakMs": 32,
+  "minNoteMs": 128,
+  "windowMs": 149.33333333333331,
+  "depthScale": 1,
+  "transitionMs": 0
+ },
+ "algorithmVersion": "f1-v2-2026-12-11-ab",
+ "identity": {
+  "sampleRateHz": 48000,
+  "hopSamples": 1024,
+  "frameSize": 2048,
+  "generation": 1,
+  "variant": "Y"
+ },
+ "optionsKeyFixed": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+ "sha256": {
+  "f1-frames.json": "af37b42a9216930d78454d9413d7ff64a1a5f7974bd6bf4d14f726dde471f062",
+  "f1-contour.json": "3e46fd05b3087934b5bacae6b1ceaa96f9c24b83f6d8792a47612c39eccb15d9"
+ },
+ "baselineSha256": {
+  "f1-frames.json": "af37b42a9216930d78454d9413d7ff64a1a5f7974bd6bf4d14f726dde471f062",
+  "f1-contour.json": "3e46fd05b3087934b5bacae6b1ceaa96f9c24b83f6d8792a47612c39eccb15d9"
+ },
+ "equalsBaseline": {
+  "frames": true,
+  "contour": true
+ },
+ "b2ControlOk": null,
+ "freshProcessPerArm": true,
+ "freshContextPerCase": "stateless pure recomputation per SYN",
+ "ms": null
+}

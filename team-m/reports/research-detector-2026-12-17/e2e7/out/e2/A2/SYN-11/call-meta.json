@@ -1,0 +1,138 @@
+{
+ "case": "SYN-11",
+ "arm": "A2",
+ "layer": "F1RT",
+ "runId": "20261217a",
+ "trackId": "e2e7-A2-SYN-11-20261217a",
+ "generation": 1,
+ "desc": "tolerance:0.05 (preferHarmonicOctave default true)",
+ "attempts": 1,
+ "optsRequested": {
+  "chunkSec": 0.25,
+  "tolerance": 0.05
+ },
+ "optsEffective": {
+  "octMode": "off",
+  "chunkSec": 0.25,
+  "tolerance": 0.05,
+  "octaveDipLift": false
+ },
+ "optionsKey": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.05|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+ "optionsKeyParts": [
+  "48000",
+  "2048",
+  "1024",
+  "off",
+  "harm1",
+  "res0",
+  "off",
+  "dbg0",
+  "0.15",
+  "0.012",
+  "0.8",
+  "0.05",
+  "0.1",
+  "70",
+  "2",
+  "4",
+  "0.07",
+  "oct0",
+  "sub0",
+  "leg0",
+  "dip0",
+  "spk0"
+ ],
+ "optionsKeyExpected": {
+  "idx": 11,
+  "val": "0.05"
+ },
+ "overrideCheck": {
+  "index": 11,
+  "expected": "0.05",
+  "actual": "0.05",
+  "ok": true
+ },
+ "urlFlags": {
+  "search": "",
+  "href": "http://localhost:3000/beLive/",
+  "octmode": null,
+  "variant": null
+ },
+ "algorithmVersion": "f1-v2-2026-12-11-ab",
+ "variant": "Y",
+ "devDiagnostics": true,
+ "identity": {
+  "trackId": "e2e7-A2-SYN-11-20261217a",
+  "url": "blob:http://localhost:3000/7552bad6-54f1-4746-b990-2c7664110b37",
+  "optionsKey": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.05|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+  "sampleRateHz": 48000,
+  "hopSamples": 1024,
+  "frameSize": 2048,
+  "generation": 1
+ },
+ "identityKeys": [
+  "trackId",
+  "url",
+  "optionsKey",
+  "sampleRateHz",
+  "hopSamples",
+  "frameSize",
+  "generation"
+ ],
+ "identityHasContentHash": false,
+ "identityHasAlgorithmVersion": false,
+ "cleared": {
+  "clearF1Source": true,
+  "clearVocalsFramesCache": true,
+  "clearDecodedCache": true
+ },
+ "freshBrowserPerArm": true,
+ "freshContextPerCase": true,
+ "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36",
+ "rawLen": 289,
+ "framesLen": 289,
+ "pointsLen": 289,
+ "segmentsLen": 40,
+ "notesLen": 10,
+ "truthFrames": 289,
+ "wavSha256": "88d58b8e1820573de4be07931d904564adb1439ed7f1c769a556f3abf762e462",
+ "wavShaExpected": "88d58b8e1820573de4be07931d904564adb1439ed7f1c769a556f3abf762e462",
+ "wavShaOk": true,
+ "ms": {
+  "raw": 319,
+  "ensure": 3
+ },
+ "rawBeforeEnsure": true,
+ "stabilizeHits": 1,
+ "pauseFunctions": [
+  "stabilizeFrames"
+ ],
+ "readyEvents": 0,
+ "asserts": {
+  "wavShaOk": true,
+  "framesLenEqPointsLen": true,
+  "pointsLenEqTruthFrames": true,
+  "identitySampleRate": true,
+  "identityHop": true,
+  "identityFrameSize": true,
+  "identityGeneration": true,
+  "variantY": true,
+  "locationSearchEmpty": true,
+  "clearedAll": true,
+  "optionsKeyMatchesEffective": true,
+  "optionsKeyMatchesRaw": true,
+  "overrideApplied": true,
+  "optModeOctOff": true,
+  "optDip0": true,
+  "stabilizeHitsOne": true,
+  "pauseFunctionsStabilize": true,
+  "readyEventsZero": true
+ },
+ "pageErrors": [],
+ "consoleErrors": [],
+ "sha256": {
+  "raw-frames.json": "d3577a7f0090507392d2cf14a359eae88904596e3f64822159ca9d2e1b34e5fb",
+  "f1-frames.json": "c70479369e32d2198a1ef42146736e597ea66a94d4e2dc5fe86c7940d74460fa",
+  "f1-contour.json": "ee8ade8289ce6080ac0ea56fc4d5fe9e4cf2abdf56f1ae17180ec962c98e391f"
+ }
+}

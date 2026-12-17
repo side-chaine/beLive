@@ -1,0 +1,140 @@
+{
+ "case": "SYN-07",
+ "arm": "A2",
+ "layer": "F1RT",
+ "runId": "20261217a",
+ "trackId": "e2e7-A2-SYN-07-20261217a",
+ "generation": 1,
+ "desc": "tolerance:0.05 (preferHarmonicOctave default true)",
+ "attempts": 1,
+ "optsRequested": {
+  "chunkSec": 0.25,
+  "tolerance": 0.05
+ },
+ "optsEffective": {
+  "octMode": "off",
+  "chunkSec": 0.25,
+  "tolerance": 0.05,
+  "octaveDipLift": false
+ },
+ "optionsKey": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.05|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+ "optionsKeyParts": [
+  "48000",
+  "2048",
+  "1024",
+  "off",
+  "harm1",
+  "res0",
+  "off",
+  "dbg0",
+  "0.15",
+  "0.012",
+  "0.8",
+  "0.05",
+  "0.1",
+  "70",
+  "2",
+  "4",
+  "0.07",
+  "oct0",
+  "sub0",
+  "leg0",
+  "dip0",
+  "spk0"
+ ],
+ "optionsKeyExpected": {
+  "idx": 11,
+  "val": "0.05"
+ },
+ "overrideCheck": {
+  "index": 11,
+  "expected": "0.05",
+  "actual": "0.05",
+  "ok": true
+ },
+ "urlFlags": {
+  "search": "",
+  "href": "http://localhost:3000/beLive/",
+  "octmode": null,
+  "variant": null
+ },
+ "algorithmVersion": "f1-v2-2026-12-11-ab",
+ "variant": "Y",
+ "devDiagnostics": true,
+ "identity": {
+  "trackId": "e2e7-A2-SYN-07-20261217a",
+  "url": "blob:http://localhost:3000/65b174ba-8aa0-44c5-a6d9-62352aa81e1d",
+  "optionsKey": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.05|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+  "sampleRateHz": 48000,
+  "hopSamples": 1024,
+  "frameSize": 2048,
+  "generation": 1
+ },
+ "identityKeys": [
+  "trackId",
+  "url",
+  "optionsKey",
+  "sampleRateHz",
+  "hopSamples",
+  "frameSize",
+  "generation"
+ ],
+ "identityHasContentHash": false,
+ "identityHasAlgorithmVersion": false,
+ "cleared": {
+  "clearF1Source": true,
+  "clearVocalsFramesCache": true,
+  "clearDecodedCache": true
+ },
+ "freshBrowserPerArm": true,
+ "freshContextPerCase": true,
+ "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36",
+ "rawLen": 420,
+ "framesLen": 420,
+ "pointsLen": 420,
+ "segmentsLen": 6,
+ "notesLen": 4,
+ "truthFrames": 420,
+ "wavSha256": "9882160669ac77862c357f443758ed295050f6e0c479039515154c30303a6b08",
+ "wavShaExpected": "9882160669ac77862c357f443758ed295050f6e0c479039515154c30303a6b08",
+ "wavShaOk": true,
+ "ms": {
+  "raw": 501,
+  "ensure": 3
+ },
+ "rawBeforeEnsure": true,
+ "stabilizeHits": 1,
+ "pauseFunctions": [
+  "stabilizeFrames"
+ ],
+ "readyEvents": 0,
+ "asserts": {
+  "wavShaOk": true,
+  "framesLenEqPointsLen": true,
+  "pointsLenEqTruthFrames": true,
+  "identitySampleRate": true,
+  "identityHop": true,
+  "identityFrameSize": true,
+  "identityGeneration": true,
+  "variantY": true,
+  "locationSearchEmpty": true,
+  "clearedAll": true,
+  "optionsKeyMatchesEffective": true,
+  "optionsKeyMatchesRaw": true,
+  "overrideApplied": true,
+  "optModeOctOff": true,
+  "optDip0": true,
+  "stabilizeHitsOne": true,
+  "pauseFunctionsStabilize": true,
+  "readyEventsZero": true
+ },
+ "pageErrors": [],
+ "consoleErrors": [
+  "Failed to load resource: the server responded with a status of 401 ()"
+ ],
+ "sha256": {
+  "raw-frames.json": "f4734c7cb04cd6d41a560dae878fd91ba216b8a1e7b7751d07cb82d633e34e52",
+  "f1-frames.json": "fc8256bdc37be29120e61276e7ab38b3cf0b6cbdafd1e350bddbc1d27778a566",
+  "f1-contour.json": "8bfb08817a5a733d555636770053b6c15f849be999912343a9d2f5b54236d9ff"
+ }
+}

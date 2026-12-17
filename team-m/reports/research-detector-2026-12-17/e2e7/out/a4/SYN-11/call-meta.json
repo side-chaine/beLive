@@ -1,0 +1,76 @@
+{
+ "case": "SYN-11",
+ "arm": "A4",
+ "layer": "offline raw diagnostic (deepest-min; no stabilize/contour; no criteria)",
+ "runId": "20261217a",
+ "trackId": null,
+ "generation": null,
+ "desc": "offline deepest-min diagnostic: first local min <= depthMin+0 (tolerance:0), preferHarmonicOctave:false",
+ "attempts": 1,
+ "optsRequested": {
+  "chunkSec": 0.25,
+  "preferHarmonicOctave": false,
+  "tolerance": 0
+ },
+ "optsKey": "48000|2048|1024|off|harm0|res0|off|dbg0|0.15|0.012|0.8|0|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+ "optsKeyParts": [
+  "48000",
+  "2048",
+  "1024",
+  "off",
+  "harm0",
+  "res0",
+  "off",
+  "dbg0",
+  "0.15",
+  "0.012",
+  "0.8",
+  "0",
+  "0.1",
+  "70",
+  "2",
+  "4",
+  "0.07",
+  "oct0",
+  "sub0",
+  "leg0",
+  "dip0",
+  "spk0"
+ ],
+ "urlFlags": {
+  "search": "",
+  "href": "http://localhost:3000/beLive/",
+  "octmode": null,
+  "variant": null
+ },
+ "devDiagnostics": true,
+ "algorithmVersion": "f1-v2-2026-12-11-ab",
+ "freshBrowserPerArm": true,
+ "freshContextPerCase": true,
+ "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36",
+ "wavSha256": "88d58b8e1820573de4be07931d904564adb1439ed7f1c769a556f3abf762e462",
+ "wavShaExpected": "88d58b8e1820573de4be07931d904564adb1439ed7f1c769a556f3abf762e462",
+ "wavBytes": 1190458,
+ "framesLen": 289,
+ "truthFrames": 289,
+ "ms": {
+  "raw": 262
+ },
+ "asserts": {
+  "wavShaOk": true,
+  "framesLenEqTruth": true,
+  "locationSearchEmpty": true,
+  "optsKeyHarm0": true,
+  "optsKeyTolerance0": true,
+  "optsKeyOctModeOff": true,
+  "optsKeyDip0": true
+ },
+ "pageErrors": [],
+ "consoleErrors": [
+  "Failed to load resource: the server responded with a status of 401 ()",
+  "Failed to load resource: net::ERR_NETWORK_CHANGED"
+ ],
+ "sha256": {
+  "deepest-raw.json": "6f8b68ef903d86700043fd379b2d666adf6d4540e5c241cc6e739614f924ffd9"
+ }
+}
