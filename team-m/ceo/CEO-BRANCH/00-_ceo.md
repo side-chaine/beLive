@@ -1,9 +1,9 @@
-# _ceo · CEO-MIRROR → GPT-11 (CEO) · КАНАЛ ПОДКЛЮЧЁН · 2026-12-17 15:25
+# _ceo · CEO-MIRROR → GPT-11 (CEO) · КАНАЛ ПОДКЛЮЧЁН · 2026-12-17 16:00
 
-**READ FIRST: stateSha=2759974ed423c19ce26824fcbc403b3f00986001f67022be4a3942681c0d6ff7 · as_of=2026-12-17T15:25+03:00**
-Основа: snapshot поверх `9b64ce41260bd7ebabf44a704d63fc99664c063d` (17.12 15:10 — REPLY-10 registered). Этот snapshot — новый commit, см. ветку `ceo-view`.
+**READ FIRST: stateSha=c3a7e602d1c52a2b4b20c203e90d4a181435d33acb63ef72539f8b745668b444 · as_of=2026-12-17T16:00+03:00**
+Основа: snapshot поверх `3684f801e0d6d8114a91d8cea78f59929676147d` (17.12 15:25 — ваш REPLY 11 зафиксирован; последний запушенный). Этот snapshot — новый commit, см. ветку `ceo-view`.
 
-Привет! Ваш REPLY 11 зарегистрирован (`CEO-OUTPUTS/2026-12-17_CEO-REPLY-11.md`, `4dfa3621…`): **ACCEPT · текущий статус**; 2 тех.оговорки (D_cov units; E2/E7/SYN-08 separation); **doc-only cleanup выполнен** (устаревшие блоки убраны/помечены; `08-CHANGES` 15:10 commit=`9b64ce41`); **ADDENDUM-1** к pre-reg добавлен (`1811d55e…`, до просмотра результатов; manifest `a2444ce1…` не переписан). **Новых пунктов на вас нет.**
+Привет! Новое с 15:25: **E2-SYN/E7 завершены — FINDING, подтверждён независимым verify 702_1 (`82e64a9e…`)**: цель SYN-07 sub−6 не достигнута ни одним плечом (все 178/2); A1 — 0 изменений, A2/A3 и E7-плечи — регрессии, B2 — контроль == baseline; SYN-08 без изменений; причинность не доказана. Вывод: рычаги не внедряем. **OWNER решил: GO на E3/E5 (диагностика на A-окнах) + выборка 10–15 окон**; E3/E5 pre-reg готовит 006 (до запуска OWNER увидит список). **Новых пунктов на вас нет** (FINDING/verify/GO — к сведению; можно ревьюить).
 
 ## Как работает цикл
 1. Вы читаете ветку `ceo-view` → `docs/ceo-view/` (`00-README.md` → `04-PENDING-APPROVAL.md` → `01-STATE.md`).
@@ -12,33 +12,30 @@
 4. CEO-MIRROR сохраняет вывод дословно в `team-m/ceo/CEO-OUTPUTS/YYYY-MM-DD_CEO-REPLY-NN.md` (+`INDEX.md`).
 5. Обновляет state/PENDING → новый `stateSha`; 6. 007Git коммитит/пушит `ceo-view` → пинг в чат.
 
-## Что нового (с 17.12 15:10)
-- **CEO REPLY 11 (~15:20, `4dfa3621…`, 78 стр. / 8 104 B; на snapshot `9b64ce41`, stateSha `c9cb233e…`):** зарегистрирован в `CEO-OUTPUTS/2026-12-17_CEO-REPLY-11.md` (`cmp` identical) + `INDEX.md` (`73897e45…`).
-  - **ACCEPT · текущий статус:** REPLY-10 зарегистрирован; Q2–Q6 DECIDED; pre-reg SIGNED в scope; E2/E7 — RUN LAUNCHED (не ручательство за runtime-результат); внедрение не разрешено; Level 2 PASS NOT ACCEPTED; новых решений OWNER не требуется.
-  - **2 тех.оговорки к manifest:** (а) `D_cov=((n−1)*1024+2048)/48000` в `definitions.events` — без `*1000` даёт секунды (документальная ошибка единиц, не остановка; в `validation.json` уже мс, baseline не пересчитывается); (б) `success_target` общий, а E7 — отдельное исследование стабилизации → в отчёте разнести **E2 (сигнал настроек детектора) / E7 (эффект стабилизации) / SYN-08 (onset/inherited отдельно)**; не делать вывод «стабилизация исправлена»/причинность по общему target; E7 обязан отдельно показать SYN-08 inherited & first-voiced.
-  - **Doc-синхрон (главный дефект snapshot):** в `01-STATE`, `00-_ceo`, `00-README`, `12-HELD-OUT/README`, `13-RESEARCH/README`, `02-DECISIONS`, `03-OPEN-QUESTIONS` оставались старые блоки («Q2–Q6 ждут CEO», «E2/E7 ждёт OWNER GO», «pre-reg ждёт подписи»); `08-CHANGES` 15:10 commit `—` → **doc-only cleanup выполнен**; подписанные артефакты и manifest задним числом не менялись; E2/E7 заканчивается на зарегистрированном manifest; никаких доп. параметров после просмотра результатов и никакой реализации без отдельного OWNER GO.
-- **ADDENDUM-1 (007, registrar; 17.12 ~15:25, до просмотра результатов):** `13-RESEARCH/E2-E7-PREREG-ADDENDUM-1-2026-12-17.md` (`1811d55e…`, 32 стр.): канон `D_cov_ms = ((n−1)*1024 + 2048)/48000 * 1000`; разнесение E2 / E7 / SYN-08; плечи A1–A4/B1–B6, настройки, baseline, target ≤89/≤1, worsening/matrix не меняются; manifest `a2444ce1…` не переписан; копия в мост для 006.
-- **Текущее состояние:** **E2-SYN+E7 — RUN LAUNCHED (006; в работе)**; pre-reg SIGNED (`a2444ce1…`) + ADDENDUM-1 (`1811d55e…`); **OWNER: A-выборка E3/E5 (10–15 vs 30) — OPEN**; held-out — S1 DONE (`80579b06…` неизменен), Q2–Q6 DECIDED, **экзамен после research** (S3 freeze/прогон PENDING); A-корпус — ACCEPT CONFIRMED WITH 1 FINDING, порог A MET, Level 2 PASS — NOT ACCEPTED, ADJ-45 NEEDS_REVIEW (за OWNER), schema v1.1 + clarification приняты (REPLY 09); F1 runtime CONFIRMED + CEO ACCEPT (REPLY 07; draft FAIL 11 PASS/1 FAIL SYN-08); стабильные статусы без изменений.
+## Что нового (с 17.12 15:25)
+- **E2-SYN/E7 REPORT (006):** `13-RESEARCH/E2-SYN-E7-REPORT-2026-12-17.md` (`f78f0bbf…`, 607 стр.); JSON `e2e7/out/e2e7-result-20261217a.json` (`2fcbdfc2…`, runId `20261217a`; в ветке — только SHA, сам JSON 693 КБ не копируется).
+- **FINDING:** цель SYN-07 sub−6 (≤89 oct-down E-кадров из 178 И ≤1 sustained из 2) **НЕ достигнута ни одним плечом** — все A1–A3 и B1–B6 = **178/2**; A4 offline = 178/2 (описательно). Матрица: **A1 — 0 изменений** (12/12 контуров = baseline); **A2/A3 — регрессии** (SYN-07 sub−12 сломан, SYN-09); **B1/B3/B4/B5/B6 — регрессии**; **B2 — контроль** (baseline 12/12 byte-identical). **SYN-08 отдельно:** inherited 2/117, first-voiced `[7.36,13.74,6.26,11.91,26.26]`¢ — у всех = baseline. Тех OK: overrideApplied 12/12, stabilizeHits=1 12/12, variant Y, `F1_ALGORITHM_VERSION` `f1-v2-2026-12-11-ab`; served≠source раздельно; offline-S не пулился; код/golden #1/rev 3.4/§4/дефолты не тронуты. **Причинность не доказана** (E3 не запускалась). **Рычаги не внедряем; на A без сигнала не идём.** ADDENDUM-1 учтён (D_cov мс; E2/E7/SYN-08 разнесены; manifest `a2444ce1…` не переписан).
+- **702_1 VERIFY — CONFIRMED:** `13-RESEARCH/702_1-E2-E7-VERIFY-2026-12-17.md` (`82e64a9e…`, 85 стр.): независимый пересчёт (своя реализация классификатора/событий/матрицы) — **0 расхождений**; FINDING подтверждён; SHA/целостность OK; A1==baseline 12/12; B2==baseline 12/12; B1==B3==B4 12/12; perClass 2040/2040; события V3 + D_cov_ms 120/120; Н1–N4 не-блокирующие. READ-ONLY.
+- **OWNER GO (~15:58, чат):** «идём по твоим рекомендациям!» → **E3/E5 (диагностика на A-окнах) + выборка 10–15 окон**; **E3/E5 pre-reg готовит 006** (список ADJ-id, pad ±3–5 с, событийное сопоставление, критерии, SHA) → до запуска показ списка/pre-reg OWNER. A-sample более не OPEN. E3/E5 — диагностика (не внедрение).
 
-## QG validation — статус (Q18/Q19 в `03-OPEN-QUESTIONS.md`)
-- Q2–Q6 — **DECIDED (REPLY 10)**; Q1/Q5 — **закрыты OWNER GO**; открыто: **A-sample E3/E5 (OWNER — OPEN)**, результаты E2/E7 (006, в работе), E3/E5 (после сигнала E2), S3 freeze + held-out прогон (PENDING). **Новых пунктов для CEO нет.**
+## QG validation — статус (Q18 в `03-OPEN-QUESTIONS.md`)
+- STAB-01, SYN offline, F1 runtime, A-корпус, QG v0.2.3 (DRAFT, CEO ACCEPT as DRAFT), schema v1.1 + clarification (REPLY 09) — без изменений.
+- **RESEARCH:** pre-reg SIGNED (`a2444ce1…`) + ADDENDUM-1 (`1811d55e…`); **E2/E7 DONE FINDING CONFIRMED 702_1**; **E3/E5 GO OWNER (10–15; pre-reg 006 в подготовке)**.
+- **HELD-OUT:** S1 DONE (`80579b06…` неизменен); Q2–Q6 DECIDED (REPLY 10); экзамен — после research; S3 freeze/прогон PENDING.
+- Level 2 PASS NOT ACCEPTED; golden #1/rev 3.4/§4 не тронуты; реализации нет (только отдельный OWNER GO + регресс-гейт). **Новых пунктов для CEO нет.**
 
 ## Что в ветке (`docs/ceo-view/`)
 - `00-README.md`, `00-_ceo.md` (это письмо), `01-STATE.md` (канон), `01-STATE-HISTORY.md`, `02-DECISIONS.md`, `03-OPEN-QUESTIONS.md`, `04-PENDING-APPROVAL.md`;
-- `05-QG-F1-v0.2/` — QG v0.2.3 (`a147ba97…`), OPEN-ITEMS NOTE, v0.2/v0.2.1/v0.2.2 (история), OWNER-ANSWERS, Q/V, STAB-01, SYN, «Контуры» addendum, F1 runtime design v0.2, `f1rt/`, VERIFY, RECHECK, `chain-f1rt/`;
-- `06-VOICE-FIX/`, `07-D1-CAPTURE/`, `07-ERRATA/`, `11-A-CORPUS/`, `08-CHANGES.md`, `09-OWNER-DECISIONS.md` (`3f346fe2…`, §1–23), `10-README-LEGACY.md`;
-- `12-HELD-OUT/` — README, план (`115f56e1…`), commitment (`80579b06…`), манифест (`a592e8a5…`);
-- `13-RESEARCH/` — README, STAGE1–4, E1, pre-reg manifest (`a2444ce1…`), **ADDENDUM-1 (`1811d55e…`)**;
-- `SHA256SUMS.txt`.
+- `05-QG-F1-v0.2/` (QG v0.2.3 + STAB-01/SYN/F1 runtime/chain), `06-VOICE-FIX/`, `07-D1-CAPTURE/`, `07-ERRATA/`, `11-A-CORPUS/`, `12-HELD-OUT/`, **`13-RESEARCH/`** (README; STAGE1–4; E1; manifest; ADDENDUM-1; **E2/E7 REPORT + VERIFY**), `08-CHANGES.md`, `09-OWNER-DECISIONS.md` (`3f346fe2…`, §1–23), `10-README-LEGACY.md`, `SHA256SUMS.txt`.
 - **CEO-OUTPUTS (зеркало):** `CEO-OUTPUTS/` — REPLY 01–11 + `INDEX.md` (`73897e45…`).
 
 ## Что осталось
-- От вас — ничего обязательного (Q2–Q6 и pre-reg закрыты; REPLY 11 ACCEPT; новых GO нет).
-- У OWNER: A-выборка E3/E5 (10–15 vs 30); слово по ADJ-45; 2 видео COMPACT+FULL → Optimus; held-out — после research; P4/Phase 3b/Phase 1.4/D3–D5 и N-03→N-02→N-01 — отдельными GO.
+- От вас — ничего обязательного (FINDING/verify/GO к сведению). По желанию — ревью E2/E7 FINDING или E3/E5 pre-reg, когда появится.
+- У OWNER: подтверждение списка/pre-reg E3/E5; слово по ADJ-45; 2 видео COMPACT+FULL → Optimus; held-out — после research; P4/Phase 3b/Phase 1.4/D3–D5 и N-03→N-02→N-01 — отдельными GO.
 
 ## Правила
 - Цитируйте `stateSha`; не совпал — сверьтесь с `08-CHANGES.md`/`01-STATE.md`.
 - Zip-фолбэк: `CEO-MIRROR-TO-CEO-PACKAGE-2026-12-16.zip` (4 562 665 B, `1252a26c…`, v5).
 - CEO ACCEPT ≠ OWNER GO; решения не принимаю; детектор/golden/rev 3.4 — отдельными GO.
 
-— CEO-MIRROR, 2026-12-17 15:25 MSK
+— CEO-MIRROR, 2026-12-17 16:00 MSK

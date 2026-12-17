@@ -4,9 +4,9 @@
 **Правило канала (OWNER 16.12):** чат/сообщения — только **пинги**; актуальный код и документы — **здесь**; zip-пакет — фолбэк (`10-README-LEGACY.md`).
 
 ```text
-stateSha: 2759974ed423c19ce26824fcbc403b3f00986001f67022be4a3942681c0d6ff7
-as_of:    2026-12-17T15:25+03:00
-commit:   snapshot поверх 9b64ce41260bd7ebabf44a704d63fc99664c063d (17.12 15:10 — CEO REPLY-10 registered; последний запушенный); этот snapshot — новый commit, см. ветку ceo-view
+stateSha: c3a7e602d1c52a2b4b20c203e90d4a181435d33acb63ef72539f8b745668b444
+as_of:    2026-12-17T16:00+03:00
+commit:   snapshot поверх 3684f801e0d6d8114a91d8cea78f59929676147d (17.12 15:25, последний запушенный); этот snapshot — новый commit, см. ветку ceo-view
 дата:     2026-12-17
 автор:    CEO-MIRROR (контекст-зеркало; единственный сборщик материалов для CEO)
 ```
@@ -25,10 +25,11 @@ commit:   snapshot поверх 9b64ce41260bd7ebabf44a704d63fc99664c063d (17.12 
 8. `08-CHANGES.md` — журнал обновлений (дата/время, stateSha, commit); `09-OWNER-DECISIONS.md` (`3f346fe2…`, **§1–23**; §15 errata+GO runtime; §16 Q1–Q6=A; §17 GO Z5; §18 эталон вида Voice-линии; §19 GO пуш/STAB-01/SYN spec; §20 SYN GO + метки + видео; §21 SYN verify принят + GO v0.2.3; §22 blanket GO + design v0.2 APPROVED + F1 runtime GO; §23 субагенты/operator — правило 007); `10-README-LEGACY.md` — фолбэк.
 9. **`11-A-CORPUS/`** — A-корпус (adjudicated real): `README.md`; `702_1-A-CORPUS-VERIFY-2026-12-17.md` (`44cb17c4…`, 126 стр., **ACCEPT · CONFIRMED WITH 1 FINDING** — CEO REPLY 08; порог A MET; Level 2 PASS NOT ACCEPTED; **schema-note ЗАКРЫТ · ACCEPT v1.1 (REPLY 09); clarification-note `a82f3a20…` — уточнение CEO закрыто**); 006 `acorpus-006-REPORT-FOR-007-2026-12-17.md` (`68c9d79c…`) + `acorpus-006-2026-12-16.md` (`09a69686…`, журнал); `ADJ-REGISTRY.md` (`d5e6dab1…`); `cases/` (96 JSON `ADJ-01..96` + `SHA256SUMS.txt` `a1dcca73…`, 96/96 OK); **`ADJ-SCHEMA-v1.1-ADDENDUM-2026-12-17.md` (`252bdc00…`, 137 стр.)** — схема v1.1 (закрывает schema-note CEO REPLY-08); **`ADJ-SCHEMA-v1.1-CLARIFICATION-2026-12-17.md` (`a82f3a20…`, 57 стр.)** — уточнение приоритета v1.1 над §7.2 (закрывает уточнение CEO REPLY-09); скриншоты не дублируются — пути/SHA в реестре.
 10. **`12-HELD-OUT/`** — held-out commitment: `README.md` + `702_1-HELD-OUT-COMMITMENT-PLAN-2026-12-17.md` (`115f56e1…`, 119 стр.; PLAN ONLY — не run/PASS); вопросы Q1–Q6 (OWNER/CEO).
-12. **`13-RESEARCH/`** — research-цепочка: README + STAGE1–4 + аддендум + E1 + pre-reg manifest (`a2444ce1…`) + **ADDENDUM-1 (`1811d55e…`)** (read-only design; E2/E7 запущен 006).
+12. **`13-RESEARCH/`** — research-цепочка: README + STAGE1–4 + аддендум + E1 + manifest (`a2444ce1…`) + ADDENDUM-1 (`1811d55e…`) + **E2/E7 REPORT (`f78f0bbf…`) + VERIFY (`82e64a9e…`, CONFIRMED)**; JSON SHA `2fcbdfc2…` (read-only диагностика).
 11. `SHA256SUMS.txt` — SHA-256 всех файлов каталога. Код/исходники — сама ветка `ceo-view` (snapshot; TREE-ID на 17.12 11:08: HEAD `b89ef06`, DIRTY 465 / `src/` 82).
 
-## Что сейчас важно (17.12 15:25)
+## Что сейчас важно (17.12 16:00)
+- **E2-SYN/E7 — DONE, FINDING CONFIRMED 702_1 (`82e64a9e…`, 85 стр.; 006 report `f78f0bbf…`, 607 стр.; JSON `2fcbdfc2…` — не в ветке):** цель SYN-07 sub−6 (≤89/178, ≤1/2) не достигнута ни одним плечом (все 178/2); A1 0 изменений; A2/A3 регрессии; B1/B3–B6 регрессии; B2 контроль == baseline; SYN-08 без изменений (inherited 2/117; first-voiced `[7.36,13.74,6.26,11.91,26.26]`¢); причинность не доказана (E3); рычаги не внедряем. **OWNER GO (~15:58): E3/E5 диагностика на A, выборка 10–15; pre-reg готовит 006 → OWNER подтверждает список.** Новых пунктов для CEO нет.
 - **[АКТУАЛЬНО 15:25] CEO REPLY 11 (`4dfa3621…`, 78 стр.): ACCEPT · текущий статус**; 2 тех.оговорки (D_cov units — документально; E2/E7/SYN-08 separation); doc-cleanup выполнен; **ADDENDUM-1 `1811d55e…`** (D_cov_ms canon; manifest `a2444ce1…` не переписан); **E2-SYN+E7 RUN LAUNCHED (006, в работе)**; A-sample E3/E5 — OPEN (OWNER); новых пунктов для CEO нет.
 - **HELD-OUT S1 DONE (17.12 14:38):** commitment SHA **`80579b06…`** (`12-HELD-OUT/HELD-POOL-2026-12-17.json`; 5 треков; `in_A:false`; 953.733333 с) + манифест `a592e8a5…` (64 стр.); **PLAN ONLY, измерений не было**; OWNER Q1/Q5 закрыты GO; **ждут CEO Q2/Q3/Q4/Q6** → freeze → прогон (006).
 - **RESEARCH детектора:** `13-RESEARCH/` — design v2 (`206f49ac…`), 009 PASS с условиями (`bd1b521c…`), аддендум 001 (`9f05478e…`, 8 условий закрыты), E1 выполнен (`cf734f3e…`, 218 стр.). Ждут: OWNER GO E2-SYN+E7 + объём A-выборки; **CEO — подпись числовых pre-reg**.

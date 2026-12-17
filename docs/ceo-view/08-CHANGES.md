@@ -1,6 +1,6 @@
 # 08 · CHANGES · журнал обновлений (что менялось и какие SHA)
 
-**as_of:** 2026-12-17T15:25+03:00 · **stateSha (актуальный):** `2759974ed423c19ce26824fcbc403b3f00986001f67022be4a3942681c0d6ff7`
+**as_of:** 2026-12-17T16:00+03:00 · **stateSha (актуальный):** `6a5ba752db3732f6b058a058f20467273e19b7aa9a4ea0b20ac8349676dd93c2`
 > Ветка `ceo-view`: commit — заполняет 007Git при пуше (пока «—»).
 
 | дата/время (MSK) | stateSha | что изменилось | zip SHA / commit |
@@ -57,7 +57,9 @@
 
 | 17.12 15:10 | `c9cb233e…` | **CEO REPLY 10 (`2edb6821…`, 146 стр.) зарегистрирован:** held-out **Q2–Q6 DECIDED** (k=5 весь пул/целые треки; MIDI основной + pYIN comparator; F1 runtime R1+R0; §4 DRAFT) + стратегия (экзамен **после research**; S3 freeze/прогон PENDING; commitment `80579b06…` неизменен); **E2/E7 pre-reg SIGNED** (target SYN-07 sub−6: ≤89/≤1; worsening/matrix; arms A1–A4/B1–B6; manifest `a2444ce1…`); **E2-SYN+E7 RUN LAUNCHED (006, в работе)**; A-выборка E3/E5 — OPEN (OWNER); +`13-RESEARCH/E2-E7-PREREG-MANIFEST-2026-12-17.json`; новых пунктов для CEO нет | commit `9b64ce41` (007Git, 17.12 15:04) |
 
-| 17.12 15:25 | `2759974e…` | **CEO REPLY 11 (`4dfa3621…`, 78 стр.): ACCEPT · текущий статус**; 2 тех.оговорки (D_cov units — документальная; E2/E7/SYN-08 separation); **doc-only cleanup** (устаревшие блоки в 01-STATE/00-_ceo/00-README/12-HELD-OUT/13-RESEARCH/02-DECISIONS/03-OPEN-QUESTIONS; 08-CHANGES 15:10 commit=`9b64ce41`); **ADDENDUM-1 `1811d55e…`** (до просмотра результатов; manifest `a2444ce1…` не переписан); E2/E7 RUN LAUNCHED (006, в работе); A-sample E3/E5 — OPEN (OWNER); новых пунктов для CEO нет | commit — (будет после push) |
+| 17.12 15:25 | `2759974e…` | **CEO REPLY 11 (`4dfa3621…`, 78 стр.): ACCEPT · текущий статус**; 2 тех.оговорки (D_cov units — документальная; E2/E7/SYN-08 separation); **doc-only cleanup** (устаревшие блоки в 01-STATE/00-_ceo/00-README/12-HELD-OUT/13-RESEARCH/02-DECISIONS/03-OPEN-QUESTIONS; 08-CHANGES 15:10 commit=`9b64ce41`); **ADDENDUM-1 `1811d55e…`** (до просмотра результатов; manifest `a2444ce1…` не переписан); E2/E7 RUN LAUNCHED (006, в работе); A-sample E3/E5 — OPEN (OWNER); новых пунктов для CEO нет | commit `3684f80` (007Git, 17.12 15:24) |
+
+| 17.12 16:00 | `6a5ba752…` | **E2-SYN/E7 REPORT (`f78f0bbf…`, 607 стр.; JSON `2fcbdfc2…` не в ветке) + verify 702_1 `82e64a9e…` CONFIRMED (0 расхождений): FINDING** — цель SYN-07 sub−6 не достигнута ни одним плечом (все 178/2; A4 178/2 описательно); A1 0 изменений; A2/A3 регрессии; B1/B3–B6 регрессии; B2 контроль == baseline; SYN-08 без изменений (inherited 2/117; first-voiced 26.26 max); причинность не доказана (E3); рычаги не внедряем. **OWNER GO (~15:58): E3/E5 диагностика на A, выборка 10–15; pre-reg 006 → OWNER подтверждает.** +`13-RESEARCH/E2-SYN-E7-REPORT` и `702_1-E2-E7-VERIFY`; новых пунктов для CEO нет | commit — (будет после push) |
 
 ## Как узнать, что устарело
 - Сравните `stateSha` в сообщении/пинге с `stateSha` в `00-README.md`/`01-STATE.md`.
