@@ -1,0 +1,103 @@
+{
+  "chain_id": "chain-octave-questions-2026-12-18",
+  "created_at": "2026-12-18T01:22:00+03:00",
+  "owner_go": "OWNER 18.12 ~01:10: бриф 702_1 -> цепочка 001->002->001->009 -> бриф CEO -> возможно operator",
+  "input_packet": {
+    "path_md": "team-m/reports/quality-gate/octave-jumps-2026-12-18/702_1-CHAIN-OCTAVE-PREP-2026-12-18.md",
+    "sha256_md": "0f8fd9cb2d9c05ad35d83bc4ec2ffef485becfca9971703d02b915d00d4bb9c5",
+    "path_json": "team-m/reports/quality-gate/octave-jumps-2026-12-18/702_1-CHAIN-OCTAVE-PREP-2026-12-18.json",
+    "sha256_json": "321932f83e7d69ec89ccd15e65a2862fb0ab3513c819791f152bcddf769b82b1"
+  },
+  "key_inputs": {
+    "ceo_reply_13": {
+      "path": "team-m/reports/ceo-outputs/2026-12-18_CEO-REPLY-13.md",
+      "sha256": "e5efd3498129e6c79d35dbf08b24fca6f754d9e8d3d8366e75ed4f42a4dd7304"
+    },
+    "702_1_audit": {
+      "path": "team-m/reports/quality-gate/702_1-OCTAVE-JUMPS-AUDIT-2026-12-18.md",
+      "sha256": "2ae55e9852cf6a0d6b93cd6f62b4f88da656f10fe1bbd13274c60e8330f67ecd"
+    },
+    "vj_metric_v2": {
+      "path": "team-m/reports/quality-gate/octave-jumps-2026-12-18/vj_metric_v2.py",
+      "sha256": "00416fd7775abfe5774882a4c916803a863e85b16ee8104244028398cae3c147"
+    },
+    "prereg_draft": {
+      "path": "team-m/reports/quality-gate/octave-jumps-2026-12-18/OCTAVE-JUMPS-PREREG-2026-12-18.json",
+      "sha256": "cfea7d90fe0e99c7ad1bf4e9158e614c4c1958671743cfd717c844ce81026f94"
+    },
+    "ref_anomalies": {
+      "path": "team-m/reports/quality-gate/octave-jumps-2026-12-18/OCTAVE-REF-ANOMALIES-2026-12-18.json",
+      "sha256": "826c4307fe3abbc6f5a05a5dbb7830551a97649e7ed3b684bb7659605b45e0cd"
+    },
+    "vj_canon_baseline": {
+      "path": "team-m/reports/quality-gate/octave-jumps-2026-12-18/VJ-CANON-BASELINE-2026-12-18.json",
+      "sha256": "a8aec47cff74594f88e26d29b55781e202174bbebec67496ff49f3123113106f"
+    },
+    "owner_labels_proposal": {
+      "path": "team-m/reports/quality-gate/octave-jumps-2026-12-18/OWNER-LABELS-PROPOSAL-2026-12-18.md",
+      "sha256": "77f8f8448823a3534f4d103ba8453b6815946072b14fc42a30f05a4c124f7991"
+    },
+    "upper_branches": {
+      "path": "team-m/reports/bug-profiles/bth-full-2026-12-17/upper-branches/UPPER-BRANCHES-2026-12-17.md",
+      "sha256": "4a035081470cda9a"
+    },
+    "upper_fix_1": {
+      "path": "team-m/reports/upper-fix-2026-12-17/UPPER-FIX-2026-12-17.md",
+      "sha256": "c48c392e4da551749cb5"
+    },
+    "bth_2m10": {
+      "path": "team-m/reports/pilot-sublift-2026-12-17/BTH-2M10-2026-12-17.md",
+      "sha256": "f233c8ed1ecb9dc7"
+    },
+    "bug_profiles": {
+      "path": "team-m/reports/bug-profiles/BUG-PROFILES-2026-12-17.md",
+      "sha256": "672fa2f46f6f87f0"
+    }
+  },
+  "code_baseline": {
+    "head": "b44d2b1",
+    "branch": "pitch-solutions-2026-12-10",
+    "dirty": 465,
+    "src_porcelain": 82,
+    "note": "PILOT 2 откачен, baseline восстановлен; src/ не трогать"
+  },
+  "stages": [
+    "STAGE1-001.md",
+    "STAGE2-002.md",
+    "STAGE3-001-RECONCILE.md",
+    "STAGE4-009.md"
+  ],
+  "questions": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "Q5",
+    "Q6"
+  ],
+  "owner_labels_status": "proposed only; OWNER confirmation pending; not confirmed; use provisional only as hypothesis",
+  "stage_outputs": {
+    "STAGE1-001.md": {
+      "sha256": "9d10433d1d97090adfef94b940f8c49f8593e22835e5c8ad400b693fdd4d9dd6",
+      "bytes": 14476,
+      "lines": 31
+    },
+    "STAGE2-002.md": {
+      "sha256": "1518786412cb8c598bfdd454059b712311e9b494e3d42389a5f5d8b521dea35c",
+      "bytes": 10998,
+      "lines": 30
+    },
+    "STAGE3-001-RECONCILE.md": {
+      "sha256": "2550d4e8e40781ae5a42a3054ad189f6feb81475ec15dcd1166e679928e6fde6",
+      "bytes": 10894,
+      "lines": 46
+    },
+    "STAGE4-009.md": {
+      "sha256": "f99168281ec8fa9151d98438ff8d067bf7e3eba744c391ec9038f5a3283078bb",
+      "bytes": 8914,
+      "lines": 30
+    }
+  },
+  "chain_status": "PASS WITH CONDITIONS (process only); separation/implementation/operator NOT approved; 009 recommends stop at FINDING; D0 only later as descriptive power measurement after C1-C3",
+  "notes": "STAGE1-001 -> STAGE2-002 (attacked: criterion inverted, S01/NC, T from raw midiF, blind leak, contract gaps, degenerate C1, in-sample) -> STAGE3-001 (accepted U1-U7, fixed PITCH criterion, W per-run required by 009, D0 descriptive FINDING) -> STAGE4-009 (PASS WITH CONDITIONS; Q2 deferred; stop at FINDING; alternative: D0=power measurement only after C1-C3 and more events)."
+}

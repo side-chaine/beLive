@@ -1,6 +1,6 @@
 # 08 · CHANGES · журнал обновлений (что менялось и какие SHA)
 
-**as_of:** 2026-12-18T01:05+03:00 · **stateSha (актуальный):** `1f59fc888105d0f6b0220eb9b9c9ec3e9c7c44a5fcd8d255cbfc0796efe57caa`
+**as_of:** 2026-12-18T01:35+03:00 · **stateSha (актуальный):** `dfaac7844e30915de4d435bd7d1427134b237d022c9255b77eabba6bc90805da`
 > Ветка `ceo-view`: commit — заполняет 007Git при пуше (пока «—»).
 
 | дата/время (MSK) | stateSha | что изменилось | zip SHA / commit |
@@ -76,6 +76,10 @@
 | 17.12 18:55 | `988b9661…` | **702_1 verify E8/E9 CONFIRMED WITH CONDITIONS (`cded83f4…`, 98 стр., 0 расхождений) + correction-note 006 (`df1211c3…`, 51 стр.; C1–C3 закрыты: SHA256SUMS `016ea4bd…` 12/12 OK; C2 сокращение; C3 ownerGo SHA) → E8/E9 FINAL (FINDINGS):** E8 7/15=46.67%<9/15 (parity+probe PASS 7005/0); E9 SIGNAL=NO (worsened_same 31>0; fixed_down 24; triggers 10); «не внедряем»; tolerance не мерется → FINDING; дальнейшая атрибуция/реализация — только отдельным OWNER GO (+CEO); следующий шаг — решение OWNER/CEO о направлении; +`13-RESEARCH/` VERIFY/CORRECTION-1 | commit — (будет после push) |
 
 | 18.12 01:05 | `1f59fc88…` | **OWNER request → CEO: архитектурная помощь по октавным отскокам F1** (CEO-бриф `14-TECH-BRIEF-OCTAVE-JUMPS/00-BRIEF-CEO.md`, `ab06878b…`); experience loop: PILOT 2 откачен (`64ea7e71…`), baseline восстановлен (`octaveDipLift:false`, HEAD `b44d2b1`); UPPER-FIX-1…8 FINDING; аудит 702_1 `2ae55e98…` принят; VJ-канон v2 (24/11, ALL-25 71/27, baseline `a8aec47c…`); симуляции A/B/C FINDING; C1-решение 007 `e10243bf…`; OWNER-LABELS ждёт OWNER; +`14-TECH-BRIEF-OCTAVE-JUMPS/`; `01-STATE` v34 (stateSha `1f59fc88…`); history append | commit — (будет после push; основа `43f01ad`) |
+
+| 18.12 01:15 | `de3fd9ba…` | **CEO REPLY-13 (`e5efd349…`, 389 стр., 26 230 B) зарегистрирован: Q20 ANSWERED — ACCEPT · архитектурное направление** (F1-only event resolver with cycle-alternation evidence; НЕ DP/tolerance/fold/ML; сначала D0 на 13 событиях S01–S13; реализация НЕ разрешена; diff-план `octave-event-resolver.ts`, `f1-source.ts:169–172`, bump `F1_ALGORITHM_VERSION`, abstain). OWNER GO на последовательность: бриф 702_1 → цепочка 001→002→001→009 → ещё один бриф с CEO → возможно operator. OWNER-метки ждут; +`CEO-OUTPUTS/2026-12-18_CEO-REPLY-13.md` + INDEX; `01-STATE` v35 | commit — (будет после push; основа `7bf73ba`) |
+
+| 18.12 01:35 | `dfaac784…` | **Цепочка 001→002→001→009 по октавным отскокам завершена: STAGE4-009 PASS WITH CONDITIONS (process only; разделение/реализация/operator НЕ одобрены)** — этапы `9d10433d…`/`15187864…`/`2550d4e8…`/`f9916828…`, MANIFEST `128cd89a…`; новый CEO-бриф `15-CHAIN-OCTAVE-RESULTS/00-BRIEF-CEO-CHAIN-RESULTS.md` (`1098c3cb…`, 52 стр.); 009: стоп на FINDING; D0 — descriptive power measurement после C1–C3; C1–C5; **Q21 OPEN/WAITING-CEO**; `01-STATE` v36 | commit — (будет после push; основа `7bf73ba`) |
 
 ## Как узнать, что устарело
 - Сравните `stateSha` в сообщении/пинге с `stateSha` в `00-README.md`/`01-STATE.md`.

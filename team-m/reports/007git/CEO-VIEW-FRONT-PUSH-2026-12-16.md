@@ -513,3 +513,24 @@
 - **Diff:** 34 файла, 6 новых (verify + correction в docs/ceo-view и team-m/ceo/CEO-BRANCH; team-m/reports quality-gate и research-detector). Медиа/WAV/PNG/срезы не тащились; `src/` — 0 изменений; канон `c83c4ee`, dirty 465 (не тронут).
 - **Pregate (worktree на 43f01ad):** `tsc --noEmit` 0 ошибок ✓ (rc 0); `vite build` ✓ (rc 0). Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316) — тот же baseline; push не блокируют.
 - **Remote:** `ceo-view` = `43f01ad`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут).
+
+---
+
+# Update 30 · 2026-12-18 01:05 MSK — CEO front sync (14-TECH-BRIEF-OCTAVE-JUMPS) + evidence reports
+
+- **GO:** OWNER дословно (~00:50, 18.12): «если что-то нужно пушить то дай команду 007ГИТ пусть пушит чтобы ceo все увидел и сам нырнул в код и начал по-настоящему прорабатывать!» (push только `ceo-view`, `main` не трогать).
+- **Коммит:** `7bf73ba682e30e5d21b94bbf3258afc16b2adcad` (parent `43f01ad`), message `ceo-view snapshot 2026-12-18 01:05 MSK — octave-jumps tech brief + audit reports, CEO front sync (state 1f59fc88)`, tree `7d39d23583a151c0dd3c9d90c09290ea75972de9`, 7 630 файлов / 155 480 056 B.
+- **Push:** OK `43f01ad..7bf73ba ceo-view -> ceo-view` (marker `task=ceo-view-front-2026-12-18-a`); журнал `PUSH ALLOW … sha=7bf73ba…` (01:02:40). Повтор — `Everything up-to-date`.
+- **CEO-фронт:** CEO-BRANCH = 213 файлов (было 211); `SHA256SUMS.txt` = `8a501a11a69f7ff7e41a4ba8cf4406dffa61a3117dd2223b18d38ce5e3a71a61` (209 записей, verify OK); stateSha (CEO-VIEW.md) = `1f59fc888105d0f6b0220eb9b9c9ec3e9c7c44a5fcd8d255cbfc0796efe57caa` (as_of 2026-12-18T01:05+03:00); docs/ceo-view = 218 записей (213 фронт + 5 архив).
+- **Проверка blob'ов:** 209/209 файлов из SHA256SUMS совпали с blob'ами коммита, 0 mismatches.
+- **`14-TECH-BRIEF-OCTAVE-JUMPS/`:** `00-BRIEF-CEO.md` = `ab06878b2258fed3ce0b31f3e17785ba0531741ec2ad5da52fca11b5173f433d` + `README.md` (`c509cfb3…`). **Замечание:** в задании указан `ab06878b…31f3f17785…` (один hex-символ), фактически (диск + SHA256SUMS + blob) `ab06878b…31f3e17785…` — verify OK по SHA256SUMS, считаю опечаткой в постановке.
+- **Включённые отчёты (md/json/py, без тяжёлого):**
+  - `team-m/reports/quality-gate/702_1-OCTAVE-JUMPS-AUDIT-2026-12-18.md` = `2ae55e98…f67ecd` ✓ + `octave-jumps-2026-12-18/` (PREREG, CANDIDATE-B/C, OWNER-LABELS-PROPOSAL md; OCTAVE-JUMPS-PREREG, OCTAVE-REF-ANOMALIES, VJ-CANON-BASELINE, VJ-CANDIDATE-AB/C json; `vj_metric_v2.py`, `candidate_AB.py`, `candidate_C.py`, `candidate_eval.py`) — без `__pycache__`.
+  - `team-m/reports/upper-fix-2026-12-17/`: верхние `*.md`/`*.json` (UPPER-FIX-1..8, variants/parity) + скрипты (`.py/.mjs`); `UPPER-FIX-2026-12-17.md` = `c48c392e…248379` ✓, `.json` = `db418a2d…6b5dae` ✓; **без** `out/`, `scratch/`, `__pycache__`.
+  - `team-m/reports/bug-profiles/`: BUG-PROFILES md+json; `bth-full-2026-12-17/` верхние BTH-FULL-WINDOWS, TRIAGE, LEVERS-SWEEP md/json, `upper-branches/UPPER-BRANCHES` md+json + скрипты; **без** `slices/`, `levers/out/`, `triage/out/` (исключено 397 файлов, 30 МБ).
+  - `team-m/reports/pilot-contour-2026-12-17/` (MICRO-PACK 01–04, PILOT-01-APPLIED, RETEST-01 md/json, render-probe json); `team-m/reports/pilot-sublift-2026-12-17/` верхние (RETEST-01c, BTH-2M10, MANIFEST md/json); **без** `bth-2m10/out`/slices.
+  - `team-m/reports/007-TO-702_1-OCTAVE-JUMPS-BRIEFING-2026-12-18.md`, `007-702_1-OCTAVE-JUMPS-AUDIT-REPLY-2026-12-18.md`, `007-702_1-OCTAVE-JUMPS-C1-DECISION-2026-12-18.md`, `CEO-TECHNICAL-BRIEF-OCTAVE-JUMPS-2026-12-18.md`.
+- **`src/`:** актуальный baseline worktree; сверено выборочно: `f1-source.ts` = `76a67a6b…` (SAME с 43f01ad), `f1-precompute.service.ts` = `b01a2a2c…` (SAME), `upcoming-notes.ts` = `ec4e4f90…` (SAME); porcelain 82, новых изменений нет.
+- **Фильтр:** 0 wav/f32/ndjson/media в добавленном; `__pycache__` в tree 4 шт. — исторические из прежних коммитов (не новые); новый `__pycache__` не добавлялся.
+- **Pregate (worktree на 7bf73ba):** `tsc --noEmit` 0 ошибок ✓ (rc 0); `vite build` ✓ (rc 0). Baseline-тесты: 4 файла / 9 тестов красных, 2 307 passed (2 316) — тот же baseline; push не блокируют.
+- **Remote:** `ceo-view` = `7bf73ba`, `main` = `2206273caf3aea8e10beb864e008b6c29aecf48f` (не тронут); force не применялся.

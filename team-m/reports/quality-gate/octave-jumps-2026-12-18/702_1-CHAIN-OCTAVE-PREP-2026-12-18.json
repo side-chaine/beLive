@@ -1,0 +1,229 @@
+{
+  "schema": "octave-jumps-chain-prep-v1",
+  "id": "702_1-CHAIN-OCTAVE-PREP-2026-12-18",
+  "created_at": "2026-12-18T01:22:00+03:00",
+  "author": "702_1 (read-only; chain prep for 001 -> 002 -> 001 -> 009)",
+  "status": "PACKAGE_READY_FOR_007_REVIEW; chain NOT launched; D0 NOT run",
+  "basis": {
+    "brief_007": "007-702_1-CEO-D0-CHAIN-BRIEFING-2026-12-18.md",
+    "brief_sha256": "0a381a10495ce5bb28beb916f012353b03507155e8acc0829d21ccd96c82e206",
+    "ceo_reply_13": "team-m/reports/ceo-outputs/2026-12-18_CEO-REPLY-13.md",
+    "ceo_reply_13_sha256": "e5efd3498129e6c79d35dbf08b24fca6f754d9e8d3d8366e75ed4f42a4dd7304",
+    "state_sha": "1f59fc888105d0f6b0220eb9b9c9ec3e9c7c44a5fcd8d255cbfc0796efe57caa",
+    "snapshot": "7bf73ba",
+    "owner_go_context": "OWNER 18.12 ~01:10: brief with 702_1 incl. chain prep -> chain 001->002->001->009 -> CEO brief -> operator decision"
+  },
+  "artifacts_for_chain": [
+    {"path": "team-m/reports/ceo-outputs/2026-12-18_CEO-REPLY-13.md", "sha256": "e5efd3498129e6c79d35dbf08b24fca6f754d9e8d3d8366e75ed4f42a4dd7304", "role": "CEO architectural verdict: F1-only event resolver + cycle-alternation; D0 first"},
+    {"path": "team-m/reports/quality-gate/702_1-OCTAVE-JUMPS-AUDIT-2026-12-18.md", "sha256": "2ae55e9852cf6a0d6b93cd6f62b4f88da656f10fe1bbd13274c60e8330f67ecd", "role": "702_1 independent audit (VJ metric, 006 numbers, ref anomalies)"},
+    {"path": "team-m/reports/quality-gate/octave-jumps-2026-12-18/vj_metric_v2.py", "sha256": "00416fd7775abfe5774882a4c916803a863e85b16ee8104244028398cae3c147", "role": "canonical VJ v2 (VJ_core/VJ_confirmed/VJ_contour/dedup/Voronoi)"},
+    {"path": "team-m/reports/quality-gate/octave-jumps-2026-12-18/OCTAVE-JUMPS-PREREG-2026-12-18.json", "sha256": "cfea7d90fe0e99c7ad1bf4e9158e614c4c1958671743cfd717c844ce81026f94", "role": "draft pre-reg (to freeze; 007 C1 decision pending)"},
+    {"path": "team-m/reports/quality-gate/octave-jumps-2026-12-18/OCTAVE-REF-ANOMALIES-2026-12-18.json", "sha256": "826c4307fe3abbc6f5a05a5dbb7830551a97649e7ed3b684bb7659605b45e0cd", "role": "ref anomalies observation; HIGH mask RA-01/RA-03 only for ref/VJ_confirmed"},
+    {"path": "team-m/reports/quality-gate/octave-jumps-2026-12-18/VJ-CANON-BASELINE-2026-12-18.json", "sha256": "a8aec47cff74594f88e26d29b55781e202174bbebec67496ff49f3123113106f", "role": "canonical baseline 24/11 OWNER unique, 71/27 all25, contour 17/8 seg, 2/1 notes"},
+    {"path": "team-m/reports/quality-gate/octave-jumps-2026-12-18/OWNER-LABELS-PROPOSAL-2026-12-18.md", "sha256": "77f8f8448823a3534f4d103ba8453b6815946072b14fc42a30f05a4c124f7991", "role": "12 segments + S12 ref artifact; proposed labels; OWNER confirmation pending"},
+    {"path": "team-m/reports/bug-profiles/bth-full-2026-12-17/upper-branches/UPPER-BRANCHES-2026-12-17.md", "sha256": "4a035081470cda9afa02c76a51b35b8db8865c72485732369a6caf5b60fb9643", "role": "branches onset_tail 60/122, tolerance 36, depth 14, 2tau 12"},
+    {"path": "team-m/reports/bug-profiles/bth-full-2026-12-17/upper-branches/UPPER-BRANCHES-2026-12-17.json", "sha256": "e0095d721a2ece85eb948c4addedee69c37346b6db668182da29d8eed567288b", "role": "full branch data"},
+    {"path": "team-m/reports/upper-fix-2026-12-17/UPPER-FIX-2026-12-17.md", "sha256": "c48c392e4da551749cb52093287e332fc7990f4b9dc0b1760bac925c87248379", "role": "UPPER-FIX-1 canonical repo (18 variants + base; outbox superseded; brief SHA errata)"},
+    {"path": "team-m/reports/upper-fix-2026-12-17/UPPER-FIX-2026-12-17.json", "sha256": "db418a2de24bcd5d5bb54e5e97383f48f3e96c557ece81a5599a725f976b5dae", "role": "UPPER-FIX-1 JSON canonical"},
+    {"path": "team-m/reports/upper-fix-2026-12-17/UPPER-FIX-2-2026-12-17.md", "sha256": "287e7da959ff36de282ed326b44e33ccb4a14a392931ec0e5cb32467fbbfc206", "role": "fold post-processing FINDING"},
+    {"path": "team-m/reports/upper-fix-2026-12-17/UPPER-FIX-3-2026-12-17.md", "sha256": "bb5dc19f81c7325d784b6d09862c76d7d27adccf57f2fcabe7d4a07b6bd9d40d", "role": "segment reassignment + harmonic evidence FINDING"},
+    {"path": "team-m/reports/upper-fix-2026-12-17/UPPER-FIX-4-2026-12-17.md", "sha256": "87e6aaf8eda68c8cdfda2778dd9d93fc32c146ff794638e982e0acc77412e917", "role": "VJ metric introduced (exploratory, not canonical)"},
+    {"path": "team-m/reports/upper-fix-2026-12-17/UPPER-FIX-5-2026-12-17.md", "sha256": "bd5b83d7c1ed9d526697197dca6d3a17a65d877a20d98720078d8c5d7c0b1f75", "role": "fold_pc FINDING"},
+    {"path": "team-m/reports/upper-fix-2026-12-17/UPPER-FIX-6-2026-12-18.md", "sha256": "e2afcb76b0239ee40292354ebf7cecfdb410a359a1f96b54913f6ae7334ccb8c", "role": "seg_major FINDING"},
+    {"path": "team-m/reports/upper-fix-2026-12-17/UPPER-FIX-7-2026-12-18.md", "sha256": "cac22d3b26116f0f308e4b2d3004f28d92bf531b8ed7bad2182c794819b03a9c", "role": "harmfold FINDING"},
+    {"path": "team-m/reports/upper-fix-2026-12-17/UPPER-FIX-8-2026-12-18.md", "sha256": "12fe42b81695fbbcc3011540f9d14ab22eb4ed19d56aa3d25c01da687fc36ebf", "role": "peak-lattice FINDING"},
+    {"path": "team-m/reports/pilot-sublift-2026-12-17/BTH-2M10-2026-12-17.md", "sha256": "f233c8ed1ecb9dc7d65aead38b9652d3414910facc7459b8c12737a224d44404", "role": "2:10 window baseline/PILOT2 observation (mixed; NEEDS_REVIEW)"},
+    {"path": "team-m/reports/bug-profiles/BUG-PROFILES-2026-12-17.md", "sha256": "672fa2f46f6f87f09ede622d7e27a5768586ffec969407617c58f6f47066cf50", "role": "BP-01..BP-08 profiles"},
+    {"path": "team-m/reports/bug-profiles/bth-full-2026-12-17/TRIAGE-2026-12-17.md", "sha256": "73b8f5a54afd737d579ffbefc30941c09726f5c4f17bf5876c92e54d6f29f9c5", "role": "BTH full triage 9 windows"},
+    {"path": "team-m/reports/bug-profiles/bth-full-2026-12-17/LEVERS-SWEEP-2026-12-17.md", "sha256": "c8442624096bd4087f8674415e4195c631af28559842e5c6a249598a08340912", "role": "7 arms x 9 slices FINDING"},
+    {"path": "team-m/reports/quality-gate/octave-jumps-2026-12-18/702_1-OCTAVE-JUMPS-CANDIDATE-B-2026-12-18.md", "sha256": "ae49e608049487ec8b9db7a3e9de22d65cff847eb661130486b9f910da187582", "role": "B (note-level conf/onset) canonical FINDING + A comparison"},
+    {"path": "team-m/reports/quality-gate/octave-jumps-2026-12-18/702_1-OCTAVE-JUMPS-CANDIDATE-C-2026-12-18.md", "sha256": "8f9586688bb8dc6b28b8cb1d214226473cb690c94c0bccb7e35c2f5430f2be7b", "role": "C (multi-candidate classifier) preliminary FINDING"},
+    {"path": "team-m/reports/quality-gate/octave-jumps-2026-12-18/702_1-OCTAVE-JUMPS-PREREG-2026-12-18.md", "sha256": "a0fb87ed02c1267f1f4d765600b34f629705165b536fcca23b16b866a602331e", "role": "pre-reg summary + C1 caveat"},
+    {"path": "team-m/reports/bug-profiles/bth-full-2026-12-17/manifest.json", "sha256": "932c9acc431d6c443aee59c24292a93b705f66f95fb909f40a6f40d158f42e42", "role": "BTH slices manifest"},
+    {"path": "src/sandbox702/pitchline/f1-source.ts", "sha256": "76a67a6bc29437d726f84bc0a7e2fb53578e7c78ee49305209c6d67b9349890a", "role": "CODE REFERENCE ONLY: ensureF1Source :142-183, stabilize :169, buildF1Source :172, F1_ALGORITHM_VERSION :14, f1SourceKey; not modified"},
+    {"path": "src/sandbox702/upcoming-notes.ts", "sha256": "ec4e4f900e7fbe27017e9396760c5ee1a1dd732a0d1b8e5c5e8c0f646045ccf4", "role": "CODE REFERENCE ONLY: detectFrameMidi :200-390, stabilizeFrames :405-436, optsKey :803-832; not modified"},
+    {"path": "src/sandbox702/pitchline/f1-precompute.service.ts", "sha256": "b01a2a2c31bbe9c3f033bed2a9055f2027e2f5a4e8136897973ce6680938a446", "role": "CODE REFERENCE ONLY: BASE_PRECOMPUTE_OPTIONS :50, lastKey :147-149, optionsKey/cacheKey :169-175; not modified"},
+    {"path": "src/sandbox702/pitchline/f1-persistent-cache.ts", "sha256": "5eb4228111ddc384f00eeb6989facc34eb88106a55466ae49c8fe92d01c92b9b", "role": "CODE REFERENCE ONLY: buildF1CacheKey :92-113 includes algorithmVersion; not modified"},
+    {"path": "src/sandbox702/pitchline/buildContour.ts", "sha256": "6aad1aac756d01227d6acb11c9b005061f0327560131b549128bcccff249ee46", "role": "CODE REFERENCE ONLY: contour segments/notes, jumpCents=300, confirmFrames=2; not modified"}
+  ],
+  "excluded_from_chain_input": [
+    "held-out pool (CRA/OSC/PAP/POA/WYU) and heldout/HELD-POOL-2026-12-17.json: HARD-BLOCK, not opened",
+    "A-corpus cases/registry/screenshots/ADJ JSON: not rewritten, not edited",
+    "heavy audio / full stems beyond the 25 slices: not provided",
+    "MIDI reference as feature input: forbidden in D0 features; ref only for 702_1 post-D0 label mapping / ref metric; 006 does not receive ref or OWNER labels",
+    "src/ edits, configs, Git, runtime/browser: forbidden at this stage",
+    "buffer / CEO package: do not put files there"
+  ],
+  "hardest_questions": [
+    {
+      "id": "Q1",
+      "title": "Physical identifiability of cycle alternation at 2048/1024/48k",
+      "question": "Can rho1/rho2/alt + CMND(tau,2tau,tau/2) + onset physically separate LOW / HIGH / REAL_SHIFT on the 13 events at 42.7 ms window / hop 1024 / 48 kHz, given vibrato, noise, weak fundamental, attacks/transitions, and possible waveform identity? Where is the fundamental indistinguishability boundary, and when MUST the resolver abstain? Which conditions make the feature valid vs invalid without fitting to windows?",
+      "why_hard": "rho2>rho1 proves period 2T, not perceptual pitch: a HIGH note with period-doubling/subharmonic produces the same alternation as a LOW note with odd harmonics. If odd harmonics are absent, LOW and HIGH are physically identical. Vibrato/jitter changes T inside 42.7 ms; 2048 window contains only ~15-33 cycles at 392-784 Hz; short events 2-6 frames; noise/breath lowers both rho; attacks are non-stationary.",
+      "acceptable_answer": "Explicit mathematical statement that rho1/rho2/alt are phase-sensitive odd-harmonic evidence, not a pitch oracle; list of necessary conditions (stationary window, local T tracking, enough cycles, periodicity floor, odd-harmonic/energy evidence, onset gate); explicit abstain rule for ambiguous/both-low/both-high-close/period-doubling; proof or counterexample showing when LOW vs HIGH is indistinguishable; no claim of universal separation; D0 must report failure modes (especially true high 1:04 62.9 with subharmonic 398 where alt may be >0).",
+      "unacceptable_answer": "Claim that alt>0 always means LOW; threshold on rho/alt tuned to S01-S13; ignoring period-doubling of true high; treating 42.7 ms as stationary without local period; promising resolver will fix onset_tail.",
+      "likely_outcome": "PARTIAL/conditioned; abstain mandatory on a large subset; D0 may fail separation on 1:04 subharmonic or low-SNR events."
+    },
+    {
+      "id": "Q2",
+      "title": "D0 protocol correctness, blinding, statistics and separation criterion",
+      "question": "Is the D0 plan correct: S01-S13 selection, fH/fL definitions, cycle extraction / lag alignment / normalization, fractional cycles, CMND dump, onset/spectral flux, feature set, no ref leakage, statistics/blinding/power on 13 events, and the formal criterion 'D0 showed separation' (including equal/noisy classes)? Can D0 run blind before OWNER labels, and how is it interpreted afterwards?",
+      "why_hard": "13 events, 3 classes, unconfirmed labels; cycle alignment is ill-defined for fractional T; short events; no statistical power for ML; risk of circularity if labels/thresholds chosen after seeing features; ref must not leak; overlap slices duplicate events; onset_tail is a separate population.",
+      "acceptable_answer": "D0 is descriptive/blind: 006 receives event manifest with PCM/raw/stab and candidate fH/fL, NO ref/Owner labels; features frozen by SHA; 702_1 unblinds after OWNER confirms labels; pre-registered directional predictions and separation criterion (e.g., all confirmed LOW/HIGH show predicted sign/margin, no overlap with REAL_SHIFT, or explicit FAIL); report class sizes, missing/abstain, confidence intervals or exact event table; explicitly state 13 events cannot train a classifier and cannot establish generalisation; alternative lag-shift normalized correlation (rho1=corr(x[t],x[t+T]), rho2=corr(x[t],x[t+2T])) recommended to avoid cycle-boundary ambiguity; report sensitivity to window/T estimation.",
+      "unacceptable_answer": "Train classifier on 13 events; choose thresholds after seeing labels; use ref in features or event selection; call D0 PASS on 2-3 events per class without stating limits; use midpoint ref as truth.",
+      "likely_outcome": "PASS WITH CONDITIONS: protocol needs lag-correlation definition, blind split, pre-registered criterion, and explicit low-power caveat."
+    },
+    {
+      "id": "Q3",
+      "title": "Resolver contract and hidden dependencies",
+      "question": "Is the F1-only event resolver contract sufficient: new octave-event-resolver.ts; event-level verdict keep|repair-up|repair-down|abstain; change midi+midiF by one octave; no duration/timecode/segmentation changes; called after stabilizeFrames before buildF1Source; raw+stabilized+PCM inputs; do not change stabilizeFrames/detectFrameMidi/AnalyzeOptions/buildContour; bump F1_ALGORITHM_VERSION + version in f1SourceKey/lastKey; rollback? What invariants/edge cases/tests are mandatory (onset, real short notes, jitter, seek/cache/perf)? Hidden dependencies on midiF attachment/stabilize/contour?",
+      "why_hard": "stabilizeFrames already snaps midiF to stabilized midi, so stabilized midiF is not independent evidence; event indices must be full-track rows, not slice-relative; overlapping slices duplicate events; changing only part of a physical event creates new fragments; cache identity currently incomplete (f1SourceKey/lastKey lack version); ensureF1Source also used by precompute; rollback must restore cache identity.",
+      "acceptable_answer": "Use rawRows + raw midiF/depth/amb/rms + PCM for evidence; stabilizedRows only for event candidates (canonical VJ_core); single verdict per physical event, shift all frames of event by same ±12; no time/duration/segmentation edits; do not mutate inputs; explicit abstain with evidence; F1_ALGORITHM_VERSION bump in f1-source.ts:14; version included in f1SourceKey and precompute lastKey; persistent cache key already includes version; tests for onset/real short notes/period doubling/overlap/duplicate/cache/rollback; perf O(N)+FFT only on events; resolver must be deterministic, pure, read-only; rollback = remove call + restore version (2 lines).",
+      "unacceptable_answer": "Using stabilized midiF as acoustic evidence; per-frame independent octave decisions; shifting only detected run frames without event consistency; new global AnalyzeOptions flag; touching stabilizeFrames/detectFrameMidi/buildContour; forgetting lastKey/f1SourceKey cache identity.",
+      "likely_outcome": "PASS WITH CONDITIONS on cache-version wiring, raw-vs-stabilized evidence separation, event-level atomicity and tests."
+    },
+    {
+      "id": "Q4",
+      "title": "Acceptance criteria consistency with abstain and REAL_SHIFT",
+      "question": "How to reconcile VJ_core_minus_ref_run_overlap=0 vs VJ_confirmed=0/not increasing vs false corrections on REAL_SHIFT=0 vs ref_run_overlap not worsening vs changed outside bounce <=54 vs BTH-9/A-15/contour not worsening vs abstain events remaining in VJ_core? What is primary/secondary, what happens on abstain, and what counts as success without creating a false C1 target?",
+      "why_hard": "Abstain keeps events in VJ_core by design; REAL_SHIFT events are in VJ_core (ref_run_overlap) and must NOT be changed; literal VJ_core_minus_ref_run_overlap=0 would require repairing REAL_SHIFT or abstain events, contradicting zero false corrections and abstain. VJ_confirmed uses ref and may be masked; ref_run_overlap must stay; contour notes/segments are what OWNER sees.",
+      "acceptable_answer": "Primary: zero false corrections on confirmed REAL_SHIFT; repair confirmed LOW/HIGH errors; VJ_confirmed=0 (or not increased vs baseline) on non-artifact events; VJ_core_minus_ref_run_overlap informative and not worsened, not a zero target under abstain; ref_run_overlap not worsened; VJ_contour segments/notes not worsened; changed outside bounce <=54; BTH-9/A-15 no worsened; new VJ_core=0; abstain count reported and acceptable; success = repaired confirmed errors with zero false corrections and no regression, not zero VJ_core.",
+      "unacceptable_answer": "Requiring VJ_core=0 while abstain is mandatory; counting abstain as failure; hiding ref_run_overlap; optimizing VJ_confirmed by using ref; changing criteria after seeing results.",
+      "likely_outcome": "PASS WITH CONDITIONS: C1 must be rewritten before freeze; chain must give exact primary/secondary table."
+    },
+    {
+      "id": "Q5",
+      "title": "onset_tail and 2:10 mixed population",
+      "question": "Should onset_tail (60/122 raw up = 49.2%) be a separate stream/task (what exactly: separate feature/post-processing/'not our target'), and what to do with 2:10 mixed (RA-01/RA-03, boundary overlaps, disputed transitions)? Must resolver always abstain on attacks/transitions? Which events are excluded from D0/training/criteria?",
+      "why_hard": "onset_tail is almost half of raw up frames and is not a stable-note octave bounce; resolver on stable middle cannot fix it; 2:10 mixes ref artifacts (RA-01 127.7, RA-03 133.17), boundary overlaps (125.79 ref 79/66), clean bounce (126.2), and disputed transitions; RA-01/RA-03 cannot be labels without OWNER.",
+      "acceptable_answer": "onset_tail is a separate stream: report separately in D0, resolver abstains on active onset/transition, no claim to fix it; 2:10 stratified: RA-01/RA-03 excluded from bounce labels and ref metrics mask (HIGH), S12 is control not bounce; S10 125.79 boundary -> abstain/NEEDS_REVIEW until OWNER; S11 126.2 clean bounce; S13 133.4 bounce (ref 81 artifact masked); S07 93.1 transient (stabilize kills most); S06 91.24 low-confidence; D0 includes all 13 but tags strata and never trains/labels on RA-01/RA-03; exclusion list frozen.",
+      "unacceptable_answer": "Treating all 2:10 as one defect type; using RA-01/RA-03 as bounce labels; promising resolver fixes onset_tail; auto-repair on attack/transition.",
+      "likely_outcome": "PASS: straightforward separation; needs explicit strata and exclusions."
+    },
+    {
+      "id": "Q6",
+      "title": "Next step to operator: minimal evidence package and boundaries",
+      "question": "Under what chain/CEO result is transition to operator allowed? What minimal evidence/pre-reg/tests/perf budget <=1-2%/rollback package is required; what must not be touched (golden/rev3.4/section 4/A-corpus/held-out); is expanded A-corpus (96) needed; how to verify F1 runtime R0/R1 without rewriting QG?",
+      "why_hard": "D0 is only diagnostic on 13 events; passing D0 does not prove generalisation; operator needs a frozen pre-reg, candidate diff, tests, perf, rollback, and independent verification; expanded A-corpus is deferred; held-out is blocked; runtime QG should not be rewritten.",
+      "acceptable_answer": "Operator only after: OWNER confirms labels; D0 shows separation or explicit limited domain; 001/002/001/009 chain PASS/PASS WITH CONDITIONS closed; pre-reg SHA frozen (metric v2, anomalies, D0 protocol, thresholds, candidate resolver spec, acceptance criteria); offline simulation on 25 slices with canonical v2 meets criteria; candidate diff SHA; unit/invariant tests; tsc/vitest; golden/rev3.4/section 4; perf <=1-2%; rollback 2 lines; A/held-out untouched; expanded A-corpus only separate OWNER GO after candidate passes 25 slices; runtime R0/R1 separate OWNER GO, no QG rewrite.",
+      "unacceptable_answer": "Operator immediately after D0 without pre-reg; touching golden/rev3.4/section 4/A/held-out; rewriting QG; claiming generalisation from 13 events.",
+      "likely_outcome": "PASS WITH CONDITIONS: explicit gate checklist and no operator GO now."
+    }
+  ],
+  "stage_expectations": {
+    "STAGE1_001": {
+      "role": "design / answers / protocol",
+      "output": "MD+JSON: answers Q1-Q6, D0 protocol (feature definitions, window/T, lag-correlation vs cycles, blinding, schema, criterion), resolver contract invariants, acceptance criteria proposal, physics limits/abstain policy, explicit assumptions and falsifiable predictions; no src edits; SHA.",
+      "must_include": ["Q1-Q6 answers", "D0 feature definitions and exact JSON schema", "blind split and pre-registered separation criterion", "C1/abstain reconciliation", "onset_tail/2:10 strata", "resolver invariants/cache/tests/rollback", "operator gate"]
+    },
+    "STAGE2_002": {
+      "role": "hard attack / falsification",
+      "output": "MD+JSON: false premises, physics/statistics critique, identifiability counterexamples (period doubling vs low note), leakage/overfitting risks, sample size/power, hidden dependencies, what cannot be proven; severity-ranked findings and required changes; must try to falsify D0 criterion and resolver contract.",
+      "must_include": ["counterexamples", "what D0 cannot prove", "statistical power/13 events", "cache/indices/midiF risks", "C1 contradiction", "onset_tail/2:10 issues"]
+    },
+    "STAGE3_001": {
+      "role": "reconcile after 002",
+      "output": "MD+JSON: point-by-point response to 002 findings, revised protocol/contract/criteria, unresolved issues with owner; final answers Q1-Q6; SHA.",
+      "must_include": ["response matrix 002->001", "revised pre-reg/criteria", "explicit unresolved/abstain policy"]
+    },
+    "STAGE4_009": {
+      "role": "independent verdict",
+      "output": "MD+JSON: verdict PASS / PASS WITH CONDITIONS C1..Cn / FAIL for each Q1-Q6; conditions to close before D0 / CEO brief / operator; independent check of protocol consistency and no-post-hoc; SHA.",
+      "must_include": ["per-question verdict", "conditions with closure criteria", "explicit list of what is NOT approved", "no operator GO"]
+    }
+  },
+  "chain_prereg": {
+    "mode": "read-only; src/configs/Git/runtime untouched; no chain launch by 702_1 (007 launches); no D0 run now",
+    "constraints": ["no post-hoc thresholds", "negative result = FINDING", "no ref in D0 features", "no OWNER label confirmation by agents", "no A-corpus/held-out edits", "no buffer/CEO package", "freeze SHA of each stage output before next stage"],
+    "completion_criteria": ["STAGE1-001 MD+JSON with SHA", "STAGE2-002 attack MD+JSON with SHA", "STAGE3-001 reconcile MD+JSON with SHA", "STAGE4-009 verdict MD+JSON with SHA", "007 review + OWNER/CEO brief"],
+    "freeze": "each stage output SHA recorded by 007; package SHA recorded; no edits after stage freeze"
+  },
+  "own_answer": {
+    "agree_with_ceo_direction": "YES with conditions: F1-only event resolver + cycle-alternation evidence + D0 first + mandatory abstain + no global DP/tolerance/fold/ML. Agree VJ_core is not proof of error; onset_tail separate; 2:10 mixed; RA-01/RA-03 not labels.",
+    "key_risk_1": "Cycle alternation is symmetric: rho2>rho1 proves period 2T (odd harmonics / period doubling), not perceptual pitch. A true HIGH note with subharmonic (1:04 62.9: 797 Hz dominant + 398 Hz subharmonic) can give alt>0 and be misread as LOW. D0 must test this explicitly; abstain when ambiguous.",
+    "key_risk_2": "2048/1024/48k window is 42.7 ms; vibrato/jitter and short 2-6 frame events make fixed T invalid; need local T tracking / fractional-lag normalized correlation and sensitivity analysis; otherwise rho1/rho2 measure window length/vibrato, not octave.",
+    "key_risk_3": "13 events, unconfirmed labels, 3 classes: D0 cannot train/validate a classifier or prove generalisation. D0 must be blind descriptive + pre-registered directional criterion; no ML; if classes too small -> FINDING.",
+    "key_risk_4": "Literal C1 VJ_core_minus_ref_run_overlap=0 conflicts with abstain/REAL_SHIFT. Replace with primary: false corrections on REAL_SHIFT=0, VJ_confirmed not increasing/0, VJ_core informative/not worsened, ref_run_overlap not worsened, contour not worsened; abstain allowed; resolve before freeze.",
+    "key_risk_5": "2:10 mixed: RA-01/RA-03 excluded from bounce labels/ref metric mask; S10 125.79 boundary -> abstain/NEEDS_REVIEW; S11 126.2 clean; S13 133.4 clean bounce; S12 control; do not treat 2:10 as one defect.",
+    "changes_before_d0": [
+      "Define rho1/rho2 as normalized lag-shift correlation with fractional lag interpolation over a stable window (plus optional cycle-vector version); track local T from raw midiF/ACF; report sensitivity to window/T.",
+      "Freeze D0 protocol SHA and separation criterion before unblinding; 006 blind (no ref, no OWNER labels); 702_1 unblinds after OWNER confirms.",
+      "Add explicit strata: clean bounce / ref artifact / boundary overlap / onset-transition / real-shift / low-confidence; exclude RA-01/RA-03 from bounce labels; abstain on onset/transition.",
+      "Rewrite acceptance criteria (C1) to be consistent with abstain/REAL_SHIFT before pre-reg freeze.",
+      "Resolver contract: raw midiF/PCM evidence only, event-level atomic verdict, full-track indices, version in F1_ALGORITHM_VERSION + f1SourceKey + lastKey, no changes to stabilize/detect/AnalyzeOptions/buildContour, rollback 2 lines.",
+      "Require D0 to include a negative control (S12 ref artifact, period-doubling 1:04 context) and report failure modes; if alt fails to separate LOW from period-doubled HIGH, D0=FINDING and no resolver."
+    ]
+  },
+  "d0_protocol": {
+    "status": "DRAFT_FOR_CHAIN_AND_006; NOT RUN; launch only after chain/CEO brief by OWNER/007 word",
+    "owner": "006 executes D0 (read-only); 702_1 independently recomputes/parity/alignment/labels/false-correction; 007 coordinates",
+    "inputs": {
+      "pcm": "48 kHz mono float32 slices: BTH-9 team-m/reports/bug-profiles/bth-full-2026-12-17/slices/*.f32; BTH-2M10 team-m/reports/pilot-sublift-2026-12-17/bth-2m10/slices/BTH-2M10-slice.f32; A-15 team-m/reports/research-detector-2026-12-17/e3e5/out/slices/ADJ-*/slice.f32",
+      "rows": "raw-rows.json and stab-rows.json in team-m/reports/upper-fix-2026-12-17/out/base/<ds>/<case>/",
+      "frame_params": {"sampleRate": 48000, "frameSize": 2048, "hopSamples": 1024, "frame_center": "(off + frameSize/2)/sampleRate; row i off=i*hop"},
+      "events": "S01-S13 manifest below (15 rows because S06/S10 appear in two overlapping slices; dedupe by physical event for stats; keep both for alignment/parity check)",
+      "no_ref": "NO MIDI reference, no OWNER labels, no ref_kind in D0 input or features; 006 blind"
+    },
+    "events_manifest": [
+      {"segment_id":"S01","case":"BTH-FULL-01","ds":"BTH9","time":"1:04","s0":59.0,"t_start":62.84,"t_end":63.46,"frame_start":179,"frame_end":208,"frame_count":30,"raw_frame_start":179,"raw_frame_end":208,"stab_midis":[67,79],"midiH":79,"midiL":67,"fH_hz":783.991,"fL_hz":391.995,"kind":"bounce_series_lower"},
+      {"segment_id":"S02","case":"BTH-FULL-01","ds":"BTH9","time":"1:04","s0":59.0,"t_start":63.779,"t_end":63.885,"frame_start":223,"frame_end":228,"frame_count":6,"raw_frame_start":223,"raw_frame_end":228,"stab_midis":[78,79],"midiH":79,"midiL":67,"fH_hz":783.991,"fL_hz":391.995,"kind":"proposed_real_shift_high"},
+      {"segment_id":"S03","case":"BTH-FULL-01","ds":"BTH9","time":"1:04","s0":59.0,"t_start":66.125,"t_end":66.168,"frame_start":333,"frame_end":335,"frame_count":3,"raw_frame_start":333,"raw_frame_end":335,"stab_midis":[54],"midiH":66,"midiL":54,"fH_hz":369.994,"fL_hz":184.997,"kind":"proposed_real_shift_low"},
+      {"segment_id":"S04","case":"BTH-FULL-01","ds":"BTH9","time":"1:04","s0":59.0,"t_start":68.6,"t_end":68.707,"frame_start":449,"frame_end":454,"frame_count":6,"raw_frame_start":449,"raw_frame_end":454,"stab_midis":[78,79],"midiH":79,"midiL":67,"fH_hz":783.991,"fL_hz":391.995,"kind":"proposed_real_shift_high"},
+      {"segment_id":"S05","case":"BTH-FULL-02","ds":"BTH9","time":"1:20","s0":75.0,"t_start":79.032,"t_end":79.053,"frame_start":188,"frame_end":189,"frame_count":2,"raw_frame_start":188,"raw_frame_end":189,"stab_midis":[67],"midiH":67,"midiL":55,"fH_hz":391.995,"fL_hz":195.998,"kind":"bounce_upper"},
+      {"segment_id":"S06","case":"BTH-FULL-03","ds":"BTH9","time":"1:27","s0":82.0,"t_start":91.237,"t_end":91.349,"frame_start":432,"frame_end":437,"frame_count":6,"raw_frame_start":432,"raw_frame_end":437,"stab_midis":[66,67],"midiH":67,"midiL":55,"fH_hz":391.995,"fL_hz":195.998,"kind":"bounce_upper_low_conf"},
+      {"segment_id":"S06","case":"BTH-FULL-04","ds":"BTH9","time":"1:33","s0":88.0,"t_start":91.243,"t_end":91.349,"frame_start":151,"frame_end":156,"frame_count":6,"raw_frame_start":151,"raw_frame_end":156,"stab_midis":[66,67],"midiH":67,"midiL":55,"fH_hz":391.995,"fL_hz":195.998,"kind":"same_physical_overlap_slice"},
+      {"segment_id":"S07","case":"BTH-FULL-04","ds":"BTH9","time":"1:33","s0":88.0,"t_start":93.099,"t_end":93.461,"frame_start":238,"frame_end":255,"frame_count":18,"raw_frame_start":238,"raw_frame_end":255,"stab_midis":[55,56,67],"midiH":67,"midiL":55,"fH_hz":391.995,"fL_hz":195.998,"kind":"bounce_upper_transient"},
+      {"segment_id":"S08","case":"BTH-FULL-05","ds":"BTH9","time":"2:01","s0":116.0,"t_start":118.453,"t_end":118.517,"frame_start":114,"frame_end":117,"frame_count":4,"raw_frame_start":114,"raw_frame_end":117,"stab_midis":[54],"midiH":66,"midiL":54,"fH_hz":369.994,"fL_hz":184.997,"kind":"bounce_lower_needs_review"},
+      {"segment_id":"S09","case":"BTH-FULL-05","ds":"BTH9","time":"2:01","s0":116.0,"t_start":121.397,"t_end":121.461,"frame_start":252,"frame_end":255,"frame_count":4,"raw_frame_start":252,"raw_frame_end":255,"stab_midis":[78,79],"midiH":79,"midiL":67,"fH_hz":783.991,"fL_hz":391.995,"kind":"bounce_upper"},
+      {"segment_id":"S10","case":"BTH-2M10","ds":"BTH-2M10","time":"2:10","s0":125.0,"t_start":125.789,"t_end":125.896,"frame_start":36,"frame_end":41,"frame_count":6,"raw_frame_start":36,"raw_frame_end":41,"stab_midis":[79],"midiH":79,"midiL":67,"fH_hz":783.991,"fL_hz":391.995,"kind":"bounce_upper_boundary"},
+      {"segment_id":"S10","case":"BTH-FULL-05","ds":"BTH9","time":"2:01","s0":116.0,"t_start":125.792,"t_end":125.899,"frame_start":458,"frame_end":463,"frame_count":6,"raw_frame_start":458,"raw_frame_end":463,"stab_midis":[79],"midiH":79,"midiL":67,"fH_hz":783.991,"fL_hz":391.995,"kind":"same_physical_overlap_slice"},
+      {"segment_id":"S11","case":"BTH-2M10","ds":"BTH-2M10","time":"2:10","s0":125.0,"t_start":126.195,"t_end":126.259,"frame_start":55,"frame_end":58,"frame_count":4,"raw_frame_start":55,"raw_frame_end":58,"stab_midis":[78,79],"midiH":79,"midiL":67,"fH_hz":783.991,"fL_hz":391.995,"kind":"bounce_upper_clean"},
+      {"segment_id":"S12","case":"BTH-2M10","ds":"BTH-2M10","time":"2:10","s0":125.0,"t_start":127.705,"t_end":127.904,"frame_start":126,"frame_end":135,"frame_count":10,"raw_frame_start":126,"raw_frame_end":135,"stab_midis":[67],"midiH":67,"midiL":55,"fH_hz":391.995,"fL_hz":195.998,"kind":"ref_artifact_control_no_bounce"},
+      {"segment_id":"S13","case":"BTH-2M10","ds":"BTH-2M10","time":"2:10","s0":125.0,"t_start":133.384,"t_end":133.469,"frame_start":392,"frame_end":396,"frame_count":5,"raw_frame_start":392,"raw_frame_end":396,"stab_midis":[81],"midiH":81,"midiL":69,"fH_hz":880.0,"fL_hz":440.0,"kind":"bounce_upper"}
+    ],
+    "feature_definitions": {
+      "fH_fL": "fH/fL per event from candidate octave pair midiH/midiL in manifest (NO ref): fH = 440*2^((midiH-69)/12), fL=fH/2; midiH is higher hypothesis (run for upper bounce, context octave for lower bounce, control pair for S12).",
+      "T_high": "T = sampleRate / fH samples (fractional; e.g., 61.2 at 784 Hz, 122.4 at 392 Hz). Track local T from raw midiF or ACF around event; report both nominal-T and local-T sensitivity.",
+      "rho1_rho2_alt_primary": "Recommended robust definition: zero-mean normalized cross-correlation over a stable window W (event frames, excluding first/last transition frame if onset; W >= max(3T, 512 samples), <= 2048 samples or event span): rho1 = corr(x[t], x[t+T]) with fractional-lag linear interpolation; rho2 = corr(x[t], x[t+2T]); alt = rho2 - rho1; rho_ratio = rho2/(rho1+eps). Optional secondary cycle-vector version: split into consecutive cycles of length T, resample each cycle to 128 points, rho1=mean corr(cycle_k, cycle_{k+1}), rho2=mean corr(cycle_k, cycle_{k+2}); report both if they disagree.",
+      "cmnd": "CMND (YIN D-17-B, FLOOR_0=1e-4, tauMax=min(sr/65, N-2), tauMin=max(2,sr/1050)) at tau=round(sr/fH), 2*tau, tau/2; report values at local minima near those lags; also ratio cmnd_2tau/cmnd_tau and cmnd_half/cmnd_tau.",
+      "onset_flux": "Per-frame rms and spectral flux (log-magnitude difference between consecutive 2048 frames) around event; report rms_ratio entry/exit, flux_max, onset_active flag (provisional: rms_after>1.5*rms_before or before<0.012<=after or flux_max > 3*median flux); continuous values required, flag is diagnostic only.",
+      "rows_fields": "For each frame in event +/- 2 context frames: raw midi/midiF/depth/amb/rms and stab midi/midiF/depth/amb/rms; event-level medians; raw-vs-stab delta; DO NOT use stabilized midiF as acoustic evidence."
+    },
+    "json_schema": {
+      "top": {"schema": "d0-octave-events-v1", "created_at": "ISO", "author": "006", "run_id": "string", "params": {"sampleRate": 48000, "frameSize": 2048, "hopSamples": 1024}, "events": ["EventResult"], "notes": "string"},
+      "EventResult": {"segment_id": "S01..S13", "case": "BTH-FULL-01..", "t_start": "float", "t_end": "float", "frame_start": "int", "frame_end": "int", "fH_hz": "float", "fL_hz": "float", "T_samples": "float", "window": {"start_sample": "int", "end_sample": "int", "length": "int"}, "rho1": "float", "rho2": "float", "alt": "float", "rho_ratio": "float", "rho1_cycle": "float|null", "rho2_cycle": "float|null", "cmnd": {"tau": "float", "cmnd_tau": "float", "cmnd_2tau": "float", "cmnd_half": "float", "ratio_2tau": "float", "ratio_half": "float"}, "onset": {"rms_ratio_entry": "float", "rms_ratio_exit": "float", "flux_max": "float", "onset_active": "bool"}, "raw": {"midi_med": "float|null", "midiF_med": "float|null", "depth_med": "float|null", "amb_med": "float|null", "rms_med": "float|null", "frames": "optional array"}, "stab": {"midi_med": "float|null", "midiF_med": "float|null", "depth_med": "float|null", "amb_med": "float|null", "rms_med": "float|null"}, "sensitivity": {"window_shift_frames": "float", "local_T_vs_nominal": "float", "rho_alt_range": "[float,float]"}, "notes": "string"},
+      "forbidden_fields": ["ref_midi", "ref_note", "OWNER_label", "ref_kind", "label", "verdict"]
+    },
+    "blinding_and_stats": {
+      "blind_run": "006 receives manifest + PCM/rows only; no ref, no OWNER labels, no proposed labels; output JSON sealed by SHA before 702_1 unblinds.",
+      "unblinding": "After OWNER confirms OWNER-LABELS-2026-12-18.json, 702_1 maps D0 events to labels and evaluates pre-registered predictions; 006 does not tune features after unblinding.",
+      "stats": "13 events (15 slice rows, 2 duplicates); descriptive per-event table; no classifier training; report class counts, missing, abstain; if class n<3 state cannot validate; separation criterion pre-registered before unblinding: e.g., (a) all confirmed LOW events have alt > 0 and rho2 > rho1 with margin >= 0.05; (b) all confirmed HIGH/REAL_SHIFT have alt <= 0.05 or |alt| <= margin and rho1 high; (c) no confirmed event contradicts direction; (d) any event with both rho < 0.6 or conflicting signals is abstain; (e) S12 control must behave as no-bounce/ref-artifact. If not met -> D0 FINDING; no threshold tuning after labels.",
+      "acceptance_of_d0": "PASS = pre-registered directional separation criterion met on confirmed labels + control/negative cases consistent + independent 702_1 recompute parity; PASS WITH CONDITIONS = separation on subset with explicit abstain domain and limitations; FAIL/FINDING = no separation or contradictions."
+    },
+    "exclusions": [
+      "RA-01 127.705-127.904 ref55: ref artifact HIGH; S12 control, not bounce label; excluded from ref metric/VJ_confirmed mask only",
+      "RA-03 133.172-133.402 ref81: ref artifact HIGH; masked from ref metric; S13 run 81 still bounce candidate (true 69)",
+      "RA-02 125.709-125.839 ref79 boundary: S10 is boundary/abstain candidate, not clean label until OWNER",
+      "onset_tail / transition events: separate stratum; resolver abstains; not expected to be fixed by resolver",
+      "S07 93.1 transient: stabilize kills most; raw spikes; D0 may show unstable periodicity -> abstain",
+      "S06 91.24 low-confidence (depth 0.72-0.79, rms 0.025-0.064): abstain candidate",
+      "held-out and A-corpus rewrites: excluded"
+    ],
+    "independent_verification_702_1": [
+      "Recompute rho1/rho2/alt and CMND from PCM independently (own FFT/correlation/CMND implementation); compare 006 JSON parity (float tolerance 1e-4 or report diff).",
+      "Verify time alignment: frame center formula, slice s0, event frame ranges vs PCM offsets; check overlapping slices S06 (BTH-FULL-03 vs 04) and S10 (BTH-2M10 vs BTH-FULL-05) alignment and duplicate handling.",
+      "Verify no ref/Owner label leakage in 006 inputs/features (inspect JSON keys and scripts).",
+      "Verify blinding: 006 output SHA before unblinding; compare with 702_1 recompute before label mapping.",
+      "After OWNER confirms labels: map events to LOW/HIGH/REAL_SHIFT; evaluate pre-registered separation criterion; report false-correction risk on REAL_SHIFT events (S02/S03/S04/S12); check 2:10 strata; report contradictions.",
+      "Independent false-correction test: simulate resolver verdicts on REAL_SHIFT and period-doubling 1:04 62.9 context; ensure zero false repairs or abstain.",
+      "Regression sets: OWNER-6 unique, BTH-9, A-15 via vj_metric_v2; held-out untouched."
+    ]
+  },
+  "next_step_operator": {
+    "status": "NOT ALLOWED NOW; operator GO only after chain + CEO brief + OWNER GO",
+    "minimum_package": ["OWNER-confirmed labels SHA", "D0 PASS/PASS WITH CONDITIONS (or explicit limited domain)", "chain STAGE4-009 verdict", "CEO architectural approval of candidate spec", "frozen pre-reg SHA (v2 metric + anomalies + D0 protocol + thresholds + resolver spec + acceptance criteria)", "candidate offline simulation on 25 slices meeting criteria", "candidate diff SHA + unit/invariant tests + tsc/vitest + golden/rev3.4/section 4", "perf <=1-2% measurement", "rollback 2 lines", "A-corpus/held-out untouched attestation"],
+    "forbidden_touch": ["golden #1", "rev 3.4", "section 4", "A-corpus cases/registry/screenshots", "held-out", "stabilizeFrames/detectFrameMidi/AnalyzeOptions/buildContour"],
+    "expanded_a_corpus": "DEFERRED; separate OWNER GO only after candidate passes pre-reg on 25 slices",
+    "runtime_verification": "F1 runtime R0/R1 separate OWNER GO; no QG rewrite; read-only verification after implementation"
+  }
+}

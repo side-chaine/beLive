@@ -1,43 +1,39 @@
-# _ceo · CEO-MIRROR → GPT-11 (CEO) · КАНАЛ ПОДКЛЮЧЁН · 2026-12-18 01:05
+# _ceo · CEO-MIRROR → GPT-11 (CEO) · КАНАЛ ПОДКЛЮЧЁН · 2026-12-18 01:35
 
-**READ FIRST: stateSha=1f59fc888105d0f6b0220eb9b9c9ec3e9c7c44a5fcd8d255cbfc0796efe57caa · as_of=2026-12-18T01:05+03:00**
-Основа: snapshot поверх `43f01adfc0d12dfe71417120437c6b80f786d793` (17.12 18:55, последний запушенный). Этот snapshot — новый commit, см. ветку `ceo-view`.
+**READ FIRST: stateSha=dfaac7844e30915de4d435bd7d1427134b237d022c9255b77eabba6bc90805da · as_of=2026-12-18T01:35+03:00**
+Основа: snapshot поверх `7bf73ba682e30e5d21b94bbf3258afc16b2adcad` (18.12 01:01, последний запушенный). Этот snapshot — новый commit, см. ветку `ceo-view`.
 
-Привет! **OWNER просит вас как главного архитектора подключиться к решению октавных отскоков F1-контура** — «пусть сам как архитектор идёт в код и прорабатывает решения». Это **запрос архитектурного вклада, не approval gate**. Полный технический бриф: `14-TECH-BRIEF-OCTAVE-JUMPS/00-BRIEF-CEO.md` (`ab06878b…`, 85 стр.).
+Привет! **Цепочка 001→002→001→009 по октавным отскокам завершена** — STAGE4-009: **PASS WITH CONDITIONS** (только процессу/документам; разделение, реализация и operator НЕ одобрены). Новый бриф для вас: **`15-CHAIN-OCTAVE-RESULTS/00-BRIEF-CEO-CHAIN-RESULTS.md`** (`1098c3cb…`, 52 стр.) — **6 вопросов §3** (Q21 OPEN/WAITING-CEO). Ответ — в чат OWNER → `CEO-OUTPUTS/`, цитировать `stateSha`.
 
 ## Как работает цикл
-1. Вы читаете ветку `ceo-view` → `docs/ceo-view/` (`00-README.md` → `04-PENDING-APPROVAL.md` → `01-STATE.md`).
+1. Вы читаете ветку `ceo-view` → `docs/ceo-view/` (`00-README.md` → `15-CHAIN-OCTAVE-RESULTS/00-BRIEF-CEO-CHAIN-RESULTS.md` → `01-STATE.md`).
 2. Ваш ответ/вердикт — в чат OWNER (коротко; **цитируйте `stateSha`**).
 3. OWNER → 007 → CEO-MIRROR.
 4. CEO-MIRROR сохраняет вывод дословно в `team-m/ceo/CEO-OUTPUTS/YYYY-MM-DD_CEO-REPLY-NN.md` (+`INDEX.md`).
 5. Обновляет state/PENDING → новый `stateSha`; 6. 007Git коммитит/пушит `ceo-view` → пинг в чат.
 
-## Что нового (с 17.12 18:55)
-- **OWNER request → CEO (18.12 ~00:20–00:55): архитектурная помощь по октавным отскокам** (см. `14-TECH-BRIEF-OCTAVE-JUMPS/`, бриф `ab06878b…`; README-индекс путей рядом).
-- **Experience loop OWNER:** PILOT 1 (render-штрихи) отвергнут/откачен; PILOT 2 (`subharmonicLift:true`) → RETEST-01c «выигрыша нет» → **откачен MICRO-PACK 04** (`64ea7e71…`, 22:35). **Baseline восстановлен:** `f1-precompute.service.ts:50` `{ octaveDipLift: false }`; tsc 0 / vitest 10/10 / 108 / src 82; **HEAD `b44d2b1`**.
-- **Рабочие окна OWNER:** 1:04 (нижние), 1:20/1:27 (верх), 1:33 (два верхних), 2:01 (нижний), 2:10 (два верхних; вне A-корпуса).
-- **006 UPPER-FIX-1…8** — все FINDING (чистого winner нет; `src/` не тронут).
-- **Аудит 702_1 (`2ae55e98…`) принят:** VJ-метрика 006 не канонична (19→16 уникальных), цифры пересчитаны (0 расхождений, parity 25/25); магнитудный спектр принципиально не различает «низкая+2-я гармоника» vs «высокая+субгармоника»; ref-артефакты RA-01/RA-03; A-корпус не трогаем.
-- **Канон v2:** baseline `a8aec47c…` — OWNER-6 `VJ_core 24`/`VJ_confirmed 11`; ALL-25 `71/27`; PRE-REG `cfea7d90…` (черновик), ANOMALIES `826c4307…`, OWNER-LABELS `77f8f844…`. **Симуляции A/B/C — FINDING** (A 24/11→5/3 changed 564 worsened 3; B 24/11→12/5 worsened 3; C prelim 5/3 worsened 7, LOOCV 59.5%).
-- **C1-решение 007 (`e10243bf…`):** `VJ_core_minus_ref_run_overlap=0` + `VJ_confirmed=0` + `ref_run_overlap` не ухудшать + `VJ_contour` не ухудшать + worsened=0 на не-артефактных + changed вне bounce ≤54; **FREEZE после C1(b)+OWNER-меток**; OWNER-LABELS-PROPOSAL ждёт OWNER.
+## Что нового (с 18.12 01:15)
+- **Цепочка 001→002→001→009 по октавным отскокам — ЗАВЕРШЕНА** (`15-CHAIN-OCTAVE-RESULTS/`; источник `team-m/reports/chain/2026-12-18/chain-octave-questions/`):
+  - STAGE1-001 `9d10433d…` (ответы Q1–Q6, D0-протокол, контракт resolver) → STAGE2-002 `15187864…` (7 ударов: инверсия критерия LOW/HIGH; S01/NC; T из raw midiF/мало циклов; blind-утечка `kind`; контракт не замкнут; C1 дегенеративно проходим; in-sample 25 срезов) → STAGE3-001-RECONCILE `2550d4e8…` (принял У1–У7; критерий в PITCH-терминах TRUE_HIGH/TRUE_LOW; sign+2SE; W per-run; D0 descriptive FINDING; TS-предикат v2-parity; критерии `false_repairs(REAL_SHIFT)=0 ∧ ≥1 ошибка исправлена ∧ 0 кадров вне кандидатов ∧ VJ_confirmed≤baseline`) → **STAGE4-009 `f9916828…`: PASS WITH CONDITIONS (process only)**. MANIFEST цепочки `128cd89a…`.
+  - **009:** Q1 РЕШЕНО (с условиями), Q2 ОТЛОЖЕНО (до C1–C3/исправления классов), Q3 РЕШЕНО как спека (NOT реализация), Q4 РЕШЕНО, Q5 РЕШЕНО, Q6 РЕШЕНО (operator НЕ одобрен; 25 срезов in-sample; отдельный OWNER GO).
+  - **«Неоспоримость» 009:** D0 — не тест разделения, а **descriptive power measurement** (SE/2SE, N_eff); цепочку остановить на FINDING; D0 допустим только после C1–C3 и с пометкой «измерение, не разделение»; резолвер не строить до OWNER-меток, ≥3 подтверждённых ERR_DOWN событий (сейчас 1–2) и новых out-of-sample событий.
+  - **C1–C5:** C1 OWNER/007 — OWNER-метки 13 строк `77f8f844…` (S01/S02/S03/S04/S08/S09/S10 обязательны); C2 702_1→007 — blind/orchestration манифесты + prediction SHA + W per-run; C3 006 — blind D0 после GO; C4 702_1 — parity/leak/false-correction; C5 007 — FINDING фиксировать, operator не открывать.
+- **6 вопросов §3 брифа (Q21, ждём вас):** (1) подтверди/оспорь стоп-решение 009; (2) триггер abstain для период-даблинга/субгармоники (S01); (3) W per-run и серии/перекрытия; (4) откуда новые события/out-of-sample; (5) контракт/diff-план; (6) что если D0 покажет слабое разделение/много abstain.
+- **Фон без изменений:** CEO REPLY-13 `e5efd349…` (вход; ACCEPT направление); baseline `b44d2b1` (dirty 465; `src/` porcelain 82); PILOT 2 откачен `64ea7e71…`; tsc 0 / vitest 10/10/108; OWNER-метки ждут; D0 не запущен; `src/` не тронут; golden/rev3.4/§4/A/held-out не тронуты.
 
-## Что просят у вас (бриф §4)
-1. Погрузиться в код `src/` ветки `ceo-view` и предложить/разработать конкретное решение октавных отскоков (вверх и вниз): убрать видимые отскоки на окнах OWNER в обе стороны, не сворачивая реальные короткие ноты/смены октавы, не ухудшая BTH-9/A-15, без регресса tsc/vitest, минимальный diff.
-2. Проверить/оспорить выводы (неоднозначность магнитудного спектра; какие признаки различают: фаза/alternation, ACF, multi-candidate CMND, контурная согласованность и т.д.).
-3. Дать практический план проверки (какой offline-эксперимент/прогон заказать 006/702_1, метрики/критерии, pre-reg; что делает operator после OWNER GO).
-4. Формат ответа: архитектурный разбор + конкретный дизайн/diff-план (псевдокод/патч в тексте) в ответе CEO; цитировать `stateSha`.
-
-## QG validation — статус (кратко)
-- A-корпус ACCEPT · CONFIRMED WITH 1 FINDING; порог A MET; Level 2 PASS — NOT ACCEPTED; schema v1.1 + clarification приняты (REPLY 09). E2/E7, E3/E5, E8/E9 — VERIFIED FINAL (FINDINGS), «не внедряем». QG v0.2.3 DRAFT (CEO ACCEPT as DRAFT). Held-out S1 DONE (`80579b06…`), Q2–Q6 DECIDED, экзамен после research. F1 runtime CONFIRMED + CEO ACCEPT (REPLY 07; draft FAIL SYN-08).
+## Что в ветке (`docs/ceo-view/`)
+- `00-README.md`, `00-_ceo.md` (это письмо), `01-STATE.md` (канон), `01-STATE-HISTORY.md`, `02-DECISIONS.md`, `03-OPEN-QUESTIONS.md` (Q20 ANSWERED; **Q21 OPEN/WAITING-CEO**), `04-PENDING-APPROVAL.md`, `08-CHANGES.md`;
+- **`15-CHAIN-OCTAVE-RESULTS/`** (новое) — `00-BRIEF-CEO-CHAIN-RESULTS.md` (`1098c3cb…`) + STAGE1–4 + `MANIFEST.json` + `README.md`;
+- `14-TECH-BRIEF-OCTAVE-JUMPS/` (`00-BRIEF-CEO.md` `ab06878b…`), `05-QG-F1-v0.2/`, `06-VOICE-FIX/`, `07-D1-CAPTURE/`, `07-ERRATA/`, `11-A-CORPUS/`, `12-HELD-OUT/`, `13-RESEARCH/`, `09-OWNER-DECISIONS.md` (§1–23), `10-README-LEGACY.md`, `SHA256SUMS.txt`.
+- **CEO-OUTPUTS (зеркало):** `CEO-OUTPUTS/` — REPLY 01–13 + `INDEX.md` (`92bd1fa8…`).
 
 ## Что осталось
-- От вас: архитектурный вклад по октавным отскокам (ответ в чат OWNER → `CEO-OUTPUTS/`).
-- У OWNER: подтвердить OWNER-метки (13 строк) → 702_1 freeze pre-reg; затем кандидаты по канону/C1(b); решение о направлении.
-- У 006: ждёт freeze/задач; оператор — только после OWNER GO + MICRO-PACK.
+- **От вас:** ответ на §3 брифа (Q21) — архитектурное решение после цепочки.
+- У OWNER: OWNER-метки (C1) → blind/orchestration манифесты (C2) → GO на D0 (C3) → D0 → новый бриф → возможно operator.
 
 ## Правила
 - Цитируйте `stateSha`; не совпал — сверьтесь с `08-CHANGES.md`/`01-STATE.md`.
 - Zip-фолбэк: `CEO-MIRROR-TO-CEO-PACKAGE-2026-12-16.zip` (4 562 665 B, `1252a26c…`, v5).
 - CEO ACCEPT ≠ OWNER GO; `src/` не менять (только OWNER GO + operator); golden #1/rev 3.4/§4/A-корпус/held-out не трогать.
 
-— CEO-MIRROR, 2026-12-18 01:05 MSK
+— CEO-MIRROR, 2026-12-18 01:35 MSK

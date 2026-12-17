@@ -69,3 +69,7 @@ stateSha: 65de89031c8a1fe01d80b879dddd52daaf90e477ad2eb16965f796444ffbc869
 ## 2026-12-18 01:05 · новый канон v34
 - Предыдущий канон v33 (17.12 18:55, stateSha `4f1de901…`) — архив в git: commit `43f01ad` ветки `ceo-view` (`docs/ceo-view/01-STATE.md`).
 - Ключевое на 18.12 01:05: OWNER request → CEO по октавным отскокам (`14-TECH-BRIEF-OCTAVE-JUMPS/`, бриф `ab06878b…`); baseline восстановлен (`octaveDipLift:false`, HEAD `b44d2b1`); UPPER-FIX-1…8 FINDING; аудит 702_1 принят; VJ-канон v2 (24/11); C1-решение 007; ждут OWNER-метки и архитектурный вклад CEO.
+## 2026-12-18 01:15 (v35)
+- CEO REPLY-13 `e5efd349…` (389 стр.): Q20 ANSWERED — ACCEPT · архитектурное направление: F1-only event resolver with cycle-alternation evidence; сначала D0 (13 событий S01–S13); реализация НЕ разрешена. OWNER GO на последовательность: бриф 702_1 → цепочка 001→002→001→009 → ещё один бриф с CEO → возможно operator.
+## 2026-12-18 01:35 (v36)
+- Цепочка 001→002→001→009 по октавным отскокам завершена: STAGE4-009 `f9916828…` PASS WITH CONDITIONS (process only; разделение/реализация/operator НЕ одобрены); стоп на FINDING; D0 — descriptive power measurement после C1–C3; C1–C5; новый CEO-бриф `15-CHAIN-OCTAVE-RESULTS/00-BRIEF-CEO-CHAIN-RESULTS.md` (`1098c3cb…`); Q21 OPEN/WAITING-CEO (6 вопросов §3).

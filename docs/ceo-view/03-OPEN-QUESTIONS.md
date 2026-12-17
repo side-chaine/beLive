@@ -235,3 +235,9 @@
 - **Что ждём от CEO:** погрузиться в `src/` ветки `ceo-view` (baseline) и предложить/разработать конкретное решение октавных отскоков (вверх и вниз) на F1-контуре; проверить/оспорить выводы 006/702_1; дать практический план проверки и формат (см. §4 брифа `14-TECH-BRIEF-OCTAVE-JUMPS/00-BRIEF-CEO.md`, `ab06878b…`).
 - **Ответ:** в чат OWNER → сохраняется в `CEO-OUTPUTS/`. `src/` не менять (правки только OWNER GO + operator); golden #1/rev 3.4/§4/A-корпус/held-out неприкосновенны.
 - **Статус:** OPEN (ждём ответ CEO); CEO ACCEPT ≠ OWNER GO.
+
+## Q21 · CEO — архитектурное решение после цепочки 001→002→001→009 (октавные отскоки) · **OPEN / WAITING-CEO**
+- **Запрос 007/OWNER (18.12 ~01:35):** цепочка завершена (STAGE4-009 PASS WITH CONDITIONS — process only); нужен ответ CEO на 6 вопросов §3 брифа `15-CHAIN-OCTAVE-RESULTS/00-BRIEF-CEO-CHAIN-RESULTS.md` (`1098c3cb…`).
+- **Вопросы:** (1) подтверди/оспорь стоп-решение 009 (stop на FINDING; D0 — descriptive power measurement после C1–C3; резолвер/operator — только после OWNER-меток, ≥3 подтверждённых ERR_DOWN и новых out-of-sample событий); (2) триггер abstain для период-даблинга/субгармоники (S01); (3) W per-run и серии/перекрытия; (4) новые события/out-of-sample; (5) контракт/diff-план (TS-предикат v2-parity, cache key, resolver после stabilizeFrames до buildF1Source, rollback); (6) что делать, если D0 покажет слабое разделение/много abstain.
+- **Это архитектурный вопрос, не approval gate.** Ответ — в чат OWNER → `CEO-OUTPUTS/`; цитировать `stateSha`.
+- **Статус:** OPEN/WAITING-CEO. D0 не запущен; OWNER-метки (C1) ждут; реализация/operator НЕ одобрены.
