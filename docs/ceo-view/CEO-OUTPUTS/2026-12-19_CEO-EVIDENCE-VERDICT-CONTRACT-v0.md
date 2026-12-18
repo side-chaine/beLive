@@ -161,10 +161,12 @@ A detector confidence is not a calibrated probability that the event is a lead n
 
 #### Abstention
 
-Abstention is explicit and may be dimension-specific:
-- decision_state=ABSTAIN when the system declines to issue the requested semantic decision;
-- affected dimensions are marked UNCERTAIN or UNKNOWN, with an explicit abstain reason;
-- preserve any dimensions that can be decided independently.
+Abstention is explicit and must be dimension-specific:
+- Each semantic dimension carries its own decision state: DECIDED / ABSTAIN / NOT_EVALUATED.
+- The Verdict also carries an overall decision_state, derived by a versioned policy; it must not erase the per-dimension states.
+- An affected dimension is marked UNCERTAIN (pitch_status or musical_event) or UNKNOWN (voice_role), with an explicit abstain reason.
+- Preserve dimensions that can be decided independently. Example: pitch_status=REAL_PITCH may be DECIDED while voice_role=UNKNOWN is ABSTAIN.
+- Do not mark the whole Verdict ABSTAIN merely because one dimension abstained if other dimensions have valid independent decisions.
 
 Canonical reasons:
 - PERIOD_DOUBLING_AMBIGUITY
