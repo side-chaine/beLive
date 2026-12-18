@@ -1,0 +1,148 @@
+{
+ "id": "MORNINGDAW-AUX-04-BACKTOBLACK",
+ "created_at": "2026-12-18T20:12:12+03:00",
+ "status": "AUX_VIEW_PSEUDO_REFERENCE",
+ "note": "not ground truth; not for canonical ref metrics",
+ "midi_status": "PRESENT",
+ "source_dir": "C:/Users/nikit/Downloads/Amy Winehouse - Back To Black",
+ "dest_dir": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/AmyWinehouse-BackToBlack",
+ "files": [
+  {
+   "name": "Amy Winehouse - Back To Black_vocals Melody - Amy Winehouse - Back To Black_vocals Melody.mid",
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/AmyWinehouse-BackToBlack/Amy Winehouse - Back To Black_vocals Melody - Amy Winehouse - Back To Black_vocals Melody.mid",
+   "source_path": "C:/Users/nikit/Downloads/Amy Winehouse - Back To Black/Amy Winehouse - Back To Black_vocals Melody - Amy Winehouse - Back To Black_vocals Melody.mid",
+   "type": "midi",
+   "size": 4203,
+   "sha256": "51fce2e5584ae75c65b161ef90e6bb69ad74baf56a37cea920932ffdbdabb1dd",
+   "mtime": "2026-12-18T20:20:38+03:00"
+  },
+  {
+   "name": "MorningDaw_M6QPs0m1DA.png",
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/AmyWinehouse-BackToBlack/MorningDaw_M6QPs0m1DA.png",
+   "source_path": "C:/Users/nikit/Downloads/Amy Winehouse - Back To Black/MorningDaw_M6QPs0m1DA.png",
+   "type": "png",
+   "size": 283445,
+   "sha256": "454b28f550a3776736282655da02c5b3c5c00feccfa17f503fca92a4c38080e0",
+   "mtime": "2026-12-18T20:07:45+03:00"
+  },
+  {
+   "name": "MorningDaw_VIWV6B38fw.png",
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/AmyWinehouse-BackToBlack/MorningDaw_VIWV6B38fw.png",
+   "source_path": "C:/Users/nikit/Downloads/Amy Winehouse - Back To Black/MorningDaw_VIWV6B38fw.png",
+   "type": "png",
+   "size": 300377,
+   "sha256": "50fc4e59a79606adb6fc0156478adccd4cbb1818f9e70350732442e1a32fbd1a",
+   "mtime": "2026-12-18T20:08:08+03:00"
+  },
+  {
+   "name": "MorningDaw_k51fNoTIA6.png",
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/AmyWinehouse-BackToBlack/MorningDaw_k51fNoTIA6.png",
+   "source_path": "C:/Users/nikit/Downloads/Amy Winehouse - Back To Black/MorningDaw_k51fNoTIA6.png",
+   "type": "png",
+   "size": 290222,
+   "sha256": "6933a284d91eb116ecf631b8c8e6983aca3c4fe8840efc2b9b3a4ab5a1263061",
+   "mtime": "2026-12-18T20:08:30+03:00"
+  },
+  {
+   "name": "MorningDaw_lt98nXJIXm.png",
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/AmyWinehouse-BackToBlack/MorningDaw_lt98nXJIXm.png",
+   "source_path": "C:/Users/nikit/Downloads/Amy Winehouse - Back To Black/MorningDaw_lt98nXJIXm.png",
+   "type": "png",
+   "size": 285131,
+   "sha256": "52a78c304d106f2886f4089f549ae87c9ed3f23beea8cd100e9994ac4ee25b5d",
+   "mtime": "2026-12-18T20:08:53+03:00"
+  },
+  {
+   "name": "export.json",
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/AmyWinehouse-BackToBlack/export.json",
+   "source_path": "C:/Users/nikit/Downloads/Amy Winehouse - Back To Black/export.json",
+   "type": "json",
+   "size": 12334,
+   "sha256": "adffe984e1f72c1ca1fe3e014e7e76cd7b470f3b93ccde3615177db573c01391",
+   "mtime": "2026-12-18T14:01:18+03:00"
+  },
+  {
+   "name": "lyrics.txt",
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/AmyWinehouse-BackToBlack/lyrics.txt",
+   "source_path": "C:/Users/nikit/Downloads/Amy Winehouse - Back To Black/lyrics.txt",
+   "type": "txt",
+   "size": 959,
+   "sha256": "b5e1fe58261ca2d5070e8705ef29fd2f54bbdec9fd763adfee37850f8112ccf1",
+   "mtime": "2026-12-18T14:01:18+03:00"
+  }
+ ],
+ "not_copied": [
+  {
+   "name": "Amy Winehouse - Back To Black.mp3",
+   "source_path": "C:/Users/nikit/Downloads/Amy Winehouse - Back To Black/Amy Winehouse - Back To Black.mp3",
+   "size": 9655945,
+   "sha256": "ebe6859cf347817c6a771afea35e865e49a867d4fdcb18380563622f240d1ff3",
+   "mtime": "2026-12-18T14:01:18+03:00",
+   "reason": "не копируется (SHA+путь)"
+  },
+  {
+   "name": "Amy Winehouse - Back To Black_vocals.mp3",
+   "source_path": "C:/Users/nikit/Downloads/Amy Winehouse - Back To Black/Amy Winehouse - Back To Black_vocals.mp3",
+   "size": 9655945,
+   "sha256": "e972182be7c7506752322a08b993823123e6fa4228d11a96acf661d805f12918",
+   "mtime": "2026-12-18T14:01:18+03:00",
+   "reason": "не копируется (SHA+путь)"
+  },
+  {
+   "name": "cover.jpg",
+   "source_path": "C:/Users/nikit/Downloads/Amy Winehouse - Back To Black/cover.jpg",
+   "size": 109908,
+   "sha256": "b58e95104499c8fbd4fbc3eddf9dee6a36c8a17d97f07914d32b3ea62aaef1d7",
+   "mtime": "2026-12-18T14:01:18+03:00",
+   "reason": "не копируется (SHA+путь)"
+  },
+  {
+   "name": "stems/bass.mp3",
+   "source_path": "C:/Users/nikit/Downloads/Amy Winehouse - Back To Black/stems/bass.mp3",
+   "size": 9655945,
+   "sha256": "453d45cb88709f1cfecb8f4c5ada0bdb8d5a1aae2c120b9aa3158360a54dafe1",
+   "mtime": "2026-12-18T14:01:18+03:00",
+   "reason": "не копируется (SHA+путь)"
+  },
+  {
+   "name": "stems/drums.mp3",
+   "source_path": "C:/Users/nikit/Downloads/Amy Winehouse - Back To Black/stems/drums.mp3",
+   "size": 9655945,
+   "sha256": "cd09b39751390b067a214e19ad50162aefd7531018dc5a72389cc623e0c2a19e",
+   "mtime": "2026-12-18T14:01:18+03:00",
+   "reason": "не копируется (SHA+путь)"
+  },
+  {
+   "name": "stems/guitar.mp3",
+   "source_path": "C:/Users/nikit/Downloads/Amy Winehouse - Back To Black/stems/guitar.mp3",
+   "size": 9655945,
+   "sha256": "71a957c9d453b0c084f052919062f076d15f0a58de1c98991909969c527b60a7",
+   "mtime": "2026-12-18T14:01:18+03:00",
+   "reason": "не копируется (SHA+путь)"
+  },
+  {
+   "name": "stems/keys.mp3",
+   "source_path": "C:/Users/nikit/Downloads/Amy Winehouse - Back To Black/stems/keys.mp3",
+   "size": 9655945,
+   "sha256": "bc82c32db4d1e5b7e4f502b5757119c7507e8c30f1f8091cdcacc6939f05a6ed",
+   "mtime": "2026-12-18T14:01:18+03:00",
+   "reason": "не копируется (SHA+путь)"
+  },
+  {
+   "name": "stems/other.mp3",
+   "source_path": "C:/Users/nikit/Downloads/Amy Winehouse - Back To Black/stems/other.mp3",
+   "size": 9655945,
+   "sha256": "118873080ff4cf2018ed5fdc22cc0d86c759dc842f3aa04d49764280fd6722c6",
+   "mtime": "2026-12-18T14:01:18+03:00",
+   "reason": "не копируется (SHA+путь)"
+  }
+ ],
+ "vocals_sha_check": {
+  "audio_vocals_sha256": "e972182be7c7506752322a08b993823123e6fa4228d11a96acf661d805f12918",
+  "f1_record_vocalsSha256": "sha256:e972182be7c7506752322a08b993823123e6fa4228d11a96acf661d805f12918",
+  "match": true,
+  "f1_trackId": "1797609918058"
+ },
+ "version": "AUX-04R",
+ "updated_at": "2026-12-18T20:22:30+03:00"
+}

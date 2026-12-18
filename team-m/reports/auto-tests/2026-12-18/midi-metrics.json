@@ -1,0 +1,167 @@
+{
+ "at": "2026-12-18T02:00:00+03:00",
+ "tracks": {
+  "FTI": {
+   "file": "10-from-the-inside._bs6stem_mt_0_vocals Melody - 10-from-the-inside._bs6stem_mt_0_vocals Melody.mid",
+   "sha256": "63ba6ccc46e91ed4ab1110a1abe8507ab42b6fd55b11461a9cffe22cbc619c31",
+   "format": 1,
+   "ntrks": 2,
+   "division": 480,
+   "note_on_counts": [
+    0,
+    287
+   ],
+   "melody_track": 1,
+   "notes": 287
+  },
+  "ITE": {
+   "file": "in-the-end._bs6stem_mt_0_vocals_[mvsep.com] Melody.mid",
+   "sha256": "2da9f63d6cafd10150b50fe08dd97c7f02c5c0eff8a4dfbed5f8784c888df13c",
+   "format": 1,
+   "ntrks": 2,
+   "division": 480,
+   "note_on_counts": [
+    0,
+    361
+   ],
+   "melody_track": 1,
+   "notes": 361
+  },
+  "BTH": {
+   "file": "Linkin Park - Breaking the Habit_vocals Melody - Linkin Park - Breaking the Habit_vocals Melody.mid",
+   "sha256": "938050d28d34add696aba48e54b134c658bc57042035f1b2402f96bc606477b1",
+   "format": 1,
+   "ntrks": 2,
+   "division": 480,
+   "note_on_counts": [
+    0,
+    388
+   ],
+   "melody_track": 1,
+   "notes": 388
+  }
+ },
+ "windows": {
+  "ADJ-26": {
+   "track": "FTI",
+   "t0": 166.0,
+   "frames": 47,
+   "refActive": 20,
+   "refActPct": 42.6,
+   "refUncovered": 27
+  },
+  "ADJ-27": {
+   "track": "FTI",
+   "t0": 167.0,
+   "frames": 47,
+   "refActive": 20,
+   "refActPct": 42.6,
+   "refUncovered": 27
+  },
+  "ADJ-28": {
+   "track": "FTI",
+   "t0": 168.0,
+   "frames": 47,
+   "refActive": 31,
+   "refActPct": 66.0,
+   "refUncovered": 16
+  },
+  "ADJ-29": {
+   "track": "FTI",
+   "t0": 170.0,
+   "frames": 47,
+   "refActive": 21,
+   "refActPct": 44.7,
+   "refUncovered": 26
+  },
+  "ADJ-11": {
+   "track": "FTI",
+   "t0": 53.0,
+   "frames": 47,
+   "refActive": 23,
+   "refActPct": 48.9,
+   "refUncovered": 24
+  },
+  "ADJ-33": {
+   "track": "ITE",
+   "t0": 29.0,
+   "frames": 47,
+   "refActive": 15,
+   "refActPct": 31.9,
+   "refUncovered": 32
+  },
+  "ADJ-38": {
+   "track": "ITE",
+   "t0": 54.0,
+   "frames": 47,
+   "refActive": 1,
+   "refActPct": 2.1,
+   "refUncovered": 46
+  },
+  "ADJ-55": {
+   "track": "ITE",
+   "t0": 109.0,
+   "frames": 47,
+   "refActive": 7,
+   "refActPct": 14.9,
+   "refUncovered": 40
+  },
+  "ADJ-59": {
+   "track": "ITE",
+   "t0": 124.0,
+   "frames": 47,
+   "refActive": 46,
+   "refActPct": 97.9,
+   "refUncovered": 1
+  },
+  "ADJ-71": {
+   "track": "ITE",
+   "t0": 175.0,
+   "frames": 47,
+   "refActive": 35,
+   "refActPct": 74.5,
+   "refUncovered": 12
+  },
+  "ADJ-75": {
+   "track": "BTH",
+   "t0": 22.0,
+   "frames": 47,
+   "refActive": 38,
+   "refActPct": 80.9,
+   "refUncovered": 9
+  },
+  "ADJ-76": {
+   "track": "BTH",
+   "t0": 25.0,
+   "frames": 47,
+   "refActive": 29,
+   "refActPct": 61.7,
+   "refUncovered": 18
+  },
+  "ADJ-92": {
+   "track": "BTH",
+   "t0": 145.0,
+   "frames": 47,
+   "refActive": 33,
+   "refActPct": 70.2,
+   "refUncovered": 14
+  },
+  "ADJ-93": {
+   "track": "BTH",
+   "t0": 148.0,
+   "frames": 47,
+   "refActive": 43,
+   "refActPct": 91.5,
+   "refUncovered": 4
+  },
+  "ADJ-80": {
+   "track": "BTH",
+   "t0": 53.0,
+   "frames": 47,
+   "refActive": 25,
+   "refActPct": 53.2,
+   "refUncovered": 22
+  }
+ },
+ "errors": []
+}

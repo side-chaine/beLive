@@ -1,0 +1,403 @@
+{
+  "id": 1797603206461,
+  "title": "Radiohead-Creep",
+  "savedAt": "2026-12-18T14:16:05.146Z",
+  "markers": [
+    {
+      "id": "lrc-0-1797603343402",
+      "lineIndex": 0,
+      "time": 19.94,
+      "text": "When you were here before",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-1-1797603343402",
+      "lineIndex": 1,
+      "time": 24.96,
+      "text": "Couldn't look you in the eye",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-2-1797603343402",
+      "lineIndex": 2,
+      "time": 29.91,
+      "text": "You're just like an angel",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-3-1797603343402",
+      "lineIndex": 3,
+      "time": 35.47,
+      "text": "Your skin makes me cry",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-4-1797603343402",
+      "lineIndex": 4,
+      "time": 40.49,
+      "text": "You float like a feather",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-5-1797603343402",
+      "lineIndex": 5,
+      "time": 45.46,
+      "text": "In a beautiful world",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-6-1797603343402",
+      "lineIndex": 6,
+      "time": 50.95,
+      "text": "I wish I was special",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-7-1797603343402",
+      "lineIndex": 7,
+      "time": 55.63,
+      "text": "So, fucking special",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-8-1797603343402",
+      "lineIndex": 8,
+      "time": 61.24,
+      "text": "But I'm a creep",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-9-1797603343402",
+      "lineIndex": 9,
+      "time": 66.2,
+      "text": "I'm a weirdo",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-10-1797603343402",
+      "lineIndex": 10,
+      "time": 71.28,
+      "text": "What the hell am I doing here?",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-11-1797603343402",
+      "lineIndex": 11,
+      "time": 77.24,
+      "text": "I don't belong here",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-12-1797603343402",
+      "lineIndex": 12,
+      "time": 82.29,
+      "text": "Don't care if it hurts",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-13-1797603343402",
+      "lineIndex": 13,
+      "time": 87.23,
+      "text": "I wanna have control",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-14-1797603343402",
+      "lineIndex": 14,
+      "time": 92.68,
+      "text": "I want a perfect body",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-15-1797603343402",
+      "lineIndex": 15,
+      "time": 97.81,
+      "text": "I want a perfect soul",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-16-1797603343402",
+      "lineIndex": 16,
+      "time": 103.36,
+      "text": "I want you to notice",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-17-1797603343402",
+      "lineIndex": 17,
+      "time": 108.35,
+      "text": "When I'm not around",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-18-1797603343402",
+      "lineIndex": 18,
+      "time": 113.36,
+      "text": "So, fucking special",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-19-1797603343402",
+      "lineIndex": 19,
+      "time": 118.82,
+      "text": "I wish I was special",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-20-1797603343402",
+      "lineIndex": 20,
+      "time": 123.85,
+      "text": "But I'm a creep",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-21-1797603343402",
+      "lineIndex": 21,
+      "time": 129.34,
+      "text": "I'm a weirdo",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-22-1797603343402",
+      "lineIndex": 22,
+      "time": 134.33,
+      "text": "What the hell am I doing here?",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-23-1797603343402",
+      "lineIndex": 23,
+      "time": 139.85,
+      "text": "I don't belong here, oh-oh, oh-oh",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-24-1797603343402",
+      "lineIndex": 24,
+      "time": 146.5,
+      "text": "She's running out the door",
+      "blockType": "bridge",
+      "color": "#9C27B0"
+    },
+    {
+      "id": "lrc-25-1797603343402",
+      "lineIndex": 25,
+      "time": 157.3,
+      "text": "She's running out",
+      "blockType": "bridge",
+      "color": "#9C27B0"
+    },
+    {
+      "id": "lrc-26-1797603343402",
+      "lineIndex": 26,
+      "time": 161.81,
+      "text": "She run, run, run, run",
+      "blockType": "bridge",
+      "color": "#9C27B0"
+    },
+    {
+      "id": "lrc-27-1797603343402",
+      "lineIndex": 27,
+      "time": 177.32,
+      "text": "Run",
+      "blockType": "bridge",
+      "color": "#9C27B0"
+    },
+    {
+      "id": "lrc-28-1797603343402",
+      "lineIndex": 28,
+      "time": 186.83,
+      "text": "Whatever makes you happy",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-29-1797603343402",
+      "lineIndex": 29,
+      "time": 191.39,
+      "text": "Whatever you want",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-30-1797603343402",
+      "lineIndex": 30,
+      "time": 196.88,
+      "text": "You're so fucking special",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-31-1797603343402",
+      "lineIndex": 31,
+      "time": 201.87,
+      "text": "I wish I was special",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-32-1797603343402",
+      "lineIndex": 32,
+      "time": 207.35,
+      "text": "But I'm a creep",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-33-1797603343402",
+      "lineIndex": 33,
+      "time": 212.3,
+      "text": "I'm a weirdo",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-34-1797603343402",
+      "lineIndex": 34,
+      "time": 217.13,
+      "text": "What the hell am I doing here?",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-35-1797603343402",
+      "lineIndex": 35,
+      "time": 222.64,
+      "text": "I don't belong here",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-36-1797603343402",
+      "lineIndex": 36,
+      "time": 228.16,
+      "text": "I don't belong here",
+      "blockType": "chorus",
+      "color": "#F44336"
+    }
+  ],
+  "lyrics": "When you were here before\nCouldn't look you in the eye\nYou're just like an angel\nYour skin makes me cry\nYou float like a feather\nIn a beautiful world\nI wish I was special\nSo, fucking special\nBut I'm a creep\nI'm a weirdo\nWhat the hell am I doing here?\nI don't belong here\nDon't care if it hurts\nI wanna have control\nI want a perfect body\nI want a perfect soul\nI want you to notice\nWhen I'm not around\nSo, fucking special\nI wish I was special\nBut I'm a creep\nI'm a weirdo\nWhat the hell am I doing here?\nI don't belong here, oh-oh, oh-oh\nShe's running out the door\nShe's running out\nShe run, run, run, run\nRun\nWhatever makes you happy\nWhatever you want\nYou're so fucking special\nI wish I was special\nBut I'm a creep\nI'm a weirdo\nWhat the hell am I doing here?\nI don't belong here\nI don't belong here",
+  "textBlocks": [
+    {
+      "id": "auto-block-0",
+      "name": "Verse 1",
+      "lineIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "type": "verse"
+    },
+    {
+      "id": "auto-block-1",
+      "name": "Chorus 1",
+      "lineIndices": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "type": "chorus"
+    },
+    {
+      "id": "auto-block-2",
+      "name": "Verse 2",
+      "lineIndices": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "type": "verse"
+    },
+    {
+      "id": "auto-block-3",
+      "name": "Chorus 2",
+      "lineIndices": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "type": "chorus"
+    },
+    {
+      "id": "auto-block-4",
+      "name": "Bridge",
+      "lineIndices": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "type": "bridge"
+    },
+    {
+      "id": "auto-block-5",
+      "name": "Verse 3",
+      "lineIndices": [
+        28,
+        29,
+        30,
+        31
+      ],
+      "type": "verse"
+    },
+    {
+      "id": "auto-block-6",
+      "name": "Chorus 3",
+      "lineIndices": [
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "type": "chorus"
+    }
+  ],
+  "lyricsHash": "fnv1a:589a1448",
+  "coverArtUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/28/7a/7c/287a7ca9-ed95-1a21-e3bb-4559a1a0ac0e/191404134351.png/600x600bb.jpg",
+  "coverTheme": {
+    "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/28/7a/7c/287a7ca9-ed95-1a21-e3bb-4559a1a0ac0e/191404134351.png/600x600bb.jpg",
+    "primary": "#bb925f",
+    "secondary": "#b65c6d",
+    "accent": "#b65c6d",
+    "isDark": false,
+    "text": "#000000"
+  },
+  "lyricsOriginalContent": "[Verse 1]\nWhen you were here before\nCouldn't look you in the eye\nYou're just like an angel\nYour skin makes me cry\nYou float like a feather\nIn a beautiful world\nI wish I was special\nYou're so fuckin' special\n\n[Chorus]\nBut I'm a creep\nI'm a weirdo\nWhat the hell am I doin' here?\nI don't belong here\n\n[Verse 2]\nI don't care if it hurts\nI wanna have control\nI want a perfect body\nI want a perfect soul\nI want you to notice\nWhen I'm not around\nYou're so fuckin' special\nI wish I was special\n\n[Chorus]\nBut I'm a creep\nI'm a weirdo\nWhat the hell am I doin' here?\nI don't belong here\nOh-oh, oh-oh\n\n[Bridge]\nShe's runnin' out the door\nShe's runnin' out\nShe run, run, run, run\nRun\n\n[Verse 3]\nWhatever makes you happy\nWhatever you want\nYou're so fuckin' special\nI wish I was special\n\n[Chorus]\nBut I'm a creep\nI'm a weirdo\nWhat the hell am I doin' here?\nI don't belong here\nI don't belong here"
+}

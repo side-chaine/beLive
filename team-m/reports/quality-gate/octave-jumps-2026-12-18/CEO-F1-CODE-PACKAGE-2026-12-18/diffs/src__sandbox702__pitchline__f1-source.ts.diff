@@ -1,0 +1,14 @@
+diff --git a/src/sandbox702/pitchline/f1-source.ts b/src/sandbox702/pitchline/f1-source.ts
+index f71f2b0..9988722 100644
+--- a/src/sandbox702/pitchline/f1-source.ts
++++ b/src/sandbox702/pitchline/f1-source.ts
+@@ -32,6 +32,9 @@ export interface F1Identity {
+   hopSamples: number
+   frameSize: number
+   generation: number
++  /** C-06: происхождение контура на runtime-границе. */
++  contentHash?: string
++  algorithmVersion?: string
+ }
+ 
+ export interface F1Source {

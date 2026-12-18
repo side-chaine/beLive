@@ -1,0 +1,95 @@
+{
+ "id": "EXP-01-RAW-VS-STAB-2026-12-18",
+ "schema": "exp-prereg-v1",
+ "status": "PRE_REGISTERED_NOT_RUN",
+ "created_at": "2026-12-18T20:50:00+03:00",
+ "author": "702_1",
+ "approved_by": "CEO OWNER-SAFE GO 2026-12-18",
+ "goal": "Determine for each of 113 canonical events whether the octave excursion is already present in the raw detector (before stabilizeFrames) or is created/removed by stabilization.",
+ "inputs": {
+  "snapshot_manifest_sha256": "d5fbc0c67f618e8a5f33b5ed7994724aa995e554685b06af384cf61f95244066",
+  "data_index_sha256": "c4ff38c6a7611405f04e537b30309bcc80e6bfd96ee967479ee494d87354745c",
+  "base_bundle": "team-m/reports/upper-fix-2026-12-17/scratch/build/base.mjs",
+  "base_bundle_sha256": "5dcb1fe6ba236ef55093aaacee7d46e263382b6dcb0b79bdefa616d94138710b",
+  "events": [
+   {
+    "track_code": "Hurt",
+    "events_json": "/home/nikit/projects/beLive/team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-JohnnyCash-Hurt-2026-12-18.json",
+    "sha256": "b897dde0c8ac5ddd9e5fa947aee35e19319e7b47e1c8bda3a8bbee5240c0b0f4",
+    "events": 9
+   },
+   {
+    "track_code": "Levitating",
+    "events_json": "/home/nikit/projects/beLive/team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-DuaLipa-Levitating-2026-12-18.json",
+    "sha256": "42ebb51a45c563324b0d969868b1c2ac8983098350f1bcb19f934cf1591907be",
+    "events": 13
+   },
+   {
+    "track_code": "BackToBlack",
+    "events_json": "/home/nikit/projects/beLive/team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-AmyWinehouse-BackToBlack-2026-12-18.json",
+    "sha256": "7e15815ade10becfa4583bc5555c6804f3505ffd26543b2432b1657ac7102c62",
+    "events": 44
+   },
+   {
+    "track_code": "Creep",
+    "events_json": "/home/nikit/projects/beLive/team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-Radiohead-Creep-2026-12-18.json",
+    "sha256": "5ee8c8ee631ce3928104f23581786dc0aa6b4710bb9b711ef9a169a5982b1533",
+    "events": 27
+   },
+   {
+    "track_code": "Iskala",
+    "events_json": "/home/nikit/projects/beLive/team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-Zemfira-ISKALA-2026-12-18.json",
+    "sha256": "233859e3ecf87caca7c2d58d9b4bedb5436e377364d44eace8bec32c3ed2cb5e",
+    "events": 10
+   },
+   {
+    "track_code": "Hallelujah",
+    "events_json": "/home/nikit/projects/beLive/team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-JeffBuckley-Hallelujah-2026-12-18.json",
+    "sha256": "0f86959f4f9b18a8c329f20fe10383c0759f92897a6166b8aa3a4ed31a3d88f0",
+    "events": 10
+   }
+  ],
+  "vocals_stems_manifest": "exp03/SNIPPETS-MANIFEST.json",
+  "vocals_stems_manifest_sha256": "e5ae75a3a1b67fb293f8411e6f9219d1ebc6d01c3fbc101ae26a6a3d3644d086"
+ },
+ "method": {
+  "decode": "vocals stem mp3 -> PCM f32 48000 Hz mono (same as app F1 path)",
+  "detector": "base.mjs detectFrameMidi(frame,48000,{octMode:'off',octaveDipLift:false}); frame 2048, hop 1024; rows: timeSec=(off+1024)/48000, midi, midiF, depth, rms, amb, octFlag",
+  "stabilizer": "stabilizeFrames(rows,{octaveDipLift:false})",
+  "parity_gate": {
+   "description": "Build contour points from stabilized rows exactly as F1: tSec=timeSec, cents=midiF*100, conf=clamp(1-depth,0.05,1), voiced=(cents!=null && conf>=0.5). Compare to raw/f1-contour-*.json points: count, tSec (tol 1e-6), cents (tol 1e-6), voiced exact.",
+   "requirement": "0 mismatches on all 6 tracks (113 events / 43240 voiced points). ANY mismatch -> STOP, report FINDING, no event analysis."
+  },
+  "event_raw_classification": {
+   "window": "event [tStart,tEnd] frames (canonical tStart/tEnd from timeline export; frame grid aligned to same hop)",
+   "raw_run_frac": "fraction of voiced raw frames in window with |raw_midi - runMed| <= 1",
+   "raw_ctx_frac": "fraction of voiced raw frames in window with |raw_midi - ctxMean| <= 2",
+   "classes": {
+    "raw_bounce": "raw_run_frac >= 0.5",
+    "raw_clean": "raw_ctx_frac >= 0.8 and raw_run_frac == 0",
+    "raw_gap": "no voiced raw frames in window",
+    "raw_partial": "otherwise"
+   }
+  },
+  "cross_tab": "raw_class x event source(frame/note/segment) x direction(up/down) x track x series",
+  "metrics": [
+   "counts by class/track/direction/source",
+   "raw vs stab midiF at event frames",
+   "depth/rms/conf raw vs stab medians",
+   "events created by stabilize (raw_clean -> stab event) vs preserved (raw_bounce) vs removed"
+  ],
+  "statistics": "descriptive only; no PASS/FAIL on separation; no threshold tuning; negative result = FINDING",
+  "frozen": "All definitions above frozen by this SHA; any change requires new pre-reg SHA and CEO/OWNER approval."
+ },
+ "outputs": [
+  "exp01/EXP01-RESULT.json",
+  "exp01/EXP01-REPORT.md"
+ ],
+ "not_allowed": [
+  "change production/sandbox code",
+  "change F1/R2/stabilizeFrames/buildContour",
+  "auto-classify/repair events",
+  "run D0",
+  "touch A/held-out"
+ ]
+}

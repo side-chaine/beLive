@@ -1,0 +1,295 @@
+{
+ "schema": "d0-prediction-selftest-v1",
+ "config": {
+  "N_EFF_MIN": 8,
+  "M_MIN_CYCLES": 8.0,
+  "N_FRAMES_MIN": 3,
+  "RHO_A_MIN": 0.55,
+  "RHO_LOW": 0.3,
+  "ALT_SE_MULT": 2.0,
+  "T_TOL_REL": 0.03,
+  "CMND_VALID_MAX": 0.5,
+  "CMND_CONFLICT_DELTA": 0.05,
+  "CYCLE_VECTOR_DISAGREE": 0.1,
+  "ONSET_RMS_RATIO": 1.5,
+  "ONSET_ABS": 0.05,
+  "ONSET_FLUX_MULT": 3.0,
+  "SE_Z": 1.96
+ },
+ "cases": [
+  {
+   "case": "A_high_period_consistent",
+   "expected": "A",
+   "features": {
+    "T_nominal": 61.2245,
+    "T_hat": 61.2239,
+    "acf_peak": 0.9992,
+    "M": 5760,
+    "N_eff": 94,
+    "rho1": 0.9998,
+    "rho2": 0.9998,
+    "alt": 0.0,
+    "se_rho1": 0.0002,
+    "se_rho2": 0.0002,
+    "se_alt": 0.0003,
+    "cmnd_tau": 0.0008,
+    "cmnd_2tau": 0.0025,
+    "cmnd_half": 1.5074,
+    "onset_active": false,
+    "n_frames": 10,
+    "cycle_vector_alt": null
+   },
+   "classification": {
+    "state": "A",
+    "abstain": false,
+    "repair_allowed": false,
+    "true_low_assigned": false,
+    "descriptive_alternation_profile": false,
+    "reasons": [
+     "high_period_consistent_support_only"
+    ]
+   },
+   "pass": true
+  },
+  {
+   "case": "B_low_odd_profile",
+   "expected": "B",
+   "features": {
+    "T_nominal": 61.2245,
+    "T_hat": 61.2276,
+    "acf_peak": 0.2815,
+    "M": 5760,
+    "N_eff": 94,
+    "rho1": 0.2816,
+    "rho2": 0.9999,
+    "alt": 0.7183,
+    "se_rho1": 0.0965,
+    "se_rho2": 0.0002,
+    "se_alt": 0.0965,
+    "cmnd_tau": 0.7312,
+    "cmnd_2tau": 0.0016,
+    "cmnd_half": 1.5295,
+    "onset_active": false,
+    "n_frames": 10,
+    "cycle_vector_alt": null
+   },
+   "classification": {
+    "state": "B",
+    "abstain": true,
+    "repair_allowed": false,
+    "true_low_assigned": false,
+    "descriptive_alternation_profile": true,
+    "reasons": [
+     "significant_alternation_2SE"
+    ]
+   },
+   "pass": true
+  },
+  {
+   "case": "B_period_doubling",
+   "expected": "B",
+   "features": {
+    "T_nominal": 61.2245,
+    "T_hat": 61.2218,
+    "acf_peak": 0.715,
+    "M": 5760,
+    "N_eff": 94,
+    "rho1": 0.7153,
+    "rho2": 0.9999,
+    "alt": 0.2846,
+    "se_rho1": 0.0512,
+    "se_rho2": 0.0002,
+    "se_alt": 0.0512,
+    "cmnd_tau": 0.2891,
+    "cmnd_2tau": 0.0018,
+    "cmnd_half": 1.5182,
+    "onset_active": false,
+    "n_frames": 10,
+    "cycle_vector_alt": null
+   },
+   "classification": {
+    "state": "B",
+    "abstain": true,
+    "repair_allowed": false,
+    "true_low_assigned": false,
+    "descriptive_alternation_profile": true,
+    "reasons": [
+     "significant_alternation_2SE",
+     "competing_T_and_2T"
+    ]
+   },
+   "pass": true
+  },
+  {
+   "case": "physically_indistinguishable_even_only",
+   "expected": "NOT_REPAIR",
+   "features": {
+    "T_nominal": 61.2245,
+    "T_hat": 61.2237,
+    "acf_peak": 0.9992,
+    "M": 5760,
+    "N_eff": 94,
+    "rho1": 0.9998,
+    "rho2": 0.9998,
+    "alt": 0.0,
+    "se_rho1": 0.0002,
+    "se_rho2": 0.0002,
+    "se_alt": 0.0003,
+    "cmnd_tau": 0.0008,
+    "cmnd_2tau": 0.0025,
+    "cmnd_half": 1.5081,
+    "onset_active": false,
+    "n_frames": 10,
+    "cycle_vector_alt": null
+   },
+   "classification": {
+    "state": "A",
+    "abstain": false,
+    "repair_allowed": false,
+    "true_low_assigned": false,
+    "descriptive_alternation_profile": false,
+    "reasons": [
+     "high_period_consistent_support_only"
+    ]
+   },
+   "pass": true
+  },
+  {
+   "case": "C_onset_transition",
+   "expected": "C",
+   "features": {
+    "T_nominal": 61.2245,
+    "T_hat": 61.2235,
+    "acf_peak": 0.9982,
+    "M": 5760,
+    "N_eff": 94,
+    "rho1": 0.999,
+    "rho2": 0.9991,
+    "alt": 0.0001,
+    "se_rho1": 0.0002,
+    "se_rho2": 0.0002,
+    "se_alt": 0.0003,
+    "cmnd_tau": 0.0018,
+    "cmnd_2tau": 0.0036,
+    "cmnd_half": 1.507,
+    "onset_active": true,
+    "n_frames": 10,
+    "cycle_vector_alt": null
+   },
+   "classification": {
+    "state": "C",
+    "abstain": true,
+    "repair_allowed": false,
+    "true_low_assigned": false,
+    "descriptive_alternation_profile": false,
+    "reasons": [
+     "onset_active"
+    ]
+   },
+   "pass": true
+  },
+  {
+   "case": "C_n2_short_run",
+   "expected": "C",
+   "features": {
+    "T_nominal": 61.2245,
+    "T_hat": 61.2237,
+    "acf_peak": 0.9992,
+    "M": 5760,
+    "N_eff": 94,
+    "rho1": 0.9998,
+    "rho2": 0.9998,
+    "alt": 0.0,
+    "se_rho1": 0.0002,
+    "se_rho2": 0.0002,
+    "se_alt": 0.0003,
+    "cmnd_tau": 0.0008,
+    "cmnd_2tau": 0.0025,
+    "cmnd_half": 1.5073,
+    "onset_active": false,
+    "n_frames": 2,
+    "cycle_vector_alt": null
+   },
+   "classification": {
+    "state": "C",
+    "abstain": true,
+    "repair_allowed": false,
+    "true_low_assigned": false,
+    "descriptive_alternation_profile": false,
+    "reasons": [
+     "n_frames_lt_3"
+    ]
+   },
+   "pass": true
+  },
+  {
+   "case": "C_low_snr_noise",
+   "expected": "C",
+   "features": {
+    "T_nominal": 61.2245,
+    "T_hat": 60.1952,
+    "acf_peak": 0.0287,
+    "M": 5760,
+    "N_eff": 95,
+    "rho1": 0.0322,
+    "rho2": 0.031,
+    "alt": -0.0011,
+    "se_rho1": 0.1041,
+    "se_rho2": 0.1042,
+    "se_alt": 0.1473,
+    "cmnd_tau": 0.9601,
+    "cmnd_2tau": 0.941,
+    "cmnd_half": 0.9846,
+    "onset_active": false,
+    "n_frames": 10,
+    "cycle_vector_alt": null
+   },
+   "classification": {
+    "state": "C",
+    "abstain": true,
+    "repair_allowed": false,
+    "true_low_assigned": false,
+    "descriptive_alternation_profile": false,
+    "reasons": [
+     "low_periodicity"
+    ]
+   },
+   "pass": true
+  },
+  {
+   "case": "REAL_SHIFT_high_short",
+   "expected": "NOT_REPAIR",
+   "features": {
+    "T_nominal": 61.2245,
+    "T_hat": 61.2236,
+    "acf_peak": 0.9992,
+    "M": 5760,
+    "N_eff": 94,
+    "rho1": 0.9998,
+    "rho2": 0.9998,
+    "alt": 0.0,
+    "se_rho1": 0.0002,
+    "se_rho2": 0.0002,
+    "se_alt": 0.0003,
+    "cmnd_tau": 0.0008,
+    "cmnd_2tau": 0.0025,
+    "cmnd_half": 1.5078,
+    "onset_active": false,
+    "n_frames": 6,
+    "cycle_vector_alt": null
+   },
+   "classification": {
+    "state": "A",
+    "abstain": false,
+    "repair_allowed": false,
+    "true_low_assigned": false,
+    "descriptive_alternation_profile": false,
+    "reasons": [
+     "high_period_consistent_support_only"
+    ]
+   },
+   "pass": true
+  }
+ ],
+ "all_pass": true
+}

@@ -1,0 +1,91 @@
+{
+ "id": "EXP-02-ACOUSTIC-EVIDENCE-2026-12-18",
+ "schema": "exp-prereg-v1",
+ "status": "PRE_REGISTERED_NOT_RUN",
+ "created_at": "2026-12-18T20:50:00+03:00",
+ "author": "702_1",
+ "approved_by": "CEO OWNER-SAFE GO 2026-12-18",
+ "goal": "Measure pre-registered acoustic features for the same 113 events and test descriptively whether any feature or combination separates real notes from artifacts; no single feature is proof; no classifier training.",
+ "inputs": {
+  "events": [
+   {
+    "track_code": "Hurt",
+    "events_json": "/home/nikit/projects/beLive/team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-JohnnyCash-Hurt-2026-12-18.json",
+    "sha256": "b897dde0c8ac5ddd9e5fa947aee35e19319e7b47e1c8bda3a8bbee5240c0b0f4",
+    "events": 9
+   },
+   {
+    "track_code": "Levitating",
+    "events_json": "/home/nikit/projects/beLive/team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-DuaLipa-Levitating-2026-12-18.json",
+    "sha256": "42ebb51a45c563324b0d969868b1c2ac8983098350f1bcb19f934cf1591907be",
+    "events": 13
+   },
+   {
+    "track_code": "BackToBlack",
+    "events_json": "/home/nikit/projects/beLive/team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-AmyWinehouse-BackToBlack-2026-12-18.json",
+    "sha256": "7e15815ade10becfa4583bc5555c6804f3505ffd26543b2432b1657ac7102c62",
+    "events": 44
+   },
+   {
+    "track_code": "Creep",
+    "events_json": "/home/nikit/projects/beLive/team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-Radiohead-Creep-2026-12-18.json",
+    "sha256": "5ee8c8ee631ce3928104f23581786dc0aa6b4710bb9b711ef9a169a5982b1533",
+    "events": 27
+   },
+   {
+    "track_code": "Iskala",
+    "events_json": "/home/nikit/projects/beLive/team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-Zemfira-ISKALA-2026-12-18.json",
+    "sha256": "233859e3ecf87caca7c2d58d9b4bedb5436e377364d44eace8bec32c3ed2cb5e",
+    "events": 10
+   },
+   {
+    "track_code": "Hallelujah",
+    "events_json": "/home/nikit/projects/beLive/team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-JeffBuckley-Hallelujah-2026-12-18.json",
+    "sha256": "0f86959f4f9b18a8c329f20fe10383c0759f92897a6166b8aa3a4ed31a3d88f0",
+    "events": 10
+   }
+  ],
+  "vocals_stems_manifest": "exp03/SNIPPETS-MANIFEST.json",
+  "vocals_stems_manifest_sha256": "e5ae75a3a1b67fb293f8411e6f9219d1ebc6d01c3fbc101ae26a6a3d3644d086",
+  "contour_dumps": "raw/f1-contour-*.json",
+  "aux_classes": "morningdaw/*/morningdaw-compare-*.json (where present; pseudo_reference)"
+ },
+ "method": {
+  "decode": "vocals stem -> 48000 Hz mono f32; frame 2048, hop 1024; frames whose center t=(off+1024)/48000",
+  "windows": {
+   "event": "frames with t in [tStart-0.05, tEnd+0.05]",
+   "context_before": "[tStart-1.0, tStart-0.2]",
+   "context_after": "[tEnd+0.2, tEnd+1.0]"
+  },
+  "features_per_frame": {
+   "rms": "sqrt(mean(x^2)) on 2048 frame",
+   "spectral_flux": "sum_k max(0, |X_t(k)| - |X_{t-1}(k)|) / sum_k |X_t(k)| (Hann window, 2048 FFT, bins 3..200)",
+   "onset_strength": "max spectral_flux in event window",
+   "harmonic_energy": "FFT magnitude at k*f0, k=1..4, for f0 in {ctx_f0=440*2^((ctxMean-69)/12), run_f0=440*2^((runMed-69)/12)}; harmonic-to-total ratio",
+   "odd_even_ratio": "sum magnitude at odd harmonics / sum at even harmonics (k=1..4) for each candidate f0",
+   "acf_tau": "normalized autocorrelation r(lag) at lag=round(SR/f0), 2*lag, lag/2 for f0 in {ctx_f0, run_f0} (frame raw, no window, normalized by sqrt(energy)",
+   "cmnd_tau": "normalized squared difference d(lag)/e(lag) at same lags (YIN-like)",
+   "local_stability": "std of contour cents over event frames; mean/min conf from contour points",
+   "spectral_centroid": "sum f*|X| / sum |X|"
+  },
+  "aggregation": "per event: median and max over event frames; delta = event median - median of context_before/after frames",
+  "analysis_plan": "descriptive distributions per class: MorningDaw aux (note_at_run / continuous_ctx / other / NOT_AVAILABLE), EXP-01 raw class (if available), direction, source; report overlap; no threshold selection; no training; no feature declared proof; negative = FINDING",
+  "frozen": "All features, windows, formulas frozen by this SHA; no post-hoc additions or threshold tuning."
+ },
+ "outputs": [
+  "exp02/EXP02-RESULT.json",
+  "exp02/EXP02-REPORT.md"
+ ],
+ "limitations": [
+  "2048 window = 42.7 ms vs events 21-171 ms; short events may be under-resolved",
+  "vocals stems may contain backing/double vocals; acoustic features measure signal, not voice role",
+  "MorningDaw is pseudo_reference; not ground truth"
+ ],
+ "not_allowed": [
+  "change code",
+  "change F1/R2/stabilizeFrames/buildContour",
+  "auto-classify/repair",
+  "run D0",
+  "touch A/held-out"
+ ]
+}

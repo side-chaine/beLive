@@ -1,0 +1,280 @@
+{
+  "algorithmVersion": "f1-v2-2026-12-11-ab",
+  "optionsKey": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+  "trackId": "1797610203927",
+  "contentHash": "sha256:3157af440d883a5dbf2823579f06c9b930e36a1e0497154366a72d90a45e519b",
+  "counts": {
+    "points": 19292,
+    "voiced": 11696,
+    "segments": 298,
+    "notes": 173,
+    "events": 10,
+    "series": 9
+  },
+  "events": [
+    {
+      "id": "E1",
+      "seriesId": "S1",
+      "tStart": 80.36266666666667,
+      "tEnd": 80.40533333333333,
+      "durationMs": 63.99999999999295,
+      "frames": 3,
+      "direction": "up",
+      "source": "frame",
+      "midi": 74,
+      "runMed": 74,
+      "ctx": [
+        62,
+        61
+      ],
+      "deltaSemitones": 12.5,
+      "pcDelta": 0
+    },
+    {
+      "id": "E2",
+      "seriesId": "S2",
+      "tStart": 89.216,
+      "tEnd": 89.28,
+      "durationMs": 85.33333333332394,
+      "frames": 4,
+      "direction": "down",
+      "source": "frame",
+      "midi": 45,
+      "runMed": 45,
+      "ctx": [
+        57,
+        57
+      ],
+      "deltaSemitones": -12,
+      "pcDelta": 0
+    },
+    {
+      "id": "E3",
+      "seriesId": "S3",
+      "tStart": 93.16266666666667,
+      "tEnd": 93.248,
+      "durationMs": 106.66666666665492,
+      "frames": 5,
+      "direction": "down",
+      "source": "segment",
+      "midi": 39.659936715250666,
+      "runMed": 40.261500851176024,
+      "ctx": [
+        52.45862699292041,
+        51.794346070024275
+      ],
+      "deltaSemitones": -11.864985680296314,
+      "pcDelta": 0
+    },
+    {
+      "id": "E4",
+      "seriesId": "S4",
+      "tStart": 127.14666666666666,
+      "tEnd": 127.18933333333334,
+      "durationMs": 63.99999999999295,
+      "frames": 3,
+      "direction": "up",
+      "source": "frame",
+      "midi": 72,
+      "runMed": 72,
+      "ctx": [
+        60,
+        59
+      ],
+      "deltaSemitones": 12.5,
+      "pcDelta": 0
+    },
+    {
+      "id": "E5",
+      "seriesId": "S5",
+      "tStart": 178.19733333333335,
+      "tEnd": 178.21866666666668,
+      "durationMs": 42.66666666666197,
+      "frames": 2,
+      "direction": "up",
+      "source": "segment",
+      "midi": 72.62986785047379,
+      "runMed": 72.43417973568785,
+      "ctx": [
+        60.071239371861196,
+        59.90793464501215
+      ],
+      "deltaSemitones": 12.444592727251177,
+      "pcDelta": 0
+    },
+    {
+      "id": "E6",
+      "seriesId": "S6",
+      "tStart": 180.544,
+      "tEnd": 180.58666666666667,
+      "durationMs": 63.99999999999295,
+      "frames": 3,
+      "direction": "up",
+      "source": "frame",
+      "midi": 74,
+      "runMed": 74,
+      "ctx": [
+        62.5,
+        62
+      ],
+      "deltaSemitones": 11.75,
+      "pcDelta": 0
+    },
+    {
+      "id": "E7",
+      "seriesId": "S7",
+      "tStart": 233.152,
+      "tEnd": 233.19466666666668,
+      "durationMs": 63.99999999999295,
+      "frames": 3,
+      "direction": "up",
+      "source": "frame",
+      "midi": 76,
+      "runMed": 76,
+      "ctx": [
+        64,
+        63
+      ],
+      "deltaSemitones": 12.5,
+      "pcDelta": 0
+    },
+    {
+      "id": "E8",
+      "seriesId": "S8",
+      "tStart": 310.4,
+      "tEnd": 310.464,
+      "durationMs": 85.33333333332394,
+      "frames": 4,
+      "direction": "down",
+      "source": "segment",
+      "midi": 43.24209231627373,
+      "runMed": 43.38666636997851,
+      "ctx": [
+        55.6468245925764,
+        53.88658178845854
+      ],
+      "deltaSemitones": -11.380036820538969,
+      "pcDelta": 0
+    },
+    {
+      "id": "E9",
+      "seriesId": "S8",
+      "tStart": 312.32,
+      "tEnd": 312.36266666666666,
+      "durationMs": 63.99999999999295,
+      "frames": 3,
+      "direction": "down",
+      "source": "frame",
+      "midi": 40,
+      "runMed": 40,
+      "ctx": [
+        53,
+        52.5
+      ],
+      "deltaSemitones": -12.75,
+      "pcDelta": 1
+    },
+    {
+      "id": "E10",
+      "seriesId": "S9",
+      "tStart": 323.86133333333333,
+      "tEnd": 323.904,
+      "durationMs": 63.99999999999295,
+      "frames": 3,
+      "direction": "up",
+      "source": "frame",
+      "midi": 75,
+      "runMed": 74,
+      "ctx": [
+        63,
+        62
+      ],
+      "deltaSemitones": 11.5,
+      "pcDelta": 0
+    }
+  ],
+  "series": [
+    {
+      "id": "S1",
+      "start": 80.36266666666667,
+      "end": 80.40533333333333,
+      "count": 1,
+      "eventIds": [
+        "E1"
+      ]
+    },
+    {
+      "id": "S2",
+      "start": 89.216,
+      "end": 89.28,
+      "count": 1,
+      "eventIds": [
+        "E2"
+      ]
+    },
+    {
+      "id": "S3",
+      "start": 93.16266666666667,
+      "end": 93.248,
+      "count": 1,
+      "eventIds": [
+        "E3"
+      ]
+    },
+    {
+      "id": "S4",
+      "start": 127.14666666666666,
+      "end": 127.18933333333334,
+      "count": 1,
+      "eventIds": [
+        "E4"
+      ]
+    },
+    {
+      "id": "S5",
+      "start": 178.19733333333335,
+      "end": 178.21866666666668,
+      "count": 1,
+      "eventIds": [
+        "E5"
+      ]
+    },
+    {
+      "id": "S6",
+      "start": 180.544,
+      "end": 180.58666666666667,
+      "count": 1,
+      "eventIds": [
+        "E6"
+      ]
+    },
+    {
+      "id": "S7",
+      "start": 233.152,
+      "end": 233.19466666666668,
+      "count": 1,
+      "eventIds": [
+        "E7"
+      ]
+    },
+    {
+      "id": "S8",
+      "start": 310.4,
+      "end": 312.36266666666666,
+      "count": 2,
+      "eventIds": [
+        "E8",
+        "E9"
+      ]
+    },
+    {
+      "id": "S9",
+      "start": 323.86133333333333,
+      "end": 323.904,
+      "count": 1,
+      "eventIds": [
+        "E10"
+      ]
+    }
+  ]
+}

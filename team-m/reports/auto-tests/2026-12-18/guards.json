@@ -1,0 +1,43 @@
+{
+ "date": "2026-12-18",
+ "at": "2026-12-18T02:00:00+03:00",
+ "heldout_track_codes": [
+  "CRA",
+  "OSC",
+  "PAP",
+  "POA",
+  "WYU"
+ ],
+ "allowed_track_codes": [
+  "BTH",
+  "FTI",
+  "ITE",
+  "MET"
+ ],
+ "heldout_files_in_registry": 10,
+ "heldout_guard": "battery must only read A-corpus (FTI/ITE/BTH/MET); held-out never touched until exam",
+ "tree": {
+  "branch": "pitch-solutions-2026-12-10",
+  "head": "b44d2b1",
+  "dirty": 465,
+  "srcPorcelain": 82
+ },
+ "signed_manifests": {
+  "e3e5": {
+   "dir_exists": true,
+   "SHA256SUMS": false
+  },
+  "e8e9": {
+   "dir_exists": true,
+   "SHA256SUMS": true
+  },
+  "e2e7": {
+   "dir_exists": true,
+   "SHA256SUMS": false
+  }
+ },
+ "slices_ok": true,
+ "script_sha256": "182a53b092a4c45cd3cb65c264270be8cc3968b0fbb4c8c92d6ad93d223b9a77",
+ "problems": [],
+ "ok": true
+}

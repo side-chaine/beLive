@@ -1,0 +1,221 @@
+{
+ "id": "MORNINGDAW-AUX-04-BACKTOBLACK-2026-12-18",
+ "task_id": "MORNINGDAW-AUX-04",
+ "agent": "006 (Диагност, WSL/Linux) — read-only, без правок src/",
+ "created_at": "2026-12-18T20:13:14+03:00",
+ "status": "AUX_VIEW / OBSERVATION",
+ "note": "AUX_VIEW / pseudo_reference — НЕ ground truth, НЕ канон, НЕ ref_run/ref_kinds; OWNER_CONFIRMED не присваивался",
+ "ref_run": "NOT_AVAILABLE",
+ "ref_kinds": "NOT_AVAILABLE",
+ "track": "Amy Winehouse — Back To Black",
+ "trackId": "1797609918058",
+ "midi_status": "NOT_AVAILABLE",
+ "midi_reason": "В C:/Users/nikit/Downloads/Amy Winehouse - Back To Black/ нет файла *_vocals Melody*.mid (проверено 18.12 20:12; в папке только 4 PNG, mp3/vocals, export.json, lyrics.txt, cover.jpg, stems/).",
+ "midi": null,
+ "offset": null,
+ "compare": null,
+ "intake": {
+  "dir": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/AmyWinehouse-BackToBlack",
+  "manifest_path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/AmyWinehouse-BackToBlack/MANIFEST.json",
+  "manifest_sha256": "31f7989183b8ece9cf244c728f70662e6e2867714149f1ced8d70ee8a18911c5",
+  "manifest_status": "AUX_VIEW_PSEUDO_REFERENCE",
+  "files_copied": 6,
+  "files": [
+   {
+    "name": "MorningDaw_M6QPs0m1DA.png",
+    "type": "png",
+    "size": 283445,
+    "sha256": "454b28f550a3776736282655da02c5b3c5c00feccfa17f503fca92a4c38080e0"
+   },
+   {
+    "name": "MorningDaw_VIWV6B38fw.png",
+    "type": "png",
+    "size": 300377,
+    "sha256": "50fc4e59a79606adb6fc0156478adccd4cbb1818f9e70350732442e1a32fbd1a"
+   },
+   {
+    "name": "MorningDaw_k51fNoTIA6.png",
+    "type": "png",
+    "size": 290222,
+    "sha256": "6933a284d91eb116ecf631b8c8e6983aca3c4fe8840efc2b9b3a4ab5a1263061"
+   },
+   {
+    "name": "MorningDaw_lt98nXJIXm.png",
+    "type": "png",
+    "size": 285131,
+    "sha256": "52a78c304d106f2886f4089f549ae87c9ed3f23beea8cd100e9994ac4ee25b5d"
+   },
+   {
+    "name": "export.json",
+    "type": "json",
+    "size": 12334,
+    "sha256": "adffe984e1f72c1ca1fe3e014e7e76cd7b470f3b93ccde3615177db573c01391"
+   },
+   {
+    "name": "lyrics.txt",
+    "type": "txt",
+    "size": 959,
+    "sha256": "b5e1fe58261ca2d5070e8705ef29fd2f54bbdec9fd763adfee37850f8112ccf1"
+   }
+  ],
+  "not_copied": [
+   {
+    "name": "Amy Winehouse - Back To Black.mp3",
+    "size": 9655945,
+    "sha256": "ebe6859cf347817c6a771afea35e865e49a867d4fdcb18380563622f240d1ff3"
+   },
+   {
+    "name": "Amy Winehouse - Back To Black_vocals.mp3",
+    "size": 9655945,
+    "sha256": "e972182be7c7506752322a08b993823123e6fa4228d11a96acf661d805f12918"
+   },
+   {
+    "name": "cover.jpg",
+    "size": 109908,
+    "sha256": "b58e95104499c8fbd4fbc3eddf9dee6a36c8a17d97f07914d32b3ea62aaef1d7"
+   },
+   {
+    "name": "stems/bass.mp3",
+    "size": 9655945,
+    "sha256": "453d45cb88709f1cfecb8f4c5ada0bdb8d5a1aae2c120b9aa3158360a54dafe1"
+   },
+   {
+    "name": "stems/drums.mp3",
+    "size": 9655945,
+    "sha256": "cd09b39751390b067a214e19ad50162aefd7531018dc5a72389cc623e0c2a19e"
+   },
+   {
+    "name": "stems/guitar.mp3",
+    "size": 9655945,
+    "sha256": "71a957c9d453b0c084f052919062f076d15f0a58de1c98991909969c527b60a7"
+   },
+   {
+    "name": "stems/keys.mp3",
+    "size": 9655945,
+    "sha256": "bc82c32db4d1e5b7e4f502b5757119c7507e8c30f1f8091cdcacc6939f05a6ed"
+   },
+   {
+    "name": "stems/other.mp3",
+    "size": 9655945,
+    "sha256": "118873080ff4cf2018ed5fdc22cc0d86c759dc842f3aa04d49764280fd6722c6"
+   }
+  ],
+  "vocals_sha_check": {
+   "audio_vocals_sha256": "e972182be7c7506752322a08b993823123e6fa4228d11a96acf661d805f12918",
+   "f1_record_vocalsSha256": "sha256:e972182be7c7506752322a08b993823123e6fa4228d11a96acf661d805f12918",
+   "match": true,
+   "f1_trackId": "1797609918058"
+  }
+ },
+ "screenshots": [
+  {
+   "name": "MorningDaw_M6QPs0m1DA.png",
+   "time_window": "такты 9–37 · 0:16.000–1:12.000; плейхед (оранжевый) такт 21 = 0:40.000",
+   "covers_events": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8",
+    "E9",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "E15"
+   ],
+   "covers_series_summary": "S1–S10 (в т.ч. S7 54.0–57.0)",
+   "description": "Clip editor (Коррекция высоты тона), сетка C2–C5: красный waveform, белая кривая питча, нотные сегменты; «Нот: 428»; шапка «44100 Гц»; окно ≈16–72 с.",
+   "sha256": "454b28f550a3776736282655da02c5b3c5c00feccfa17f503fca92a4c38080e0",
+   "size": 283445,
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/AmyWinehouse-BackToBlack/MorningDaw_M6QPs0m1DA.png"
+  },
+  {
+   "name": "MorningDaw_VIWV6B38fw.png",
+   "time_window": "такты 37–65 · 1:12.000–2:08.000",
+   "covers_events": [
+    "E16",
+    "E17",
+    "E18",
+    "E19",
+    "E20",
+    "E21",
+    "E22",
+    "E23",
+    "E24",
+    "E25",
+    "E26",
+    "E27",
+    "E28",
+    "E29",
+    "E30"
+   ],
+   "covers_series_summary": "S11–S14, в т.ч. S13 (114.1–117.9) и S14 (122.0–126.1)",
+   "description": "Clip editor; окно ≈72–128 с — зоны S13 и S14 (большие серии).",
+   "sha256": "50fc4e59a79606adb6fc0156478adccd4cbb1818f9e70350732442e1a32fbd1a",
+   "size": 300377,
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/AmyWinehouse-BackToBlack/MorningDaw_VIWV6B38fw.png"
+  },
+  {
+   "name": "MorningDaw_k51fNoTIA6.png",
+   "time_window": "такты 65–93 · 2:08.000–3:04.000",
+   "covers_events": [
+    "E31",
+    "E32",
+    "E33"
+   ],
+   "covers_series_summary": "S15 (128.41), S16 (133.06), S17 (182.19)",
+   "description": "Clip editor; окно ≈128–184 с — 3 события (S15, S16, S17) на фоне длинных участков.",
+   "sha256": "6933a284d91eb116ecf631b8c8e6983aca3c4fe8840efc2b9b3a4ab5a1263061",
+   "size": 290222,
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/AmyWinehouse-BackToBlack/MorningDaw_k51fNoTIA6.png"
+  },
+  {
+   "name": "MorningDaw_lt98nXJIXm.png",
+   "time_window": "такты 93–117 · 3:04.000–3:52.000",
+   "covers_events": [
+    "E34",
+    "E35",
+    "E36",
+    "E37",
+    "E38",
+    "E39",
+    "E40",
+    "E41",
+    "E42",
+    "E43",
+    "E44"
+   ],
+   "covers_series_summary": "S18 (195.4–200.6), S19 (206.3), S20 (233.2–233.5 — у правого края)",
+   "description": "Clip editor; окно ≈184–240 с — S18 (7 событий), S19, S20 у правого края; длинные плато C4/C5.",
+   "sha256": "52a78c304d106f2886f4089f549ae87c9ed3f23beea8cd100e9994ac4ee25b5d",
+   "size": 285131,
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/AmyWinehouse-BackToBlack/MorningDaw_lt98nXJIXm.png"
+  }
+ ],
+ "visual_review": "006 (изображения просмотрены) — описания в screenshots[].description; 702_1/OWNER — перепроверить",
+ "our_events_ref": {
+  "path": "raw/pitchline-bounces-AmyWinehouse-BackToBlack-2026-12-18.json",
+  "sha256": "7e15815ade10becfa4583bc5555c6804f3505ffd26543b2432b1657ac7102c62",
+  "counts": {
+   "points": 11310,
+   "voiced": 8710,
+   "segments": 706,
+   "notes": 299,
+   "events": 44,
+   "series": 20
+  },
+  "events": 44,
+  "series": 20
+ },
+ "notes": [
+  "MIDI NOT_AVAILABLE → offset и сверка с 44 событиями не выполнялись (по промту: STOP).",
+  "SHA vocals.mp3 совпал с vocalsSha256 F1-записи Back To Black: e972182b… (match=true).",
+  "4 PNG просмотрены: «Коррекция высоты тона», «Нот: 428» (UI), окна ≈16–72 / 72–128 / 128–184 / 184–240 с; S13/S14 в окне 1:12–2:08 (VIWV6B38fw), S18/S19/S20 в окне 3:04–3:52 (lt98nXJIXm).",
+  "src/ не тронут (porcelain 88), commit/push нет; A/held-out/golden/rev3.4/§4 не трогались; vj_metric_v2.py/vj_newtrack_check.py не менялись; STOP после отчёта."
+ ]
+}

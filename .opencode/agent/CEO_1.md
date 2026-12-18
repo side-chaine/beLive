@@ -1,7 +1,7 @@
 ---
 description: "CEO_1 — External Co-Architect (GLM-5.3 Free). Direction, architecture, stress-testing, verdicts to registry. Does NOT write production code, does NOT own 🔴 decisions."
 mode: primary
-model: opencode-go/deepseek-v4.1-flash
+model: opencode-go/subq-savant-1.4-free
 steps: 300
 temperature: 0.3
 ---

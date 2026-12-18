@@ -1,0 +1,343 @@
+{
+ "id": "TIMELINE-VERIFY-06-2026-12-18",
+ "task_id": "TIMELINE-VERIFY-06",
+ "agent": "006 (Диагност, WSL/Linux) — read-only, Playwright MCP (изолированный профиль)",
+ "created_at": "2026-12-18T19:13:57+03:00",
+ "track": "Jeff Buckley — Hallelujah",
+ "track_sha256": "39fff07f720777e0951f8d958e3272dd4f5b9155d7a3f0c89b2cc08ac88b3c0c",
+ "zip": {
+  "path": "C:/Users/nikit/Downloads/Jeff Buckley - Hallelujah.zip",
+  "sha256": "edaf165e2e81d8185af8879d25f43522707586e597baa2dd6bcb3b176945711c"
+ },
+ "vocals_sha256": "3157af440d883a5dbf2823579f06c9b930e36a1e0497154366a72d90a45e519b",
+ "trackId": "1797610203927",
+ "contentHash": "sha256:3157af440d883a5dbf2823579f06c9b930e36a1e0497154366a72d90a45e519b",
+ "duration_approx_sec": 411.563,
+ "duration_player": "6:51",
+ "branch": "pitch-solutions-2026-12-10@b3d125d",
+ "src_porcelain": 88,
+ "src_not_touched": true,
+ "status": "OBSERVATION",
+ "events_status": "NEEDS_REVIEW",
+ "counts": {
+  "points": 19292,
+  "voiced": 11696,
+  "segments": 298,
+  "notes": 173,
+  "events": 10,
+  "series": 9
+ },
+ "events": [
+  {
+   "id": "E1",
+   "series": "S1",
+   "tStart": 80.363,
+   "tEnd": 80.405,
+   "durationMs": 64,
+   "frames": 3,
+   "direction": "up",
+   "source": "frame",
+   "midi": 74,
+   "runMed": 74,
+   "ctx": [
+    62,
+    61
+   ],
+   "deltaSemitones": 12.5,
+   "pcDelta": 0
+  },
+  {
+   "id": "E2",
+   "series": "S2",
+   "tStart": 89.216,
+   "tEnd": 89.28,
+   "durationMs": 85,
+   "frames": 4,
+   "direction": "down",
+   "source": "frame",
+   "midi": 45,
+   "runMed": 45,
+   "ctx": [
+    57,
+    57
+   ],
+   "deltaSemitones": -12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E3",
+   "series": "S3",
+   "tStart": 93.163,
+   "tEnd": 93.248,
+   "durationMs": 107,
+   "frames": 5,
+   "direction": "down",
+   "source": "segment",
+   "midi": 39.66,
+   "runMed": 40.262,
+   "ctx": [
+    52.459,
+    51.794
+   ],
+   "deltaSemitones": -11.865,
+   "pcDelta": 0
+  },
+  {
+   "id": "E4",
+   "series": "S4",
+   "tStart": 127.147,
+   "tEnd": 127.189,
+   "durationMs": 64,
+   "frames": 3,
+   "direction": "up",
+   "source": "frame",
+   "midi": 72,
+   "runMed": 72,
+   "ctx": [
+    60,
+    59
+   ],
+   "deltaSemitones": 12.5,
+   "pcDelta": 0
+  },
+  {
+   "id": "E5",
+   "series": "S5",
+   "tStart": 178.197,
+   "tEnd": 178.219,
+   "durationMs": 43,
+   "frames": 2,
+   "direction": "up",
+   "source": "segment",
+   "midi": 72.63,
+   "runMed": 72.434,
+   "ctx": [
+    60.071,
+    59.908
+   ],
+   "deltaSemitones": 12.445,
+   "pcDelta": 0
+  },
+  {
+   "id": "E6",
+   "series": "S6",
+   "tStart": 180.544,
+   "tEnd": 180.587,
+   "durationMs": 64,
+   "frames": 3,
+   "direction": "up",
+   "source": "frame",
+   "midi": 74,
+   "runMed": 74,
+   "ctx": [
+    62.5,
+    62
+   ],
+   "deltaSemitones": 11.75,
+   "pcDelta": 0
+  },
+  {
+   "id": "E7",
+   "series": "S7",
+   "tStart": 233.152,
+   "tEnd": 233.195,
+   "durationMs": 64,
+   "frames": 3,
+   "direction": "up",
+   "source": "frame",
+   "midi": 76,
+   "runMed": 76,
+   "ctx": [
+    64,
+    63
+   ],
+   "deltaSemitones": 12.5,
+   "pcDelta": 0
+  },
+  {
+   "id": "E8",
+   "series": "S8",
+   "tStart": 310.4,
+   "tEnd": 310.464,
+   "durationMs": 85,
+   "frames": 4,
+   "direction": "down",
+   "source": "segment",
+   "midi": 43.242,
+   "runMed": 43.387,
+   "ctx": [
+    55.647,
+    53.887
+   ],
+   "deltaSemitones": -11.38,
+   "pcDelta": 0
+  },
+  {
+   "id": "E9",
+   "series": "S8",
+   "tStart": 312.32,
+   "tEnd": 312.363,
+   "durationMs": 64,
+   "frames": 3,
+   "direction": "down",
+   "source": "frame",
+   "midi": 40,
+   "runMed": 40,
+   "ctx": [
+    53,
+    52.5
+   ],
+   "deltaSemitones": -12.75,
+   "pcDelta": 1
+  },
+  {
+   "id": "E10",
+   "series": "S9",
+   "tStart": 323.861,
+   "tEnd": 323.904,
+   "durationMs": 64,
+   "frames": 3,
+   "direction": "up",
+   "source": "frame",
+   "midi": 75,
+   "runMed": 74,
+   "ctx": [
+    63,
+    62
+   ],
+   "deltaSemitones": 11.5,
+   "pcDelta": 0
+  }
+ ],
+ "series": [
+  {
+   "id": "S1",
+   "start": 80.363,
+   "end": 80.405,
+   "count": 1,
+   "events": [
+    "E1"
+   ]
+  },
+  {
+   "id": "S2",
+   "start": 89.216,
+   "end": 89.28,
+   "count": 1,
+   "events": [
+    "E2"
+   ]
+  },
+  {
+   "id": "S3",
+   "start": 93.163,
+   "end": 93.248,
+   "count": 1,
+   "events": [
+    "E3"
+   ]
+  },
+  {
+   "id": "S4",
+   "start": 127.147,
+   "end": 127.189,
+   "count": 1,
+   "events": [
+    "E4"
+   ]
+  },
+  {
+   "id": "S5",
+   "start": 178.197,
+   "end": 178.219,
+   "count": 1,
+   "events": [
+    "E5"
+   ]
+  },
+  {
+   "id": "S6",
+   "start": 180.544,
+   "end": 180.587,
+   "count": 1,
+   "events": [
+    "E6"
+   ]
+  },
+  {
+   "id": "S7",
+   "start": 233.152,
+   "end": 233.195,
+   "count": 1,
+   "events": [
+    "E7"
+   ]
+  },
+  {
+   "id": "S8",
+   "start": 310.4,
+   "end": 312.363,
+   "count": 2,
+   "events": [
+    "E8",
+    "E9"
+   ]
+  },
+  {
+   "id": "S9",
+   "start": 323.861,
+   "end": 323.904,
+   "count": 1,
+   "events": [
+    "E10"
+   ]
+  }
+ ],
+ "screenshots": [
+  {
+   "name": "timeline_practice.png",
+   "path": "C:/Users/nikit/Desktop/Референсы/_inbox/2026-12-18/006-pilot/Jeff Buckley - Hallelujah/timeline_practice.png",
+   "sha256": "a8f460895b76df5d5c75923a86441c8318f2f7feb01e3cd842edc4d36657ea79"
+  },
+  {
+   "name": "timeline_whole.png",
+   "path": "C:/Users/nikit/Desktop/Референсы/_inbox/2026-12-18/006-pilot/Jeff Buckley - Hallelujah/timeline_whole.png",
+   "sha256": "30633f78ed1ccc321cb071fd9666df3fc5fb3456e49a481535ce4686b8ce20ba"
+  }
+ ],
+ "raw": [
+  {
+   "path": "team-m/reports/observations/newtracks-2026-12-18/raw/f1-contour-JeffBuckley-Hallelujah.json",
+   "sha256": "d9392e44565743e5f40570a319418705b2672e9a697ab9585f16934d35a2463b",
+   "what": "F1-запись из IDB (read-only), дамп для канонического пересчёта 702_1"
+  },
+  {
+   "path": "team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-JeffBuckley-Hallelujah-2026-12-18.json",
+   "sha256": "0f86959f4f9b18a8c329f20fe10383c0759f92897a6166b8aa3a4ed31a3d88f0",
+   "what": "экспорт ⤓ JSON, schema pitchline-bounces-v1"
+  },
+  {
+   "path": "team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-analyzer-JeffBuckley-Hallelujah-2026-12-18.json",
+   "sha256": "f2b7a8ab934809c221cc462070b430babbfba8d40f8524f947c75cb52fe64e4c",
+   "what": "дамп window.__pitchlineAnalyzer"
+  }
+ ],
+ "probe": {
+  "text": "импорт 115 МБ (19:09:59): longtask **2841**/1732/964/299 мс, drift 2551/1423 мс; открытие (19:10:11): longtask 1732/964/493/389/386/306 мс + **6651 мс** (19:10:33.5) с **drift 8718 мс** (~8.7 с залипание прямо перед стартом карты вокала); «Готовлю карту вокала» ≈45 с (19:10:36→19:11:21); клик→готовность ~70 с; старт задержан ~24 с после клика; heap пик **1092 МБ** (глобальный max серии), после осел ~700 МБ."
+ },
+ "notes": [
+  "В каталоге после импорта: ВСЕ ТРЕКИ (6) — полный список 6 ожидаемых треков (ZIP-импорт).",
+  "Экспорт: 10 событий / 9 серий — S8×2 (310.400, 312.320 down), остальные S1–S7, S9 ×1.",
+  "Самый тяжёлый трек серии: 115 МБ ZIP, 6:51, 19292 точки контура (points 19292, voiced 11696, 298 сегм., 173 ноты). При открытии — longtask 6651 мс / drift 8718 мс — самый крупный фриз за все прогоны.",
+  "Метрику VJ не считал (`vj_metric_v2.py` не запускался); ref MIDI не использовался; верификация/классификация — 702_1 по raw/f1-contour-дампу.",
+  "`src/` не менялся (porcelain 88), commit/push нет; A/held-out/golden/rev3.4/§4 не трогал; OWNER_CONFIRMED не присваивался."
+ ],
+ "exportedAt": "2026-12-18T16:11:33.877Z",
+ "f1_record_createdAt_ms": 1797610281035,
+ "vocal_map": {
+  "start": "19:10:35",
+  "ready": "19:11:21",
+  "f1_created": "19:11:21",
+  "duration_sec": 45.9
+ }
+}

@@ -1,0 +1,652 @@
+{
+ "id": "MORNINGDAW-AUX-01-HALLELUJAH-2026-12-18",
+ "task_id": "MORNINGDAW-AUX-01",
+ "agent": "006 (Диагност, WSL/Linux) — read-only, без правок src/",
+ "created_at": "2026-12-18T19:43:09+03:00",
+ "status": "AUX_VIEW / OBSERVATION",
+ "note": "AUX_VIEW / pseudo_reference — НЕ ground truth, НЕ канон, НЕ ref_run/ref_kinds; статус событий AUX_OBSERVATION; OWNER_CONFIRMED не присваивался",
+ "ref_run": "NOT_AVAILABLE",
+ "ref_kinds": "NOT_AVAILABLE",
+ "track": "Jeff Buckley — Hallelujah",
+ "trackId": "1797610203927",
+ "intake": {
+  "dir": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/JeffBuckley-Hallelujah",
+  "manifest_path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/JeffBuckley-Hallelujah/MANIFEST.json",
+  "manifest_sha256": "80f387c12cb0b511ba0f0428b61f58106aa8a66eb79b29688b50e13943bec29c",
+  "manifest_status": "AUX_VIEW_PSEUDO_REFERENCE",
+  "files_copied": 10,
+  "files": [
+   {
+    "name": "Jeff Buckley - Hallelujah_vocals Melody - Jeff Buckley - Hallelujah_vocals Melody.mid",
+    "type": "midi",
+    "size": 4885,
+    "sha256": "637f5826fc786a8357e5b42061360eb50ea3e8ff8c0c1d13269c80f2beffa7e9"
+   },
+   {
+    "name": "MorningDaw_0T7YlqmHK0.png",
+    "type": "png",
+    "size": 242268,
+    "sha256": "c82fb66c6ba70cfab0777af578b02bed247926632dc86550c7177c2c3b28a49e"
+   },
+   {
+    "name": "MorningDaw_NxzUlVO414.png",
+    "type": "png",
+    "size": 237364,
+    "sha256": "8a3b85b5bb330af73b9f4beea4f164de0ca4160ce2721fd112c5b6858c8d8c59"
+   },
+   {
+    "name": "MorningDaw_O2fcTCNLQ3.png",
+    "type": "png",
+    "size": 242507,
+    "sha256": "00bb15f09df9a2b02efd8ac5aa0889e08d36ab3829649476add9e116798f559d"
+   },
+   {
+    "name": "MorningDaw_c9W1JRH0Ht.png",
+    "type": "png",
+    "size": 200997,
+    "sha256": "cdc37d6afd936e59fc23d830c09863739d892d12bd4625d6024916355ce467e3"
+   },
+   {
+    "name": "MorningDaw_dT1Hwb8FEL.png",
+    "type": "png",
+    "size": 228934,
+    "sha256": "bdeca6f9c1153c5543d94a4bc4ded995388224fb3a309b2e6655a3be8bbb03cc"
+   },
+   {
+    "name": "MorningDaw_gTBBq3Dtjq.png",
+    "type": "png",
+    "size": 238528,
+    "sha256": "c75f40015b4221356c546edee329d0605bedf530206bdda8aea20a59670072e3"
+   },
+   {
+    "name": "MorningDaw_xppcxTdbb9.png",
+    "type": "png",
+    "size": 220426,
+    "sha256": "70f0f07ab51ca7ca5cbc91758e6060a0fd5ef36dd69572eea8b873ffc89d841c"
+   },
+   {
+    "name": "export.json",
+    "type": "json",
+    "size": 16794,
+    "sha256": "f5c34b0e69be018613e81be31ac549cf8bcaa6c00bafc4872bb2a809225cb657"
+   },
+   {
+    "name": "lyrics.txt",
+    "type": "txt",
+    "size": 1483,
+    "sha256": "e8466e8a2abc1a93939179907d736609a1753de862a37b84f960d1fbb8fe0f9d"
+   }
+  ],
+  "not_copied": [
+   {
+    "name": "Jeff Buckley - Hallelujah_vocals.mp3",
+    "size": 16466590,
+    "sha256": "3157af440d883a5dbf2823579f06c9b930e36a1e0497154366a72d90a45e519b",
+    "source_path": "C:/Users/nikit/Downloads/Jeff Buckley - Hallelujah/Jeff Buckley - Hallelujah_vocals.mp3"
+   },
+   {
+    "name": "Jeff Buckley - Hallelujah.mp3",
+    "size": 16466590,
+    "sha256": "39fff07f720777e0951f8d958e3272dd4f5b9155d7a3f0c89b2cc08ac88b3c0c",
+    "source_path": "C:/Users/nikit/Downloads/Jeff Buckley - Hallelujah/Jeff Buckley - Hallelujah.mp3"
+   }
+  ],
+  "vocals_sha_check": {
+   "audio_vocals_sha256": "3157af440d883a5dbf2823579f06c9b930e36a1e0497154366a72d90a45e519b",
+   "f1_record_vocalsSha256": "sha256:3157af440d883a5dbf2823579f06c9b930e36a1e0497154366a72d90a45e519b",
+   "match": true,
+   "f1_trackId": "1797610203927"
+  }
+ },
+ "midi": {
+  "notes": 521,
+  "min_start": 59.629,
+  "max_end": 406.002,
+  "midi_span_sec": 346.373,
+  "ppq_division": 480,
+  "format": 1,
+  "ntrks": 2,
+  "tempos_bpm": [
+   120.0
+  ],
+  "midi_min": 41,
+  "midi_max": 79,
+  "midi_median": 56,
+  "dur_median": 0.299,
+  "dur_min": 0.07,
+  "dur_max": 15.515,
+  "notes_lt_150ms": 87
+ },
+ "offset": {
+  "offset_ms": -3.2,
+  "method": "median(nearest MIDI note start (|Δpitch|≤2 semitone) − contour note start), n=172",
+  "estimates": {
+   "nearest_start_all": {
+    "n": 173,
+    "median_ms": -7.3,
+    "mean_ms": 6.4,
+    "within_500ms": 170
+   },
+   "nearest_start_pitch_matched": {
+    "n": 172,
+    "median_ms": -3.2,
+    "p25_ms": -16,
+    "p75_ms": 74,
+    "p90_ms": 576,
+    "within_250ms": 136,
+    "within_500ms": 150
+   },
+   "first_note_vs_first_voiced": {
+    "midi_first_start": 59.629,
+    "first_voiced_sec": 59.605,
+    "diff_ms": 23.8
+   },
+   "end_vs_audio": {
+    "midi_max_end": 406.002,
+    "audio_sec": 411.63,
+    "diff_ms": -5627.9,
+    "vs_last_voiced_ms": 818.1,
+    "last_voiced_sec": 405.184,
+    "vs_last_contour_note_end_ms": 903.4
+   }
+  }
+ },
+ "compare": {
+  "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/JeffBuckley-Hallelujah/morningdaw-compare-Hallelujah-2026-12-18.json",
+  "sha256": "111a680fe08f1f20631ea92fd10dc287a63e75413b867a2a5c943f4221f159ef",
+  "classification_counts": {
+   "aux_note_at_run": 0,
+   "aux_continuous_ctx": 8,
+   "aux_gap": 0,
+   "aux_other": 2
+  },
+  "classification_rules": "aux_note_at_run: есть пересекающая нота с |midi−runMed|≤1.0; aux_continuous_ctx: таких нет и union-покрытие окна [tStart−0.1,tEnd+0.1] нотами с |midi−ctx_mean|≤1.5 ≥0.8; aux_gap: пересекающих нот нет; aux_other: остальное",
+  "events": [
+   {
+    "id": "E1",
+    "tStart": 80.363,
+    "tEnd": 80.405,
+    "direction": "up",
+    "source": "frame",
+    "series": "S1",
+    "runMed": 74,
+    "ctx": [
+     62,
+     61
+    ],
+    "deltaSemitones": 12.5,
+    "window": [
+     80.263,
+     80.505
+    ],
+    "overlap_notes": [
+     {
+      "s": 80.123,
+      "e": 80.592,
+      "midi": 62,
+      "vel": 83
+     }
+    ],
+    "nearest_to_mid": {
+     "s": 80.123,
+     "e": 80.592,
+     "midi": 62
+    },
+    "ctx_coverage": 1.0,
+    "delta_to_run": -12,
+    "delta_to_ctx": 0.5,
+    "classification": "aux_continuous_ctx",
+    "status": "AUX_OBSERVATION"
+   },
+   {
+    "id": "E2",
+    "tStart": 89.216,
+    "tEnd": 89.28,
+    "direction": "down",
+    "source": "frame",
+    "series": "S2",
+    "runMed": 45,
+    "ctx": [
+     57,
+     57
+    ],
+    "deltaSemitones": -12,
+    "window": [
+     89.116,
+     89.38
+    ],
+    "overlap_notes": [
+     {
+      "s": 88.304,
+      "e": 90.08,
+      "midi": 57,
+      "vel": 67
+     }
+    ],
+    "nearest_to_mid": {
+     "s": 88.304,
+     "e": 90.08,
+     "midi": 57
+    },
+    "ctx_coverage": 1.0,
+    "delta_to_run": 12,
+    "delta_to_ctx": 0.0,
+    "classification": "aux_continuous_ctx",
+    "status": "AUX_OBSERVATION"
+   },
+   {
+    "id": "E3",
+    "tStart": 93.163,
+    "tEnd": 93.248,
+    "direction": "down",
+    "source": "segment",
+    "series": "S3",
+    "runMed": 40.262,
+    "ctx": [
+     52.459,
+     51.794
+    ],
+    "deltaSemitones": -11.865,
+    "window": [
+     93.063,
+     93.348
+    ],
+    "overlap_notes": [
+     {
+      "s": 91.736,
+      "e": 93.972,
+      "midi": 52,
+      "vel": 59
+     }
+    ],
+    "nearest_to_mid": {
+     "s": 91.736,
+     "e": 93.972,
+     "midi": 52
+    },
+    "ctx_coverage": 1.0,
+    "delta_to_run": 11.74,
+    "delta_to_ctx": -0.13,
+    "classification": "aux_continuous_ctx",
+    "status": "AUX_OBSERVATION"
+   },
+   {
+    "id": "E4",
+    "tStart": 127.147,
+    "tEnd": 127.189,
+    "direction": "up",
+    "source": "frame",
+    "series": "S4",
+    "runMed": 72,
+    "ctx": [
+     60,
+     59
+    ],
+    "deltaSemitones": 12.5,
+    "window": [
+     127.047,
+     127.289
+    ],
+    "overlap_notes": [
+     {
+      "s": 126.926,
+      "e": 127.226,
+      "midi": 60,
+      "vel": 127
+     }
+    ],
+    "nearest_to_mid": {
+     "s": 126.926,
+     "e": 127.226,
+     "midi": 60
+    },
+    "ctx_coverage": 0.74,
+    "delta_to_run": -12,
+    "delta_to_ctx": 0.5,
+    "classification": "aux_other",
+    "status": "AUX_OBSERVATION"
+   },
+   {
+    "id": "E5",
+    "tStart": 178.197,
+    "tEnd": 178.219,
+    "direction": "up",
+    "source": "segment",
+    "series": "S5",
+    "runMed": 72.434,
+    "ctx": [
+     60.071,
+     59.908
+    ],
+    "deltaSemitones": 12.445,
+    "window": [
+     178.097,
+     178.319
+    ],
+    "overlap_notes": [
+     {
+      "s": 177.551,
+      "e": 178.15,
+      "midi": 60,
+      "vel": 99
+     },
+     {
+      "s": 178.15,
+      "e": 178.4,
+      "midi": 60,
+      "vel": 127
+     }
+    ],
+    "nearest_to_mid": {
+     "s": 178.15,
+     "e": 178.4,
+     "midi": 60
+    },
+    "ctx_coverage": 1.0,
+    "delta_to_run": [
+     -12.43,
+     -12.43
+    ],
+    "delta_to_ctx": [
+     0.01,
+     0.01
+    ],
+    "classification": "aux_continuous_ctx",
+    "status": "AUX_OBSERVATION"
+   },
+   {
+    "id": "E6",
+    "tStart": 180.544,
+    "tEnd": 180.587,
+    "direction": "up",
+    "source": "frame",
+    "series": "S6",
+    "runMed": 74,
+    "ctx": [
+     62.5,
+     62
+    ],
+    "deltaSemitones": 11.75,
+    "window": [
+     180.444,
+     180.687
+    ],
+    "overlap_notes": [
+     {
+      "s": 180.246,
+      "e": 181.293,
+      "midi": 62,
+      "vel": 125
+     }
+    ],
+    "nearest_to_mid": {
+     "s": 180.246,
+     "e": 181.293,
+     "midi": 62
+    },
+    "ctx_coverage": 1.0,
+    "delta_to_run": -12,
+    "delta_to_ctx": -0.25,
+    "classification": "aux_continuous_ctx",
+    "status": "AUX_OBSERVATION"
+   },
+   {
+    "id": "E7",
+    "tStart": 233.152,
+    "tEnd": 233.195,
+    "direction": "up",
+    "source": "frame",
+    "series": "S7",
+    "runMed": 76,
+    "ctx": [
+     64,
+     63
+    ],
+    "deltaSemitones": 12.5,
+    "window": [
+     233.052,
+     233.295
+    ],
+    "overlap_notes": [
+     {
+      "s": 232.646,
+      "e": 233.295,
+      "midi": 64,
+      "vel": 127
+     },
+     {
+      "s": 233.295,
+      "e": 233.733,
+      "midi": 62,
+      "vel": 113
+     }
+    ],
+    "nearest_to_mid": {
+     "s": 232.646,
+     "e": 233.295,
+     "midi": 64
+    },
+    "ctx_coverage": 1.0,
+    "delta_to_run": [
+     -12,
+     -14
+    ],
+    "delta_to_ctx": [
+     0.5,
+     -1.5
+    ],
+    "classification": "aux_continuous_ctx",
+    "status": "AUX_OBSERVATION"
+   },
+   {
+    "id": "E8",
+    "tStart": 310.4,
+    "tEnd": 310.464,
+    "direction": "down",
+    "source": "segment",
+    "series": "S8",
+    "runMed": 43.387,
+    "ctx": [
+     55.647,
+     53.887
+    ],
+    "deltaSemitones": -11.38,
+    "window": [
+     310.3,
+     310.564
+    ],
+    "overlap_notes": [
+     {
+      "s": 309.821,
+      "e": 310.49,
+      "midi": 55,
+      "vel": 61
+     },
+     {
+      "s": 310.49,
+      "e": 311.018,
+      "midi": 54,
+      "vel": 63
+     }
+    ],
+    "nearest_to_mid": {
+     "s": 309.821,
+     "e": 310.49,
+     "midi": 55
+    },
+    "ctx_coverage": 1.0,
+    "delta_to_run": [
+     11.61,
+     10.61
+    ],
+    "delta_to_ctx": [
+     0.23,
+     -0.77
+    ],
+    "classification": "aux_continuous_ctx",
+    "status": "AUX_OBSERVATION"
+   },
+   {
+    "id": "E9",
+    "tStart": 312.32,
+    "tEnd": 312.363,
+    "direction": "down",
+    "source": "frame",
+    "series": "S8",
+    "runMed": 40,
+    "ctx": [
+     53,
+     52.5
+    ],
+    "deltaSemitones": -12.75,
+    "window": [
+     312.22,
+     312.463
+    ],
+    "overlap_notes": [
+     {
+      "s": 312.266,
+      "e": 312.445,
+      "midi": 53,
+      "vel": 31
+     }
+    ],
+    "nearest_to_mid": {
+     "s": 312.266,
+     "e": 312.445,
+     "midi": 53
+    },
+    "ctx_coverage": 0.737,
+    "delta_to_run": 13,
+    "delta_to_ctx": 0.25,
+    "classification": "aux_other",
+    "status": "AUX_OBSERVATION"
+   },
+   {
+    "id": "E10",
+    "tStart": 323.861,
+    "tEnd": 323.904,
+    "direction": "up",
+    "source": "frame",
+    "series": "S9",
+    "runMed": 74,
+    "ctx": [
+     63,
+     62
+    ],
+    "deltaSemitones": 11.5,
+    "window": [
+     323.761,
+     324.004
+    ],
+    "overlap_notes": [
+     {
+      "s": 323.5,
+      "e": 324.548,
+      "midi": 62,
+      "vel": 127
+     }
+    ],
+    "nearest_to_mid": {
+     "s": 323.5,
+     "e": 324.548,
+     "midi": 62
+    },
+    "ctx_coverage": 1.0,
+    "delta_to_run": -12,
+    "delta_to_ctx": -0.5,
+    "classification": "aux_continuous_ctx",
+    "status": "AUX_OBSERVATION"
+   }
+  ]
+ },
+ "screenshots": [
+  {
+   "name": "MorningDaw_dT1Hwb8FEL.png",
+   "time_window": "такты 33–49 · 1:04.000–1:36.000; плейхед (оранжевый) такт 45 = 1:28.000",
+   "covers": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "description": "Clip editor (Коррекция высоты тона), сетка C3–C5: красный waveform, белая кривая питча и нотные сегменты; «Нот: 479»; окно ≈64–98 с — видны участки E1 (80.363), E2 (89.216), E3 (93.163).",
+   "sha256": "bdeca6f9c1153c5543d94a4bc4ded995388224fb3a309b2e6655a3be8bbb03cc",
+   "size": 228934,
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/JeffBuckley-Hallelujah/MorningDaw_dT1Hwb8FEL.png"
+  },
+  {
+   "name": "MorningDaw_gTBBq3Dtjq.png",
+   "time_window": "такты 57–77 · 1:52.000–2:32.000",
+   "covers": [
+    "E4"
+   ],
+   "description": "Clip editor, то же представление (waveform + кривая питча + ноты, «Нот: 479»); окно ≈112–152 с — зона E4 (127.147).",
+   "sha256": "c75f40015b4221356c546edee329d0605bedf530206bdda8aea20a59670072e3",
+   "size": 238528,
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/JeffBuckley-Hallelujah/MorningDaw_gTBBq3Dtjq.png"
+  },
+  {
+   "name": "MorningDaw_NxzUlVO414.png",
+   "time_window": "такты 81–101 · 2:40.000–3:20.000",
+   "covers": [
+    "E5",
+    "E6"
+   ],
+   "description": "Clip editor; окно ≈160–200 с — зоны E5 (178.197) и E6 (180.544).",
+   "sha256": "8a3b85b5bb330af73b9f4beea4f164de0ca4160ce2721fd112c5b6858c8d8c59",
+   "size": 237364,
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/JeffBuckley-Hallelujah/MorningDaw_NxzUlVO414.png"
+  },
+  {
+   "name": "MorningDaw_O2fcTCNLQ3.png",
+   "time_window": "такты 105–125 · 3:28.000–4:08.000",
+   "covers": [
+    "E7"
+   ],
+   "description": "Clip editor; окно ≈208–248 с — зона E7 (233.152); waveform + кривая питча + ноты, сетка C3–C5, «Нот: 479».",
+   "sha256": "00bb15f09df9a2b02efd8ac5aa0889e08d36ab3829649476add9e116798f559d",
+   "size": 242507,
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/JeffBuckley-Hallelujah/MorningDaw_O2fcTCNLQ3.png"
+  },
+  {
+   "name": "MorningDaw_0T7YlqmHK0.png",
+   "time_window": "такты 153–173 · 5:04.000–5:44.000",
+   "covers": [
+    "E8",
+    "E9",
+    "E10"
+   ],
+   "description": "Clip editor; окно ≈304–344 с — зоны E8 (310.400), E9 (312.320), E10 (323.861); waveform + кривая питча + ноты, сетка C3–C5, «Нот: 479».",
+   "sha256": "c82fb66c6ba70cfab0777af578b02bed247926632dc86550c7177c2c3b28a49e",
+   "size": 242268,
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/JeffBuckley-Hallelujah/MorningDaw_0T7YlqmHK0.png"
+  },
+  {
+   "name": "MorningDaw_xppcxTdbb9.png",
+   "time_window": "такты 173–193 · 5:44.000–6:24.000",
+   "covers": [],
+   "description": "Clip editor; окно ≈344–384 с — хвост после E10 (событий нет), переход на длинные выдержанные ноты.",
+   "sha256": "70f0f07ab51ca7ca5cbc91758e6060a0fd5ef36dd69572eea8b873ffc89d841c",
+   "size": 220426,
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/JeffBuckley-Hallelujah/MorningDaw_xppcxTdbb9.png"
+  },
+  {
+   "name": "MorningDaw_c9W1JRH0Ht.png",
+   "time_window": "такты 185–205 · 6:08.000–6:48.000",
+   "covers": [],
+   "description": "Clip editor; окно ≈368–408 с — финал (долгие ноты C4 и ниже), событий нет.",
+   "sha256": "cdc37d6afd936e59fc23d830c09863739d892d12bd4625d6024916355ce467e3",
+   "size": 200997,
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/JeffBuckley-Hallelujah/MorningDaw_c9W1JRH0Ht.png"
+  }
+ ],
+ "visual_review": "006 (изображения просмотрены) — описания в screenshots[].description; 702_1/OWNER — перепроверить",
+ "notes": [
+  "SHA vocals.mp3 совпал с vocalsSha256 F1-записи Hallelujah: 3157af44… (match=true).",
+  "MIDI-файл: 521 нота; в UI MorningDaw (клип-эдитор) на скринах «Нот: 479» — расхождение с числом нот в экспортированном MIDI (42) не разбиралось.",
+  "Offset: медиана −3.2 мс (pitch-matched, n=172), −7.3 мс (все, n=173), первая нота vs первое voiced +23.8 мс → MIDI выровнен по аудио без заметного сдвига; подгонка не делалась.",
+  "MIDI max end 406.002 с vs аудио 411.63 с → −5628 мс (хвост тишины/не размечен); vs последнее voiced 405.184 → +818 мс.",
+  "vj_metric_v2.py / vj_newtrack_check.py не менялись (использован smf_notes/parse_smf из vj_metric_v2.py как парсер); ref MIDI не использовался как ref_run/ref_kinds — это AUX_VIEW/pseudo_reference.",
+  "src/ не тронут (porcelain 88); commit/push нет; A/held-out/golden/rev3.4/§4 не трогались; STOP после отчёта."
+ ]
+}

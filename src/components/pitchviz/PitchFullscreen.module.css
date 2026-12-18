@@ -46,3 +46,14 @@
   font-size: 11px;
   color: rgba(255, 255, 255, 0.45);
 }
+
+.export {
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.78);
+  font: 10px/1.2 ui-monospace, Menlo, Consolas, monospace;
+  cursor: pointer;
+}
+.export:hover { background: rgba(77, 163, 255, 0.18); border-color: rgba(77, 163, 255, 0.55); }

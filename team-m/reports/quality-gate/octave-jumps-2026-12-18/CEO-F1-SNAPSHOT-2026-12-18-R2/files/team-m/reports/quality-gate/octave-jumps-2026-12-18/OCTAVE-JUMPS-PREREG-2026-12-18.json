@@ -1,0 +1,121 @@
+{
+  "schema": "octave-jumps-prereg-v1",
+  "id": "OCTAVE-JUMPS-PREREG-2026-12-18",
+  "created_at": "2026-12-18T00:58:00+03:00",
+  "author": "702_1 (canonical metric owner per 007 reply 2026-12-18 00:41)",
+  "status": "FROZEN_PENDING_007_REVIEW_AND_SHA",
+  "basis": {
+    "audit_702_1": "702_1-OCTAVE-JUMPS-AUDIT-2026-12-18.md",
+    "audit_sha256": "2ae55e9852cf6a0d6b93cd6f62b4f88da656f10fe1bbd13274c60e8330f67ecd",
+    "reply_007": "007-702_1-OCTAVE-JUMPS-AUDIT-REPLY-2026-12-18.md",
+    "reply_sha256": "a9063a009f0433e44bc1f0f0fe475884c9e992166ef9fd8be0ba1d19ccc30862"
+  },
+  "artifacts": {
+    "metric_script": "vj_metric_v2.py",
+    "metric_script_sha256": "00416fd7775abfe5774882a4c916803a863e85b16ee8104244028398cae3c147",
+    "ref_anomalies": "OCTAVE-REF-ANOMALIES-2026-12-18.json",
+    "ref_anomalies_sha256": "826c4307fe3abbc6f5a05a5dbb7830551a97649e7ed3b684bb7659605b45e0cd",
+    "baseline_canonical": "VJ-CANON-BASELINE-2026-12-18.json",
+    "baseline_canonical_sha256": "a8aec47cff74594f88e26d29b55781e202174bbebec67496ff49f3123113106f",
+    "bth_manifest": "team-m/reports/bug-profiles/bth-full-2026-12-17/manifest.json",
+    "bth_manifest_sha256": "932c9acc431d6c443aee59c24292a93b705f66f95fb909f40a6f40d158f42e42"
+  },
+  "evaluation_sets": {
+    "slices_25": ["BTH-FULL-01..09 (BTH-9)", "BTH-2M10", "A-15 (ADJ-26,27,28,29,11,33,38,55,59,71,75,76,92,93,80)"],
+    "slices_dir_bth9": "team-m/reports/bug-profiles/bth-full-2026-12-17/slices/",
+    "slices_dir_2m10": "team-m/reports/pilot-sublift-2026-12-17/bth-2m10/slices/",
+    "slices_dir_a15": "team-m/reports/research-detector-2026-12-17/e3e5/out/slices/",
+    "owner_windows": ["BTH-FULL-01@64", "BTH-FULL-02@80", "BTH-FULL-03@87", "BTH-FULL-04@93", "BTH-FULL-05@121", "BTH-2M10@130"],
+    "held_out": "HARD-BLOCK: 5 tracks CRA/OSC/PAP/POA/WYU; no tuning, no measurement until separate GO/exam",
+    "expanded_a_corpus_96": "DEFERRED; separate OWNER GO only after a candidate passes this pre-reg on 25 slices"
+  },
+  "metric": {
+    "name": "VJ canonical v2 (702_1)",
+    "input_primary": "stab rows after ensureF1Source product path (raw -> stabilizeFrames -> buildF1Source); raw only diagnostic",
+    "input_secondary": "VJ_contour on buildContour segments and notes (same params); mandatory secondary",
+    "run": "consecutive voiced frames with |midi - first_midi| <= 1; run length L in frames",
+    "params_primary": {
+      "Lmax": 8,
+      "Lmax_note": "8 frames = 170.7 ms at hop 1024/48k",
+      "G": 1,
+      "G_note": "number of None frames between run and neighbor run <= G; across silence/rest not context",
+      "C": 3,
+      "C_note": "min length of each context run in frames",
+      "context": "median of neighbor run midi (not first frame)",
+      "agree_max": 2,
+      "jump_min_semitones": 11,
+      "jump_max_semitones": 13,
+      "pc_delta_max": 1,
+      "direction": "upper if runMed > ctx else lower"
+    },
+    "params_sensitivity_secondary": {
+      "Lmax_11": 11,
+      "context_first_frame": true,
+      "strict_pm12": "report separately as diagnostic; not primary"
+    },
+    "ref_classification": {
+      "per_frame": true,
+      "run_hit": "|ref_midi - frame_midi| <= 1",
+      "ctx_hit": "|ref_midi - ctx| <= 2",
+      "VJ_confirmed": "over non-masked run frames: ctx_frac >= 0.80 and run_frac == 0.0",
+      "ref_run_overlap": "run_frac >= 0.50",
+      "ref_gap": "none_frac >= 0.50",
+      "other": "remaining cases",
+      "masked": "all run frames masked",
+      "mask_rule": "mask ONLY HIGH-confidence ref artifacts RA-01 (127.705-127.904) and RA-03 (133.172-133.402) from OCTAVE-REF-ANOMALIES; mask is applied ONLY to ref metrics and VJ_confirmed, NEVER to VJ_core"
+    },
+    "dedup_and_voronoi": {
+      "merge": "events from different slices merged if time overlap > 50% of shorter event OR |start diff| <= 2 hops (0.042667 s)",
+      "representative": "member from owning window if present else longest; all members kept in report",
+      "voronoi_timecodes_s": [64, 80, 87, 93, 121, 130],
+      "voronoi_boundaries_s": [72, 83.5, 90, 107, 125.5],
+      "window_map": {"64": "BTH-FULL-01", "80": "BTH-FULL-02", "87": "BTH-FULL-03", "93": "BTH-FULL-04", "121": "BTH-FULL-05", "130": "BTH-2M10"}
+    },
+    "ref_metric_secondary": {
+      "definition": "stab rows paired with ref active, |midiF*100 - ref_midi*100| in [950,1450] cents; up/down/oct_total",
+      "scope": "slice inner (s0+0.5..s0+dur-0.5) primary report; primary +-0.5s also stored",
+      "mask": "frames inside HIGH-confidence anomaly intervals excluded"
+    }
+  },
+  "baseline_canonical_2026_12_18": {
+    "owner6_unique_total": 24,
+    "owner6_unique_confirmed": 11,
+    "owner6_by_window": {"BTH-FULL-01": 8, "BTH-FULL-02": 2, "BTH-FULL-03": 3, "BTH-FULL-04": 3, "BTH-FULL-05": 4, "BTH-2M10": 4},
+    "owner6_by_ref_kind": {"VJ_confirmed": 11, "ref_run_overlap": 5, "ref_gap": 7, "other": 1},
+    "all25_unique_core": 71,
+    "all25_unique_confirmed": 27,
+    "contour_owner_segments_core": 17,
+    "contour_owner_segments_confirmed": 8,
+    "contour_owner_notes_core": 2,
+    "contour_owner_notes_confirmed": 1,
+    "voiced_frames_25_slices": 10911,
+    "total_frames_25_slices": 12430
+  },
+  "candidate_protocol": {
+    "one_candidate_one_prereg_sha": true,
+    "record_candidate_sha_before_run": true,
+    "no_post_hoc_threshold_changes": true,
+    "negative_result": "FINDING (no src changes)",
+    "src_touch": "FORBIDDEN without separate OWNER GO; simulation only",
+    "report_outputs": ["VJ_core per OWNER-6 unique and per 25 slices", "VJ_confirmed", "VJ_contour segments/notes", "ref slice/primary", "changed frames inside/outside bounce events", "perf estimate", "FINDING/ACCEPT"]
+  },
+  "accept_criteria": {
+    "C1_vj_core_owner6_unique": 0,
+    "C2_new_vj_core_all25_unique": 0,
+    "C3_vj_confirmed_owner6_unique_without_anomalies": 0,
+    "C4_ref_worsened_non_artifact": 0,
+    "C5_changed_outside_bounce_budget": "<= 0.5% of voiced frames across 25 slices = <= 54 frames",
+    "C6_parity": "25/25 parity PASS, slice SHA 25/25",
+    "C7_perf": "<= 1-2% of analyzeVocalsFrames time; no FFT on all frames unless proven within budget",
+    "C8_regression": "golden #1 / rev3.4 / section 4 / tsc / vitest no regression; BTH-9 and A-15 worsened 0",
+    "C9_held_out": "untouched (HARD-BLOCK); A-corpus/registry/screenshots untouched",
+    "C10_owner_look": "one visual pass on 6 OWNER windows after offline evidence; OWNER is not a candidate tester",
+    "C11_contour": "VJ_contour segments/notes must not worsen; discrepancy reported",
+    "note_on_vj_core": "Canonical baseline VJ_core=24 includes 5 ref_run_overlap (real short notes per ref), 7 ref_gap, 1 other, 11 confirmed. C1 target VJ_core=0 is per 007 decision; if a candidate cannot reach it without deleting ref-confirmed real short notes, report as FINDING/conflict and do not weaken C1 post hoc."
+  },
+  "freeze": {
+    "sha_owner": "702_1 writes; 007 reviews and fixes SHA; 006/007 accept as only canonical acceptance metric",
+    "exploratory_006_scripts": "vj_metric.py / vj_eval.py / vj_fold.py etc. remain diagnostics only and do not affect acceptance",
+    "sha_of_this_file": "recorded by 007 after review; not embedded here"
+  }
+}

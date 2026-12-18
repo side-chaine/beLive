@@ -1,0 +1,236 @@
+{
+ "schema": "vj-newtrack-check-v1",
+ "source": "/home/nikit/projects/beLive/team-m/reports/observations/newtracks-2026-12-18/raw/f1-contour-Zemfira-ISKALA.json",
+ "algorithmVersion": "f1-v2-2026-12-11-ab",
+ "optionsKey": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+ "params": {
+  "Lmax": 8,
+  "G": 1,
+  "C": 3,
+  "agree": 2,
+  "jump_lo": 11.0,
+  "jump_hi": 13.0,
+  "pc_tol": 1,
+  "ctx": "median",
+  "ref": "NOT_AVAILABLE"
+ },
+ "counts": {
+  "points": 10031,
+  "voiced": 6053,
+  "segments": 357,
+  "notes": 233
+ },
+ "frame_events": [
+  {
+   "t": 174.976,
+   "tEnd": 175.04,
+   "n": 4,
+   "midi": 76,
+   "runMed": 76.0,
+   "ctx": [
+    64.0,
+    64
+   ],
+   "dir": "upper",
+   "source": "frame"
+  },
+  {
+   "t": 175.616,
+   "tEnd": 175.659,
+   "n": 3,
+   "midi": 76,
+   "runMed": 76,
+   "ctx": [
+    64.0,
+    64
+   ],
+   "dir": "upper",
+   "source": "frame"
+  },
+  {
+   "t": 176.235,
+   "tEnd": 176.299,
+   "n": 4,
+   "midi": 74,
+   "runMed": 74.0,
+   "ctx": [
+    63.0,
+    63.0
+   ],
+   "dir": "upper",
+   "source": "frame"
+  },
+  {
+   "t": 181.184,
+   "tEnd": 181.333,
+   "n": 8,
+   "midi": 74,
+   "runMed": 74.0,
+   "ctx": [
+    62,
+    62
+   ],
+   "dir": "upper",
+   "source": "frame"
+  },
+  {
+   "t": 181.355,
+   "tEnd": 181.397,
+   "n": 3,
+   "midi": 62,
+   "runMed": 62,
+   "ctx": [
+    74.0,
+    74
+   ],
+   "dir": "lower",
+   "source": "frame"
+  },
+  {
+   "t": 182.699,
+   "tEnd": 182.741,
+   "n": 3,
+   "midi": 64,
+   "runMed": 64,
+   "ctx": [
+    77.0,
+    77.0
+   ],
+   "dir": "lower",
+   "source": "frame"
+  },
+  {
+   "t": 182.763,
+   "tEnd": 182.912,
+   "n": 8,
+   "midi": 77,
+   "runMed": 77.0,
+   "ctx": [
+    64,
+    65.0
+   ],
+   "dir": "upper",
+   "source": "frame"
+  }
+ ],
+ "contour_note_events": [],
+ "contour_segment_events": [
+  {
+   "t": 156.053,
+   "tEnd": 156.096,
+   "n": 3,
+   "midi": 52.78,
+   "runMed": 52.274,
+   "ctx": [
+    64.311,
+    64.508
+   ],
+   "dir": "lower",
+   "source": "contour_segments"
+  },
+  {
+   "t": 174.976,
+   "tEnd": 175.04,
+   "n": 4,
+   "midi": 76.453,
+   "runMed": 76.473,
+   "ctx": [
+    64.403,
+    64.253
+   ],
+   "dir": "upper",
+   "source": "contour_segments"
+  },
+  {
+   "t": 175.616,
+   "tEnd": 175.659,
+   "n": 3,
+   "midi": 75.574,
+   "runMed": 75.574,
+   "ctx": [
+    64.253,
+    64.067
+   ],
+   "dir": "upper",
+   "source": "contour_segments"
+  },
+  {
+   "t": 179.584,
+   "tEnd": 179.691,
+   "n": 6,
+   "midi": 75.873,
+   "runMed": 75.613,
+   "ctx": [
+    62.479,
+    63.903
+   ],
+   "dir": "upper",
+   "source": "contour_segments"
+  },
+  {
+   "t": 181.184,
+   "tEnd": 181.333,
+   "n": 8,
+   "midi": 74.376,
+   "runMed": 74.34,
+   "ctx": [
+    62.44,
+    62.281
+   ],
+   "dir": "upper",
+   "source": "contour_segments"
+  },
+  {
+   "t": 181.355,
+   "tEnd": 181.397,
+   "n": 3,
+   "midi": 62.281,
+   "runMed": 62.281,
+   "ctx": [
+    74.34,
+    74.34
+   ],
+   "dir": "lower",
+   "source": "contour_segments"
+  },
+  {
+   "t": 181.419,
+   "tEnd": 181.504,
+   "n": 5,
+   "midi": 74.854,
+   "runMed": 74.34,
+   "ctx": [
+    62.281,
+    62.57
+   ],
+   "dir": "upper",
+   "source": "contour_segments"
+  },
+  {
+   "t": 182.699,
+   "tEnd": 182.741,
+   "n": 3,
+   "midi": 64.468,
+   "runMed": 64.468,
+   "ctx": [
+    76.795,
+    77.003
+   ],
+   "dir": "lower",
+   "source": "contour_segments"
+  },
+  {
+   "t": 182.763,
+   "tEnd": 182.912,
+   "n": 8,
+   "midi": 76.817,
+   "runMed": 77.003,
+   "ctx": [
+    64.468,
+    65.072
+   ],
+   "dir": "upper",
+   "source": "contour_segments"
+  }
+ ]
+}

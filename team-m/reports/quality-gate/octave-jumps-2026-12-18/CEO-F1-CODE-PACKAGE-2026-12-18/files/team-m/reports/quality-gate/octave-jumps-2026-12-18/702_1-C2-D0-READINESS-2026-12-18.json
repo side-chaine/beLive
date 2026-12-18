@@ -1,0 +1,156 @@
+{
+  "schema": "octave-c2-d0-readiness-v1",
+  "id": "702_1-C2-D0-READINESS-2026-12-18",
+  "created_at": "2026-12-18T02:12:00+03:00",
+  "author": "702_1 (read-only C2 package; NO resolver code; NO D0 run)",
+  "status": "C2_READY_PENDING_007_REVIEW_AND_SHA; C1_PENDING_OWNER; C3_NOT_STARTED; D0_NOT_AUTHORIZED",
+  "basis": {
+    "brief_007": "007-702_1-CEO-REPLY-14-C2-D0-READINESS-2026-12-18.md",
+    "brief_sha256": "9b71833352170f777beb1ce6ca5f971047f46f5cbeb3d11560687742a9403e7f",
+    "ceo_reply_14": "team-m/reports/ceo-outputs/2026-12-18_CEO-REPLY-14.md",
+    "ceo_reply_14_sha256": "1e340c2783b1730ea500f8434c1b3b7b4f4b8a27e64d36d2e10a695b8e494c0f",
+    "state_sha": "dfaac7844e30915de4d435bd7d1427134b237d022c9255b77eabba6bc90805da",
+    "snapshot": "aee4ff7",
+    "status_doc_007": "007-OCTAVE-D0-C1-C3-STATUS-2026-12-18.md",
+    "status_doc_007_sha256": "47e43f99c8217c64b77aee3b64371ec5429fd5ad93b5a6e8154cd83ce23ab3eb"
+  },
+  "artifacts": [
+    {"path": "team-m/reports/quality-gate/octave-jumps-2026-12-18/D0-BLIND-MANIFEST-2026-12-18.json", "sha256": "31422eee16bd260e13c9923eb1137441b240064c40563661cf7f153b7dd90671", "role": "blind manifest for 006 (17 rows; no kind/stratum/proposed/overlap/label/ref)"},
+    {"path": "team-m/reports/quality-gate/octave-jumps-2026-12-18/D0-ORCHESTRATION-MANIFEST-2026-12-18.json", "sha256": "83cbbc1b24eff0429972247320e43ac0fe60c0fcdf211209ccafe3721abf1408", "role": "orchestration manifest (007/702_1 only; proposed labels; owner_label=null; PENDING_OWNER)"},
+    {"path": "team-m/reports/quality-gate/octave-jumps-2026-12-18/d0_predict.py", "sha256": "9df6b3f93c55897bcd42615ddff9e637b85c6fb664e05d24ebbdd3df6dde10f0", "role": "prediction script SHA before D0: A/B/C states, W per-run, ACF-T, CMND, SE, descriptive power"},
+    {"path": "team-m/reports/quality-gate/octave-jumps-2026-12-18/D0-PREDICTION-SELFTEST-2026-12-18.json", "sha256": "231fbb7bb0f746959c1a280b85b1a01419c0665100ae68cbc670df9af65c7841", "role": "synthetic self-test (8 cases; all_pass=true; no real D0 run)"},
+    {"path": "team-m/reports/quality-gate/octave-jumps-2026-12-18/vj_metric_v2.py", "sha256": "00416fd7775abfe5774882a4c916803a863e85b16ee8104244028398cae3c147", "role": "canonical v2 metric"},
+    {"path": "team-m/reports/quality-gate/octave-jumps-2026-12-18/OCTAVE-REF-ANOMALIES-2026-12-18.json", "sha256": "826c4307fe3abbc6f5a05a5dbb7830551a97649e7ed3b684bb7659605b45e0cd", "role": "ref anomalies; HIGH mask RA-01/RA-03"},
+    {"path": "team-m/reports/quality-gate/octave-jumps-2026-12-18/OWNER-LABELS-PROPOSAL-2026-12-18.md", "sha256": "77f8f8448823a3534f4d103ba8453b6815946072b14fc42a30f05a4c124f7991", "role": "C1 input; proposed labels; OWNER confirmation pending"}
+  ],
+  "blind_manifest_summary": {
+    "entries": 17,
+    "unique_runs": 15,
+    "duplicate_slice_entries": ["S06b (duplicate of S06a)", "S10b (duplicate of S10a)"],
+    "s01_split": ["S01a 62.840-62.883 frames 179-181", "S01b 62.989-63.053 frames 186-189", "S01c 63.331-63.373 frames 202-204"],
+    "allowed_keys": ["entry_id", "segment_id", "case", "ds", "s0", "t_start", "t_end", "frame_start", "frame_end", "raw_frame_start", "raw_frame_end", "frame_count", "fH_hz", "fL_hz", "T_samples", "slice_f32", "raw_rows_path", "stab_rows_path"],
+    "forbidden_keys_verified_absent": ["kind", "stratum", "proposed", "proposed_label", "overlap", "boundary_overlap", "label", "owner_label", "ref", "ref_artifact", "ref_kind"]
+  },
+  "orchestration_summary": {
+    "entries": 17,
+    "owner_label_all_null": true,
+    "c1_status": "PENDING_OWNER",
+    "hard_negative_control": ["S01a", "S01b", "S01c"],
+    "ref_artifact_controls": {"S12": "RA-01 ref 55 artifact; stab 67; NOT bounce; exclude from bounce stats", "S13": "RA-03 ref 81 artifact masked; run 81 bounce candidate true 69"},
+    "boundary_overlap": ["S10a", "S10b (RA-02)"],
+    "strata": {"hard_negative_control_S01": 3, "REAL_SHIFT_pending_OWNER": 3, "short_run_n2": 1, "low_confidence": 2, "transient_stationarity": 1, "needs_review_low_conf": 1, "clean_bounce_upper": 2, "boundary_overlap": 2, "clean_bounce_upper_ref_artifact_mask": 1, "ref_artifact_control": 1}
+  },
+  "prediction": {
+    "script_sha256": "9df6b3f93c55897bcd42615ddff9e637b85c6fb664e05d24ebbdd3df6dde10f0",
+    "selftest_sha256": "231fbb7bb0f746959c1a280b85b1a01419c0665100ae68cbc670df9af65c7841",
+    "config_frozen": {
+      "N_EFF_MIN": 8, "M_MIN_CYCLES": 8.0, "N_FRAMES_MIN": 3, "RHO_A_MIN": 0.55, "RHO_LOW": 0.30,
+      "ALT_SE_MULT": 2.0, "T_TOL_REL": 0.03, "CMND_VALID_MAX": 0.50, "CMND_CONFLICT_DELTA": 0.05,
+      "CYCLE_VECTOR_DISAGREE": 0.10, "ONSET_RMS_RATIO": 1.5, "ONSET_ABS": 0.05, "ONSET_FLUX_MULT": 3.0, "SE_Z": 1.96
+    },
+    "states": {
+      "A": "HIGH-period-consistent (hypothesis support only; NOT proof; NOT repair permission)",
+      "B": "period-doubling/subharmonic ambiguity -> abstain",
+      "C": "insufficient/conflicting evidence -> abstain"
+    },
+    "never": ["TRUE_LOW assignment", "repair_allowed=true", "PASS/FAIL separation", "post-unblinding threshold tuning"],
+    "selftest_cases": [
+      {"case": "A_high_period_consistent", "expected": "A", "state": "A", "pass": true},
+      {"case": "B_low_odd_profile", "expected": "B", "state": "B", "pass": true},
+      {"case": "B_period_doubling", "expected": "B", "state": "B", "pass": true},
+      {"case": "physically_indistinguishable_even_only", "expected": "NOT_REPAIR", "state": "A", "repair_allowed": false, "true_low_assigned": false, "pass": true, "note": "waveform physically identical to high; A is hypothesis support only; resolver action abstain"},
+      {"case": "C_onset_transition", "expected": "C", "state": "C", "pass": true},
+      {"case": "C_n2_short_run", "expected": "C", "state": "C", "pass": true},
+      {"case": "C_low_snr_noise", "expected": "C", "state": "C", "pass": true},
+      {"case": "REAL_SHIFT_high_short", "expected": "NOT_REPAIR", "state": "A", "repair_allowed": false, "true_low_assigned": false, "pass": true}
+    ],
+    "d0_output": "result always FINDING (descriptive power measurement only); states A/B/C; abstain_fraction; descriptive_alternation_fraction; per-event rows"
+  },
+  "resolver_design_spec": {
+    "status": "DESIGN_ONLY; implementation NOT APPROVED",
+    "module": "src/sandbox702/pitchline/octave-event-resolver.ts",
+    "call_site": "f1-source.ts after stabilizeFrames (:169) before buildF1Source (:172); pass rawRows, stabilizedRows, pcm, sampleRate, frameSize, hopSamples",
+    "do_not_change": ["stabilizeFrames", "detectFrameMidi", "AnalyzeOptions", "buildContour", "timestamps", "durations", "segmentation"],
+    "entities": {
+      "run": "unit of measurement/decision; canonical VJ_core v2 TS predicate (Lmax=8,G=1,C=3,median ctx,|prev-next|<=2,|run-ctx| in [11,13],pc<=1; parity 1e-4 with Python; no ref); event = run",
+      "series": "group of nearby runs for audit/context; does NOT replace run, does NOT inherit decision",
+      "physical_episode": "OWNER-adjudicated only; not derived automatically from proximity"
+    },
+    "w_per_run": "inside run only, exclude boundary/transition samples; no crossing neighboring pitches/pauses/onset; common support for T and 2T; M>=8T; N_eff>=8; insufficient -> abstain; do not stretch",
+    "evidence": "raw midiF/depth/amb/rms + PCM; acoustic ACF/parabola T; raw midiF sensitivity; CMND tau/2tau/tau/2; rho1/rho2/alt on W; SE; cycle-vector/odd-even observable test; onset/spectral flux; stabilized rows only for candidates; stabilized midiF NOT acoustic evidence",
+    "semantics": "A HIGH-period-consistent support only; B period-doubling/subharmonic ambiguity -> abstain; C insufficient/conflicting -> abstain; NEVER TRUE_LOW by alt>2SE; fL energy not sufficient; rho2>rho1 is 2-cycle evidence not TRUE_LOW; phase/CMND/ACF not ground truth; S01 hard negative control; automatic TRUE_LOW repair only with independent info (temporal/phrase/context/labeled set) else abstain",
+    "protection": ["single resolver pass", "candidates before corrections", "overlapping candidates -> abstain", "one run max one +/-12", "no rerun on modified rows", "no series inheritance", "keep/abstain preserve original rows, no masking/delete"],
+    "correction": "midi and midiF of one confirmed run shifted by same octave; timestamps/durations/segmentation unchanged; buildContour unchanged (recomputes segments)",
+    "cache_identity": "F1_ALGORITHM_VERSION + f1SourceKey + lastKey + identity.algorithmVersion + persistent cache; version single source of truth; rollback 2 lines with linkage check",
+    "tests": [
+      "synthetic physically indistinguishable -> no TRUE_LOW/no repair; abstain resolver action",
+      "TRUE_HIGH -> A support only, repair_allowed=false",
+      "TRUE_LOW profile -> B/abstain descriptive only",
+      "period doubling/subharmonic -> B/abstain",
+      "onset/transition -> C/abstain; onset_tail separate",
+      "n=2 short run -> C/abstain; S07 n=18 stationarity/split/abstain",
+      "REAL_SHIFT controls S02/S03/S04/S12 -> false repairs=0",
+      "immutability/determinism",
+      "parity v2 1e-4; duplicates S06/S10; dedup/Voronoi",
+      "cache/rollback linkage across ensureF1Source/precompute",
+      "perf <=1-2%; FFT/ACF only on candidate events",
+      "golden #1/rev3.4/section4/A-corpus/held-out untouched"
+    ]
+  },
+  "cache_identity_audit": {
+    "file_lines": {
+      "src/sandbox702/pitchline/f1-source.ts": {
+        "F1_ALGORITHM_VERSION": 14,
+        "F1Identity.algorithmVersion_optional": 37,
+        "f1SourceKey_definition": "113-121 (key string line 120; NO algorithmVersion)",
+        "ensureF1Source": "134-185; f1SourceKey call 154-160; cache hit 161; identity literal 173-181 (algorithmVersion NOT set); buildF1Source 182; f1Cache set 183; clearF1Source 187-189"
+      },
+      "src/sandbox702/pitchline/f1-precompute.service.ts": {
+        "lastKey_declared": 68,
+        "lastKey_key_string": "147 (trackId|generation|vocalsUrl|octMode|abVariant; NO version/optionsKey); compare/set 148-149",
+        "optionsKey": 169,
+        "buildF1CacheKey_call": "171-177 (algorithmVersion line 175)",
+        "persistent_load": 180,
+        "ensureF1Source_call": "196-205",
+        "persistent_save": 220,
+        "state_reference_identity_adds_algorithmVersion": 234
+      },
+      "src/sandbox702/pitchline/f1-persistent-cache.ts": {
+        "F1_CACHE_SCHEMA_VERSION": 10,
+        "F1CachedIdentity": "14-20 (NO algorithmVersion)",
+        "F1PersistentRecord.algorithmVersion": 27,
+        "isValidF1PersistentRecord": "53-90 (algorithmVersion nonempty 59; optionsKey 60/67/72; cacheKey self-consistency 76-83)",
+        "buildF1CacheKey": "92-114 (algorithmVersion 110; optionsKey 111; schemaVersion 107)",
+        "toF1PersistentRecord": "116-146 (cacheKey 130-136, F1_ALGORITHM_VERSION 134; top-level algorithmVersion 139)",
+        "f1ReferenceFromRecord": "148-166 (identity.algorithmVersion 163)",
+        "loadF1PersistentRecord": "168-173 (cacheKey check 172)"
+      }
+    },
+    "what_participates": {
+      "persistent_cache_key": ["schemaVersion", "trackId", "vocalsSha256", "algorithmVersion", "optionsKey", "paramsKey"],
+      "in_memory_f1SourceKey": ["trackId", "generation", "url", "optionsKey", "abVariant"],
+      "precompute_lastKey": ["trackId", "generation", "vocalsUrl", "octMode", "abVariant"],
+      "identity_algorithmVersion": "optional; set only in precompute state (234) and f1ReferenceFromRecord (163); NOT set in ensureF1Source identity (173-181); NOT in F1CachedIdentity"
+    },
+    "required_changes_before_implementation": [
+      "Add algorithmVersion to f1SourceKey args and key string (f1-source.ts 113-121, call 154-160)",
+      "Add version (and preferably optionsKey) to precompute lastKey (f1-precompute.service.ts:147-149)",
+      "Set algorithmVersion: F1_ALGORITHM_VERSION in ensureF1Source identity literal (f1-source.ts:173-181)",
+      "Consider adding algorithmVersion to F1CachedIdentity and validation (f1-persistent-cache.ts:14-20, 53-90); if required, bump F1_CACHE_SCHEMA_VERSION or keep backward-compatible validation",
+      "Rollback 2 lines complete only after version participates in persistent + in-memory + precompute keys; verify no old/new mix and no reachable new-version record via old key"
+    ],
+    "conclusion": "Persistent cache correctly versioned; in-memory f1SourceKey, precompute lastKey, and identity.algorithmVersion are incomplete and must be fixed in future implementation contract (no code changes now)."
+  },
+  "readiness_c1_c3": [
+    {"condition": "C1", "title": "OWNER labels 13 rows", "status": "NOT CLOSED", "owner": "OWNER (702_1 records, 007 freezes)", "input": "OWNER-LABELS-PROPOSAL-2026-12-18.md SHA 77f8f8448823a3534f4d103ba8453b6815946072b14fc42a30f05a4c124f7991", "output": "OWNER-LABELS-2026-12-18.json + SHA after OWNER answer", "blocks": "D0 unblinding; proposed labels not confirmed; owner_label=null"},
+    {"condition": "C2", "title": "702_1 D0 readiness package", "status": "READY_PENDING_007_REVIEW_AND_SHA", "owner": "702_1 -> 007", "shas": {"blind": "31422eee16bd260e13c9923eb1137441b240064c40563661cf7f153b7dd90671", "orchestration": "83cbbc1b24eff0429972247320e43ac0fe60c0fcdf211209ccafe3721abf1408", "prediction": "9df6b3f93c55897bcd42615ddff9e637b85c6fb664e05d24ebbdd3df6dde10f0", "selftest": "231fbb7bb0f746959c1a280b85b1a01419c0665100ae68cbc670df9af65c7841"}, "blocks": "C3; 007 review/freeze SHA"},
+    {"condition": "C3", "title": "006 blind D0", "status": "NOT STARTED / NOT AUTHORIZED", "owner": "006 (GO by OWNER/007 after C1-C3)", "requires": ["C1 closed", "C2 frozen SHA", "separate OWNER GO"], "output": "D0 JSON + SHA before unblinding; no ref; src untouched; result always FINDING", "blocks": "D0 run"}
+  ],
+  "status": {
+    "D0": "NOT AUTHORIZED; descriptive power measurement only after C1-C3 + separate OWNER GO",
+    "resolver": "NOT APPROVED",
+    "operator": "NOT APPROVED",
+    "cycle_alternation": "ambiguity indicator, NOT proof of height; no TRUE_LOW by alt>2SE; period-doubling ambiguity -> abstain; S01 hard negative control",
+    "new_events_for_resolver": ">=3 confirmed ERR_DOWN + new independent out-of-sample OWNER-labeled events required for return to resolver; expanded A-corpus separate OWNER GO; held-out untouched"
+  }
+}

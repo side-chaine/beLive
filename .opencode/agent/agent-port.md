@@ -1,7 +1,7 @@
 ---
 description: "ПУЛЬС · зонный патруль [B09] agent-port — Каталог: 3 лифта загрузки, целостность, скорость. Пилот зоны."
 mode: all
-model: opencode-go/deepseek-v4.1-flash
+model: opencode-go/subq-savant-1.4-free
 steps: 80
 maxSteps: 100
 permission:

@@ -1,0 +1,275 @@
+{
+ "schema": "vj-newtrack-check-v1",
+ "source": "/home/nikit/projects/beLive/team-m/reports/observations/newtracks-2026-12-18/raw/f1-contour-DuaLipa-Levitating.json",
+ "algorithmVersion": "f1-v2-2026-12-11-ab",
+ "optionsKey": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+ "params": {
+  "Lmax": 8,
+  "G": 1,
+  "C": 3,
+  "agree": 2,
+  "jump_lo": 11.0,
+  "jump_hi": 13.0,
+  "pc_tol": 1,
+  "ctx": "median",
+  "ref": "NOT_AVAILABLE"
+ },
+ "counts": {
+  "points": 9518,
+  "voiced": 6909,
+  "segments": 1045,
+  "notes": 402
+ },
+ "frame_events": [
+  {
+   "t": 15.04,
+   "tEnd": 15.061,
+   "n": 2,
+   "midi": 47,
+   "runMed": 47.0,
+   "ctx": [
+    59,
+    59
+   ],
+   "dir": "lower",
+   "source": "frame"
+  },
+  {
+   "t": 16.256,
+   "tEnd": 16.341,
+   "n": 5,
+   "midi": 50,
+   "runMed": 50,
+   "ctx": [
+    62,
+    62.0
+   ],
+   "dir": "lower",
+   "source": "frame"
+  },
+  {
+   "t": 17.835,
+   "tEnd": 17.92,
+   "n": 5,
+   "midi": 54,
+   "runMed": 54,
+   "ctx": [
+    66.0,
+    66.0
+   ],
+   "dir": "lower",
+   "source": "frame"
+  },
+  {
+   "t": 112.384,
+   "tEnd": 112.427,
+   "n": 3,
+   "midi": 50,
+   "runMed": 50,
+   "ctx": [
+    62,
+    62.0
+   ],
+   "dir": "lower",
+   "source": "frame"
+  },
+  {
+   "t": 114.133,
+   "tEnd": 114.133,
+   "n": 1,
+   "midi": 76,
+   "runMed": 76,
+   "ctx": [
+    64,
+    64.0
+   ],
+   "dir": "upper",
+   "source": "frame"
+  },
+  {
+   "t": 154.283,
+   "tEnd": 154.283,
+   "n": 1,
+   "midi": 83,
+   "runMed": 83,
+   "ctx": [
+    71,
+    71.0
+   ],
+   "dir": "upper",
+   "source": "frame"
+  },
+  {
+   "t": 154.709,
+   "tEnd": 154.752,
+   "n": 3,
+   "midi": 71,
+   "runMed": 71,
+   "ctx": [
+    83.0,
+    83
+   ],
+   "dir": "lower",
+   "source": "frame"
+  },
+  {
+   "t": 160.32,
+   "tEnd": 160.341,
+   "n": 2,
+   "midi": 59,
+   "runMed": 59.0,
+   "ctx": [
+    47,
+    47
+   ],
+   "dir": "upper",
+   "source": "frame"
+  }
+ ],
+ "contour_note_events": [],
+ "contour_segment_events": [
+  {
+   "t": 15.04,
+   "tEnd": 15.061,
+   "n": 2,
+   "midi": 47.157,
+   "runMed": 47.117,
+   "ctx": [
+    58.947,
+    58.986
+   ],
+   "dir": "lower",
+   "source": "contour_segments"
+  },
+  {
+   "t": 16.256,
+   "tEnd": 16.341,
+   "n": 5,
+   "midi": 49.932,
+   "runMed": 50.028,
+   "ctx": [
+    61.945,
+    61.993
+   ],
+   "dir": "lower",
+   "source": "contour_segments"
+  },
+  {
+   "t": 17.835,
+   "tEnd": 17.92,
+   "n": 5,
+   "midi": 53.886,
+   "runMed": 54.002,
+   "ctx": [
+    65.995,
+    66.013
+   ],
+   "dir": "lower",
+   "source": "contour_segments"
+  },
+  {
+   "t": 50.24,
+   "tEnd": 50.304,
+   "n": 4,
+   "midi": 76.88,
+   "runMed": 76.842,
+   "ctx": [
+    64.039,
+    64.048
+   ],
+   "dir": "upper",
+   "source": "contour_segments"
+  },
+  {
+   "t": 112.384,
+   "tEnd": 112.427,
+   "n": 3,
+   "midi": 50.101,
+   "runMed": 50.101,
+   "ctx": [
+    61.972,
+    62.017
+   ],
+   "dir": "lower",
+   "source": "contour_segments"
+  },
+  {
+   "t": 115.499,
+   "tEnd": 115.563,
+   "n": 4,
+   "midi": 77.104,
+   "runMed": 76.458,
+   "ctx": [
+    64.123,
+    64.069
+   ],
+   "dir": "upper",
+   "source": "contour_segments"
+  },
+  {
+   "t": 153.92,
+   "tEnd": 153.941,
+   "n": 2,
+   "midi": 82.827,
+   "runMed": 82.871,
+   "ctx": [
+    69.968,
+    70.795
+   ],
+   "dir": "upper",
+   "source": "contour_segments"
+  },
+  {
+   "t": 154.709,
+   "tEnd": 154.752,
+   "n": 3,
+   "midi": 70.851,
+   "runMed": 70.651,
+   "ctx": [
+    82.694,
+    82.605
+   ],
+   "dir": "lower",
+   "source": "contour_segments"
+  },
+  {
+   "t": 160.32,
+   "tEnd": 160.341,
+   "n": 2,
+   "midi": 59.177,
+   "runMed": 59.139,
+   "ctx": [
+    47.078,
+    46.931
+   ],
+   "dir": "upper",
+   "source": "contour_segments"
+  },
+  {
+   "t": 175.723,
+   "tEnd": 175.808,
+   "n": 5,
+   "midi": 70.642,
+   "runMed": 70.688,
+   "ctx": [
+    58.974,
+    57.775
+   ],
+   "dir": "upper",
+   "source": "contour_segments"
+  },
+  {
+   "t": 186.24,
+   "tEnd": 186.261,
+   "n": 2,
+   "midi": 74.486,
+   "runMed": 75.271,
+   "ctx": [
+    62.021,
+    63.963
+   ],
+   "dir": "upper",
+   "source": "contour_segments"
+  }
+ ]
+}

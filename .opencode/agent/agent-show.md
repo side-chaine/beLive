@@ -1,7 +1,7 @@
 ---
 description: "ПУЛЬС · зонный агент [B03] agent-show — Show: отдельная разработка (важный инструмент). Формула: погружение → доклад → план Никиты. Волна-2."
 mode: all
-model: opencode-go/deepseek-v4.1-flash
+model: opencode-go/subq-savant-1.4-free
 steps: 100
 maxSteps: 130
 permission:

@@ -1,6 +1,6 @@
 # 08 · CHANGES · журнал обновлений (что менялось и какие SHA)
 
-**as_of:** 2026-12-18T01:35+03:00 · **stateSha (актуальный):** `dfaac7844e30915de4d435bd7d1427134b237d022c9255b77eabba6bc90805da`
+**as_of:** 2026-12-18T02:00+03:00 · **stateSha (актуальный):** `b648c28c13dd6dd13ea1c8886929715657a89f67d4881aa44371967ae851b639`
 > Ветка `ceo-view`: commit — заполняет 007Git при пуше (пока «—»).
 
 | дата/время (MSK) | stateSha | что изменилось | zip SHA / commit |
@@ -80,6 +80,8 @@
 | 18.12 01:15 | `de3fd9ba…` | **CEO REPLY-13 (`e5efd349…`, 389 стр., 26 230 B) зарегистрирован: Q20 ANSWERED — ACCEPT · архитектурное направление** (F1-only event resolver with cycle-alternation evidence; НЕ DP/tolerance/fold/ML; сначала D0 на 13 событиях S01–S13; реализация НЕ разрешена; diff-план `octave-event-resolver.ts`, `f1-source.ts:169–172`, bump `F1_ALGORITHM_VERSION`, abstain). OWNER GO на последовательность: бриф 702_1 → цепочка 001→002→001→009 → ещё один бриф с CEO → возможно operator. OWNER-метки ждут; +`CEO-OUTPUTS/2026-12-18_CEO-REPLY-13.md` + INDEX; `01-STATE` v35 | commit — (будет после push; основа `7bf73ba`) |
 
 | 18.12 01:35 | `dfaac784…` | **Цепочка 001→002→001→009 по октавным отскокам завершена: STAGE4-009 PASS WITH CONDITIONS (process only; разделение/реализация/operator НЕ одобрены)** — этапы `9d10433d…`/`15187864…`/`2550d4e8…`/`f9916828…`, MANIFEST `128cd89a…`; новый CEO-бриф `15-CHAIN-OCTAVE-RESULTS/00-BRIEF-CEO-CHAIN-RESULTS.md` (`1098c3cb…`, 52 стр.); 009: стоп на FINDING; D0 — descriptive power measurement после C1–C3; C1–C5; **Q21 OPEN/WAITING-CEO**; `01-STATE` v36 | commit — (будет после push; основа `7bf73ba`) |
+
+| 18.12 02:00 | `b648c28c…` | **CEO REPLY-14 (`1e340c27…`, 308 стр., 23 329 B) зарегистрирован: ACCEPT STAGE4-009 (PASS WITH CONDITIONS process only); Q21 ANSWERED; `FINDING / D0 NOT AUTHORIZED`; resolver/operator НЕ разрешены** — cycle alternation = признак неоднозначности (→abstain), S01 hard negative, W per-run, run/series/physical episode, D0 descriptive power measurement после C1–C3 + OWNER GO, новые out-of-sample от OWNER; OWNER GO 01:55; C1–C3 status `47e43f99…`; C2-бриф `9b718333…`; +`CEO-OUTPUTS/2026-12-18_CEO-REPLY-14.md` + INDEX; `01-STATE` v37 | commit — (будет после push; основа `aee4ff7`) |
 
 ## Как узнать, что устарело
 - Сравните `stateSha` в сообщении/пинге с `stateSha` в `00-README.md`/`01-STATE.md`.

@@ -1,0 +1,59 @@
+{
+ "id": "HANG-DIAG-01-REACT-DEV-MEASURE-OOM-2026-12-18",
+ "task_id": "HANG-DIAG-01",
+ "agent": "006 (Диагност, WSL/Linux) — read-only анализ лога OWNER + кода; без правок src/",
+ "created_at": "2026-12-18T21:23:02+03:00",
+ "status": "FINDING (root-cause hypothesis: confirmed by code + log; not reproduced in Playwright)",
+ "symptom": "UI завис намертво, аудио продолжает играть; помогает только перезагрузка (OWNER, лог консоли 18.12 ~18:13:5x).",
+ "log_evidence": [
+  "Uncaught DataCloneError: Failed to execute 'measure' on 'Performance': Data cannot be cloned, out of memory. at logComponentRender (react-dom_client.js?v=c5896bb9:3182:623) ← commitPassiveMountOnFiber ← recursivelyTraversePassiveMountEffects ...",
+  "Uncaught Error: Should not already be working. at performWorkOnRoot (11708) ← performSyncWorkOnRoot ← flushSyncWorkAcrossRoots_impl ← processRootScheduleInMicrotask ← processRootScheduleInImmediateTask ← MessagePort.performWorkUntilDeadline",
+  "после этого [PS Travel] Trigger fired продолжает логироваться (обычный JS/rAF) — audio и таймеры живы, React — нет",
+  "контекст: dev localhost:3000, react-dom 19.2.4 dev-сборка (react-dom_client.js prebundle), сессия после загрузки страницы: 2 трека (238.7 с, затем 214.0 с), ~6.5 мин"
+ ],
+ "code_evidence": [
+  "node_modules/react-dom/cjs/react-dom-client.development.js:23441 — createFiberRoot: `tag |= ProfileMode;` (в dev-сборке root всегда ProfileMode)",
+  "...:4096 — logComponentRender(fiber,...): для компонента с изменившимися props строит properties через addObjectDiffToProperties (3957) / addValueToProperties (3789) и вызывает performance.measure(\"\\u200b\"+name, reusableComponentOptions), где reusableComponentOptions.detail.devtools.properties = properties (4129–4161)",
+  "вызовы logComponentRender из passive-эффектов при `(fiber.mode & ProfileMode) !== NoMode` — 15469, 15497, 15812, 15937 и др.",
+  "performance.measure с detail → structured clone detail; при нехватке памяти рендерера Chrome бросает DataCloneError \"Data cannot be cloned, out of memory\"",
+  "исключение в passive-эффекте (commitPassiveMountOnFiber) ломает внутреннее состояние React → следующий flushSync даёт \"Should not already be working.\" → React root мёртв (перерисовки не идут), UI заморожен",
+  "аудио (Web Audio / WASM HybridPipelineService + StretchInstance) и [PS Travel] работают вне React → звук продолжает идти, консольные логи идут → \"завис, но аудио идет\""
+ ],
+ "measurements_playwright_dev": {
+  "measures_after_load_welcome": 42,
+  "measures_after_import_and_open_Hurt": 1784,
+  "measures_delta_15s_playback": 161,
+  "measures_rate_per_sec_playback": 10.7,
+  "top_names_after_playback": {
+   "Update": 939,
+   "PitchCanvas": 712,
+   "Update Blocked": 57,
+   "Mount": 49,
+   "SubSegmentRow": 40,
+   "LoopRuler": 40,
+   "PortPanel": 29,
+   "NB": 24
+  },
+  "heap_dev_mb": {
+   "start": 30,
+   "after_import_first_track": 290,
+   "peak_6_tracks": 1092,
+   "after_settle": 700
+  },
+  "note": "замер сделан в Playwright (dev localhost:3000), 18.12; OOM-бросок measure в Playwright не воспроизведён — только рост timeline/памяти"
+ },
+ "comparison": "аналогичный инцидент openwork (React 19, тот же лог DataCloneError в logComponentRender): причина — measure-записи performance-инструментации переполняют performance timeline при частых коммитах; фикс — профилировочные зоны opt-in/выкл. У нас <Profiler> в src нет, но в React 19 dev ProfileMode включён всегда.",
+ "conclusion": "Первопричина «завис UI, но аудио идёт» = OOM при structured clone detail в dev-only performance.measure (logComponentRender) → исключение в passive-эффекте → React root мёртв. В production-сборке (react-dom-client.production) этого пути нет. Память в dev-сессии реально растёт (до ~1.09 ГБ JS heap + WASM stems/PCM); вероятные усилители: частые React-коммиты (Update/PitchCanvas) и бессрочные кэши (pcmCache, vocalsFrameCache в src/sandbox702/upcoming-notes.ts — clear-функций никто не вызывает).",
+ "recommendations": [
+  "Быстрый обход для длинных сессий: запускать production-сборку (vite build + preview/static) — logComponentRender/measure в prod отсутствуют → этот класс зависаний уйдёт (память всё равно требует чистки).",
+  "Проверка у себя (dev): performance.getEntriesByType(\"measure\").length — если растёт на тысячи за сессию, подтверждение; performance.memory.usedJSHeapSize — рост.",
+  "dev-хак (не проверялся): periodic performance.clearMeasures() в консоли — если после него память/зависание отступают, подтверждает measure-гипотезу.",
+  "Настоящее лечение (после GO, оператор): (a) снизить частоту React-коммитов во время воспроизведения (PitchCanvas/транспорт — canvas/rAF/refs без setState 60 Гц; сейчас на 15 с воспроизведения ~161 measure, топ PitchCanvas/Update); (b) очистка кэшей PCM/кадров при смене трека (pcmCache/vocalsFrameCache — модульные Map без eviction; clearDecodedCache/clearVocalsFramesCache в src никто не вызывает); (c) heap-профиль dev-сессии для проверки остальных утечек."
+ ],
+ "not_verified": [
+  "точный размер detail/properties в момент падения (в лог не попал)",
+  "не воспроизвёл DataCloneError в Playwright (только рост measure-записей и памяти)",
+  "не проверял производственную сборку в этом расследовании"
+ ],
+ "artifacts": {}
+}

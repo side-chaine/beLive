@@ -1,7 +1,7 @@
 ---
 description: "ПУЛЬС · зонный агент [B01-mixer] agent-studio — Studio: отдельная СРЕДА для проработки. Формула Никиты: погружение → доклад → план развития от Никиты. Волна-1."
 mode: all
-model: opencode-go/deepseek-v4.1-flash
+model: opencode-go/subq-savant-1.4-free
 steps: 100
 maxSteps: 130
 permission:

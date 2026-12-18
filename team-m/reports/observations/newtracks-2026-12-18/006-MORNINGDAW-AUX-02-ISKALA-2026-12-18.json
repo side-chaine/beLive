@@ -1,0 +1,756 @@
+{
+ "id": "MORNINGDAW-AUX-02-ISKALA-2026-12-18",
+ "task_id": "MORNINGDAW-AUX-02",
+ "agent": "006 (Диагност, WSL/Linux) — read-only, без правок src/",
+ "created_at": "2026-12-18T19:56:38+03:00",
+ "status": "AUX_VIEW / OBSERVATION",
+ "note": "AUX_VIEW / pseudo_reference — НЕ ground truth, НЕ канон, НЕ ref_run/ref_kinds; статус событий AUX_OBSERVATION; OWNER_CONFIRMED не присваивался",
+ "ref_run": "NOT_AVAILABLE",
+ "ref_kinds": "NOT_AVAILABLE",
+ "track": "Земфира — ИСКАЛА",
+ "trackId": "1797610105122",
+ "intake": {
+  "dir": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/Zemfira-ISKALA",
+  "manifest_path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/Zemfira-ISKALA/MANIFEST.json",
+  "manifest_sha256": "57367845e21c6dabe69ea61e57524420f124f8e49c378ed3054aad70ae5db3ee",
+  "manifest_status": "AUX_VIEW_PSEUDO_REFERENCE",
+  "files_copied": 9,
+  "files": [
+   {
+    "name": "MorningDaw_1LMFDMEbNk.png",
+    "type": "png",
+    "size": 284052,
+    "sha256": "c1398ac54d7ab0f7b4bc0c931980c416e2d843f964de5cdfa4815bdfdc065bb3"
+   },
+   {
+    "name": "MorningDaw_93Gy0ks4Ks.png",
+    "type": "png",
+    "size": 252524,
+    "sha256": "e4d2da9f599206026c40754ae1d10f9690ff53c782d07bfd43e31980886936fb"
+   },
+   {
+    "name": "MorningDaw_TzTvmSJX7s.png",
+    "type": "png",
+    "size": 263445,
+    "sha256": "d1f456d836760f566e96f3728fa54807f78e3b71e33dbbe0aa8e641e73244f60"
+   },
+   {
+    "name": "MorningDaw_eFLRTBkye4.png",
+    "type": "png",
+    "size": 272862,
+    "sha256": "94f1e5c66b65e717cc19071db2b7ccbe40f682c4b6c9ffaaf01669008c94dc2c"
+   },
+   {
+    "name": "MorningDaw_eX6bvJqTY7.png",
+    "type": "png",
+    "size": 225515,
+    "sha256": "047adface68094f2d8afe9cb40da34304bd6dad3d236e11d80fb7bd971462588"
+   },
+   {
+    "name": "MorningDaw_j8s3NKWUYj.png",
+    "type": "png",
+    "size": 246595,
+    "sha256": "348d9827f72eec3c2d3cc3668e93c8f0a02f10b37fcfa06d06bb20a7e23d7829"
+   },
+   {
+    "name": "export.json",
+    "type": "json",
+    "size": 10677,
+    "sha256": "0e1e74722f22df8eb8f22983d4cbc536dbbed4ea7f97e2865785212d409a3416"
+   },
+   {
+    "name": "lyrics.txt",
+    "type": "txt",
+    "size": 1281,
+    "sha256": "1c6f3a1974e1f68807390cd36fc090e597f615f3994b67f05fd844944eab5a30"
+   },
+   {
+    "name": "Земфира-ИСКАЛА_vocals Melody - Земфира-ИСКАЛА_vocals Melody.mid",
+    "type": "midi",
+    "size": 3983,
+    "sha256": "163a1fde140e86462db247981a5f947cf496d4169989ddff9a6e027aeb8958f4"
+   }
+  ],
+  "not_copied": [
+   {
+    "name": "cover.jpg",
+    "size": 44451,
+    "sha256": "c9cb3fe6528c9ac802e680f692120c653a40de2f1bff51a23f61b448f7a7e4f6"
+   },
+   {
+    "name": "Земфира-ИСКАЛА.mp3",
+    "size": 8564026,
+    "sha256": "cb6a42e41794731c0211802f607065717aea2e8755a5287072c9a1f8ca1886aa"
+   },
+   {
+    "name": "Земфира-ИСКАЛА_vocals.mp3",
+    "size": 8564026,
+    "sha256": "3622cb2dcc2761e6d104146904e53e66f91d4075a516e62b5994d187fdb2054b"
+   },
+   {
+    "name": "stems/bass.mp3",
+    "size": 8564026,
+    "sha256": "897d3d75f6b7688f565b944061e9e26f98e0cc36aa9fed255a87379ba6227500"
+   },
+   {
+    "name": "stems/drums.mp3",
+    "size": 8564026,
+    "sha256": "c695eb30eb3645feae4e25b46f27b09189ba09c877824319aee711f7c6c9d569"
+   },
+   {
+    "name": "stems/guitar.mp3",
+    "size": 8564026,
+    "sha256": "928834e7eb4dab81c85e8a62939f84da193bd2ae9dd86a3cf728e677b7efc5c5"
+   },
+   {
+    "name": "stems/keys.mp3",
+    "size": 8564026,
+    "sha256": "267863180a678e592738bc3f792b2cd8865e9ceeb64f7dcee8ca8a166f30694d"
+   },
+   {
+    "name": "stems/other.mp3",
+    "size": 8564026,
+    "sha256": "3307d9ab37e4cf2464ad9a77c4d62c13ef41aafbf65de46db65a9352938aa6cd"
+   }
+  ],
+  "vocals_sha_check": {
+   "audio_vocals_sha256": "3622cb2dcc2761e6d104146904e53e66f91d4075a516e62b5994d187fdb2054b",
+   "f1_record_vocalsSha256": "sha256:3622cb2dcc2761e6d104146904e53e66f91d4075a516e62b5994d187fdb2054b",
+   "match": true,
+   "f1_trackId": "1797610105122"
+  }
+ },
+ "midi": {
+  "notes": 419,
+  "min_start": 20.269,
+  "max_end": 208.422,
+  "midi_span_sec": 188.153,
+  "ppq_division": 480,
+  "format": 1,
+  "ntrks": 2,
+  "tempos_bpm": [
+   120.0
+  ],
+  "midi_min": 40,
+  "midi_max": 77,
+  "midi_median": 65,
+  "dur_median": 0.25,
+  "dur_min": 0.07,
+  "dur_max": 1.307,
+  "notes_lt_150ms": 88,
+  "vel_min": 13,
+  "vel_max": 127,
+  "vel_median": 86
+ },
+ "offset": {
+  "offset_ms": -11.5,
+  "method": "median(nearest MIDI note start (|Δpitch|≤2 semitone) − contour note start), n=232",
+  "estimates": {
+   "nearest_start_all": {
+    "n": 233,
+    "median_ms": -12.0,
+    "mean_ms": -7.3,
+    "within_500ms": 231
+   },
+   "nearest_start_pitch_matched": {
+    "n": 232,
+    "median_ms": -11.5,
+    "p25_ms": -21,
+    "p75_ms": 6,
+    "p90_ms": 52,
+    "within_250ms": 213,
+    "within_500ms": 222
+   },
+   "first_note_vs_first_voiced": {
+    "midi_first_start": 20.269,
+    "first_voiced_sec": 20.288,
+    "diff_ms": -19.2
+   },
+   "end_vs_audio": {
+    "midi_max_end": 208.422,
+    "audio_sec": 214.0,
+    "diff_ms": -5578.1,
+    "vs_last_voiced_ms": 3237.9,
+    "last_voiced_sec": 205.184,
+    "vs_last_contour_note_end_ms": 3216.5
+   }
+  }
+ },
+ "compare": {
+  "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/Zemfira-ISKALA/morningdaw-compare-ISKALA-2026-12-18.json",
+  "sha256": "7caa4d5b23f2f64b3695648d61c009cccbcc13ba4c87c499bd63a8032cae687a",
+  "classification_counts": {
+   "aux_note_at_run": 3,
+   "aux_continuous_ctx": 5,
+   "aux_gap": 0,
+   "aux_other": 2
+  },
+  "classification_rules": "aux_note_at_run: есть пересекающая нота с |midi−runMed|≤1.0; aux_continuous_ctx: таких нет и union-покрытие окна [tStart−0.1,tEnd+0.1] нотами с |midi−ctx_mean|≤1.5 ≥0.8; aux_gap: пересекающих нот нет; aux_other: остальное (cov<0.8)",
+  "events": [
+   {
+    "id": "E1",
+    "tStart": 156.053,
+    "tEnd": 156.096,
+    "direction": "down",
+    "source": "segment",
+    "series": "S1",
+    "runMed": 52.274,
+    "ctx": [
+     64.311,
+     64.508
+    ],
+    "deltaSemitones": -12.136,
+    "window": [
+     155.953,
+     156.196
+    ],
+    "overlap_notes": [
+     {
+      "s": 155.601,
+      "e": 156.06,
+      "midi": 64,
+      "vel": 90,
+      "overlap_sec": 0.107,
+      "cov": 0.44
+     },
+     {
+      "s": 156.06,
+      "e": 156.259,
+      "midi": 64,
+      "vel": 103,
+      "overlap_sec": 0.136,
+      "cov": 0.56
+     }
+    ],
+    "nearest_to_mid": {
+     "s": 156.06,
+     "e": 156.259,
+     "midi": 64
+    },
+    "ctx_coverage": 1.0,
+    "delta_to_run": [
+     11.73,
+     11.73
+    ],
+    "delta_to_ctx": [
+     -0.41,
+     -0.41
+    ],
+    "classification": "aux_continuous_ctx",
+    "status": "AUX_OBSERVATION",
+    "note_cov_total": 1.0
+   },
+   {
+    "id": "E2",
+    "tStart": 174.976,
+    "tEnd": 175.04,
+    "direction": "up",
+    "source": "frame",
+    "series": "S2",
+    "runMed": 76,
+    "ctx": [
+     64,
+     64
+    ],
+    "deltaSemitones": 12,
+    "window": [
+     174.876,
+     175.14
+    ],
+    "overlap_notes": [
+     {
+      "s": 174.428,
+      "e": 175.646,
+      "midi": 64,
+      "vel": 82,
+      "overlap_sec": 0.264,
+      "cov": 1.0
+     }
+    ],
+    "nearest_to_mid": {
+     "s": 174.428,
+     "e": 175.646,
+     "midi": 64
+    },
+    "ctx_coverage": 1.0,
+    "delta_to_run": -12,
+    "delta_to_ctx": 0.0,
+    "classification": "aux_continuous_ctx",
+    "status": "AUX_OBSERVATION",
+    "note_cov_total": 1.0
+   },
+   {
+    "id": "E3",
+    "tStart": 175.616,
+    "tEnd": 175.659,
+    "direction": "up",
+    "source": "frame",
+    "series": "S2",
+    "runMed": 76,
+    "ctx": [
+     64,
+     64
+    ],
+    "deltaSemitones": 12,
+    "window": [
+     175.516,
+     175.759
+    ],
+    "overlap_notes": [
+     {
+      "s": 174.428,
+      "e": 175.646,
+      "midi": 64,
+      "vel": 82,
+      "overlap_sec": 0.13,
+      "cov": 0.535
+     },
+     {
+      "s": 175.646,
+      "e": 176.154,
+      "midi": 64,
+      "vel": 79,
+      "overlap_sec": 0.113,
+      "cov": 0.465
+     }
+    ],
+    "nearest_to_mid": {
+     "s": 174.428,
+     "e": 175.646,
+     "midi": 64
+    },
+    "ctx_coverage": 1.0,
+    "delta_to_run": [
+     -12,
+     -12
+    ],
+    "delta_to_ctx": [
+     0.0,
+     0.0
+    ],
+    "classification": "aux_continuous_ctx",
+    "status": "AUX_OBSERVATION",
+    "note_cov_total": 1.0
+   },
+   {
+    "id": "E4",
+    "tStart": 176.235,
+    "tEnd": 176.299,
+    "direction": "up",
+    "source": "frame",
+    "series": "S2",
+    "runMed": 74,
+    "ctx": [
+     63,
+     63
+    ],
+    "deltaSemitones": 11,
+    "window": [
+     176.135,
+     176.399
+    ],
+    "overlap_notes": [
+     {
+      "s": 175.646,
+      "e": 176.154,
+      "midi": 64,
+      "vel": 79,
+      "overlap_sec": 0.019,
+      "cov": 0.072
+     },
+     {
+      "s": 176.154,
+      "e": 176.344,
+      "midi": 62,
+      "vel": 68,
+      "overlap_sec": 0.19,
+      "cov": 0.72
+     },
+     {
+      "s": 176.344,
+      "e": 176.833,
+      "midi": 64,
+      "vel": 80,
+      "overlap_sec": 0.055,
+      "cov": 0.208
+     }
+    ],
+    "nearest_to_mid": {
+     "s": 176.154,
+     "e": 176.344,
+     "midi": 62
+    },
+    "ctx_coverage": 1.0,
+    "delta_to_run": [
+     -10,
+     -12,
+     -10
+    ],
+    "delta_to_ctx": [
+     1.0,
+     -1.0,
+     1.0
+    ],
+    "classification": "aux_continuous_ctx",
+    "status": "AUX_OBSERVATION",
+    "note_cov_total": 1.0
+   },
+   {
+    "id": "E5",
+    "tStart": 179.584,
+    "tEnd": 179.691,
+    "direction": "up",
+    "source": "segment",
+    "series": "S3",
+    "runMed": 75.613,
+    "ctx": [
+     62.479,
+     63.903
+    ],
+    "deltaSemitones": 12.422,
+    "window": [
+     179.484,
+     179.791
+    ],
+    "overlap_notes": [
+     {
+      "s": 179.747,
+      "e": 179.876,
+      "midi": 45,
+      "vel": 79,
+      "overlap_sec": 0.044,
+      "cov": 0.143
+     }
+    ],
+    "nearest_to_mid": {
+     "s": 179.747,
+     "e": 179.876,
+     "midi": 45
+    },
+    "ctx_coverage": 0.0,
+    "delta_to_run": -30.61,
+    "delta_to_ctx": -18.19,
+    "classification": "aux_other",
+    "status": "AUX_OBSERVATION",
+    "note_cov_total": 0.143
+   },
+   {
+    "id": "E6",
+    "tStart": 181.184,
+    "tEnd": 181.333,
+    "direction": "up",
+    "source": "frame",
+    "series": "S3",
+    "runMed": 74,
+    "ctx": [
+     62,
+     62
+    ],
+    "deltaSemitones": 12,
+    "window": [
+     181.084,
+     181.433
+    ],
+    "overlap_notes": [
+     {
+      "s": 180.994,
+      "e": 181.164,
+      "midi": 62,
+      "vel": 71,
+      "overlap_sec": 0.08,
+      "cov": 0.229
+     },
+     {
+      "s": 181.164,
+      "e": 181.373,
+      "midi": 74,
+      "vel": 84,
+      "overlap_sec": 0.209,
+      "cov": 0.599
+     }
+    ],
+    "nearest_to_mid": {
+     "s": 181.164,
+     "e": 181.373,
+     "midi": 74
+    },
+    "ctx_coverage": 0.228,
+    "delta_to_run": [
+     -12,
+     0
+    ],
+    "delta_to_ctx": [
+     0.0,
+     12.0
+    ],
+    "classification": "aux_note_at_run",
+    "status": "AUX_OBSERVATION",
+    "run_note_cov": 0.599,
+    "note_cov_total": 0.828
+   },
+   {
+    "id": "E7",
+    "tStart": 181.355,
+    "tEnd": 181.397,
+    "direction": "down",
+    "source": "frame",
+    "series": "S3",
+    "runMed": 62,
+    "ctx": [
+     74,
+     74
+    ],
+    "deltaSemitones": -12,
+    "window": [
+     181.255,
+     181.497
+    ],
+    "overlap_notes": [
+     {
+      "s": 181.164,
+      "e": 181.373,
+      "midi": 74,
+      "vel": 84,
+      "overlap_sec": 0.118,
+      "cov": 0.488
+     }
+    ],
+    "nearest_to_mid": {
+     "s": 181.164,
+     "e": 181.373,
+     "midi": 74
+    },
+    "ctx_coverage": 0.487,
+    "delta_to_run": 12,
+    "delta_to_ctx": 0.0,
+    "classification": "aux_other",
+    "status": "AUX_OBSERVATION",
+    "note_cov_total": 0.488
+   },
+   {
+    "id": "E8",
+    "tStart": 181.419,
+    "tEnd": 181.504,
+    "direction": "up",
+    "source": "segment",
+    "series": "S3",
+    "runMed": 74.34,
+    "ctx": [
+     62.281,
+     62.57
+    ],
+    "deltaSemitones": 11.915,
+    "window": [
+     181.319,
+     181.604
+    ],
+    "overlap_notes": [
+     {
+      "s": 181.164,
+      "e": 181.373,
+      "midi": 74,
+      "vel": 84,
+      "overlap_sec": 0.054,
+      "cov": 0.189
+     },
+     {
+      "s": 181.512,
+      "e": 181.622,
+      "midi": 53,
+      "vel": 55,
+      "overlap_sec": 0.092,
+      "cov": 0.323
+     }
+    ],
+    "nearest_to_mid": {
+     "s": 181.512,
+     "e": 181.622,
+     "midi": 53
+    },
+    "ctx_coverage": 0.0,
+    "delta_to_run": [
+     -0.34,
+     -21.34
+    ],
+    "delta_to_ctx": [
+     11.57,
+     -9.43
+    ],
+    "classification": "aux_note_at_run",
+    "status": "AUX_OBSERVATION",
+    "run_note_cov": 0.189,
+    "note_cov_total": 0.512
+   },
+   {
+    "id": "E9",
+    "tStart": 182.699,
+    "tEnd": 182.741,
+    "direction": "down",
+    "source": "frame",
+    "series": "S3",
+    "runMed": 64,
+    "ctx": [
+     77,
+     77
+    ],
+    "deltaSemitones": -13,
+    "window": [
+     182.599,
+     182.841
+    ],
+    "overlap_notes": [
+     {
+      "s": 182.52,
+      "e": 182.899,
+      "midi": 77,
+      "vel": 68,
+      "overlap_sec": 0.242,
+      "cov": 1.0
+     }
+    ],
+    "nearest_to_mid": {
+     "s": 182.52,
+     "e": 182.899,
+     "midi": 77
+    },
+    "ctx_coverage": 1.0,
+    "delta_to_run": 13,
+    "delta_to_ctx": 0.0,
+    "classification": "aux_continuous_ctx",
+    "status": "AUX_OBSERVATION",
+    "note_cov_total": 1.0
+   },
+   {
+    "id": "E10",
+    "tStart": 182.763,
+    "tEnd": 182.912,
+    "direction": "up",
+    "source": "frame",
+    "series": "S3",
+    "runMed": 77,
+    "ctx": [
+     64,
+     65
+    ],
+    "deltaSemitones": 12.5,
+    "window": [
+     182.663,
+     183.012
+    ],
+    "overlap_notes": [
+     {
+      "s": 182.52,
+      "e": 182.899,
+      "midi": 77,
+      "vel": 68,
+      "overlap_sec": 0.236,
+      "cov": 0.676
+     },
+     {
+      "s": 182.899,
+      "e": 183.069,
+      "midi": 65,
+      "vel": 59,
+      "overlap_sec": 0.113,
+      "cov": 0.324
+     }
+    ],
+    "nearest_to_mid": {
+     "s": 182.52,
+     "e": 182.899,
+     "midi": 77
+    },
+    "ctx_coverage": 0.324,
+    "delta_to_run": [
+     0,
+     -12
+    ],
+    "delta_to_ctx": [
+     12.5,
+     0.5
+    ],
+    "classification": "aux_note_at_run",
+    "status": "AUX_OBSERVATION",
+    "run_note_cov": 0.676,
+    "note_cov_total": 1.0
+   }
+  ]
+ },
+ "screenshots": [
+  {
+   "name": "MorningDaw_1LMFDMEbNk.png",
+   "time_window": "такты 11–25 · 0:20.000–0:48.000; плейхед (оранжевый) такт 25 = 0:48.000",
+   "covers": [],
+   "description": "Clip editor (Коррекция высоты тона), сетка C2–C5: красный waveform, белая кривая питча, нотные сегменты; «Нот: 403»; шапка «44100 Гц / 16-bit / 214.02 с»; окно ≈20–48 с — самое начало (первая нота MIDI 20.269 с).",
+   "sha256": "c1398ac54d7ab0f7b4bc0c931980c416e2d843f964de5cdfa4815bdfdc065bb3",
+   "size": 284052,
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/Zemfira-ISKALA/MorningDaw_1LMFDMEbNk.png"
+  },
+  {
+   "name": "MorningDaw_TzTvmSJX7s.png",
+   "time_window": "такты 25–39 · 0:48.000–1:16.000",
+   "covers": [],
+   "description": "Clip editor, то же представление; окно ≈48–76 с — событий нет.",
+   "sha256": "d1f456d836760f566e96f3728fa54807f78e3b71e33dbbe0aa8e641e73244f60",
+   "size": 263445,
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/Zemfira-ISKALA/MorningDaw_TzTvmSJX7s.png"
+  },
+  {
+   "name": "MorningDaw_eX6bvJqTY7.png",
+   "time_window": "такты 39–51 · 1:16.000–1:40.000",
+   "covers": [],
+   "description": "Clip editor; окно ≈76–100 с — событий нет.",
+   "sha256": "047adface68094f2d8afe9cb40da34304bd6dad3d236e11d80fb7bd971462588",
+   "size": 225515,
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/Zemfira-ISKALA/MorningDaw_eX6bvJqTY7.png"
+  },
+  {
+   "name": "MorningDaw_eFLRTBkye4.png",
+   "time_window": "такты 61–75 · 2:00.000–2:28.000",
+   "covers": [],
+   "description": "Clip editor; окно ≈120–148 с — событий нет.",
+   "sha256": "94f1e5c66b65e717cc19071db2b7ccbe40f682c4b6c9ffaaf01669008c94dc2c",
+   "size": 272862,
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/Zemfira-ISKALA/MorningDaw_eFLRTBkye4.png"
+  },
+  {
+   "name": "MorningDaw_93Gy0ks4Ks.png",
+   "time_window": "такты 75–89 · 2:28.000–2:56.000",
+   "covers": [
+    "E1",
+    "E2"
+   ],
+   "description": "Clip editor; окно ≈148–176 с — зоны E1 (156.053 ≈ 2:36.1) и E2 (174.976 ≈ 2:55.0), у правого края виден участок около 2:55–2:56.",
+   "sha256": "e4d2da9f599206026c40754ae1d10f9690ff53c782d07bfd43e31980886936fb",
+   "size": 252524,
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/Zemfira-ISKALA/MorningDaw_93Gy0ks4Ks.png"
+  },
+  {
+   "name": "MorningDaw_j8s3NKWUYj.png",
+   "time_window": "такты 89–103 · 2:56.000–3:24.000",
+   "covers": [
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8",
+    "E9",
+    "E10"
+   ],
+   "description": "Clip editor; окно ≈176–204 с — кластер E3–E10 (175.6–182.9 ≈ 2:55.6–3:02.9; E3 на левой границе окна): видны высокие длинные плато (C5) и короткие скачки/переходы в районе 3:00–3:03.",
+   "sha256": "348d9827f72eec3c2d3cc3668e93c8f0a02f10b37fcfa06d06bb20a7e23d7829",
+   "size": 246595,
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/Zemfira-ISKALA/MorningDaw_j8s3NKWUYj.png"
+  }
+ ],
+ "visual_review": "006 (изображения просмотрены) — описания в screenshots[].description; 702_1/OWNER — перепроверить",
+ "notes": [
+  "SHA vocals.mp3 совпал с vocalsSha256 F1-записи ИСКАЛА: 3622cb2d… (match=true).",
+  "MIDI-файл: 419 нот; в UI MorningDaw на скринах «Нот: 403» — расхождение 16 не разбиралось.",
+  "Offset: медиана −11.5 мс (pitch-matched ±2 пт, n=232; без pitch −12.0 мс, n=233; первая нота vs первое voiced −19.2 мс) → MIDI выровнен по аудио ≈ без сдвига (≤~12 мс по медиане); подгонка не делалась.",
+  "MIDI max end 208.422 с vs аудио 214.0 с → −5578 мс (хвост тишины/неразмеченный финал); vs последнее voiced 205.184 → +3238 мс; vs конец последней contour note 205.205 → +3217 мс.",
+  "Классификация AUX по 10 событиям: aux_note_at_run 3 (E6, E8, E10 — с разной долей покрытия окна 0.60/0.19/0.68), aux_continuous_ctx 5 (E1–E4, E9), aux_gap 0, aux_other 2 (E5 cov_ctx 0.0 (только нота midi 45, cov 0.14 окна); E7 cov_ctx 0.49).",
+  "vj_metric_v2.py / vj_newtrack_check.py не менялись (использованы smf_notes/parse_smf); ref MIDI не использовался как ref_run/ref_kinds — это AUX_VIEW/pseudo_reference; src/ не тронут (porcelain 88), commit/push нет; A/held-out/golden/rev3.4/§4 не трогались; STOP после отчёта."
+ ]
+}

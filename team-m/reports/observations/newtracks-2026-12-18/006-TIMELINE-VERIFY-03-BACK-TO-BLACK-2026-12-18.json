@@ -1,0 +1,1077 @@
+{
+ "id": "TIMELINE-VERIFY-03-2026-12-18",
+ "task_id": "TIMELINE-VERIFY-03",
+ "agent": "006 (Диагност, WSL/Linux) — read-only, Playwright MCP (изолированный профиль)",
+ "created_at": "2026-12-18T19:13:57+03:00",
+ "track": "Amy Winehouse — Back To Black",
+ "track_sha256": "ebe6859cf347817c6a771afea35e865e49a867d4fdcb18380563622f240d1ff3",
+ "zip": {
+  "path": "C:/Users/nikit/Downloads/Amy Winehouse - Back To Black.zip",
+  "sha256": "5e878a17d5b2e78e88b4beab02e7192a0ab3afc5b4d7d673d991d9326bf2f639"
+ },
+ "vocals_sha256": "e972182be7c7506752322a08b993823123e6fa4228d11a96acf661d805f12918",
+ "trackId": "1797609918058",
+ "contentHash": "sha256:e972182be7c7506752322a08b993823123e6fa4228d11a96acf661d805f12918",
+ "duration_approx_sec": 241.28,
+ "duration_player": "4:01",
+ "branch": "pitch-solutions-2026-12-10@b3d125d",
+ "src_porcelain": 88,
+ "src_not_touched": true,
+ "status": "OBSERVATION",
+ "events_status": "NEEDS_REVIEW",
+ "counts": {
+  "points": 11310,
+  "voiced": 8710,
+  "segments": 706,
+  "notes": 299,
+  "events": 44,
+  "series": 20
+ },
+ "events": [
+  {
+   "id": "E1",
+   "series": "S1",
+   "tStart": 27.669,
+   "tEnd": 27.733,
+   "durationMs": 85,
+   "frames": 4,
+   "direction": "up",
+   "source": "segment",
+   "midi": 70.084,
+   "runMed": 69.676,
+   "ctx": [
+    57.104,
+    57.084
+   ],
+   "deltaSemitones": 12.582,
+   "pcDelta": 1
+  },
+  {
+   "id": "E2",
+   "series": "S1",
+   "tStart": 29.099,
+   "tEnd": 29.141,
+   "durationMs": 64,
+   "frames": 3,
+   "direction": "down",
+   "source": "segment",
+   "midi": 48.106,
+   "runMed": 48.45,
+   "ctx": [
+    61.044,
+    61.016
+   ],
+   "deltaSemitones": -12.58,
+   "pcDelta": 1
+  },
+  {
+   "id": "E3",
+   "series": "S2",
+   "tStart": 36.672,
+   "tEnd": 36.757,
+   "durationMs": 107,
+   "frames": 5,
+   "direction": "down",
+   "source": "frame",
+   "midi": 50,
+   "runMed": 50,
+   "ctx": [
+    62,
+    62
+   ],
+   "deltaSemitones": -12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E4",
+   "series": "S3",
+   "tStart": 42.112,
+   "tEnd": 42.176,
+   "durationMs": 85,
+   "frames": 4,
+   "direction": "down",
+   "source": "frame",
+   "midi": 50,
+   "runMed": 50,
+   "ctx": [
+    61,
+    62
+   ],
+   "deltaSemitones": -11.5,
+   "pcDelta": 0
+  },
+  {
+   "id": "E5",
+   "series": "S4",
+   "tStart": 44.779,
+   "tEnd": 44.821,
+   "durationMs": 64,
+   "frames": 3,
+   "direction": "down",
+   "source": "frame",
+   "midi": 49,
+   "runMed": 49,
+   "ctx": [
+    61,
+    61
+   ],
+   "deltaSemitones": -12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E6",
+   "series": "S5",
+   "tStart": 47.467,
+   "tEnd": 47.616,
+   "durationMs": 171,
+   "frames": 8,
+   "direction": "down",
+   "source": "frame",
+   "midi": 50,
+   "runMed": 50,
+   "ctx": [
+    62,
+    62
+   ],
+   "deltaSemitones": -12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E7",
+   "series": "S5",
+   "tStart": 47.723,
+   "tEnd": 47.744,
+   "durationMs": 43,
+   "frames": 2,
+   "direction": "down",
+   "source": "segment",
+   "midi": 49.063,
+   "runMed": 49.268,
+   "ctx": [
+    62.272,
+    61.743
+   ],
+   "deltaSemitones": -12.739,
+   "pcDelta": 1
+  },
+  {
+   "id": "E8",
+   "series": "S6",
+   "tStart": 51.349,
+   "tEnd": 51.456,
+   "durationMs": 128,
+   "frames": 6,
+   "direction": "down",
+   "source": "frame",
+   "midi": 50,
+   "runMed": 50,
+   "ctx": [
+    62,
+    62
+   ],
+   "deltaSemitones": -12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E9",
+   "series": "S7",
+   "tStart": 53.973,
+   "tEnd": 54.037,
+   "durationMs": 85,
+   "frames": 4,
+   "direction": "up",
+   "source": "segment",
+   "midi": 72.713,
+   "runMed": 73.062,
+   "ctx": [
+    60.312,
+    61.772
+   ],
+   "deltaSemitones": 12.02,
+   "pcDelta": 0
+  },
+  {
+   "id": "E10",
+   "series": "S7",
+   "tStart": 55.296,
+   "tEnd": 55.381,
+   "durationMs": 107,
+   "frames": 5,
+   "direction": "up",
+   "source": "segment",
+   "midi": 60.949,
+   "runMed": 61.238,
+   "ctx": [
+    49.848,
+    49.784
+   ],
+   "deltaSemitones": 11.422,
+   "pcDelta": 1
+  },
+  {
+   "id": "E11",
+   "series": "S7",
+   "tStart": 56.96,
+   "tEnd": 56.981,
+   "durationMs": 43,
+   "frames": 2,
+   "direction": "up",
+   "source": "frame",
+   "midi": 62,
+   "runMed": 62,
+   "ctx": [
+    50,
+    49
+   ],
+   "deltaSemitones": 12.5,
+   "pcDelta": 0
+  },
+  {
+   "id": "E12",
+   "series": "S8",
+   "tStart": 59.627,
+   "tEnd": 59.776,
+   "durationMs": 171,
+   "frames": 8,
+   "direction": "up",
+   "source": "frame",
+   "midi": 61,
+   "runMed": 61,
+   "ctx": [
+    49,
+    49
+   ],
+   "deltaSemitones": 12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E13",
+   "series": "S8",
+   "tStart": 59.797,
+   "tEnd": 59.883,
+   "durationMs": 107,
+   "frames": 5,
+   "direction": "down",
+   "source": "frame",
+   "midi": 49,
+   "runMed": 49,
+   "ctx": [
+    61,
+    61
+   ],
+   "deltaSemitones": -12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E14",
+   "series": "S9",
+   "tStart": 62.763,
+   "tEnd": 62.891,
+   "durationMs": 149,
+   "frames": 7,
+   "direction": "down",
+   "source": "frame",
+   "midi": 50,
+   "runMed": 50,
+   "ctx": [
+    62,
+    62
+   ],
+   "deltaSemitones": -12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E15",
+   "series": "S10",
+   "tStart": 68.864,
+   "tEnd": 68.907,
+   "durationMs": 64,
+   "frames": 3,
+   "direction": "down",
+   "source": "frame",
+   "midi": 49,
+   "runMed": 49,
+   "ctx": [
+    60,
+    62
+   ],
+   "deltaSemitones": -12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E16",
+   "series": "S11",
+   "tStart": 76.629,
+   "tEnd": 76.672,
+   "durationMs": 64,
+   "frames": 3,
+   "direction": "down",
+   "source": "frame",
+   "midi": 48,
+   "runMed": 48,
+   "ctx": [
+    61,
+    61
+   ],
+   "deltaSemitones": -13,
+   "pcDelta": 1
+  },
+  {
+   "id": "E17",
+   "series": "S12",
+   "tStart": 110.016,
+   "tEnd": 110.037,
+   "durationMs": 43,
+   "frames": 2,
+   "direction": "down",
+   "source": "frame",
+   "midi": 49,
+   "runMed": 49,
+   "ctx": [
+    61,
+    61
+   ],
+   "deltaSemitones": -12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E18",
+   "series": "S13",
+   "tStart": 114.133,
+   "tEnd": 114.24,
+   "durationMs": 128,
+   "frames": 6,
+   "direction": "up",
+   "source": "frame",
+   "midi": 62,
+   "runMed": 62,
+   "ctx": [
+    50,
+    50
+   ],
+   "deltaSemitones": 12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E19",
+   "series": "S13",
+   "tStart": 115.605,
+   "tEnd": 115.669,
+   "durationMs": 85,
+   "frames": 4,
+   "direction": "down",
+   "source": "segment",
+   "midi": 49.855,
+   "runMed": 49.879,
+   "ctx": [
+    60.498,
+    61.772
+   ],
+   "deltaSemitones": -11.256,
+   "pcDelta": 1
+  },
+  {
+   "id": "E20",
+   "series": "S13",
+   "tStart": 116.245,
+   "tEnd": 116.288,
+   "durationMs": 64,
+   "frames": 3,
+   "direction": "up",
+   "source": "frame",
+   "midi": 62,
+   "runMed": 62,
+   "ctx": [
+    50,
+    50
+   ],
+   "deltaSemitones": 12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E21",
+   "series": "S13",
+   "tStart": 116.544,
+   "tEnd": 116.587,
+   "durationMs": 64,
+   "frames": 3,
+   "direction": "up",
+   "source": "frame",
+   "midi": 62,
+   "runMed": 62,
+   "ctx": [
+    50,
+    50
+   ],
+   "deltaSemitones": 12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E22",
+   "series": "S13",
+   "tStart": 117.12,
+   "tEnd": 117.205,
+   "durationMs": 107,
+   "frames": 5,
+   "direction": "down",
+   "source": "segment",
+   "midi": 49.855,
+   "runMed": 49.869,
+   "ctx": [
+    62.735,
+    62.245
+   ],
+   "deltaSemitones": -12.621,
+   "pcDelta": 0
+  },
+  {
+   "id": "E23",
+   "series": "S13",
+   "tStart": 117.248,
+   "tEnd": 117.312,
+   "durationMs": 85,
+   "frames": 4,
+   "direction": "up",
+   "source": "segment",
+   "midi": 60.776,
+   "runMed": 62.245,
+   "ctx": [
+    49.869,
+    50.063
+   ],
+   "deltaSemitones": 12.279,
+   "pcDelta": 0
+  },
+  {
+   "id": "E24",
+   "series": "S13",
+   "tStart": 117.781,
+   "tEnd": 117.888,
+   "durationMs": 128,
+   "frames": 6,
+   "direction": "up",
+   "source": "note",
+   "midi": 62.519,
+   "runMed": 61.68,
+   "ctx": [
+    50.063,
+    50.267
+   ],
+   "deltaSemitones": 11.514,
+   "pcDelta": 0
+  },
+  {
+   "id": "E25",
+   "series": "S14",
+   "tStart": 122.005,
+   "tEnd": 122.005,
+   "durationMs": 21,
+   "frames": 1,
+   "direction": "up",
+   "source": "frame",
+   "midi": 62,
+   "runMed": 62,
+   "ctx": [
+    50,
+    49
+   ],
+   "deltaSemitones": 12.5,
+   "pcDelta": 0
+  },
+  {
+   "id": "E26",
+   "series": "S14",
+   "tStart": 122.453,
+   "tEnd": 122.496,
+   "durationMs": 64,
+   "frames": 3,
+   "direction": "down",
+   "source": "segment",
+   "midi": 44.795,
+   "runMed": 44.953,
+   "ctx": [
+    56.884,
+    57.438
+   ],
+   "deltaSemitones": -12.208,
+   "pcDelta": 0
+  },
+  {
+   "id": "E27",
+   "series": "S14",
+   "tStart": 124.096,
+   "tEnd": 124.203,
+   "durationMs": 128,
+   "frames": 6,
+   "direction": "up",
+   "source": "frame",
+   "midi": 62,
+   "runMed": 62,
+   "ctx": [
+    50,
+    50
+   ],
+   "deltaSemitones": 12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E28",
+   "series": "S14",
+   "tStart": 124.224,
+   "tEnd": 124.288,
+   "durationMs": 85,
+   "frames": 4,
+   "direction": "down",
+   "source": "frame",
+   "midi": 50,
+   "runMed": 50,
+   "ctx": [
+    62,
+    62
+   ],
+   "deltaSemitones": -12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E29",
+   "series": "S14",
+   "tStart": 125.909,
+   "tEnd": 126.059,
+   "durationMs": 171,
+   "frames": 8,
+   "direction": "up",
+   "source": "frame",
+   "midi": 61,
+   "runMed": 61,
+   "ctx": [
+    49,
+    49
+   ],
+   "deltaSemitones": 12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E30",
+   "series": "S14",
+   "tStart": 126.08,
+   "tEnd": 126.123,
+   "durationMs": 64,
+   "frames": 3,
+   "direction": "down",
+   "source": "frame",
+   "midi": 49,
+   "runMed": 49,
+   "ctx": [
+    61,
+    61
+   ],
+   "deltaSemitones": -12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E31",
+   "series": "S15",
+   "tStart": 128.405,
+   "tEnd": 128.405,
+   "durationMs": 21,
+   "frames": 1,
+   "direction": "down",
+   "source": "frame",
+   "midi": 57,
+   "runMed": 57,
+   "ctx": [
+    69,
+    69
+   ],
+   "deltaSemitones": -12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E32",
+   "series": "S16",
+   "tStart": 133.056,
+   "tEnd": 133.099,
+   "durationMs": 64,
+   "frames": 3,
+   "direction": "down",
+   "source": "frame",
+   "midi": 53,
+   "runMed": 53,
+   "ctx": [
+    65,
+    65
+   ],
+   "deltaSemitones": -12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E33",
+   "series": "S17",
+   "tStart": 182.187,
+   "tEnd": 182.251,
+   "durationMs": 85,
+   "frames": 4,
+   "direction": "down",
+   "source": "segment",
+   "midi": 45.004,
+   "runMed": 45.005,
+   "ctx": [
+    56.853,
+    56.988
+   ],
+   "deltaSemitones": -11.915,
+   "pcDelta": 0
+  },
+  {
+   "id": "E34",
+   "series": "S18",
+   "tStart": 195.392,
+   "tEnd": 195.392,
+   "durationMs": 21,
+   "frames": 1,
+   "direction": "down",
+   "source": "frame",
+   "midi": 52,
+   "runMed": 52,
+   "ctx": [
+    64,
+    64
+   ],
+   "deltaSemitones": -12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E35",
+   "series": "S18",
+   "tStart": 195.627,
+   "tEnd": 195.712,
+   "durationMs": 107,
+   "frames": 5,
+   "direction": "down",
+   "source": "frame",
+   "midi": 49,
+   "runMed": 50,
+   "ctx": [
+    60,
+    62
+   ],
+   "deltaSemitones": -11,
+   "pcDelta": 1
+  },
+  {
+   "id": "E36",
+   "series": "S18",
+   "tStart": 197.632,
+   "tEnd": 197.675,
+   "durationMs": 64,
+   "frames": 3,
+   "direction": "down",
+   "source": "frame",
+   "midi": 49,
+   "runMed": 49,
+   "ctx": [
+    61,
+    61
+   ],
+   "deltaSemitones": -12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E37",
+   "series": "S18",
+   "tStart": 197.696,
+   "tEnd": 197.739,
+   "durationMs": 64,
+   "frames": 3,
+   "direction": "up",
+   "source": "frame",
+   "midi": 61,
+   "runMed": 61,
+   "ctx": [
+    49,
+    50
+   ],
+   "deltaSemitones": 11.5,
+   "pcDelta": 1
+  },
+  {
+   "id": "E38",
+   "series": "S18",
+   "tStart": 198.784,
+   "tEnd": 198.805,
+   "durationMs": 43,
+   "frames": 2,
+   "direction": "down",
+   "source": "frame",
+   "midi": 53,
+   "runMed": 53,
+   "ctx": [
+    65,
+    64
+   ],
+   "deltaSemitones": -11.5,
+   "pcDelta": 1
+  },
+  {
+   "id": "E39",
+   "series": "S18",
+   "tStart": 199.957,
+   "tEnd": 200.107,
+   "durationMs": 171,
+   "frames": 8,
+   "direction": "up",
+   "source": "note",
+   "midi": 60.673,
+   "runMed": 61.087,
+   "ctx": [
+    49.7,
+    49.88
+   ],
+   "deltaSemitones": 11.297,
+   "pcDelta": 1
+  },
+  {
+   "id": "E40",
+   "series": "S18",
+   "tStart": 200.619,
+   "tEnd": 200.619,
+   "durationMs": 21,
+   "frames": 1,
+   "direction": "up",
+   "source": "frame",
+   "midi": 62,
+   "runMed": 62,
+   "ctx": [
+    50,
+    50
+   ],
+   "deltaSemitones": 12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E41",
+   "series": "S19",
+   "tStart": 206.293,
+   "tEnd": 206.293,
+   "durationMs": 21,
+   "frames": 1,
+   "direction": "up",
+   "source": "frame",
+   "midi": 77,
+   "runMed": 77,
+   "ctx": [
+    65,
+    65
+   ],
+   "deltaSemitones": 12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E42",
+   "series": "S20",
+   "tStart": 233.195,
+   "tEnd": 233.28,
+   "durationMs": 107,
+   "frames": 5,
+   "direction": "down",
+   "source": "segment",
+   "midi": 46.062,
+   "runMed": 45.415,
+   "ctx": [
+    56.35,
+    56.79
+   ],
+   "deltaSemitones": -11.155,
+   "pcDelta": 0
+  },
+  {
+   "id": "E43",
+   "series": "S20",
+   "tStart": 233.301,
+   "tEnd": 233.451,
+   "durationMs": 171,
+   "frames": 8,
+   "direction": "up",
+   "source": "frame",
+   "midi": 57,
+   "runMed": 57,
+   "ctx": [
+    45,
+    44.5
+   ],
+   "deltaSemitones": 12.25,
+   "pcDelta": 0
+  },
+  {
+   "id": "E44",
+   "series": "S20",
+   "tStart": 233.472,
+   "tEnd": 233.536,
+   "durationMs": 85,
+   "frames": 4,
+   "direction": "down",
+   "source": "frame",
+   "midi": 45,
+   "runMed": 44.5,
+   "ctx": [
+    57,
+    57
+   ],
+   "deltaSemitones": -12.5,
+   "pcDelta": 1
+  }
+ ],
+ "series": [
+  {
+   "id": "S1",
+   "start": 27.669,
+   "end": 29.141,
+   "count": 2,
+   "events": [
+    "E1",
+    "E2"
+   ]
+  },
+  {
+   "id": "S2",
+   "start": 36.672,
+   "end": 36.757,
+   "count": 1,
+   "events": [
+    "E3"
+   ]
+  },
+  {
+   "id": "S3",
+   "start": 42.112,
+   "end": 42.176,
+   "count": 1,
+   "events": [
+    "E4"
+   ]
+  },
+  {
+   "id": "S4",
+   "start": 44.779,
+   "end": 44.821,
+   "count": 1,
+   "events": [
+    "E5"
+   ]
+  },
+  {
+   "id": "S5",
+   "start": 47.467,
+   "end": 47.744,
+   "count": 2,
+   "events": [
+    "E6",
+    "E7"
+   ]
+  },
+  {
+   "id": "S6",
+   "start": 51.349,
+   "end": 51.456,
+   "count": 1,
+   "events": [
+    "E8"
+   ]
+  },
+  {
+   "id": "S7",
+   "start": 53.973,
+   "end": 56.981,
+   "count": 3,
+   "events": [
+    "E9",
+    "E10",
+    "E11"
+   ]
+  },
+  {
+   "id": "S8",
+   "start": 59.627,
+   "end": 59.883,
+   "count": 2,
+   "events": [
+    "E12",
+    "E13"
+   ]
+  },
+  {
+   "id": "S9",
+   "start": 62.763,
+   "end": 62.891,
+   "count": 1,
+   "events": [
+    "E14"
+   ]
+  },
+  {
+   "id": "S10",
+   "start": 68.864,
+   "end": 68.907,
+   "count": 1,
+   "events": [
+    "E15"
+   ]
+  },
+  {
+   "id": "S11",
+   "start": 76.629,
+   "end": 76.672,
+   "count": 1,
+   "events": [
+    "E16"
+   ]
+  },
+  {
+   "id": "S12",
+   "start": 110.016,
+   "end": 110.037,
+   "count": 1,
+   "events": [
+    "E17"
+   ]
+  },
+  {
+   "id": "S13",
+   "start": 114.133,
+   "end": 117.888,
+   "count": 7,
+   "events": [
+    "E18",
+    "E19",
+    "E20",
+    "E21",
+    "E22",
+    "E23",
+    "E24"
+   ]
+  },
+  {
+   "id": "S14",
+   "start": 122.005,
+   "end": 126.123,
+   "count": 6,
+   "events": [
+    "E25",
+    "E26",
+    "E27",
+    "E28",
+    "E29",
+    "E30"
+   ]
+  },
+  {
+   "id": "S15",
+   "start": 128.405,
+   "end": 128.405,
+   "count": 1,
+   "events": [
+    "E31"
+   ]
+  },
+  {
+   "id": "S16",
+   "start": 133.056,
+   "end": 133.099,
+   "count": 1,
+   "events": [
+    "E32"
+   ]
+  },
+  {
+   "id": "S17",
+   "start": 182.187,
+   "end": 182.251,
+   "count": 1,
+   "events": [
+    "E33"
+   ]
+  },
+  {
+   "id": "S18",
+   "start": 195.392,
+   "end": 200.619,
+   "count": 7,
+   "events": [
+    "E34",
+    "E35",
+    "E36",
+    "E37",
+    "E38",
+    "E39",
+    "E40"
+   ]
+  },
+  {
+   "id": "S19",
+   "start": 206.293,
+   "end": 206.293,
+   "count": 1,
+   "events": [
+    "E41"
+   ]
+  },
+  {
+   "id": "S20",
+   "start": 233.195,
+   "end": 233.536,
+   "count": 3,
+   "events": [
+    "E42",
+    "E43",
+    "E44"
+   ]
+  }
+ ],
+ "screenshots": [
+  {
+   "name": "timeline_practice.png",
+   "path": "C:/Users/nikit/Desktop/Референсы/_inbox/2026-12-18/006-pilot/Amy Winehouse - Back To Black/timeline_practice.png",
+   "sha256": "3808f8bb354cd10a31b3434a2a0ee849f09c0cd756f1f1b425910efffa4276c1"
+  },
+  {
+   "name": "timeline_whole.png",
+   "path": "C:/Users/nikit/Desktop/Референсы/_inbox/2026-12-18/006-pilot/Amy Winehouse - Back To Black/timeline_whole.png",
+   "sha256": "d1c22199e061abe974a81f9e657fbdd2809c4c98bdf2805054dabb25ec729368"
+  }
+ ],
+ "raw": [
+  {
+   "path": "team-m/reports/observations/newtracks-2026-12-18/raw/f1-contour-AmyWinehouse-BackToBlack.json",
+   "sha256": "1227e035a35bef36d42349b4b8ceb96dbb015abdc977b06d05fd3f8b1190a5b7",
+   "what": "F1-запись из IDB (read-only), дамп для канонического пересчёта 702_1"
+  },
+  {
+   "path": "team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-AmyWinehouse-BackToBlack-2026-12-18.json",
+   "sha256": "7e15815ade10becfa4583bc5555c6804f3505ffd26543b2432b1657ac7102c62",
+   "what": "экспорт ⤓ JSON, schema pitchline-bounces-v1"
+  },
+  {
+   "path": "team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-analyzer-AmyWinehouse-BackToBlack-2026-12-18.json",
+   "sha256": "06f10a966c8c61addf0ee2e0ef9bcc748d7544507c506897c66ad9eaf7562246",
+   "what": "дамп window.__pitchlineAnalyzer"
+  }
+ ],
+ "probe": {
+  "text": "импорт (19:05:14): longtask top 736/457/407/370 мс (sum ~2.0 с), drift 238 мс; открытие (19:05:33): longtask 526/282/230/217/195/178 мс (sum ~2.5 с), drift 240 мс; heap после открытия пик **1000 МБ** (до — ~476); «Готовлю карту вокала» ≈34 с (19:05:38→19:06:12); клик→готовность ~39 с."
+ },
+ "notes": [
+  "В каталоге после импорта: ВСЕ ТРЕКИ (3) — Johnny Cash — Hurt, Dua Lipa feat. DaBaby — Levitating, Amy Winehouse — Back To Black.",
+  "Экспорт: 44 события / 20 серий; серии >1: S1×2, S5×2, S7×3, S8×2, S13×7, S14×6, S18×7, S20×3; остальные (S2,S3,S4,S6,S9–S12,S15–S17,S19) ×1.",
+  "Есть события 21 мс (1 кадр): E25 122.005 ↑, E31 128.405 ↓, E34 195.392 ↓, E40 200.619 ↑, E41 206.293 ↑ — данные анализатора 702_1, классификация за 702_1.",
+  "Метрику VJ не считал (`vj_metric_v2.py` не запускался); ref MIDI не использовался; верификация/классификация — 702_1 по raw/f1-contour-дампу.",
+  "`src/` не менялся (porcelain 88), commit/push нет; A/held-out/golden/rev3.4/§4 не трогал; OWNER_CONFIRMED не присваивался."
+ ],
+ "exportedAt": "2026-12-18T16:06:24.789Z",
+ "f1_record_createdAt_ms": 1797609971666,
+ "vocal_map": {
+  "start": "19:05:38",
+  "ready": "19:06:12",
+  "f1_created": "19:06:11",
+  "duration_sec": 33.7
+ }
+}

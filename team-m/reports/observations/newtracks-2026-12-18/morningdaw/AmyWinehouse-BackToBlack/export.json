@@ -1,0 +1,468 @@
+{
+  "id": 1797602268044,
+  "title": "Amy Winehouse - Back To Black",
+  "savedAt": "2026-12-18T14:01:19.495Z",
+  "markers": [
+    {
+      "id": "lrc-0-1797602451463",
+      "lineIndex": 0,
+      "time": 16.19,
+      "text": "He left no time to regret",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-1-1797602451463",
+      "lineIndex": 1,
+      "time": 21.97,
+      "text": "Kept his dick wet",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-2-1797602451463",
+      "lineIndex": 2,
+      "time": 25.1,
+      "text": "With his same old safe bet",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-3-1797602451463",
+      "lineIndex": 3,
+      "time": 31.03,
+      "text": "Me and my head high",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-4-1797602451463",
+      "lineIndex": 4,
+      "time": 37.42,
+      "text": "And my tears dry",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-5-1797602451463",
+      "lineIndex": 5,
+      "time": 40.81,
+      "text": "Get on without my guy",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-6-1797602451463",
+      "lineIndex": 6,
+      "time": 46.68,
+      "text": "You went back to what you knew",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-7-1797602451463",
+      "lineIndex": 7,
+      "time": 53,
+      "text": "So far removed",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-8-1797602451463",
+      "lineIndex": 8,
+      "time": 56.45,
+      "text": "From all that we went through",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-9-1797602451463",
+      "lineIndex": 9,
+      "time": 62.15,
+      "text": "And I tread a troubled track",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-10-1797602451463",
+      "lineIndex": 10,
+      "time": 68.45,
+      "text": "My odds are stacked",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-11-1797602451463",
+      "lineIndex": 11,
+      "time": 72.35,
+      "text": "I'll go back to black",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-12-1797602451463",
+      "lineIndex": 12,
+      "time": 78.39,
+      "text": "We only said goodbye with words",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-13-1797602451463",
+      "lineIndex": 13,
+      "time": 82.52,
+      "text": "I died a hundred times",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-14-1797602451463",
+      "lineIndex": 14,
+      "time": 86.82,
+      "text": "You go back to her",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-15-1797602451463",
+      "lineIndex": 15,
+      "time": 89.53,
+      "text": "And I go back to",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-16-1797602451463",
+      "lineIndex": 16,
+      "time": 93.78,
+      "text": "I go back to us",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-17-1797602451463",
+      "lineIndex": 17,
+      "time": 99.63,
+      "text": "I love you much",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-18-1797602451463",
+      "lineIndex": 18,
+      "time": 103.5,
+      "text": "It's not enough",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-19-1797602451463",
+      "lineIndex": 19,
+      "time": 105.92,
+      "text": "You love blow and I love puff",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-20-1797602451463",
+      "lineIndex": 20,
+      "time": 112.73,
+      "text": "And life is like a pipe",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-21-1797602451463",
+      "lineIndex": 21,
+      "time": 118.68,
+      "text": "And I'm a tiny penny",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-22-1797602451463",
+      "lineIndex": 22,
+      "time": 121.57,
+      "text": "Rolling up the walls inside",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-23-1797602451463",
+      "lineIndex": 23,
+      "time": 129.16,
+      "text": "We only said goodbye with words",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-24-1797602451463",
+      "lineIndex": 24,
+      "time": 133.39,
+      "text": "I died a hundred times",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-25-1797602451463",
+      "lineIndex": 25,
+      "time": 136.94,
+      "text": "You go back to her",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-26-1797602451463",
+      "lineIndex": 26,
+      "time": 140.17,
+      "text": "And I go back to",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-27-1797602451463",
+      "lineIndex": 27,
+      "time": 144.46,
+      "text": "We only said goodbye with words",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-28-1797602451463",
+      "lineIndex": 28,
+      "time": 148.65,
+      "text": "I died a hundred times",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-29-1797602451463",
+      "lineIndex": 29,
+      "time": 152.53,
+      "text": "You go back to her",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-30-1797602451463",
+      "lineIndex": 30,
+      "time": 155.55,
+      "text": "And I go back to",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-31-1797602451463",
+      "lineIndex": 31,
+      "time": 164.54,
+      "text": "Black, black",
+      "blockType": "bridge",
+      "color": "#9C27B0"
+    },
+    {
+      "id": "lrc-32-1797602451463",
+      "lineIndex": 32,
+      "time": 173.2,
+      "text": "Black, black",
+      "blockType": "bridge",
+      "color": "#9C27B0"
+    },
+    {
+      "id": "lrc-33-1797602451463",
+      "lineIndex": 33,
+      "time": 181.56,
+      "text": "Black, black",
+      "blockType": "bridge",
+      "color": "#9C27B0"
+    },
+    {
+      "id": "lrc-34-1797602451463",
+      "lineIndex": 34,
+      "time": 190.27,
+      "text": "Black",
+      "blockType": "bridge",
+      "color": "#9C27B0"
+    },
+    {
+      "id": "lrc-35-1797602451463",
+      "lineIndex": 35,
+      "time": 193.91,
+      "text": "I go back to",
+      "blockType": "bridge",
+      "color": "#9C27B0"
+    },
+    {
+      "id": "lrc-36-1797602451463",
+      "lineIndex": 36,
+      "time": 198.48,
+      "text": "I go back to",
+      "blockType": "bridge",
+      "color": "#9C27B0"
+    },
+    {
+      "id": "lrc-37-1797602451463",
+      "lineIndex": 37,
+      "time": 202.65,
+      "text": "We only said goodbye with words",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-38-1797602451463",
+      "lineIndex": 38,
+      "time": 206.51,
+      "text": "I died a hundred times",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-39-1797602451463",
+      "lineIndex": 39,
+      "time": 210.33,
+      "text": "You go back to her",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-40-1797602451463",
+      "lineIndex": 40,
+      "time": 213.31,
+      "text": "And I go back to",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-41-1797602451463",
+      "lineIndex": 41,
+      "time": 217.77,
+      "text": "We only said goodbye with words",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-42-1797602451463",
+      "lineIndex": 42,
+      "time": 221.99,
+      "text": "I died a hundred times",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-43-1797602451463",
+      "lineIndex": 43,
+      "time": 225.79,
+      "text": "You go back to her",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-44-1797602451463",
+      "lineIndex": 44,
+      "time": 228.79,
+      "text": "And I go back to black",
+      "blockType": "chorus",
+      "color": "#F44336"
+    }
+  ],
+  "lyrics": "He left no time to regret\nKept his dick wet\nWith his same old safe bet\nMe and my head high\nAnd my tears dry\nGet on without my guy\nYou went back to what you knew\nSo far removed\nFrom all that we went through\nAnd I tread a troubled track\nMy odds are stacked\nI'll go back to black\nWe only said goodbye with words\nI died a hundred times\nYou go back to her\nAnd I go back to\nI go back to us\nI love you much\nIt's not enough\nYou love blow and I love puff\nAnd life is like a pipe\nAnd I'm a tiny penny\nRolling up the walls inside\nWe only said goodbye with words\nI died a hundred times\nYou go back to her\nAnd I go back to\nWe only said goodbye with words\nI died a hundred times\nYou go back to her\nAnd I go back to\nBlack, black\nBlack, black\nBlack, black\nBlack\nI go back to\nI go back to\nWe only said goodbye with words\nI died a hundred times\nYou go back to her\nAnd I go back to\nWe only said goodbye with words\nI died a hundred times\nYou go back to her\nAnd I go back to black",
+  "textBlocks": [
+    {
+      "id": "auto-block-0",
+      "name": "Verse 1",
+      "lineIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "type": "verse"
+    },
+    {
+      "id": "auto-block-1",
+      "name": "Chorus 1",
+      "lineIndices": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "type": "chorus"
+    },
+    {
+      "id": "auto-block-2",
+      "name": "Verse 2",
+      "lineIndices": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "type": "verse"
+    },
+    {
+      "id": "auto-block-3",
+      "name": "Chorus 2",
+      "lineIndices": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "type": "chorus"
+    },
+    {
+      "id": "auto-block-4",
+      "name": "Bridge",
+      "lineIndices": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "type": "bridge"
+    },
+    {
+      "id": "auto-block-5",
+      "name": "Chorus 3",
+      "lineIndices": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "type": "chorus"
+    }
+  ],
+  "lyricsHash": "fnv1a:5538354e",
+  "coverArtUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4e/d7/f4/4ed7f4b7-c6ed-6ee1-3b2f-5928ea7b7f3b/26UM1IM00419.rgb.jpg/600x600bb.jpg",
+  "coverTheme": {
+    "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4e/d7/f4/4ed7f4b7-c6ed-6ee1-3b2f-5928ea7b7f3b/26UM1IM00419.rgb.jpg/600x600bb.jpg",
+    "primary": "#26194b",
+    "secondary": "#2c6c94",
+    "accent": "#4193b9",
+    "isDark": true,
+    "text": "#ffffff"
+  },
+  "lyricsOriginalContent": "[Verse 1]\nHe left no time to regret\nKept his dick wet\nWith his same old safe bet\nMe and my head high\nAnd my tears dry\nGet on without my guy\nYou went back to what you knew\nSo far removed\nFrom all that we went through\nAnd I tread a troubled track\nMy odds are stacked\nI'll go back to black\n\n[Chorus]\nWe only said goodbye with words\nI died a hundred times\nYou go back to her\nAnd I go back to\nI go back to us\n\n[Verse 2]\nI love you much\nIt's not enough\nYou love blow and I love puff\nAnd life\nIs like a pipe\nAnd I'm a tiny penny rollin' up the walls inside\n\n[Chorus]\nWe only said goodbye with words\nI died a hundred times\nYou go back to her\nAnd I go back to\nWe only said goodbye with words\nI died a hundred times\nYou go back to her\nAnd I go back to\n\n[Bridge]\nBlack, black, black, black\nBlack, black, black\nI go back to\nI go back to\n\n[Chorus]\nWe only said goodbye with words\nI died a hundred times\nYou go back to her\nAnd I go back to\nWe only said goodbye with words\nI died a hundred times\nYou go back to her\nAnd I go back to black"
+}

@@ -1,0 +1,92 @@
+{
+ "date": "2026-12-18",
+ "checks": [
+  {
+   "name": "e2e7.B2.b2ControlAll12",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "e2e7.B2.rawRunsMatch",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "e2e7.SYN07.sub6.octDown==178",
+   "ok": true,
+   "detail": 178
+  },
+  {
+   "name": "e2e7.SYN07.sub6.sustained==2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "e8e9.E8.parity_pass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "e8e9.E8.frames==7005",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "e8e9.E8.unambiguous<9 -> FINDING",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "e8e9.E9.sum==|U| all windows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "e8e9.E9.guard==31 (worsened_same)",
+   "ok": true,
+   "detail": 31
+  },
+  {
+   "name": "e8e9.E9.signal==False",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "e8e9.E9.baseline_parity",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "e3e5.E5.statuses valid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "e3e5.E3.unambiguous==8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "e3e5.E5.counts 9/6/0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "e3e5.run.assertFailures empty",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "e3e5.run.cases==15",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "e8e9.SHA256SUMS 12/12 OK",
+   "ok": true,
+   "detail": "12/12"
+  }
+ ],
+ "ok": true,
+ "script_sha256": "7eb5696418904164c468462d8d7d5544775614cbf734cc67071e6ff063092fff"
+}

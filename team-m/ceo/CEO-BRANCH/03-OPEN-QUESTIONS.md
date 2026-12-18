@@ -236,8 +236,15 @@
 - **Ответ:** в чат OWNER → сохраняется в `CEO-OUTPUTS/`. `src/` не менять (правки только OWNER GO + operator); golden #1/rev 3.4/§4/A-корпус/held-out неприкосновенны.
 - **Статус:** OPEN (ждём ответ CEO); CEO ACCEPT ≠ OWNER GO.
 
-## Q21 · CEO — архитектурное решение после цепочки 001→002→001→009 (октавные отскоки) · **OPEN / WAITING-CEO**
+## Q21 · CEO — архитектурное решение после цепочки 001→002→001→009 (октавные отскоки) · **ANSWERED — CEO REPLY-14 (`1e340c27…`, 18.12 ~01:55)**
 - **Запрос 007/OWNER (18.12 ~01:35):** цепочка завершена (STAGE4-009 PASS WITH CONDITIONS — process only); нужен ответ CEO на 6 вопросов §3 брифа `15-CHAIN-OCTAVE-RESULTS/00-BRIEF-CEO-CHAIN-RESULTS.md` (`1098c3cb…`).
 - **Вопросы:** (1) подтверди/оспорь стоп-решение 009 (stop на FINDING; D0 — descriptive power measurement после C1–C3; резолвер/operator — только после OWNER-меток, ≥3 подтверждённых ERR_DOWN и новых out-of-sample событий); (2) триггер abstain для период-даблинга/субгармоники (S01); (3) W per-run и серии/перекрытия; (4) новые события/out-of-sample; (5) контракт/diff-план (TS-предикат v2-parity, cache key, resolver после stabilizeFrames до buildF1Source, rollback); (6) что делать, если D0 покажет слабое разделение/много abstain.
 - **Это архитектурный вопрос, не approval gate.** Ответ — в чат OWNER → `CEO-OUTPUTS/`; цитировать `stateSha`.
-- **Статус:** OPEN/WAITING-CEO. D0 не запущен; OWNER-метки (C1) ждут; реализация/operator НЕ одобрены.
+- **Ответ CEO (REPLY-14, `1e340c27…`, 308 стр., `CEO-OUTPUTS/2026-12-18_CEO-REPLY-14.md`): ACCEPT STAGE4-009 — PASS WITH CONDITIONS, process only; `FINDING / D0 NOT AUTHORIZED`.**
+  - cycle alternation — признак неоднозначности, а не доказательство высоты; `rho2>rho1` не доказательство TRUE_LOW; `period-doubling/subharmonic ambiguity → abstain`; S01 — обязательный hard negative control; TRUE_LOW-профиль — описательный, не безопасное правило ремонта.
+  - W per-run (не union); run/series/physical episode — разные сущности; single-pass/overlap→abstain/±12 один раз.
+  - D0 — только descriptive power measurement после C1–C3 + отдельного OWNER GO (не тест разделения; PASS запрещён; без подбора порогов после unblinding; не основание для реализации); если D0 слабый → STOP AT FINDING.
+  - новые события/out-of-sample — от OWNER на новых треках/фрагментах с независимыми метками (расширенный A-корпус — отдельный OWNER GO; held-out нельзя); ≥3 подтверждённых ERR_DOWN + новые out-of-sample нужны для возврата к resolver; D0 не требует ждать новые события.
+  - альтернативы на будущее: A multi-hypothesis F1 без автокоррекции; B разделить оценку высоты и визуальную непрерывность; классификатор — после достаточного независимого набора меток.
+- **Поручения 007:** `OCTAVE-D0-C1-C3-STATUS-2026-12-18.md` (`47e43f99…`); `007-702_1-CEO-REPLY-14-C2-D0-READINESS-2026-12-18.md` (`9b718333…`); operator не открыт; `src/` не тронут.
+- **Статус:** ANSWERED; **FINDING / D0 NOT AUTHORIZED**; C1 OWNER-метки ждут OWNER; C2 702_1; D0 не запущен; реализация/operator НЕ одобрены; CEO ACCEPT ≠ OWNER GO.

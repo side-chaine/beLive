@@ -1,0 +1,295 @@
+{
+ "id": "TIMELINE-VERIFY-05-2026-12-18",
+ "task_id": "TIMELINE-VERIFY-05",
+ "agent": "006 (Диагност, WSL/Linux) — read-only, Playwright MCP (изолированный профиль)",
+ "created_at": "2026-12-18T19:13:57+03:00",
+ "track": "Земфира — ИСКАЛА",
+ "track_sha256": "cb6a42e41794731c0211802f607065717aea2e8755a5287072c9a1f8ca1886aa",
+ "zip": {
+  "path": "C:/Users/nikit/Downloads/Земфира-ИСКАЛА.zip",
+  "sha256": "a5aa7a091061f4200f1ab0489326c980aa50d6d943139c366ab87faf66b8d928"
+ },
+ "vocals_sha256": "3622cb2dcc2761e6d104146904e53e66f91d4075a516e62b5994d187fdb2054b",
+ "trackId": "1797610105122",
+ "contentHash": "sha256:3622cb2dcc2761e6d104146904e53e66f91d4075a516e62b5994d187fdb2054b",
+ "duration_approx_sec": 213.995,
+ "duration_player": "3:34",
+ "branch": "pitch-solutions-2026-12-10@b3d125d",
+ "src_porcelain": 88,
+ "src_not_touched": true,
+ "status": "OBSERVATION",
+ "events_status": "NEEDS_REVIEW",
+ "counts": {
+  "points": 10031,
+  "voiced": 6053,
+  "segments": 357,
+  "notes": 233,
+  "events": 10,
+  "series": 3
+ },
+ "events": [
+  {
+   "id": "E1",
+   "series": "S1",
+   "tStart": 156.053,
+   "tEnd": 156.096,
+   "durationMs": 64,
+   "frames": 3,
+   "direction": "down",
+   "source": "segment",
+   "midi": 52.78,
+   "runMed": 52.274,
+   "ctx": [
+    64.311,
+    64.508
+   ],
+   "deltaSemitones": -12.136,
+   "pcDelta": 0
+  },
+  {
+   "id": "E2",
+   "series": "S2",
+   "tStart": 174.976,
+   "tEnd": 175.04,
+   "durationMs": 85,
+   "frames": 4,
+   "direction": "up",
+   "source": "frame",
+   "midi": 76,
+   "runMed": 76,
+   "ctx": [
+    64,
+    64
+   ],
+   "deltaSemitones": 12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E3",
+   "series": "S2",
+   "tStart": 175.616,
+   "tEnd": 175.659,
+   "durationMs": 64,
+   "frames": 3,
+   "direction": "up",
+   "source": "frame",
+   "midi": 76,
+   "runMed": 76,
+   "ctx": [
+    64,
+    64
+   ],
+   "deltaSemitones": 12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E4",
+   "series": "S2",
+   "tStart": 176.235,
+   "tEnd": 176.299,
+   "durationMs": 85,
+   "frames": 4,
+   "direction": "up",
+   "source": "frame",
+   "midi": 74,
+   "runMed": 74,
+   "ctx": [
+    63,
+    63
+   ],
+   "deltaSemitones": 11,
+   "pcDelta": 1
+  },
+  {
+   "id": "E5",
+   "series": "S3",
+   "tStart": 179.584,
+   "tEnd": 179.691,
+   "durationMs": 128,
+   "frames": 6,
+   "direction": "up",
+   "source": "segment",
+   "midi": 75.873,
+   "runMed": 75.613,
+   "ctx": [
+    62.479,
+    63.903
+   ],
+   "deltaSemitones": 12.422,
+   "pcDelta": 1
+  },
+  {
+   "id": "E6",
+   "series": "S3",
+   "tStart": 181.184,
+   "tEnd": 181.333,
+   "durationMs": 171,
+   "frames": 8,
+   "direction": "up",
+   "source": "frame",
+   "midi": 74,
+   "runMed": 74,
+   "ctx": [
+    62,
+    62
+   ],
+   "deltaSemitones": 12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E7",
+   "series": "S3",
+   "tStart": 181.355,
+   "tEnd": 181.397,
+   "durationMs": 64,
+   "frames": 3,
+   "direction": "down",
+   "source": "frame",
+   "midi": 62,
+   "runMed": 62,
+   "ctx": [
+    74,
+    74
+   ],
+   "deltaSemitones": -12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E8",
+   "series": "S3",
+   "tStart": 181.419,
+   "tEnd": 181.504,
+   "durationMs": 107,
+   "frames": 5,
+   "direction": "up",
+   "source": "segment",
+   "midi": 74.854,
+   "runMed": 74.34,
+   "ctx": [
+    62.281,
+    62.57
+   ],
+   "deltaSemitones": 11.915,
+   "pcDelta": 0
+  },
+  {
+   "id": "E9",
+   "series": "S3",
+   "tStart": 182.699,
+   "tEnd": 182.741,
+   "durationMs": 64,
+   "frames": 3,
+   "direction": "down",
+   "source": "frame",
+   "midi": 64,
+   "runMed": 64,
+   "ctx": [
+    77,
+    77
+   ],
+   "deltaSemitones": -13,
+   "pcDelta": 1
+  },
+  {
+   "id": "E10",
+   "series": "S3",
+   "tStart": 182.763,
+   "tEnd": 182.912,
+   "durationMs": 171,
+   "frames": 8,
+   "direction": "up",
+   "source": "frame",
+   "midi": 77,
+   "runMed": 77,
+   "ctx": [
+    64,
+    65
+   ],
+   "deltaSemitones": 12.5,
+   "pcDelta": 1
+  }
+ ],
+ "series": [
+  {
+   "id": "S1",
+   "start": 156.053,
+   "end": 156.096,
+   "count": 1,
+   "events": [
+    "E1"
+   ]
+  },
+  {
+   "id": "S2",
+   "start": 174.976,
+   "end": 176.299,
+   "count": 3,
+   "events": [
+    "E2",
+    "E3",
+    "E4"
+   ]
+  },
+  {
+   "id": "S3",
+   "start": 179.584,
+   "end": 182.912,
+   "count": 6,
+   "events": [
+    "E5",
+    "E6",
+    "E7",
+    "E8",
+    "E9",
+    "E10"
+   ]
+  }
+ ],
+ "screenshots": [
+  {
+   "name": "timeline_practice.png",
+   "path": "C:/Users/nikit/Desktop/Референсы/_inbox/2026-12-18/006-pilot/Земфира - ИСКАЛА/timeline_practice.png",
+   "sha256": "24d9f5302233607a4469871ec03febc53be6806115ca336ebf099b49e168b70d"
+  },
+  {
+   "name": "timeline_whole.png",
+   "path": "C:/Users/nikit/Desktop/Референсы/_inbox/2026-12-18/006-pilot/Земфира - ИСКАЛА/timeline_whole.png",
+   "sha256": "6960bc49e0e09fe5292baa4e7c3d42c5b6c981f2828dbf558ac8825d1c5b4829"
+  }
+ ],
+ "raw": [
+  {
+   "path": "team-m/reports/observations/newtracks-2026-12-18/raw/f1-contour-Zemfira-ISKALA.json",
+   "sha256": "a44caa858a0d983a314fe60d920bf3d539c80e8000029bee7b13b2f53ea97b54",
+   "what": "F1-запись из IDB (read-only), дамп для канонического пересчёта 702_1"
+  },
+  {
+   "path": "team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-Zemfira-ISKALA-2026-12-18.json",
+   "sha256": "233859e3ecf87caca7c2d58d9b4bedb5436e377364d44eace8bec32c3ed2cb5e",
+   "what": "экспорт ⤓ JSON, schema pitchline-bounces-v1"
+  },
+  {
+   "path": "team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-analyzer-Zemfira-ISKALA-2026-12-18.json",
+   "sha256": "6750ddff7909db7744e6422aed8d895898744bae7982f6159e76d014cefa7730",
+   "what": "дамп window.__pitchlineAnalyzer"
+  }
+ ],
+ "probe": {
+  "text": "импорт (19:08:22)+открытие (19:08:28): longtask 2481/1876/1213/884/640/388 мс и отдельный **3539 мс** (19:08:45.6); drift 1196/2534/2405/**3772** мс; heap → **1090 МБ**; «Готовлю карту вокала» ≈25 с (19:08:49→19:09:14); клик→готовность ~46 с; старт задержан ~21 с после клика."
+ },
+ "notes": [
+  "В каталоге после импорта: ВСЕ ТРЕКИ (5) + Земфира — ИСКАЛА.",
+  "Экспорт: 10 событий / 3 серии — S1×1, S2×3, S3×6.",
+  "Особенность: после клика по строке трека ~21 с плеер показывал 0:00 (декод/подготовка) и только затем стартовал «Готовлю карту вокала» (19:08:49).",
+  "Метрику VJ не считал (`vj_metric_v2.py` не запускался); ref MIDI не использовался; верификация/классификация — 702_1 по raw/f1-contour-дампу.",
+  "`src/` не менялся (porcelain 88), commit/push нет; A/held-out/golden/rev3.4/§4 не трогал; OWNER_CONFIRMED не присваивался."
+ ],
+ "exportedAt": "2026-12-18T16:09:29.131Z",
+ "f1_record_createdAt_ms": 1797610153275,
+ "vocal_map": {
+  "start": "19:08:49",
+  "ready": "19:09:14",
+  "f1_created": "19:09:13",
+  "duration_sec": 25.0
+ }
+}

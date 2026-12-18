@@ -1,0 +1,126 @@
+{
+ "id": "MORNINGDAW-AUX-01-HALLELUJAH",
+ "created_at": "2026-12-18T19:40:00+03:00",
+ "status": "AUX_VIEW_PSEUDO_REFERENCE",
+ "note": "MorningDaw export, not ground truth; not for canonical ref metrics",
+ "source_dir": "C:/Users/nikit/Downloads/Jeff Buckley - Hallelujah",
+ "dest_dir": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/JeffBuckley-Hallelujah",
+ "files": [
+  {
+   "name": "Jeff Buckley - Hallelujah_vocals Melody - Jeff Buckley - Hallelujah_vocals Melody.mid",
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/JeffBuckley-Hallelujah/Jeff Buckley - Hallelujah_vocals Melody - Jeff Buckley - Hallelujah_vocals Melody.mid",
+   "source_path": "C:/Users/nikit/Downloads/Jeff Buckley - Hallelujah/Jeff Buckley - Hallelujah_vocals Melody - Jeff Buckley - Hallelujah_vocals Melody.mid",
+   "type": "midi",
+   "size": 4885,
+   "sha256": "637f5826fc786a8357e5b42061360eb50ea3e8ff8c0c1d13269c80f2beffa7e9",
+   "mtime": "2026-12-18T19:24:43+03:00"
+  },
+  {
+   "name": "MorningDaw_0T7YlqmHK0.png",
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/JeffBuckley-Hallelujah/MorningDaw_0T7YlqmHK0.png",
+   "source_path": "C:/Users/nikit/Downloads/Jeff Buckley - Hallelujah/MorningDaw_0T7YlqmHK0.png",
+   "type": "png",
+   "size": 242268,
+   "sha256": "c82fb66c6ba70cfab0777af578b02bed247926632dc86550c7177c2c3b28a49e",
+   "mtime": "2026-12-18T19:31:13+03:00"
+  },
+  {
+   "name": "MorningDaw_NxzUlVO414.png",
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/JeffBuckley-Hallelujah/MorningDaw_NxzUlVO414.png",
+   "source_path": "C:/Users/nikit/Downloads/Jeff Buckley - Hallelujah/MorningDaw_NxzUlVO414.png",
+   "type": "png",
+   "size": 237364,
+   "sha256": "8a3b85b5bb330af73b9f4beea4f164de0ca4160ce2721fd112c5b6858c8d8c59",
+   "mtime": "2026-12-18T19:28:00+03:00"
+  },
+  {
+   "name": "MorningDaw_O2fcTCNLQ3.png",
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/JeffBuckley-Hallelujah/MorningDaw_O2fcTCNLQ3.png",
+   "source_path": "C:/Users/nikit/Downloads/Jeff Buckley - Hallelujah/MorningDaw_O2fcTCNLQ3.png",
+   "type": "png",
+   "size": 242507,
+   "sha256": "00bb15f09df9a2b02efd8ac5aa0889e08d36ab3829649476add9e116798f559d",
+   "mtime": "2026-12-18T19:29:25+03:00"
+  },
+  {
+   "name": "MorningDaw_c9W1JRH0Ht.png",
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/JeffBuckley-Hallelujah/MorningDaw_c9W1JRH0Ht.png",
+   "source_path": "C:/Users/nikit/Downloads/Jeff Buckley - Hallelujah/MorningDaw_c9W1JRH0Ht.png",
+   "type": "png",
+   "size": 200997,
+   "sha256": "cdc37d6afd936e59fc23d830c09863739d892d12bd4625d6024916355ce467e3",
+   "mtime": "2026-12-18T19:32:48+03:00"
+  },
+  {
+   "name": "MorningDaw_dT1Hwb8FEL.png",
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/JeffBuckley-Hallelujah/MorningDaw_dT1Hwb8FEL.png",
+   "source_path": "C:/Users/nikit/Downloads/Jeff Buckley - Hallelujah/MorningDaw_dT1Hwb8FEL.png",
+   "type": "png",
+   "size": 228934,
+   "sha256": "bdeca6f9c1153c5543d94a4bc4ded995388224fb3a309b2e6655a3be8bbb03cc",
+   "mtime": "2026-12-18T19:25:12+03:00"
+  },
+  {
+   "name": "MorningDaw_gTBBq3Dtjq.png",
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/JeffBuckley-Hallelujah/MorningDaw_gTBBq3Dtjq.png",
+   "source_path": "C:/Users/nikit/Downloads/Jeff Buckley - Hallelujah/MorningDaw_gTBBq3Dtjq.png",
+   "type": "png",
+   "size": 238528,
+   "sha256": "c75f40015b4221356c546edee329d0605bedf530206bdda8aea20a59670072e3",
+   "mtime": "2026-12-18T19:27:28+03:00"
+  },
+  {
+   "name": "MorningDaw_xppcxTdbb9.png",
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/JeffBuckley-Hallelujah/MorningDaw_xppcxTdbb9.png",
+   "source_path": "C:/Users/nikit/Downloads/Jeff Buckley - Hallelujah/MorningDaw_xppcxTdbb9.png",
+   "type": "png",
+   "size": 220426,
+   "sha256": "70f0f07ab51ca7ca5cbc91758e6060a0fd5ef36dd69572eea8b873ffc89d841c",
+   "mtime": "2026-12-18T19:31:40+03:00"
+  },
+  {
+   "name": "export.json",
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/JeffBuckley-Hallelujah/export.json",
+   "source_path": "C:/Users/nikit/Downloads/Jeff Buckley - Hallelujah/export.json",
+   "type": "json",
+   "size": 16794,
+   "sha256": "f5c34b0e69be018613e81be31ac549cf8bcaa6c00bafc4872bb2a809225cb657",
+   "mtime": "2026-12-18T14:34:20+03:00"
+  },
+  {
+   "name": "lyrics.txt",
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/JeffBuckley-Hallelujah/lyrics.txt",
+   "source_path": "C:/Users/nikit/Downloads/Jeff Buckley - Hallelujah/lyrics.txt",
+   "type": "txt",
+   "size": 1483,
+   "sha256": "e8466e8a2abc1a93939179907d736609a1753de862a37b84f960d1fbb8fe0f9d",
+   "mtime": "2026-12-18T14:34:20+03:00"
+  }
+ ],
+ "not_copied": [
+  {
+   "name": "Jeff Buckley - Hallelujah_vocals.mp3",
+   "source_path": "C:/Users/nikit/Downloads/Jeff Buckley - Hallelujah/Jeff Buckley - Hallelujah_vocals.mp3",
+   "type": "audio",
+   "size": 16466590,
+   "sha256": "3157af440d883a5dbf2823579f06c9b930e36a1e0497154366a72d90a45e519b",
+   "mtime": "2026-12-18T14:34:20+03:00",
+   "reason": "не копируется (SHA+путь)"
+  },
+  {
+   "name": "Jeff Buckley - Hallelujah.mp3",
+   "source_path": "C:/Users/nikit/Downloads/Jeff Buckley - Hallelujah/Jeff Buckley - Hallelujah.mp3",
+   "type": "audio",
+   "size": 16466590,
+   "sha256": "39fff07f720777e0951f8d958e3272dd4f5b9155d7a3f0c89b2cc08ac88b3c0c",
+   "mtime": "2026-12-18T14:34:20+03:00",
+   "reason": "не копируется (SHA+путь)"
+  }
+ ],
+ "vocals_sha_check": {
+  "audio_vocals_sha256": "3157af440d883a5dbf2823579f06c9b930e36a1e0497154366a72d90a45e519b",
+  "f1_record_vocalsSha256": "sha256:3157af440d883a5dbf2823579f06c9b930e36a1e0497154366a72d90a45e519b",
+  "match": true,
+  "f1_trackId": "1797610203927"
+ }
+}

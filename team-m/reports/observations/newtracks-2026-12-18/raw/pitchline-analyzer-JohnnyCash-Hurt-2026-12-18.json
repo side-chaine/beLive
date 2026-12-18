@@ -1,0 +1,243 @@
+{
+  "titleFound": true,
+  "wrapTag": "DIV",
+  "wrapCls": "_wrap_2sl16_3",
+  "wrapText": "Пич · вся партия\nF1-контур: 4415 озвученных из 10150 кадров · 218 сегм. · 151 нот · отскоков: 9 (серий: 6)\nW\nL\nB\n⤓ JSON\nклик по полотну — фокус на этом месте · Esc закрыть\n✕\n25.000\n26.000\n27.000\n28.000\n29.000\n30.000\n31.000\n32.000\nt = 27.552 s (00:27.552)\nокно 24.3–32.3 s · шаг 1 с\nвперёд данных нет: живой поток знает только то, что уже проиграно — предрасчёт контура у 902 (P1)",
+  "wa": {
+    "algorithmVersion": "f1-v2-2026-12-11-ab",
+    "optionsKey": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+    "trackId": "1797606479667",
+    "contentHash": "sha256:32d5be30c44a6b39d58baebf9671d6a48b88e1ae2841dbc6edddba0fe0a9ebef",
+    "counts": {
+      "points": 10150,
+      "voiced": 4415,
+      "segments": 218,
+      "notes": 151,
+      "events": 9,
+      "series": 6
+    },
+    "events": [
+      {
+        "id": "E1",
+        "seriesId": "S1",
+        "tStart": 21.461333333333332,
+        "tEnd": 21.589333333333332,
+        "durationMs": 149.3333333333169,
+        "frames": 7,
+        "direction": "up",
+        "source": "frame",
+        "midi": 50,
+        "runMed": 50,
+        "ctx": [
+          38,
+          39
+        ],
+        "deltaSemitones": 11.5,
+        "pcDelta": 0
+      },
+      {
+        "id": "E2",
+        "seriesId": "S1",
+        "tStart": 21.610666666666667,
+        "tEnd": 21.653333333333332,
+        "durationMs": 63.99999999999295,
+        "frames": 3,
+        "direction": "down",
+        "source": "frame",
+        "midi": 39,
+        "runMed": 39,
+        "ctx": [
+          50,
+          50
+        ],
+        "deltaSemitones": -11,
+        "pcDelta": 1
+      },
+      {
+        "id": "E3",
+        "seriesId": "S2",
+        "tStart": 36.48,
+        "tEnd": 36.522666666666666,
+        "durationMs": 63.99999999999295,
+        "frames": 3,
+        "direction": "down",
+        "source": "frame",
+        "midi": 37,
+        "runMed": 38,
+        "ctx": [
+          49.5,
+          49
+        ],
+        "deltaSemitones": -11.25,
+        "pcDelta": 1
+      },
+      {
+        "id": "E4",
+        "seriesId": "S2",
+        "tStart": 37.525333333333336,
+        "tEnd": 37.61066666666667,
+        "durationMs": 106.66666666665492,
+        "frames": 5,
+        "direction": "down",
+        "source": "frame",
+        "midi": 39,
+        "runMed": 39,
+        "ctx": [
+          50,
+          51
+        ],
+        "deltaSemitones": -11.5,
+        "pcDelta": 1
+      },
+      {
+        "id": "E5",
+        "seriesId": "S3",
+        "tStart": 42.730666666666664,
+        "tEnd": 42.816,
+        "durationMs": 106.66666666665492,
+        "frames": 5,
+        "direction": "down",
+        "source": "frame",
+        "midi": 38,
+        "runMed": 38,
+        "ctx": [
+          49,
+          50
+        ],
+        "deltaSemitones": -11.5,
+        "pcDelta": 0
+      },
+      {
+        "id": "E6",
+        "seriesId": "S4",
+        "tStart": 48.10666666666667,
+        "tEnd": 48.14933333333333,
+        "durationMs": 63.99999999999295,
+        "frames": 3,
+        "direction": "down",
+        "source": "frame",
+        "midi": 38,
+        "runMed": 39,
+        "ctx": [
+          51.5,
+          52
+        ],
+        "deltaSemitones": -12.75,
+        "pcDelta": 1
+      },
+      {
+        "id": "E7",
+        "seriesId": "S5",
+        "tStart": 63.872,
+        "tEnd": 63.91466666666667,
+        "durationMs": 63.99999999999295,
+        "frames": 3,
+        "direction": "down",
+        "source": "segment",
+        "midi": 37.47789242823302,
+        "runMed": 37.7837335776601,
+        "ctx": [
+          49.29424279105382,
+          48.375357299310664
+        ],
+        "deltaSemitones": -11.05106646752214,
+        "pcDelta": 1
+      },
+      {
+        "id": "E8",
+        "seriesId": "S6",
+        "tStart": 141.52533333333332,
+        "tEnd": 141.58933333333334,
+        "durationMs": 85.33333333332394,
+        "frames": 4,
+        "direction": "down",
+        "source": "frame",
+        "midi": 37,
+        "runMed": 37,
+        "ctx": [
+          49,
+          49
+        ],
+        "deltaSemitones": -12,
+        "pcDelta": 0
+      },
+      {
+        "id": "E9",
+        "seriesId": "S6",
+        "tStart": 142.48533333333333,
+        "tEnd": 142.592,
+        "durationMs": 127.9999999999859,
+        "frames": 6,
+        "direction": "down",
+        "source": "note",
+        "midi": 38.299165597685274,
+        "runMed": 37.489662648854434,
+        "ctx": [
+          47.738641761175316,
+          49.44687964458623
+        ],
+        "deltaSemitones": -11.10309805402634,
+        "pcDelta": 0
+      }
+    ],
+    "series": [
+      {
+        "id": "S1",
+        "start": 21.461333333333332,
+        "end": 21.653333333333332,
+        "count": 2,
+        "eventIds": [
+          "E1",
+          "E2"
+        ]
+      },
+      {
+        "id": "S2",
+        "start": 36.48,
+        "end": 37.61066666666667,
+        "count": 2,
+        "eventIds": [
+          "E3",
+          "E4"
+        ]
+      },
+      {
+        "id": "S3",
+        "start": 42.730666666666664,
+        "end": 42.816,
+        "count": 1,
+        "eventIds": [
+          "E5"
+        ]
+      },
+      {
+        "id": "S4",
+        "start": 48.10666666666667,
+        "end": 48.14933333333333,
+        "count": 1,
+        "eventIds": [
+          "E6"
+        ]
+      },
+      {
+        "id": "S5",
+        "start": 63.872,
+        "end": 63.91466666666667,
+        "count": 1,
+        "eventIds": [
+          "E7"
+        ]
+      },
+      {
+        "id": "S6",
+        "start": 141.52533333333332,
+        "end": 142.592,
+        "count": 2,
+        "eventIds": [
+          "E8",
+          "E9"
+        ]
+      }
+    ]
+  }
+}

@@ -1,13 +1,18 @@
-# CEO-VIEW · beLive · 2026-12-18 01:35 (v36, канон)
+# CEO-VIEW · beLive · 2026-12-18 02:00 (v37, канон)
 
 ```text
-as_of:    2026-12-18T01:35+03:00
+as_of:    2026-12-18T02:00+03:00
 stateSha: = sha256(этот файл) — в ветке см. SHA256SUMS.txt → 01-STATE.md; в зеркале MANIFEST.json
-commit:   основа ceo-view 7bf73ba (18.12 01:01, последний запушенный); этот snapshot — новый commit, см. ветку ceo-view
+commit:   основа ceo-view aee4ff7 (18.12 01:43, последний запушенный); этот snapshot — новый commit, см. ветку ceo-view
 history:  01-STATE-HISTORY.md (все прошлые «ОБНОВЛЕНИЯ» — не актуально)
 ```
 
-## ТЕКУЩИЙ СТАТУС (канон, 18.12 01:35)
+## ТЕКУЩИЙ СТАТУС (канон, 18.12 02:00)
+- **CEO REPLY-14 (18.12 ~01:55, `1e340c27…`, 308 стр., 23 329 B; на snapshot `aee4ff7`, stateSha `dfaac784…`): ACCEPT STAGE4-009 — PASS WITH CONDITIONS, process only; Q21 ANSWERED; `FINDING / D0 NOT AUTHORIZED`; resolver/operator/реализация НЕ разрешены; CEO ACCEPT ≠ OWNER GO. OWNER GO (~01:55): идём по REPLY-14.**
+  - **Главное уточнение:** cycle alternation — **признак неоднозначности, а не доказательство высоты**; `rho2>rho1` не доказательство TRUE_LOW; `period-doubling/subharmonic ambiguity → abstain`; **S01 — обязательный hard negative control**; TRUE_LOW-профиль — описательный, не безопасное правило ремонта. **W per-run** (не union); run/series/physical episode — разные сущности (series не наследует решение; physical episode — OWNER-adjudicated); single-pass / overlap→abstain / ±12 один раз.
+  - **Стоп/условия:** цепочку остановить на FINDING; **D0 допустим только как descriptive power measurement после C1–C3 и отдельного OWNER GO** (не тест разделения; PASS запрещён; без подбора порогов после unblinding; не основание для реализации). Если D0 слабый → STOP AT FINDING. Альтернативы на будущее: A multi-hypothesis F1 без автокоррекции; B разделить оценку высоты и визуальную непрерывность; классификатор — после достаточного независимого набора меток.
+  - **Новые события/out-of-sample:** от OWNER на новых треках/фрагментах с независимыми метками (расширенный A-корпус — отдельный OWNER GO; held-out нельзя). ≥3 подтверждённых ERR_DOWN + новые out-of-sample нужны для возврата к resolver; D0 не требует ждать новые события, но требует C1–C3 + OWNER GO.
+  - **Поручения 007 (сделано):** статус `FINDING / D0 NOT AUTHORIZED` зафиксирован; operator не открыт; список недостающих C1–C3: `team-m/reports/OCTAVE-D0-C1-C3-STATUS-2026-12-18.md` (`47e43f99…`); 702_1 C2-бриф: `team-m/reports/007-702_1-CEO-REPLY-14-C2-D0-READINESS-2026-12-18.md` (`9b718333…`). **C1** OWNER-метки ждут OWNER; **C2** 702_1 (blind/orchestration, prediction, design-спека с Q2-семантикой, тесты, cache/identity, readiness); **C3** 006 blind D0 после C1–C3 + OWNER GO. D0 не запущен; `src/` не тронут (porcelain 82).
 - **Цепочка 001→002→001→009 по октавным отскокам — ЗАВЕРШЕНА: STAGE4-009 = PASS WITH CONDITIONS — только процессу/документам; разделение, реализация и operator НЕ одобрены. Новый CEO-бриф: `15-CHAIN-OCTAVE-RESULTS/00-BRIEF-CEO-CHAIN-RESULTS.md` (`1098c3cb…`, 52 стр., 15 748 B).**
   - **Этапы** (`15-CHAIN-OCTAVE-RESULTS/`; источник `team-m/reports/chain/2026-12-18/chain-octave-questions/`): STAGE1-001 `9d10433d…` → STAGE2-002 `15187864…` (7 ударов) → STAGE3-001-RECONCILE `2550d4e8…` (принял У1–У7; критерий в PITCH-терминах TRUE_HIGH/TRUE_LOW, sign+2SE, W per-run, D0 descriptive FINDING) → **STAGE4-009 `f9916828…`**: Q1 РЕШЕНО (с условиями), Q2 ОТЛОЖЕНО (до C1–C3/исправления классов), Q3 РЕШЕНО как спека (NOT реализация), Q4 РЕШЕНО, Q5 РЕШЕНО, Q6 РЕШЕНО (operator НЕ одобрен; 25 срезов in-sample регресс; отдельный OWNER GO). MANIFEST цепочки `128cd89a…`.
   - **«Неоспоримость» 009:** D0 — не «тест разделения», а **descriptive power measurement** (SE/2SE, N_eff); цепочку остановить на FINDING; D0 допустим только после C1–C3 и с пометкой «измерение, не разделение»; резолвер не строить до OWNER-меток, ≥3 подтверждённых ERR_DOWN событий (сейчас 1–2) и новых out-of-sample событий.
@@ -32,7 +37,7 @@ history:  01-STATE-HISTORY.md (все прошлые «ОБНОВЛЕНИЯ» �
 - **Канонический пакет 702_1** (`team-m/reports/quality-gate/octave-jumps-2026-12-18/`): `vj_metric_v2.py` (`00416fd7…`), PRE-REG `cfea7d90…` (черновик до freeze), ANOMALIES `826c4307…`, baseline `a8aec47c…` (**OWNER-6 unique `VJ_core 24 / VJ_confirmed 11`**; ALL-25 `71/27`; contour segments `17/8`), OWNER-LABELS-PROPOSAL `77f8f844…`.
 - **Симуляции кандидатов A/B/C — все FINDING (не ACCEPT):** A (sticky DP C=3) `24/11→5/3`, changed 564, worsened 3; B (note-seg conf/onset) `24/11→12/5`, worsened 3; C prelim (provisional labels) `24/11→5/3`, worsened 7, LOOCV 59.5% — слабо. C1–C4 FAIL.
 - **Решение 007 по C1 (до freeze):** цель `VJ_core_minus_ref_run_overlap = 0` (19) + `VJ_confirmed = 0` + `ref_run_overlap` не ухудшать + `VJ_contour` не ухудшать + worsened = 0 на не-артефактных + changed вне bounce ≤54. **FREEZE pre-reg** — после C1(b) + OWNER-меток; **OWNER-LABELS-PROPOSAL ждёт OWNER** (13 строк; proposed LOW S01/S08; HIGH S05/S06/S07/S09/S10/S11/S13; REAL_SHIFT S02/S03/S04/S12). 007 ответы 702_1: `a9063a00…`; C1 decision: `e10243bf…`; briefing: `23f315f3…`.
-- **Что дальше:** цепочка завершена (009: стоп на FINDING; D0 — descriptive power measurement после C1–C3; реализация/operator НЕ одобрены). **Ждём ответ CEO по §3 брифа (Q21) → решения OWNER (метки C1, GO на D0) → D0 → новый бриф.**
+- **Что дальше:** **FINDING / D0 NOT AUTHORIZED**; C1 — OWNER-метки (ждут OWNER); C2 — 702_1 (blind/orchestration + prediction + design-спека); затем OWNER GO на D0 (descriptive power measurement); resolver/operator НЕ одобрены. CEO-решений сейчас не требуется.
 - **Ограничения:** `src/` не трогать (правки только OWNER GO + operator); golden #1/rev 3.4/§4/A-корпус/held-out не трогать; новые пороги post-hoc не вводить; CEO ACCEPT ≠ OWNER GO.
 - **Другие статусы без изменений:** A-корпус ACCEPT · CONFIRMED WITH 1 FINDING (порог A MET; Level 2 PASS NOT ACCEPTED; schema v1.1 + clarification приняты); F1 runtime CONFIRMED + CEO ACCEPT (draft FAIL SYN-08); SYN CONFIRMED; STAB-01 CONFIRMED; QG v0.2.3 DRAFT; held-out S1 DONE (`80579b06…`), Q2–Q6 DECIDED, экзамен после research; Phase 3a ACCEPT; Voice CONFIRMED; N-01..N-03 OPEN; P4/Phase 3b OPEN.
 

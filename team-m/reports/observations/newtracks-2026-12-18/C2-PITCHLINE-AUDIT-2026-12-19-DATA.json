@@ -1,0 +1,182 @@
+{
+  "schema": "c2-pitchline-audit-v1",
+  "id": "C2-PITCHLINE-AUDIT-2026-12-19",
+  "author": "Center-2 (GLM 5.3, external architect)",
+  "created_at": "2026-12-19",
+  "basis": {
+    "package": "702_1-CENTR2-PACKAGE-2026-12-18 (PART1+PART2)",
+    "package_integrity": "1039/1039 files sha256sum -c OK",
+    "base_mjs_sha256": "5dcb1fe6ba236ef55093aaacee7d46e263382b6dcb0b79bdefa616d94138710b",
+    "prereg_sha_verified": {
+      "EXP01": "d0d3e353b267dc42e86230f3deac8facac84e7240544adae1c5e258687fa5e47",
+      "EXP02": "5e5ae5ec64229fdbd0b8b384efc9086ef7150bc9b1ad54245345a476b5cc629a",
+      "EXP03_TABLE_CSV": "8e9d2ae55f1ff596fe7cb24e67d59e86c5ce5f69467b585056feafd303ee58ae",
+      "EXP03_TABLE_JSON": "c347b0ea7aae1c331f30f1ca50f267a0a12e5205a111e56389b10f80e1d07027",
+      "SNIPPETS_MANIFEST": "e5ae75a3a1b67fb293f8411e6f9219d1ebc6d01c3fbc101ae26a6a3d3644d086",
+      "SNAPSHOT_MANIFEST": "d5fbc0c67f618e8a5f33b5ed7994724aa995e554685b06af384cf61f95244066",
+      "SNAPSHOT_DATA_INDEX": "c4ff38c6a7611405f04e537b30309bcc80e6bfd96ee967479ee494d87354745c"
+    },
+    "stems_sha_match_snippets_manifest": true,
+    "tests_in_c2_env": {
+      "npm_ci": "ok",
+      "vitest_pitchline": "18 files / 138 tests PASS",
+      "vitest_analyzer_and_fullscreen": "5+1 PASS",
+      "tsc_noEmit": "8 errors, all in __tests__: 6 x TS2307 missing untracked fixtures (public/Json/bth-pitchviz-v1.json, crawling-pitchviz-v1.json, scripts/chance-baseline.mjs), 2 x implicit-any in their own dirty sandbox test"
+    }
+  },
+  "key_findings": [
+    {
+      "id": "R1",
+      "severity": "critical-for-EXP01",
+      "title": "EXP-01 parity cents formula missing (midiF ?? midi) fallback",
+      "evidence": "f1-source.ts f1RowsToFrames line: cents = (midiF ?? midi)*100; gap-fill frames (midi set by stabilizeFrames, no midiF) get cents=midi*100 in dumps; prereg formula gives null",
+      "counts": {
+        "unvoiced_gapfill_ghost_points_per_track": {"Hurt": 69, "Levitating": 192, "BackToBlack": 40, "Creep": 80, "Iskala": 110, "Hallelujah": 103, "total": 594},
+        "voiced_gapfill_points_per_track": {"Hurt": 1, "Levitating": 1, "BackToBlack": 2, "Creep": 1, "Iskala": 0, "Hallelujah": 1, "total": 6},
+        "guaranteed_false_stops_with_bitexact_pcm": 600,
+        "probe_check_levitating": "prereg-formula mismatches minus F1-formula mismatches = 9158-8965 = 193 = exactly the 192+1 gapfill points"
+      },
+      "fix": "new prereg SHA EXP-01v2: cents=(midiF ?? midi)*100; conf=frame.voiced?clamp(1-depth,0.05,1):0; point.voiced=cents!==null && conf>=0.5"
+    },
+    {
+      "id": "R2",
+      "severity": "critical-for-EXP01",
+      "title": "1e-6 cents parity requires bit-exact PCM (same Chrome engine)",
+      "evidence": "C2-DIAG-01 cross-decoder probe (ffmpeg left-channel 48k, same base.mjs)",
+      "probe_table": [
+        {"track": "Hurt", "frames_mine_dump": [10150, 10150], "voiced_mine_dump": [4415, 4415], "cents_gt_1e-6": 4894, "cents_gt_1cent": 0, "max_abs_cents": 0.22, "voiced_mismatch": 0},
+        {"track": "Levitating", "decoder": "swr", "frames_mine_dump": [9518, 9518], "voiced_mine_dump": [6909, 6909], "cents_gt_1e-6": 8965, "cents_gt_1cent": 0, "max_abs_cents": 0.71, "voiced_mismatch": 0},
+        {"track": "Levitating", "decoder": "soxr", "frames_mine_dump": [9518, 9518], "voiced_mine_dump": [6909, 6909], "cents_gt_1e-6": 8966, "cents_gt_1cent": 0, "max_abs_cents": 0.71, "voiced_mismatch": 0},
+        {"track": "BackToBlack", "frames_mine_dump": [11310, 11310], "voiced_mine_dump": [8710, 8710], "cents_gt_1e-6": 9187, "cents_gt_1cent": 0, "max_abs_cents": 0.12, "voiced_mismatch": 0},
+        {"track": "Creep", "frames_mine_dump": [11185, 11185], "voiced_mine_dump": [5457, 5457], "cents_gt_1e-6": 5724, "cents_gt_1cent": 4, "max_abs_cents": 235.21, "voiced_mismatch": 0},
+        {"track": "Iskala", "frames_mine_dump": [10031, 10031], "voiced_mine_dump": [6053, 6053], "cents_gt_1e-6": 6508, "cents_gt_1cent": 3, "max_abs_cents": 1200.0, "voiced_mismatch": 0},
+        {"track": "Hallelujah", "frames_mine_dump": [19292, 19292], "voiced_mine_dump": [11696, 11696], "cents_gt_1e-6": 12043, "cents_gt_1cent": 0, "max_abs_cents": 0.21, "voiced_mismatch": 0}
+      ],
+      "totals": {"points": 71486, "voiced": 43240, "voiced_mismatch": 0, "flipped_gt_1cent": 7, "flipped_inside_event_windows": 0},
+      "flipped_locations": [
+        {"track": "Creep", "t": [113.92, 113.963], "kind": "gapfill-null-vs-4500 (unvoiced both)", "note": "dump gapfill ghost; voiced flags match"},
+        {"track": "Creep", "t": 146.24, "delta_cents": 1.17},
+        {"track": "Creep", "t": 148.629, "delta_cents": 2.09},
+        {"track": "Creep", "t": 162.731, "delta_cents": 1.04},
+        {"track": "Creep", "t": 197.568, "delta_cents": 235.21, "note": "non-octave competing period pick"},
+        {"track": "Iskala", "t": [135.211, 135.232, 135.253], "delta_cents": [699.48, 1200.0, 1200.0], "note": "octave flip x3 consecutive; VJ predicate does not fire in either decode"}
+      ],
+      "verdict": "Formal 1e-6 parity NOT achievable on another configuration; count/voiced/event-set parity IS (6/6 tracks). Two-tier gate recommended."
+    },
+    {
+      "id": "R3",
+      "severity": "architectural",
+      "title": "Events are median-filter residue of raw per-frame octave alternation",
+      "raw_alternation_rate_pairs_ge11_semitones": {
+        "Levitating": 0.2055, "BackToBlack": 0.1468, "Creep": 0.0656, "Iskala": 0.0646, "Hurt": 0.0606, "Hallelujah": 0.0294
+      },
+      "demonstrations": [
+        {"event": "Levitating:E6", "t": 114.133, "kind": "created-by-median", "raw_midi": [63, 64, 76, 76, 64, 64, 76, 64, 64], "dump_midi": [63, 64, 64, 64, 76, 64, 64, 64, 64], "note": "event frame raw=64 (context); median of [76,76,64,64,76]=76 created the spike; adjacent raw 76s erased"},
+        {"event": "Levitating:E1", "t": 15.04, "kind": "shifted+created", "raw_midi": [59, 59, 59, 47, 47, 59, 47, 59, 59], "dump_midi": [59, 59, 59, 59, 47, 47, 59, 59, 59], "note": "event shifted one frame; second event frame raw=59"},
+        {"event": "Levitating:E2", "t": 16.256, "kind": "preserved+extended", "note": "raw contains full 5-frame 50-run; +1 tail frame created by median"},
+        {"event": "Hurt:E1", "t": 21.461, "kind": "preserved raw_bounce", "raw_depth": [0.071, 0.073, 0.151, 0.093, 0.092, 0.065, 0.016, 0.038, 0.117, 0.042, 0.052], "raw_amb": [4.6, 3.91, 0.38, 0.2, 0.5, 0.85, 2.41, 1.63, 0.34, 9.0, 6.62], "note": "full 7-frame 50-51 run with very low depth inside; amb drops within run, spikes to 9 at the down transition back"}
+      ],
+      "implication": "raw-classification of events by [tStart,tEnd] window alone is insufficient; zone-level alternation metrics needed (EXP-01b)"
+    },
+    {
+      "id": "R4",
+      "severity": "critical-for-EXP01",
+      "title": "'removed by stabilize' is not computable in frozen EXP-01",
+      "fix": "EXP-01b: run VJ predicate + bounce analyzer on raw pseudo-contour (same parity formula), match raw events vs contour events by overlap: created / preserved / erased / boundary-shifted"
+    },
+    {
+      "id": "R5",
+      "title": "Canon independently reproduced",
+      "result": "independent Python port of octave-bounce-analyzer: 6/6 tracks, 113/113 events, 53/53 series; id, series, tStart/tEnd within 2ms, frames, direction, source, midi, runMed all match"
+    },
+    {
+      "id": "R6",
+      "title": "Event set is cross-decoder stable",
+      "result": "full recompute (detectFrameMidi -> stabilizeFrames -> buildContour port -> bounce analyzer) on ffmpeg PCM reproduces the same 113 events on all 6 tracks; 0 of the 7 flipped points fall inside event windows"
+    },
+    {
+      "id": "R7",
+      "severity": "critical-for-EXP03",
+      "title": "EXP-03 protocol holes",
+      "items": [
+        "MULTIPLE missing from dimensions.voice_role in EXP03-ANNOTATION-TABLE.json and EXP03-PREP (CEO-DIRECTION requires LEAD/BACKING/DOUBLE/MULTIPLE/UNKNOWN)",
+        "morningdaw_aux visible in the same annotation row as empty dimensions -> anchoring bias on pseudo_reference; need blind sheet (random order with seed, metadata revealed after labels)"
+      ]
+    },
+    {
+      "id": "R8",
+      "title": "Selection bias quantified",
+      "excluded_runs_L9_16": {
+        "count": 11,
+        "note": "octave-deviating VJ-shaped runs of 9-16 frames in the same 6 dumps, excluded by Lmax=8; they cluster in the same zones as short-event series (BTB 114-118/195-201, Creep 170-182, Iskala 180-183)",
+        "items": [
+          {"track": "Levitating", "t": 154.43, "frames": 12, "runMed": 83.0, "ctx": 71.0, "dir": "up"},
+          {"track": "BackToBlack", "t": 116.31, "frames": 11, "runMed": 50, "ctx": 62.0, "dir": "down"},
+          {"track": "BackToBlack", "t": 116.61, "frames": 9, "runMed": 50, "ctx": 62.0, "dir": "down"},
+          {"track": "BackToBlack", "t": 196.50, "frames": 14, "runMed": 62.0, "ctx": 50.0, "dir": "up"},
+          {"track": "BackToBlack", "t": 200.70, "frames": 10, "runMed": 61.5, "ctx": 50.0, "dir": "up"},
+          {"track": "Creep", "t": 171.86, "frames": 10, "runMed": 78.0, "ctx": 66.5, "dir": "up"},
+          {"track": "Creep", "t": 180.39, "frames": 12, "runMed": 67.0, "ctx": 79.5, "dir": "down"},
+          {"track": "Creep", "t": 181.18, "frames": 16, "runMed": 79.0, "ctx": 66.5, "dir": "up"},
+          {"track": "Iskala", "t": 180.99, "frames": 9, "runMed": 62, "ctx": 74.5, "dir": "down"},
+          {"track": "Iskala", "t": 182.49, "frames": 10, "runMed": 77.0, "ctx": 64.5, "dir": "up"},
+          {"track": "Iskala", "t": 182.93, "frames": 10, "runMed": 65.0, "ctx": 77.0, "dir": "down"}
+        ]
+      },
+      "fragile_aux": [
+        {"event": "Iskala:E8", "class": "aux_note_at_run", "cov_run": 0.19, "rule_threshold": 0.15},
+        {"event": "BackToBlack:E4", "class": "aux_continuous_ctx", "cov_ctx": 0.86, "rule_threshold": 0.8}
+      ],
+      "short_events": {"frames_le_2": 18, "min_duration_ms": 21, "analysis_window_ms": 42.7}
+    }
+  ],
+  "exp02_formula_gaps": {
+    "fractional_half_tau_lags": {"events_with_odd_tau_run": 65, "events_with_odd_tau_ctx": 62, "of_total": 113},
+    "cmnd_2tau_out_of_range": {"events_run": 20, "events_ctx": 3, "tau_max_base": 738},
+    "harmonic_measurement": "specify Goertzel at exact k*f0 with Hann window (base.mjs primitives)",
+    "acf_normalization": "pin r(tau)=sum(x_i*x_{i+tau})/sqrt(sum x_i^2 * sum x_{i+tau}^) over overlap",
+    "resolution_tier": "mandatory reporting split frames<=2 / 3-4 / >=5"
+  },
+  "dump_facts": {
+    "points_total": 71486, "voiced_total": 43240,
+    "optionsKey": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+    "algorithmVersion": "f1-v2-2026-12-11-ab",
+    "params_variant_Y": {"lineConfFloor": 0.5, "jumpCents": 300, "confirmFrames": 2, "gapBreakMs": 32, "minNoteMs": 128},
+    "fragile_voiced_conf_0.50_0.55": {"Hurt": 72, "Levitating": 529, "BackToBlack": 238, "Creep": 45, "Iskala": 52, "Hallelujah": 70, "total": 1006},
+    "gapfill_points_inside_event_windows": 0,
+    "stems": "6 x mp3 320 kbps stereo 44.1 kHz"
+  },
+  "aux_recomputed": {
+    "events_with_aux": 91, "note_at_run": 37, "continuous_ctx": 44, "gap": 1, "other": 9,
+    "up": {"total": 47, "note_at_run": 30}, "down": {"total": 44, "note_at_run": 7, "continuous_ctx": 31},
+    "matches_README": true
+  },
+  "recommendations_order": [
+    "1. EXP-01v2 prereg SHA: fix cents/conf formula; two-tier parity gate; environment pinning (Chrome version, ffmpeg version, left-channel PCM sha256)",
+    "2. EXP-01b prereg: raw pseudo-contour + VJ predicate + event matching (created/preserved/erased/shifted) + zone alternation metrics",
+    "3. EXP-03v2: add MULTIPLE; blind sheet; stereo+mono listening; series-context playback; speed control",
+    "4. EXP-02v2: pin lag formulas (interpolation for tau/2), 2tau NOT_AVAILABLE policy, Goertzel harmonics, ACF normalization; add stereo/pan, harmonic residual, 3f0/2, noise floor, MFCC distance, micro-jitter; resolution tiers",
+    "5. Run EXP-01v2+01b first; EXP-03 (OWNER) in parallel; EXP-02 after v2 prereg"
+  ],
+  "stopping_criteria": [
+    "Tier A mismatch -> STOP + triage (environment vs algorithm) as pre-registered",
+    "descriptive-only EXP-02; negative = FINDING",
+    "no thresholds, no classifier, no resolver/operator/D0 without C1-C3 and separate GO"
+  ],
+  "questions_to_owner": [
+    "Chrome version used for F1 dumps (for Tier A parity) - or parity rerun on OWNER machine?",
+    "Approval to add MULTIPLE to EXP-03 schema (new table SHA) before first labeling pass?",
+    "EXP-01b as amendment or separate pre-reg?"
+  ],
+  "constraints_honored": {
+    "production_sandbox_code_changed": false,
+    "f1_r2_stabilize_buildcontour_changed": false,
+    "exp01_02_03_run": false,
+    "thresholds_introduced": false,
+    "d0_c1_touched": false,
+    "a_corpus_heldout_touched": false,
+    "owner_labels_assigned": false,
+    "morningdaw_ground_truth": false,
+    "git_commit_push": false
+  }
+}

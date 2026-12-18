@@ -1,0 +1,374 @@
+{
+ "id": "TIMELINE-VERIFY-01-2026-12-18",
+ "task_id": "TIMELINE-VERIFY-01",
+ "agent": "006 (Диагност, WSL/Linux) — read-only, Playwright MCP (изолированный профиль)",
+ "created_at": "2026-12-18T18:55:02+03:00",
+ "track": "Johnny Cash — Hurt",
+ "track_sha256": "5d2ccb919ea29bf8905487cf65e11440dd4722d4bdd8501aa1b957dfb2bf3ed5",
+ "trackId": "1797606479667",
+ "contentHash": "sha256:32d5be30c44a6b39d58baebf9671d6a48b88e1ae2841dbc6edddba0fe0a9ebef",
+ "branch": "pitch-solutions-2026-12-10@b3d125d",
+ "src_porcelain": 88,
+ "src_not_touched": true,
+ "status": "VERIFIED",
+ "verdict": "VERIFIED по всем пунктам: ⛶ fullscreen открыл таймлайн; counts/events/series совпали с ожидаемыми до значения; ⤓ JSON экспортировался (schema pitchline-bounces-v1) и совпал с каноническим vj-check-JohnnyCash-Hurt-2026-12-18.json (88ce3a69…) — 9 событий, времена/длительности/направления; whole-track линейка 00:00.000…03:30.000, 9 подписей, серии S1×2 S2×2 S6×2. Расхождений = 0. Примечание: bbox подписей соседних рядов касаются по вертикали на 3px (шаг ряда 12px, высота 15px) — текст не наложен, читаем.",
+ "checks": [
+  {
+   "id": "A1",
+   "name": "открыть Johnny Cash — Hurt, дождаться готовности карты вокала",
+   "verdict": "VERIFIED",
+   "actual": "после reload страница открылась на Холле; Catalog → ВСЕ ТРЕКИ (1): Johnny Cash — Hurt; кнопка «Воспроизвести Johnny Cash — Hurt» → трек открыт (0:01/3:36), плеер идёт. «Готовлю карту вокала» не показывался — F1-запись из персистентного кэша IDB (trackId 1797606479667, contentHash sha256:32d5be30…, optionsKey …oct0|sub0|leg0|dip0|spk0) применилась сразу; контур готов.",
+   "note": "ZIP повторно не загружал: трек уже был в каталоге профиля после пилота; повторная загрузка не требовалась (импорт ZIP проверен в пилоте 18:08)."
+  },
+  {
+   "id": "A2",
+   "name": "⛶ Fullscreen PitchLine → таймлайн + скриншот timeline_practice.png",
+   "verdict": "VERIFIED",
+   "actual": "кнопка aria-label «Fullscreen PitchLine» → PitchFullscreen (canvas 1256×524) + таймлайн внизу; окно 24.3–32.3 s, линейка 25.000…32.000 (шаг 1 с), плейхед «t = 27.486 s (00:27.486)»; скриншот timeline_practice.png (sha a865f053…).",
+   "screenshot": "C:/Users/nikit/Desktop/Референсы/_inbox/2026-12-18/006-pilot/Johnny Cash - Hurt/timeline_practice.png"
+  },
+  {
+   "id": "A3",
+   "name": "window.__pitchlineAnalyzer: counts/events/series",
+   "verdict": "VERIFIED",
+   "expected": {
+    "counts": {
+     "points": 10150,
+     "voiced": 4415,
+     "segments": 218,
+     "notes": 151,
+     "events": 9,
+     "series": 6
+    },
+    "events": [
+     "E1 21.461 up 149мс S1 frame",
+     "E2 21.611 down 64мс S1 frame",
+     "E3 36.480 down 64мс S2 frame",
+     "E4 37.525 down 107мс S2 frame",
+     "E5 42.731 down 107мс S3 frame",
+     "E6 48.107 down 64мс S4 frame",
+     "E7 63.872 down 64мс S5 segment",
+     "E8 141.525 down 85мс S6 frame",
+     "E9 142.485 down 128мс S6 note"
+    ],
+    "series": "S1×2, S2×2, S3×1, S4×1, S5×1, S6×2"
+   },
+   "actual": "совпало 1:1 (см. counts/events/series ниже); hook отдал keys [algorithmVersion, optionsKey, trackId, contentHash, counts, events, series, exportJSON]; raw dump: raw/pitchline-analyzer-JohnnyCash-Hurt-2026-12-18.json (sha f92f59d9…)."
+  },
+  {
+   "id": "A4",
+   "name": "⤓ JSON → файл + сверка с raw/vj-check-JohnnyCash-Hurt-2026-12-18.json (88ce3a69…)",
+   "verdict": "VERIFIED",
+   "actual": "клик ⤓ JSON → download pitchline-bounces-1797606479667-1797609147139.json → сохранён как raw/pitchline-bounces-JohnnyCash-Hurt-2026-12-18.json (sha b897dde0…; schema pitchline-bounces-v1; exportedAt 2026-12-18T15:52:27.137Z; params Lmax 8, G 1, C 3, agree 2, jumpLo 11, jumpHi 13, pcTol 1, seriesGapSec 2). Сверка с vj-check: frame-события 7/7 (21.461–21.589 n7 up; 21.611–21.653 n3 down; 36.480–36.523 n3; 37.525–37.611 n5; 42.731–42.816 n5; 48.107–48.149 n3; 141.525–141.589 n4) — совпали t/tEnd/n/направление; segment E7 63.872–63.915 = contour_segment 63.872–63.915 n3 ✓; note E9 142.485–142.592, 128 мс, 6 кадр., Δ −11.103 = contour_note 142.485–142.592 n6 ✓; серии S1×2 (21.461–21.653), S2×2 (36.480–37.611), S6×2 (141.525–142.592) ✓. Расхождений 0."
+  },
+  {
+   "id": "A5",
+   "name": "whole-track (DOM-клик «весь трек»): таймлайн, линейка, подписи, серии, плейхед",
+   "verdict": "VERIFIED",
+   "actual": "чип «весь трек» скрыт (data-s702=on) — открыт DOM-кликом кнопки с текстом «весь трек»; скриншот timeline_whole.png (sha d35508e4…); линейка 00:00.000, 00:30.000, 01:00.000, 01:30.000, 02:00.000, 02:30.000, 03:00.000, 03:30.000 (шаг 30 с); 9 подписей (см. events), серии S1 ×2, S2 ×2, S6 ×2; плейхед t = 119.317 s (01:59.317); статус «окно -0.3–216.9 s · шаг 30 с». Горизонтальных перекрытий подписей нет; bbox соседних рядов пересекаются по вертикали на 3px (шаг 12px, высота 15px) — текст читаем, наложения глифов нет (примечание, не DISPUTED).",
+   "screenshot": "C:/Users/nikit/Desktop/Референсы/_inbox/2026-12-18/006-pilot/Johnny Cash - Hurt/timeline_whole.png"
+  },
+  {
+   "id": "A6",
+   "name": "шапка / статус / наведение «курсор = … s»",
+   "verdict": "VERIFIED",
+   "actual": "шапка: «F1-контур: 4415 озвученных из 10150 кадров · 218 сегм. · 151 нот · отскоков: 9 (серий: 6)»; статус practice: «окно 24.3–32.3 s · шаг 1 с»; whole: «окно -0.3–216.9 s · шаг 30 с»; при наведении на таймлайн: «курсор = 99.288 s» (и «t = 99.916 s (01:39.916)»); title таймлайна = «Таймлайн Пичлайна: мс-разметка, маркеры октавных отскоков и серий; клик — фокус на времени»; клик по таймлайну (whole, ~142.6) → фокус: fullscreen закрылся, пин на 139.3–147.3 s; повторный ⛶ → окно 139.3–147.3 s, подписи E8 141.525 ↓ 85мс·S6, E9 142.485 ↓ 128мс·S6, скобка S6 ×2 → скриншот timeline_practice_events.png (sha f7637bc6…)."
+  },
+  {
+   "id": "A7",
+   "name": "console errors + (недорого) longtask/heap",
+   "verdict": "RECORDED",
+   "actual": "после reload console: 2 errors (auth.mybelive.com/auth/refresh ERR_NETWORK_CHANGED + initFromMic permission-denied), 4 warnings (auth refreshSession, PVO release, StemEngineSync pan) — известные/безобидные. JS-исключений страницы 0. Зонд (после reload, ~2.5 мин: 18:50:44–18:53:17): 15 longtask ≥50 мс, сумма 1.35 с, max 178 мс; event-loop drift: 3 события, max 162 мс; heap 245→189 МБ (max 245); зависаний нет. Отдельно: в момент reload после смены кода 702_1 — транзиентный всплеск ERR_NETWORK_CHANGED на 19 dev-модулях Vite (auth + исходники) — известное окружение/HMR; после перестройки не повторялось."
+  }
+ ],
+ "counts": {
+  "points": 10150,
+  "voiced": 4415,
+  "segments": 218,
+  "notes": 151,
+  "events": 9,
+  "series": 6
+ },
+ "events": [
+  {
+   "id": "E1",
+   "series": "S1",
+   "tStart": 21.461,
+   "tEnd": 21.589,
+   "durationMs": 149,
+   "frames": 7,
+   "direction": "up",
+   "source": "frame",
+   "midi": 50,
+   "runMed": 50,
+   "ctx": [
+    38,
+    39
+   ],
+   "deltaSemitones": 11.5,
+   "pcDelta": 0
+  },
+  {
+   "id": "E2",
+   "series": "S1",
+   "tStart": 21.611,
+   "tEnd": 21.653,
+   "durationMs": 64,
+   "frames": 3,
+   "direction": "down",
+   "source": "frame",
+   "midi": 39,
+   "runMed": 39,
+   "ctx": [
+    50,
+    50
+   ],
+   "deltaSemitones": -11,
+   "pcDelta": 1
+  },
+  {
+   "id": "E3",
+   "series": "S2",
+   "tStart": 36.48,
+   "tEnd": 36.523,
+   "durationMs": 64,
+   "frames": 3,
+   "direction": "down",
+   "source": "frame",
+   "midi": 37,
+   "runMed": 38,
+   "ctx": [
+    49.5,
+    49
+   ],
+   "deltaSemitones": -11.25,
+   "pcDelta": 1
+  },
+  {
+   "id": "E4",
+   "series": "S2",
+   "tStart": 37.525,
+   "tEnd": 37.611,
+   "durationMs": 107,
+   "frames": 5,
+   "direction": "down",
+   "source": "frame",
+   "midi": 39,
+   "runMed": 39,
+   "ctx": [
+    50,
+    51
+   ],
+   "deltaSemitones": -11.5,
+   "pcDelta": 1
+  },
+  {
+   "id": "E5",
+   "series": "S3",
+   "tStart": 42.731,
+   "tEnd": 42.816,
+   "durationMs": 107,
+   "frames": 5,
+   "direction": "down",
+   "source": "frame",
+   "midi": 38,
+   "runMed": 38,
+   "ctx": [
+    49,
+    50
+   ],
+   "deltaSemitones": -11.5,
+   "pcDelta": 0
+  },
+  {
+   "id": "E6",
+   "series": "S4",
+   "tStart": 48.107,
+   "tEnd": 48.149,
+   "durationMs": 64,
+   "frames": 3,
+   "direction": "down",
+   "source": "frame",
+   "midi": 38,
+   "runMed": 39,
+   "ctx": [
+    51.5,
+    52
+   ],
+   "deltaSemitones": -12.75,
+   "pcDelta": 1
+  },
+  {
+   "id": "E7",
+   "series": "S5",
+   "tStart": 63.872,
+   "tEnd": 63.915,
+   "durationMs": 64,
+   "frames": 3,
+   "direction": "down",
+   "source": "segment",
+   "midi": 37.478,
+   "runMed": 37.784,
+   "ctx": [
+    49.294,
+    48.375
+   ],
+   "deltaSemitones": -11.051,
+   "pcDelta": 1
+  },
+  {
+   "id": "E8",
+   "series": "S6",
+   "tStart": 141.525,
+   "tEnd": 141.589,
+   "durationMs": 85,
+   "frames": 4,
+   "direction": "down",
+   "source": "frame",
+   "midi": 37,
+   "runMed": 37,
+   "ctx": [
+    49,
+    49
+   ],
+   "deltaSemitones": -12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E9",
+   "series": "S6",
+   "tStart": 142.485,
+   "tEnd": 142.592,
+   "durationMs": 128,
+   "frames": 6,
+   "direction": "down",
+   "source": "note",
+   "midi": 38.299,
+   "runMed": 37.49,
+   "ctx": [
+    47.739,
+    49.447
+   ],
+   "deltaSemitones": -11.103,
+   "pcDelta": 0
+  }
+ ],
+ "series": [
+  {
+   "id": "S1",
+   "start": 21.461,
+   "end": 21.653,
+   "count": 2,
+   "events": [
+    "E1",
+    "E2"
+   ]
+  },
+  {
+   "id": "S2",
+   "start": 36.48,
+   "end": 37.611,
+   "count": 2,
+   "events": [
+    "E3",
+    "E4"
+   ]
+  },
+  {
+   "id": "S3",
+   "start": 42.731,
+   "end": 42.816,
+   "count": 1,
+   "events": [
+    "E5"
+   ]
+  },
+  {
+   "id": "S4",
+   "start": 48.107,
+   "end": 48.149,
+   "count": 1,
+   "events": [
+    "E6"
+   ]
+  },
+  {
+   "id": "S5",
+   "start": 63.872,
+   "end": 63.915,
+   "count": 1,
+   "events": [
+    "E7"
+   ]
+  },
+  {
+   "id": "S6",
+   "start": 141.525,
+   "end": 142.592,
+   "count": 2,
+   "events": [
+    "E8",
+    "E9"
+   ]
+  }
+ ],
+ "export": {
+  "path": "team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-JohnnyCash-Hurt-2026-12-18.json",
+  "sha256": "b897dde0c8ac5ddd9e5fa947aee35e19319e7b47e1c8bda3a8bbee5240c0b0f4",
+  "schema": "pitchline-bounces-v1",
+  "exportedAt": "2026-12-18T15:52:27.137Z",
+  "params": {
+   "Lmax": 8,
+   "G": 1,
+   "C": 3,
+   "agree": 2,
+   "jumpLo": 11,
+   "jumpHi": 13,
+   "pcTol": 1,
+   "seriesGapSec": 2
+  }
+ },
+ "compare_vj_check": {
+  "path": "team-m/reports/observations/newtracks-2026-12-18/raw/vj-check-JohnnyCash-Hurt-2026-12-18.json",
+  "sha256": "88ce3a694527e973892a37ebb1ed464af3ab5b94c5bdcd306fa25fe3e6bc1f7e",
+  "result": "MATCH (0 mismatches)",
+  "checked": "frame events 7/7 t/tEnd/n/dir; segment E7=contour_segment 63.872; note E9=contour_note 142.485–142.592 n6; series S1/S2/S6 ×2"
+ },
+ "screenshots": [
+  {
+   "name": "timeline_practice.png",
+   "path": "C:/Users/nikit/Desktop/Референсы/_inbox/2026-12-18/006-pilot/Johnny Cash - Hurt/timeline_practice.png",
+   "sha256": "a865f0530a21d8284d6d44adc29778a4582b08056a09df8d9597628afa379fea",
+   "what": "practice-fullscreen (⛶), окно 24.3–32.3 s, линейка 25.000…32.000, t=27.486"
+  },
+  {
+   "name": "timeline_whole.png",
+   "path": "C:/Users/nikit/Desktop/Референсы/_inbox/2026-12-18/006-pilot/Johnny Cash - Hurt/timeline_whole.png",
+   "sha256": "d35508e4af85b7c3a36ca778a128678d7e7c98ee972722e36d2eb4492b40cd58",
+   "what": "whole-track (DOM «весь трек»), линейка 00:00.000…03:30.000, 9 подписей, S1×2 S2×2 S6×2, t=119.317"
+  },
+  {
+   "name": "timeline_practice_events.png",
+   "path": "C:/Users/nikit/Desktop/Референсы/_inbox/2026-12-18/006-pilot/Johnny Cash - Hurt/timeline_practice_events.png",
+   "sha256": "f7637bc66bc10f72d79c86decc6fe6f23c0d5d5ab75a6abbff5f892df821cfa7",
+   "what": "⛶ после фокуса по таймлайну: окно 139.3–147.3 s, E8/E9 + S6 ×2 (доп. проверка клика-фокуса)"
+  }
+ ],
+ "raw": [
+  {
+   "path": "team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-analyzer-JohnnyCash-Hurt-2026-12-18.json",
+   "sha256": "f92f59d9bb93e7f49a09d353de20f0a00d6bb09a27565edf681838138752ee41",
+   "what": "dump window.__pitchlineAnalyzer (counts/events/series + wrapText)"
+  },
+  {
+   "path": "team-m/reports/observations/newtracks-2026-12-18/raw/console-errors-timeline.log",
+   "sha256": "49675e574c04b223bfe9ee0549681c1b574aa527b72f8d9ef09e6c228e87f9ed",
+   "what": "console errors (all session, вкл. историю; свежие после reload см. checks A7)"
+  },
+  {
+   "path": "team-m/reports/observations/newtracks-2026-12-18/raw/console-warnings-timeline.log",
+   "sha256": "d71b623b1fa79db7a5da449f7c40ce99e6958b29a0be321a40ebd2d37ef840b8",
+   "what": "console warnings (all session)"
+  }
+ ]
+}

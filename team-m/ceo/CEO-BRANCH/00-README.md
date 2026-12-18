@@ -4,9 +4,9 @@
 **Правило канала (OWNER 16.12):** чат/сообщения — только **пинги**; актуальный код и документы — **здесь**; zip-пакет — фолбэк (`10-README-LEGACY.md`).
 
 ```text
-stateSha: dfaac7844e30915de4d435bd7d1427134b237d022c9255b77eabba6bc90805da
-as_of:    2026-12-18T01:35+03:00
-commit:   основа ceo-view 7bf73ba (18.12 01:01, последний запушенный); этот snapshot — новый commit, см. ветку ceo-view
+stateSha: b648c28c13dd6dd13ea1c8886929715657a89f67d4881aa44371967ae851b639
+as_of:    2026-12-18T02:00+03:00
+commit:   основа ceo-view aee4ff7 (18.12 01:43, последний запушенный); этот snapshot — новый commit, см. ветку ceo-view
 дата:     2026-12-17
 автор:    CEO-MIRROR (контекст-зеркало; единственный сборщик материалов для CEO)
 ```
@@ -28,7 +28,8 @@ commit:   основа ceo-view 7bf73ba (18.12 01:01, последний зап�
 12. **`13-RESEARCH/`** — research-цепочка: README + STAGE1–4 + аддендум + E1 + manifest (`a2444ce1…`) + ADDENDUM-1 (`1811d55e…`) + **E2/E7 REPORT (`f78f0bbf…`) + VERIFY (`82e64a9e…`, CONFIRMED)**; JSON SHA `2fcbdfc2…` (read-only диагностика).
 11. `SHA256SUMS.txt` — SHA-256 всех файлов каталога. Код/исходники — сама ветка `ceo-view` (snapshot; TREE-ID на 17.12 11:08: HEAD `b89ef06`, DIRTY 465 / `src/` 82).
 
-## Что сейчас важно (18.12 01:35)
+## Что сейчас важно (18.12 02:00)
+- **CEO REPLY-14 (18.12 ~01:55, `1e340c27…`, 308 стр.): ACCEPT STAGE4-009 (process only); Q21 ANSWERED; статус `FINDING / D0 NOT AUTHORIZED`; resolver/operator НЕ разрешены.** Cycle alternation = признак неоднозначности (не доказательство высоты); `period-doubling/subharmonic ambiguity → abstain`; S01 — hard negative control; W per-run; run/series/physical episode — разные сущности; D0 — только descriptive power measurement после C1–C3 + OWNER GO; новые out-of-sample события — от OWNER. OWNER GO (~01:55): идём по REPLY-14. Поручения 007: `OCTAVE-D0-C1-C3-STATUS-2026-12-18.md` (`47e43f99…`), C2-бриф `007-702_1-CEO-REPLY-14-C2-D0-READINESS-2026-12-18.md` (`9b718333…`). **C1 OWNER-метки ждут; C2 702_1; затем OWNER GO на D0. CEO-решений сейчас не требуется.**
 - **Цепочка 001→002→001→009 по октавным отскокам — ЗАВЕРШЕНА: STAGE4-009 PASS WITH CONDITIONS (только процессу/документам; разделение, реализация и operator НЕ одобрены).** Новый CEO-бриф: `15-CHAIN-OCTAVE-RESULTS/00-BRIEF-CEO-CHAIN-RESULTS.md` (`1098c3cb…`, 52 стр.) + этапы STAGE1–4 (`9d10433d…`/`15187864…`/`2550d4e8…`/`f9916828…`) и `MANIFEST.json` (`128cd89a…`). 009: стоп на FINDING; D0 — descriptive power measurement только после C1–C3; C1–C5 (метки OWNER, blind/orchestration манифесты, parity/leak, FINDING-фиксация, operator не открывать). **Q21 — OPEN/WAITING-CEO:** 6 вопросов §3 брифа (стоп 009, триггер abstain при период-даблинге/S01, W per-run/серии, новые события, контракт/кэш, что если D0 слабый).
 - **CEO REPLY-13 (18.12 ~01:10, `e5efd349…`, 389 стр.): ANSWERED Q20 — ACCEPT · архитектурное направление** (F1-only event resolver with cycle-alternation evidence; НЕ глобальный DP/tolerance/fold/ML). **Сначала D0** — акустическая диагностика на 13 событиях S01–S13 (006+702_1; held-out не открывать); **D0 не запущен. Реализация НЕ разрешена.** OWNER GO на последовательность: бриф 702_1 → цепочка 001→002→001→009 → ещё один бриф с CEO → возможно operator. OWNER-метки ждут. Архитектурный документ: `CEO-OUTPUTS/2026-12-18_CEO-REPLY-13.md` (`e5efd349…`).
 - **OWNER request → CEO (18.12): архитектурная помощь по октавным отскокам** → **CEO ANSWERED (REPLY-13 `e5efd349…`): ACCEPT направление; D0 → цепочка → новый бриф CEO → возможно operator; реализация не разрешена.** Бриф `14-TECH-BRIEF-OCTAVE-JUMPS/00-BRIEF-CEO.md` (`ab06878b…`).

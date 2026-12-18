@@ -1,0 +1,145 @@
+{
+ "id": "MORNINGDAW-AUX-03-CREEP",
+ "created_at": "2026-12-18T20:06:39+03:00",
+ "status": "AUX_VIEW_PSEUDO_REFERENCE",
+ "note": "MorningDaw export, not ground truth; not for canonical ref metrics",
+ "source_dir": "C:/Users/nikit/Downloads/Radiohead-Creep",
+ "dest_dir": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/Radiohead-Creep",
+ "files": [
+  {
+   "name": "MorningDaw_DG0n4Gbpur.png",
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/Radiohead-Creep/MorningDaw_DG0n4Gbpur.png",
+   "source_path": "C:/Users/nikit/Downloads/Radiohead-Creep/MorningDaw_DG0n4Gbpur.png",
+   "type": "png",
+   "size": 225922,
+   "sha256": "4a8deeb2166350237156efb088b6c68fc2638568316098edca4bb85ce81df385",
+   "mtime": "2026-12-18T19:58:56+03:00"
+  },
+  {
+   "name": "MorningDaw_McVms6XAck.png",
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/Radiohead-Creep/MorningDaw_McVms6XAck.png",
+   "source_path": "C:/Users/nikit/Downloads/Radiohead-Creep/MorningDaw_McVms6XAck.png",
+   "type": "png",
+   "size": 259932,
+   "sha256": "6b43970c1d7c053c82552dda20b21919f3d507fa400f90bceaa141b484a7d13c",
+   "mtime": "2026-12-18T19:58:28+03:00"
+  },
+  {
+   "name": "MorningDaw_gSu3oUdORi.png",
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/Radiohead-Creep/MorningDaw_gSu3oUdORi.png",
+   "source_path": "C:/Users/nikit/Downloads/Radiohead-Creep/MorningDaw_gSu3oUdORi.png",
+   "type": "png",
+   "size": 257914,
+   "sha256": "b9e30486a37fe5f2a5f5ba38b355b617ad4cd17bd8d97100cb37647e82aab8dd",
+   "mtime": "2026-12-18T19:58:05+03:00"
+  },
+  {
+   "name": "MorningDaw_z47TMrzTPM.png",
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/Radiohead-Creep/MorningDaw_z47TMrzTPM.png",
+   "source_path": "C:/Users/nikit/Downloads/Radiohead-Creep/MorningDaw_z47TMrzTPM.png",
+   "type": "png",
+   "size": 236558,
+   "sha256": "b938bb878b64c747943ad64b6a40994b0679420a9aee921f774b750aafef44a0",
+   "mtime": "2026-12-18T19:57:37+03:00"
+  },
+  {
+   "name": "Radiohead-Creep_vocals Melody - Radiohead-Creep_vocals Melody.mid",
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/Radiohead-Creep/Radiohead-Creep_vocals Melody - Radiohead-Creep_vocals Melody.mid",
+   "source_path": "C:/Users/nikit/Downloads/Radiohead-Creep/Radiohead-Creep_vocals Melody - Radiohead-Creep_vocals Melody.mid",
+   "type": "midi",
+   "size": 2863,
+   "sha256": "6e944253fa13af80377599d67b89dee7c47d6c237f48a6ededccdde78173061d",
+   "mtime": "2026-12-18T19:57:19+03:00"
+  },
+  {
+   "name": "export.json",
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/Radiohead-Creep/export.json",
+   "source_path": "C:/Users/nikit/Downloads/Radiohead-Creep/export.json",
+   "type": "json",
+   "size": 10540,
+   "sha256": "a0b3f88134b72e3442d512bee3568216990d6ad141680374e085a11536b13278",
+   "mtime": "2026-12-18T14:16:04+03:00"
+  },
+  {
+   "name": "lyrics.txt",
+   "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/Radiohead-Creep/lyrics.txt",
+   "source_path": "C:/Users/nikit/Downloads/Radiohead-Creep/lyrics.txt",
+   "type": "txt",
+   "size": 796,
+   "sha256": "b857dd1be9e90c1eb587c347d9c75688d19e5d60b992a09253f1587b7f002f31",
+   "mtime": "2026-12-18T14:16:04+03:00"
+  }
+ ],
+ "not_copied": [
+  {
+   "name": "Radiohead-Creep.mp3",
+   "source_path": "C:/Users/nikit/Downloads/Radiohead-Creep/Radiohead-Creep.mp3",
+   "size": 9549365,
+   "sha256": "bc68733e9ac81c27fce9863adfc076b5455c37cab619aae859329965f153d9c2",
+   "mtime": "2026-12-18T14:16:04+03:00",
+   "reason": "не копируется (SHA+путь)"
+  },
+  {
+   "name": "Radiohead-Creep_vocals.mp3",
+   "source_path": "C:/Users/nikit/Downloads/Radiohead-Creep/Radiohead-Creep_vocals.mp3",
+   "size": 9549365,
+   "sha256": "eb0f530b053ff17b4dae72f2d2234c9a32896ff7fdfdc00b919c133a0b56b72c",
+   "mtime": "2026-12-18T14:16:04+03:00",
+   "reason": "не копируется (SHA+путь)"
+  },
+  {
+   "name": "cover.jpg",
+   "source_path": "C:/Users/nikit/Downloads/Radiohead-Creep/cover.jpg",
+   "size": 183773,
+   "sha256": "ba62d25deb154e50de06790c083d62355e3a8bd56767ba850549d6beb0dd0230",
+   "mtime": "2026-12-18T14:16:04+03:00",
+   "reason": "не копируется (SHA+путь)"
+  },
+  {
+   "name": "stems/bass.mp3",
+   "source_path": "C:/Users/nikit/Downloads/Radiohead-Creep/stems/bass.mp3",
+   "size": 9549365,
+   "sha256": "6d969482f2a86dd549d7bf69e89870f5339741d629f5ad95fd835bf8e2992f88",
+   "mtime": "2026-12-18T14:16:04+03:00",
+   "reason": "не копируется (SHA+путь)"
+  },
+  {
+   "name": "stems/drums.mp3",
+   "source_path": "C:/Users/nikit/Downloads/Radiohead-Creep/stems/drums.mp3",
+   "size": 9549365,
+   "sha256": "14d729eb997b772811d9a9ad2a9e46452e118886c791b7289012b02b596fab56",
+   "mtime": "2026-12-18T14:16:04+03:00",
+   "reason": "не копируется (SHA+путь)"
+  },
+  {
+   "name": "stems/guitar.mp3",
+   "source_path": "C:/Users/nikit/Downloads/Radiohead-Creep/stems/guitar.mp3",
+   "size": 9549365,
+   "sha256": "a60a004613ef27a75089b297e7e8041ea277d92fe7a8b84faeb518a5da085a00",
+   "mtime": "2026-12-18T14:16:04+03:00",
+   "reason": "не копируется (SHA+путь)"
+  },
+  {
+   "name": "stems/keys.mp3",
+   "source_path": "C:/Users/nikit/Downloads/Radiohead-Creep/stems/keys.mp3",
+   "size": 9549365,
+   "sha256": "20a6e88856f448265d817fe7d1f6cb407e8a1b499318928fc50dd45fbd6d46ef",
+   "mtime": "2026-12-18T14:16:04+03:00",
+   "reason": "не копируется (SHA+путь)"
+  },
+  {
+   "name": "stems/other.mp3",
+   "source_path": "C:/Users/nikit/Downloads/Radiohead-Creep/stems/other.mp3",
+   "size": 9549365,
+   "sha256": "0d0603c310dc59b8165c21040c81e463012b12688d6ee71d530e53d7841f7358",
+   "mtime": "2026-12-18T14:16:04+03:00",
+   "reason": "не копируется (SHA+путь)"
+  }
+ ],
+ "vocals_sha_check": {
+  "audio_vocals_sha256": "eb0f530b053ff17b4dae72f2d2234c9a32896ff7fdfdc00b919c133a0b56b72c",
+  "f1_record_vocalsSha256": "sha256:eb0f530b053ff17b4dae72f2d2234c9a32896ff7fdfdc00b919c133a0b56b72c",
+  "match": true,
+  "f1_trackId": "1797610023452"
+ }
+}

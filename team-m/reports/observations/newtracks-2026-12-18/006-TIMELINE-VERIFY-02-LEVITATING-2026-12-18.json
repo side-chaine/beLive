@@ -1,0 +1,403 @@
+{
+ "id": "TIMELINE-VERIFY-02-LEVITATING-2026-12-18",
+ "task_id": "TIMELINE-VERIFY-02",
+ "agent": "006 (Диагност, WSL/Linux) — read-only, Playwright MCP (изолированный профиль)",
+ "created_at": "2026-12-18T19:00:38+03:00",
+ "track": "Dua Lipa feat. DaBaby — Levitating",
+ "track_sha256": "fcae72ac78db1cdf86b3c7815b1df5d134ff69386a957faeb0eb3ce10d33d2ee",
+ "zip": {
+  "path": "C:/Users/nikit/Downloads/Dua Lipa feat. DaBaby - Levitating.zip",
+  "sha256": "3e61482070708c0e7b79a5339b6988da920f6176d26c433c457d901bb4bffe51",
+  "entries": "mp3, vocals, 5 stems, lyrics.txt, cover.jpg, export.json (title 'Dua Lipa feat. DaBaby - Levitating', savedAt 2026-12-18T13:33:40.487Z, 82 markers)"
+ },
+ "vocals_sha256": "3bdbbcf47764f84da1f0c2c4dde174e711428ffadc8a4054eb61c03e098c7cf2",
+ "trackId": "1797609423504",
+ "contentHash": "sha256:3bdbbcf47764f84da1f0c2c4dde174e711428ffadc8a4054eb61c03e098c7cf2",
+ "duration_sec": 203.07698412698412,
+ "branch": "pitch-solutions-2026-12-10@b3d125d",
+ "src_porcelain": 88,
+ "src_not_touched": true,
+ "status": "OBSERVATION",
+ "events_status": "NEEDS_REVIEW",
+ "summary": "Levitating: ZIP импортирован (Upload Track/ПОРТ, ВСЕ ТРЕКИ (2)), открыт, карта вокала готова (F1 IDB запись создана ~36 с после открытия: trackId 1797609423504, vocals sha256:3bdbbcf4…), ⛶ Fullscreen PitchLine → таймлайн есть; counts {points:9518, voiced:6909, segments:1045, notes:402, events:13, series:7}; ⤓ JSON экспортирован; F1-запись из IDB дамплена для канонического Python-пересчёта (702_1). Событий 13 / серий 7 (серии >1: S1×3, S3×3, S4×3). Верификация/классификация событий — 702_1 (канон vj_metric_v2.py/vj_newtrack_check.py); я метрику не считал.",
+ "counts": {
+  "points": 9518,
+  "voiced": 6909,
+  "segments": 1045,
+  "notes": 402,
+  "events": 13,
+  "series": 7
+ },
+ "events": [
+  {
+   "id": "E1",
+   "series": "S1",
+   "tStart": 15.04,
+   "tEnd": 15.061,
+   "durationMs": 43,
+   "frames": 2,
+   "direction": "down",
+   "source": "frame",
+   "midi": 47,
+   "runMed": 47,
+   "ctx": [
+    59,
+    59
+   ],
+   "deltaSemitones": -12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E2",
+   "series": "S1",
+   "tStart": 16.256,
+   "tEnd": 16.341,
+   "durationMs": 107,
+   "frames": 5,
+   "direction": "down",
+   "source": "frame",
+   "midi": 50,
+   "runMed": 50,
+   "ctx": [
+    62,
+    62
+   ],
+   "deltaSemitones": -12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E3",
+   "series": "S1",
+   "tStart": 17.835,
+   "tEnd": 17.92,
+   "durationMs": 107,
+   "frames": 5,
+   "direction": "down",
+   "source": "frame",
+   "midi": 54,
+   "runMed": 54,
+   "ctx": [
+    66,
+    66
+   ],
+   "deltaSemitones": -12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E4",
+   "series": "S2",
+   "tStart": 50.24,
+   "tEnd": 50.304,
+   "durationMs": 85,
+   "frames": 4,
+   "direction": "up",
+   "source": "segment",
+   "midi": 76.88,
+   "runMed": 76.842,
+   "ctx": [
+    64.039,
+    64.048
+   ],
+   "deltaSemitones": 12.799,
+   "pcDelta": 1
+  },
+  {
+   "id": "E5",
+   "series": "S3",
+   "tStart": 112.384,
+   "tEnd": 112.427,
+   "durationMs": 64,
+   "frames": 3,
+   "direction": "down",
+   "source": "frame",
+   "midi": 50,
+   "runMed": 50,
+   "ctx": [
+    62,
+    62
+   ],
+   "deltaSemitones": -12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E6",
+   "series": "S3",
+   "tStart": 114.133,
+   "tEnd": 114.133,
+   "durationMs": 21,
+   "frames": 1,
+   "direction": "up",
+   "source": "frame",
+   "midi": 76,
+   "runMed": 76,
+   "ctx": [
+    64,
+    64
+   ],
+   "deltaSemitones": 12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E7",
+   "series": "S3",
+   "tStart": 115.499,
+   "tEnd": 115.563,
+   "durationMs": 85,
+   "frames": 4,
+   "direction": "up",
+   "source": "segment",
+   "midi": 77.104,
+   "runMed": 76.458,
+   "ctx": [
+    64.123,
+    64.069
+   ],
+   "deltaSemitones": 12.362,
+   "pcDelta": 0
+  },
+  {
+   "id": "E8",
+   "series": "S4",
+   "tStart": 153.92,
+   "tEnd": 153.941,
+   "durationMs": 43,
+   "frames": 2,
+   "direction": "up",
+   "source": "segment",
+   "midi": 82.827,
+   "runMed": 82.871,
+   "ctx": [
+    69.968,
+    70.795
+   ],
+   "deltaSemitones": 12.49,
+   "pcDelta": 1
+  },
+  {
+   "id": "E9",
+   "series": "S4",
+   "tStart": 154.283,
+   "tEnd": 154.283,
+   "durationMs": 21,
+   "frames": 1,
+   "direction": "up",
+   "source": "frame",
+   "midi": 83,
+   "runMed": 83,
+   "ctx": [
+    71,
+    71
+   ],
+   "deltaSemitones": 12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E10",
+   "series": "S4",
+   "tStart": 154.709,
+   "tEnd": 154.752,
+   "durationMs": 64,
+   "frames": 3,
+   "direction": "down",
+   "source": "frame",
+   "midi": 71,
+   "runMed": 71,
+   "ctx": [
+    83,
+    83
+   ],
+   "deltaSemitones": -12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E11",
+   "series": "S5",
+   "tStart": 160.32,
+   "tEnd": 160.341,
+   "durationMs": 43,
+   "frames": 2,
+   "direction": "up",
+   "source": "frame",
+   "midi": 59,
+   "runMed": 59,
+   "ctx": [
+    47,
+    47
+   ],
+   "deltaSemitones": 12,
+   "pcDelta": 0
+  },
+  {
+   "id": "E12",
+   "series": "S6",
+   "tStart": 175.723,
+   "tEnd": 175.808,
+   "durationMs": 107,
+   "frames": 5,
+   "direction": "up",
+   "source": "segment",
+   "midi": 70.642,
+   "runMed": 70.688,
+   "ctx": [
+    58.974,
+    57.775
+   ],
+   "deltaSemitones": 12.313,
+   "pcDelta": 1
+  },
+  {
+   "id": "E13",
+   "series": "S7",
+   "tStart": 186.24,
+   "tEnd": 186.261,
+   "durationMs": 43,
+   "frames": 2,
+   "direction": "up",
+   "source": "segment",
+   "midi": 74.486,
+   "runMed": 75.271,
+   "ctx": [
+    62.021,
+    63.963
+   ],
+   "deltaSemitones": 12.279,
+   "pcDelta": 0
+  }
+ ],
+ "series": [
+  {
+   "id": "S1",
+   "start": 15.04,
+   "end": 17.92,
+   "count": 3,
+   "events": [
+    "E1",
+    "E2",
+    "E3"
+   ]
+  },
+  {
+   "id": "S2",
+   "start": 50.24,
+   "end": 50.304,
+   "count": 1,
+   "events": [
+    "E4"
+   ]
+  },
+  {
+   "id": "S3",
+   "start": 112.384,
+   "end": 115.563,
+   "count": 3,
+   "events": [
+    "E5",
+    "E6",
+    "E7"
+   ]
+  },
+  {
+   "id": "S4",
+   "start": 153.92,
+   "end": 154.752,
+   "count": 3,
+   "events": [
+    "E8",
+    "E9",
+    "E10"
+   ]
+  },
+  {
+   "id": "S5",
+   "start": 160.32,
+   "end": 160.341,
+   "count": 1,
+   "events": [
+    "E11"
+   ]
+  },
+  {
+   "id": "S6",
+   "start": 175.723,
+   "end": 175.808,
+   "count": 1,
+   "events": [
+    "E12"
+   ]
+  },
+  {
+   "id": "S7",
+   "start": 186.24,
+   "end": 186.261,
+   "count": 1,
+   "events": [
+    "E13"
+   ]
+  }
+ ],
+ "screenshots": [
+  {
+   "name": "timeline_practice.png",
+   "path": "C:/Users/nikit/Desktop/Референсы/_inbox/2026-12-18/006-pilot/Dua Lipa - Levitating/timeline_practice.png",
+   "sha256": "5305c7a0244fbbee10ca8d271d3dd251b2e8563eff000abc86dc91fe70f17a39",
+   "what": "⛶ practice-fullscreen: окно 37.7–45.7 s, линейка 38.000…45.000, шапка «F1-контур: 6909 озвученных из 9518 кадров · 1045 сегм. · 402 нот · отскоков: 13 (серий: 7)», t = 40.967 s"
+  },
+  {
+   "name": "timeline_whole.png",
+   "path": "C:/Users/nikit/Desktop/Референсы/_inbox/2026-12-18/006-pilot/Dua Lipa - Levitating/timeline_whole.png",
+   "sha256": "6d0e2c8e7756256dafb5089e53a9d1145b6c1772363fe3edbb671f817b8ebe0a",
+   "what": "доп.: whole-track (DOM «весь трек»), линейка 00:00.000…03:30.000 (шаг 30 с), 13 подписей (E1…E13), скобки S1×3 S3×3 S4×3, окно -0.3–218.8 s, t = 73.536 s"
+  }
+ ],
+ "raw": [
+  {
+   "path": "team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-DuaLipa-Levitating-2026-12-18.json",
+   "sha256": "42ebb51a45c563324b0d969868b1c2ac8983098350f1bcb19f934cf1591907be",
+   "what": "экспорт ⤓ JSON (schema pitchline-bounces-v1; exportedAt 2026-12-18T15:58:33.313Z)"
+  },
+  {
+   "path": "team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-analyzer-DuaLipa-Levitating-2026-12-18.json",
+   "sha256": "9d3d37ced37a368cd0fa9fcb1912cfdddcc8778a51f7487aec2e396668d4f475",
+   "what": "дамп window.__pitchlineAnalyzer"
+  },
+  {
+   "path": "team-m/reports/observations/newtracks-2026-12-18/raw/f1-contour-DuaLipa-Levitating.json",
+   "sha256": "8d83516495a86816349ed95afe8bba25aaa5f5b010dca87b9a534ded8e342802",
+   "what": "дамп F1-записи из IDB (TextAppDB_DEV/app_state) для канонического Python-пересчёта 702_1; 9518 points / 1045 segments / 402 notes; createdAt 1797609489710"
+  },
+  {
+   "path": "team-m/reports/observations/newtracks-2026-12-18/raw/console-errors-levitating.log",
+   "sha256": "5cfafafe697f6eb882c3086a69414b5f18b5fe7a86ecf8f922690d41bfb62ae7",
+   "what": "console errors (all session; после reload — 7, из них для Levitating: 3× lrclib.net ERR_NETWORK_CHANGED + mic permission)"
+  },
+  {
+   "path": "team-m/reports/observations/newtracks-2026-12-18/raw/console-warnings-levitating.log",
+   "sha256": "e4bee31a6c927a904d72d43bf3568ac05580972e018475ace176e55fa13f80d0",
+   "what": "console warnings"
+  },
+  {
+   "path": "team-m/reports/observations/newtracks-2026-12-18/raw/browser-probe-timeline-2026-12-18.json",
+   "sha256": "f003eaeaf37966fb8b8f357f85cd9ee71ea71628e0a5abe092b86be2b01c624b",
+   "what": "зонд longtask/lag/memory за прогон TIMELINE-VERIFY (reload→Levitating)"
+  }
+ ],
+ "console": {
+  "since_reload_errors": 7,
+  "breakdown": "auth refresh (1) + mic permission (3) + lrclib.net x3 (Levitating) — известные/безобидные; JS-исключений страницы 0",
+  "new_for_levitating": "3× lrclib.net ERR_NETWORK_CHANGED + 2× mic permission-denied (initFromMic)"
+ },
+ "probe": {
+  "table": "тот же зонд после reload (18:50:44–18:59); окно Levitating: upload 18:57:01, open 18:57:33",
+  "levitating_upload": "longtask 52/327/996/323 мс (18:57:03–18:57:06), lag-дрейф 177/135 мс, heap пик ~384 МБ",
+  "levitating_open": "longtask 146/165/149/58/713/58/89/1551/67/76/111/… мс (18:57:33–18:57:41), из них ключевые 713 мс (18:57:36) и 1551 мс (18:57:39), event-loop drift 1162 мс → ~1.2 с «залипание» интерфейса при открытии трека (новый трек, F1 ещё не в кэше)",
+  "contour_wait": "«Готовлю карту вокала» ~36 с (18:57:33 → F1-запись createdAt 18:58:09.7); после — длинных longtask нет, только 80–150 мс периодически",
+  "verdict": "наблюдение для вопроса OWNER о зависаниях: открытие нового трека даёт блок main thread 1.55 с; импорт ZIP 58 МБ — ~1.0 с; фриза с перезагрузкой не воспроизведено"
+ },
+ "notes": [
+  "ZIP Levitating (57 МБ) импортирован локально через Upload Track/ПОРТ; в каталоге стало ВСЕ ТРЕКИ (2): Johnny Cash — Hurt и Dua Lipa feat. DaBaby — Levitating.",
+  "В экспорте есть события длительностью 21 мс (1 кадр: E6 114.133 ↑, E9 154.283 ↑) — так решил анализатор 702_1 (Lmax=8/G=1/C=3, согласие соседей); это его данные, не мой вывод.",
+  "UI показывает скобки серий только для count>1: S1×3, S3×3, S4×3; одиночные S2/S5/S6/S7 — без скобок (по коду PitchTimeline.tsx: visibleSeries = series.filter(s => s.count > 1)).",
+  "При открытии нового трека плеер на ~2–3 с показал длительность прошлого трека (0:00 / 3:36), затем 3:23 (=203.077 с) — мелкое наблюдение, не влияет на проверку.",
+  "Метрику VJ не считал; ref MIDI не использовался. Следующий шаг — канонический пересчёт 702_1 по raw/f1-contour-DuaLipa-Levitating.json."
+ ]
+}

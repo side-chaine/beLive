@@ -1,0 +1,5210 @@
+{
+ "schema": "centr2-package-v1",
+ "id": "702_1-CENTR2-PACKAGE-2026-12-18",
+ "created_at": "2026-12-18T20:55:00+03:00",
+ "author": "702_1",
+ "purpose": "independent audit/architecture review: lead-line attribution, EXP-01/02/03, PitchLine",
+ "repo": {
+  "remote": "git@github.com:side-chaine/beLive.git",
+  "branch": "pitch-solutions-2026-12-10",
+  "head": "b3d125d86dcc770d276d03f6d5ba57a1dedd4ad7",
+  "dirty_tracked": 261,
+  "dirty_src": 52,
+  "untracked": 2032
+ },
+ "status": "DISCOVERY_PREPARATION; EXP-01/02 NOT RUN; no production code changes",
+ "file_count": 1038,
+ "total_bytes": 81919816,
+ "files": [
+  {
+   "path": "PROMPT-CENTR-2.md",
+   "size": 4827,
+   "sha256": "a5bfd3ec5430486117e876a4d21a0542e01c87d90a2bc36942c13aa4a1be2fb6"
+  },
+  {
+   "path": "README-START.md",
+   "size": 12205,
+   "sha256": "b0dd71b6d4ab75306db65ad4c264e3d0cd5a85476da8bf22541c4462dc1c53f2"
+  },
+  {
+   "path": "code/eslint.config.mjs",
+   "size": 4001,
+   "sha256": "d10f179ef00fb2d9625aa673037603f4a02cc13819f9a6246aead6835f952417"
+  },
+  {
+   "path": "code/index.html",
+   "size": 40329,
+   "sha256": "a6b93db31354aadfe81758a5ad3859c219f9a11d01f014229b51da1f8d74d91d"
+  },
+  {
+   "path": "code/package-lock.json",
+   "size": 354833,
+   "sha256": "ce3bc72bcb00a72cbbbe45d30685cf1a4f99a3a6c1ba2bfa3f83892607368c94"
+  },
+  {
+   "path": "code/package.json",
+   "size": 2705,
+   "sha256": "4226dee914033bc063d1c50d62817c9f4816c8195829b19a62b73a394f9794ed"
+  },
+  {
+   "path": "code/snapshot-r2/MANIFEST.json",
+   "size": 12729,
+   "sha256": "d5fbc0c67f618e8a5f33b5ed7994724aa995e554685b06af384cf61f95244066"
+  },
+  {
+   "path": "code/snapshot-r2/MANIFEST.md",
+   "size": 5915,
+   "sha256": "f7212692536a0d6e616ad22df3d72338cb98bdc7b0d6e7743f9090c97874f94a"
+  },
+  {
+   "path": "code/snapshot-r2/SHA256SUMS.txt",
+   "size": 4087,
+   "sha256": "be691b237a5fb39e1303f5e95eff9a787c5ef75a7577826b2aef69a695763116"
+  },
+  {
+   "path": "code/snapshot-r2/data-index.json",
+   "size": 6602,
+   "sha256": "c4ff38c6a7611405f04e537b30309bcc80e6bfd96ee967479ee494d87354745c"
+  },
+  {
+   "path": "code/snapshot-r2/diffs/src__components__pitchviz__PitchFullscreen.module.css.diff",
+   "size": 704,
+   "sha256": "7e0a36d6fbcc45a78b165e2325bbfb0fe03e3770ae7b8b748567379997ca57e0"
+  },
+  {
+   "path": "code/snapshot-r2/diffs/src__components__pitchviz__PitchFullscreen.tsx.diff",
+   "size": 10644,
+   "sha256": "d631d99ced844ba500a2e78e8349807042b81e9056311def420fab6181c6a2bf"
+  },
+  {
+   "path": "code/snapshot-r2/diffs/src__sandbox702__pitchline____tests____f1-persistent-cache.test.ts.diff",
+   "size": 2650,
+   "sha256": "39c0194089f47fddea94a5b494954e8bc26dcbb7c3c5a1cef6903e1986778038"
+  },
+  {
+   "path": "code/snapshot-r2/diffs/src__sandbox702__pitchline____tests____f1-precompute.service.test.ts.diff",
+   "size": 2211,
+   "sha256": "2143a453669cbdb0145d80a2e35819713865feacc5b6bf83a01921526498c157"
+  },
+  {
+   "path": "code/snapshot-r2/diffs/src__sandbox702__pitchline__f1-persistent-cache.ts.diff",
+   "size": 2985,
+   "sha256": "5b2ac9830f502228f9d4455313ede3e40957856cfe2dad45652c8eba01c2d98e"
+  },
+  {
+   "path": "code/snapshot-r2/diffs/src__sandbox702__pitchline__f1-precompute.service.ts.diff",
+   "size": 4560,
+   "sha256": "43aa12bd4515021751efe0f2c93b8e73e6603cdfdb46102121d079d2526898e7"
+  },
+  {
+   "path": "code/snapshot-r2/diffs/src__sandbox702__pitchline__f1-source.ts.diff",
+   "size": 496,
+   "sha256": "10b0dbf7f6b92ce3a5fe7e9a7e908ee74fa3e6a207b414d7f1f21609b6757e89"
+  },
+  {
+   "path": "code/snapshot-r2/files/src/components/pitchviz/PitchFullscreen.module.css",
+   "size": 1789,
+   "sha256": "39a8e0760c397ef0843c7af56d1c312b27beb27410b424f0eae110eb2ed1b477"
+  },
+  {
+   "path": "code/snapshot-r2/files/src/components/pitchviz/PitchFullscreen.tsx",
+   "size": 8546,
+   "sha256": "8eac81e4445c7f115b7b9a6f2faf7ad28c42f05bff6b3e7ce09ae2d4e4c71021"
+  },
+  {
+   "path": "code/snapshot-r2/files/src/components/pitchviz/PitchTimeline.module.css",
+   "size": 2683,
+   "sha256": "1d34719f28ae300ebfaa6fbf20fb69ac0b79e5e68f7eede0095a43029c9f5eac"
+  },
+  {
+   "path": "code/snapshot-r2/files/src/components/pitchviz/PitchTimeline.tsx",
+   "size": 7666,
+   "sha256": "2cafa8ec9526880b984d3c55a35162121033105d17d967fb2c933e0052d81e4b"
+  },
+  {
+   "path": "code/snapshot-r2/files/src/components/pitchviz/__tests__/pitch-fullscreen-timeline.test.tsx",
+   "size": 2047,
+   "sha256": "750ad324df9a1359bd6c50f9db50284f26db18ebff5f7d54c3590f3a608b3db4"
+  },
+  {
+   "path": "code/snapshot-r2/files/src/sandbox702/__tests__/r2.test.ts",
+   "size": 8547,
+   "sha256": "129328d98af00a3a6d6d8399c38787c552e21cb55bae90974800c900bc7234bb"
+  },
+  {
+   "path": "code/snapshot-r2/files/src/sandbox702/pitchline/__tests__/f1-persistent-cache.test.ts",
+   "size": 5450,
+   "sha256": "05c6d1e98be59a7418acf22e3ee0a39b2844e3318974d92c9c0b7430eb55ced6"
+  },
+  {
+   "path": "code/snapshot-r2/files/src/sandbox702/pitchline/__tests__/f1-precompute.service.test.ts",
+   "size": 9702,
+   "sha256": "ae64587afa4fa48a5cd11dff40afeea2bedd4a0cd99badb601ededd003aeba74"
+  },
+  {
+   "path": "code/snapshot-r2/files/src/sandbox702/pitchline/__tests__/f1-source.test.ts",
+   "size": 6043,
+   "sha256": "29387f36e32dd0128f1ca7fdb4ecf82a228ecdac9329a580f7a06974e9765ea8"
+  },
+  {
+   "path": "code/snapshot-r2/files/src/sandbox702/pitchline/__tests__/octave-bounce-analyzer.test.ts",
+   "size": 3369,
+   "sha256": "625292c9e66dd9c4b0eeb61040e59c13414d0a43fb8383be3a2c48761a5d2668"
+  },
+  {
+   "path": "code/snapshot-r2/files/src/sandbox702/pitchline/buildContour.ts",
+   "size": 5540,
+   "sha256": "6aad1aac756d01227d6acb11c9b005061f0327560131b549128bcccff249ee46"
+  },
+  {
+   "path": "code/snapshot-r2/files/src/sandbox702/pitchline/f1-persistent-cache.ts",
+   "size": 5921,
+   "sha256": "5eb4228111ddc384f00eeb6989facc34eb88106a55466ae49c8fe92d01c92b9b"
+  },
+  {
+   "path": "code/snapshot-r2/files/src/sandbox702/pitchline/f1-precompute.service.ts",
+   "size": 8443,
+   "sha256": "b01a2a2c31bbe9c3f033bed2a9055f2027e2f5a4e8136897973ce6680938a446"
+  },
+  {
+   "path": "code/snapshot-r2/files/src/sandbox702/pitchline/f1-source.ts",
+   "size": 5641,
+   "sha256": "76a67a6bc29437d726f84bc0a7e2fb53578e7c78ee49305209c6d67b9349890a"
+  },
+  {
+   "path": "code/snapshot-r2/files/src/sandbox702/pitchline/octave-bounce-analyzer.ts",
+   "size": 10576,
+   "sha256": "47f68ff1d73628787afccc124d5ff0bd727bddd8b5c15d510fc8e8db993325ed"
+  },
+  {
+   "path": "code/snapshot-r2/files/src/sandbox702/upcoming-notes.ts",
+   "size": 53089,
+   "sha256": "ec4e4f900e7fbe27017e9396760c5ee1a1dd732a0d1b8e5c5e8c0f646045ccf4"
+  },
+  {
+   "path": "code/snapshot-r2/files/team-m/reports/quality-gate/octave-jumps-2026-12-18/C2-FREEZE-2026-12-18.json",
+   "size": 2014,
+   "sha256": "96ba42b53ef30c38d3e6f159925a7aaebd3b13e1b36199d3267245c270da585d"
+  },
+  {
+   "path": "code/snapshot-r2/files/team-m/reports/quality-gate/octave-jumps-2026-12-18/OCTAVE-JUMPS-PREREG-2026-12-18.json",
+   "size": 7193,
+   "sha256": "cfea7d90fe0e99c7ad1bf4e9158e614c4c1958671743cfd717c844ce81026f94"
+  },
+  {
+   "path": "code/snapshot-r2/files/team-m/reports/quality-gate/octave-jumps-2026-12-18/OCTAVE-REF-ANOMALIES-2026-12-18.json",
+   "size": 7425,
+   "sha256": "826c4307fe3abbc6f5a05a5dbb7830551a97649e7ed3b684bb7659605b45e0cd"
+  },
+  {
+   "path": "code/snapshot-r2/files/team-m/reports/quality-gate/octave-jumps-2026-12-18/vj_metric_v2.py",
+   "size": 27221,
+   "sha256": "00416fd7775abfe5774882a4c916803a863e85b16ee8104244028398cae3c147"
+  },
+  {
+   "path": "code/snapshot-r2/files/team-m/reports/quality-gate/octave-jumps-2026-12-18/vj_newtrack_check.py",
+   "size": 4871,
+   "sha256": "28a8dd7b1b8ffbfbb355157ec02554ad1c45284b1b075d3a057d0f7114016251"
+  },
+  {
+   "path": "code/snapshot-r2/files/team-m/reports/upper-fix-2026-12-17/scratch/build/base.mjs",
+   "size": 34218,
+   "sha256": "5dcb1fe6ba236ef55093aaacee7d46e263382b6dcb0b79bdefa616d94138710b"
+  },
+  {
+   "path": "code/snapshot-r2/untracked-files.jsonl",
+   "size": 316533,
+   "sha256": "43255aba64ca8d6b5d419003a48303339c9519be2b58b32ebc83db7e93f7f7f3"
+  },
+  {
+   "path": "code/src/App.tsx",
+   "size": 17212,
+   "sha256": "71464973a81f3aa13315f434850bfaa13bee5d97f103cd244d62d46d46b7929c"
+  },
+  {
+   "path": "code/src/Concert/.gitkeep",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "code/src/Json/.gitkeep",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "code/src/Karaoke/.gitkeep",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "code/src/Rehearsal/.gitkeep",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "code/src/Rehearsal/bridge/rehearsal-trigger.bridge.ts",
+   "size": 19382,
+   "sha256": "4eeb75fb54c7d39eb3aecf8e1da717b92d03a363b1c4029b8117485ffa76c876"
+  },
+  {
+   "path": "code/src/Rehearsal/bridge/sync-primitives.ts",
+   "size": 6492,
+   "sha256": "22982bca94e7736b324db33e1b917546fd014776e1191b88c635aaba57cd0b49"
+  },
+  {
+   "path": "code/src/Rehearsal/services/deep-link.service.ts",
+   "size": 3830,
+   "sha256": "a41378ac9d58b6cff8c53c8612f734bfe9a9bfd504672843912f4ff40c303af5"
+  },
+  {
+   "path": "code/src/Rehearsal/services/peer-connection.ts",
+   "size": 8698,
+   "sha256": "daa63db35e4bd3f3ab7eeeb99bccdd58b164bb05b005706feded2b1e249b9afa"
+  },
+  {
+   "path": "code/src/Rehearsal/services/signaling-client.ts",
+   "size": 2351,
+   "sha256": "20308a2cfae300410f5620e3fabf9f72489d2f31a1ecd11d7d317591f26c13a7"
+  },
+  {
+   "path": "code/src/Rehearsal/store/rehearsal-session.store.ts",
+   "size": 1565,
+   "sha256": "72637373969cc051b1c3a7c862ebd17b5583e1c1e78434f9ed48d5729ba158aa"
+  },
+  {
+   "path": "code/src/Rehearsal/types/protocol.types.ts",
+   "size": 2290,
+   "sha256": "941eca7079646b976721be8be5f23828fd3e4fc9edfa475912a4b0c17760a6a4"
+  },
+  {
+   "path": "code/src/Rehearsal/workers/clock-scheduler.worker.ts",
+   "size": 625,
+   "sha256": "24681cc82b93d866d46ed01b47dc45ea8ad9ca1251c19baea2fc6286f15c4cff"
+  },
+  {
+   "path": "code/src/__smoke__/gate-b-persistence.smoke.test.ts",
+   "size": 2885,
+   "sha256": "2a9d18685a99f81aef0e5b33719de2f44fde2a3e8a15ab5f3ca81592e1d33445"
+  },
+  {
+   "path": "code/src/__tests__/build-sha.test.ts",
+   "size": 562,
+   "sha256": "ef4fbe340b238878cb47e025d6896d28c675a4ed2dd3ccbfb2662d3dd01acb74"
+  },
+  {
+   "path": "code/src/a8-probe.tsx",
+   "size": 1321,
+   "sha256": "ee901ae5bd00aae4249e453a4903dcd6e6adcc3f0e59260282832f62ea49ec7b"
+  },
+  {
+   "path": "code/src/assets/.gitkeep",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "code/src/assets/welcome-original.png",
+   "size": 14491,
+   "sha256": "1a3892e065aa7109998442aaa9689558eef854bb751ffd6c69af93521076e9df"
+  },
+  {
+   "path": "code/src/assets/welcome-splash.mp4",
+   "size": 1529904,
+   "sha256": "75f1992d123668de11a751152143525ebcf2515ff6aceb2e0f7e2f646d779d44"
+  },
+  {
+   "path": "code/src/audio/audio-facade-v3.test.ts",
+   "size": 14271,
+   "sha256": "9339b38ed511f64bd4179bcfba52cc118853d4674b5d845f98414d5f682e9fed"
+  },
+  {
+   "path": "code/src/audio/core/audioContext.ts",
+   "size": 994,
+   "sha256": "0c5f25c9e2aa8586d965456cbc16dbd8d40aaf1054615328b3a19a7098fe4fbb"
+  },
+  {
+   "path": "code/src/audio/engine-v3/__tests__/BpmSwitchRace100.test.ts",
+   "size": 10421,
+   "sha256": "c8391fc4fc354d5796e24ebbe3995ec7a81874d852bcc222950cf1201a6be6b6"
+  },
+  {
+   "path": "code/src/audio/engine-v3/__tests__/HybridClock.test.ts",
+   "size": 3048,
+   "sha256": "3d4b6a64d70c0c956ab294cd0c36fa6b420e593d921e5bbec61bca916307dde7"
+  },
+  {
+   "path": "code/src/audio/engine-v3/__tests__/LoopEngineV3.test.ts",
+   "size": 2944,
+   "sha256": "1686bd0695678803fdbe19bcd225792939ab4f4161562808cd9c1d0ebd0c5aae"
+  },
+  {
+   "path": "code/src/audio/engine-v3/__tests__/TransportV3.test.ts",
+   "size": 3941,
+   "sha256": "c33258d905e2eaca4ee2f3badd21a719eb0161b3a9d60095d3a028b9f15690ad"
+  },
+  {
+   "path": "code/src/audio/engine-v3/__tests__/V3DataInterceptor.rollback.test.ts",
+   "size": 6895,
+   "sha256": "96dd1e323daa7f09b8343e5f6b75fbf5214efd44b0aa9dd8e160d4afd23e4a21"
+  },
+  {
+   "path": "code/src/audio/engine-v3/__tests__/V3StatePublisher.test.ts",
+   "size": 6078,
+   "sha256": "15a6bfb81bb47f2a2109604063e9a355d7fa1ad179d7f62ec14c098eff550d4e"
+  },
+  {
+   "path": "code/src/audio/engine-v3/__tests__/VendorTemporalMap.test.ts",
+   "size": 12782,
+   "sha256": "862d6ddd5cb5ed6086239e1d705e163c00ee1959b0b49aea59a70e32efa600c9"
+  },
+  {
+   "path": "code/src/audio/engine-v3/__tests__/mockAudioContext.ts",
+   "size": 2844,
+   "sha256": "3ec09a1c6cb252dafa921af6fd4b08b38aafa289f35344e55a396855ad017475"
+  },
+  {
+   "path": "code/src/audio/engine-v3/core/HybridClock.ts",
+   "size": 6840,
+   "sha256": "25033c3a3aa7831578f4b5efcb504fd6583148da651fd6edd538ad6c6b51abba"
+  },
+  {
+   "path": "code/src/audio/engine-v3/core/StemOrchestrator.ts",
+   "size": 5226,
+   "sha256": "4c30091960f2341ae3de6560629eca07f827623233394b4c7a8d7044a2e193a8"
+  },
+  {
+   "path": "code/src/audio/engine-v3/core/TransportV3.ts",
+   "size": 13701,
+   "sha256": "079e9f59f37abe8c8dde9501a0d7365ec6a7ca26f14c1f479d06638de5a32fd6"
+  },
+  {
+   "path": "code/src/audio/engine-v3/core/types.ts",
+   "size": 175,
+   "sha256": "d40df4f24883b2cbc9fd7b4e31c9c8c0bd8444a9fddf7e9f4ea8630ca818e41d"
+  },
+  {
+   "path": "code/src/audio/engine-v3/diagnostics/286-007-E1E7-RESULT.json",
+   "size": 3092,
+   "sha256": "fc8e661f83be858a07e4b98f1137958b4c0f1f762304316595514fa48686f914"
+  },
+  {
+   "path": "code/src/audio/engine-v3/diagnostics/286-007-SHA-MANIFEST.json",
+   "size": 5880,
+   "sha256": "33d589acd0d95d3881e845c471b9765d01647d37a22c85ed6eaf0fbfe45fd7d3"
+  },
+  {
+   "path": "code/src/audio/engine-v3/diagnostics/289-007-PROV2-PRERUN-MANIFEST.json",
+   "size": 4999,
+   "sha256": "7ab6d9aa15da990d6334e87f630a449410f59759722ac50d0e88cd8e80617fa6"
+  },
+  {
+   "path": "code/src/audio/engine-v3/diagnostics/DuplicateAudioRouteChecker.ts",
+   "size": 3640,
+   "sha256": "739ddd6a7510a459487deacd7d65f1e84d812d4231d2f3387cf1a2fc792b0444"
+  },
+  {
+   "path": "code/src/audio/engine-v3/diagnostics/MANIFEST-v6.32.2.json",
+   "size": 1721,
+   "sha256": "2ce1c25c999b89ef01d4160a9e775b1611ba57261983b6f2eb03a1f0d1221fce"
+  },
+  {
+   "path": "code/src/audio/engine-v3/diagnostics/MANIFEST-v6.32.3-audit-r2.json",
+   "size": 2584,
+   "sha256": "0614f3f2973ec920da362fd9744a7d1658ada7fcbcc8c02d07b6c3dae1570fb0"
+  },
+  {
+   "path": "code/src/audio/engine-v3/diagnostics/MANIFEST-v6.32.3-audit.json",
+   "size": 2288,
+   "sha256": "3f72a4325bc9d3f97f9e867e169126ae72347bd7233583e995fb2932023366ea"
+  },
+  {
+   "path": "code/src/audio/engine-v3/diagnostics/__tests__/DuplicateAudioRouteChecker.test.ts",
+   "size": 4608,
+   "sha256": "dada4005d62795bfb692f28f1c9ee32b6fadbb50fe5d0b3a77629d0395b892b7"
+  },
+  {
+   "path": "code/src/audio/engine-v3/diagnostics/__tests__/block-b-r4-fixtures/duplicate-row.json",
+   "size": 1731,
+   "sha256": "4b2000a49eea7d3e43730edd268726882f0d12a20ae044d452c283a9316de1da"
+  },
+  {
+   "path": "code/src/audio/engine-v3/diagnostics/__tests__/block-b-r4-fixtures/leakage.json",
+   "size": 607,
+   "sha256": "e2ee992f25bd9f95ba1f1577a066f4b9c716e3432ea9ce0a8b9706553a2dcd55"
+  },
+  {
+   "path": "code/src/audio/engine-v3/diagnostics/__tests__/block-b-r4-fixtures/missing-marker.json",
+   "size": 434,
+   "sha256": "30bfb1b7d797d0af2435b615d8f513bc5ab7dd5e7a17c8c47cb7698d1abcd462"
+  },
+  {
+   "path": "code/src/audio/engine-v3/diagnostics/__tests__/block-b-r4-fixtures/mixed-condition.json",
+   "size": 601,
+   "sha256": "613b2aa22c56559d519ddaacaa4a4435553912186775c4414a0e24e8a0f02be9"
+  },
+  {
+   "path": "code/src/audio/engine-v3/diagnostics/__tests__/block-b-r4-fixtures/no-output.json",
+   "size": 595,
+   "sha256": "a52523ea93c2430f7e8af3a65a02f8d6f2bb7b82187f03068b6b9961be03d7f7"
+  },
+  {
+   "path": "code/src/audio/engine-v3/diagnostics/__tests__/block-b-r4-fixtures/process-zero.json",
+   "size": 601,
+   "sha256": "b37b2cb666a23b20be9a01e3245088fc6f3a24e25f56a6d7ea275b3de2bec579"
+  },
+  {
+   "path": "code/src/audio/engine-v3/diagnostics/__tests__/block-b-r4-fixtures/valid.json",
+   "size": 601,
+   "sha256": "cf6092a23ca587dd5a5cd17610415ddf4db13c3459b4b268a41f0e21d8810d6e"
+  },
+  {
+   "path": "code/src/audio/engine-v3/diagnostics/_archive/old-harness-v67-to-v632.1.tar.gz",
+   "size": 239070,
+   "sha256": "574830b429534a2362ae6b12a633c744bb19373f17bd27682f3d2442c4d0913b"
+  },
+  {
+   "path": "code/src/audio/engine-v3/index.ts",
+   "size": 2819,
+   "sha256": "69ff02f31602e2e8f065e612eae4f6b838f7b95a9bf02bbc692190a470e848e7"
+  },
+  {
+   "path": "code/src/audio/engine-v3/integration/AudioCrashModal.tsx",
+   "size": 2080,
+   "sha256": "ed2fb97d2ef328e36ee1cf414919aec71a918451d29cfb66b18e8a2fabd1e751"
+  },
+  {
+   "path": "code/src/audio/engine-v3/integration/DuckGuardV3Native.ts",
+   "size": 2807,
+   "sha256": "51e7027f98b9c423d7901f769f1cf782285c42e64b5218ba008a88513a9889ac"
+  },
+  {
+   "path": "code/src/audio/engine-v3/integration/LoopEngineV3.ts",
+   "size": 3551,
+   "sha256": "edd72e26d5da90f5aa6b6602e3725b6f6b180503afef95ac8ae9a35d2426f9f2"
+  },
+  {
+   "path": "code/src/audio/engine-v3/integration/StemDegradedBanner.tsx",
+   "size": 4736,
+   "sha256": "dda786c588e710cca8326c16746ec4d64456bbcb28da728a7e2baeb7a00b0ef9"
+  },
+  {
+   "path": "code/src/audio/engine-v3/integration/V3DataInterceptor.ts",
+   "size": 16592,
+   "sha256": "fd4fb093b6eaa1e2a29aed889250edc70dbd4a6b51b03848aeeb1bdfc2734744"
+  },
+  {
+   "path": "code/src/audio/engine-v3/integration/V3StatePublisher.ts",
+   "size": 12013,
+   "sha256": "a3307b66ddf6ee00be73e3797f43629a64727f6e00d3f8d339c7e8b453c2e35c"
+  },
+  {
+   "path": "code/src/audio/engine-v3/integration/__tests__/StemDegradedBanner.test.tsx",
+   "size": 2745,
+   "sha256": "e56dbc1bd3dba41f334370aa0a559204eddcdd7f36cc6c9ece2c2c3d8e687b9d"
+  },
+  {
+   "path": "code/src/audio/engine-v3/integration/__tests__/useStemDegradation.test.tsx",
+   "size": 3903,
+   "sha256": "f5f80e58456a705304a63594e2b9a06168dcf82f68d36a28287d04f3688d60fa"
+  },
+  {
+   "path": "code/src/audio/engine-v3/integration/useAudioContextHealth.ts",
+   "size": 788,
+   "sha256": "7893ff096cbbeee53e7877f0f1c0c6c44d75f157e1bb6169677b1785da0ee758"
+  },
+  {
+   "path": "code/src/audio/engine-v3/integration/useStemDegradation.ts",
+   "size": 4099,
+   "sha256": "75dbf5c33a0eca5cf4eeb9510c66ca2cd73f41c0234dab5da6b0e159a969bd80"
+  },
+  {
+   "path": "code/src/audio/engine-v3/monitor/AutoMixController.ts",
+   "size": 4224,
+   "sha256": "75ec198fdd8a975709e4cdf9c65275a92c43c7d3c06be0b38ee84c334deb4d2a"
+  },
+  {
+   "path": "code/src/audio/engine-v3/monitor/DeviceManager.ts",
+   "size": 9375,
+   "sha256": "a5825081341b860a04ac41ed3d611c54392174d2f58bf0aea0e0b053cad35cc0"
+  },
+  {
+   "path": "code/src/audio/engine-v3/monitor/MonitorEngine.ts",
+   "size": 13171,
+   "sha256": "ecfff12b7ec85e97d8bdae84044583c5cddec981ab92d2a1c9e7a0cfb70ee756"
+  },
+  {
+   "path": "code/src/audio/engine-v3/monitor/MonitorRouter.ts",
+   "size": 15716,
+   "sha256": "b7cb68db49fe2087ed8cb558265aa62f505e6cf3b6c8e535c713989b641a46b2"
+  },
+  {
+   "path": "code/src/audio/engine-v3/monitor/PulseCalibrator.ts",
+   "size": 4244,
+   "sha256": "19c7bc0fa044210b373cb88d0f10804ab68b9e6a7f815115334ba665052fff86"
+  },
+  {
+   "path": "code/src/audio/engine-v3/monitor/__tests__/MonitorAwaken.test.ts",
+   "size": 10084,
+   "sha256": "45d0af54ace718021976e0943312276e7e4724949884a04ea447abb2171edd87"
+  },
+  {
+   "path": "code/src/audio/engine-v3/pipeline/HybridLoopStrategy.ts",
+   "size": 1265,
+   "sha256": "c8a9a1d49aaa7278ab3cd2cfdac2bbf48f0caea047683a7065b3715f5f84c8a5"
+  },
+  {
+   "path": "code/src/audio/engine-v3/pipeline/HybridPipelineService.ts",
+   "size": 39961,
+   "sha256": "956013d7bcaa58b41ab34994a83885b850f2b7740baa231302970d7abff5b5ee"
+  },
+  {
+   "path": "code/src/audio/engine-v3/pipeline/IPipelineController.ts",
+   "size": 2185,
+   "sha256": "21307f6aa85e684e582613def0630fbb66eb48422e5308378546b9a222457fa9"
+  },
+  {
+   "path": "code/src/audio/engine-v3/pipeline/StemChain.ts",
+   "size": 5303,
+   "sha256": "9a1e07c14492f09af5c81d06f0cca194d59562c56772e16384f80a0e1ab4bd6c"
+  },
+  {
+   "path": "code/src/audio/engine-v3/pipeline/StretchInstance.ts",
+   "size": 15259,
+   "sha256": "fb162728c245de43eaf6635e01e4851e0ee96dd6910a703b1ed62c8b0066d531"
+  },
+  {
+   "path": "code/src/audio/engine-v3/pipeline/StretchInstancePool.ts",
+   "size": 10359,
+   "sha256": "a184e1d7c85a8df3193a9a6648b8497cce512aefa38377b18d7948403c43d2f5"
+  },
+  {
+   "path": "code/src/audio/engine-v3/pipeline/__tests__/BusFader18.test.ts",
+   "size": 29164,
+   "sha256": "3f8a326a9e8c64e07300415134d8dadd05793044201216f4cb7002b3ffc3bc1e"
+  },
+  {
+   "path": "code/src/audio/engine-v3/pipeline/__tests__/StretchInstance.chunkedLoad.test.ts",
+   "size": 3604,
+   "sha256": "4fce333c4b03f5440dc6a0ccc545aadf9978b61ad66267f7e5990fb2057d806b"
+  },
+  {
+   "path": "code/src/audio/engine-v3/pipeline/__tests__/VocalTap.test.ts",
+   "size": 8091,
+   "sha256": "3a80c820a36927c22cd6b8252c76486f2a109333c094c55fcb1fbce60fdca912"
+  },
+  {
+   "path": "code/src/audio/engine-v3/services/MicSourceV3.ts",
+   "size": 4414,
+   "sha256": "f834e8f3e1355dfc49eba880ba9174c3e66787cd15a5ef967d64dff509ed3bb3"
+  },
+  {
+   "path": "code/src/audio/engine-v3/services/RateThrottler.ts",
+   "size": 2343,
+   "sha256": "d29f22d54a8e06f0e567b8e90927da3f959c5374b832d0727437c70f58fe34b8"
+  },
+  {
+   "path": "code/src/audio/engine-v3/stems/StemPlayerV3.ts",
+   "size": 12434,
+   "sha256": "27398620109dff7a0df8efb583b6943960c65531ab2e3783e788e4dbd1d4573a"
+  },
+  {
+   "path": "code/src/audio/engine-v3/vendor/SignalsmithStretch.mjs",
+   "size": 127855,
+   "sha256": "6ddd7da4c10e9f0e2ac431766295609eb40478e5b057c4953dcad8d87b70026f"
+  },
+  {
+   "path": "code/src/audio/engine-v3/vendor/SignalsmithStretch.mjs.d.ts",
+   "size": 1075,
+   "sha256": "e8c8e6d1aafcadd8f879b3418c0936bcdf18b70eb16dc53d5f72c642fbaaa044"
+  },
+  {
+   "path": "code/src/audio/pitch/__tests__/pitch-engine-modes.test.ts",
+   "size": 7967,
+   "sha256": "b24dfca9c83510e8818ca01161e9b7c4970de17da5fed24393f4942e7dde3326"
+  },
+  {
+   "path": "code/src/audio/pitch/__tests__/truth-metrics.test.ts",
+   "size": 9097,
+   "sha256": "947676c3031506b5fc4dfba07d71a67c3f35e6f65b2e6c6b37e174e92b54e4bb"
+  },
+  {
+   "path": "code/src/audio/pitch/__tests__/truth-parity.test.ts",
+   "size": 1500,
+   "sha256": "1da278fba476ca0b531dd102b3c111bc12dc1dd5d8082d97c6424e397fe0ff85"
+  },
+  {
+   "path": "code/src/audio/pitch/note-quantizer.ts",
+   "size": 2346,
+   "sha256": "9c3e3ee7cff58fd6e2f12d9128e7f49898696d1dc062391ba45b79e019f417b7"
+  },
+  {
+   "path": "code/src/audio/pitch/note-tracker.ts",
+   "size": 5177,
+   "sha256": "1a017053d5d42194d7ef08545894098c8ce2c71da062b94718885a22f7f85d4f"
+  },
+  {
+   "path": "code/src/audio/pitch/octave-shift.ts",
+   "size": 3912,
+   "sha256": "48a2c26ebc525a07d1dcba4293595ffdc7c6471f533f789fb7cca989314aa27d"
+  },
+  {
+   "path": "code/src/audio/pitch/pitch-engine.ts",
+   "size": 13139,
+   "sha256": "758eb65357563e052acc71d658cfb9f04ae9124a4c3f68978ee1403afef33b67"
+  },
+  {
+   "path": "code/src/audio/pitch/pitch-visual-bridge.ts",
+   "size": 949,
+   "sha256": "fabd62e7bc952839ebd1f2cd100e4aa3835e602631a5554a55442d3ad24b4e8f"
+  },
+  {
+   "path": "code/src/audio/pitch/reference-service.ts",
+   "size": 5963,
+   "sha256": "505c58d64f0a68a11316529a6188cab193ff5afd47cde1e3f0631eefb5896f96"
+  },
+  {
+   "path": "code/src/audio/pitch/ring-buffer.ts",
+   "size": 1426,
+   "sha256": "3691319b32e785175f0ab624f8795027e074622851b41efa05ff8f68e5298e6f"
+  },
+  {
+   "path": "code/src/audio/pitch/truth-frame.ts",
+   "size": 6471,
+   "sha256": "a81f7a8e1b262271aa5d22e06be47f6a06230c9dc5c50e95a285ceaea163f059"
+  },
+  {
+   "path": "code/src/audio/pitch/truth-metrics.ts",
+   "size": 8781,
+   "sha256": "c463b4664454bfbbebd299d7d6e012dc9a4538365b8ff4d4c9d4b9532378ff27"
+  },
+  {
+   "path": "code/src/audio/pitch/types.ts",
+   "size": 3886,
+   "sha256": "3ae35d8acc2ccf3151b27558557908621d46ba83a4679447ce48531148f533f2"
+  },
+  {
+   "path": "code/src/audio/pitch/yin-detect.ts",
+   "size": 5423,
+   "sha256": "fc8c7884388a350f137453cbcf30a6c9f884aa17eba41eab4d4dddaba044d2fa"
+  },
+  {
+   "path": "code/src/audio/pitch/yin-processor.js",
+   "size": 6472,
+   "sha256": "1dbafde1d2306886dbac0f282b67d28e51b2317001c9b2024db297702208f0be"
+  },
+  {
+   "path": "code/src/audio/transport-control.ts",
+   "size": 1042,
+   "sha256": "27717ec4bb7698abd09b2d0947a529103f8a41077c18676f14b706529d8d8251"
+  },
+  {
+   "path": "code/src/avatar/AvatarEngine.tsx",
+   "size": 1025,
+   "sha256": "9f4626e9b5117792a99b34654116894c797557df9f76255cb9b0cb4532d9e854"
+  },
+  {
+   "path": "code/src/avatar/FallbackAvatar.tsx",
+   "size": 4589,
+   "sha256": "9f49920cb53f7c1ab3e505d878c6487dd94c4a5bc2a3fe785da56567d0959432"
+  },
+  {
+   "path": "code/src/avatar/FullAvatar.tsx",
+   "size": 6079,
+   "sha256": "c909145850caca4c95042e5e8a27ab1f46438cff371031d714de6a8d85b27d64"
+  },
+  {
+   "path": "code/src/avatar/avatar.assets.ts",
+   "size": 2487,
+   "sha256": "e8a9653448636a1c2596cc37394eb648a436c237ef60af460e2c23e3413be73b"
+  },
+  {
+   "path": "code/src/avatar/avatar.css",
+   "size": 4531,
+   "sha256": "79d74c4e06e1ad60912559dd5e23fe7b74340e4a92482c23bc0bcc1a341c8900"
+  },
+  {
+   "path": "code/src/avatar/avatar.store.ts",
+   "size": 1033,
+   "sha256": "cabf807be2e5b2ff372cca79416668cce89bb7696d47bdc44c717a4bb32e8ee8"
+  },
+  {
+   "path": "code/src/backend/.gitkeep",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "code/src/backgrounds/ConcertBackground.ts",
+   "size": 2027,
+   "sha256": "05fe72c768d3c681868fb6ad7aeab163b89df0a9c2560c8c1545436f4d6ca446"
+  },
+  {
+   "path": "code/src/backgrounds/KaraokeBackground.ts",
+   "size": 2126,
+   "sha256": "754b13f86d7c034b2135fda75cc0b5053a05dda9e4bba80116cb0768cdc1f26d"
+  },
+  {
+   "path": "code/src/backgrounds/RehearsalBackground.ts",
+   "size": 21827,
+   "sha256": "f3da944c76153f73728c47fae7c73df712b11c0363a287591416b2cfc4028663"
+  },
+  {
+   "path": "code/src/backgrounds/backgroundConfig.ts",
+   "size": 3066,
+   "sha256": "d3599466d4b76485b817ceaad5b8c2300e3efebd77887da0e463eaf19bfd4c41"
+  },
+  {
+   "path": "code/src/billy/BillyMessageRenderer.css",
+   "size": 901,
+   "sha256": "aa1b96ca78c8607fa3c7ffc9e3276069ac5aed869df372ebbbd5c56284df26fb"
+  },
+  {
+   "path": "code/src/billy/BillyMessageRenderer.tsx",
+   "size": 2731,
+   "sha256": "180169416038deafc4115d65c188b7a18b13086589b9b39fe240c1a9cdbd16cf"
+  },
+  {
+   "path": "code/src/billy/__tests__/billy-controller.test.ts",
+   "size": 11134,
+   "sha256": "06c1a0b7caf11bc572b53576b1846d28c597823ff42d4b511298a8dfce0e0c7f"
+  },
+  {
+   "path": "code/src/billy/billy-controller.ts",
+   "size": 8472,
+   "sha256": "a874dcf7414b51023aaed5ffcb90cd942ce5eb5ab862a7aa7791cf4a70c3d42a"
+  },
+  {
+   "path": "code/src/billy/billy-runtime.store.ts",
+   "size": 3158,
+   "sha256": "45b7b5efba040c0e2d4abfe829c2ed186a5f39cf00b464a274e9ce68309f150d"
+  },
+  {
+   "path": "code/src/billy/billy-runtime.ts",
+   "size": 4857,
+   "sha256": "685ad7dc160af86949d8bb86a6e6ddd2aba8ab02a013862ae2f42eea0ac9ef04"
+  },
+  {
+   "path": "code/src/billy/billy.constants.ts",
+   "size": 6373,
+   "sha256": "d0fab234010b79d262100ab86f06435ca75db1fdad96277c803df0deafd332d7"
+  },
+  {
+   "path": "code/src/billy/billy.service.ts",
+   "size": 2523,
+   "sha256": "b1c113d62f0b49282a582e63986073790f345b4854981f89a7943dae6eb16fe0"
+  },
+  {
+   "path": "code/src/billy/context-builder.ts",
+   "size": 1321,
+   "sha256": "cf96050eb1594dd3d7ed94d9f9d9a0d40975210500de6d8d4104766a816a849d"
+  },
+  {
+   "path": "code/src/billy/skill-registry.ts",
+   "size": 774,
+   "sha256": "a5c200fbd96a4f45eead111728b4b18a1d3e6a341f0ab01e9f115f022cd41998"
+  },
+  {
+   "path": "code/src/billy/skills/scout.skill.ts",
+   "size": 1915,
+   "sha256": "12dcf2e48583dd2c71ccf25ee89da531c9e467e2a324780e7a74f0db486e1a18"
+  },
+  {
+   "path": "code/src/billy/types.ts",
+   "size": 629,
+   "sha256": "72e558fdf030b5908da3dea208413005eb02ba1f6215d2ac842c59cde3f91f2d"
+  },
+  {
+   "path": "code/src/blocks/bridge/blockEditor.service.ts",
+   "size": 5794,
+   "sha256": "fc23282dd7d3656c0d7ccddcce0a88acc89e94710f83b3a7b15d22236d3a2d66"
+  },
+  {
+   "path": "code/src/blocks/bridge/postUploadFlow.test.ts",
+   "size": 10367,
+   "sha256": "3bfe1081888245ca3f96e54f2c3bb31d8de8e2630f44236ab4c8b055107d3fe9"
+  },
+  {
+   "path": "code/src/blocks/bridge/postUploadFlow.ts",
+   "size": 4595,
+   "sha256": "e39b8858e40fa10052ba78bee83c6e5edf9fdd79b5045fb85234cfef2bc45c1a"
+  },
+  {
+   "path": "code/src/blocks/c36/__tests__/apply.test.ts",
+   "size": 4712,
+   "sha256": "b3aee89904721b0083a53d778c42f617def3eb75f049b28ecf75918e7903de95"
+  },
+  {
+   "path": "code/src/blocks/c36/__tests__/attribution.test.ts",
+   "size": 4463,
+   "sha256": "2c5e8bddad3638f485947a13bd36aa2a381bdf9adc1c9841bb88b687c681af38"
+  },
+  {
+   "path": "code/src/blocks/c36/__tests__/bl048-guard-contract.test.ts",
+   "size": 5784,
+   "sha256": "f6945cdf80ee362eb4fa8f9fb0fccc685838802889acb6e2ac7a5653a514b583"
+  },
+  {
+   "path": "code/src/blocks/c36/__tests__/bl049.test.ts",
+   "size": 7297,
+   "sha256": "a5c55b8c72b8bbe1c7a2fd1eda20eddf4f4b7d3d00ebbbe5a069598d07b9615b"
+  },
+  {
+   "path": "code/src/blocks/c36/__tests__/bl050-full.test.ts",
+   "size": 9840,
+   "sha256": "2a02e42409d0c82c059b154f23c4353eb2e70352dffbf2168d51b679334491e1"
+  },
+  {
+   "path": "code/src/blocks/c36/__tests__/bl050-lite-rule-d.test.ts",
+   "size": 2993,
+   "sha256": "a4b028a2441add43adeaf4bf525d8cbe1884857b6ef9ce14f2a3b911aa0e0351"
+  },
+  {
+   "path": "code/src/blocks/c36/__tests__/controls.test.ts",
+   "size": 8243,
+   "sha256": "4a350776b0da0c6eb77f840d87a4c90033eda0b52463d041beda71f9494dc828"
+  },
+  {
+   "path": "code/src/blocks/c36/__tests__/dumps/metallica-i-disappear.json",
+   "size": 18896,
+   "sha256": "a7a3866e53a6e2a41c7376e22b397acd060c0587d275eabdf5d1092d0ebee151"
+  },
+  {
+   "path": "code/src/blocks/c36/__tests__/dumps/metallica-the-unforgiven-ii.json",
+   "size": 25273,
+   "sha256": "61a0c4ed9dae55e658c8bb391f0fb1dbc4850722edc782463e2b69f02fa11518"
+  },
+  {
+   "path": "code/src/blocks/c36/__tests__/dumps/mj-real.json",
+   "size": 14495,
+   "sha256": "9ae5557cfe3f1c3ab93a2437540d172452202ec55ee2d166fb11794def842f75"
+  },
+  {
+   "path": "code/src/blocks/c36/__tests__/dumps/runaway.json",
+   "size": 10772,
+   "sha256": "d71a0e43e7cf1e3b2ff02daecdf593b31879f093c0de71725aade2bc6f4281d2"
+  },
+  {
+   "path": "code/src/blocks/c36/__tests__/live-fixture.ts",
+   "size": 1896,
+   "sha256": "a78bc3e4cb3e554b6f2ee53df9d80223769b29b0248364d89a3c51fc52d61644"
+  },
+  {
+   "path": "code/src/blocks/c36/__tests__/n10-v12.test.ts",
+   "size": 3638,
+   "sha256": "cd4825bb17bf757ef2403cceaa8c27218b668241d1bf2dbac03d910237bef1d0"
+  },
+  {
+   "path": "code/src/blocks/c36/__tests__/square-corpus.test.ts",
+   "size": 2198,
+   "sha256": "5120b4d02f1b51509f5a1692cf108629bde3bab5dc42b0e6dc5ba5b973c93472"
+  },
+  {
+   "path": "code/src/blocks/c36/__tests__/t72-ac1.test.ts",
+   "size": 3353,
+   "sha256": "7584654c9ee5cb71dfaa3853d64c51fa6a5a61c82507be0b84299187226c8429"
+  },
+  {
+   "path": "code/src/blocks/c36/__tests__/t72-integration.test.ts",
+   "size": 6985,
+   "sha256": "832e7464f1c84036554554bbd1960c01715d5e13d2f048b2b4cfab3a06266aa2"
+  },
+  {
+   "path": "code/src/blocks/c36/__tests__/t72-invariants.test.ts",
+   "size": 3185,
+   "sha256": "7abdcf16424ba960e5098203a93772a4a5bb7fde49f013372c37f0a73ae62464"
+  },
+  {
+   "path": "code/src/blocks/c36/__tests__/t72-mode2-path.test.ts",
+   "size": 6150,
+   "sha256": "a342ae92b190315236329acdd558b672f4638ca2bf6d8f1b024fecabcd46b700"
+  },
+  {
+   "path": "code/src/blocks/c36/__tests__/t72-mutation.test.ts",
+   "size": 3949,
+   "sha256": "7f1f740189dcf94512f77beeed7322522b95d25cace70e742de14bcc4a1c36b8"
+  },
+  {
+   "path": "code/src/blocks/c36/__tests__/t72-reverse-n10.test.ts",
+   "size": 3662,
+   "sha256": "008fa19b7579a3d3fbda073b72d478eabafaa3430a7af4c29142ae3d8df20970"
+  },
+  {
+   "path": "code/src/blocks/c36/__tests__/t73-steal-regression.test.ts",
+   "size": 4312,
+   "sha256": "004d5348e118058af477ced71eac77983e953735a3787556ffbe94bca63650db"
+  },
+  {
+   "path": "code/src/blocks/c36/apply.ts",
+   "size": 5457,
+   "sha256": "88825a734a90459af63594a9a0400bb5bdd270983a0362be0b5ba899906d0788"
+  },
+  {
+   "path": "code/src/blocks/c36/attribution.ts",
+   "size": 7435,
+   "sha256": "777ad5fba9c4d4b18e6bbe0dece3361f22599e378996bf8ab6f6849ee38ac0b9"
+  },
+  {
+   "path": "code/src/blocks/c36/bl049-router.ts",
+   "size": 4832,
+   "sha256": "2e35d77ce5aec55f9f79de66c0d3bbe0767e1d4fdd199f2d7a012d13855832e4"
+  },
+  {
+   "path": "code/src/blocks/c36/corpus/near-calibration.ts",
+   "size": 6675,
+   "sha256": "e9e647d19ca5afd0e7dea4c612ba6e7a12eb77e6771bd2af9635ae34e448e497"
+  },
+  {
+   "path": "code/src/blocks/c36/corpus/results/latest-near-theta.json",
+   "size": 116372,
+   "sha256": "f0b8390e9e5b5848b6c17b39a3dd112b55a1c1d739d913c9ba9c600db16c2461"
+  },
+  {
+   "path": "code/src/blocks/c36/corpus/results/latest.json",
+   "size": 28670,
+   "sha256": "f89bb08a14a95fc36e3dcab317c6c796df8e95c69e945e21e995abd5c341cf76"
+  },
+  {
+   "path": "code/src/blocks/c36/corpus/results/run-2026-11-14T14-58-53-700Z.json",
+   "size": 2453,
+   "sha256": "7201db6358ffbc4afaf6a3848df75624f5532a03fe7459047e7ea19c2b4f7f5d"
+  },
+  {
+   "path": "code/src/blocks/c36/corpus/results/run-2026-11-14T15-03-24-222Z.json",
+   "size": 6777,
+   "sha256": "61529e3c548bccbd18c8bc8fc0a2dabdffb97dd43c8bb22324f2c9a038863da0"
+  },
+  {
+   "path": "code/src/blocks/c36/corpus/results/run-2026-11-14T15-06-48-629Z.json",
+   "size": 7854,
+   "sha256": "c7a7001935d2e13f2a43c141017f2fae80b260dcd00f4c7680b94517599b0c62"
+  },
+  {
+   "path": "code/src/blocks/c36/corpus/results/run-2026-11-14T15-16-12-850Z.json",
+   "size": 14070,
+   "sha256": "7c295710cb72db5e9057056027fcf9fb865f6c23c358e931d69e8ec6af819cb6"
+  },
+  {
+   "path": "code/src/blocks/c36/corpus/results/run-2026-11-14T15-20-50-964Z.json",
+   "size": 14917,
+   "sha256": "bac025f22c4b89322226c73091ced747475f828e8ec0478c354f275ca916a801"
+  },
+  {
+   "path": "code/src/blocks/c36/corpus/results/run-2026-11-14T15-21-55-224Z.json",
+   "size": 14999,
+   "sha256": "010ce901b145e2ecfec877e46d345d892f89042d2a5fe2edb8ce8934b9a1258d"
+  },
+  {
+   "path": "code/src/blocks/c36/corpus/results/run-2026-11-14T15-37-34-172Z.json",
+   "size": 28670,
+   "sha256": "f89bb08a14a95fc36e3dcab317c6c796df8e95c69e945e21e995abd5c341cf76"
+  },
+  {
+   "path": "code/src/blocks/c36/corpus/run-corpus.ts",
+   "size": 6448,
+   "sha256": "3d81fa9a2d541c28634822f58496c09c000ffd638b9676d3d5e923a510452282"
+  },
+  {
+   "path": "code/src/blocks/c36/corpus/run-near-theta.ts",
+   "size": 4289,
+   "sha256": "b48deaacb5c42e3292e7b835a495bad69792bda60e1a696cdd765568f238c9a9"
+  },
+  {
+   "path": "code/src/blocks/c36/corpus/square-corpus.ts",
+   "size": 9811,
+   "sha256": "7e1b9576b9bcb983493e182810647634b0698a1fff716e30d1b0973dc7b965f1"
+  },
+  {
+   "path": "code/src/blocks/c36/corpus/tracks.json",
+   "size": 37908,
+   "sha256": "573bf0fd489d0bebcdacea80c99046c393dc61cc4ffda90498c2aebe8d760633"
+  },
+  {
+   "path": "code/src/blocks/c36/gate.ts",
+   "size": 14158,
+   "sha256": "6b3b0920a43166cbd6271ca44a014b045e03b0b7c3c6db3ee7c3d78958644a13"
+  },
+  {
+   "path": "code/src/blocks/c36/hungarian.ts",
+   "size": 4553,
+   "sha256": "87a3cbc7928bba646695a2cd1e5a84e00ff1a72e8045dfae16e8386e990e3dba"
+  },
+  {
+   "path": "code/src/blocks/c36/learned-splits.ts",
+   "size": 5486,
+   "sha256": "969c0543adfc8070695aa931ea87fc3d88e7a794d1ea43d04807d2bed139f2c2"
+  },
+  {
+   "path": "code/src/blocks/c36/legacy.ts",
+   "size": 7804,
+   "sha256": "5ba6c5e483bb92a3b2f359a9255c30412af085c88a9868bb3a517487f6ce8667"
+  },
+  {
+   "path": "code/src/blocks/c36/metrics.ts",
+   "size": 2800,
+   "sha256": "d8982e8ac6840c7026a633845ac145809c1b654363743348efc230ce3128db60"
+  },
+  {
+   "path": "code/src/blocks/c36/model.ts",
+   "size": 16230,
+   "sha256": "e5f9bdd16d2eb870498768ef2ac34e1c9983bcd34c9bde5d0a72ed6800eed48f"
+  },
+  {
+   "path": "code/src/blocks/c36/parse.ts",
+   "size": 7586,
+   "sha256": "821189a97282f6e32779a8b31593a879dfa14459adb7e8c4f3ba5e8c202b6745"
+  },
+  {
+   "path": "code/src/blocks/c36/square-full.ts",
+   "size": 16790,
+   "sha256": "20abb15d1028d13cebdfa594296f8c5374c64002dc3ef1d30e311f0990743196"
+  },
+  {
+   "path": "code/src/blocks/c36/wiring.ts",
+   "size": 3309,
+   "sha256": "311ee14a476d5756e22f4d10b0cea195706cb4dcf70108aa64bc355c2c25bd5a"
+  },
+  {
+   "path": "code/src/blocks/components/BlockEditorModal.module.css",
+   "size": 5071,
+   "sha256": "71e1939940d199ccb0be148dfb07b4aa85975ccc35920a3e3e515d62e6a200ae"
+  },
+  {
+   "path": "code/src/blocks/components/BlockEditorModal.tsx",
+   "size": 6865,
+   "sha256": "2d6d7704b80c85f090b8cd5c1e6e73b7d9591e5bcd4b6d98e0a1d920d48006f2"
+  },
+  {
+   "path": "code/src/blocks/parser/block-taxonomy.test.ts",
+   "size": 2354,
+   "sha256": "a588cce6238b96637d0f013017b0fa62506c6f2aa0f305fcc48bb38d94df7ac8"
+  },
+  {
+   "path": "code/src/blocks/parser/block-taxonomy.ts",
+   "size": 9843,
+   "sha256": "5d97d541d586710360e3551e824b50c0436ad841df11d36db65dc7f3f78d88ed"
+  },
+  {
+   "path": "code/src/blocks/parser/paragraph-blocks.test.ts",
+   "size": 6896,
+   "sha256": "c42c462e4af6c00557172082e5d21de7c353dec564a3e2e52999e83bcfe7a768"
+  },
+  {
+   "path": "code/src/blocks/parser/paragraph-blocks.ts",
+   "size": 4307,
+   "sha256": "4bd8486a39a796a552120f988f51b042d4727fbde9b454f00a9f5432caed7bfa"
+  },
+  {
+   "path": "code/src/blocks/parser/tagged-lyrics.parser.test.ts",
+   "size": 9627,
+   "sha256": "653d7a2475b22218e1a969e7b17873355f801dbed6fa1ec41e87a499e146e7b1"
+  },
+  {
+   "path": "code/src/blocks/parser/tagged-lyrics.parser.ts",
+   "size": 10737,
+   "sha256": "d03d5766d511388e440e7304b550ed9441d6d57a8792f811c21164f07fbfcd87"
+  },
+  {
+   "path": "code/src/blocks/store/blockEditor.store.test.ts",
+   "size": 5593,
+   "sha256": "e0c4b01dc590bfba3cf7c3053b4b58777a21674fec577eb7a5599fa99ca0d93e"
+  },
+  {
+   "path": "code/src/blocks/store/blockEditor.store.ts",
+   "size": 13393,
+   "sha256": "d80fdd8dddc104ec947688e27e4ff4e4688a9284636ab5054465d6f56ab16232"
+  },
+  {
+   "path": "code/src/blocks/types.ts",
+   "size": 4290,
+   "sha256": "060dee3242cb70a161683504b73f3d0995a0c8ea09124204565315f4d86ef3cd"
+  },
+  {
+   "path": "code/src/boot/__tests__/track-urls.test.ts",
+   "size": 4176,
+   "sha256": "3e339b4f4deb8dd0799b318f0c37f69a399c0079b77372d1c734a68fd8ad6364"
+  },
+  {
+   "path": "code/src/boot/aetherBoot.ts",
+   "size": 12125,
+   "sha256": "954854fbaca09310ea424706744c49d3daa1783307ea2e70d0f496597a064763"
+  },
+  {
+   "path": "code/src/boot/boot-splash.ts",
+   "size": 1340,
+   "sha256": "9084c62e62650cfb458dc7089f933b020e831ebb3ec3bbb74fd253c83e5209d0"
+  },
+  {
+   "path": "code/src/boot/devHooks.ts",
+   "size": 3004,
+   "sha256": "81e4dcb61faec84d509e0a158bcaf1a89c9f4c0eccdd2bf077bee77be8968bc0"
+  },
+  {
+   "path": "code/src/boot/legacyHost.ts",
+   "size": 21304,
+   "sha256": "df8fdd08fcbc490ef92c36991ade37a9bdd9853a50731edcf9a7d825458f55c7"
+  },
+  {
+   "path": "code/src/boot/registry.ts",
+   "size": 3097,
+   "sha256": "a0851294c00a9d2aca521c1a52e0612a53a428ade7cd1e6b5d3d7a48a41ccf62"
+  },
+  {
+   "path": "code/src/boot/track-urls.ts",
+   "size": 3178,
+   "sha256": "0613e752db48e42ef07beb449ee9acd58702f71ef595783c8447c3954760f56e"
+  },
+  {
+   "path": "code/src/catalog/components/CatalogBillyChat.tsx",
+   "size": 5245,
+   "sha256": "d5be12a77ed61ccbc0ffaff11af60c55faa97eb7f1f37244ca69668754101cca"
+  },
+  {
+   "path": "code/src/catalog/components/CatalogContent.tsx",
+   "size": 24780,
+   "sha256": "9d1eace52855a6e134f14e994ff0f8db30c005ca196256d314d114beb4c1d3b6"
+  },
+  {
+   "path": "code/src/catalog/components/CatalogLayout.css",
+   "size": 4593,
+   "sha256": "8aa46f8f454f30a8aadb61f591782ee680015ddb0249e355ea22bb071e0ced66"
+  },
+  {
+   "path": "code/src/catalog/components/CatalogLayout.tsx",
+   "size": 17408,
+   "sha256": "263ce87ab0cdc5424d6c628b6e789cda61f32d3b1e8cc8909a09238ee6f4b970"
+  },
+  {
+   "path": "code/src/catalog/components/GhostTrackCard.tsx",
+   "size": 2246,
+   "sha256": "b5c5c5b9107acf9e2c6c7b0e89aa7b915af04d82134947d5bbdc4710aa4fcc69"
+  },
+  {
+   "path": "code/src/catalog/components/PortFacts.tsx",
+   "size": 3044,
+   "sha256": "9efbcbab543b9db465af46093a711ac58bda50c041c0f83c8812cbe1d26f8629"
+  },
+  {
+   "path": "code/src/catalog/components/PortPanel.tsx",
+   "size": 32538,
+   "sha256": "3aba5418cdfd6147fcfc14888543a8a9ed63dcdef184019960e1b09173a83b76"
+  },
+  {
+   "path": "code/src/catalog/components/__tests__/PortFacts.test.tsx",
+   "size": 2924,
+   "sha256": "4a8e1b07cb7f051153c1b4546fafa5263fd8656ef95d449603e67d69661b1fb9"
+  },
+  {
+   "path": "code/src/catalog/components/__tests__/PortPanel.test.tsx",
+   "size": 14500,
+   "sha256": "7dd0bc83e8cb3af9b3e9cacc94e7cf557fd5bd25003d03370e60e5a50ed71709"
+  },
+  {
+   "path": "code/src/catalog/components/downloadTgTrack.test.ts",
+   "size": 3298,
+   "sha256": "2973525ab79146c777496f74c776b7239161879ee0ce95f28bb91e76a03a20b2"
+  },
+  {
+   "path": "code/src/catalog/components/ensureFeedToken.test.ts",
+   "size": 3687,
+   "sha256": "bd43ebd17bed55c62247648205e7c47353dc30cb7c980a124dba1d555db3c44e"
+  },
+  {
+   "path": "code/src/catalog/feed/CommentsPanel.tsx",
+   "size": 9608,
+   "sha256": "930f4c5669701b1b34eeebaff21a0c2c4c4def4553a1c787d031f01c0326dc77"
+  },
+  {
+   "path": "code/src/catalog/feed/EventList.tsx",
+   "size": 1570,
+   "sha256": "063ccac1b2ac28625d241038c91db3dd1ff7250095a3eeffb1980694d8504e35"
+  },
+  {
+   "path": "code/src/catalog/feed/FeedCover.tsx",
+   "size": 778,
+   "sha256": "fff90a0de1b78bb0d1546c3c6434279b7222feafbed42425e151f8e43ae4b7ae"
+  },
+  {
+   "path": "code/src/catalog/feed/FeedLayout.css",
+   "size": 33444,
+   "sha256": "5eacdf978a707017a39336472434d166c8d989267740de63ba1b3b37ec104190"
+  },
+  {
+   "path": "code/src/catalog/feed/FeedLayout.tsx",
+   "size": 1088,
+   "sha256": "4289d275a3de0ec3f84a1793cbe32ee8837ccd5e9f48de13ef2f0008da925578"
+  },
+  {
+   "path": "code/src/catalog/feed/FeedPostCard.tsx",
+   "size": 16296,
+   "sha256": "281285dbb2bd7a87132d6ef0f18eb50083f63c091d07afe9a34f63138800af90"
+  },
+  {
+   "path": "code/src/catalog/feed/HeroStack.tsx",
+   "size": 1285,
+   "sha256": "013994b2c44a2f6a336c59402bda52fa0a371dbed97e43c890333e4bee0fdbcc"
+  },
+  {
+   "path": "code/src/catalog/feed/PostComposer.tsx",
+   "size": 7247,
+   "sha256": "7d80268bab17a9bcfb3ead29673e702ac3722f355069ca79bd0c3ed0af286083"
+  },
+  {
+   "path": "code/src/catalog/feed/TrackScroll.tsx",
+   "size": 2293,
+   "sha256": "6b8c9d87fbc9c694e656297852ae784d72c0f0fbd3138b02595df85d8ae24e5a"
+  },
+  {
+   "path": "code/src/catalog/feed/feed-data.store.ts",
+   "size": 20584,
+   "sha256": "edb18e99ee85abb082c5bb8c45541c68650c54a7ece2ebe3ecb66dce7ce3c1b0"
+  },
+  {
+   "path": "code/src/catalog/feed/feed-ui.store.ts",
+   "size": 823,
+   "sha256": "d490259127045556077ac3f48a21ad83dc21ff74801039cf342f3473883d6476"
+  },
+  {
+   "path": "code/src/catalog/feed/feed.persistence.ts",
+   "size": 1582,
+   "sha256": "c1ad5255b5e84b949df782533c00a1d25596cfdbaf0841cb40ee8e8cf42c0e7a"
+  },
+  {
+   "path": "code/src/catalog/feed/feed.store.ts",
+   "size": 324,
+   "sha256": "c91e225a72dd60034485968a0504a3ac59dcf00c82793ce74b37ca6b9614662d"
+  },
+  {
+   "path": "code/src/catalog/feed/feed.types.ts",
+   "size": 4091,
+   "sha256": "78b5ba6aa7841492660da0e1eabb257b07228137fd2d8420eecb973eeef29efc"
+  },
+  {
+   "path": "code/src/catalog/hooks/useSwipe.ts",
+   "size": 1187,
+   "sha256": "fe389d18df87a60a1001e270f7161eac111506c6a0e41e2986445b823e543016"
+  },
+  {
+   "path": "code/src/catalog/store/catalog.store.ts",
+   "size": 12382,
+   "sha256": "bce1808600987180bcfe6141725ced220f954d1d6286e49ace17678911fe3ff4"
+  },
+  {
+   "path": "code/src/catalog/theme.tsx",
+   "size": 1683,
+   "sha256": "30b78c91734ae51f3287529101868758cd2d6cde3c1ac02339673f36f6d67d06"
+  },
+  {
+   "path": "code/src/catalog/types.ts",
+   "size": 4012,
+   "sha256": "4c69b4adf824d3d1c6c9d8ce006c643b817073a98a116db0abb2719807fa719e"
+  },
+  {
+   "path": "code/src/character/__tests__/layer2-report-emitter.test.ts",
+   "size": 2706,
+   "sha256": "878150ed378d6d2a22eb6aaa540852e5408afc58d158e65e2d538c46206daec1"
+  },
+  {
+   "path": "code/src/character/__tests__/notify-bridge.test.ts",
+   "size": 1820,
+   "sha256": "3953021b3322acc944539c81df3d1ccf4328a8bf6d61144ad66f09cfaa7498c0"
+  },
+  {
+   "path": "code/src/character/index.ts",
+   "size": 599,
+   "sha256": "ab1fef19a6e2136561da4363e180fa8849e9c9a98cfa767eda14b114d8fb0f3c"
+  },
+  {
+   "path": "code/src/character/layer2-report-emitter.ts",
+   "size": 1020,
+   "sha256": "278356fa4501bcae807b5fff2b0e03baf313880e25a3fa9bbb38c8f739c37d29"
+  },
+  {
+   "path": "code/src/character/notify-bridge.ts",
+   "size": 1332,
+   "sha256": "9165048c7fea4d1ddce6985ae80a0d93b843ed965e2093b26305721d6d0c4c23"
+  },
+  {
+   "path": "code/src/character/notify-emit.ts",
+   "size": 547,
+   "sha256": "39f34ef07f8dc3779c959f3daf4da53419fcec8313d1b0ac99f22dbbc2f47fb4"
+  },
+  {
+   "path": "code/src/character/sound/CharacterSoundManager.ts",
+   "size": 5636,
+   "sha256": "8b91c22abcfec6f74386b869f89d0e9249e3b285715c649c3f28532c33b2e5ee"
+  },
+  {
+   "path": "code/src/character/sound/character-sound.store.ts",
+   "size": 955,
+   "sha256": "28bf682affff85f36eac9451967b8fea25cddac947f57fb10c1de9d6a48b5af0"
+  },
+  {
+   "path": "code/src/components/AIChatPanel.tsx",
+   "size": 4052,
+   "sha256": "f4707cba4386b0b2ec203f403a7d66b2eec78cb113bebe1ec13172036c9bedfd"
+  },
+  {
+   "path": "code/src/components/BeLiveButton.module.css",
+   "size": 5604,
+   "sha256": "14a23163d8120965e46ff1ae6e8e876e88a562fd3b89d9d0e688577b7caa9156"
+  },
+  {
+   "path": "code/src/components/BeLiveButton.tsx",
+   "size": 2498,
+   "sha256": "37ad997c19ea39f1851184fefa9098eb003449ca7c31675cb5bdd0462cbcdbdb"
+  },
+  {
+   "path": "code/src/components/BillyDock/BillyDock.module.css",
+   "size": 25087,
+   "sha256": "803594aa05a6236ec415a9a6b92c8714da2b45130b683c8735d14fad36e6bffc"
+  },
+  {
+   "path": "code/src/components/BillyDock/BillyDock.tsx",
+   "size": 17932,
+   "sha256": "a47d4dc2591212c8924e8fa92012004e1074a23abd5899abe299f57b0f78236a"
+  },
+  {
+   "path": "code/src/components/BlockScenesModal.module.css",
+   "size": 10103,
+   "sha256": "8040bcf3092bbda73847b03bdde0a6406ff74d2cf5a2cbaaf8b83a1f64c9cbd7"
+  },
+  {
+   "path": "code/src/components/BlockScenesModal.tsx",
+   "size": 19187,
+   "sha256": "6e058a4fd422430e4cf7b6c2c055a02de6844dd18ea7407901e83817fac5793d"
+  },
+  {
+   "path": "code/src/components/BottomBar.module.css",
+   "size": 2778,
+   "sha256": "b47fc6b60959300db05776c18a299caa22180e3cb1b2db3c6f749f04c5dc37c3"
+  },
+  {
+   "path": "code/src/components/BpmButtons.module.css",
+   "size": 7008,
+   "sha256": "1c0d422246890950619ad872f67bd3e9623409ca8848b8d894768353e572f5a3"
+  },
+  {
+   "path": "code/src/components/BpmButtons.tsx",
+   "size": 2619,
+   "sha256": "26300489b9c736fb49dc959291985f2ba779efd95a3458a45d556142c64ce14c"
+  },
+  {
+   "path": "code/src/components/BpmControl.module.css",
+   "size": 985,
+   "sha256": "ad2a117ba4e7dc1d132e79e35dacc0f7ece5204e69162b79db54cc2c0c450c35"
+  },
+  {
+   "path": "code/src/components/BpmControl.tsx",
+   "size": 1138,
+   "sha256": "a0d1eafd99009fb242819050f95f9894563e607a66fac4a26512fd6b9a3bc898"
+  },
+  {
+   "path": "code/src/components/CameraPreview.module.css",
+   "size": 427,
+   "sha256": "d3f08417ea391c0ce1f791469c7a03276ef6c10c7a45f99a2b20e0a5035ec360"
+  },
+  {
+   "path": "code/src/components/CameraPreview.tsx",
+   "size": 1250,
+   "sha256": "be2fc2c993a340dffdba2dbf3b78f7634b61c0678514f70f0421cacde92a811c"
+  },
+  {
+   "path": "code/src/components/CatalogPanel.tsx",
+   "size": 2037,
+   "sha256": "26a7d3b9958e24ea7e7f72e9d120fce069abcd7e2cccb0763e2a13d73cc905ef"
+  },
+  {
+   "path": "code/src/components/ControlDeck.module.css",
+   "size": 3179,
+   "sha256": "ae366b25e2af7a19686650e40d03c23d3723a4178d8d0c8f2d54506c7388b6fa"
+  },
+  {
+   "path": "code/src/components/ControlDeck.tsx",
+   "size": 29210,
+   "sha256": "ce25e2abfa02cbcf5958c0737ceb32edcd373ad8f33ab756b6cd543778e301d3"
+  },
+  {
+   "path": "code/src/components/ControlPanel.tsx",
+   "size": 2095,
+   "sha256": "0ef84473aac750dbf247b1cf64c300d76b2252ecfb05434d82c5434df938037e"
+  },
+  {
+   "path": "code/src/components/CoverArt.tsx",
+   "size": 1444,
+   "sha256": "470b1f277cc6c9099591d40024a8ba46178916a46c81f6bc2c6bcd5d624aeab5"
+  },
+  {
+   "path": "code/src/components/CurrentTrackBadge.tsx",
+   "size": 1920,
+   "sha256": "4574e34c7d2a5ebfc3aa2b6b5012d2bfc6070422785c9e87f2ee76556779afee"
+  },
+  {
+   "path": "code/src/components/DeckPlayPause.tsx",
+   "size": 801,
+   "sha256": "81efa0c19e16377b44af9ecc0e7fb216867fb06da273049447af670b86f9e729"
+  },
+  {
+   "path": "code/src/components/Header.tsx",
+   "size": 3569,
+   "sha256": "ac625164755cda7827b6647b6315fbcba046ef2056e160fcb991e7a9746b3940"
+  },
+  {
+   "path": "code/src/components/InstrumentCard.module.css",
+   "size": 2809,
+   "sha256": "a393f3be0f134ae18a983f9097ff71215145acd67b7fb63d80e620743a9c87f7"
+  },
+  {
+   "path": "code/src/components/InstrumentCard.tsx",
+   "size": 4976,
+   "sha256": "4965ffd1b6f51ce88d9463049cb10e199cd7584b3db9a611a53d95118003d180"
+  },
+  {
+   "path": "code/src/components/InstrumentOverlay.module.css",
+   "size": 1159,
+   "sha256": "e9cdda652bff4aa90b1014db6f0867faa4a097a09601a1017d04b535df153b11"
+  },
+  {
+   "path": "code/src/components/InstrumentStrip.module.css",
+   "size": 511,
+   "sha256": "aafec31e49f63e0e7d0d57ac92616f751ef71d42ba9209b7dcd8840f13ff3d74"
+  },
+  {
+   "path": "code/src/components/InstrumentStrip.tsx",
+   "size": 2122,
+   "sha256": "eed968d74f5a5c4f6efad00d8cc5c66f554735a38f2383b7961ff8e55837b144"
+  },
+  {
+   "path": "code/src/components/KaraokeLyricsBoard.module.css",
+   "size": 2203,
+   "sha256": "35cacbc84634aed021e0ee84f546db88f387c057a760bc880714bf4c1fc73087"
+  },
+  {
+   "path": "code/src/components/KaraokeLyricsBoard.tsx",
+   "size": 5309,
+   "sha256": "562f3999538c0d8db0ac6b31ff19284e61e6c96898c49fb787cddbb9d5a9192a"
+  },
+  {
+   "path": "code/src/components/LineFxSelectorModal.module.css",
+   "size": 4023,
+   "sha256": "ebddad825045a1a65c13e7ae62f661f3b80e072870e6da658a5c35ee418bb864"
+  },
+  {
+   "path": "code/src/components/LineFxSelectorModal.tsx",
+   "size": 2773,
+   "sha256": "2a487cd4debc8eca4558d1423871d1124d06ffffbaa09269e9440b499432a12b"
+  },
+  {
+   "path": "code/src/components/LiveControls.module.css",
+   "size": 597,
+   "sha256": "27a429fa3fe8e78578c90d5bff6bcab526dc0664df8ada035e0f1eae2cd68505"
+  },
+  {
+   "path": "code/src/components/LiveControls.tsx",
+   "size": 1097,
+   "sha256": "e3bb7ddf44e63813e6c4463b1aadd6fe3c470ffb966d6bdcd535c73cc1aa7eda"
+  },
+  {
+   "path": "code/src/components/LiveSubtitle.module.css",
+   "size": 616,
+   "sha256": "903bd61f0ae6715ec5d0d850368441d09d811f17aa53c33e6f2aad536ed3c9ff"
+  },
+  {
+   "path": "code/src/components/LiveSubtitle.tsx",
+   "size": 810,
+   "sha256": "042222351c948dc7d3cf6efb5d04f809b3b81c0f414101376485f7288e2c1598"
+  },
+  {
+   "path": "code/src/components/LoopContour.tsx",
+   "size": 2057,
+   "sha256": "7e0b6d33c6e8ef6c4026bddbee10974299a5ba8629a17524c950c37811a5d300"
+  },
+  {
+   "path": "code/src/components/LoopHandles.tsx",
+   "size": 3136,
+   "sha256": "7000eb24671cbeee8eea7db0b89f51ab9d8705ac146b930cdec8ce1cee1ce100"
+  },
+  {
+   "path": "code/src/components/LoopRuler.tsx",
+   "size": 1338,
+   "sha256": "1067d7c2bbf31251a1acdf2af3d51a68141cab00fe231cb9b5434fbfaabd7e55"
+  },
+  {
+   "path": "code/src/components/MixerPanel.module.css",
+   "size": 6623,
+   "sha256": "bbff8ccb6b1989666d17482d37c92108c410a82b64791bfd998cfb8e45678c99"
+  },
+  {
+   "path": "code/src/components/MixerPanel.tsx",
+   "size": 13833,
+   "sha256": "d292485194704a18f49ea3b3d25f54f0b7b4d5be71edaad02e42ef9f5b8343f6"
+  },
+  {
+   "path": "code/src/components/ModeButtons.tsx",
+   "size": 3513,
+   "sha256": "f9368a1966440d359bf8ad242a3047b1a8c1191386b6be0fb9f8f7f37bd2427a"
+  },
+  {
+   "path": "code/src/components/MonitorMixPanel.module.css",
+   "size": 25569,
+   "sha256": "3e50caccf8a6a12539cb7057a7131ca9dcd6dcf83d04f26e2dbec92d74273d82"
+  },
+  {
+   "path": "code/src/components/MonitorMixPanel.tsx",
+   "size": 34410,
+   "sha256": "ed91ccfad6c8c0de56da53d2ec67ece9d48ef2fb2be997a63de0ef8992a74d15"
+  },
+  {
+   "path": "code/src/components/PianoKeyboard/PianoKeyboard.module.css",
+   "size": 4287,
+   "sha256": "4a2115646837e4a3df5a6904cb64bc67f757c6997b9fe64abe5b416689ef63d2"
+  },
+  {
+   "path": "code/src/components/PianoKeyboard/PianoKeyboard.tsx",
+   "size": 5165,
+   "sha256": "4b9930dd177bf0daf3d67222495d8c0cb04ed295ca41d9c7e1b0d3860bf0cd8e"
+  },
+  {
+   "path": "code/src/components/PitchTab.tsx",
+   "size": 23108,
+   "sha256": "59ef0d2d3cd4f9f30df1fe2559a94e7d60c1e9a3d5957501d1d6adf31fc2e3f0"
+  },
+  {
+   "path": "code/src/components/PlayPauseRoundel.module.css",
+   "size": 5473,
+   "sha256": "ab75c91cabfaa0c9661a47223ce4772f110b5a0af06b041a542c85a76c6872a4"
+  },
+  {
+   "path": "code/src/components/PlaybackPerfOverlay.tsx",
+   "size": 5005,
+   "sha256": "684a9195284187501c0a5eafaac579344d7e92b1e5dc5677c979f258419c8ee4"
+  },
+  {
+   "path": "code/src/components/QuickActions.tsx",
+   "size": 6926,
+   "sha256": "b5587ac564111c13ba305899ea40363bc7c82fb24679f119030d231bb192694c"
+  },
+  {
+   "path": "code/src/components/RehearsalLyrics.module.css",
+   "size": 24749,
+   "sha256": "150b974645e9535989fa6dce4b5318f5ff524be81f5f686c918393104ee99879"
+  },
+  {
+   "path": "code/src/components/RehearsalLyrics.tsx",
+   "size": 50079,
+   "sha256": "d393c663da4325766636170f545e079e877f627f03d62486e176990024887a39"
+  },
+  {
+   "path": "code/src/components/RehearsalRail.module.css",
+   "size": 9462,
+   "sha256": "b18ad708344fca09628f687e152fdbd9e466350900f6319ca5cf4d46959c38cc"
+  },
+  {
+   "path": "code/src/components/RehearsalRail.tsx",
+   "size": 27265,
+   "sha256": "7ffb56690dd4a890a5ee2df22e1aa9dca3e42289c1928ef22ebfc6c805406a90"
+  },
+  {
+   "path": "code/src/components/RoundelFace.tsx",
+   "size": 2535,
+   "sha256": "e0a23aab8488e7de5f3f447c48f0ae819af1ac20cfc4fb65b556e8f11892d14a"
+  },
+  {
+   "path": "code/src/components/Show/FeatureOverlay.module.css",
+   "size": 985,
+   "sha256": "ae62550695a6bca152a598b7da0317888f3d7dd5d53f4bdb05975cfe1e49172b"
+  },
+  {
+   "path": "code/src/components/Show/FeatureOverlay.tsx",
+   "size": 1768,
+   "sha256": "06206b968b8e5711dd1f437ec67366324654662a37d410b440b28efd34568d4a"
+  },
+  {
+   "path": "code/src/components/Show/PointList.tsx",
+   "size": 4000,
+   "sha256": "5ea89e763ff60406cbeef2b2a1379944cb1796120fd1e7a993340551d4274728"
+  },
+  {
+   "path": "code/src/components/Show/PresenterDock.module.css",
+   "size": 13938,
+   "sha256": "8f2744edada6e8d4537f525fb6a3a7503528facf836e9ebad38a153139a500ad"
+  },
+  {
+   "path": "code/src/components/Show/PresenterDock.tsx",
+   "size": 26125,
+   "sha256": "7b1e4137eb8026ebb9159f620fa075df67ab99354bb0d269e431436fe537fd55"
+  },
+  {
+   "path": "code/src/components/Show/ShowEditor.module.css",
+   "size": 11694,
+   "sha256": "ccd0979df1a05db36e4ce880cfb1de9c09bbb0c80930dd815b94b23af399d3cb"
+  },
+  {
+   "path": "code/src/components/Show/ShowEditor.tsx",
+   "size": 5509,
+   "sha256": "221d9547e74b1f4e573902fe85c743527f612ce0cf31fe8b4d104741ddb71106"
+  },
+  {
+   "path": "code/src/components/Show/ShowEntry.module.css",
+   "size": 1055,
+   "sha256": "c4a773d37307ca1fcba1f97800145ff1a83408245c41085d4386d42db30b6cc4"
+  },
+  {
+   "path": "code/src/components/Show/ShowEntry.tsx",
+   "size": 884,
+   "sha256": "e8a27aee3edcfc7ccdee7ccec5eeb257fd8fbdf6cb22f41eb7292256c7b5ecd3"
+  },
+  {
+   "path": "code/src/components/Show/StepStrip.tsx",
+   "size": 6657,
+   "sha256": "deb7ad46d804b644838c09a0c835f8309ca5ebf5e231dda272de060894e59ab8"
+  },
+  {
+   "path": "code/src/components/Show/StepWorkspace.module.css",
+   "size": 16557,
+   "sha256": "7409464fce47fdfe944b2ca9cf86378bad95b85f25a3cc81b68e39672bca826b"
+  },
+  {
+   "path": "code/src/components/Show/StepWorkspace.tsx",
+   "size": 32222,
+   "sha256": "bb45ea6d4be96b4f529af6712a9f96cb510afed87587a30b924058354fb2ed44"
+  },
+  {
+   "path": "code/src/components/Show/featureRegistry.ts",
+   "size": 2480,
+   "sha256": "069f10b11416b4076a3ca21c76c7b9132ba34f42b81a54733f144b1db400c6d6"
+  },
+  {
+   "path": "code/src/components/StylesDeck.module.css",
+   "size": 14773,
+   "sha256": "4ac64907fca1f8aca8b8f7aef08b4a33b439ef43cf88e22d62361702c1d43ec8"
+  },
+  {
+   "path": "code/src/components/StylesDeck.tsx",
+   "size": 26513,
+   "sha256": "7a1b441b6df4c71bf13bff81d07f463c059619921ccf9a2df6c028dae1fedee5"
+  },
+  {
+   "path": "code/src/components/SubSegmentRow.tsx",
+   "size": 5069,
+   "sha256": "0d32442571f33d8cadf86d43787472b146fb8ee1ae58c64c06087d5ac0a530cd"
+  },
+  {
+   "path": "code/src/components/ThemeSelector.module.css",
+   "size": 1795,
+   "sha256": "578b7e1c86dbf9436df2e84a482df0695fceada83572a0c1585799330ed6cf33"
+  },
+  {
+   "path": "code/src/components/TrackInfoBoard/AiExpertPanel.tsx",
+   "size": 32646,
+   "sha256": "885adf652150e15996a385fd72391fb0123f8db6055602c5cb8ac33efa12745b"
+  },
+  {
+   "path": "code/src/components/TrackInfoBoard/PracticeSessionCard.tsx",
+   "size": 7578,
+   "sha256": "0d025d7dd269226eb43cefe1cda789f0acae69f4f96fd5953bd100905a8934fb"
+  },
+  {
+   "path": "code/src/components/TrackInfoBoard/StructureDiagram.tsx",
+   "size": 5787,
+   "sha256": "94f9eccef5ed6a1dcf1ac1f05d512b97c2c945d86d64ed11622de1af59c46a67"
+  },
+  {
+   "path": "code/src/components/TrackInfoBoard/TrackInfoBoard.module.css",
+   "size": 23913,
+   "sha256": "a29209327d4cb29368ef7cb0e5461d68a1934e443856f58d6a6c581c43a9ae64"
+  },
+  {
+   "path": "code/src/components/TrackInfoBoard/TrackInfoBoard.tsx",
+   "size": 11290,
+   "sha256": "95aa1c4cfc46089f748b5a923004b386d191d27312cd038b1683d88f856783cf"
+  },
+  {
+   "path": "code/src/components/TrackInfoBoard/__tests__/ai-tools-focus.test.ts",
+   "size": 1626,
+   "sha256": "4ea6e94af057b7c4e1500ad5fc9d2fcc7c3a86cda47ce77bfdd35a74cb6cca53"
+  },
+  {
+   "path": "code/src/components/TrackInfoBoard/ai-expert-prompts.ts",
+   "size": 25821,
+   "sha256": "cbe0b9a5ee5fe3c545f9f0c87d53e3a10b436fb9b7958f2cf8fc59e8bd142911"
+  },
+  {
+   "path": "code/src/components/TrackInfoBoard/ai-tools.ts",
+   "size": 34163,
+   "sha256": "36c73589e234706ce79888b68d9acafe7d6a85a9eb26eb1f3dedd81707f328f6"
+  },
+  {
+   "path": "code/src/components/TransportBar.tsx",
+   "size": 4309,
+   "sha256": "d9d89051b41683074f7bbefac3d57a8aef22013a95089e8342f1d157537a732d"
+  },
+  {
+   "path": "code/src/components/UploadPanel.tsx",
+   "size": 37440,
+   "sha256": "169e5ffe433e4c83a72b89f18786f4e814fa2a092c108314195db6d182d8a3dc"
+  },
+  {
+   "path": "code/src/components/VolumeControls.tsx",
+   "size": 5705,
+   "sha256": "a3423ed3714d0d31f2cc87bdb458b5ad28184043ecf8cee7131738aab1a6a202"
+  },
+  {
+   "path": "code/src/components/WagonTrain.module.css",
+   "size": 52003,
+   "sha256": "fdb7bf97dc85537ffc6ff9fd835a5a3f3f03a8700434ceaeff1b0c159d7455d4"
+  },
+  {
+   "path": "code/src/components/WagonTrain.tsx",
+   "size": 25148,
+   "sha256": "20341a588a65f52376d6b9c58f69ac3a9e904c1f8e63d1517919a8455d5d0156"
+  },
+  {
+   "path": "code/src/components/loop-geometry.test.ts",
+   "size": 7202,
+   "sha256": "e76d0cb758080908393f9722c27f31db58a814dfa8a1fcfe5a6c5eda5d476b28"
+  },
+  {
+   "path": "code/src/components/loop-geometry.ts",
+   "size": 10340,
+   "sha256": "5b5f555f6a85b3ac13f479356790e73167a49eaf5adffe423ab47b8ebf7b00e9"
+  },
+  {
+   "path": "code/src/components/monitor/CalibrationDrum.tsx",
+   "size": 2840,
+   "sha256": "08db3daed5a18f6a52ef20f32cf7c719fb3676b950c20f363507991d65ea2d29"
+  },
+  {
+   "path": "code/src/components/monitor/DualAutoMixRow.tsx",
+   "size": 1582,
+   "sha256": "fb8ffc4518f6d747dc5d47b3d316c7a93dca9e0b7fecc97acc1dac2210326868"
+  },
+  {
+   "path": "code/src/components/monitor/ToggleSliderRow.tsx",
+   "size": 847,
+   "sha256": "7a1f02cdad481e117c0e39016a81f2370b918500afd3cb55bc48e18a6e16e245"
+  },
+  {
+   "path": "code/src/components/onboarding/onboarding.css",
+   "size": 7282,
+   "sha256": "045b6129b87f1ff866f76b0badd6a8bde8771ba4b8254078eb2d07fea4ebeee2"
+  },
+  {
+   "path": "code/src/components/pitchviz/PitchCanvas.module.css",
+   "size": 1521,
+   "sha256": "329112ca9bdca9777326e509593a15e2907e38ae55c7e4da0cb599644e57b8a4"
+  },
+  {
+   "path": "code/src/components/pitchviz/PitchCanvas.tsx",
+   "size": 99485,
+   "sha256": "6f8ef4a5d0ef9f9402096511cb0de98d03d0f40702c31fb202736a4a57053456"
+  },
+  {
+   "path": "code/src/components/pitchviz/PitchFullscreen.module.css",
+   "size": 1789,
+   "sha256": "39a8e0760c397ef0843c7af56d1c312b27beb27410b424f0eae110eb2ed1b477"
+  },
+  {
+   "path": "code/src/components/pitchviz/PitchFullscreen.tsx",
+   "size": 8546,
+   "sha256": "8eac81e4445c7f115b7b9a6f2faf7ad28c42f05bff6b3e7ce09ae2d4e4c71021"
+  },
+  {
+   "path": "code/src/components/pitchviz/PitchTimeline.module.css",
+   "size": 2683,
+   "sha256": "1d34719f28ae300ebfaa6fbf20fb69ac0b79e5e68f7eede0095a43029c9f5eac"
+  },
+  {
+   "path": "code/src/components/pitchviz/PitchTimeline.tsx",
+   "size": 7666,
+   "sha256": "2cafa8ec9526880b984d3c55a35162121033105d17d967fb2c933e0052d81e4b"
+  },
+  {
+   "path": "code/src/components/pitchviz/VizBoundary.tsx",
+   "size": 1982,
+   "sha256": "b9cde0d9f53be433dd7833ae5d1dc395a2bc775c9add925a9005da3c153c0c8a"
+  },
+  {
+   "path": "code/src/components/pitchviz/__tests__/accept11-axis-independence.test.ts",
+   "size": 4184,
+   "sha256": "56892d34f9819896a7585c971f3a0939b8a50498850fecc8c31d4843efe3da26"
+  },
+  {
+   "path": "code/src/components/pitchviz/__tests__/blind-provenance.test.ts",
+   "size": 2006,
+   "sha256": "53c0471c5a1f6e4352dc5fee5d2c5a0e65134b4272401f5f279870dc1c0b7ca1"
+  },
+  {
+   "path": "code/src/components/pitchviz/__tests__/canvas-payload-clear.test.tsx",
+   "size": 4452,
+   "sha256": "0d4a294ce06def4e17951c76a52aaae4a4cbe2820f202d42cfe1726385b09d63"
+  },
+  {
+   "path": "code/src/components/pitchviz/__tests__/canvas-reference-integration.test.tsx",
+   "size": 6947,
+   "sha256": "23e6836960f8cd081396a97a7c8fed72a05c476edbfece69c6be7a0092144a77"
+  },
+  {
+   "path": "code/src/components/pitchviz/__tests__/canvas-split-temporal-safety.test.tsx",
+   "size": 9933,
+   "sha256": "19043292f2da9103bf154b435c301fc00beed7b2281d3683902dff9770715322"
+  },
+  {
+   "path": "code/src/components/pitchviz/__tests__/explicit-loader.test.tsx",
+   "size": 6005,
+   "sha256": "5a90fadba19bc32f00b9a35c3591897eb00934327f7cef6f3da2298243c5be45"
+  },
+  {
+   "path": "code/src/components/pitchviz/__tests__/explicit-parity.test.ts",
+   "size": 3472,
+   "sha256": "e1c7d55854ff95989ee74175d489f9ef38d08b92113d15aaefa6a1b8a6314c68"
+  },
+  {
+   "path": "code/src/components/pitchviz/__tests__/f1-own-view.test.ts",
+   "size": 1155,
+   "sha256": "c5f003dbb3a0ab91a2b1b0d2f8baf16950371f3cb9d8aa24ce560db89e8e0f9b"
+  },
+  {
+   "path": "code/src/components/pitchviz/__tests__/f1-product-states.test.ts",
+   "size": 1425,
+   "sha256": "038a01b28e80b249f0657c6bba6f6090487ee1a2f3cfd875514fb2880080273c"
+  },
+  {
+   "path": "code/src/components/pitchviz/__tests__/f1-reference-input.test.ts",
+   "size": 1205,
+   "sha256": "c6e4fb298be9002845420ffbb0e573f3c8e5b0591d6a4b9309c814fb2883b25f"
+  },
+  {
+   "path": "code/src/components/pitchviz/__tests__/pitch-fullscreen-timeline.test.tsx",
+   "size": 2047,
+   "sha256": "750ad324df9a1359bd6c50f9db50284f26db18ebff5f7d54c3590f3a608b3db4"
+  },
+  {
+   "path": "code/src/components/pitchviz/__tests__/presentation-resolver.test.ts",
+   "size": 4579,
+   "sha256": "99c838bd610e4870bc009c545870c12315df01b69e85bb757ffd527bf8b6c4a6"
+  },
+  {
+   "path": "code/src/components/pitchviz/__tests__/raf-lifecycle.test.ts",
+   "size": 900,
+   "sha256": "32d950e27b48d3bff94986be9c41b8e6a97bc8e47e40821151900b590aa27088"
+  },
+  {
+   "path": "code/src/components/pitchviz/__tests__/rail-to-canvas-arbitration.test.tsx",
+   "size": 8927,
+   "sha256": "e370b19a1239f730dbedcff91f886b44ff85e478a6f0e7acabb4ef3862a18802"
+  },
+  {
+   "path": "code/src/components/pitchviz/__tests__/reference-arbitration.test.ts",
+   "size": 2054,
+   "sha256": "53255708430c064935e2e097bd1c703228fad56b22dae5b3290ab0c17ed78101"
+  },
+  {
+   "path": "code/src/components/pitchviz/__tests__/rehearsal-rail-f1-lifecycle.test.tsx",
+   "size": 7872,
+   "sha256": "0391efd583fb2ca4f4a9fe1ec25bf14e7ad7ac8a6a64b987a8f532627fcadaa7"
+  },
+  {
+   "path": "code/src/components/pitchviz/__tests__/rehearsal-rail-wiring.test.tsx",
+   "size": 5737,
+   "sha256": "423962320d5bce9fde7e34abcc6b482d551e7b9a8f9d374b767b7d4517ce0ab2"
+  },
+  {
+   "path": "code/src/components/pitchviz/__tests__/rehearsal-scene-readiness.test.ts",
+   "size": 824,
+   "sha256": "15688b790c55a111d352005e71d19e892c556158d5bb3f70c9717ef5736ab5bf"
+  },
+  {
+   "path": "code/src/components/pitchviz/__tests__/session-viewport.test.ts",
+   "size": 5220,
+   "sha256": "2b7d9239e4e7834010e546ba4c8acca8ec5a11b31232d0a74a590329a3db001d"
+  },
+  {
+   "path": "code/src/components/pitchviz/__tests__/surface-state.test.ts",
+   "size": 2341,
+   "sha256": "aa355bb6d9f9a45b6406fde0924e801f8abe37e735ba989c6efb90d03e580f79"
+  },
+  {
+   "path": "code/src/components/pitchviz/__tests__/use-live-pitch-feed.test.tsx",
+   "size": 2910,
+   "sha256": "8740b48eeee67b85e1fad319607e8b656da336d7d26b8dd8773c64ec85a4ec9e"
+  },
+  {
+   "path": "code/src/components/pitchviz/__tests__/viewport-owner-wiring.test.tsx",
+   "size": 5247,
+   "sha256": "c9435aee841ba24217f5165b6d53443337006b8d5df74cbb78c3fa56aebd4667"
+  },
+  {
+   "path": "code/src/components/pitchviz/__tests__/voice-render-contract.test.ts",
+   "size": 17208,
+   "sha256": "60b4556d32428faff94c6f9c888cd9a11a4d6f9df726b2ec82c15622112da99c"
+  },
+  {
+   "path": "code/src/components/pitchviz/__tests__/whole-voice-bricks.test.tsx",
+   "size": 5044,
+   "sha256": "d544c38ece563abfce61d0b9fdde54039a142b63629d3cb54db8d01643fe832c"
+  },
+  {
+   "path": "code/src/components/pitchviz/a8-interpolate.test.ts",
+   "size": 1573,
+   "sha256": "c2d94f19479f7d44c0612c1f66459d04634c8d362eee1e57116c77b40c2ea0b9"
+  },
+  {
+   "path": "code/src/components/pitchviz/a8-interpolate.ts",
+   "size": 3087,
+   "sha256": "a66f1dd72423652360e33c51c705e52caf3c9161b5671a4abc65d4d1e9bb1b73"
+  },
+  {
+   "path": "code/src/components/pitchviz/a8-raw-source.ts",
+   "size": 11740,
+   "sha256": "d10dd99bd2743e197478530dc5da9f80739a3a01a093fd6048d8e23171e6aa69"
+  },
+  {
+   "path": "code/src/components/pitchviz/a8-smooth.test.ts",
+   "size": 1222,
+   "sha256": "8781af1a8e2ef298f24d26a518f3fb19e671fd9a808c8f7039fe00f779205621"
+  },
+  {
+   "path": "code/src/components/pitchviz/a8-smoothing.ts",
+   "size": 8072,
+   "sha256": "882b0b283a5ec6cd8cc890105251dbcededcd86b2d7f8ffbdc1ad4057addbbe2"
+  },
+  {
+   "path": "code/src/components/pitchviz/blend-contours.ts",
+   "size": 2293,
+   "sha256": "aabd42958e8141555e5bb0a8ebbcfb92c2639729a79fd3aff85d73a8601b6e0d"
+  },
+  {
+   "path": "code/src/components/pitchviz/contract.ts",
+   "size": 14747,
+   "sha256": "927492c8220a040e93b13bea1c2edf0ebb81eb651e1111d0a9f2a501b5587ea8"
+  },
+  {
+   "path": "code/src/components/pitchviz/core.ts",
+   "size": 14789,
+   "sha256": "9606ec37b34b42c21c60ff5a6c61a943b314729026fb24ac91bb7509913a209a"
+  },
+  {
+   "path": "code/src/components/pitchviz/fixtures.ts",
+   "size": 1763,
+   "sha256": "219b4468d388fd40d84cd29253ff83e80886d3f233978c111c90975c1d7ef500"
+  },
+  {
+   "path": "code/src/components/pitchviz/note-checks.ts",
+   "size": 5925,
+   "sha256": "c6326f385839be63f66018be3f0e7a43dacc23280d083f2fd3f753926098300d"
+  },
+  {
+   "path": "code/src/components/pitchviz/notes-render.ts",
+   "size": 4841,
+   "sha256": "0509f2441803e84c6593eea7cdfcf4d5bf6417668d702b8cb2deed2d4728db88"
+  },
+  {
+   "path": "code/src/components/pitchviz/notes.ts",
+   "size": 5622,
+   "sha256": "63c1b62ac317605479958ab6574ac1c0db05698850a77c09e94cef80a30758e6"
+  },
+  {
+   "path": "code/src/components/pitchviz/oct-event-ledger.ts",
+   "size": 11906,
+   "sha256": "e2d8d694720ac7a826944d8fcbf93df8672444ee7d4d99a586f0f527ae5151d9"
+  },
+  {
+   "path": "code/src/components/pitchviz/oct-fragment-classifier.ts",
+   "size": 6020,
+   "sha256": "9ed91d21e7fc7e8e43b3266bf8f40579f6fd0ebb4b5373007bf1ce9d7927d72a"
+  },
+  {
+   "path": "code/src/components/pitchviz/octave-consistency.test.ts",
+   "size": 6418,
+   "sha256": "53eafa1ca55f7db9e77b9a2deeecd46e2f6e2ceca4767b008a13bc5547a3b268"
+  },
+  {
+   "path": "code/src/components/pitchviz/octave-consistency.ts",
+   "size": 7869,
+   "sha256": "2853b8caf1ce78f4dee840470e7a563c516d189b02dc07477ffc12f584ada555"
+  },
+  {
+   "path": "code/src/components/pitchviz/p0-coverage-probe.ts",
+   "size": 5026,
+   "sha256": "75942cd0e2008f228e05032a1e3b0b37b245080e1e5ceb8eb3e4f3351054dfc5"
+  },
+  {
+   "path": "code/src/components/pitchviz/p0-jitter-probe.ts",
+   "size": 9383,
+   "sha256": "8dc0a1be989b9130b0f99fd601a822e6e070cade9bfb5cc7284463e97553553c"
+  },
+  {
+   "path": "code/src/components/pitchviz/r42-contracts.test.ts",
+   "size": 4704,
+   "sha256": "b57827fe7af472b53e3f0291bd30244dccc32753bda5db5c1459abb8f2c7c844"
+  },
+  {
+   "path": "code/src/components/pitchviz/r43-diagnostics.ts",
+   "size": 7711,
+   "sha256": "8275a0871b08ebd4839f61f0671072f1a9e91b8d4f637af60e0a4339932e7375"
+  },
+  {
+   "path": "code/src/components/pitchviz/r43-patterns.test.ts",
+   "size": 30668,
+   "sha256": "f6a9d4f73bfe3e1f8ca1a7dcfd92cc10342a4baef454607b32a2fe892970a69b"
+  },
+  {
+   "path": "code/src/components/pitchviz/reference-line-feed.test.ts",
+   "size": 2897,
+   "sha256": "4454ccfbaf13ffbb0f2d8d9090f6b08928fa60e5d8295a143670506b131c080a"
+  },
+  {
+   "path": "code/src/components/pitchviz/reference-line-feed.ts",
+   "size": 7267,
+   "sha256": "28dfbf2cd95f1b679a24c3291ea30eb7900de8842eaf98e828064462063b2820"
+  },
+  {
+   "path": "code/src/components/pitchviz/session-viewport.ts",
+   "size": 5061,
+   "sha256": "a6013bc5ea710429eec8b9691ecfdba8b756fe95e4fb12ce80053545d1659af8"
+  },
+  {
+   "path": "code/src/components/pitchviz/uncertainty-lod.ts",
+   "size": 10848,
+   "sha256": "9590754603f4ff754bdacf4720f49d817cef34fc8df990490c052ab6eaac8e0f"
+  },
+  {
+   "path": "code/src/components/pitchviz/useLivePitchFeed.ts",
+   "size": 27689,
+   "sha256": "c8777aeccab6109b2152823c7c111be086d92c236085e4ee79823a067d638f14"
+  },
+  {
+   "path": "code/src/components/pitchviz/value-witness.ts",
+   "size": 8612,
+   "sha256": "8bbac0fa83a7d2fda24d96000d48a798cb96e84ba71934e3e786271080d3667d"
+  },
+  {
+   "path": "code/src/components/profile/UserRoom.css",
+   "size": 15799,
+   "sha256": "d8ce769e799f6c373fdd5d856b0d54f3b6a8c4dca0e1efdf765704438e61bbd3"
+  },
+  {
+   "path": "code/src/components/profile/UserRoom.tsx",
+   "size": 11108,
+   "sha256": "6f05ffd2a06dcb5749fe144dbc4bc0cd5c6c1b2dc57c7f47e076a8c5343655b2"
+  },
+  {
+   "path": "code/src/components/profile/room/ContinueCard.tsx",
+   "size": 1871,
+   "sha256": "fdfe83ea4123457df123d630f1945cb69aa04ed701fb8424fcb2cc2216aea37a"
+  },
+  {
+   "path": "code/src/components/profile/room/WeekStrip.tsx",
+   "size": 2414,
+   "sha256": "9c019da41d78e562b20477074886980b7fb3fa6a5644b85c0e32e17707d6317e"
+  },
+  {
+   "path": "code/src/components/profile/room/__tests__/room.test.tsx",
+   "size": 1854,
+   "sha256": "b05989d18c457904fbca40318f6f275eb9084b48dad3f8ab67f36a878af8f3db"
+  },
+  {
+   "path": "code/src/components/profile/room/settings/AiSection.tsx",
+   "size": 8593,
+   "sha256": "929780c54d47c5db027c607d18dd6082b3db6034f8831f7d4611db61483f66df"
+  },
+  {
+   "path": "code/src/components/profile/room/settings/GraphicsSection.tsx",
+   "size": 3863,
+   "sha256": "4db356a1a52b5691f5928bc18951cdf3059ee24456391ee5a8380e8fa89ea960"
+  },
+  {
+   "path": "code/src/components/profile/room/settings/SettingsBlock.tsx",
+   "size": 1236,
+   "sha256": "e4ca775d3a0ec816aa025c7821e1fd839ef258e532e646d4a9596c63a35f0fe3"
+  },
+  {
+   "path": "code/src/components/profile/room/settings/__tests__/settings.test.tsx",
+   "size": 4147,
+   "sha256": "4abcd5ae96009dd8fb59a00e8f3cbb4c1a0f5b0a4c85725df2bb31ad2fc456b4"
+  },
+  {
+   "path": "code/src/components/profile/room/settings/settings.css",
+   "size": 8399,
+   "sha256": "b9a1151ec5ade5b261a7a190fabe0f5c88fca5c261eb415f1bdd48435f95aae7"
+  },
+  {
+   "path": "code/src/components/profile/room/useJournal.ts",
+   "size": 2773,
+   "sha256": "a476a74a868f50093294ee6cc0c4ddc71686ee0019a4d6070eb06eaf6f41adea"
+  },
+  {
+   "path": "code/src/components/start/StartCarousel.module.css",
+   "size": 19002,
+   "sha256": "fc302287dd631961567394d7f9bce32e2dbded05324915db569d3956ca896260"
+  },
+  {
+   "path": "code/src/components/start/StartCarousel.tsx",
+   "size": 27001,
+   "sha256": "a9706a0e9d2771009f8a4300f538e814d945bbf50f71a49c0766ce353a060a9c"
+  },
+  {
+   "path": "code/src/components/ton/TonOverlay.module.css",
+   "size": 1442,
+   "sha256": "7d7ceba621c45ba2b917a3ce6efb09b4eec8c2469a01a169ec1b0b7c9befa206"
+  },
+  {
+   "path": "code/src/components/ton/TonOverlay.tsx",
+   "size": 3265,
+   "sha256": "755315a0ebc6770a08b2248420bfaf6fbb995ba227a41ae89bca83721bd27434"
+  },
+  {
+   "path": "code/src/components/useLoopContourGeometry.ts",
+   "size": 5131,
+   "sha256": "81d8d729d5ce439d7c04007ccfcb7f93c1c2e3a95793de94cbfeda6f8e5b1d42"
+  },
+  {
+   "path": "code/src/components/useLoopDrag.ts",
+   "size": 5820,
+   "sha256": "54b6e8e10c8210f00cbf19b47541bcc6edd3d697c2fad5e250f978b4352bfea0"
+  },
+  {
+   "path": "code/src/components/usermenu/QuickToggles.tsx",
+   "size": 8331,
+   "sha256": "d209795a31dc3436875af9ff28bace8078f43c6f7ee4af5325aece48c860e2d0"
+  },
+  {
+   "path": "code/src/components/welcome/LoadingSplash.tsx",
+   "size": 13597,
+   "sha256": "225bbe223b1d16003d3fcba738980df971091b18f2d50be095ed1bc5c5c84d33"
+  },
+  {
+   "path": "code/src/components/welcome/SplashSimple.tsx",
+   "size": 2235,
+   "sha256": "6a8f88f9135153a29d50cc390e43c4aadf89681376294abf1325e9fa7aa18538"
+  },
+  {
+   "path": "code/src/components/welcome/TelegramLoginButton.tsx",
+   "size": 1446,
+   "sha256": "5ff80c38c1a1c437f4c8da1c7f96f70de171e59e9560b5b83dbf4a29b829b4ba"
+  },
+  {
+   "path": "code/src/components/welcome/WelcomePage.css",
+   "size": 2945,
+   "sha256": "05caae794d1641a73a7eb70c524f58aeca0739064c405c0e31a31550409a467c"
+  },
+  {
+   "path": "code/src/components/welcome/WelcomePage.tsx",
+   "size": 2729,
+   "sha256": "fcf3ff881a78b01bc2846c0aa0dc00079cbc7c314561be835693371edfef9bae"
+  },
+  {
+   "path": "code/src/config/stem-transcode.config.ts",
+   "size": 2510,
+   "sha256": "f2908f5a6a8e53ef5db726d0177487026ecad55c02aaf4decb97f0dc50a1f7cd"
+  },
+  {
+   "path": "code/src/css/.gitkeep",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "code/src/data/textStylePresets.ts",
+   "size": 6097,
+   "sha256": "c1aad0550fa26605ed91fcdf83071508c8a52974847cc0be9dfbf3f208f3fcc7"
+  },
+  {
+   "path": "code/src/data/transition-presets.ts",
+   "size": 5958,
+   "sha256": "2ad51bd31758a5e49db19c31391180c7383b845030564da6198d425e0e14ed38"
+  },
+  {
+   "path": "code/src/deck/BillyChatModule.tsx",
+   "size": 436,
+   "sha256": "48e97669089d5093632bee22f8e01a5575ea0d439b37f21072724ba6746631d2"
+  },
+  {
+   "path": "code/src/deck/modules.ts",
+   "size": 2662,
+   "sha256": "7f235735530b502390cb80ecc4eb1e568f7fe97bb6f4191a587799b155a943bf"
+  },
+  {
+   "path": "code/src/deck/registry.ts",
+   "size": 1794,
+   "sha256": "b0246b5ef2c5f2d4a2b70b978a1f1d7d1f55a4ffb39cd7d2f1c0ecf489cc00c8"
+  },
+  {
+   "path": "code/src/deck/types.ts",
+   "size": 680,
+   "sha256": "493d19ac1cdd414c781dbd0b8bb7f5f5034c5690b21c6428e6ffb0a8464e45d3"
+  },
+  {
+   "path": "code/src/engine-mode.ts",
+   "size": 518,
+   "sha256": "175bc934264b2b12ba8481f22a67ab263f7fa557b8531a14b5f0d588f410b5df"
+  },
+  {
+   "path": "code/src/env.d.ts",
+   "size": 457,
+   "sha256": "bba5b43f4c754541ec4f2df2aee3605ef1cd7ed13153c7e81da9b796a4d606e1"
+  },
+  {
+   "path": "code/src/exercises/components/ExerciseStrip.tsx",
+   "size": 4404,
+   "sha256": "a5344729460b1d56fcc7cdce6ca42021c1b9632a61d5c7e3564f473ca1964fcd"
+  },
+  {
+   "path": "code/src/exercises/components/QuestCompletionMoment.tsx",
+   "size": 5108,
+   "sha256": "47c2402bb12950a7b6d648165e5d100fb71bd821a986563ed9163e8aad6abf8b"
+  },
+  {
+   "path": "code/src/exercises/components/QuestEntrySurface.tsx",
+   "size": 13480,
+   "sha256": "155f57593e93d414fe7b7225572066bffd80a08814c9950efb57ff465b01b7f6"
+  },
+  {
+   "path": "code/src/exercises/components/RecipeCardPopover.tsx",
+   "size": 638,
+   "sha256": "13b119419960c7a46be99d8e26cd71015f10fe16751d935531c95d90f9eafaf7"
+  },
+  {
+   "path": "code/src/exercises/components/TempoSetupModal.tsx",
+   "size": 4432,
+   "sha256": "3fa55ab587ffe8bef0c6b9b7c702917d883ae82dd2e7464cdb448ce8b40466d2"
+  },
+  {
+   "path": "code/src/exercises/exercise.interruption.test.ts",
+   "size": 5870,
+   "sha256": "cc063ce71fca235ef44a7910bfd6b70715afbf54fa4593df8bb7ffd3a760996c"
+  },
+  {
+   "path": "code/src/exercises/exercise.interruption.ts",
+   "size": 5465,
+   "sha256": "d410d1d913654f647edbb8802c8a2e6ada2f4c0c0789ba3b9449657b9093eddc"
+  },
+  {
+   "path": "code/src/exercises/exercise.recipes.surface.test.ts",
+   "size": 9011,
+   "sha256": "ebdb99168e743e0777d80c15cff1c8d44f904c5e43705176feeb5f87a9c4e2d7"
+  },
+  {
+   "path": "code/src/exercises/exercise.recipes.ts",
+   "size": 2718,
+   "sha256": "a74271f85b30233af8d40edccb2a7518651de87cc26d8058a54cf41cfd256c37"
+  },
+  {
+   "path": "code/src/exercises/exercise.runtime.lock.test.ts",
+   "size": 2114,
+   "sha256": "a7faee4f96ab18c78562fbcd3a4be1d75a847983ae494f97e8ec8d3393b0cd79"
+  },
+  {
+   "path": "code/src/exercises/exercise.runtime.mutation-lock.test.ts",
+   "size": 3716,
+   "sha256": "14c354b39d2122322547cd3a260fb8b206f3504fa63ceaf5b7e9b87a58a4a810"
+  },
+  {
+   "path": "code/src/exercises/exercise.runtime.seek-guard.test.ts",
+   "size": 4158,
+   "sha256": "643a6a11e5688e1393eb072c6689631a8d3f6809028656c679fe02fe1400af2d"
+  },
+  {
+   "path": "code/src/exercises/exercise.runtime.strip-guard.test.ts",
+   "size": 5899,
+   "sha256": "f90be54938805704904743d39777f24c3f1aa1679dd9d4495c72bffd73b745e3"
+  },
+  {
+   "path": "code/src/exercises/exercise.runtime.test.ts",
+   "size": 1931,
+   "sha256": "f2aa3bbd19a3a700fcc0495532b0b204f8b0e19a435290c97c5e7b5d7431d05b"
+  },
+  {
+   "path": "code/src/exercises/exercise.runtime.ts",
+   "size": 3382,
+   "sha256": "3f64844885d6538283afaf6cbf27a914ffca2ea684cfe7ec5c5c658cc203339f"
+  },
+  {
+   "path": "code/src/exercises/exercise.runtime.wagon-guard.test.ts",
+   "size": 6072,
+   "sha256": "40f21bd9659c40616968a9093842f8019f5450a106feda664d18e4732dfe2444"
+  },
+  {
+   "path": "code/src/exercises/exercise.scope-resolver.ts",
+   "size": 1238,
+   "sha256": "87275792f30be576b1551b5b3270eb68bb14d2d9d7858f726dd291c4d46960f8"
+  },
+  {
+   "path": "code/src/exercises/exercise.store.ts",
+   "size": 13785,
+   "sha256": "9e66fbef2752adfebdb44890944c75870a30d7199f07810d31cfbc8a48774edd"
+  },
+  {
+   "path": "code/src/exercises/exercise.types.ts",
+   "size": 2785,
+   "sha256": "325c3ab9ea2151d348917e6a4afff97d17a3315259191eab80c2b1aa1bb0774f"
+  },
+  {
+   "path": "code/src/exercises/generators/backing-ladder.generator.ts",
+   "size": 3957,
+   "sha256": "6025c2b071375cbd3d857e899ce98cddbb0eb1dd3ba109ea737fe31ff25ea53c"
+  },
+  {
+   "path": "code/src/exercises/generators/call-response.generator.ts",
+   "size": 2824,
+   "sha256": "de0fc0138ce0b20add566642007df766eeecbe7ee3e263be9d117c5b598cea51"
+  },
+  {
+   "path": "code/src/exercises/generators/echo.generator.ts",
+   "size": 1959,
+   "sha256": "c5287fed3d617307258359ad00644ea9b4c5aa3fca192b2339d61fd8978e7a12"
+  },
+  {
+   "path": "code/src/exercises/generators/fill-select.generator.ts",
+   "size": 1976,
+   "sha256": "9e27507b714763f0d9e4865046579be51c05e3aef1c6ef4040abcf80f892b3f9"
+  },
+  {
+   "path": "code/src/exercises/generators/gen-id.util.ts",
+   "size": 225,
+   "sha256": "b9f116299dc68638926db86dd79598f46c01344050acedad71d23d26535ab3da"
+  },
+  {
+   "path": "code/src/exercises/generators/generator.types.ts",
+   "size": 2989,
+   "sha256": "4860612f723c2004164b1e9fa99702d52c923ab3979bbc37a3960e3c0e212369"
+  },
+  {
+   "path": "code/src/exercises/generators/index.ts",
+   "size": 702,
+   "sha256": "b558c216e5243856133eb33dccf23e42a1ba55c45023de56498589475c24a7a2"
+  },
+  {
+   "path": "code/src/exercises/generators/tempo-ladder.generator.ts",
+   "size": 4180,
+   "sha256": "f494c86f8578a0d83458cf7b4d307536951ccd1a0343d8ffd38ac535df98ffb0"
+  },
+  {
+   "path": "code/src/exercises/generators/trade.generator.ts",
+   "size": 4153,
+   "sha256": "5df0b7d4514b2ed7f37845c58368b2aa2e21e4ac0d3ca0b46f2e865f6fd32262"
+  },
+  {
+   "path": "code/src/features/ai-coach/AiCoachComposer.tsx",
+   "size": 1846,
+   "sha256": "e8d4d2f7df0430d185ccbfc1842f8bdbd8a186a598e8a6db61f2047d83ff82af"
+  },
+  {
+   "path": "code/src/features/ai-coach/AiCoachHeaderButton.tsx",
+   "size": 1356,
+   "sha256": "f8a40b0213480c665c6d0ab39e79e81c17eafb8577fee80f8ecc8fb3c46cd87e"
+  },
+  {
+   "path": "code/src/features/ai-coach/AiCoachMessageList.tsx",
+   "size": 2671,
+   "sha256": "d25c1ff86285e3333538fb0bcd0209b94b5eab3065e87d73ccd221b794152034"
+  },
+  {
+   "path": "code/src/features/ai-coach/AiCoachPanel.module.css",
+   "size": 11192,
+   "sha256": "2f6c83660f4f59455dbc541d1916a43847f736514c326f13fa1959bf5659900a"
+  },
+  {
+   "path": "code/src/features/ai-coach/AiCoachPanel.tsx",
+   "size": 7894,
+   "sha256": "dc687d8162781790b998d5dd657d7f58709ad5211503bbc5c007224f2295778a"
+  },
+  {
+   "path": "code/src/features/ai-coach/__tests__/ai-coach.context.test.ts",
+   "size": 2027,
+   "sha256": "5ea67bf2ee6c5675576b9953bf37580b2391c1e9928294ac6fdc0d263e5fd376"
+  },
+  {
+   "path": "code/src/features/ai-coach/__tests__/ai-coach.store.test.ts",
+   "size": 2746,
+   "sha256": "660cedabbd4642926db8df02f0a253aa91c4c7092116c20680d1279881fab17d"
+  },
+  {
+   "path": "code/src/features/ai-coach/ai-coach.context.ts",
+   "size": 5109,
+   "sha256": "be91439281284f754c417c5bde65030c5d02bf4538dec6bc30d555cf8fe24f69"
+  },
+  {
+   "path": "code/src/features/ai-coach/ai-coach.prompt.ts",
+   "size": 2718,
+   "sha256": "fe62a16775c4b7bb18979292697077453ba9189f8c0ac72a7fd6c2a4abbb1334"
+  },
+  {
+   "path": "code/src/features/ai-coach/ai-coach.service.ts",
+   "size": 8697,
+   "sha256": "631772fbeed71ad7bff7287fc010da2ebbb35a428f16bae105beff945c752a99"
+  },
+  {
+   "path": "code/src/features/ai-coach/ai-coach.store.ts",
+   "size": 2546,
+   "sha256": "fc8d9143ed406f68d6b42f09a1a36a24b0666b6f4f56f38795933393fa672b7b"
+  },
+  {
+   "path": "code/src/features/ai-coach/index.ts",
+   "size": 505,
+   "sha256": "89824719724559dfb7901c8f845947d31d7842d2156bbb53899c8fadbdf59064"
+  },
+  {
+   "path": "code/src/features/tone/ton.store.ts",
+   "size": 2072,
+   "sha256": "bd401afd823f934e8968b69824a69d2c91bb2ec06f9552d74a7724378c10522f"
+  },
+  {
+   "path": "code/src/feed/ColHeader.tsx",
+   "size": 574,
+   "sha256": "b4393cc3a49019eb08b1a16bfd41fe98635c87b8069daa8182708615061489aa"
+  },
+  {
+   "path": "code/src/feed/EdgeTab.tsx",
+   "size": 347,
+   "sha256": "ca6a2fed8b347d75426cc931095fb3067aa01909d2f3771000d1c5a454de434e"
+  },
+  {
+   "path": "code/src/feed/FeedScreen.css",
+   "size": 7204,
+   "sha256": "bbe26ede1409a0eda36b08baffe4f43d541017145d92afdc2dd7576c512a9423"
+  },
+  {
+   "path": "code/src/feed/FeedScreen.tsx",
+   "size": 4226,
+   "sha256": "d244e97819929ca2d4338e32c0805bb2456cd23392dc22951658ab6d3c335aff"
+  },
+  {
+   "path": "code/src/feed/ProfileStats.tsx",
+   "size": 2703,
+   "sha256": "950ff3a140ddf611f4acdba7bf43cadbc58e62bc633369c2a1946986633614af"
+  },
+  {
+   "path": "code/src/feed/TrackCard.tsx",
+   "size": 2122,
+   "sha256": "71aac9e218e9fdcb260e5fec008bbb8eff411882293d7eb78fe768fbd62e345c"
+  },
+  {
+   "path": "code/src/feed/useResizeColumns.ts",
+   "size": 7103,
+   "sha256": "ef7774e69474789fe5b70d3ca1c77d1fe330cfd798912ffe27b2d81b48786d56"
+  },
+  {
+   "path": "code/src/foundation/event-bus/README.md",
+   "size": 2355,
+   "sha256": "13d49ae931a5d86fc3543fef9a0b1da165811b5f07fa58c8c54fcce2ced15fba"
+  },
+  {
+   "path": "code/src/foundation/event-bus/__tests__/event-bus.test.ts",
+   "size": 4429,
+   "sha256": "5dcc58a1368be1b2a4ad9e30f1523cbbe9fa68eed9916590b89bc519e74e24ec"
+  },
+  {
+   "path": "code/src/foundation/event-bus/__tests__/markers-events.realtime.test.ts",
+   "size": 8915,
+   "sha256": "5b7a47095ad8e70da8d7b90157fcb5e24ef8b1eed10f9a24f2ad24b9a9ae0de0"
+  },
+  {
+   "path": "code/src/foundation/event-bus/__tests__/wrappers.smoke.test.ts",
+   "size": 1449,
+   "sha256": "83a1e2fc799ef5193ddfa8cb06ea2a167e0860ded4334aaf72d772d5cfd05a13"
+  },
+  {
+   "path": "code/src/foundation/event-bus/channels/audio.ts",
+   "size": 1567,
+   "sha256": "453ffab4abdd766623a2779dace0793fb70b21edc39dfa00515d42b270a6f699"
+  },
+  {
+   "path": "code/src/foundation/event-bus/channels/catalog.ts",
+   "size": 581,
+   "sha256": "00243eb62589ec06f44270f72ad27427f9f127acdc19e45c5a00a7e6d66d3f45"
+  },
+  {
+   "path": "code/src/foundation/event-bus/channels/practice.ts",
+   "size": 298,
+   "sha256": "56a6cc46fa18dfad113065cd53125e79513e0653777110d73c0b887943c5170e"
+  },
+  {
+   "path": "code/src/foundation/event-bus/channels/sync.ts",
+   "size": 1126,
+   "sha256": "9947e00ceda55a19ce7b88ad9a2b938c6e43a40c83455ec26a2f06e480d0fb65"
+  },
+  {
+   "path": "code/src/foundation/event-bus/channels/track.ts",
+   "size": 394,
+   "sha256": "93b947095aa0e5912a0b163dfa57bc74855ad077ef6cb715747cfe621f719fca"
+  },
+  {
+   "path": "code/src/foundation/event-bus/channels/ui.ts",
+   "size": 568,
+   "sha256": "8272c5254d84d29f5429def1f7c40ecbb84936040e3012086b9cd222491dd93a"
+  },
+  {
+   "path": "code/src/foundation/event-bus/event-bus.ts",
+   "size": 3690,
+   "sha256": "9eb41beac052425ef61fa23068f5f0140227bbe44e5ba86432cc393c309408e6"
+  },
+  {
+   "path": "code/src/foundation/event-bus/facade.ts",
+   "size": 12891,
+   "sha256": "ef0402abd1b892d6078e375c04c61bcdffb25c8e09530fa98b5e5a59e234be1d"
+  },
+  {
+   "path": "code/src/foundation/event-bus/index.ts",
+   "size": 399,
+   "sha256": "8068b26e5bb6ee0597d5552cace7028d048d975e20ea6738a10065a0d3389126"
+  },
+  {
+   "path": "code/src/foundation/event-bus/types.ts",
+   "size": 3370,
+   "sha256": "604a3c238e0e4fc69108b445ada9902fcf4e1d03c1499f05210cda6af0d22e18"
+  },
+  {
+   "path": "code/src/foundation/event-bus/wrappers/audio-events.ts",
+   "size": 7079,
+   "sha256": "c8f55282ad9e273103a4eb78e9e9b48b041cb166209f63a28466715f03df8d69"
+  },
+  {
+   "path": "code/src/foundation/event-bus/wrappers/audio-reactive.ts",
+   "size": 6741,
+   "sha256": "8f8b36d8dcde564389ec28a0b6e63f28eb9ac698d156b021156697916dc538c6"
+  },
+  {
+   "path": "code/src/foundation/event-bus/wrappers/block-editor-events.ts",
+   "size": 928,
+   "sha256": "c699779d5235dd0b38c8fbc757d6eaab63ed8f3647e9093361183b735d5c9b06"
+  },
+  {
+   "path": "code/src/foundation/event-bus/wrappers/blocks-events.ts",
+   "size": 1899,
+   "sha256": "2126cedd7792a2cd7a93ae34e49e04a3b4eb6729cd33f30df18762b9a849e2eb"
+  },
+  {
+   "path": "code/src/foundation/event-bus/wrappers/cover-events.ts",
+   "size": 975,
+   "sha256": "3900785a27dcd385d7958537d11be7daa3aab68951f991c5d1ccb86038b81caa"
+  },
+  {
+   "path": "code/src/foundation/event-bus/wrappers/exercise-events.ts",
+   "size": 1671,
+   "sha256": "41af24a02cc2659c7afb075889109c4d17c9605245b007357bd2c50236149207"
+  },
+  {
+   "path": "code/src/foundation/event-bus/wrappers/loop-events.ts",
+   "size": 4027,
+   "sha256": "358317f748b53ddc6819c84b0c872a0e52c3422e932794477108fe2e32e77c40"
+  },
+  {
+   "path": "code/src/foundation/event-bus/wrappers/lyrics-events.ts",
+   "size": 8517,
+   "sha256": "6c942008bcbb8c8926ace451cc608287383966e36dd4c822a868e0cd79242a00"
+  },
+  {
+   "path": "code/src/foundation/event-bus/wrappers/markers-events.ts",
+   "size": 4650,
+   "sha256": "fcd79ad1a3747a4cd25163e357c6942d0c5df5c6bf0fbdc7956b81524a44c0c1"
+  },
+  {
+   "path": "code/src/foundation/event-bus/wrappers/mode-events.ts",
+   "size": 3490,
+   "sha256": "4784acd839efa9f297b039963b9d0892e1fdeb58050e01291060bbff4a56a2a4"
+  },
+  {
+   "path": "code/src/foundation/event-bus/wrappers/monitor-events.ts",
+   "size": 1900,
+   "sha256": "ab55a0a19cd6e8a045b75a7c3354cfa1c0e7748253257f69c831b89c52600616"
+  },
+  {
+   "path": "code/src/foundation/event-bus/wrappers/plate-events.ts",
+   "size": 798,
+   "sha256": "d70418bc3e89a1539164d603f01b79495997051414e279cd40b5b91a56265e00"
+  },
+  {
+   "path": "code/src/foundation/event-bus/wrappers/position-sync.ts",
+   "size": 3765,
+   "sha256": "9535e79af92cb8f9bc4d68616b8f43ea857131ec5e2a7e8aa03fc6a91f393c3d"
+  },
+  {
+   "path": "code/src/foundation/event-bus/wrappers/stem-reactive.ts",
+   "size": 8420,
+   "sha256": "031317755a0587e8b1f7b777c6343fc530912de7aec2f940c63a1ea88f2fe821"
+  },
+  {
+   "path": "code/src/foundation/event-bus/wrappers/takes-events.ts",
+   "size": 2121,
+   "sha256": "c32e9e4792c1b3e3c8388d51d56aef8325e6ee5b18ac8c61120406b9949aff4f"
+  },
+  {
+   "path": "code/src/foundation/event-bus/wrappers/text-style-events.ts",
+   "size": 1636,
+   "sha256": "a7dc688141ace926d42ca795490365183e1e61ea039a604cf2a4d29dbf3b4e0d"
+  },
+  {
+   "path": "code/src/foundation/event-bus/wrappers/track-events.ts",
+   "size": 3215,
+   "sha256": "be98fbf172344114f863fea17d3eb2128b0ec7dc475b4683a4a9bc668c74e449"
+  },
+  {
+   "path": "code/src/foundation/reactions/__tests__/stem-engine-sync.test.ts",
+   "size": 4655,
+   "sha256": "7f1c2d92a40a018a2c4f64bb7dc98286ad8bf17e5f9428d7c54429cb1a3c9521"
+  },
+  {
+   "path": "code/src/foundation/reactions/stem-engine-sync.ts",
+   "size": 10973,
+   "sha256": "20da0d334c467d9bbaca6ea508f49d6349e3385099e1ecad883f2787006e1602"
+  },
+  {
+   "path": "code/src/foundation/registry/initRegistry.ts",
+   "size": 3261,
+   "sha256": "a3a5e53c9462debcee275d914987aec73dc64fcd4b59719340bb4c9dbbfa017d"
+  },
+  {
+   "path": "code/src/gateway/.gitkeep",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "code/src/hints/ChalkHint.tsx",
+   "size": 2428,
+   "sha256": "948e7feb5e47b5660fc5de1d91542d317fb368203515e98ac77bd0ec1fa8aca6"
+  },
+  {
+   "path": "code/src/hints/HintLayer.tsx",
+   "size": 13851,
+   "sha256": "3b63c0e454707583274fd223751ad0387f6336ee3785df39ecc8303acddcaa9f"
+  },
+  {
+   "path": "code/src/hints/HintToggle.tsx",
+   "size": 1212,
+   "sha256": "f37a4755e2f9c660f565bf373f675e30f5785d296214b6b06d968b6d598be850"
+  },
+  {
+   "path": "code/src/hints/README.md",
+   "size": 15146,
+   "sha256": "10f2734edc355cd296ebd677109d4de0115d0dd5b44a2227aa3e2d1b515e9762"
+  },
+  {
+   "path": "code/src/hints/config.ts",
+   "size": 1602,
+   "sha256": "b3f05f1b6f5183964619d3cc0213c84243f5090dfbddd207c3e427e88ef6f810"
+  },
+  {
+   "path": "code/src/hints/eligibility.ts",
+   "size": 4067,
+   "sha256": "c0e610cb024af672c6959bedcbab69e167db73f11bb5128c53b849e6cc8437d2"
+  },
+  {
+   "path": "code/src/hints/hints.css",
+   "size": 7252,
+   "sha256": "7aace5b13a22a2845a95fce082195740373f82637e3dda2a6f526f1886ba52a1"
+  },
+  {
+   "path": "code/src/hints/locale.ts",
+   "size": 2622,
+   "sha256": "b88a9d1669fc4bb60dc699a15dda73f824b1260858e0d6fb558d2918b39b3174"
+  },
+  {
+   "path": "code/src/hints/registry.ts",
+   "size": 2384,
+   "sha256": "61e6e34f2a942e211b05a8ca5030c23be87d1302ac72fcd47d96d9fe24f32646"
+  },
+  {
+   "path": "code/src/hints/store.ts",
+   "size": 4000,
+   "sha256": "c1a5b507dd2068a1a0533705c6b27725d55bda036c76b1dca24e639e4ff7d47b"
+  },
+  {
+   "path": "code/src/hints/types.ts",
+   "size": 2997,
+   "sha256": "e372252b455415fa73a568e11ca7e2bbc0690f09bf7cb54ace6667914866abc9"
+  },
+  {
+   "path": "code/src/hints/variants.ts",
+   "size": 3707,
+   "sha256": "61c44330fc4682f3109df63a284582fbeb5eb74e6d0b4a19dd18b7cc0e43fc1e"
+  },
+  {
+   "path": "code/src/hooks/useAutoResize.ts",
+   "size": 792,
+   "sha256": "b4f0266e879c9bac4c6f70ec5050189316dd848161817cc3c55a5dc003b0ec49"
+  },
+  {
+   "path": "code/src/hooks/useBackgroundManagers.ts",
+   "size": 9994,
+   "sha256": "ec67cea7a5d7321f5cca47513e29a17c52ccfce6856271522b269c3310f495b1"
+  },
+  {
+   "path": "code/src/hooks/useBillyAudioReactive.ts",
+   "size": 6449,
+   "sha256": "dc00d866e36cb2f1203cfd08a5a81d3738cdf47dad28909773b527e1c2e5d9b8"
+  },
+  {
+   "path": "code/src/hooks/useBillyControl.ts",
+   "size": 1662,
+   "sha256": "fcfe2e873aef8b0e42b952d19b79b90e90b30f9802e298cf7e070087cc77ecc6"
+  },
+  {
+   "path": "code/src/hooks/useBillyKeyboard.ts",
+   "size": 5789,
+   "sha256": "d401fff9e5f50fd4dde0237cd5231173508316bd11f1f38f6f2499d53450d439"
+  },
+  {
+   "path": "code/src/hooks/useBillyLocomotion.ts",
+   "size": 11863,
+   "sha256": "6ccf6d9434fed2991faa435e86306a8ba55ad0aa48fa2f56585b132b59c06998"
+  },
+  {
+   "path": "code/src/hooks/useBillyState.ts",
+   "size": 3273,
+   "sha256": "368fc17be4083d0d01e7ef641d9909fe270fde84ad80da9467305e816bcad5f2"
+  },
+  {
+   "path": "code/src/hooks/useBillyZoneCache.ts",
+   "size": 6324,
+   "sha256": "75b178e7415aa664392acaa61acb41d65542f8ee89c37243a6566079006379a9"
+  },
+  {
+   "path": "code/src/hooks/useKeyboardShortcuts.ts",
+   "size": 4597,
+   "sha256": "037faf58155b89f01b3930772c137aab927065f996eed4fd271da947287516cc"
+  },
+  {
+   "path": "code/src/hooks/usePerformanceTier.ts",
+   "size": 712,
+   "sha256": "b0a11de9405332b6d21b6c6f8b6b8fa06c2cd245ff4863ec66ef5c18601585f9"
+  },
+  {
+   "path": "code/src/hooks/useRoundelPulse.ts",
+   "size": 1701,
+   "sha256": "39ce939e13c937d69bac6d139b583722d8df881755e2b697251e2599996580c0"
+  },
+  {
+   "path": "code/src/hooks/useStemWaveform.ts",
+   "size": 11077,
+   "sha256": "578a338bca3d30a11ab36e53d399ee042577ced10e3e47166073cadfdc441394"
+  },
+  {
+   "path": "code/src/img/.gitkeep",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "code/src/js/.gitkeep",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "code/src/js/ai/providers/belive.provider.ts",
+   "size": 4947,
+   "sha256": "78ede6d44dd0d12d5be10148266045379a03a240fd255fdb07d39a255019e54d"
+  },
+  {
+   "path": "code/src/js/ai/providers/gateway-provider.ts",
+   "size": 8046,
+   "sha256": "15fc1b4ae8c30faa8eb854ed95ff8f9974197062ed5010fbfabb47368a0e2a70"
+  },
+  {
+   "path": "code/src/js/ai/providers/openrouter-direct.provider.ts",
+   "size": 6516,
+   "sha256": "59c4e40f9393ce3db7ce54c7b96349c6a2f6a959c95d69d67925c66dd0457749"
+  },
+  {
+   "path": "code/src/js/ai/registry.ts",
+   "size": 5706,
+   "sha256": "6b2dc42f3b44410865c1d2054129870107471630f022b749afe13cf33c5a43f6"
+  },
+  {
+   "path": "code/src/js/ai/types.ts",
+   "size": 1638,
+   "sha256": "5b86ad295395cc28bac827ca77e089bca4179146263ed3d5e3ee20eea1574adc"
+  },
+  {
+   "path": "code/src/js/ui/ai-chat-ui.ts",
+   "size": 13452,
+   "sha256": "5d6c972046d8a6459f17ce8451f5f412711672256302ce1526ac071d6e7ec247"
+  },
+  {
+   "path": "code/src/js/ui/model-dropdown-ui.ts",
+   "size": 3478,
+   "sha256": "7c1504f0847147640643b398ea33d178f29686b997079b72fcfa56c75775b449"
+  },
+  {
+   "path": "code/src/js/utils/performance-monitor.ts",
+   "size": 945,
+   "sha256": "e56ede2a31f732b87a6ef1ba888d1b4766d830b71cca78369b1c4776ebd1d3f2"
+  },
+  {
+   "path": "code/src/js/utils/scroll-lock.ts",
+   "size": 1113,
+   "sha256": "fbc07b4fd31c9a643651ab2402178b7747b737ddb389e84ec21dd706fc82bb63"
+  },
+  {
+   "path": "code/src/js/utils/voice-input.ts",
+   "size": 1984,
+   "sha256": "6de6afb8810d53dfe1ed36c7f5e691d4053b09d98cd29f262fd603e51b0f472a"
+  },
+  {
+   "path": "code/src/main.tsx",
+   "size": 2283,
+   "sha256": "c056a4cda8c2d1ea337006710dd9a56f1b5ac8c6c3a0031e4addc35b0d9727df"
+  },
+  {
+   "path": "code/src/oct-probe.ts",
+   "size": 10308,
+   "sha256": "7b4b924d0b6ef6b421523d931faec255706240131939bdf17b8b633e46f57db1"
+  },
+  {
+   "path": "code/src/performance/performance.clamp.test.ts",
+   "size": 2493,
+   "sha256": "5796c42d3e1d528369c0be531b8bf3ab1e4cfc33880a8ee42c7e43157274f12a"
+  },
+  {
+   "path": "code/src/performance/performance.clamp.ts",
+   "size": 1709,
+   "sha256": "8c3f011cba1265b7c94007d6faf2ead77f14042a7ad30b15cfdfbeec4c9c1bcf"
+  },
+  {
+   "path": "code/src/performance/performance.detect.ts",
+   "size": 1963,
+   "sha256": "e7b11c76c1f0514d2f5f5ce7ae869b887a781746404bd71d1a3b4ac91d342940"
+  },
+  {
+   "path": "code/src/performance/performance.hooks.ts",
+   "size": 5863,
+   "sha256": "d13714a3544cd2789b58b1dc07ea2e350ea98d7014212253250fcecea0701eba"
+  },
+  {
+   "path": "code/src/performance/performance.presets.test.ts",
+   "size": 899,
+   "sha256": "1493334977797da247534e63eb16f2518b1b21dc2feb9d77a78d7df9b4a5ee10"
+  },
+  {
+   "path": "code/src/performance/performance.presets.ts",
+   "size": 6690,
+   "sha256": "ad968038dc7c7804976bc933f66dea04b66fe7b0eeabb852ac2d82639ffe62c2"
+  },
+  {
+   "path": "code/src/performance/performance.recording.ts",
+   "size": 2010,
+   "sha256": "26fec727d0997a64da0b6a30658713341e7f417b900a90e87d875d4cc92f7c7a"
+  },
+  {
+   "path": "code/src/performance/performance.store.test.ts",
+   "size": 3579,
+   "sha256": "e6c641dae5441bbd4caf50dcc421f1503847b4ab21ba995788de6bdaf8c1d5a6"
+  },
+  {
+   "path": "code/src/performance/performance.store.ts",
+   "size": 4995,
+   "sha256": "2557525be8ba24a6b3327cb86f3feb0fd3a447d84343381913c2e9b24d9b0787"
+  },
+  {
+   "path": "code/src/performance/performance.types.ts",
+   "size": 5063,
+   "sha256": "827a39fb986cb56e159c21b9c61aa1756eda17ffd2aefe547640624c509b0e4a"
+  },
+  {
+   "path": "code/src/playback/index.ts",
+   "size": 618,
+   "sha256": "e98078db47879263d5182c860886249b221fe3fef801f7edf036dce59cc44bd6"
+  },
+  {
+   "path": "code/src/playback/playback-visual-runtime.ts",
+   "size": 751,
+   "sha256": "21c897fae906d087ed3dfb7decb856959c8bac3b86ecc173746b803e64e2a7f1"
+  },
+  {
+   "path": "code/src/playback/playback-visual-scheduler.ts",
+   "size": 4846,
+   "sha256": "e95efed3524ca3452a33f9aa0446dd20f3abe9ce8cac359fa8b792578f1c7807"
+  },
+  {
+   "path": "code/src/playback/playback-visual.types.ts",
+   "size": 2442,
+   "sha256": "791c886f327cf9c98c3f612bc32f9cd78234fdeb44791b7ee160aa7002770679"
+  },
+  {
+   "path": "code/src/practice/billy-action-runner.ts",
+   "size": 3464,
+   "sha256": "57a1525ec098e7603bbb8c33041fc1bb36ebe1318b8e7cb1f25eb97b402061a3"
+  },
+  {
+   "path": "code/src/practice/practice-messages.ts",
+   "size": 2316,
+   "sha256": "8671e9fa18f5838dfeb1e23c05d09cda4939c09fec4552ed137dce514eddfc93"
+  },
+  {
+   "path": "code/src/practice/practice-scenarios.ts",
+   "size": 12088,
+   "sha256": "48eb78f530f6a4f12f3f96f9c61c145f23f2319e522385235dc74beb58ab7341"
+  },
+  {
+   "path": "code/src/resources/.gitkeep",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "code/src/runtime/visual/css-var-batch.ts",
+   "size": 2030,
+   "sha256": "5cd7e053f01f4964f9fb7726f67c4f2bce8519c075695646e6c246b7356178c0"
+  },
+  {
+   "path": "code/src/sandbox702/PianoKeyboardS702.tsx",
+   "size": 10986,
+   "sha256": "bf26fbe92254a43ae7aea443f421855b833d87c82fd993c0bd83473435ecead9"
+  },
+  {
+   "path": "code/src/sandbox702/PianoRoll.tsx",
+   "size": 8908,
+   "sha256": "775fce75e4e1b2fc1f33f8b03c27ea9a5e65c8dd5eaef6784025a3e57da1e3e6"
+  },
+  {
+   "path": "code/src/sandbox702/PitchVizBridge.tsx",
+   "size": 31288,
+   "sha256": "c892a372f1422430a6f16f2cec8a274c8e7918815585f857ef5fe8daf3e8d443"
+  },
+  {
+   "path": "code/src/sandbox702/R3LivePanel.tsx",
+   "size": 7178,
+   "sha256": "0319dd7b60cda691e00ceeb78fe6a48ff05953d44e6ef8fd72799a24069a2803"
+  },
+  {
+   "path": "code/src/sandbox702/RollCanvas.tsx",
+   "size": 21356,
+   "sha256": "c96264891a7524b66cb1bd41f2bcd0dd40cca6d9d9745dab0c26675b6d6f500a"
+  },
+  {
+   "path": "code/src/sandbox702/Sandbox702Layer.tsx",
+   "size": 11782,
+   "sha256": "14f0befc8e6530c51e6cdd628aec434bb9e2ea4cb8e3a091dc34ecc9bb0a8c66"
+  },
+  {
+   "path": "code/src/sandbox702/TelemetryRail.tsx",
+   "size": 8593,
+   "sha256": "5c43a303e6d80dbfef1b17483022cf75aeb8aa69d4c5065c19d0af8c6338d19b"
+  },
+  {
+   "path": "code/src/sandbox702/__tests__/boundary-following.test.ts",
+   "size": 4138,
+   "sha256": "4d610b1b750a5617338f5b7f360a1681d081941b6e6b5435479e195fc4a3e318"
+  },
+  {
+   "path": "code/src/sandbox702/__tests__/decision-gate.test.ts",
+   "size": 3613,
+   "sha256": "771c7dcbbb5f9f45cd66689fcbd69265ebcd6dbf96b4ea64bf7973c711ad5aa3"
+  },
+  {
+   "path": "code/src/sandbox702/__tests__/granularity.test.ts",
+   "size": 4306,
+   "sha256": "d6b2d1256b02e8e922a808d4b017c86dea433f03b662914cb05869325e3e73b1"
+  },
+  {
+   "path": "code/src/sandbox702/__tests__/miss-decomposition.test.ts",
+   "size": 4360,
+   "sha256": "77511db54c84db5a674d396e4e6c0ed28bf7796e8956570bd5b457d4e42c5c26"
+  },
+  {
+   "path": "code/src/sandbox702/__tests__/node-shim.d.ts",
+   "size": 440,
+   "sha256": "d8bfcc3cc9b3e71d003ff76b1ae6f645085befcc68eaebf575aeced7a5763190"
+  },
+  {
+   "path": "code/src/sandbox702/__tests__/odd-comb.test.ts",
+   "size": 7111,
+   "sha256": "4c497ced9e226348bd10241bd78894c7f6f6bf045dff3391d909e63a9862f724"
+  },
+  {
+   "path": "code/src/sandbox702/__tests__/piano-keyboard-s702.test.ts",
+   "size": 2574,
+   "sha256": "f546c66a0b696cee1f87d3c9a557dde0fcee0032ee207b44c8410d857ff2bde9"
+  },
+  {
+   "path": "code/src/sandbox702/__tests__/pitch-p1-bench.test.ts",
+   "size": 22895,
+   "sha256": "bb350b80631e8b36f4835f6162b9102506e4e0bbe346ae3574054cdcd7bc802b"
+  },
+  {
+   "path": "code/src/sandbox702/__tests__/pitch-roll-geometry.test.ts",
+   "size": 9987,
+   "sha256": "74fd60559a40381fda2f1419f83d445e70ce301370e5df1d5b6683c569eb40e6"
+  },
+  {
+   "path": "code/src/sandbox702/__tests__/pitch-theta6-sweep.test.ts",
+   "size": 42639,
+   "sha256": "7999b0c369c6e2d0de4ad8aab4f43407fa97df7ce6ab91ac7c0d83197185e2b4"
+  },
+  {
+   "path": "code/src/sandbox702/__tests__/pitch-viz-bridge-wiring.test.tsx",
+   "size": 6934,
+   "sha256": "d17df106831ddc7eea0fb33a45109a3e719066d5ad321019ee4d348acffb2834"
+  },
+  {
+   "path": "code/src/sandbox702/__tests__/r2.test.ts",
+   "size": 8547,
+   "sha256": "129328d98af00a3a6d6d8399c38787c552e21cb55bae90974800c900bc7234bb"
+  },
+  {
+   "path": "code/src/sandbox702/__tests__/ref-boundary-evidence.test.ts",
+   "size": 4156,
+   "sha256": "67f35a049cbed1eb63b9deae9f37fee259e412052ee9e8feebec642ef8cb5440"
+  },
+  {
+   "path": "code/src/sandbox702/__tests__/ref-period-probe.test.ts",
+   "size": 5939,
+   "sha256": "20e81b329f2810bd7ebea25f67648ce67f988fd935723da6dbdaf1f3c0fc10fa"
+  },
+  {
+   "path": "code/src/sandbox702/__tests__/run-populations.test.ts",
+   "size": 5157,
+   "sha256": "5d93b4dd2d79e4ca21aa0a6b76a68a45bc7547803e955b14e38988d1bf55c5cc"
+  },
+  {
+   "path": "code/src/sandbox702/__tests__/spectral-curvature.test.ts",
+   "size": 2904,
+   "sha256": "307d85524b76b6de866000cf057b788f4307da6015fc3757305c07bfbbf5b05c"
+  },
+  {
+   "path": "code/src/sandbox702/__tests__/upcoming-notes.test.ts",
+   "size": 10679,
+   "sha256": "3535200a6de295a4e8a2eae50fbd13cac0ed057e739975813e54a7f670e90137"
+  },
+  {
+   "path": "code/src/sandbox702/__tests__/upcoming-windows.test.ts",
+   "size": 2408,
+   "sha256": "3bff4181f5565ca21b2a5781d46f4c62453daa1deceb75b452ec68282d29f4cf"
+  },
+  {
+   "path": "code/src/sandbox702/latencyProbe.ts",
+   "size": 9251,
+   "sha256": "b695e8fe169cd10aeb8b18ff387dd153f6b276093f3119228f9f55313528746d"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/LatencyModel.ts",
+   "size": 3128,
+   "sha256": "c690f1a4ecb574d71033853b6b3b42cc609872edb1040a26d09d1a271d708477"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/PitchEngineV2Adapter.ts",
+   "size": 25913,
+   "sha256": "c997d79d03d229d3481bc80471a151ff0890493776f358088aa88018ac9023e7"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/RefTrack.ts",
+   "size": 3448,
+   "sha256": "df4a4992323656713218bea53d30359aa1b9d0d2adb25e2762ddd174dbfd9260"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/__tests__/analyze-log.test.ts",
+   "size": 4616,
+   "sha256": "23986acb72e519053e266e5c59cb5a7ee46f9bb1b52c9eaf93ba6343e7caac10"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/__tests__/clock-domain.test.ts",
+   "size": 6066,
+   "sha256": "1ae74b101cc81764746f66236979df1e2053274c8dbd82723d6e1b7b29e4941a"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/__tests__/dip-select.test.ts",
+   "size": 5966,
+   "sha256": "94ab11bf5512aa6ee405cbce3e7a0e3e8337cdf6f7779070c73408afde4c3a4d"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/__tests__/hit-signal.test.ts",
+   "size": 7583,
+   "sha256": "f69bfecef267f6df63c082c6230d194070004e17800b15d09a3001cb347525b9"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/__tests__/latency-model.test.ts",
+   "size": 1431,
+   "sha256": "aab6127afc07c814f167ed9cbe71996498815387bf8a31536dd36e6a0090b729"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/__tests__/live-clock.test.ts",
+   "size": 6069,
+   "sha256": "973e2af8bffecba548d1d1d75d76fc27eb215936516610935bfe459fccb8b131"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/__tests__/metrics.test.ts",
+   "size": 1755,
+   "sha256": "eb4f74fa55382a8b54bac3a7e832606d3214dcea4164ed2c903928ae98787fd1"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/__tests__/note-score.test.ts",
+   "size": 4278,
+   "sha256": "a2c7ccb8a58276e7feffc491014a89cac11f8024fb38b193295bddeb38696b4e"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/__tests__/octave-evidence.test.ts",
+   "size": 5513,
+   "sha256": "d2fcc72e28ce4f6f6989022daa6f181a72e3590c7415e77723ba304b86084daa"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/__tests__/pass-digest.test.ts",
+   "size": 1812,
+   "sha256": "8221b5339bf474f8bdc30b61c41b37867ca9bcd4e233771f92e79cfd18378ced"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/__tests__/pitchviz.test.ts",
+   "size": 12928,
+   "sha256": "943a66bda6fb1d4fe3b15c4ef5892dad806f960ceb1396415c67a3ba5b925c7c"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/__tests__/r3-live-cadence.test.ts",
+   "size": 2589,
+   "sha256": "5f128da15d4f29f863f3234e931b16db33d41c78d0fb8ccae88180753e592694"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/__tests__/ref-track.test.ts",
+   "size": 1347,
+   "sha256": "8b88071ff4ea55abb4a5651da81b7913e3e614ea813eccce3fea7ac81e4f27b7"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/__tests__/reference-line.test.ts",
+   "size": 8304,
+   "sha256": "33795564e8399abcf6736db5e8f8e6cbfef4d526b32c24a3d9ad0861f50fa07e"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/__tests__/s1-wiring.test.ts",
+   "size": 4680,
+   "sha256": "4286163d05bff0d49b63e32e57d6f432744006a13d96004a2daaa6d71d13680c"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/__tests__/source-gate.test.ts",
+   "size": 4557,
+   "sha256": "f8c6236079b950834b7f507c2a7f952f7c6b156a76f6674fa58185dc126d0000"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/__tests__/verdict-adapter.test.ts",
+   "size": 1260,
+   "sha256": "c96685b1180de97f18df9bfc6abd9315b9db1460826774affe9eecc49095ce42"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/__tests__/window-v2-octave.test.ts",
+   "size": 2552,
+   "sha256": "d79534b1dedcea3100cb46e36e5139d002bfdd50357a5f1397067182c517e1e5"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/__tests__/window-v2.test.ts",
+   "size": 5528,
+   "sha256": "334fe668db3190c8e75f64595b331a2d0fb1826e672554e96a93973d987da827"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/analyze-log.ts",
+   "size": 7758,
+   "sha256": "2bd3f4a63197208d8d81b05954dd7538189be942de228c539c6726874613cfd5"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/boundary-following.ts",
+   "size": 7082,
+   "sha256": "8881c914e2e02288d332b8a36013f435b05eb13b7edceab37328167252124fdb"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/card-params.ts",
+   "size": 12120,
+   "sha256": "1dad2f11f7722db6d1149fb1f63b7ee15df3c5ef162adfd1fbb03ab221d84f1b"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/card-source.ts",
+   "size": 2482,
+   "sha256": "aa5fa40beb7c92756d12fe5dc5fac5c2068e51489d2115206fedcd716c1b755c"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/clock-domain.ts",
+   "size": 8524,
+   "sha256": "3fecc41c5b3f028c45b2d89b77f7a652551f0edfa7fb1b2788fe5ea17653c347"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/config.ts",
+   "size": 1586,
+   "sha256": "2723a912466d7cc65f49934eecb4ea3c026f7a1012387665e8662906535e4162"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/context.ts",
+   "size": 1448,
+   "sha256": "b0fd5f9e0c206abf4e59e6a39c2d4e8d3947d6e3add15ac727ffe34dfe5ef0db"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/createPitchEngine.ts",
+   "size": 1037,
+   "sha256": "5942f0f2c838fb7bba1bc89cf004226d198d48ae911ee7f79fcafdc07e6679f7"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/decision-gate.ts",
+   "size": 6197,
+   "sha256": "6ca021205e75ea8e360e062d3bf9912bc88637fedcc07781c7b3606de255db9c"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/dip-select.ts",
+   "size": 5563,
+   "sha256": "fac8a8b5bab04a3093bdecb9a935a1b0e5bcee8a79b49534ed39989b88d7b9b1"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/granularity.ts",
+   "size": 7947,
+   "sha256": "fd502187e88e9c666e574830599c3d4b2d08f74c276fd59e2dd3e5a7e5533e30"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/graph-components.ts",
+   "size": 3418,
+   "sha256": "84e77bf4fdff3a07e3e1919a27da468572d7257f1409b045a6606115da4cd767"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/hit-signal.ts",
+   "size": 11404,
+   "sha256": "c7617ad77bad4eb1ce6556261753d65cc3aa7b972e4b21a9081af414dada3918"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/live-clock.ts",
+   "size": 8822,
+   "sha256": "fa00afe0063fbfcab783fb34a84497e1c55076c93ed2a1ac40fbb08f41f87d20"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/loopback-calibration.ts",
+   "size": 5991,
+   "sha256": "8ededb9bb3a9df75b54a36647335ca6ecedea0e00dc826dce20a58cc0a809b8d"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/metrics.ts",
+   "size": 2969,
+   "sha256": "5ecdeb314126ecaa034cbfd650e42e18d134db3940ca010374a905bca5bddb16"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/miss-decomposition.ts",
+   "size": 7799,
+   "sha256": "de9b19358b4a08654080a344eac28ca4d844db7e481c7a2ddf4707c8b50e5354"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/note-score.ts",
+   "size": 7420,
+   "sha256": "157aaa85396de53dddcada3c1a7b2adfb820e54754ebd17329063b7e643df7c3"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/octave-evidence.ts",
+   "size": 9877,
+   "sha256": "11e915f4567efecb578c9661d6b48e0d27ae4046ea5bdc79890cf398645e0e83"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/odd-comb.ts",
+   "size": 11299,
+   "sha256": "01cd0c0fe436ba44d1263505bcc4091f0a1fc1ead99436669068bcb284b557b7"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/pass-digest.ts",
+   "size": 1741,
+   "sha256": "97e87e94ab6563a2db3882b26d0e0c43d3467a31cc430770951e89cc09fd616d"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/pcm-capture.processor.js",
+   "size": 1641,
+   "sha256": "7d5a0117c20ab9422a101258d8d54cef9bb16fbc9528a9acebc6287c01dff8ef"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/period-gain.ts",
+   "size": 5022,
+   "sha256": "016017b9d178c83e497f659a9258c2ef8f41f3c12dcdac5074b10ecd1e6dae4c"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/pitch-core-v2.ts",
+   "size": 10449,
+   "sha256": "21dfd6602fabd4ab0fa7673155935bb6c91950d9f25dc65db532f5b011bc25eb"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/pitchviz.ts",
+   "size": 19262,
+   "sha256": "60143857cffcf5739c8970e3b5a160402d60bb2ddf35301c13fe2de6332ca9bf"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/r1-live-dump.ts",
+   "size": 4654,
+   "sha256": "d8a9d9e110599254441d542d0b4f0373acb2fbab4d3a6159c54cf6322416f7cf"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/r3-live-cadence.ts",
+   "size": 469,
+   "sha256": "a2344eb88ebf63c38da9201e7cec6a757086957d4c5d6271cc52045d33cd3b47"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/ref-boundary-evidence.ts",
+   "size": 7731,
+   "sha256": "e80ac765409fa56cc2adf86be58b8a976f9efd7215130455b61f8c9a9ba2012c"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/ref-period-probe.ts",
+   "size": 6520,
+   "sha256": "46a9810a283ec58210e87085297bd81ab2bd810b5a7bbda18c3d6014d2cf6042"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/reference-line.ts",
+   "size": 4932,
+   "sha256": "55947703aa45c05b9d3a988c6e2adf7e37bf9dff4cbbe73e8d30ae54af8253f4"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/run-populations.ts",
+   "size": 6746,
+   "sha256": "d0115b436f6f0255d7ebec310511323ea93b6ba33542b4dbe755b0763d30ab91"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/source-gate.ts",
+   "size": 4079,
+   "sha256": "ecc574fc37f6d64ddd14d4d52e191181c5637e3584946e2f204045bb8ee47da6"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/spectral-curvature.ts",
+   "size": 7359,
+   "sha256": "827e47597f1f1022b376b474a88880739cbae2378c6ea52afd5caa48da63166f"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/subharmonic-lift.ts",
+   "size": 17269,
+   "sha256": "ebf865131ef65cddf44256dda510904ba383dce11e83963ab10e0beb5635a5fc"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/types.ts",
+   "size": 4899,
+   "sha256": "d9466987d9801338687dcd8e6b23693210f72f6bf69d2a1914661e6a870a1536"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/verdict-adapter.ts",
+   "size": 642,
+   "sha256": "8b48500f596970673781595f47c74e700d9def69f44415b580c5c191d43c65a5"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/window-v2.ts",
+   "size": 4433,
+   "sha256": "2c8667d6c56fe1f6c1f79e77455c1a9ced9b8eef107f9fa3d10664ce845c3cf4"
+  },
+  {
+   "path": "code/src/sandbox702/pitch/yin-core.ts",
+   "size": 2412,
+   "sha256": "1382fa6427569402f9f1c45eef0d642896b822cf9c128459f28705b35c82c5fc"
+  },
+  {
+   "path": "code/src/sandbox702/pitchRollGeometry.ts",
+   "size": 18589,
+   "sha256": "b438533b231f9da551ba8e27b194739dad82b73fdaf3a614698b8ecfd17439ba"
+  },
+  {
+   "path": "code/src/sandbox702/pitchTelemetry.ts",
+   "size": 3449,
+   "sha256": "8d28eea205725681d6e3485b5d65ce13ff3c1e42430c01eb836cdbf785b620cf"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/LineV2Layer.tsx",
+   "size": 55401,
+   "sha256": "0a77a23f9f53b949327776b2886f6c47add5b773b09ac441d1668663d3cb7795"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/__tests__/dev-diagnostics.test.ts",
+   "size": 2963,
+   "sha256": "b473e328359f0b23571a402d153402cee9018ee7cc47a349d97515f0de3c3b19"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/__tests__/f1-diag.test.ts",
+   "size": 1565,
+   "sha256": "13ea5936692c18d45b9411adb3a66fd703f1dd7baf9f0bced120388c70bfeb47"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/__tests__/f1-persistent-cache.test.ts",
+   "size": 5450,
+   "sha256": "05c6d1e98be59a7418acf22e3ee0a39b2844e3318974d92c9c0b7430eb55ced6"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/__tests__/f1-precompute.service.test.ts",
+   "size": 9702,
+   "sha256": "ae64587afa4fa48a5cd11dff40afeea2bedd4a0cd99badb601ededd003aeba74"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/__tests__/f1-source.test.ts",
+   "size": 6043,
+   "sha256": "29387f36e32dd0128f1ca7fdb4ecf82a228ecdac9329a580f7a06974e9765ea8"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/__tests__/oct2-guard.test.ts",
+   "size": 7246,
+   "sha256": "8487d273160d156a06690fe4d0d5a308d74857239ad02ebc6a58c46bbea2660e"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/__tests__/octave-bounce-analyzer.test.ts",
+   "size": 3369,
+   "sha256": "625292c9e66dd9c4b0eeb61040e59c13414d0a43fb8383be3a2c48761a5d2668"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/__tests__/options-key.test.ts",
+   "size": 2220,
+   "sha256": "061284004cb019f53678bf2a1a668c1336171ed240acb03c4ca7022b546348aa"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/ab-variant.ts",
+   "size": 757,
+   "sha256": "a82ef5d42f4604d1cf9813723e1eeb863980c68724fd65dd2a02986d13781f24"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/bth-probe-fixture.ts",
+   "size": 10379,
+   "sha256": "34d903fdeb3c230dc28b1872139e3276fbce976dbf9ed8867895a1c34e7f7026"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/buildContour-v1.md",
+   "size": 5833,
+   "sha256": "c662688d9ffae426c5a9b584887d1f162f9443dfea77dc3cae2e6bf59cd9d5e8"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/buildContour.test.ts",
+   "size": 6087,
+   "sha256": "283800fe7b40a5a4370d5c722a0b6d8304cd8f9663d1d71337a4ccf870638f35"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/buildContour.ts",
+   "size": 5540,
+   "sha256": "6aad1aac756d01227d6acb11c9b005061f0327560131b549128bcccff249ee46"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/contract-v1.md",
+   "size": 9547,
+   "sha256": "c503a6604ab1f4acdf32c23cce6e40a493c5d2dadf2041c41cfe2f9b6e894ef6"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/contract.test.ts",
+   "size": 4959,
+   "sha256": "0b28630422e37e6fc3ffc8e13b89092ca9302a5972aeaf27d49edf975216b320"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/contract.ts",
+   "size": 5120,
+   "sha256": "e5b1beb03361c9245a0bd56a96c7ed2190d0d6d3ed220f33153b0a0721aef696"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/curve-paths.test.ts",
+   "size": 2691,
+   "sha256": "e03e3e12062934661e19676f7f3f87fd03dbddf22371563919eace421c4ef6c9"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/curve-paths.ts",
+   "size": 1748,
+   "sha256": "d8871552df194656e07efcdee6fc551019446d8dbc6778921e7706b202ca563d"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/dev-diagnostics.ts",
+   "size": 2097,
+   "sha256": "c10df69cd7093f7a930ceee6e3b62793eadef91dcf85e0b0ffdbbcbe2aeec937"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/editSet-v1.md",
+   "size": 4015,
+   "sha256": "3348a11cf440abd473e0c574c03f2eabeb1f64b91fcf5066ffc1ab16703c7416"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/editSet.test.ts",
+   "size": 6019,
+   "sha256": "02b46ae976a071ca1f474523e697162fdc6a2037431441a33db256f63d3b510e"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/editSet.ts",
+   "size": 3079,
+   "sha256": "aaa135aba209ae6a576b4403945e7a3ffb4125a043ef2f548da2460e51a4ddb7"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/envelope-v1.md",
+   "size": 4248,
+   "sha256": "b4df87a522665ec4c5294b025b394575ae2e1c49fc23019565e7a81cac3f1227"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/envelope.test.ts",
+   "size": 4484,
+   "sha256": "844112afe55655687e44290af442a90d33e7ef2bf0d3713190169ac8660564d6"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/envelope.ts",
+   "size": 2463,
+   "sha256": "126a98b2e6de66bc50fdce96dc1e1df0a4334a79ac97bcc237608bf7acb668bf"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/f1-diag.ts",
+   "size": 5652,
+   "sha256": "fad9be42838bb7d09291ed75f6ef447c50096193e5065958e90be3d411638677"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/f1-persistent-cache.ts",
+   "size": 5921,
+   "sha256": "5eb4228111ddc384f00eeb6989facc34eb88106a55466ae49c8fe92d01c92b9b"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/f1-precompute.service.ts",
+   "size": 8443,
+   "sha256": "b01a2a2c31bbe9c3f033bed2a9055f2027e2f5a4e8136897973ce6680938a446"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/f1-source.ts",
+   "size": 5641,
+   "sha256": "76a67a6bc29437d726f84bc0a7e2fb53578e7c78ee49305209c6d67b9349890a"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/hopCost-v1.md",
+   "size": 4595,
+   "sha256": "7d8a86da2be8cedfa9c794b6ae15175266d970dbd1b8c25ad54fb880dc089466"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/hopCost.test.ts",
+   "size": 4638,
+   "sha256": "83aef6b0fee22ee2ef6e61e3a5ebc7f2334ee3d65327295e4f0aa272554b5d91"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/hopCost.ts",
+   "size": 4208,
+   "sha256": "946794a4a8daa37b4089959a4b3f56cf1b55d98ad1e28e9a936cdf53bd0fdf3d"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/matchNotes-v1.md",
+   "size": 4063,
+   "sha256": "b897c628810b3f5c1c7be2fd54b6150eb6a1ec30c0aae01351a932875fe2103e"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/matchNotes.test.ts",
+   "size": 4439,
+   "sha256": "b3b883f26955b9131f70a434f721d00aa3edd59d5a2482bab3764a130f65407a"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/matchNotes.ts",
+   "size": 3949,
+   "sha256": "0514d1aefc7c673ac8a5b53f0f1d04cf0abb43307d69a3eff99c9e6200778d52"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/metrics-v1.md",
+   "size": 6008,
+   "sha256": "d6c77dc019e7c87230f2fc6e69bd16420ec3b09d884d22acf76146bd9a2b9a65"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/metrics.test.ts",
+   "size": 7539,
+   "sha256": "4abd2415884440773da1c6b8bfc1809c3ccd1e0d4b19191925a212e31a1a947c"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/metrics.ts",
+   "size": 5840,
+   "sha256": "3b7b73074b5889d6bf7a1eb66476110ba28e3354d30813788ef43a2376fffdca"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/noteOps-v1.md",
+   "size": 4289,
+   "sha256": "3f8aff1dc2dba1335657f028bf2fd7f77462e8fc3e31f6005e3fe4a6b0980cf8"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/noteOps.test.ts",
+   "size": 5433,
+   "sha256": "465080c8b22a2545ecc3d9ec1ffc7fbc60d5a5e4ecc2a0c2d80e3f077165c7d1"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/noteOps.ts",
+   "size": 3391,
+   "sha256": "441edbf6be5bd34aa0f4185081b506ccf6e13b47669b2c971484fc74d03935b5"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/octave-bounce-analyzer.ts",
+   "size": 10576,
+   "sha256": "47f68ff1d73628787afccc124d5ff0bd727bddd8b5c15d510fc8e8db993325ed"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/operators-v1.md",
+   "size": 4722,
+   "sha256": "7bf284374230827ea829c3d60da57adf1056b6cba40e30dfecc134816b286c59"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/operators.test.ts",
+   "size": 6870,
+   "sha256": "6639624aa80828251848309f166f09f3691cbe040f73dfcb4d62eb5b5fd3111c"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/operators.ts",
+   "size": 5669,
+   "sha256": "e9d4652e757736739f2f95f9c94b96148155fc2dc9f5dfffd6adfadb124e7317"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/perf-probe.ts",
+   "size": 7684,
+   "sha256": "c5697321e4fd9f2ec21282044ed1b7e71c309bf3d32a14e8d9b7e154a402dcc7"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/r2-baseline-751f1d8.json",
+   "size": 2168,
+   "sha256": "67885991fdf7b92f236f73add87ae991e2418054394a9f9c786a4bd9656dc39e"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/r2-cand-bth-1796912569053-2026-12-10.json",
+   "size": 5815,
+   "sha256": "2526c42db827113f8c4153f56eda0345017a1731004395877aa99e789d6bd73e"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/r2.ts",
+   "size": 6966,
+   "sha256": "b0e757cbe76ed80280cae90d0c24d5071eaf931ddd9db883baf60d10130f4004"
+  },
+  {
+   "path": "code/src/sandbox702/pitchline/smoothing.ts",
+   "size": 1612,
+   "sha256": "19078f72faad56ff597a332a17a5c7d0438aa3446d971451dd7f215261751fcd"
+  },
+  {
+   "path": "code/src/sandbox702/preview/roll-preview.tsx",
+   "size": 16328,
+   "sha256": "c49c7285177b0d787efe75d5bbe1590ae4e4ecd23b03481eeb20356160143ce4"
+  },
+  {
+   "path": "code/src/sandbox702/sandbox702.css",
+   "size": 11122,
+   "sha256": "ca584def2c312ae92341a71ba5bf4218135bb661ae0ab86728caa77ba5cb7410"
+  },
+  {
+   "path": "code/src/sandbox702/upcoming-notes.ts",
+   "size": 53089,
+   "sha256": "ec4e4f900e7fbe27017e9396760c5ee1a1dd732a0d1b8e5c5e8c0f646045ccf4"
+  },
+  {
+   "path": "code/src/sandbox702/upcomingWindows.ts",
+   "size": 3833,
+   "sha256": "c778dfc67ce3ecb94c9bd27a42c047a57f211e94a25f80fc10d4dfc0be2c89a2"
+  },
+  {
+   "path": "code/src/sandbox702/useS702Columns.ts",
+   "size": 5747,
+   "sha256": "56aa01ebba2c7ad326da7958b1df1ee1ec4593a8f029b06f573e2ac60eff5f21"
+  },
+  {
+   "path": "code/src/sandbox702/useUpcomingNotes.ts",
+   "size": 6800,
+   "sha256": "597a5a5cdd42628a25070ace9ab0bb11de8c0d9c75b73888607f514c27ceb4c0"
+  },
+  {
+   "path": "code/src/services/__tests__/auth.service.test.ts",
+   "size": 3150,
+   "sha256": "d55f00f91b14f0e55f6e22d73119de233289b8ad3492922d6cb0b07edf331121"
+  },
+  {
+   "path": "code/src/services/__tests__/auto-lyrics.grid-search.test.ts",
+   "size": 24235,
+   "sha256": "ecd8677c6a0a0ff1c85ed916219d81878f126b5a878a6b2fc6b42bd979a92583"
+  },
+  {
+   "path": "code/src/services/__tests__/auto-lyrics.lrc-cluster.test.ts",
+   "size": 4326,
+   "sha256": "cdbcc5f96d3f67501185dc33875fa920bc60dfe2ee449667d69d62fb0dc23437"
+  },
+  {
+   "path": "code/src/services/__tests__/auto-lyrics.match.test.ts",
+   "size": 76653,
+   "sha256": "c85e042470613b5d6baf83594943ad5821751174e9c704d59b499473b2cb5c78"
+  },
+  {
+   "path": "code/src/services/__tests__/camelot-map.test.ts",
+   "size": 1603,
+   "sha256": "3e67337869854f6b34ce28607bcef714ab3b0e3f75bc612b512c04f7718ed635"
+  },
+  {
+   "path": "code/src/services/__tests__/first-path.service.test.ts",
+   "size": 2783,
+   "sha256": "72d809914f7af4243ebf571f87558c44b4baaf639ae1a9240bf36c03db63d75c"
+  },
+  {
+   "path": "code/src/services/__tests__/lrc-version-consensus.test.ts",
+   "size": 2562,
+   "sha256": "9f589c4392815f81173b548cacd631c53703d736ac34703b22962bc2c552daf5"
+  },
+  {
+   "path": "code/src/services/__tests__/lrclib-word-alignment.service.test.ts",
+   "size": 2449,
+   "sha256": "a3d1e5425f3a895607c298294b1b3795ebb6c3b72100199888ef8133849a16ba"
+  },
+  {
+   "path": "code/src/services/__tests__/mj-cgp-dryrun.test.ts",
+   "size": 9850,
+   "sha256": "c46481af4f75bacfc9f95a0b2c29a725fb45662b5c99eec1e77486aefc1db8dc"
+  },
+  {
+   "path": "code/src/services/__tests__/mvsep-polling.service.test.ts",
+   "size": 21891,
+   "sha256": "1383a7e7090ac7df3e47237ec3c09c9a92527b15965831b8b8968cf4ede19f41"
+  },
+  {
+   "path": "code/src/services/__tests__/mvsep-queue-log.test.ts",
+   "size": 1548,
+   "sha256": "0df661ff89f50b674abd70190354893ee3ccaa6d7e7d134cc178f61f7b6dec1b"
+  },
+  {
+   "path": "code/src/services/__tests__/mvsep.service.test.ts",
+   "size": 25825,
+   "sha256": "1f86c11be82dddca81db59deee428d96ac308dc1025739b1c668ac35e066dd57"
+  },
+  {
+   "path": "code/src/services/__tests__/track-facts.service.test.ts",
+   "size": 5004,
+   "sha256": "40910d98ad360b1ea731d1ab6857ba0e88bc3d7d8b549e8cb3a64688989baa6b"
+  },
+  {
+   "path": "code/src/services/__tests__/track-meta.service.test.ts",
+   "size": 3183,
+   "sha256": "6c56859b0440a2e6ba480b9d6f9e7f21c43cdb6c38ff4de8362aa78bcac98390"
+  },
+  {
+   "path": "code/src/services/__tests__/upload.lyrics.test.ts",
+   "size": 1035,
+   "sha256": "35b0e4126a32c9a4635ae0acbdd2a6d8da5026868b72fba7b83d2373b9c27415"
+  },
+  {
+   "path": "code/src/services/__tests__/upload.service.test.ts",
+   "size": 7983,
+   "sha256": "4cdf244d6ec96aecd83ada625ddd3714082f80b1491a527a74c9f354555ae9db"
+  },
+  {
+   "path": "code/src/services/audio-analysis.service.ts",
+   "size": 9637,
+   "sha256": "d9a6aaf977d7fcf3d922f38fc3a690ad693cf82b46b40f0cc817fc05c2cbff7c"
+  },
+  {
+   "path": "code/src/services/auth.service.ts",
+   "size": 8877,
+   "sha256": "8855134f0e35bad86d23731856d35a8fe4842f07b2b54ab8c5ad984c82c98ed2"
+  },
+  {
+   "path": "code/src/services/auto-lyrics.clean.test.ts",
+   "size": 1683,
+   "sha256": "15d390f43807f17298e2e5055f3d9d94d5e0d8d591cce023418c9fc6f0b6afa3"
+  },
+  {
+   "path": "code/src/services/auto-lyrics.service.ts",
+   "size": 99137,
+   "sha256": "6db9595fb2120ef8c9cf2aa593698bfd911360aa61c24954138c5e3ec3997976"
+  },
+  {
+   "path": "code/src/services/block-scene.service.ts",
+   "size": 11846,
+   "sha256": "45344ab18c22d8b7d19923ca70a504477be36275f33ab2dfdde2706a223e79d7"
+  },
+  {
+   "path": "code/src/services/cover-art.service.ts",
+   "size": 12008,
+   "sha256": "cbf17723acbedcfbba660b102e0e4ee4eba7bf8dff7bf01b642725e8091726fc"
+  },
+  {
+   "path": "code/src/services/cover-theme-applicator.ts",
+   "size": 2304,
+   "sha256": "74c609941e40c409650d63b8cc4567fbbabd0c40237e612182119f131aa4822c"
+  },
+  {
+   "path": "code/src/services/device-calibrations.ts",
+   "size": 3702,
+   "sha256": "1de7ac18546e36f6481841ddf87f9a564ce23db5be9d991995924bdeaa0b1a06"
+  },
+  {
+   "path": "code/src/services/first-path.service.ts",
+   "size": 3556,
+   "sha256": "dbb5a3796126d5b2fe12252c9554468c21ec282bf424add6294e80c980b40d6a"
+  },
+  {
+   "path": "code/src/services/idb.service.ts",
+   "size": 27143,
+   "sha256": "998bb87fd8f34311da332d0dd95370aecd85e38d894378a8403b3dcc2b819498"
+  },
+  {
+   "path": "code/src/services/lrclib-word-alignment.service.ts",
+   "size": 10575,
+   "sha256": "47fc5eeddc2c301ca7a577f7736e199ba3e1adb4170e61dfe9ecdd0b540e0a67"
+  },
+  {
+   "path": "code/src/services/lyrics.service.ts",
+   "size": 11837,
+   "sha256": "d728050ded31dbb5c4cd7ac6301cfdd41776ecac1157a9276bd4b26f317aed7c"
+  },
+  {
+   "path": "code/src/services/metrics-sync.service.ts",
+   "size": 4027,
+   "sha256": "4722dd8114175184c94cce0bb40ab0ea344dc200c12d5b63e8ffbd1a305717e0"
+  },
+  {
+   "path": "code/src/services/mode-switch.service.ts",
+   "size": 8206,
+   "sha256": "7ae4bb0425ef6865651687f2deb8bac672cbc080d0606f16e77a49b2c24298e0"
+  },
+  {
+   "path": "code/src/services/mvsep-polling.service.ts",
+   "size": 19994,
+   "sha256": "b45f9150a11192aa7f408d127fc665b0262953d8800cdcd2bd665342095044a2"
+  },
+  {
+   "path": "code/src/services/mvsep-queue-log.ts",
+   "size": 2973,
+   "sha256": "36ebded4209a00bbba697f7fdd234b5f117e66818e16c5b9b8b89dcbe8101fe5"
+  },
+  {
+   "path": "code/src/services/mvsep.service.ts",
+   "size": 25974,
+   "sha256": "0a15303971f58ba3342665c90136fb5ed562c56556edd9390fcc40a699ff3dd2"
+  },
+  {
+   "path": "code/src/services/parsing.service.ts",
+   "size": 20426,
+   "sha256": "414d8b49c237eab4a5c67808fa278f4dc62ad628f95f71249abd3b46cba5c73d"
+  },
+  {
+   "path": "code/src/services/playback-orchestrator.service.ts",
+   "size": 2397,
+   "sha256": "cf42b31e9ab7eda16c245a62164f2b529a7058b59416296603b6abb8fb0f83db"
+  },
+  {
+   "path": "code/src/services/practice-journal/__tests__/aggregate.test.ts",
+   "size": 7261,
+   "sha256": "80470e3bd7913ff1e2de509135e422a5d99124fafb1c68ff6f6c75b32cecbd8b"
+  },
+  {
+   "path": "code/src/services/practice-journal/__tests__/journal-mr-4a.test.ts",
+   "size": 7358,
+   "sha256": "f971c57c213c377e2fc9ea6f435e9c421eb2868b125e96a3424ae046620f7e1e"
+  },
+  {
+   "path": "code/src/services/practice-journal/__tests__/practice-journal.test.ts",
+   "size": 9384,
+   "sha256": "da8ced4d6d9576eb4645a3a75595d8cd7cc853b4a34458ecc8aa0b8a1d230bd5"
+  },
+  {
+   "path": "code/src/services/practice-journal/aggregate.ts",
+   "size": 4827,
+   "sha256": "80f17100457cd3b3198f0c093ea4f797b57b8ef0c33808055457536c1b85a661"
+  },
+  {
+   "path": "code/src/services/practice-journal/date.ts",
+   "size": 835,
+   "sha256": "dd92d56e5b66350ccb43d54525cb3e6caa0074443e6d9e0bb9284d6111465070"
+  },
+  {
+   "path": "code/src/services/practice-journal/idb.ts",
+   "size": 14784,
+   "sha256": "5dd5cd6aab6949f34b350371e430e7c7c906efd900abd4aeaaf70213505cca8e"
+  },
+  {
+   "path": "code/src/services/practice-journal/init.ts",
+   "size": 5041,
+   "sha256": "581adcb5b5791b5b60f0164bd0ae1909533f33a79ed841f5619f170d8006131e"
+  },
+  {
+   "path": "code/src/services/practice-journal/queries.ts",
+   "size": 1200,
+   "sha256": "c8a1e434fe55dd78a95525f9f2371c5e5cc08214f27dc29252020ef68559183c"
+  },
+  {
+   "path": "code/src/services/practice-journal/types.ts",
+   "size": 1212,
+   "sha256": "c4792f8eabebff2f2c9023a423f7f63212e5fe8abceeaa7fc4f252519186f123"
+  },
+  {
+   "path": "code/src/services/show.html.service.ts",
+   "size": 1937,
+   "sha256": "770c9af6f5e3c2de2ca2e268630f777e064f0ea9d6affefe98a1c6fb5d018190"
+  },
+  {
+   "path": "code/src/services/show.image.service.ts",
+   "size": 1994,
+   "sha256": "594eb26ea4d713ce3a4510a62037081c20ceead8ac101943c6b3205d05e34bb8"
+  },
+  {
+   "path": "code/src/services/tg-upload.service.ts",
+   "size": 2719,
+   "sha256": "8f2a351a4d2a06578a9cde48f8d50a71712e293b08e232a15bbbecb509ae8228"
+  },
+  {
+   "path": "code/src/services/track-facts.service.ts",
+   "size": 4479,
+   "sha256": "c14840c3283547c007016a6c5e57ed070949bd601e6e1feac57b60e47d26a8ba"
+  },
+  {
+   "path": "code/src/services/track-meta.service.ts",
+   "size": 10663,
+   "sha256": "d028693c2122e293950dc2cb41a5c7e9ace4c79fd88798de0efda37a2362b072"
+  },
+  {
+   "path": "code/src/services/track.actions.ts",
+   "size": 8059,
+   "sha256": "cb69d691f9009f8c0b01bc0d967842ba75130e25e8ae84619df9194c4929a881"
+  },
+  {
+   "path": "code/src/services/track.loader.ts",
+   "size": 25685,
+   "sha256": "03eae7c279a57e5afeac3505ab8f9080ffa5519e87fc5cc3ba7d520f7c574587"
+  },
+  {
+   "path": "code/src/services/upload.actions.ts",
+   "size": 1750,
+   "sha256": "c75170c71f0e96fc6f8b208336eeb55a9b0f01669427e97876e34e89da8fa2c3"
+  },
+  {
+   "path": "code/src/services/upload.service.ts",
+   "size": 55854,
+   "sha256": "0d78f888acd5423ab341c6cbee78ffebb0c09029e169b5aa5dec7de9d3048579"
+  },
+  {
+   "path": "code/src/services/vocal-onset.service.ts",
+   "size": 15248,
+   "sha256": "e7d452887b6e0629f07ab7896041679ae532c4e2164cfcdd86d86ccf604e7f22"
+  },
+  {
+   "path": "code/src/signalsmith-stretch.d.ts",
+   "size": 909,
+   "sha256": "e20010366bdf42012a95338fe6eb015c94005412e196fb4a9c304152fb476f36"
+  },
+  {
+   "path": "code/src/slot-matrix/__tests__/slot-canvas.test.ts",
+   "size": 10952,
+   "sha256": "7744debe1d77bfd88b3cff665783f77b109b4227404088dfce826abb35be1a32"
+  },
+  {
+   "path": "code/src/slot-matrix/__tests__/slot-groups.test.ts",
+   "size": 16764,
+   "sha256": "6b8370488f461f6353041d9e227fd0718fd4a0f13d74e22836b6ae9566e8344b"
+  },
+  {
+   "path": "code/src/slot-matrix/__tests__/slot-matrix.test.ts",
+   "size": 20122,
+   "sha256": "a6d276c99f5639c69401df00fd8dff718611a03d30749b7a8b10bafebeefad35"
+  },
+  {
+   "path": "code/src/slot-matrix/compute-slot-canvas.ts",
+   "size": 6596,
+   "sha256": "651c2966703a850f24454ba6168afd929b84a2e58a608751345ec3b13f667001"
+  },
+  {
+   "path": "code/src/slot-matrix/compute-slot-groups.ts",
+   "size": 6364,
+   "sha256": "abf664a2dc52156d8cab769e87cf1ab5d2ccb40d7313e0c3995ad53b5403dcb7"
+  },
+  {
+   "path": "code/src/slot-matrix/compute-slot-matrix.ts",
+   "size": 7517,
+   "sha256": "92abf2bd93923f144b0e3cf1c141dfd12122c0ef479ac9aa8fb33bd040a244de"
+  },
+  {
+   "path": "code/src/slot-matrix/measure-next-block.ts",
+   "size": 6764,
+   "sha256": "0b0ab59038fa15aa7db651c4d312d32468e7c43bd012a2b1bb4c146e856e7823"
+  },
+  {
+   "path": "code/src/slot-matrix/slot-matrix.types.ts",
+   "size": 10135,
+   "sha256": "699bb81e90a161a7bd50a712db9c5405804cf244957506a185959c122c0cd6c7"
+  },
+  {
+   "path": "code/src/slot-matrix/slot-matrix.utils.ts",
+   "size": 5491,
+   "sha256": "f8dca05de276b43ff9d931e17e3739e17cff8f407278daad3787a901ccda9f63"
+  },
+  {
+   "path": "code/src/slot-matrix/transition-preset.types.ts",
+   "size": 4899,
+   "sha256": "cfcef38f60fb9f0b50a83dea0e64795ea757287be395ee4a90f74f563becbb42"
+  },
+  {
+   "path": "code/src/slot-matrix/use-slot-matrix.ts",
+   "size": 7787,
+   "sha256": "735dec53818fe088fe1ff400320b9a40cfe164cd535e3b4925899de6072b978c"
+  },
+  {
+   "path": "code/src/smoke.test.ts",
+   "size": 3823,
+   "sha256": "ff589b02bca30271552a2fc30543653531ec9f07efcfada34a16d5080b3d8432"
+  },
+  {
+   "path": "code/src/stem/__tests__/stem.store.test.ts",
+   "size": 3075,
+   "sha256": "1777a8710ee76cac21930bfbf2210b593834a3176f69b5939fce25606f93e38a"
+  },
+  {
+   "path": "code/src/stem/stem.store.ts",
+   "size": 11813,
+   "sha256": "bd4e2646fea1167183d55e489e44155bf952843e97eb4358556f7b5411521820"
+  },
+  {
+   "path": "code/src/stem/stemTypes.ts",
+   "size": 16235,
+   "sha256": "7df723b8048f609b439f0891fa6846d1d26d9e6975eb06e792cfc5d36432b0e3"
+  },
+  {
+   "path": "code/src/stores/__tests__/app.store.test.ts",
+   "size": 1974,
+   "sha256": "a2d26ddf3d5b5ca62a7e4b9dc642ab0b94e1beb3a875d0715446bbc2ac7e9a35"
+  },
+  {
+   "path": "code/src/stores/__tests__/audio.store.test.ts",
+   "size": 2286,
+   "sha256": "1ecfbc81fcbecc145d45f696f04be165cd93d61e04b2eb78d5aaeb89e549d2ec"
+  },
+  {
+   "path": "code/src/stores/__tests__/batch-remain.test.ts",
+   "size": 4152,
+   "sha256": "bff56159363e42c581e3997e142d039e217b401c002da505cdf72437e6421198"
+  },
+  {
+   "path": "code/src/stores/__tests__/lyrics-structure-gate.test.ts",
+   "size": 6719,
+   "sha256": "7c01f3668cae93a7b58b7e29f128f90c76b8e149ced8f7a90f050a7537cd392f"
+  },
+  {
+   "path": "code/src/stores/__tests__/markers.addMarker.test.ts",
+   "size": 2554,
+   "sha256": "4de223219cc0a3ed3a145f64e3345a6322fc64f29cee802fba4c648252df8a52"
+  },
+  {
+   "path": "code/src/stores/__tests__/medium-stores.test.ts",
+   "size": 4802,
+   "sha256": "790dcc8a83731d5b0ad5f10f9d698cb462158800f40c8a63ce149367ff3c862b"
+  },
+  {
+   "path": "code/src/stores/__tests__/mode.store.test.ts",
+   "size": 1557,
+   "sha256": "92c62a4fa053383679776ea95241477d928e6b5bde42b7be0c0efe374f546daf"
+  },
+  {
+   "path": "code/src/stores/__tests__/mvsep-key.store.test.ts",
+   "size": 3372,
+   "sha256": "173b74302e35d4aa1bb6c308d1cb6053a2e54e9c81ffce08c05b047431755f99"
+  },
+  {
+   "path": "code/src/stores/__tests__/mvsep.store.test.ts",
+   "size": 2207,
+   "sha256": "1874091ee95a576512ae84a314ebd40ccd7fdcacbdbf51e0a7b39cd3595fcbb0"
+  },
+  {
+   "path": "code/src/stores/__tests__/pitch-store.test.ts",
+   "size": 2854,
+   "sha256": "f60ce558f517d571dbf3263daa55477aef9f264c7afcb4071bdccc605c22f330"
+  },
+  {
+   "path": "code/src/stores/__tests__/pitchViz.store.test.ts",
+   "size": 5402,
+   "sha256": "533bfd9fe4bc639aa2ddd34bc429066da452e09dde2b005b63d77aba1d95b6f3"
+  },
+  {
+   "path": "code/src/stores/__tests__/plate.store.layout.test.ts",
+   "size": 1776,
+   "sha256": "47dd9f6dd3d29806ad9e50e2ffd70fe9c425532a232b163f87a7b062662c59af"
+  },
+  {
+   "path": "code/src/stores/__tests__/practice-session.store.test.ts",
+   "size": 2970,
+   "sha256": "bbd9313a328edef08abec105cd59026b8f564d46089af863ab97a5483f537a72"
+  },
+  {
+   "path": "code/src/stores/__tests__/show.store.test.ts",
+   "size": 2206,
+   "sha256": "561bb7f56c3ec8a63972a6e7a1f4831607c6d590ea2b7a157d40d339f0e1b462"
+  },
+  {
+   "path": "code/src/stores/__tests__/simple-stores.test.ts",
+   "size": 3127,
+   "sha256": "1dfb9bdc841f3246a99cceb316a1ccd0c4864fe544b9f316ecae0953f834580e"
+  },
+  {
+   "path": "code/src/stores/__tests__/track.store.test.ts",
+   "size": 2930,
+   "sha256": "b34c1078a0e188abc2df7d491200e7b0ad04b603dd76df379a29af422373a0ef"
+  },
+  {
+   "path": "code/src/stores/__tests__/ui.store.test.ts",
+   "size": 1526,
+   "sha256": "f9bc62a7ee43f4339454aba3bf3aee0eb37b2db701408ebd70b11a5ccb4391c2"
+  },
+  {
+   "path": "code/src/stores/__tests__/wordSync.store.fill.test.ts",
+   "size": 3761,
+   "sha256": "d75fc7f69d6c0a2bfaf890b785e8fae4d5913a8f8b517dd53f2dee75eba512ce"
+  },
+  {
+   "path": "code/src/stores/__tests__/wordSync.store.usable.test.ts",
+   "size": 1691,
+   "sha256": "bf50f86b5f7fd415e2efeac40bee6e4873ebc656364807e309cde896c93c8548"
+  },
+  {
+   "path": "code/src/stores/ai-settings.store.ts",
+   "size": 3419,
+   "sha256": "e526d802734b4cebdd634005ba7803c232100a0b83d7f4b85096b2480628a48d"
+  },
+  {
+   "path": "code/src/stores/ai.store.ts",
+   "size": 1701,
+   "sha256": "08f19b86c37be3d3036b90faa10b70ca861b69cd915d37663c6a0145260eadd8"
+  },
+  {
+   "path": "code/src/stores/app.store.ts",
+   "size": 687,
+   "sha256": "2f5070965f90eb23b25ae00a67f175b601db188efa8d809bf7abb8c331693430"
+  },
+  {
+   "path": "code/src/stores/audio.store.ts",
+   "size": 2255,
+   "sha256": "903fda7e24b248e74207e8b0f3f8fd9ca8f3c6e93ef57580a8a93142bf5daba0"
+  },
+  {
+   "path": "code/src/stores/blockScene.store.ts",
+   "size": 1075,
+   "sha256": "9654ea33f984d85842511b6af14b83028e3761ae79f723f5ea64430d898d1b61"
+  },
+  {
+   "path": "code/src/stores/blocks.store.ts",
+   "size": 1525,
+   "sha256": "95694e0d9761bd69f5bda3977041688a2e922b645325f71282a79bc7e8896696"
+  },
+  {
+   "path": "code/src/stores/camera.store.ts",
+   "size": 1524,
+   "sha256": "1c187387be79b109cef98c8ff283c8b3a37cf4395d365badf313f9fe2cc56ef6"
+  },
+  {
+   "path": "code/src/stores/deck.store.ts",
+   "size": 1073,
+   "sha256": "a398d05b89cdb6481a0b1cac6fa48d637468368f55e0dcda3d408b4900d62672"
+  },
+  {
+   "path": "code/src/stores/ghost.store.ts",
+   "size": 837,
+   "sha256": "139ea46f9d0d25d7baa3ead628a8f0240187ee46594dce7eadeee270841598ac"
+  },
+  {
+   "path": "code/src/stores/loop.store.test.ts",
+   "size": 2329,
+   "sha256": "4d3b71d3877c750762b4f7f65db3063e12635080c9b33ea4ff7ae32a2efd30e9"
+  },
+  {
+   "path": "code/src/stores/loop.store.ts",
+   "size": 11361,
+   "sha256": "1e1613d8e1741a4424414ef8891fffae300c1069cb4eaa41143180e157f43e98"
+  },
+  {
+   "path": "code/src/stores/lyrics.store.ts",
+   "size": 5771,
+   "sha256": "edffc5c52f4cb8b19ae4d358edabdbdfe85067788db5de9a041669a7958c21c4"
+  },
+  {
+   "path": "code/src/stores/markers.store.ts",
+   "size": 2759,
+   "sha256": "dd62ad8811dc3dc73527141a52b76184bb107c4d6e5fc531a9dbef9aa263d43a"
+  },
+  {
+   "path": "code/src/stores/metrics.store.ts",
+   "size": 3533,
+   "sha256": "cdff655cfe50d0e8d0a78e321dd9eec6a0b645d50e1669f469c014b626d58614"
+  },
+  {
+   "path": "code/src/stores/mode.store.ts",
+   "size": 293,
+   "sha256": "e6b0831fb9b2dc58725b5b7434d937265cd2d0283abfcb5d15b693c88c502cd1"
+  },
+  {
+   "path": "code/src/stores/monitor.devices.test.ts",
+   "size": 2917,
+   "sha256": "92ab6265a5f3e88bcbbfab62643d31e3e36af98d8078e3eec0fd6b837c239990"
+  },
+  {
+   "path": "code/src/stores/monitor.store.ts",
+   "size": 19001,
+   "sha256": "0d683146e549c6b6504f6f721baaf737e380690d03349d95387d6dd3bc961cc6"
+  },
+  {
+   "path": "code/src/stores/mvsep-key.store.ts",
+   "size": 2735,
+   "sha256": "e96c55021ec7c4ed5459500bcf56e1e6ab2288fc2d725d2a22128200a837e068"
+  },
+  {
+   "path": "code/src/stores/mvsep.store.ts",
+   "size": 5595,
+   "sha256": "2cf942780598578e745c65dda13f214c6f9a638ad892c93e36f91933a5f84158"
+  },
+  {
+   "path": "code/src/stores/notify.store.ts",
+   "size": 1013,
+   "sha256": "ba0ad1c95778758a452f239a06824d9ef0fbbbfde3d90444e0be378f859bee3b"
+  },
+  {
+   "path": "code/src/stores/piano.store.ts",
+   "size": 512,
+   "sha256": "407c393eeb80c828fd0bc78b9491f5d69fe4e71a1bcba821359022f6e747b6d6"
+  },
+  {
+   "path": "code/src/stores/pitch.store.ts",
+   "size": 4743,
+   "sha256": "5cef26b6139fb7e4f519eb7ef4878f7380b93880d7612daf60c2c30ddf916805"
+  },
+  {
+   "path": "code/src/stores/pitchViz.store.ts",
+   "size": 8953,
+   "sha256": "c9c779769be2f8341152c4f23bd210998532ead1b381ae6b4f8b41bcc3b807e1"
+  },
+  {
+   "path": "code/src/stores/plate.store.ts",
+   "size": 2415,
+   "sha256": "194775f39463996fcbb99609211ce3c8adb964bb9daa7901e175819ebbfa42c5"
+  },
+  {
+   "path": "code/src/stores/practice-session.store.ts",
+   "size": 16744,
+   "sha256": "344552580b83b023c769facfc95d8ae6d6652db722aa6dd4e80d93384836872b"
+  },
+  {
+   "path": "code/src/stores/recording.store.ts",
+   "size": 4400,
+   "sha256": "c2a6bb8e97b6d904c55ae3b526f7ab4502771ec623d0589c09979217ae4bfa19"
+  },
+  {
+   "path": "code/src/stores/show-editor.store.ts",
+   "size": 21926,
+   "sha256": "4d614cae7ab526c84ce69975d07939587a1c96478622925af8dd39ab42b411d0"
+  },
+  {
+   "path": "code/src/stores/show-presentation.store.ts",
+   "size": 1607,
+   "sha256": "0d4d7d012779264c3ba887847123cdd2e42dea8f7d661c916fe415caf5b41e96"
+  },
+  {
+   "path": "code/src/stores/show.store.ts",
+   "size": 364,
+   "sha256": "b0d2b7b4a850510c814e2874f06c2fb53747222257a0ffd2369328276c106eb9"
+  },
+  {
+   "path": "code/src/stores/textStyle.store.ts",
+   "size": 11846,
+   "sha256": "ce6a1500ec3f217d4f13142a5775b938c8e92e6863792ccc482db2cf7d3a7d79"
+  },
+  {
+   "path": "code/src/stores/track.store.ts",
+   "size": 2883,
+   "sha256": "872897be947041e5f4541e79d80b617b73ecb24e9a2be3b83e26f14f446c9576"
+  },
+  {
+   "path": "code/src/stores/trackInfo.store.ts",
+   "size": 3547,
+   "sha256": "2447b1f3de758036048edfb87eae953b1a39af09351bc534af8fd5b1f36342fa"
+  },
+  {
+   "path": "code/src/stores/ui.store.ts",
+   "size": 3351,
+   "sha256": "639e853c11a0baa312d588638582b82117416103cda0e9b2da8f7fec3c8ceec3"
+  },
+  {
+   "path": "code/src/stores/user-profile.store.ts",
+   "size": 8777,
+   "sha256": "dfb2d9371d15350cd7366786229d3840ea37a0cdf717b12ff68b7e1f97d30f69"
+  },
+  {
+   "path": "code/src/stores/wordSync.store.ts",
+   "size": 5371,
+   "sha256": "7ca41ddc0390182249a7a55c31ea7d06f3e21279b7b1c5bae8404a855b5e8c99"
+  },
+  {
+   "path": "code/src/structure/block-colors.ts",
+   "size": 2883,
+   "sha256": "9eadd229937660c88f077f5a54d1c6f589acb0e9e7467aaa9f7ca194a891fcc0"
+  },
+  {
+   "path": "code/src/styles/cover-theme.css",
+   "size": 819,
+   "sha256": "c50ef5894c2d7ef0526caa4f5f83bc7772bb53a102dc59392d185db7367d61c9"
+  },
+  {
+   "path": "code/src/styles/pulse-skin.css",
+   "size": 99,
+   "sha256": "34f5d8850753974cd2e79142597571d1d46f00d93ace1c90a87ac427dddfec1b"
+  },
+  {
+   "path": "code/src/styles/style-recipes.ts",
+   "size": 2747,
+   "sha256": "c0e2361fdeea72a9aac3eef0946656834c45ee49f766bbcb328986008e5908e1"
+  },
+  {
+   "path": "code/src/sync/__tests__/artist-title.test.ts",
+   "size": 2089,
+   "sha256": "010c12e56d701ac73c1e9464f3a18ca60db80a95728e04c5819e81fddcb66ddc"
+  },
+  {
+   "path": "code/src/sync/artist-title.ts",
+   "size": 1334,
+   "sha256": "783c78f596bac5e141a6c10feb3b631476426ce74c6031434a3b3b19893c1716"
+  },
+  {
+   "path": "code/src/sync/canvas/draw-grid.ts",
+   "size": 1353,
+   "sha256": "ce344af8815d8bc5b67e5f67db38a015444b1361856016ab62ba6564d9e6eaf4"
+  },
+  {
+   "path": "code/src/sync/canvas/draw-markers.ts",
+   "size": 4272,
+   "sha256": "c45af8fa9b39016c2640bc22348e09502cfea67c12c3457b08ee6b70312dad11"
+  },
+  {
+   "path": "code/src/sync/canvas/draw-waveform.ts",
+   "size": 1680,
+   "sha256": "59b7256d85857840a1bc512aa9bf4ac49009d2b34b7f8f8b861d975d6384c6ec"
+  },
+  {
+   "path": "code/src/sync/canvas/hit-testing.ts",
+   "size": 2370,
+   "sha256": "8c9671db5ae078f055970d904c6f33b403768f170ae10cfa3a5f3394f5c9d584"
+  },
+  {
+   "path": "code/src/sync/canvas/peaks.ts",
+   "size": 881,
+   "sha256": "444a9cf94edfce6d9595c772cd4673362737329f3f904c372f4f0e69d06477a7"
+  },
+  {
+   "path": "code/src/sync/components/SyncEditorPanel.tsx",
+   "size": 49919,
+   "sha256": "ceb0ed2462b2cb3891828368231394d22b059d622fd9357be3c04618b101c2b4"
+  },
+  {
+   "path": "code/src/sync/components/SyncLyrics.tsx",
+   "size": 8240,
+   "sha256": "0be3ec6cfeb577d4786750caee8c320e61f77a99ad5d133c06a42d27bfa716d6"
+  },
+  {
+   "path": "code/src/sync/components/WaveformCanvas.tsx",
+   "size": 23853,
+   "sha256": "ccba30a1a6f8863b32d6e963a73544695289be8438908b2155f275851edf14d3"
+  },
+  {
+   "path": "code/src/sync/hooks/__tests__/useWaveformData.test.ts",
+   "size": 5725,
+   "sha256": "7eab439d78bd9d72fd1efde70806f1eb998846b1c777d767277fc9b5f8b9ab7a"
+  },
+  {
+   "path": "code/src/sync/hooks/useWaveformData.ts",
+   "size": 6531,
+   "sha256": "0d48ecf1790a441ed3669e9be361e8f121bdf439bbba21ac829885b2ffaf30f1"
+  },
+  {
+   "path": "code/src/sync/hooks/useWaveformRender.ts",
+   "size": 4263,
+   "sha256": "e64c5adbdfe7bf5f18bb76bf3a4714a230154d23af274966ad665e9190cdb7cc"
+  },
+  {
+   "path": "code/src/sync/hooks/useWaveformViewport.ts",
+   "size": 2710,
+   "sha256": "f99044dcadc1f29ccc24dbe1c099bb060f90c203dd8b1e4d5ae70a73af0c8aa1"
+  },
+  {
+   "path": "code/src/sync/selectors/word-selectors.ts",
+   "size": 1175,
+   "sha256": "85aa60b6ac386aa0a48e6393830c52811726a82c9bb5c8ecc71cf03dea8897cc"
+  },
+  {
+   "path": "code/src/sync/services/batch-publish.service.ts",
+   "size": 3261,
+   "sha256": "67b180c89ee9ad2a35763c3ee511be818c0a1083dec18d78ccaf2bc7f441862d"
+  },
+  {
+   "path": "code/src/sync/services/zip-export.service.ts",
+   "size": 8717,
+   "sha256": "6db6e3eb2efc912f06e94a8d11329a03212be7db592a9c98574fdc834f7cc93a"
+  },
+  {
+   "path": "code/src/sync/store/sync.store.ts",
+   "size": 3594,
+   "sha256": "edfeae915246840e1ed9ad6cb0432af16c95ce681cc939ddfb3fa03e74ca9457"
+  },
+  {
+   "path": "code/src/sync/word-sync/confidence.test.ts",
+   "size": 4055,
+   "sha256": "b83a2bfd364ee134ebd382a61a6bce6cd23e9bd522dd793f2024e09588f23121"
+  },
+  {
+   "path": "code/src/sync/word-sync/confidence.ts",
+   "size": 617,
+   "sha256": "de476a319d7feeea6a068634e80e5d733921605c08bd47c31e5c28c9cc5640f0"
+  },
+  {
+   "path": "code/src/sync/word-sync/config.ts",
+   "size": 373,
+   "sha256": "010bc368415f3f6afe92b69cd1f9d66183fe05a5ab280f4927f737d5fa8f66f3"
+  },
+  {
+   "path": "code/src/sync/word-sync/hash.test.ts",
+   "size": 1809,
+   "sha256": "1f2d98aedfd6ba8c99614c7e0281f04e4b2cb9c3029a5c7d2577522def8fe3a3"
+  },
+  {
+   "path": "code/src/sync/word-sync/hash.ts",
+   "size": 462,
+   "sha256": "9fc27cd195bb6bf14e450c4ecd6e6eb64f35ea989055d0059c013fb797f1dc11"
+  },
+  {
+   "path": "code/src/sync/word-sync/line-link.ts",
+   "size": 1756,
+   "sha256": "eb97a818adf0a233e9e9f3498ce76707f7e8c9838d6e0a0d0b6d2264c40582f6"
+  },
+  {
+   "path": "code/src/sync/word-sync/line-map.builder.test.ts",
+   "size": 4069,
+   "sha256": "df3161b6ed65e547c7f18a0c6578a87501847ea57b5f4be2c49b4f8223ff696d"
+  },
+  {
+   "path": "code/src/sync/word-sync/line-map.builder.ts",
+   "size": 2192,
+   "sha256": "c324e17845952de5b7d0af4cea5bfaf97d8c1be7c2c3f64e8c3bd9857d43ff86"
+  },
+  {
+   "path": "code/src/sync/word-sync/line-map.types.ts",
+   "size": 222,
+   "sha256": "33833c0c70920753a58c466aa60a0f364d07f841ad52962ec7533a993f0e6f65"
+  },
+  {
+   "path": "code/src/sync/word-sync/providers/base.ts",
+   "size": 968,
+   "sha256": "a17ced34755d2a98cc911f02b9648a94975bd3d41f50055c285e9ee367e7077e"
+  },
+  {
+   "path": "code/src/sync/word-sync/providers/gateway-align.provider.ts",
+   "size": 1858,
+   "sha256": "5ba9d7e5fc405e474739548edd374b81285b63c6700e2e6183fd7958862ad224"
+  },
+  {
+   "path": "code/src/sync/word-sync/services/ai-lyrics-sync.service.ts",
+   "size": 3497,
+   "sha256": "807082424e993fd44fb682d73202e1291dd70884b353810ef9c0b481a04f3eb9"
+  },
+  {
+   "path": "code/src/sync/word-sync/services/alignment-cache.service.test.ts",
+   "size": 5762,
+   "sha256": "5d7d6fe58c66107f4bebd981002658ee77b101644db5498f20f4531355756500"
+  },
+  {
+   "path": "code/src/sync/word-sync/services/alignment-cache.service.ts",
+   "size": 2091,
+   "sha256": "057fe03ce40a148c678fd821aed9dc6dce9a07ad326bd6e83573828b8169373f"
+  },
+  {
+   "path": "code/src/sync/word-sync/services/alignment-request.builder.ts",
+   "size": 1555,
+   "sha256": "174d7f1d2529157fbc1ceb331224272e0b495ae13719cd706e4291a63a732a5c"
+  },
+  {
+   "path": "code/src/sync/word-sync/services/lyrics-align.service.ts",
+   "size": 734,
+   "sha256": "73b8a95d82fe5e2a9fe161632f3dfb6e8e0d4a51bbae3b2968e9f23921b9c140"
+  },
+  {
+   "path": "code/src/sync/word-sync/types.ts",
+   "size": 1808,
+   "sha256": "c7c1dfacbdcf0bd20dacc308c2654b40c588a2566d0357772002fe43ace10c8e"
+  },
+  {
+   "path": "code/src/takes/components/TakeControls.tsx",
+   "size": 2968,
+   "sha256": "3c50e19a148dac6a895ac745f7839fd29e75fce448d1c8f22890357bcbd5e20d"
+  },
+  {
+   "path": "code/src/takes/components/TakeSlot.tsx",
+   "size": 7880,
+   "sha256": "b22d01a6e05c1bbd66e0de8c3e517e19cc2962e4cfd0a0b1543d4d5aadff9030"
+  },
+  {
+   "path": "code/src/takes/components/TakesCanvas.tsx",
+   "size": 6622,
+   "sha256": "eb6dd430e582bdac08f88112f89a823d93a70d39fca2215713b77d80faa3060b"
+  },
+  {
+   "path": "code/src/takes/components/TakesControlStrip.tsx",
+   "size": 40379,
+   "sha256": "59f6ec833d79b5c15f851907102c17ac7806be7b70956093ca5e29eeb27d9593"
+  },
+  {
+   "path": "code/src/takes/components/TakesPanel.tsx",
+   "size": 58347,
+   "sha256": "92fe1024663a8356249a9b95eb6b4d89daf86f6473e508457eabc13db9aa8e20"
+  },
+  {
+   "path": "code/src/takes/components/TakesToolbar.tsx",
+   "size": 7927,
+   "sha256": "e27cc37126546382e54f6359512bb076fd76b93686bd0207ce23e1a24f4a1b12"
+  },
+  {
+   "path": "code/src/takes/hooks/usePracticeInterrupt.ts",
+   "size": 4685,
+   "sha256": "66a9c382b154593086dee50e1a1c2b121451e8861d63df552674dd5243e5bb6e"
+  },
+  {
+   "path": "code/src/takes/hooks/useTakeDelete.ts",
+   "size": 1527,
+   "sha256": "911a86d12e34272a8f2e0c637bfcdef8f0d0f9de8fbc22a24d72754d7200ebe7"
+  },
+  {
+   "path": "code/src/takes/hooks/useTakesPlayback.ts",
+   "size": 10395,
+   "sha256": "bb707037611f56167cfbfd40bbd8a800ecd482059ce188ddac8c188b53190ddb"
+  },
+  {
+   "path": "code/src/takes/pin-semantics.test.ts",
+   "size": 3519,
+   "sha256": "d6eeb58a443c0881b04cce70792e1def10a07fbb29714057257ce0055137bebf"
+  },
+  {
+   "path": "code/src/takes/takes.assets.ts",
+   "size": 2728,
+   "sha256": "3e28612062c4b86eff1ab980f529da363c3f56594df2c5271c6097a1240524fe"
+  },
+  {
+   "path": "code/src/takes/takes.duck.ts",
+   "size": 2404,
+   "sha256": "7e94af062d8b7db49827f64e765cc9562ffdddb13c110505687626edd6f271e0"
+  },
+  {
+   "path": "code/src/takes/takes.recorder.bitrate.test.ts",
+   "size": 2921,
+   "sha256": "1686103f327d8bfe61384266f4e1f2dd933e6a57f98d23af2b384af35a193645"
+  },
+  {
+   "path": "code/src/takes/takes.recorder.ts",
+   "size": 6424,
+   "sha256": "41d8455f4dd179c23693f0c138c4e6a156518f64079986bbb2abe14eeb5ac726"
+  },
+  {
+   "path": "code/src/takes/takes.store.ts",
+   "size": 4872,
+   "sha256": "f9ad58e5a97c50d246218e0b9a94499a7d873a54167505a1d5cd654c7158080b"
+  },
+  {
+   "path": "code/src/takes/takes.time.ts",
+   "size": 2075,
+   "sha256": "2c0240414d0ec0ff073620aa752c830118c503fbfbfbf812747cbea6c711913b"
+  },
+  {
+   "path": "code/src/takes/takes.types.ts",
+   "size": 2059,
+   "sha256": "bfd4071e6631d4b1605f9fac020b94874a0ce0dc325266932d17bcf1700fe309"
+  },
+  {
+   "path": "code/src/takes/waveform/live-trail-controller.test.ts",
+   "size": 7921,
+   "sha256": "6f57634c66289a25ae2998453bc849376afd2a689050f991fe0ae23727aec1fc"
+  },
+  {
+   "path": "code/src/takes/waveform/live-trail-controller.ts",
+   "size": 6349,
+   "sha256": "55155cbbd3a7984679ce6f91f7379721462dff4dc01f669aec1299b37ae04a9e"
+  },
+  {
+   "path": "code/src/takes/waveform/live-trail-renderer.test.ts",
+   "size": 6588,
+   "sha256": "c182a278bd476adbab5558a213f105465752e33bdebf0e4e10d41ef242bc16cc"
+  },
+  {
+   "path": "code/src/takes/waveform/live-trail-renderer.ts",
+   "size": 6481,
+   "sha256": "daf1b020800da104db88e60417528729c2b48d19e4f316dc488bb3774632495d"
+  },
+  {
+   "path": "code/src/takes/waveform/live-waveform-accumulator.test.ts",
+   "size": 5811,
+   "sha256": "dac8eef2a4d020973a8968fcb9c14361ed6681837a38af923e968df4f9543a85"
+  },
+  {
+   "path": "code/src/takes/waveform/live-waveform-accumulator.ts",
+   "size": 5361,
+   "sha256": "f810490ec4e3c10cb92a32f9d91659c7cf1d5ded4e3f5e8ee7ee745eb39e848a"
+  },
+  {
+   "path": "code/src/takes/waveform/waveform-skins.ts",
+   "size": 2123,
+   "sha256": "497e6a5bbe1f50b0953a3c28eb8f63248c0474d83cf12a2ce9aa9108e721f878"
+  },
+  {
+   "path": "code/src/takes/waveform/waveform-tier-config.ts",
+   "size": 3099,
+   "sha256": "bcd674cb3afcddf7f5c33c44b630d1d02e0b7951a692042a3d41314af40ff07b"
+  },
+  {
+   "path": "code/src/test/setup.ts",
+   "size": 4256,
+   "sha256": "acf0235ca3415515fe362d2dae124f935aa92e21a6fcee31351153a48b76d9b9"
+  },
+  {
+   "path": "code/src/theme/components/ThemeProvider.tsx",
+   "size": 1007,
+   "sha256": "305b9142c8f1c509b43ac61d4c9c53bd3acf13dd718ee9befee54821482d1ed0"
+  },
+  {
+   "path": "code/src/theme/engine/css-injector.ts",
+   "size": 5080,
+   "sha256": "5569997125581a691922b7db295d67295fe5f854f5bebd1edf115bf8026333ba"
+  },
+  {
+   "path": "code/src/theme/engine/resolver.ts",
+   "size": 1396,
+   "sha256": "4709af472fd945ce318f2c8e63ddc98e667aebfcdf480d014fc40a4dd7b787bc"
+  },
+  {
+   "path": "code/src/theme/store/theme-store.ts",
+   "size": 2160,
+   "sha256": "a388ef4afedd1f1e8e597939e28c06ab45a710e07878d476c4487afa315803cb"
+  },
+  {
+   "path": "code/src/theme/themes/default.ts",
+   "size": 2577,
+   "sha256": "ce5e536d933c14e4dfb817d848f7db3b8f84e33e4a4fadac7c5ecd746c47b57d"
+  },
+  {
+   "path": "code/src/theme/themes/index.ts",
+   "size": 512,
+   "sha256": "613ff64a0ca28d934c4a18df946e48d9b36bc46e5f96635d73092da39d31ebf8"
+  },
+  {
+   "path": "code/src/theme/themes/neon-night.ts",
+   "size": 1128,
+   "sha256": "2b7cf0199f4b30f25f51a629f1c63d789e951a28a1c1b8dd05a550ce97a02803"
+  },
+  {
+   "path": "code/src/theme/tokens/component.ts",
+   "size": 890,
+   "sha256": "9febe04df9b61428c7532b8f2cba119ec62b94e7b0b31ebf8351ae6f1b51979a"
+  },
+  {
+   "path": "code/src/theme/tokens/primitive.ts",
+   "size": 1430,
+   "sha256": "e48c111d074fbeab85225f9252d97fff4b7f0d63ba3f2e8e3f1933f67437d18e"
+  },
+  {
+   "path": "code/src/theme/tokens/semantic.ts",
+   "size": 1581,
+   "sha256": "184e6514aad54f911e7e181bb7d60b980c20ce1c4de1cdbfd5665e53de439815"
+  },
+  {
+   "path": "code/src/theme/types.ts",
+   "size": 5976,
+   "sha256": "f85f353d3ddd8e05a63440eaf2440d445a13d02e09325027e9e7a10b60af7205"
+  },
+  {
+   "path": "code/src/trackmap/__tests__/trackmap-fx.test.ts",
+   "size": 3864,
+   "sha256": "151f8142a5a032d1596439e71a345f85f22e02df4df7bb7019aa5b993d549432"
+  },
+  {
+   "path": "code/src/trackmap/__tests__/use-trackmap-fx.test.tsx",
+   "size": 2590,
+   "sha256": "502046549ce60aba5759286122624f507e04881997a2d93069a9c7c6e16874f9"
+  },
+  {
+   "path": "code/src/trackmap/trackmap-fx.registry.ts",
+   "size": 4544,
+   "sha256": "8923047ea0015d235efb708825a11e5eaa4447d4f94569430062c925cbe67143"
+  },
+  {
+   "path": "code/src/trackmap/trackmap.store.ts",
+   "size": 2696,
+   "sha256": "a2d7ea262952d95ddbe57844e6a6b22822a47061080d5e73cc7cf02feaa325aa"
+  },
+  {
+   "path": "code/src/trackmap/use-trackmap-fx.ts",
+   "size": 6450,
+   "sha256": "268e6943a60a0549ec56f013c3971954b6beb24635cfd77f9c585a3e52b98eb8"
+  },
+  {
+   "path": "code/src/transitions/concertTransitions.ts",
+   "size": 16825,
+   "sha256": "08a2137e37a4a8344f2611dca66f578d6b78944c785cfe4dcd543956e3fba093"
+  },
+  {
+   "path": "code/src/triggers/TriggerDebugOverlay.tsx",
+   "size": 4190,
+   "sha256": "9dbb1af244491e0dbdb4389d55faae578571128e13cc48e24a5cf39d455faba3"
+  },
+  {
+   "path": "code/src/triggers/WordHighlightLine.tsx",
+   "size": 3735,
+   "sha256": "e761086f53604ad827fb6efbc09228df65bb995a387c51ccad31a75d5c2dd3f0"
+  },
+  {
+   "path": "code/src/triggers/__tests__/trigger.engine.test.ts",
+   "size": 2520,
+   "sha256": "5d53d06f4a929f9f80bae30a37f11c9209a8a4c67793d784c79146677ae4df4e"
+  },
+  {
+   "path": "code/src/triggers/detectors/__tests__/word-line.detector.timebase.test.ts",
+   "size": 1803,
+   "sha256": "85ba5e4d91a4b73c6c5eb0c1713f485ff2e62c5e6517ef7e2f15c3c1c2ff162d"
+  },
+  {
+   "path": "code/src/triggers/detectors/word-line.detector.ts",
+   "size": 4368,
+   "sha256": "b5a370bf240ce73e94ace38123d4fb33414292fabb13e6b3382cad11e5b839a3"
+  },
+  {
+   "path": "code/src/triggers/instrument-card.css",
+   "size": 2514,
+   "sha256": "5c426d74bf3b64883a86220d464375808d061f4d1ff96333a38b589e9663c6e9"
+  },
+  {
+   "path": "code/src/triggers/trigger-visual.service.ts",
+   "size": 8199,
+   "sha256": "df73467fd2a940f0a5a1fed47a8b69109d2f86be3af1ae1b58e08cc44c4bf367"
+  },
+  {
+   "path": "code/src/triggers/trigger.bus.ts",
+   "size": 947,
+   "sha256": "b41670a96a57c604f06b390aee3ef52dee450cab7f9517023542a3f693abe34a"
+  },
+  {
+   "path": "code/src/triggers/trigger.engine.ts",
+   "size": 1045,
+   "sha256": "b2bbe9fb84dde4e167145ba8e828f009a3b0912f94df356ae0b0eb6416fd96b0"
+  },
+  {
+   "path": "code/src/triggers/trigger.store.ts",
+   "size": 746,
+   "sha256": "f07cc2a74010129c3fbddd85d222ee0a990f10f2aafa8c4812bf53d298b2b7d6"
+  },
+  {
+   "path": "code/src/triggers/trigger.types.ts",
+   "size": 1743,
+   "sha256": "fe6494ddc4dc1b0f1dbac63afa95bc70a3e1aad1df21889a92bf4e5ae2811535"
+  },
+  {
+   "path": "code/src/triggers/word-effects.css",
+   "size": 20019,
+   "sha256": "ee9fb20e816e10f2dc1438c32f5e081abc92156b762fb144d3fe8bfb99f9e89a"
+  },
+  {
+   "path": "code/src/types/audio-worklet-global.d.ts",
+   "size": 2321,
+   "sha256": "785c1f52d8dd3dbbbaeffaba0bd83ab4e023b876e9da001a0608a45af6e22344"
+  },
+  {
+   "path": "code/src/types/cover-theme.types.ts",
+   "size": 322,
+   "sha256": "9c76eba690394686510af6f9f5d211eeac695981272911e8d9df4313851417aa"
+  },
+  {
+   "path": "code/src/types/global-process.d.ts",
+   "size": 1657,
+   "sha256": "0e736187f2d53738a760aba59cc275a440b121bb51a02368692c2c6f31b036da"
+  },
+  {
+   "path": "code/src/types/libsonare.d.ts",
+   "size": 237,
+   "sha256": "e0f2a6e2fc6f273c5b0b73a3966d903af298bb4d057432072112ddca51c5d821"
+  },
+  {
+   "path": "code/src/types/metrics.types.ts",
+   "size": 605,
+   "sha256": "ff22fd70a3fdbdfb353318d751734a7337629a73d2437ac300ee33ea6354f9d4"
+  },
+  {
+   "path": "code/src/types/persistence.types.ts",
+   "size": 3555,
+   "sha256": "0aef9b50e261581c4fbe5fcdc38b648f484310d006c04da01111e9b792d55520"
+  },
+  {
+   "path": "code/src/types/show.types.ts",
+   "size": 2749,
+   "sha256": "ad5b6cfacdbb344a0770efcdac3d29e19e4cc7fe1f48c05414044f597e5b3c4a"
+  },
+  {
+   "path": "code/src/types/textStyle.types.ts",
+   "size": 5929,
+   "sha256": "803fb740165516f18bc198f684acd2e707ed623f7c8aed86a5c872d516a1180c"
+  },
+  {
+   "path": "code/src/types/track-meta.types.ts",
+   "size": 1375,
+   "sha256": "d81b090bc8c7bd3331fabbe3ef57856830ce6ad629764f9639ae563b14f9fc71"
+  },
+  {
+   "path": "code/src/types/user.types.ts",
+   "size": 4464,
+   "sha256": "91732cf786e6d2540b721be3f229b67218cee42d3b42e6ce2fd8677c07f06ee1"
+  },
+  {
+   "path": "code/src/utils/__tests__/block-time-range.test.ts",
+   "size": 3788,
+   "sha256": "f47da8a88331206de300e0439321a883d088013d70cacaac640e4231f9afbb46"
+  },
+  {
+   "path": "code/src/utils/__tests__/notification.test.ts",
+   "size": 3213,
+   "sha256": "7a0cd0775b3b1baa7b9f569889af6dba2028ebb3ed9594caadf7c39e157da422"
+  },
+  {
+   "path": "code/src/utils/__tests__/subblocks.test.ts",
+   "size": 3250,
+   "sha256": "767db17c9b979af6a8812a57b45cdea431eed9242d46314670aabe80e4157339"
+  },
+  {
+   "path": "code/src/utils/__tests__/zip-preflight.test.ts",
+   "size": 5178,
+   "sha256": "d0d86de1528a148dc65c0bfd617fd370ad0077cb88a33f4e21ff466259a60137"
+  },
+  {
+   "path": "code/src/utils/__tests__/zip-transcode-pipeline.test.ts",
+   "size": 4855,
+   "sha256": "c5bc549789b2af2723490a157304b3e3a749a761236217d01ca3e78b1d54be12"
+  },
+  {
+   "path": "code/src/utils/audio-context-manager.ts",
+   "size": 1431,
+   "sha256": "69224b2d9bf7f24352d247787554b758f4a6f53f779d7a990ee11585c97766ee"
+  },
+  {
+   "path": "code/src/utils/block-migration.ts",
+   "size": 2006,
+   "sha256": "289941c7500f2baa72c058f80146f27f650746bb496d8c6c87e6d777b1f76a46"
+  },
+  {
+   "path": "code/src/utils/block-time-range.ts",
+   "size": 3622,
+   "sha256": "abcc7e07a2b670ce1f3cfdd78ad57f8a8d2cf7dad14e9731e234d6d0da924553"
+  },
+  {
+   "path": "code/src/utils/block-utils.ts",
+   "size": 21166,
+   "sha256": "409f7ad4149ee3293b7966bed73abe1cbb84776f1bd3b6035647552cd1b32f06"
+  },
+  {
+   "path": "code/src/utils/image-resize.ts",
+   "size": 1844,
+   "sha256": "6f4ab114b1ed4214c00ef55b8a99aed93c641793687b6c29d34755f7f43888bd"
+  },
+  {
+   "path": "code/src/utils/markerUtils.ts",
+   "size": 4245,
+   "sha256": "d00d9e3182aaf45c7becf7621535e38add26e73d6ec55abc2f8afeb3d1b95c9c"
+  },
+  {
+   "path": "code/src/utils/mp3-transcoder.ts",
+   "size": 6882,
+   "sha256": "83ab8ec3bf9aa99ebc9bbe3139a889a1ff99bca28a4a6cbeac5f0d5d6d3c3649"
+  },
+  {
+   "path": "code/src/utils/mp3-transcoder.worker.ts",
+   "size": 3549,
+   "sha256": "c7e779df131aca135033963adeb1022d8bf427b46afafca6756cd03d4cde3395"
+  },
+  {
+   "path": "code/src/utils/notification.ts",
+   "size": 9157,
+   "sha256": "93f659ec0751866a264c5e78a07294383d9d119f8e8c4a633af0b3c8aa6bf88b"
+  },
+  {
+   "path": "code/src/utils/roundel-pulse.ts",
+   "size": 1617,
+   "sha256": "64651ec13c4ce77fa3f611febdbacd173c2dba72b5eb8007b42aa013ac91b222"
+  },
+  {
+   "path": "code/src/utils/slugify.ts",
+   "size": 1291,
+   "sha256": "338342fd8099cd3f00faacde75ab9b6ea6d048129ab0074c6be3d051a9879cf8"
+  },
+  {
+   "path": "code/src/utils/storage-quota.ts",
+   "size": 1301,
+   "sha256": "1c889f5e3ca38f6930770045b4e59950bba1825773c8561ec1e10beba606a331"
+  },
+  {
+   "path": "code/src/utils/storage.ts",
+   "size": 1402,
+   "sha256": "37c7e60c4901fae3adec7be64745b4867de66665e1d96535a432768e7b96a101"
+  },
+  {
+   "path": "code/src/utils/structure-formula.ts",
+   "size": 913,
+   "sha256": "4939cb086bf9458c763c0ba985a406529a549344334a05ef3e7fea35b4cd5d5d"
+  },
+  {
+   "path": "code/src/utils/subblocks.ts",
+   "size": 3662,
+   "sha256": "75d6f120a14c7c797f04d74ebe3dfabc8a35e48c64ba9ac93267e008c3310b4c"
+  },
+  {
+   "path": "code/src/utils/zip-logger.ts",
+   "size": 2996,
+   "sha256": "bad17a51844b4f7dc04726ecf562150ae91595598b412973dd5fbb4e91b7f263"
+  },
+  {
+   "path": "code/src/utils/zip-preflight.ts",
+   "size": 3865,
+   "sha256": "b73412ddf30e941ca864b7bd3b725b3c08fbfe9369cefb3e03f3ea4d93e18a3a"
+  },
+  {
+   "path": "code/src/utils/zip-transcode-pipeline.ts",
+   "size": 4925,
+   "sha256": "93ebac84b0ddfce176062c01dd688b0c0002f7caf5cb7460397f39b30b95ca09"
+  },
+  {
+   "path": "code/tsconfig.json",
+   "size": 714,
+   "sha256": "5680bd2b311c5eb7b0c813a682f0cebe7b426b2c763fe5cc2b80afabfa99a16d"
+  },
+  {
+   "path": "code/tsconfig.node.json",
+   "size": 222,
+   "sha256": "905bc09c1fd4eeaf7c855031350dad554a003154f15676bf14fa32f3f58af0ce"
+  },
+  {
+   "path": "code/vite.config.ts",
+   "size": 8077,
+   "sha256": "1128c20f08d9fd6cfd76919979c15ee147b89e26d99f45f045777626c9f40c46"
+  },
+  {
+   "path": "code/vitest.config.ts",
+   "size": 3407,
+   "sha256": "e749d79087ecceb79958810485e88fdc98f0d7aec36fa6e3e7058e00fcd5b0f3"
+  },
+  {
+   "path": "data/audio/vocals/BackToBlack_vocals.mp3",
+   "size": 9655945,
+   "sha256": "e972182be7c7506752322a08b993823123e6fa4228d11a96acf661d805f12918"
+  },
+  {
+   "path": "data/audio/vocals/Creep_vocals.mp3",
+   "size": 9549365,
+   "sha256": "eb0f530b053ff17b4dae72f2d2234c9a32896ff7fdfdc00b919c133a0b56b72c"
+  },
+  {
+   "path": "data/audio/vocals/Hallelujah_vocals.mp3",
+   "size": 16466590,
+   "sha256": "3157af440d883a5dbf2823579f06c9b930e36a1e0497154366a72d90a45e519b"
+  },
+  {
+   "path": "data/audio/vocals/Iskala_vocals.mp3",
+   "size": 8564026,
+   "sha256": "3622cb2dcc2761e6d104146904e53e66f91d4075a516e62b5994d187fdb2054b"
+  },
+  {
+   "path": "data/audio/vocals/Johnny Cash-Hurt_vocals.mp3",
+   "size": 8665381,
+   "sha256": "32d5be30c44a6b39d58baebf9671d6a48b88e1ae2841dbc6edddba0fe0a9ebef"
+  },
+  {
+   "path": "data/audio/vocals/Levitating_vocals.mp3",
+   "size": 8126214,
+   "sha256": "3bdbbcf47764f84da1f0c2c4dde174e711428ffadc8a4054eb61c03e098c7cf2"
+  },
+  {
+   "path": "data/events/BackToBlack-bounces.json",
+   "size": 18550,
+   "sha256": "7e15815ade10becfa4583bc5555c6804f3505ffd26543b2432b1657ac7102c62"
+  },
+  {
+   "path": "data/events/BackToBlack-f1-contour.json",
+   "size": 1860049,
+   "sha256": "1227e035a35bef36d42349b4b8ceb96dbb015abdc977b06d05fd3f8b1190a5b7"
+  },
+  {
+   "path": "data/events/BackToBlack-vj-check.json",
+   "size": 13606,
+   "sha256": "c8eeb438f098b61d53b0d3b7c86d7ca2636308b79853f3a6578a77572247a660"
+  },
+  {
+   "path": "data/events/Creep-bounces.json",
+   "size": 11047,
+   "sha256": "5ee8c8ee631ce3928104f23581786dc0aa6b4710bb9b711ef9a169a5982b1533"
+  },
+  {
+   "path": "data/events/Creep-f1-contour.json",
+   "size": 1658966,
+   "sha256": "469a4fd4c3fc0e39aa886f8da960e8ef4d53c99c62d64ffcfbf71be104dd8244"
+  },
+  {
+   "path": "data/events/Creep-vj-check.json",
+   "size": 9904,
+   "sha256": "1fe42aaef8e23eca9763b4b9c1ea11ea38a445e868e5f14e76c70f2bbfe9308a"
+  },
+  {
+   "path": "data/events/Hallelujah-bounces.json",
+   "size": 5311,
+   "sha256": "0f86959f4f9b18a8c329f20fe10383c0759f92897a6166b8aa3a4ed31a3d88f0"
+  },
+  {
+   "path": "data/events/Hallelujah-f1-contour.json",
+   "size": 2880426,
+   "sha256": "d9392e44565743e5f40570a319418705b2672e9a697ab9585f16934d35a2463b"
+  },
+  {
+   "path": "data/events/Hallelujah-vj-check.json",
+   "size": 3308,
+   "sha256": "cc9c1e7505e6d80d1e77101a8b93f7950af446ae4fd868f31fca818df2844fe5"
+  },
+  {
+   "path": "data/events/Hurt-bounces.json",
+   "size": 4590,
+   "sha256": "b897dde0c8ac5ddd9e5fa947aee35e19319e7b47e1c8bda3a8bbee5240c0b0f4"
+  },
+  {
+   "path": "data/events/Hurt-f1-contour.json",
+   "size": 1495705,
+   "sha256": "849644abbdd07cc714a78ad63e686afa758acb92174d50e08f28b6a4c40522fc"
+  },
+  {
+   "path": "data/events/Hurt-vj-check.json",
+   "size": 2913,
+   "sha256": "88ce3a694527e973892a37ebb1ed464af3ab5b94c5bdcd306fa25fe3e6bc1f7e"
+  },
+  {
+   "path": "data/events/Iskala-bounces.json",
+   "size": 4592,
+   "sha256": "233859e3ecf87caca7c2d58d9b4bedb5436e377364d44eace8bec32c3ed2cb5e"
+  },
+  {
+   "path": "data/events/Iskala-f1-contour.json",
+   "size": 1564213,
+   "sha256": "a44caa858a0d983a314fe60d920bf3d539c80e8000029bee7b13b2f53ea97b54"
+  },
+  {
+   "path": "data/events/Iskala-vj-check.json",
+   "size": 3507,
+   "sha256": "8d57808c1b68945abcbf6e682a762bf071d4a3bb33679c58930061d71e5a371f"
+  },
+  {
+   "path": "data/events/Levitating-bounces.json",
+   "size": 6123,
+   "sha256": "42ebb51a45c563324b0d969868b1c2ac8983098350f1bcb19f934cf1591907be"
+  },
+  {
+   "path": "data/events/Levitating-f1-contour.json",
+   "size": 1688315,
+   "sha256": "8d83516495a86816349ed95afe8bba25aaa5f5b010dca87b9a534ded8e342802"
+  },
+  {
+   "path": "data/events/Levitating-vj-check.json",
+   "size": 4030,
+   "sha256": "e03b7ce5b548898d7c055ad00f0919655ab607a00daa072ddeb8a6c0bf6887c6"
+  },
+  {
+   "path": "data/morningdaw/AmyWinehouse-BackToBlack-MANIFEST.json",
+   "size": 6616,
+   "sha256": "0a457028e4ff4a433cad786cc43ea2db7cadd40c0af78115cf25df49f5e1be54"
+  },
+  {
+   "path": "data/morningdaw/BackToBlack-compare.json",
+   "size": 34045,
+   "sha256": "dc4a3c9d230bcd8226c2678ab357835eb4463faf6a53d4de3530f50b148330e6"
+  },
+  {
+   "path": "data/morningdaw/Creep-compare.json",
+   "size": 22827,
+   "sha256": "e2be60e4322fb37f24b3d0d5cbb36fb7070a225affb081767bde109627b31339"
+  },
+  {
+   "path": "data/morningdaw/Hallelujah-compare.json",
+   "size": 8539,
+   "sha256": "111a680fe08f1f20631ea92fd10dc287a63e75413b867a2a5c943f4221f159ef"
+  },
+  {
+   "path": "data/morningdaw/Iskala-compare.json",
+   "size": 10168,
+   "sha256": "7caa4d5b23f2f64b3695648d61c009cccbcc13ba4c87c499bd63a8032cae687a"
+  },
+  {
+   "path": "data/morningdaw/JeffBuckley-Hallelujah-MANIFEST.json",
+   "size": 5812,
+   "sha256": "80f387c12cb0b511ba0f0428b61f58106aa8a66eb79b29688b50e13943bec29c"
+  },
+  {
+   "path": "data/morningdaw/Radiohead-Creep-MANIFEST.json",
+   "size": 6099,
+   "sha256": "e0e5d3d0def4dc6eb584571e7496741d774e63a833819d0c8480cf13a2d85974"
+  },
+  {
+   "path": "data/morningdaw/Zemfira-ISKALA-MANIFEST.json",
+   "size": 7248,
+   "sha256": "57367845e21c6dabe69ea61e57524420f124f8e49c378ed3054aad70ae5db3ee"
+  },
+  {
+   "path": "data/prereg/EXP01-PREREG-2026-12-18.json",
+   "size": 4873,
+   "sha256": "d0d3e353b267dc42e86230f3deac8facac84e7240544adae1c5e258687fa5e47"
+  },
+  {
+   "path": "data/prereg/EXP01-PREREG-2026-12-18.md",
+   "size": 1526,
+   "sha256": "554001d45f62607f8eb7a6cc399655e42edc8d75b5fae87e7938ddb1ab195503"
+  },
+  {
+   "path": "data/prereg/EXP02-PREREG-2026-12-18.json",
+   "size": 4749,
+   "sha256": "5e5ae5ec64229fdbd0b8b384efc9086ef7150bc9b1ad54245345a476b5cc629a"
+  },
+  {
+   "path": "data/prereg/EXP02-PREREG-2026-12-18.md",
+   "size": 1674,
+   "sha256": "48929d8035d45ff1348c4bdad884cce73b7929f9bca7368db5a60b2c53dca84d"
+  },
+  {
+   "path": "data/prereg/EXP03-ANNOTATION-TABLE.csv",
+   "size": 18646,
+   "sha256": "8e9d2ae55f1ff596fe7cb24e67d59e86c5ce5f69467b585056feafd303ee58ae"
+  },
+  {
+   "path": "data/prereg/EXP03-ANNOTATION-TABLE.json",
+   "size": 71515,
+   "sha256": "c347b0ea7aae1c331f30f1ca50f267a0a12e5205a111e56389b10f80e1d07027"
+  },
+  {
+   "path": "data/prereg/EXP03-PREP-2026-12-18.md",
+   "size": 1621,
+   "sha256": "0071337059628b096529185f4317b8d8d0283890f599815c8d9c6b9586c1578e"
+  },
+  {
+   "path": "data/prereg/SNIPPETS-MANIFEST.json",
+   "size": 39712,
+   "sha256": "e5ae75a3a1b67fb293f8411e6f9219d1ebc6d01c3fbc101ae26a6a3d3644d086"
+  },
+  {
+   "path": "docs/2026-12-18_CEO-REPLY-14.md",
+   "size": 23329,
+   "sha256": "1e340c2783b1730ea500f8434c1b3b7b4f4b8a27e64d36d2e10a695b8e494c0f"
+  },
+  {
+   "path": "docs/CEO-DIRECTION-2026-12-18.md",
+   "size": 5191,
+   "sha256": "f3eef84d07501dea19e36fdd5f5542d42acb0baeee4fed5f58af6ff339d5ca39"
+  },
+  {
+   "path": "reports/702_1-CEO-AUX-SYNTHESIS-BRIEF-2026-12-18.md",
+   "size": 9569,
+   "sha256": "8f555686151722f24c7cd838f0545d5b1dd332e077c93c8cd2c82a0a242bb37c"
+  },
+  {
+   "path": "reports/702_1-CEO-NEWTRACKS-BRIEF-2026-12-18.md",
+   "size": 12715,
+   "sha256": "a5f01a362f732316995b81f9fd59b5857492a0c77944fa1abeb66517046a6366"
+  },
+  {
+   "path": "reports/702_1-CEO-TOOLS-PLAN-2026-12-18.md",
+   "size": 9731,
+   "sha256": "f5946a565e688def1f5a293d1ab1c8da7ea01b557c0f45d842396a3bfd341774"
+  },
+  {
+   "path": "reports/702_1-MORNINGDAW-AUX-SYNTHESIS-2026-12-18.md",
+   "size": 5957,
+   "sha256": "d12d454e2089c260c09d061279c6f635d247588d3dece8c28986a3d3a576b11b"
+  },
+  {
+   "path": "reports/702_1-MORNINGDAW-AUX-VERIFY-01-HALLELUJAH-2026-12-18.md",
+   "size": 4368,
+   "sha256": "e23b00da77dce2172b60eca6f1f942e61ac0a09df8cd57f769caa9ff1c59c1a4"
+  },
+  {
+   "path": "reports/702_1-MORNINGDAW-AUX-VERIFY-02-ISKALA-2026-12-18.md",
+   "size": 5341,
+   "sha256": "8d015b1e8a1da3da24324a3b29f6479c605b41793bb17e3938e924b8e1355a6b"
+  },
+  {
+   "path": "reports/702_1-MORNINGDAW-AUX-VERIFY-03-CREEP-2026-12-18.md",
+   "size": 4256,
+   "sha256": "f93bc9e52af3482256fe9397c3f27f6cb240e833b168f418dd6b7fead6a26112"
+  },
+  {
+   "path": "reports/702_1-NEWTRACKS-BATCH-2026-12-18.md",
+   "size": 7092,
+   "sha256": "371aa924c85eec15cc7275d2a6e9b0fb0b8b2dc4a0ddbc3a995c615d876e41a1"
+  },
+  {
+   "path": "reports/702_1-PILOT-01-VERIFY-2026-12-18.md",
+   "size": 6859,
+   "sha256": "163ff8956631b8a7876d54091fa512aeb820f2c29b2cb96fd94c1f52a19b4645"
+  },
+  {
+   "path": "reports/702_1-PITCHLINE-TIMELINE-2026-12-18.md",
+   "size": 7928,
+   "sha256": "90b5595e77ceff572b52f54a4b42e610792f64a8c552416e2052827fa59e24aa"
+  },
+  {
+   "path": "reports/702_1-PREP-SNAPSHOT-PREREG-2026-12-18.md",
+   "size": 6214,
+   "sha256": "682499ed0f5a818199d1d03d6be1dcde640df697036951ad7f1f22eb5cff3900"
+  }
+ ]
+}

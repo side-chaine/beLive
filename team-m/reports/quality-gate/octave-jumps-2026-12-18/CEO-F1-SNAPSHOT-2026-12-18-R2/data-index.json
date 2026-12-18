@@ -1,0 +1,175 @@
+{
+ "schema": "newtracks-data-index-v1",
+ "created_at_msk": "2026-12-18T20:41:32.376063+03:00",
+ "note": "paths relative to repo root; hashes sha256",
+ "tracks": [
+  {
+   "track": "Johnny Cash — Hurt",
+   "code": "Hurt",
+   "artifacts": [
+    {
+     "role": "f1_contour_dump",
+     "path": "team-m/reports/observations/newtracks-2026-12-18/raw/f1-contour-JohnnyCash-Hurt.json",
+     "sha256": "849644abbdd07cc714a78ad63e686afa758acb92174d50e08f28b6a4c40522fc",
+     "size": 1495705
+    },
+    {
+     "role": "pitchline_bounces_export",
+     "path": "team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-JohnnyCash-Hurt-2026-12-18.json",
+     "sha256": "b897dde0c8ac5ddd9e5fa947aee35e19319e7b47e1c8bda3a8bbee5240c0b0f4",
+     "size": 4590
+    },
+    {
+     "role": "vj_check_canonical",
+     "path": "team-m/reports/observations/newtracks-2026-12-18/raw/vj-check-Hurt-2026-12-18.json",
+     "sha256": "88ce3a694527e973892a37ebb1ed464af3ab5b94c5bdcd306fa25fe3e6bc1f7e",
+     "size": 2913
+    }
+   ]
+  },
+  {
+   "track": "Dua Lipa — Levitating",
+   "code": "Levitating",
+   "artifacts": [
+    {
+     "role": "f1_contour_dump",
+     "path": "team-m/reports/observations/newtracks-2026-12-18/raw/f1-contour-DuaLipa-Levitating.json",
+     "sha256": "8d83516495a86816349ed95afe8bba25aaa5f5b010dca87b9a534ded8e342802",
+     "size": 1688315
+    },
+    {
+     "role": "pitchline_bounces_export",
+     "path": "team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-DuaLipa-Levitating-2026-12-18.json",
+     "sha256": "42ebb51a45c563324b0d969868b1c2ac8983098350f1bcb19f934cf1591907be",
+     "size": 6123
+    },
+    {
+     "role": "vj_check_canonical",
+     "path": "team-m/reports/observations/newtracks-2026-12-18/raw/vj-check-Levitating-2026-12-18.json",
+     "sha256": "e03b7ce5b548898d7c055ad00f0919655ab607a00daa072ddeb8a6c0bf6887c6",
+     "size": 4030
+    }
+   ]
+  },
+  {
+   "track": "Amy Winehouse — Back To Black",
+   "code": "BackToBlack",
+   "artifacts": [
+    {
+     "role": "f1_contour_dump",
+     "path": "team-m/reports/observations/newtracks-2026-12-18/raw/f1-contour-AmyWinehouse-BackToBlack.json",
+     "sha256": "1227e035a35bef36d42349b4b8ceb96dbb015abdc977b06d05fd3f8b1190a5b7",
+     "size": 1860049
+    },
+    {
+     "role": "pitchline_bounces_export",
+     "path": "team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-AmyWinehouse-BackToBlack-2026-12-18.json",
+     "sha256": "7e15815ade10becfa4583bc5555c6804f3505ffd26543b2432b1657ac7102c62",
+     "size": 18550
+    },
+    {
+     "role": "vj_check_canonical",
+     "path": "team-m/reports/observations/newtracks-2026-12-18/raw/vj-check-BackToBlack-2026-12-18.json",
+     "sha256": "c8eeb438f098b61d53b0d3b7c86d7ca2636308b79853f3a6578a77572247a660",
+     "size": 13606
+    },
+    {
+     "role": "morningdaw_aux_compare",
+     "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/AmyWinehouse-BackToBlack/morningdaw-compare-BackToBlack-2026-12-18.json",
+     "sha256": "dc4a3c9d230bcd8226c2678ab357835eb4463faf6a53d4de3530f50b148330e6",
+     "size": 34045
+    }
+   ]
+  },
+  {
+   "track": "Radiohead — Creep",
+   "code": "Creep",
+   "artifacts": [
+    {
+     "role": "f1_contour_dump",
+     "path": "team-m/reports/observations/newtracks-2026-12-18/raw/f1-contour-Radiohead-Creep.json",
+     "sha256": "469a4fd4c3fc0e39aa886f8da960e8ef4d53c99c62d64ffcfbf71be104dd8244",
+     "size": 1658966
+    },
+    {
+     "role": "pitchline_bounces_export",
+     "path": "team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-Radiohead-Creep-2026-12-18.json",
+     "sha256": "5ee8c8ee631ce3928104f23581786dc0aa6b4710bb9b711ef9a169a5982b1533",
+     "size": 11047
+    },
+    {
+     "role": "vj_check_canonical",
+     "path": "team-m/reports/observations/newtracks-2026-12-18/raw/vj-check-Creep-2026-12-18.json",
+     "sha256": "1fe42aaef8e23eca9763b4b9c1ea11ea38a445e868e5f14e76c70f2bbfe9308a",
+     "size": 9904
+    },
+    {
+     "role": "morningdaw_aux_compare",
+     "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/Radiohead-Creep/morningdaw-compare-Creep-2026-12-18.json",
+     "sha256": "e2be60e4322fb37f24b3d0d5cbb36fb7070a225affb081767bde109627b31339",
+     "size": 22827
+    }
+   ]
+  },
+  {
+   "track": "Земфира — ИСКАЛА",
+   "code": "Iskala",
+   "artifacts": [
+    {
+     "role": "f1_contour_dump",
+     "path": "team-m/reports/observations/newtracks-2026-12-18/raw/f1-contour-Zemfira-ISKALA.json",
+     "sha256": "a44caa858a0d983a314fe60d920bf3d539c80e8000029bee7b13b2f53ea97b54",
+     "size": 1564213
+    },
+    {
+     "role": "pitchline_bounces_export",
+     "path": "team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-Zemfira-ISKALA-2026-12-18.json",
+     "sha256": "233859e3ecf87caca7c2d58d9b4bedb5436e377364d44eace8bec32c3ed2cb5e",
+     "size": 4592
+    },
+    {
+     "role": "vj_check_canonical",
+     "path": "team-m/reports/observations/newtracks-2026-12-18/raw/vj-check-Iskala-2026-12-18.json",
+     "sha256": "8d57808c1b68945abcbf6e682a762bf071d4a3bb33679c58930061d71e5a371f",
+     "size": 3507
+    },
+    {
+     "role": "morningdaw_aux_compare",
+     "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/Zemfira-ISKALA/morningdaw-compare-ISKALA-2026-12-18.json",
+     "sha256": "7caa4d5b23f2f64b3695648d61c009cccbcc13ba4c87c499bd63a8032cae687a",
+     "size": 10168
+    }
+   ]
+  },
+  {
+   "track": "Jeff Buckley — Hallelujah",
+   "code": "Hallelujah",
+   "artifacts": [
+    {
+     "role": "f1_contour_dump",
+     "path": "team-m/reports/observations/newtracks-2026-12-18/raw/f1-contour-JeffBuckley-Hallelujah.json",
+     "sha256": "d9392e44565743e5f40570a319418705b2672e9a697ab9585f16934d35a2463b",
+     "size": 2880426
+    },
+    {
+     "role": "pitchline_bounces_export",
+     "path": "team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-JeffBuckley-Hallelujah-2026-12-18.json",
+     "sha256": "0f86959f4f9b18a8c329f20fe10383c0759f92897a6166b8aa3a4ed31a3d88f0",
+     "size": 5311
+    },
+    {
+     "role": "vj_check_canonical",
+     "path": "team-m/reports/observations/newtracks-2026-12-18/raw/vj-check-Hallelujah-2026-12-18.json",
+     "sha256": "cc9c1e7505e6d80d1e77101a8b93f7950af446ae4fd868f31fca818df2844fe5",
+     "size": 3308
+    },
+    {
+     "role": "morningdaw_aux_compare",
+     "path": "team-m/reports/observations/newtracks-2026-12-18/morningdaw/JeffBuckley-Hallelujah/morningdaw-compare-Hallelujah-2026-12-18.json",
+     "sha256": "111a680fe08f1f20631ea92fd10dc287a63e75413b867a2a5c943f4221f159ef",
+     "size": 8539
+    }
+   ]
+  }
+ ]
+}

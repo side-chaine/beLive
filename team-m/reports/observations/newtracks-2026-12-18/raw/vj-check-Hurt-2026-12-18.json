@@ -1,0 +1,198 @@
+{
+ "schema": "vj-newtrack-check-v1",
+ "source": "/home/nikit/projects/beLive/team-m/reports/observations/newtracks-2026-12-18/raw/f1-contour-JohnnyCash-Hurt.json",
+ "algorithmVersion": "f1-v2-2026-12-11-ab",
+ "optionsKey": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+ "params": {
+  "Lmax": 8,
+  "G": 1,
+  "C": 3,
+  "agree": 2,
+  "jump_lo": 11.0,
+  "jump_hi": 13.0,
+  "pc_tol": 1,
+  "ctx": "median",
+  "ref": "NOT_AVAILABLE"
+ },
+ "counts": {
+  "points": 10150,
+  "voiced": 4415,
+  "segments": 218,
+  "notes": 151
+ },
+ "frame_events": [
+  {
+   "t": 21.461,
+   "tEnd": 21.589,
+   "n": 7,
+   "midi": 50,
+   "runMed": 50,
+   "ctx": [
+    38.0,
+    39
+   ],
+   "dir": "upper",
+   "source": "frame"
+  },
+  {
+   "t": 21.611,
+   "tEnd": 21.653,
+   "n": 3,
+   "midi": 39,
+   "runMed": 39,
+   "ctx": [
+    50,
+    50
+   ],
+   "dir": "lower",
+   "source": "frame"
+  },
+  {
+   "t": 36.48,
+   "tEnd": 36.523,
+   "n": 3,
+   "midi": 37,
+   "runMed": 38,
+   "ctx": [
+    49.5,
+    49
+   ],
+   "dir": "lower",
+   "source": "frame"
+  },
+  {
+   "t": 37.525,
+   "tEnd": 37.611,
+   "n": 5,
+   "midi": 39,
+   "runMed": 39,
+   "ctx": [
+    50,
+    51.0
+   ],
+   "dir": "lower",
+   "source": "frame"
+  },
+  {
+   "t": 42.731,
+   "tEnd": 42.816,
+   "n": 5,
+   "midi": 38,
+   "runMed": 38,
+   "ctx": [
+    49,
+    50
+   ],
+   "dir": "lower",
+   "source": "frame"
+  },
+  {
+   "t": 48.107,
+   "tEnd": 48.149,
+   "n": 3,
+   "midi": 38,
+   "runMed": 39,
+   "ctx": [
+    51.5,
+    52
+   ],
+   "dir": "lower",
+   "source": "frame"
+  },
+  {
+   "t": 141.525,
+   "tEnd": 141.589,
+   "n": 4,
+   "midi": 37,
+   "runMed": 37.0,
+   "ctx": [
+    49,
+    49.0
+   ],
+   "dir": "lower",
+   "source": "frame"
+  }
+ ],
+ "contour_note_events": [
+  {
+   "t": 142.485,
+   "tEnd": 142.592,
+   "n": 6,
+   "midi": 38.299,
+   "runMed": 37.49,
+   "ctx": [
+    47.739,
+    49.447
+   ],
+   "dir": "lower",
+   "source": "contour_notes"
+  }
+ ],
+ "contour_segment_events": [
+  {
+   "t": 21.461,
+   "tEnd": 21.589,
+   "n": 7,
+   "midi": 50.3,
+   "runMed": 50.421,
+   "ctx": [
+    37.946,
+    38.555
+   ],
+   "dir": "upper",
+   "source": "contour_segments"
+  },
+  {
+   "t": 21.611,
+   "tEnd": 21.653,
+   "n": 3,
+   "midi": 39.086,
+   "runMed": 38.555,
+   "ctx": [
+    50.421,
+    51.053
+   ],
+   "dir": "lower",
+   "source": "contour_segments"
+  },
+  {
+   "t": 63.872,
+   "tEnd": 63.915,
+   "n": 3,
+   "midi": 37.478,
+   "runMed": 37.784,
+   "ctx": [
+    49.294,
+    48.375
+   ],
+   "dir": "lower",
+   "source": "contour_segments"
+  },
+  {
+   "t": 141.525,
+   "tEnd": 141.589,
+   "n": 4,
+   "midi": 37.028,
+   "runMed": 37.115,
+   "ctx": [
+    48.707,
+    47.739
+   ],
+   "dir": "lower",
+   "source": "contour_segments"
+  },
+  {
+   "t": 142.485,
+   "tEnd": 142.592,
+   "n": 6,
+   "midi": 38.299,
+   "runMed": 37.49,
+   "ctx": [
+    47.739,
+    49.447
+   ],
+   "dir": "lower",
+   "source": "contour_segments"
+  }
+ ]
+}

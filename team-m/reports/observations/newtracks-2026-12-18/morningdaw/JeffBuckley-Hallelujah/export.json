@@ -1,0 +1,613 @@
+{
+  "id": 1797604248455,
+  "title": "Jeff Buckley - Hallelujah",
+  "savedAt": "2026-12-18T14:34:21.780Z",
+  "markers": [
+    {
+      "id": "lrc-0-1797604430247",
+      "lineIndex": 0,
+      "time": 60.41,
+      "text": "I heard there was a secret chord",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-1-1797604430247",
+      "lineIndex": 1,
+      "time": 63.54,
+      "text": "That David played and it pleased the Lord",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-2-1797604430247",
+      "lineIndex": 2,
+      "time": 66.62,
+      "text": "But you don't really care for music, do you?",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-3-1797604430247",
+      "lineIndex": 3,
+      "time": 73.77,
+      "text": "Well it goes like this the fourth, the fifth",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-4-1797604430247",
+      "lineIndex": 4,
+      "time": 77.61,
+      "text": "The minor fall and the major lift",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-5-1797604430247",
+      "lineIndex": 5,
+      "time": 80.65,
+      "text": "The baffled king composing Hallelujah",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-6-1797604430247",
+      "lineIndex": 6,
+      "time": 87.48,
+      "text": "Hallelujah",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-7-1797604430247",
+      "lineIndex": 7,
+      "time": 90.73,
+      "text": "Hallelujah",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-8-1797604430247",
+      "lineIndex": 8,
+      "time": 95.09,
+      "text": "Hallelujah",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-9-1797604430247",
+      "lineIndex": 9,
+      "time": 98.25,
+      "text": "Hallelujah",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-10-1797604430247",
+      "lineIndex": 10,
+      "time": 109.66,
+      "text": "Well your faith was strong but you needed proof",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-11-1797604430247",
+      "lineIndex": 11,
+      "time": 112.61,
+      "text": "You saw her bathing on the roof",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-12-1797604430247",
+      "lineIndex": 12,
+      "time": 116.08,
+      "text": "Her beauty and the moonlight overthrew you",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-13-1797604430247",
+      "lineIndex": 13,
+      "time": 123.97,
+      "text": "She tied you to her kitchen chair",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-14-1797604430247",
+      "lineIndex": 14,
+      "time": 126.69,
+      "text": "She broke your throne and she cut your hair",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-15-1797604430247",
+      "lineIndex": 15,
+      "time": 130.31,
+      "text": "And from your lips, she drew the Hallelujah",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-16-1797604430247",
+      "lineIndex": 16,
+      "time": 136.9,
+      "text": "Hallelujah",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-17-1797604430247",
+      "lineIndex": 17,
+      "time": 141.62,
+      "text": "Hallelujah",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-18-1797604430247",
+      "lineIndex": 18,
+      "time": 144.29,
+      "text": "Hallelujah",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-19-1797604430247",
+      "lineIndex": 19,
+      "time": 147.86,
+      "text": "Hallelujah",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-20-1797604430247",
+      "lineIndex": 20,
+      "time": 160.02,
+      "text": "Baby, I've been here before",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-21-1797604430247",
+      "lineIndex": 21,
+      "time": 162.93,
+      "text": "I've seen this room and I've walked this floor",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-22-1797604430247",
+      "lineIndex": 22,
+      "time": 166.15,
+      "text": "You know, I used to live alone before I knew you",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-23-1797604430247",
+      "lineIndex": 23,
+      "time": 173.4,
+      "text": "And I've seen your flag on the marble arch",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-24-1797604430247",
+      "lineIndex": 24,
+      "time": 176.71,
+      "text": "And Love is not a victory march",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-25-1797604430247",
+      "lineIndex": 25,
+      "time": 180.44,
+      "text": "It's a cold and it's a broken Hallelujah",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-26-1797604430247",
+      "lineIndex": 26,
+      "time": 186.6,
+      "text": "Hallelujah",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-27-1797604430247",
+      "lineIndex": 27,
+      "time": 190.44,
+      "text": "Hallelujah",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-28-1797604430247",
+      "lineIndex": 28,
+      "time": 193.92,
+      "text": "Hallelujah",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-29-1797604430247",
+      "lineIndex": 29,
+      "time": 197.87,
+      "text": "Hallelujah",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-30-1797604430247",
+      "lineIndex": 30,
+      "time": 209.51,
+      "text": "Well, there was a time when you let me know",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-31-1797604430247",
+      "lineIndex": 31,
+      "time": 212.53,
+      "text": "What's really going on below",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-32-1797604430247",
+      "lineIndex": 32,
+      "time": 216.02,
+      "text": "But now you never show that to me, do you?",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-33-1797604430247",
+      "lineIndex": 33,
+      "time": 223.53,
+      "text": "But remember, when I moved in you",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-34-1797604430247",
+      "lineIndex": 34,
+      "time": 226.41,
+      "text": "And the holy dove was moving too",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-35-1797604430247",
+      "lineIndex": 35,
+      "time": 230.04,
+      "text": "And every breath, we drew was Hallelujah",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-36-1797604430247",
+      "lineIndex": 36,
+      "time": 236.48,
+      "text": "Hallelujah",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-37-1797604430247",
+      "lineIndex": 37,
+      "time": 240.3,
+      "text": "Hallelujah",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-38-1797604430247",
+      "lineIndex": 38,
+      "time": 243.48,
+      "text": "Hallelujah",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-39-1797604430247",
+      "lineIndex": 39,
+      "time": 247.28,
+      "text": "Hallelujah",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-40-1797604430247",
+      "lineIndex": 40,
+      "time": 301.15,
+      "text": "Maybe there's a God above",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-41-1797604430247",
+      "lineIndex": 41,
+      "time": 303.85,
+      "text": "But, all I've ever learned from love",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-42-1797604430247",
+      "lineIndex": 42,
+      "time": 307.69,
+      "text": "Was how to shoot somebody who outdrew you?",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-43-1797604430247",
+      "lineIndex": 43,
+      "time": 314.64,
+      "text": "And it's not a cry, that you hear at night",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-44-1797604430247",
+      "lineIndex": 44,
+      "time": 319.72,
+      "text": "It's not somebody, who's seen the light",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-45-1797604430247",
+      "lineIndex": 45,
+      "time": 323.39,
+      "text": "It's a cold and it's a broken Hallelujah",
+      "blockType": "verse",
+      "color": "#4CAF50"
+    },
+    {
+      "id": "lrc-46-1797604430247",
+      "lineIndex": 46,
+      "time": 330.15,
+      "text": "Hallelujah",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-47-1797604430247",
+      "lineIndex": 47,
+      "time": 333.52,
+      "text": "Hallelujah",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-48-1797604430247",
+      "lineIndex": 48,
+      "time": 337.12,
+      "text": "Hallelujah",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-49-1797604430247",
+      "lineIndex": 49,
+      "time": 340.54,
+      "text": "Hallelujah",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-50-1797604430247",
+      "lineIndex": 50,
+      "time": 345.09,
+      "text": "Hallelujah",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-51-1797604430247",
+      "lineIndex": 51,
+      "time": 348.44,
+      "text": "Hallelujah",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-52-1797604430247",
+      "lineIndex": 52,
+      "time": 352.09,
+      "text": "Hallelujah",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-53-1797604430247",
+      "lineIndex": 53,
+      "time": 355.25,
+      "text": "Hallelujah",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-54-1797604430247",
+      "lineIndex": 54,
+      "time": 359.85,
+      "text": "Hallelujah",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-55-1797604430247",
+      "lineIndex": 55,
+      "time": 362.6,
+      "text": "Hallelujah",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-56-1797604430247",
+      "lineIndex": 56,
+      "time": 366.2,
+      "text": "Hallelujah",
+      "blockType": "chorus",
+      "color": "#F44336"
+    },
+    {
+      "id": "lrc-57-1797604430247",
+      "lineIndex": 57,
+      "time": 370.75,
+      "text": "Hallelujah",
+      "blockType": "chorus",
+      "color": "#F44336"
+    }
+  ],
+  "lyrics": "I heard there was a secret chord\nThat David played and it pleased the Lord\nBut you don't really care for music, do you?\nWell it goes like this the fourth, the fifth\nThe minor fall and the major lift\nThe baffled king composing Hallelujah\nHallelujah\nHallelujah\nHallelujah\nHallelujah\nWell your faith was strong but you needed proof\nYou saw her bathing on the roof\nHer beauty and the moonlight overthrew you\nShe tied you to her kitchen chair\nShe broke your throne and she cut your hair\nAnd from your lips, she drew the Hallelujah\nHallelujah\nHallelujah\nHallelujah\nHallelujah\nBaby, I've been here before\nI've seen this room and I've walked this floor\nYou know, I used to live alone before I knew you\nAnd I've seen your flag on the marble arch\nAnd Love is not a victory march\nIt's a cold and it's a broken Hallelujah\nHallelujah\nHallelujah\nHallelujah\nHallelujah\nWell, there was a time when you let me know\nWhat's really going on below\nBut now you never show that to me, do you?\nBut remember, when I moved in you\nAnd the holy dove was moving too\nAnd every breath, we drew was Hallelujah\nHallelujah\nHallelujah\nHallelujah\nHallelujah\nMaybe there's a God above\nBut, all I've ever learned from love\nWas how to shoot somebody who outdrew you?\nAnd it's not a cry, that you hear at night\nIt's not somebody, who's seen the light\nIt's a cold and it's a broken Hallelujah\nHallelujah\nHallelujah\nHallelujah\nHallelujah\nHallelujah\nHallelujah\nHallelujah\nHallelujah\nHallelujah\nHallelujah\nHallelujah\nHallelujah",
+  "textBlocks": [
+    {
+      "id": "auto-block-0",
+      "name": "Verse 1",
+      "lineIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "type": "verse"
+    },
+    {
+      "id": "auto-block-1",
+      "name": "Chorus 1",
+      "lineIndices": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "type": "chorus"
+    },
+    {
+      "id": "auto-block-2",
+      "name": "Verse 2",
+      "lineIndices": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "type": "verse"
+    },
+    {
+      "id": "auto-block-3",
+      "name": "Chorus 2",
+      "lineIndices": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "type": "chorus"
+    },
+    {
+      "id": "auto-block-4",
+      "name": "Verse 3",
+      "lineIndices": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "type": "verse"
+    },
+    {
+      "id": "auto-block-5",
+      "name": "Chorus 3",
+      "lineIndices": [
+        26,
+        27,
+        28,
+        29
+      ],
+      "type": "chorus"
+    },
+    {
+      "id": "auto-block-6",
+      "name": "Verse 4",
+      "lineIndices": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "type": "verse"
+    },
+    {
+      "id": "auto-block-7",
+      "name": "Chorus 4",
+      "lineIndices": [
+        36,
+        37,
+        38,
+        39
+      ],
+      "type": "chorus"
+    },
+    {
+      "id": "auto-block-9",
+      "name": "Verse 5",
+      "lineIndices": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "type": "verse"
+    },
+    {
+      "id": "auto-block-10",
+      "name": "Chorus 5",
+      "lineIndices": [
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "type": "chorus"
+    }
+  ],
+  "lyricsHash": "fnv1a:91e68add",
+  "coverArtUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/26/d6/e3/26d6e339-a7a9-d61e-1b5f-0852a5515a55/886445517880.jpg/600x600bb.jpg",
+  "coverTheme": {
+    "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/26/d6/e3/26d6e339-a7a9-d61e-1b5f-0852a5515a55/886445517880.jpg/600x600bb.jpg",
+    "primary": "#42495b",
+    "secondary": "#664658",
+    "accent": "#c17e71",
+    "isDark": true,
+    "text": "#ffffff"
+  },
+  "lyricsOriginalContent": "[Verse 1]\nWell I heard there was a secret chord\nThat David played, and it pleased the Lord\nBut you don't really care for music, do ya?\nWell it goes like this, the fourth, the fifth\nThe minor fall and the major lift\nThe baffled king composing \"Hallelujah\"\n\n[Chorus]\nHallelujah\nHallelujah\nHallelujah\nHallelujah\n\n[Verse 2]\nWell, your faith was strong but you needed proof\nYou saw her bathing on the roof\nHer beauty and the moonlight overthrew you\nAnd she tied you to her kitchen chair\nAnd she broke your throne and she cut your hair\nAnd from your lips she drew the Hallelujah\n\n[Chorus]\nHallelujah\nHallelujah\nHallelujah\nHallelujah\n\n[Verse 3]\nWell, baby, I've been here before\nI've seen this room and I've walked this floor\nYou know, I used to live alone before I knew ya\nAnd I've seen your flag on the marble arch\nAnd love is not a victory march\nIt's a cold and it's a broken Hallelujah\n\n[Chorus]\nHallelujah\nHallelujah\nHallelujah\nHallelujah\n\n[Verse 4]\nWell, there was a time when you let me know\nWhat's really going on below\nBut now you never show that to me, do ya?\nBut remember when I moved in you\nAnd the holy dove was moving too\nAnd every breath we drew was Hallelujah\n\n[Chorus]\nHallelujah\nHallelujah\nHallelujah\nHallelujah\n\n[Instrumental]\n\n[Verse 5]\nMaybe there's a God above\nBut all I've ever learned from love\nWas how to shoot somebody who outdrew ya\nAnd it's not a cry that you hear at night\nIt's not somebody who's seen the light\nIt's a cold and it's a broken Hallelujah\n\n[Chorus]\nHallelujah\nHallelujah\nHallelujah\nHallelujah\nHallelujah\nHallelujah\nHallelujah\nHallelujah\nHallelujah\nHallelujah\nHallelujah\nHallelujah\nHallelujah"
+}
