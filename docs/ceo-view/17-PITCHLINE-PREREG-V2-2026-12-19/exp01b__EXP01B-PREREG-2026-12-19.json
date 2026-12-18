@@ -1,0 +1,115 @@
+{
+ "id": "EXP-01B-2026-12-19",
+ "schema": "exp-prereg-v2",
+ "status": "PRE_REGISTERED_NOT_RUN",
+ "created_at": "2026-12-19T22:30:00+03:00",
+ "author": "702_1 (baseline; 007 chain 001-002-001-009 refines before final SHA if needed)",
+ "approved_by": "CEO REVIEW SYNC-2 (architecture); OWNER GO required",
+ "goal": "Raw-side canon + matching raw events to stabilized/contour events: created/preserved/erased/shifted; quantify raw octave alternation and hidden erased population.",
+ "inputs": {
+  "snapshot_manifest_sha256": "d5fbc0c67f618e8a5f33b5ed7994724aa995e554685b06af384cf61f95244066",
+  "data_index_sha256": "c4ff38c6a7611405f04e537b30309bcc80e6bfd96ee967479ee494d87354745c",
+  "events": [
+   {
+    "track_code": "Hurt",
+    "events_json": "/home/nikit/projects/beLive/team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-JohnnyCash-Hurt-2026-12-18.json",
+    "sha256": "b897dde0c8ac5ddd9e5fa947aee35e19319e7b47e1c8bda3a8bbee5240c0b0f4",
+    "events": 9,
+    "stem_sha256": "32d5be30c44a6b39d58baebf9671d6a48b88e1ae2841dbc6edddba0fe0a9ebef"
+   },
+   {
+    "track_code": "Levitating",
+    "events_json": "/home/nikit/projects/beLive/team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-DuaLipa-Levitating-2026-12-18.json",
+    "sha256": "42ebb51a45c563324b0d969868b1c2ac8983098350f1bcb19f934cf1591907be",
+    "events": 13,
+    "stem_sha256": "3bdbbcf47764f84da1f0c2c4dde174e711428ffadc8a4054eb61c03e098c7cf2"
+   },
+   {
+    "track_code": "BackToBlack",
+    "events_json": "/home/nikit/projects/beLive/team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-AmyWinehouse-BackToBlack-2026-12-18.json",
+    "sha256": "7e15815ade10becfa4583bc5555c6804f3505ffd26543b2432b1657ac7102c62",
+    "events": 44,
+    "stem_sha256": "e972182be7c7506752322a08b993823123e6fa4228d11a96acf661d805f12918"
+   },
+   {
+    "track_code": "Creep",
+    "events_json": "/home/nikit/projects/beLive/team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-Radiohead-Creep-2026-12-18.json",
+    "sha256": "5ee8c8ee631ce3928104f23581786dc0aa6b4710bb9b711ef9a169a5982b1533",
+    "events": 27,
+    "stem_sha256": "eb0f530b053ff17b4dae72f2d2234c9a32896ff7fdfdc00b919c133a0b56b72c"
+   },
+   {
+    "track_code": "Iskala",
+    "events_json": "/home/nikit/projects/beLive/team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-Zemfira-ISKALA-2026-12-18.json",
+    "sha256": "233859e3ecf87caca7c2d58d9b4bedb5436e377364d44eace8bec32c3ed2cb5e",
+    "events": 10,
+    "stem_sha256": "3622cb2dcc2761e6d104146904e53e66f91d4075a516e62b5994d187fdb2054b"
+   },
+   {
+    "track_code": "Hallelujah",
+    "events_json": "/home/nikit/projects/beLive/team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-JeffBuckley-Hallelujah-2026-12-18.json",
+    "sha256": "0f86959f4f9b18a8c329f20fe10383c0759f92897a6166b8aa3a4ed31a3d88f0",
+    "events": 10,
+    "stem_sha256": "3157af440d883a5dbf2823579f06c9b930e36a1e0497154366a72d90a45e519b"
+   }
+  ],
+  "vocals_stems_manifest_sha256": "e5ae75a3a1b67fb293f8411e6f9219d1ebc6d01c3fbc101ae26a6a3d3644d086",
+  "base_bundle_sha256": "5dcb1fe6ba236ef55093aaacee7d46e263382b6dcb0b79bdefa616d94138710b",
+  "branch": "A_left_channel",
+  "chrome_build": "160.0.8195.19",
+  "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.0.0 Safari/537.36",
+  "decode": "OfflineAudioContext(1,1,48000).decodeAudioData(buf) -> getChannelData(0) = LEFT channel, 48k mono; numberOfChannels=2 confirmed (Hurt length 10394696; Levitating length 9747695)",
+  "optionsKey": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+  "algorithmVersion": "f1-v2-2026-12-11-ab",
+  "params": {
+   "sampleRateHz": 48000,
+   "hopSamples": 1024,
+   "confFloor": 0.12,
+   "lineConfFloor": 0.5,
+   "jumpCents": 300,
+   "confirmFrames": 2,
+   "gapBreakMs": 32,
+   "minNoteMs": 128,
+   "windowMs": 149.33333333333331,
+   "depthScale": 1,
+   "transitionMs": 0
+  }
+ },
+ "method": {
+  "raw_source": "raw rows from detectFrameMidi on Tier A LEFT@48k PCM before stabilizeFrames (same 22 opts except harm1 per EXP-01c; EXP-01b baseline harm1=ON as product)",
+  "raw_voiced": "primary V_conf (conf>=0.5); secondary V_midi (midi!=null); publish both",
+  "raw_runs": "consecutive voiced raw frames |midi-base|<=1 (same runs_of as VJ-core); no gap bridge; no median; no midiF fold",
+  "raw_events": "frozen VJ-core predicate on raw runs: L<=8, gap<=1, context run>=3, |prevMed-nextMed|<=2, |runMed-ctx| in [11,13], pc_delta<=1, ctx median; frame events only (no notes/segments)",
+  "long_runs": "raw runs L 9..16 with same predicate reported separately as hidden long population (not events; Lmax=8 frozen)",
+  "matching": "raw event <-> stabilized/contour event: same direction and (overlap>50% of shorter OR |tStart diff|<=2 hops); ambiguous/multiple => flag; categories: created (stab event no raw match), preserved (raw match same direction and |runMed_raw-runMed_stab|<=1), shifted (matched but runMed diff>1 or boundary shift>2 hops), erased (raw event no stab match)",
+  "series": "recompute series gap<=2s on raw events; compare to stab series",
+  "metrics": [
+   "alternation_rate (voiced pairs |Δmidi|>=11)",
+   "bimodality (modes near ctx vs octave)",
+   "median_created (stab events with raw frame at ctx)",
+   "created/preserved/erased/shifted x direction x source x AUX x track x series",
+   "7 single-frame events; 18 events <=2 frames; 7 real down; 31 down-ctx"
+  ]
+ },
+ "outputs": [
+  "exp01b/EXP01B-RESULT.json",
+  "exp01b/EXP01B-REPORT.md"
+ ],
+ "not_claimed": [
+  "raw events are not truth/errors/verdicts",
+  "no auto-fix",
+  "no ref MIDI",
+  "AUX is pseudo_reference"
+ ],
+ "stop_conditions": [
+  "G0/G1 not passed",
+  "PCM mismatch",
+  "ambiguous matching >20% => report as limitation not tuning"
+ ],
+ "not_allowed": [
+  "run without new SHA + OWNER GO",
+  "change code/F1/R2/thresholds",
+  "D0",
+  "A/held-out"
+ ]
+}

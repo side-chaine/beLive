@@ -1,0 +1,237 @@
+{
+ "id": "006-G0-ENV-01-2026-12-19",
+ "task_id": "G0-ENV-01",
+ "agent": "006 (Диагност, WSL/Linux) — read-only (без правок кода/порогов)",
+ "created_at": "2026-12-18T22:22:18+03:00",
+ "status": "G0_CHECK: PASS (6/6, расхождений 0) · ENV_PROBE: выполнено",
+ "mode": "read-only; EXP-01R/01b/01c/02R/03R НЕ запускались; код/пороги не менялись; src/ porcelain 88; commit/push нет",
+ "env": {
+  "browserVersion": "160.0.8195.19",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.0.0 Safari/537.36",
+  "headless": true,
+  "platform": "X11; Linux x86_64",
+  "chrome": "HeadlessChrome/160.0.0.0",
+  "app": "http://localhost:3000/beLive/ (dev)"
+ },
+ "decode_probe": {
+  "how": "в Playwright до открытия трека обёрнут BaseAudioContext.prototype.decodeAudioData; записаны numberOfChannels/length/sampleRate (+ ctx channels/sampleRate) для каждого вызова; вызов decodeVocals идентифицирован по ctxChannels=1 & ctxSampleRate=48000 (OfflineAudioContext(1,1,48000) как в src/sandbox702/upcoming-notes.ts)",
+  "hurt": {
+   "track": "Johnny Cash — Hurt",
+   "duration_sec": 216.556,
+   "decodeVocals_audioBuffer": {
+    "numberOfChannels": 2,
+    "length": 10394696,
+    "sampleRate": 48000,
+    "duration_sec": 216.556,
+    "ctxChannels": 1,
+    "ctxSampleRate": 48000
+   },
+   "other_decodes": {
+    "count": 6,
+    "numberOfChannels": 2,
+    "length": 9550127,
+    "sampleRate": 44100,
+    "ctxChannels": 2,
+    "ctxSampleRate": 44100
+   },
+   "note": "индикатор «Готовлю карту вокала» не показывался (F1-контур взят из персистентного кэша IDB); decodeVocals выполнен — 1 запись (48000)."
+  },
+  "levitating": {
+   "track": "Dua Lipa feat. DaBaby — Levitating",
+   "duration_sec": 203.077,
+   "decodeVocals_audioBuffer": {
+    "numberOfChannels": 2,
+    "length": 9747695,
+    "sampleRate": 48000,
+    "duration_sec": 203.077,
+    "ctxChannels": 1,
+    "ctxSampleRate": 48000,
+    "entries": 2,
+    "identical": true
+   },
+   "other_decodes": {
+    "count": 6,
+    "numberOfChannels": 2,
+    "length": 8955695,
+    "sampleRate": 44100,
+    "ctxChannels": 2,
+    "ctxSampleRate": 44100
+   },
+   "note": "индикатор «Готовлю карту вокала» показался и завершился (F1-контур новый); decodeVocals — 2 одинаковые записи (48000)."
+  },
+  "observation": "decodeVocals (OfflineAudioContext(1,1,48000)) возвращает AudioBuffer с numberOfChannels=2 (не downmix): 216.556*48000=10394696; 203.077*48000=9747695; PCM берётся из getChannelData(0) (канал 0)."
+ },
+ "g0_check": {
+  "expected": {
+   "optionsKey": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+   "algorithmVersion": "f1-v2-2026-12-11-ab",
+   "params": {
+    "sampleRateHz": 48000,
+    "hopSamples": 1024,
+    "confFloor": 0.12,
+    "lineConfFloor": 0.5,
+    "jumpCents": 300,
+    "confirmFrames": 2,
+    "gapBreakMs": 32,
+    "minNoteMs": 128,
+    "windowMs": 149.33333333333331,
+    "depthScale": 1,
+    "transitionMs": 0
+   },
+   "vocalsSha256": "sha256:<stem SHA> (6 стемов, список 702_1)",
+   "counts": "segments/notes/points/voiced == pitchline-bounces-*.json"
+  },
+  "tracks": [
+   {
+    "track": "Johnny Cash — Hurt",
+    "key": "JohnnyCash-Hurt",
+    "optionsKey_ok": true,
+    "algorithmVersion_ok": true,
+    "params_ok": true,
+    "vocalsSha256_ok": true,
+    "vocalsSha256": "sha256:32d5be30c44a6b39d58baebf9671d6a48b88e1ae2841dbc6edddba0fe0a9ebef",
+    "counts_ok": true,
+    "counts": {
+     "points": 10150,
+     "voiced": 4415,
+     "segments": 218,
+     "notes": 151
+    },
+    "bounces_counts": {
+     "points": 10150,
+     "voiced": 4415,
+     "segments": 218,
+     "notes": 151,
+     "events": 9,
+     "series": 6
+    }
+   },
+   {
+    "track": "Dua Lipa feat. DaBaby — Levitating",
+    "key": "DuaLipa-Levitating",
+    "optionsKey_ok": true,
+    "algorithmVersion_ok": true,
+    "params_ok": true,
+    "vocalsSha256_ok": true,
+    "vocalsSha256": "sha256:3bdbbcf47764f84da1f0c2c4dde174e711428ffadc8a4054eb61c03e098c7cf2",
+    "counts_ok": true,
+    "counts": {
+     "points": 9518,
+     "voiced": 6909,
+     "segments": 1045,
+     "notes": 402
+    },
+    "bounces_counts": {
+     "points": 9518,
+     "voiced": 6909,
+     "segments": 1045,
+     "notes": 402,
+     "events": 13,
+     "series": 7
+    }
+   },
+   {
+    "track": "Amy Winehouse — Back To Black",
+    "key": "AmyWinehouse-BackToBlack",
+    "optionsKey_ok": true,
+    "algorithmVersion_ok": true,
+    "params_ok": true,
+    "vocalsSha256_ok": true,
+    "vocalsSha256": "sha256:e972182be7c7506752322a08b993823123e6fa4228d11a96acf661d805f12918",
+    "counts_ok": true,
+    "counts": {
+     "points": 11310,
+     "voiced": 8710,
+     "segments": 706,
+     "notes": 299
+    },
+    "bounces_counts": {
+     "points": 11310,
+     "voiced": 8710,
+     "segments": 706,
+     "notes": 299,
+     "events": 44,
+     "series": 20
+    }
+   },
+   {
+    "track": "Radiohead — Creep",
+    "key": "Radiohead-Creep",
+    "optionsKey_ok": true,
+    "algorithmVersion_ok": true,
+    "params_ok": true,
+    "vocalsSha256_ok": true,
+    "vocalsSha256": "sha256:eb0f530b053ff17b4dae72f2d2234c9a32896ff7fdfdc00b919c133a0b56b72c",
+    "counts_ok": true,
+    "counts": {
+     "points": 11185,
+     "voiced": 5457,
+     "segments": 266,
+     "notes": 157
+    },
+    "bounces_counts": {
+     "points": 11185,
+     "voiced": 5457,
+     "segments": 266,
+     "notes": 157,
+     "events": 27,
+     "series": 8
+    }
+   },
+   {
+    "track": "Земфира — ИСКАЛА",
+    "key": "Zemfira-ISKALA",
+    "optionsKey_ok": true,
+    "algorithmVersion_ok": true,
+    "params_ok": true,
+    "vocalsSha256_ok": true,
+    "vocalsSha256": "sha256:3622cb2dcc2761e6d104146904e53e66f91d4075a516e62b5994d187fdb2054b",
+    "counts_ok": true,
+    "counts": {
+     "points": 10031,
+     "voiced": 6053,
+     "segments": 357,
+     "notes": 233
+    },
+    "bounces_counts": {
+     "points": 10031,
+     "voiced": 6053,
+     "segments": 357,
+     "notes": 233,
+     "events": 10,
+     "series": 3
+    }
+   },
+   {
+    "track": "Jeff Buckley — Hallelujah",
+    "key": "JeffBuckley-Hallelujah",
+    "optionsKey_ok": true,
+    "algorithmVersion_ok": true,
+    "params_ok": true,
+    "vocalsSha256_ok": true,
+    "vocalsSha256": "sha256:3157af440d883a5dbf2823579f06c9b930e36a1e0497154366a72d90a45e519b",
+    "counts_ok": true,
+    "counts": {
+     "points": 19292,
+     "voiced": 11696,
+     "segments": 298,
+     "notes": 173
+    },
+    "bounces_counts": {
+     "points": 19292,
+     "voiced": 11696,
+     "segments": 298,
+     "notes": 173,
+     "events": 10,
+     "series": 9
+    }
+   }
+  ],
+  "discrepancies": []
+ },
+ "notes": [
+  "6 дампов raw/f1-contour-*.json: optionsKey, algorithmVersion, params, vocalsSha256 (сверен с SHA vocals.mp3 в ZIP-ах загрузок), counts (points/voiced/segments/notes) vs pitchline-bounces-*.json — всё совпало, расхождений 0.",
+  "Playwright: Hurt и Levitating (stereo) — decodeVocals→AudioBuffer numberOfChannels=2, sampleRate=48000, length=round(duration*48000); userAgent HeadlessChrome/160.0.0.0; browser.version() 160.0.8195.19.",
+  "EXP-01R/01b/01c/02R/03R не запускались; код/пороги не менялись; src porcelain 88; STOP после отчёта."
+ ]
+}

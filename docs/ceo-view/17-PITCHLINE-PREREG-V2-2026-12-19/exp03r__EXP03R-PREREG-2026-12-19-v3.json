@@ -1,0 +1,93 @@
+{
+ "id": "EXP-03R-2026-12-19-v3",
+ "schema": "exp-prereg-v2.1",
+ "status": "PRE_REGISTERED_NOT_RUN",
+ "created_at": "2026-12-19T22:40:00+03:00",
+ "author": "702_1",
+ "reviewed_by": "Гвен_2 GWEN2-REVIEW-EXP03R-STATS-2026-12-19 (adopted)",
+ "approved_by": "CEO REVIEW SYNC-2; OWNER GO required",
+ "supersedes": {
+  "EXP03R_v2_sha256": "08220cf68827ba8d3d56127ad035d7634940c994fdd21c13819f421467713567"
+ },
+ "inputs": {
+  "events": 113,
+  "snippets_manifest_sha256": "e5ae75a3a1b67fb293f8411e6f9219d1ebc6d01c3fbc101ae26a6a3d3644d086",
+  "blind_seed": 20261219,
+  "audio": "stereo 44.1k 16-bit WAV ±1.5s; opaque blind_audio/B001..B113.wav; align L↔L to browser PCM (G3 ≤10ms)"
+ },
+ "dimensions": {
+  "pitch_status": [
+   "REAL_PITCH",
+   "ARTIFACT",
+   "UNCERTAIN"
+  ],
+  "voice_role": [
+   "LEAD",
+   "BACKING",
+   "DOUBLE",
+   "MULTIPLE",
+   "UNKNOWN"
+  ],
+  "voice_roles_set": [
+   "LEAD",
+   "BACKING",
+   "DOUBLE"
+  ],
+  "musical_event": [
+   "NOTE",
+   "REGISTER_SHIFT",
+   "TRANSITION",
+   "OTHER",
+   "UNKNOWN"
+  ],
+  "confidence": [
+   "HIGH",
+   "MED",
+   "LOW"
+  ],
+  "line_join": [
+   "LOCAL_EVENT",
+   "LINE_COMPATIBLE",
+   "LINE_JOINED",
+   "OTHER_LINE",
+   "NONE",
+   "UNKNOWN"
+  ]
+ },
+ "changes_v3": [
+  "blind sheet opaque codes B001..B113 (no track/event_id/direction/source/AUX); sealed mapping separate",
+  "OWNER form blind (EXP03R-OWNER-FORM.csv) vs sealed analysis table (v3)",
+  "voice_roles_set array for MULTIPLE; per-dimension confidence; recognition_note; pass1_free_text",
+  "consistency rules: ARTIFACT => musical_event in {OTHER,UNKNOWN}; fry = REAL_PITCH+LEAD+OTHER/TRANSITION; line_join does not replace pitch_status",
+  "controls eligibility by contour stability (no ±11-13 semitone excursion in window), not merely 'not in 113'; pseudo-center marked; opaque codes; matched RMS/voiced/track; 20-25; false-alarm Wilson CI reported",
+  "OWNER priming caveat: OWNER knows songs/narrative; Creep S5/S6 confirmation is confirmatory, not independent; independent weight = mechanical probes (EXP-02/01c) + less-primed tracks; recognition_note",
+  "two-stage risk-coverage: EXP-03 stage reliability-coverage (retest disagreement/pass1-pass2) vs join stage predictive-coverage (frozen feature rule vs OWNER); no tuning",
+  "kappa plan: raw agreement + prevalence + CI; kappa<0.6 = FLAG not verdict at n=15; MULTIPLE per-label binary kappa + Jaccard",
+  "playback: -23 LUFS per snippet (preserve internal balance); stereo, mono-sum, detector-channel L; loop event region (±100ms) no time-stretch; 21ms events may be indistinguishable => UNCERTAIN valid; spectrogram pass2 only",
+  "stats: 9 clean mixed series = 57 pairs but effective clusters=9 (bootstrap by series); 11 mixed (60 pairs) sensitivity; S7/S8 transparency; 48/113 contaminated; 18 <=2 frames; long runs 9-16 excluded (Lmax=8) limitation"
+ ],
+ "protocol": {
+  "blind": "EXP03R-OWNER-FORM.csv + blind_audio/B001..B113.wav; no track/direction/source/AUX; join after submission",
+  "controls": "20-25 no-event snippets: contour stable in ±1.5s (no ±11-13 semitone excursion), matched RMS/voiced/track, pseudo-center, opaque codes, mixed; false-alarm defined as OWNER reports REAL_PITCH+(NOTE/REGISTER_SHIFT) or LINE_JOINED; Wilson CI; not a threshold",
+  "retest": "10-15 stratified subset after >=24h blind; raw agreement + kappa + prevalence + CI; kappa<0.6 FLAG; MULTIPLE per-label binary kappa + Jaccard",
+  "passes": "pass1 free description (no octave/lead/backing prompts); pass2 taxonomy+confidence; pass1-pass2 divergence = material; UNCERTAIN allowed always",
+  "playback": "-23 LUFS per snippet; stereo + mono-sum + detector-channel L; loop event region no time-stretch; spectrogram pass2 marked; device fixed; series context separate",
+  "posterior_rule": "artifact if pitch_status==ARTIFACT; real-lead if REAL_PITCH+LEAD+line_join in {LINE_JOINED,LINE_COMPATIBLE}; real-other-line if REAL_PITCH+(BACKING/DOUBLE/MULTIPLE or OTHER_LINE); uncertain otherwise; abstain if uncertain or LOW on decisive dim; confidence_score min decisive ordinal",
+  "risk_coverage": "EXP-03 stage reliability-coverage (retest disagreement/pass1-pass2); join stage predictive-coverage (frozen feature rule vs OWNER); report coverage, abstain_rate, risk_on_covered, risk_by_class, curve; no threshold tuning",
+  "stats": "within-series paired; 9 clean series = 57 pairs but effective clusters=9; bootstrap by series; 11 mixed sensitivity; track-level n=6 descriptive; no pooled p-values without cluster note; no leakage; features frozen before blind join",
+  "morningdaw": "pseudo_reference; hidden until submission; aux only",
+  "C1": "separate 13 OWNER labels; 113 events do not replace C1"
+ },
+ "outputs": [
+  "exp03r/EXP03R-RESULT.json",
+  "exp03r/EXP03R-REPORT.md",
+  "exp03r/EXP03R-CONTROLS-MANIFEST.json (pending)"
+ ],
+ "not_allowed": [
+  "start annotation before controls/G3 alignment pass",
+  "show sealed mapping/AUX/direction/source to OWNER before submission",
+  "change code",
+  "D0",
+  "A/held-out"
+ ]
+}

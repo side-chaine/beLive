@@ -1,0 +1,143 @@
+{
+ "id": "EXP-01R-2026-12-19",
+ "schema": "exp-prereg-v2",
+ "status": "PRE_REGISTERED_NOT_RUN",
+ "created_at": "2026-12-19T22:30:00+03:00",
+ "author": "702_1",
+ "approved_by": "CEO REVIEW SYNC-2 2026-12-19 (architecture); OWNER GO required for execution",
+ "supersedes": {
+  "EXP01_v1_sha256": "d0d3e353b267dc42e86230f3deac8facac84e7240544adae1c5e258687fa5e47"
+ },
+ "goal": "Raw vs stabilized event origin for 113 canonical events, with formal parity gate (Tier A) and cross-decoder fallback (Tier B); fix parity formula; pin config/decoder/provenance.",
+ "inputs": {
+  "snapshot_manifest_sha256": "d5fbc0c67f618e8a5f33b5ed7994724aa995e554685b06af384cf61f95244066",
+  "data_index_sha256": "c4ff38c6a7611405f04e537b30309bcc80e6bfd96ee967479ee494d87354745c",
+  "events": [
+   {
+    "track_code": "Hurt",
+    "events_json": "/home/nikit/projects/beLive/team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-JohnnyCash-Hurt-2026-12-18.json",
+    "sha256": "b897dde0c8ac5ddd9e5fa947aee35e19319e7b47e1c8bda3a8bbee5240c0b0f4",
+    "events": 9,
+    "stem_sha256": "32d5be30c44a6b39d58baebf9671d6a48b88e1ae2841dbc6edddba0fe0a9ebef"
+   },
+   {
+    "track_code": "Levitating",
+    "events_json": "/home/nikit/projects/beLive/team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-DuaLipa-Levitating-2026-12-18.json",
+    "sha256": "42ebb51a45c563324b0d969868b1c2ac8983098350f1bcb19f934cf1591907be",
+    "events": 13,
+    "stem_sha256": "3bdbbcf47764f84da1f0c2c4dde174e711428ffadc8a4054eb61c03e098c7cf2"
+   },
+   {
+    "track_code": "BackToBlack",
+    "events_json": "/home/nikit/projects/beLive/team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-AmyWinehouse-BackToBlack-2026-12-18.json",
+    "sha256": "7e15815ade10becfa4583bc5555c6804f3505ffd26543b2432b1657ac7102c62",
+    "events": 44,
+    "stem_sha256": "e972182be7c7506752322a08b993823123e6fa4228d11a96acf661d805f12918"
+   },
+   {
+    "track_code": "Creep",
+    "events_json": "/home/nikit/projects/beLive/team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-Radiohead-Creep-2026-12-18.json",
+    "sha256": "5ee8c8ee631ce3928104f23581786dc0aa6b4710bb9b711ef9a169a5982b1533",
+    "events": 27,
+    "stem_sha256": "eb0f530b053ff17b4dae72f2d2234c9a32896ff7fdfdc00b919c133a0b56b72c"
+   },
+   {
+    "track_code": "Iskala",
+    "events_json": "/home/nikit/projects/beLive/team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-Zemfira-ISKALA-2026-12-18.json",
+    "sha256": "233859e3ecf87caca7c2d58d9b4bedb5436e377364d44eace8bec32c3ed2cb5e",
+    "events": 10,
+    "stem_sha256": "3622cb2dcc2761e6d104146904e53e66f91d4075a516e62b5994d187fdb2054b"
+   },
+   {
+    "track_code": "Hallelujah",
+    "events_json": "/home/nikit/projects/beLive/team-m/reports/observations/newtracks-2026-12-18/raw/pitchline-bounces-JeffBuckley-Hallelujah-2026-12-18.json",
+    "sha256": "0f86959f4f9b18a8c329f20fe10383c0759f92897a6166b8aa3a4ed31a3d88f0",
+    "events": 10,
+    "stem_sha256": "3157af440d883a5dbf2823579f06c9b930e36a1e0497154366a72d90a45e519b"
+   }
+  ],
+  "vocals_stems_manifest_sha256": "e5ae75a3a1b67fb293f8411e6f9219d1ebc6d01c3fbc101ae26a6a3d3644d086",
+  "base_bundle_sha256": "5dcb1fe6ba236ef55093aaacee7d46e263382b6dcb0b79bdefa616d94138710b",
+  "branch": "A_left_channel",
+  "chrome_build": "160.0.8195.19",
+  "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.0.0 Safari/537.36",
+  "decode": "OfflineAudioContext(1,1,48000).decodeAudioData(buf) -> getChannelData(0) = LEFT channel, 48k mono; numberOfChannels=2 confirmed (Hurt length 10394696; Levitating length 9747695)",
+  "optionsKey": "48000|2048|1024|off|harm1|res0|off|dbg0|0.15|0.012|0.8|0.1|0.1|70|2|4|0.07|oct0|sub0|leg0|dip0|spk0",
+  "algorithmVersion": "f1-v2-2026-12-11-ab",
+  "params": {
+   "sampleRateHz": 48000,
+   "hopSamples": 1024,
+   "confFloor": 0.12,
+   "lineConfFloor": 0.5,
+   "jumpCents": 300,
+   "confirmFrames": 2,
+   "gapBreakMs": 32,
+   "minNoteMs": 128,
+   "windowMs": 149.33333333333331,
+   "depthScale": 1,
+   "transitionMs": 0
+  }
+ },
+ "changes_from_v1": [
+  "A1 pin HEAD b3d125d86dcc770d276d03f6d5ba57a1dedd4ad7; 6 full stem SHA; assert dump.vocalsSha256=='sha256:'+stemSHA",
+  "A2 Branch A: LEFT channel @48k; Tier A Chrome 160.0.8195.19 browser-native PCM export f32+SHA+length+RMS profile; Tier B CROSS_DECODER fallback (|Δcents|<=5¢, event-set 113/113); Tier A unavailable => NOT_VERIFIABLE",
+  "A3 reconstruct all 22 optionsKey fields explicitly; gate-0 string equality; pin 11 contour-sensitive fields",
+  "A4 algorithmVersion equality f1-v2-2026-12-11-ab; fresh HEAD run preferred; IDB as-shown secondary",
+  "A5 stabilizer exact: stabilizeFrames(raw,{octaveDipLift:false}); suppressOctaveSpikesDelete NOT called; median-5 + midiF fold ±6 + bridge gaps <=2 (bridge sets midi not midiF/depth)",
+  "A6 numeric policy: frame-index selection; tSec exact; cents tol 1e-3 + publish max|Δ|; voiced/count exact; f32 policy",
+  "A7 event windows by canonical JSON frame indices (not rounded MD times)",
+  "A8 raw aggregates raw_run/ctx/other_frac, n_voiced_raw, raw_median_cents; voiced raw defined BOTH ways: V_midi=(midi!=null) and V_conf=(conf>=0.5); primary V_conf, publish both; depth band (0.5,0.8) noted",
+  "A9 EXP-01b separate pre-reg for raw-side canon and created/preserved/erased/shifted; remove 'removed' from EXP-01R",
+  "A10 gate-0b: dump.params==f1Params(48000,1024) (abVariant Y identity); assert dump.vocalsSha256; parity extended to segments/notes counts",
+  "A11 EXP-01c separate pre-reg (harm0/harm1 A/B)"
+ ],
+ "parity_gate": {
+  "formula_fix": "cents=(midiF ?? midi)*100; conf=frame.voiced?clamp(1-depth,0.05,1):0; point.voiced=(cents!=null && conf>=0.5); frame.voiced=(midi!=null)",
+  "tier_a": {
+   "description": "same Chrome 160.0.8195.19, decodeAudioData 48k LEFT f32 export; offline uses exported PCM; base.mjs detectFrameMidi with 22 fields; stabilizeFrames; compare dump",
+   "criteria": "count exact; tSec by frame index exact; voiced exact; cents tol 1e-3 + max|Δ|; segments/notes counts exact"
+  },
+  "tier_b": {
+   "description": "cross-decoder (ffmpeg etc.) labeled CROSS_DECODER",
+   "criteria": "frame count exact; voiced exact; |Δcents|<=5¢ with max/p95; event-set 113/113; not formal parity"
+  },
+  "stop": "any Tier A mismatch after pinning => STOP + FINDING; fix harness not code; Tier B cannot rescue Tier A fail; Tier A unavailable => NOT_VERIFIABLE"
+ },
+ "event_raw_classification": {
+  "window": "event frames [iStart..iEnd] from canonical JSON (frames=len); optional padded ±2 frames separate",
+  "primary_voiced": "V_conf: conf>=0.5 (comparable to ContourPoint); secondary V_midi: midi!=null",
+  "metrics": [
+   "raw_run_frac",
+   "raw_ctx_frac",
+   "raw_other_frac",
+   "n_voiced_raw",
+   "raw_median_cents",
+   "raw_midiF vs stab_midiF delta"
+  ],
+  "classes_order": "raw_bounce -> raw_clean -> raw_gap -> raw_partial",
+  "definitions": {
+   "raw_bounce": "raw_run_frac>=0.5 (|raw_midi-runMed|<=1)",
+   "raw_clean": "raw_ctx_frac>=0.8 (|raw_midi-ctxMean|<=2) and raw_run_frac==0",
+   "raw_gap": "no voiced raw frames",
+   "raw_partial": "otherwise"
+  },
+  "cross_tab": "raw_class x source x direction x track x series; voiced matrix raw x stab over all frames; alternation pairs (|Δmidi|>=11)"
+ },
+ "outputs": [
+  "exp01r/EXP01R-RESULT.json",
+  "exp01r/EXP01R-REPORT.md"
+ ],
+ "stop_conditions": [
+  "Tier A mismatch",
+  "missing dump.params/vocalsSha/version",
+  "PCM SHA mismatch",
+  "any change of config not documented"
+ ],
+ "not_allowed": [
+  "run without new SHA + OWNER GO",
+  "change code/F1/R2/thresholds",
+  "auto-classify/repair",
+  "D0",
+  "A/held-out"
+ ]
+}

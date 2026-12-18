@@ -1,0 +1,22 @@
+{
+ "id": "EXP-02R-ADDENDUM-2026-12-19",
+ "schema": "exp-prereg-addendum",
+ "status": "PRE_REGISTERED_NOT_RUN",
+ "created_at": "2026-12-19T22:40:00+03:00",
+ "author": "702_1",
+ "reviewed_by": "Гвен_2 GWEN2-REVIEW-EXP03R-STATS-2026-12-19 (adopted)",
+ "supersedes_base": {
+  "EXP02R_sha256": "e7b8b7309259f09d972d37c498ed9b46b3a4b60a316888b0eda543b73a561630"
+ },
+ "clarifications": [
+  "within-series: 9 clean mixed series = 57 note×ctx pairs but effective independent clusters = 9; bootstrap by series (not 57 pairs); 11 mixed series = 60 pairs/11 clusters = sensitivity; S7/S8 transparency (S8: down-note 0.17s after up-ctx possible real octave figure; S7 spaced)",
+  "track-level n=6 descriptive only; no inference about tracks in general; convenience sample of commercial stems",
+  "selection bias: long runs 9-16 frames excluded by Lmax=8; conclusions not generalize to sustained octave passages; only |Δ|∈[11,13], pc_delta<=1, stable context",
+  "48/113 contaminated context; 18 <=2 frames; 7 single-frame; self-overlap 1-0.5/N; stratify clean vs contaminated",
+  "no leakage: features frozen before blind join; AUX pseudo_reference not GT; OCT-01/02 not substitute OWNER; sealed join; any post-hoc tuning = FINDING",
+  "two-stage risk-coverage: EXP-03 stage reliability-coverage (retest/pass1-pass2) vs join stage predictive-coverage (frozen feature rule vs OWNER); no tuning",
+  "fry != artifact: REAL_PITCH+LEAD+OTHER/TRANSITION; ARTIFACT => musical_event in {OTHER,UNKNOWN}",
+  "detector-channel playback: LEFT if numberOfChannels=2 (confirmed by 006 G0-ENV-01: 2ch, Chrome 160.0.8195.19); stereo+mono+detector L; loop event region no time-stretch",
+  "fine-grid hop256 remains separate EXP-02R-FG; not 'more true'"
+ ]
+}
