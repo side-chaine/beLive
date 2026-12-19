@@ -1,0 +1,111 @@
+{
+ "id": "G1-RESULT-2026-12-19",
+ "task_id": "G1-RESULT-Hurt-TierA",
+ "agent": "006 (Диагност, WSL/Linux, read-only)",
+ "created_at": "2026-12-19T10:44:06+03:00",
+ "status": "DONE — RUN EXECUTED (один прогон) · verdict PASS · STOP нет",
+ "basis": "OWNER GO (702_1 → 006, 2026-12-19 10:42 MSK); CEO GATE пакет 19 CONDITIONAL GO; 702_1 static review ACCEPT FOR OWNER GO",
+ "command": "node team-m/reports/observations/newtracks-2026-12-18/g1prep/g1-runner-hurt.mjs --go",
+ "exit_code": 0,
+ "verdict": "PASS",
+ "stop_condition": null,
+ "stop_reason": null,
+ "findings": [],
+ "g1_result_files": {
+  "json": {
+   "path": "team-m/reports/observations/newtracks-2026-12-18/g1prep/G1-RESULT-Hurt-2026-12-19.json",
+   "sha256": "1fe4613f3bb895315a61f271c3e5e10c44a53cc0dca9e4ae34042806b6ea0690",
+   "bytes": 5394
+  },
+  "md": {
+   "path": "team-m/reports/observations/newtracks-2026-12-18/g1prep/G1-RESULT-Hurt-2026-12-19.md",
+   "sha256": "2d3a512ceb314a0a605c9008415e4457c175401c502bce31c6898eb09aac2f91",
+   "bytes": 5357
+  }
+ },
+ "counts": {
+  "frames": 10150,
+  "frame_voiced": 4986,
+  "point_voiced": 4415,
+  "segments": 218,
+  "notes": 151
+ },
+ "midi": {
+  "midi_null_midiF_not_null": {
+   "raw": 0,
+   "stabilized": 0
+  },
+  "gapfill_midi_not_null_midiF_null": {
+   "raw": 0,
+   "stabilized": {
+    "total": 70,
+    "unvoiced": 69,
+    "voiced": 1
+   }
+  },
+  "expected": {
+   "gapfill_stabilized": {
+    "total": 70,
+    "unvoiced": 69,
+    "voiced": 1
+   }
+  }
+ },
+ "timing": {
+  "expected_grid": "tSec = (off + 1024) / 48000, off = i * 1024 (сравнение по индексу)",
+  "tsec_mismatch_count": 0,
+  "tsec_mismatch_indices_first50": []
+ },
+ "pitch": {
+  "tol_cents": 0.001,
+  "compared_points": 4986,
+  "max_abs_delta_cents": 1.8189894035458565e-12,
+  "mean_abs_delta_cents": 2.18891624975434e-15,
+  "p95_abs_delta_cents": 0,
+  "mismatch_count": 0,
+  "mismatch_indices_first200": [],
+  "null_cents_mismatch_count": 0,
+  "voiced_mismatch_count": 0
+ },
+ "invalid_data": {
+  "invalid_depth_count": 0,
+  "allowed_substitution": "none (никакой авто-подстановки)"
+ },
+ "tier_b": {
+  "status": "NOT_RUN",
+  "note": "Tier B (CROSS_DECODER) в этот прогон не входит и в вердикт Tier A не входит"
+ },
+ "identity": {
+  "commit": "b3d125d86dcc770d276d03f6d5ba57a1dedd4ad7",
+  "branch": "pitch-solutions-2026-12-10",
+  "HEAD": "b3d125d86dcc770d276d03f6d5ba57a1dedd4ad7",
+  "snapshot": {
+   "path": "team-m/reports/quality-gate/octave-jumps-2026-12-18/CEO-F1-SNAPSHOT-2026-12-18-R2/MANIFEST.json",
+   "sha256": "d5fbc0c67f618e8a5f33b5ed7994724aa995e554685b06af384cf61f95244066"
+  }
+ },
+ "pcm": {
+  "path": "pcm-tier-a/hurt_left48.f32",
+  "sha256": "5ae0aced48b8f006edc2b80c30cd107f1f626d2f4b957c81f51eeefaaaebcf26",
+  "bytes": 41578784,
+  "samples": 10394696,
+  "format": "f32le raw (no header)",
+  "channel": "LEFT",
+  "sampleRate": 48000,
+  "endianness": "LE"
+ },
+ "algorithm": {
+  "basePath": "team-m/reports/upper-fix-2026-12-17/scratch/build/base.mjs",
+  "baseSha256": "5dcb1fe6ba236ef55093aaacee7d46e263382b6dcb0b79bdefa616d94138710b",
+  "algorithmVersion": "f1-v2-2026-12-11-ab"
+ },
+ "runner_sha256": "d1ec7df404b7fd72bb4fd8ef3e3eb7c79cd998f292946f70637d6e90bcd6b03e",
+ "run_state": {
+  "head_pinned_for_run": "b3d125d86dcc770d276d03f6d5ba57a1dedd4ad7",
+  "branch": "pitch-solutions-2026-12-10",
+  "src_porcelain": 88,
+  "note": "Перед запуском HEAD был b11097c (мой _h-коммит 10:40, только HANDOFF-CURRENT.md). Выполнен git reset --mixed b3d125d8… (HEAD к pinned; файл остался в рабочем дереве), затем один прогон. После прогона _h-снимок возвращён коммитом bb7296633188f20d740eae64bd4fe4d4160eb365. G1 RESULT фиксирует HEAD b3d125d8… (состояние прогона)."
+ },
+ "boundaries": "один прогон; STOP не обходились; код/параметры/F1/R2 не менялись; src/ porcelain 88; в буфер/Downloads/CEO-пакет не клалось; STOP после отчёта.",
+ "next": "702_1 — проверка полноты G1 RESULT; CEO — review PASS/FAIL/NOT_VERIFIABLE."
+}
