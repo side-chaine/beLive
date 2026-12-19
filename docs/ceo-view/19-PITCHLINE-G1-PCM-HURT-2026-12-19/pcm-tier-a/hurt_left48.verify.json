@@ -1,0 +1,30 @@
+{
+ "schema": "pcm-tier-a-verification-v1",
+ "created_at": "2026-12-18T23:55:14+03:00",
+ "verified_by": "702_1",
+ "track": "Johnny Cash — Hurt",
+ "pcm_path": "pcm-tier-a/hurt_left48.f32",
+ "pcm_sha256": "5ae0aced48b8f006edc2b80c30cd107f1f626d2f4b957c81f51eeefaaaebcf26",
+ "pcm_bytes": 41578784,
+ "samples": 10394696,
+ "sample_rate": 48000,
+ "channels": 1,
+ "format": "f32le raw (no header)",
+ "channel": "LEFT (Branch A; getChannelData(0) of OfflineAudioContext(1,1,48000).decodeAudioData)",
+ "decoder": "Chrome 160.0.8195.19 (HeadlessChrome/160.0.0.0)",
+ "source_stem_sha256": "32d5be30c44a6b39d58baebf9671d6a48b88e1ae2841dbc6edddba0fe0a9ebef",
+ "dump_vocalsSha256": "sha256:32d5be30c44a6b39d58baebf9671d6a48b88e1ae2841dbc6edddba0fe0a9ebef",
+ "manifest_006_path": "pcm-tier-a/hurt_left48.manifest.json",
+ "manifest_006_sha256": "e5d0bce1e1a14e586d7306e06064f28662393c69b8d3de213589b6b796488eba",
+ "checks": {
+  "bytes_expected": 41578784,
+  "bytes_ok": true,
+  "sha_matches_manifest": true,
+  "samples_ok": true,
+  "sr_ok": true,
+  "channels_ok": true,
+  "format_ok": true,
+  "source_sha_match": true
+ },
+ "note": "006 manifest v1 does not contain sourceSha256; this verification binds PCM to stem SHA. Request 006 manifest v2 with sourceSha256."
+}

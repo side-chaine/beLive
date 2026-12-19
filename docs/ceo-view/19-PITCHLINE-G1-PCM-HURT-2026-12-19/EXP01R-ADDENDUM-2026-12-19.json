@@ -1,0 +1,209 @@
+{
+ "id": "EXP-01R-ADDENDUM-2026-12-19",
+ "schema": "exp-prereg-addendum",
+ "status": "PRE_REGISTERED_NOT_RUN",
+ "created_at": "2026-12-19T23:10:00+03:00",
+ "author": "702_1",
+ "basis": "CEO gate-review EXP-01R v2 (REVISE, G1 HOLD) 2026-12-19",
+ "supersedes_base": {
+  "EXP01R_sha256": "e3e87d219016ecb61209837d493eb13b1acbfe6b84a98077c42de0f15673453f"
+ },
+ "optionsKey_22_fields": [
+  {
+   "index": 1,
+   "option": "sampleRate",
+   "value": "48000",
+   "contour_sensitive": true,
+   "effect": "частота анализа/сетки"
+  },
+  {
+   "index": 2,
+   "option": "frameSize",
+   "value": "2048",
+   "contour_sensitive": true,
+   "effect": "окно кадра/FFT"
+  },
+  {
+   "index": 3,
+   "option": "hopSize",
+   "value": "1024",
+   "contour_sensitive": true,
+   "effect": "шаг кадров"
+  },
+  {
+   "index": 4,
+   "option": "octMode",
+   "value": "off",
+   "contour_sensitive": true,
+   "effect": "октавный классификатор off"
+  },
+  {
+   "index": 5,
+   "option": "preferHarmonicOctave",
+   "value": "harm1 (true)",
+   "contour_sensitive": true,
+   "effect": "активен при octMode off; сдвиг вниз через fundamentalAbsent('both')"
+  },
+  {
+   "index": 6,
+   "option": "residueMode",
+   "value": "res0",
+   "contour_sensitive": false,
+   "effect": "влияет только на octMode-lengthen; harm1 хардкодит 'both'"
+  },
+  {
+   "index": 7,
+   "option": "octProvenMode",
+   "value": "off",
+   "contour_sensitive": false,
+   "effect": "provenance-метаданные octMode"
+  },
+  {
+   "index": 8,
+   "option": "octDebug",
+   "value": "dbg0 (false)",
+   "contour_sensitive": false,
+   "effect": "debug"
+  },
+  {
+   "index": 9,
+   "option": "octMargin",
+   "value": "0.15",
+   "contour_sensitive": false,
+   "effect": "octMode margin"
+  },
+  {
+   "index": 10,
+   "option": "minRms",
+   "value": "0.012",
+   "contour_sensitive": true,
+   "effect": "порог RMS детектора"
+  },
+  {
+   "index": 11,
+   "option": "maxDepth",
+   "value": "0.8",
+   "contour_sensitive": true,
+   "effect": "порог depth детектора"
+  },
+  {
+   "index": 12,
+   "option": "tolerance",
+   "value": "0.10",
+   "contour_sensitive": true,
+   "effect": "допуск CMND"
+  },
+  {
+   "index": 13,
+   "option": "minLenSec",
+   "value": "0.10",
+   "contour_sensitive": false,
+   "effect": "нотный путь/сегментация"
+  },
+  {
+   "index": 14,
+   "option": "hystCents",
+   "value": "70",
+   "contour_sensitive": false,
+   "effect": "гистерезис сегментации (НЕ minF0)"
+  },
+  {
+   "index": 15,
+   "option": "confirmFrames",
+   "value": "2",
+   "contour_sensitive": false,
+   "effect": "сегментация/нотный путь"
+  },
+  {
+   "index": 16,
+   "option": "bridgeFrames",
+   "value": "4",
+   "contour_sensitive": false,
+   "effect": "мост дыр сегментации"
+  },
+  {
+   "index": 17,
+   "option": "displayMinLenSec",
+   "value": "0.07",
+   "contour_sensitive": false,
+   "effect": "отображение нот"
+  },
+  {
+   "index": 18,
+   "option": "octaveEvidence",
+   "value": "oct0 (false)",
+   "contour_sensitive": true,
+   "effect": "octave evidence off"
+  },
+  {
+   "index": 19,
+   "option": "subharmonicLift",
+   "value": "sub0 (false)",
+   "contour_sensitive": true,
+   "effect": "subharmonic lift off"
+  },
+  {
+   "index": 20,
+   "option": "legacySegmentation",
+   "value": "leg0 (false)",
+   "contour_sensitive": false,
+   "effect": "legacy сегментация off"
+  },
+  {
+   "index": 21,
+   "option": "octaveDipLift",
+   "value": "dip0 (false)",
+   "contour_sensitive": true,
+   "effect": "dip lift off"
+  },
+  {
+   "index": 22,
+   "option": "keepSpikes",
+   "value": "spk0 (false)",
+   "contour_sensitive": false,
+   "effect": "keep spikes off"
+  }
+ ],
+ "voiced_parity": {
+  "dump_voiced_field": "ContourPoint.voiced = (cents != null && conf >= 0.5)",
+  "hurt_dump_voiced": 4415,
+  "frame_voiced_field": "Frame.voiced = (midi != null) [equiv cents != null in f1RowsToFrames]",
+  "hurt_frame_voiced": 4986,
+  "rule": "parity compares computed point.voiced count to dump point.voiced (Hurt 4415); separately report computed frame.voiced count (Hurt 4986); never compare frame.voiced to dump.voiced",
+  "conf": "conf = frame.voiced ? clamp(1-depth, 0.05, 1) : 0; depth must be finite number",
+  "depth_null": "if depth is null/undefined/NaN or non-finite -> STOP/frame error; NOT silently voiced; report count of invalid frames"
+ },
+ "segments_notes": {
+  "scope": "count parity only (Hurt segments 218, notes 151); boundaries/times/pitch identity NOT checked in G1",
+  "statement": "segments/notes count parity only; full object identity separate task"
+ },
+ "tier_a_pcm_manifest_required": {
+  "path": "team-m/reports/observations/newtracks-2026-12-18/pcm-tier-a/hurt_left48.f32",
+  "fields": [
+   "decoder (Chrome 160.0.8195.19)",
+   "source stem SHA 32d5be30…0a9ebef",
+   "channel LEFT",
+   "sample_rate 48000",
+   "channels 1",
+   "samples 10394696",
+   "format float32 little-endian raw (f32le, no header)",
+   "binary_size 41578784 bytes",
+   "pcm_sha256 computed from exported file",
+   "rms_profile_1s array",
+   "manifest_sha256",
+   "exported_at",
+   "script/path"
+  ],
+  "rule": "PCM SHA must be computed from the actual exported file and verified by 702_1/007; manifest SHA pinned"
+ },
+ "g1_scope": {
+  "allowed": "G1 smoke Hurt only",
+  "after_pass": "5 other tracks = separate scope, separate CEO/OWNER confirmation; no auto-continue"
+ },
+ "not_changed": [
+  "code/F1/R2/params/defaults",
+  "no EXP-01b/01c/02R/03R in G1 scope",
+  "no OWNER labels",
+  "D0/C1 unchanged"
+ ]
+}
