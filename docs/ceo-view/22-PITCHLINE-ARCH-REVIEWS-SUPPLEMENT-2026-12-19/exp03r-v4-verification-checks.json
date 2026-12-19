@@ -1,0 +1,23 @@
+{
+  "schema": "exp03r-verification-v4",
+  "checks": [
+    {"id":"T1","rule":"filenames clip_<TOKEN>.wav, TOKEN in alphabet(28), unique, no B/C prefix"},
+    {"id":"T2","rule":"distinct byte sizes per mode == 1","expected":{"stereo":529244,"mono":264644,"detL":264644}},
+    {"id":"T3","rule":"canonical 44-byte WAV header, PCM16, no extra chunks, no metadata"},
+    {"id":"T4","rule":"samples==132300, sr==44100, duration==3.000 for all"},
+    {"id":"T5","rule":"no v4 sha256 present in manifests e5ae75a3 / ca1a0f03 / d3b63cd3"},
+    {"id":"T6","rule":"public manifest fields whitelist","allowed":["token","filename","mode","bytes","sr","channels","samples","sha256","lufs_out"],"forbidden":["track","t0","t1","event_id","series","direction","aux","frames","duration_ms","source_sha256","input_sha256","variants_sha256","gain_db"]},
+    {"id":"T7","rule":"no structural token/type association; runs-test descriptive only"},
+    {"id":"T8","rule":"seed absent from all public artifacts; commitment published pre-annotation"},
+    {"id":"T9","rule":"sealed custody 007/CEO only; absent from OWNER and architect packages"},
+    {"id":"T10","rule":"final-session tokens disjoint from main 137"},
+    {"id":"T11","rule":"one folder per mode containing all 137; no controls_audio/blind_audio split"},
+    {"id":"T12","rule":"identical fixed mtime for all files"},
+    {"id":"T13","rule":"lexicographic token sort uncorrelated with type/order"},
+    {"id":"T14","rule":"lufs_out within target±0.3; peak <= -1 dBFS; per-type loudness stats sealed-only"}
+  ],
+  "consistency_checks": ["C1_counts","C2_bijection","C3_kind_balance","C4_holdout","C5_retest","C6_sha","C7_commitment","C8_post_lock_regeneration"],
+  "on_fail": "STOP_BUILD + FINDING; do not start annotation",
+  "executors": ["006","007"],
+  "not_executed_by_gwen2": true
+}

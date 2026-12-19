@@ -1,0 +1,35 @@
+{
+  "schema": "exp03r-blind-sheet-v4-schema",
+  "_note": "702_1: materialized from GWEN2-V4-04 §1 (Gwen_2 gave the structure verbatim; separate JSON file was PENDING-007). Real values are NOT filled. No seed, no mapping, no sealed fields.",
+  "type": "object",
+  "required": ["schema", "alg", "commitment", "n_total", "n_main", "n_final", "sessions", "final_session"],
+  "properties": {
+    "schema": {"type": "string", "const": "exp03r-blind-sheet-v4"},
+    "alg": {"type": "string", "const": "alg-v1"},
+    "commitment": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "n_total": {"type": "integer", "const": 137},
+    "n_main": {"type": "integer", "const": 127},
+    "n_final": {"type": "integer", "const": 25},
+    "sessions": {"type": "array", "minItems": 7, "maxItems": 7, "items": {"$ref": "#/definitions/session"}},
+    "final_session": {"type": "object", "required": ["session_id", "min_gap_hours", "rows"], "properties": {"session_id": {"type": "integer", "const": 8}, "min_gap_hours": {"type": "integer", "minimum": 24}, "rows": {"type": "array", "minItems": 25, "maxItems": 25, "items": {"$ref": "#/definitions/row"}}}}
+  },
+  "definitions": {
+    "row": {
+      "type": "object",
+      "required": ["order", "token", "file"],
+      "properties": {
+        "order": {"type": "integer", "minimum": 1, "maximum": 137},
+        "token": {"type": "string", "pattern": "^[23456789BCDFGHJKMNPQRSTVWXYZ]{4}$"},
+        "file": {"type": "string", "pattern": "^v4/(stereo|mono|detL)/clip_[23456789BCDFGHJKMNPQRSTVWXYZ]{4}\\.wav$"}
+      },
+      "forbidden_fields": ["track", "event_id", "series", "direction", "aux", "frames", "t0", "t1", "is_control", "retest_of", "seed"]
+    },
+    "session": {
+      "type": "object",
+      "required": ["session_id", "rows"],
+      "properties": {"session_id": {"type": "integer", "minimum": 1, "maximum": 7}, "rows": {"type": "array", "items": {"$ref": "#/definitions/row"}}}
+    }
+  },
+  "forbidden_fields": ["track", "event_id", "series", "direction", "aux", "frames", "t0", "t1", "is_control", "retest_of", "seed", "source_sha256", "input_sha256", "variants_sha256", "gain_db"],
+  "additionalProperties": false
+}

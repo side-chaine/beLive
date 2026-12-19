@@ -1,0 +1,51 @@
+{
+  "schema": "exp03r-sealed-v4-schema",
+  "_note": "702_1: materialized from GWEN2-V4-04 §3 (Gwen_2 gave the structure verbatim; separate JSON file was PENDING-007). SEALED — custody 007/CEO only; never in OWNER or architect packages. Real values are NOT filled.",
+  "type": "object",
+  "required": ["schema", "alg", "commitment", "seed_encrypted_for", "rows"],
+  "properties": {
+    "schema": {"type": "string", "const": "exp03r-sealed-v4"},
+    "alg": {"type": "string", "const": "alg-v1"},
+    "commitment": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "seed_encrypted_for": {"type": "string", "const": "007"},
+    "rows": {
+      "type": "array",
+      "minItems": 162,
+      "maxItems": 162,
+      "items": {
+        "type": "object",
+        "required": ["token", "kind", "track", "event_id", "series", "t0", "t1", "center", "frames", "direction", "source", "run_midi", "ctx_prev", "ctx_next", "delta_semitones", "pc_delta", "morningdaw_aux", "orig_snippet_file", "rerender_variant_sha256", "v4_sha256", "control_type", "eligibility", "is_holdout", "is_retest_of"],
+        "properties": {
+          "token": {"type": "string", "pattern": "^[23456789BCDFGHJKMNPQRSTVWXYZ]{4}$"},
+          "kind": {"type": "string", "enum": ["event", "control"]},
+          "track": {"type": "string"},
+          "event_id": {"type": ["string", "null"]},
+          "series": {"type": ["string", "null"]},
+          "t0": {"type": "number"},
+          "t1": {"type": "number"},
+          "center": {"type": "number"},
+          "frames": {"type": "integer", "minimum": 1, "maximum": 8},
+          "direction": {"type": ["string", "null"], "enum": ["up", "down", null]},
+          "source": {"type": ["string", "null"], "enum": ["frame", "note", "segment", null]},
+          "run_midi": {"type": "number"},
+          "ctx_prev": {"type": "number"},
+          "ctx_next": {"type": "number"},
+          "delta_semitones": {"type": "number"},
+          "pc_delta": {"type": "number"},
+          "morningdaw_aux": {"type": "string", "enum": ["note", "ctx", "gap", "other", "NOT_AVAILABLE"]},
+          "orig_snippet_file": {"type": "string"},
+          "rerender_variant_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "v4_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "control_type": {"type": ["string", "null"], "enum": ["easy", "H1", "H2", "H3", null]},
+          "eligibility": {"type": "object", "required": ["E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8", "E9", "E10"], "properties": {"E1": {"type": "boolean"}, "E2": {"type": "boolean"}, "E3": {"type": "boolean"}, "E4": {"type": "boolean"}, "E5": {"type": "boolean"}, "E6": {"type": "boolean"}, "E7": {"type": "boolean"}, "E8": {"type": "boolean"}, "E9": {"type": "boolean"}, "E10": {"type": "boolean"}}},
+          "is_holdout": {"type": "boolean"},
+          "is_retest_of": {"type": ["string", "null"]}
+        }
+      }
+    }
+  },
+  "bijection": {"main_tokens": 137, "events": 113, "controls": 24, "final_tokens": 25, "holdout": 10, "retest": 15},
+  "custody": ["007", "CEO"],
+  "never_in": ["OWNER", "Gwen_2", "Centr_2", "public blind-sheet", "public manifest"],
+  "post_lock": "seed disclosure -> deterministic alg-v1 regeneration -> byte-identical comparison with sealed"
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "exp03r-eligibility-rules-v4",
+  "window_sec": 3.0,
+  "samples": 132300,
+  "sr": 44100,
+  "rules": {
+    "E1_no_canon_event_within": 0.25,
+    "E2_no_contour_segment_boundary_inside_window": true,
+    "E3_voiced_cents_p95_minus_p5_max": 200,
+    "E4_voiced_frame_fraction_min": 0.80,
+    "E5_gap_filled_frames_max": 0,
+    "E6_no_unstable_point_within": 0.25,
+    "E7_no_tierB_flip_region_within": 0.25,
+    "E8_match": {"rms_mono_db_tol": 1.5, "rms_detL_db_tol": 1.5, "voiced_density": "within_track_event_IQR", "median_voiced_midi": "within_track_event_ctx_IQR"},
+    "E9_min_separation_sec": 8,
+    "E9_min_track_edge_sec": 3,
+    "E10_controls_per_track": 4
+  },
+  "hard_negative_proposal": {"total": 6, "per_track": 1, "types": {"H1": "real_non_octave_jump_5_9_st", "H2": "breath_consonant_transient", "H3": "vibrato_plateau_150_200c"}, "requires_field": "perceived_shift"},
+  "not_a_negative": {"canon_miss_probes": "octave_runs_L_gt_8", "status": "separate_exploratory_stratum_outside_137", "excluded_from_false_real": true},
+  "sufficiency": {"wilson_0_of_24": [0.0, 0.138], "wilson_2_of_24": [0.023, 0.258], "p_zero_detections_at_10pct": 0.080, "per_track_ci_useless": true, "verdict": "coarse_screen_only"},
+  "frozen_before_annotation": true,
+  "no_threshold_tuning_on_labels": true
+}
