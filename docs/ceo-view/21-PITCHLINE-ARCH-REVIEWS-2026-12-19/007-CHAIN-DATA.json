@@ -1,0 +1,96 @@
+{
+  "schema": "exp03r-v4-chain-data-v1",
+  "chain_id": "chain-exp03r-v4-2026-12-19",
+  "created_at": "2026-12-19T11:30:00+03:00",
+  "task_source": {
+    "path": "team-m/reports/observations/newtracks-2026-12-18/702_1-007-TASK-EXP03R-V4-CHAIN-2026-12-19.md",
+    "sha256": "5786599e4df5e468fe16..."
+  },
+  "ceo_decision_sha256": "8c1494f62b5fe45ab36e...",
+  "ceo_audit_addendum_sha256": "4d9ef964bc4dbb06f62f...",
+  "code_baseline": {
+    "head": "bb72966",
+    "branch": "pitch-solutions-2026-12-10",
+    "dirty": 471,
+    "src_porcelain": 88,
+    "src_touched": false
+  },
+  "stages": {
+    "STAGE1-001-RESEARCH-BRIEF.md": {
+      "sha256": "d17e35f19d22694a3e5f0dd7ec5e874bf1134ffbf41007650b1d5ca1ee3c24c0",
+      "bytes": 14075
+    },
+    "STAGE2-002-REDTEAM.md": {
+      "sha256": "3d3dd8501744049ac69fbfffd32f1b36526d7c08043a44b1453f65f13289e409",
+      "bytes": 26383
+    },
+    "STAGE3-001-SYNTHESIS.md": {
+      "sha256": "3a86df892fb5552b7c471536d04f428b7bbbf460b3b11f859b00ffc37be999bf",
+      "bytes": 18156
+    },
+    "STAGE4-009-VERIFY.md": {
+      "sha256": "21b562dbc7969b348f0339bfa5a7b49ea0ba941e0d904c528daaceedecb7e5c8",
+      "bytes": 13372
+    }
+  },
+  "final_verdict": {
+    "chain_process": "PASS WITH CONDITIONS",
+    "exp03r_v4": "DEFERRED",
+    "exp01c": "DEFERRED",
+    "approved": [
+      "v4 protocol as basis + findings/corrections"
+    ],
+    "not_approved": [
+      "EXP-03R/01c launch",
+      "annotation",
+      "implementation/code changes",
+      "Tier B raw as parity/PASS"
+    ],
+    "owner_go": "none"
+  },
+  "verification_009": {
+    "counts": "CONFIRMED: ann=113, blind=113, controls=24, rer=137",
+    "bijection": "CONFIRMED by counts/SHA; sealed not opened",
+    "controls_overlap": "CONFIRMED: min gap 0.284 s > 0.25; 4/track; min center sep 9 s",
+    "gapfill_0_in_113": "NOT_VERIFIABLE independently (no midiF in f1-contour); 006-C3 claims 0",
+    "unstable_7_outside_N5": "CONFIRMED (min distances 12.98..976.97 frames; 0 events within ±5)",
+    "rerender_duplicates": "CONFIRMED 113/137/411 unique; controls original SHA not recorded -> NOT_VERIFIABLE for 24 controls",
+    "duration_size_leak": "CONFIRMED FINDING: controls all 3000 ms/529278 B; events 106/113 3021-3150 ms, 7/113 (frames=1) 3000 ms/529244 B; size separates 113/113",
+    "source_sha_to_track": "CONFIRMED FINDING: 6 stem SHAs 1:1 to EXP01C stems (Hurt 32d5be30, Lev 3bdbbcf4, BTB e972182b, Creep eb0f530b, Iskala 3622cb2d, Hall 3157af44)",
+    "frames_91_18_22_128ms": "CONFIRMED by frames field/code: 1-2=18, 3-5=73, <=5=91, >=6=22; minNoteMs=hop*6=128.0; duration_ms=frames*hop != t_end-t_start",
+    "input_shas": "CONFIRMED for checked set; ann-v3.csv db8650de not recomputed",
+    "priors_arithmetic": "CONFIRMED 30.8/23.5/8.3/12.9/28.6/28.6%",
+    "v3_vs_annotation": "DISCREPANCY semantics: 53 track×series clusters vs 20 unique S labels; '9 clean=57 pairs' not reproducible",
+    "frames_vs_notes": "DISCREPANCY with addendum/002 wording: join raw contour -> 113/113 in segments, 67/113 in notes, 45/91 <=5, 22/22 >=6; source frame84/segment26/note3; exactSeg 80/exactNote 16; Frame.voiced 4986 vs ContourPoint.voiced 4415 (Hurt) => '91/113 not in notes/not drawn' not [Д]",
+    "six_frame_boundary": "CONFIRMED sensitivity: 7 events at exactly 128.0 ms; below 128: 91; above: 15; only 3/7 exact 6-frame segment; +1e-9 passes exactly 128.0",
+    "canon_snapshot": "CONFIRMED lines in working tree (f1-source:92, buildContour:146, PitchCanvas:1295/1338-45/1390-93, smoothing:6, f1-diag:14/139, contract:141); NOT_VERIFIABLE blob identity to bb72966 without file SHA at commit; PitchCanvas.tsx SHA not taken"
+  },
+  "conditions_C1_C9": {
+    "C1": "702_1/CEO: single v4 prereg SHA supersedes v3, CSPRNG+commitment custody, sealed outside OWNER tree, one row R001..R137, remove seed/source/t0/rms from public manifest",
+    "C2": "006/702_1: re-render 137 to 3.200 s, fixed anchor, one folder/order, metadata/mtime strip, uniqueness report; record original control SHAs or NOT_VERIFIABLE",
+    "C3": "Gwen_2/Centre_2/001: form/metrics patch (false-real only REAL_PITCH∩focal_event_at_center±0.25, LINE_JOINED only REAL_PITCH, background separate, worst-case UNCERTAIN/137, coverage, sessions/retest by committed seed, rubric/calibration)",
+    "C4": "006/702_1: EXP-01c parity per track (Hurt PASS, Levitating PASS/PENDING, Creep/BTB NOT_VERIFIABLE/Tier B), machine-check optionsKey only field 5, pin abVariant/URL, raw dump both arms, funnel raw→stab→points/segments/notes, layer-primary, 7 real down = prior stratum",
+    "C5": "Centre_2: freeze analysis plan (clusters 6 tracks/53 track×series, bootstrap, strata 18/73/22 only for 113; 24 controls baseline outside strata; 5¢ gate, exposure, no precision/universal)",
+    "C6": "001/702_1/009: fix join definitions (67/113 overlap notes, 45/91 <=5, 22/22 >=6, source frame84/segment26/note3, exactSeg 80/exactNote 16); remove '91/113 not in notes'; 7×frames=6 -> 3 exact segment, 4 inside long notes; 18/113 = not_note_level",
+    "C7": "006/702_1: recompute 0 gap-fill in 113 windows from raw rows or mark artifact-only; write N=5 rule (min ~12-13 frames, 0 inside) into v4 prereg",
+    "C8": "009: pre-launch check 137/bijection/SHA/duplicates/leaks/optionsKey/parity without opening sealed; any discrepancy STOP/FINDING",
+    "C9": "OWNER: explicit GO for prep/annotation/launch, rater, session budget/stereo strata, custody/reveal; otherwise NO-GO"
+  },
+  "not_claimed": [
+    "OWNER labels truth",
+    "PitchLine quality/universality",
+    "production causality (RAW-2 separately)",
+    "no hidden raw event population",
+    "no other leaks besides found",
+    "sealed content (not opened)",
+    "ann-v3.csv SHA db8650de"
+  ],
+  "boundaries": {
+    "no_runs": true,
+    "no_annotation": true,
+    "no_code_changes": true,
+    "sealed_not_requested": true,
+    "a_heldout_golden_rev34_s4_untouched": true,
+    "ceo_accept_not_owner_go": true
+  }
+}

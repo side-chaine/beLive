@@ -1,0 +1,128 @@
+{
+  "id": "C2-REDTEAM-EXP03R-V4-EXP01C-2026-12-19",
+  "author": "Центр_2 (GLM 5.3)",
+  "basis": "CEO DECISION 2026-12-19: C=EXP-03R v4 priority, A=EXP-01c parallel",
+  "input_package": {
+    "zip": "702_1-CENTR2-PACKAGE-2026-12-19-EXP03R-V4-EXP01C.zip",
+    "sha256": "e5614c6b10479021592c748f91778eb92b09542a79a27619e6a7f78e4e252010",
+    "internal_sums_ok": "23/23"
+  },
+  "mode": "STATIC_RED_TEAM_READONLY",
+  "runs_performed": 0,
+  "code_changes": 0,
+  "verdict_summary": {
+    "exp03r_v4": "DESIGN NOT READY: 3 CRITICAL (recomputable sealed mapping; series namespace collision; unreproducible pair/contamination counts), 5 HIGH. Statistics plan of prereg v3 invalid as written; leaks confirmed and quantified.",
+    "exp01c": "ALLOWED only as single-variable mechanistic A/B with frozen matching rule and fixed vocabulary; quality/valence claims forbidden; all aux-stratified events are Tier B tracks."
+  },
+  "key_verifications": {
+    "events": {"n": 113, "tracks": {"BackToBlack": 44, "Creep": 27, "Levitating": 13, "Iskala": 10, "Hallelujah": 10, "Hurt": 9}, "direction": {"down": 57, "up": 56}, "frames_dist": {"1": 7, "2": 11, "3": 33, "4": 22, "5": 18, "6": 7, "7": 5, "8": 10}, "delta_abs_range_semitones": [11, 13], "delta_in_10_5_13_5": "113/113", "pooled_series_ids": 20, "real_series_units_track_x_series": 53, "pooled_ids_spanning_multiple_tracks": ["S1","S2","S3","S4","S5","S6","S7","S8","S9"], "mixed_units_track_x_series": 14, "single_frame_events": 7, "le2_frames": 18, "multi_event_clips": "88/113", "isolated_events": {"n": 25, "down": 15, "up": 10}},
+    "controls": {"n": 24, "per_track": 4, "bytes_all": 529278, "duration_all_sec": 3.0, "min_separation_sec": 9.0, "voiced_density_range": [0.4894, 1.0], "rms_range": [0.07994, 0.18865], "min_gap_to_event_window_with_margin": {"code": "C016", "gap_sec": 0.055}, "source_sha256_to_track_resolvable": "24/24"},
+    "aux_strata": {"down_ctx": 31, "morningdaw_note_down": 7, "aux_down": 44, "aux_up": 47, "not_available": {"n": 22, "down": 13, "up": 9, "note": "all Hurt(9)+Levitating(13); zero aux events on Tier A tracks"}, "seven_real_down_match_exp01c_list": true},
+    "prereg_v3_claims_not_reproduced": {"pairs_57_from_9_clean_mixed": false, "pairs_60_from_11_mixed": false, "contaminated_48_of_113": false, "observed_alternatives": {"track_x_series": {"mixed_series": 14, "adjacent_pairs_max": 50, "down_to_up_pairs": 16, "direction_changes": 35}, "pooled_ids": {"mixed": 13, "adjacent": 93, "down_to_up": 28, "direction_changes": 52}, "window_overlap_contamination": "88/113", "aux_contamination": "91/113"}},
+    "seed_reproduction_attack": {"seed_published": 20261219, "method": "random.Random(seed).shuffle(indices)", "input_order": "natural rows order == EXP01C prereg inputs.events order", "assignment_rule": "event at position i -> B{indices.index(i)+1:03d}", "exact_matches": "113/113", "examples": ["Hurt:E1->B074", "Hurt:E2->B042", "Hurt:E3->B075", "Levitating:E1->B002", "BackToBlack:E1->B003"], "control_conventions_match": "0-4/113"},
+    "prereg_input_mismatch": {"exp03r_snippets_manifest_sha256": "e5ae75a3a1b67fb293f8411e6f9219d1ebc6d01c3fbc101ae26a6a3d3644d086", "exp01c_vocals_stems_manifest_sha256": "e5ae75a3a1b67fb293f8411e6f9219d1ebc6d01c3fbc101ae26a6a3d3644d086", "same_value_different_labels": true},
+    "rerender": {"stereo_differs_from_original": "113/113", "input_sha256_published_per_code": true, "lufs_out_stereo": [-23.02, -22.98], "lufs_out_detL": [-23.03, -22.74], "worst_deviation": {"code": "B028", "variant": "detL", "deviation_LU": 0.26}},
+    "size_leak": {"controls_distinct_sizes": 1, "events_implied_distinct_sizes_from_table": 8, "readme_claim": "19 sizes, 3.021-3.149s", "table_derived": "3021-3171ms", "discrepancy_flagged": true}
+  },
+  "power": {
+    "controls_false_alarm_95_upper": {"k0_of_24_rule_of_three": 0.125, "k0_of_24_exact": 0.1173, "k0_of_24_wilson": [0.0, 0.138], "k1_of_24_wilson": [0.007, 0.202], "k2_of_24_wilson": [0.023, 0.258], "k3_of_24_wilson": [0.043, 0.31], "n_needed_for_lt_5pct_at_0_obs": 59},
+    "events_precision_wilson_95": {"113/113": [0.967, 1.0], "100/113": [0.813, 0.932], "90/113": [0.713, 0.86], "80/113": [0.618, 0.784], "70/113": [0.527, 0.704]},
+    "deff": {"series_53_rho_0.05": 1.06, "series_53_rho_0.1": 1.11, "series_53_rho_0.2": 1.23, "series_53_rho_0.3": 1.34, "track_6_rho_0.1": 2.78, "track_6_rho_0.2": 4.57, "track_6_rho_0.3": 6.35, "n_eff_track_rho_0.2": 24.7, "n_eff_track_rho_0.1": 40.6},
+    "min_detectable_false_real_share_above_p0_05_alpha05_power80": {"n_eff_113": "10.9pp", "n_eff_59.7": "17pp", "n_eff_40.6": "19pp", "n_eff_24.7": "22pp", "n_eff_17.8": "24pp", "n_eff_9": "30pp"},
+    "paired_down_up": {"max_adjacent_pairs": 50, "clusters": 14, "detectable_difference_range": "0.26-0.47 depending on cluster sd (0.25-0.45)"},
+    "retest_agreement_wilson_95": {"14/15": [0.702, 0.988], "13/15": [0.621, 0.963], "9/15": [0.357, 0.802]},
+    "per_track_examples_halfwidth": {"Hurt_9of9": 0.15, "Hurt_6of9": 0.263, "BTB_35of44": 0.117, "Creep_22of27": 0.143, "Hal_8of10": 0.227},
+    "forbidden_claims": ["precision >= X% without cluster CI and definition", "false-alarm < 5% with n=24 (ceiling 12.5% at 0/24)", "any per-track precision/recall", "down vs up differences < 25-45pp", "cross-track comparisons", "137 clips prove PitchLine quality", "pooled p-values without cluster unit", "reliability established at kappa n=15"]
+  },
+  "leaks": [
+    {"id": "L1", "vector": "B/C prefixes reveal type", "status": "CONFIRMED", "fix": "unified opaque codes X001-X137"},
+    {"id": "L2", "vector": "controls source_sha256 -> track (via EXP01C stem_sha256)", "status": "CONFIRMED 24/24", "fix": "redact source_sha256,t0,t1,pseudo_center,blind_seed from public manifest"},
+    {"id": "L3", "vector": "rerender manifest input_sha256 = SHA of byte-identical original snippet", "status": "CONFIRMED", "fix": "redact; assert SHA(variant)!=SHA(original) 137/137"},
+    {"id": "L4", "vector": "file size reveals type (controls 529278B x24)", "status": "CONFIRMED; README vs table discrepancy 19 vs 8 sizes", "fix": "uniform 3.000s windows, single distinct size"},
+    {"id": "L5", "vector": "seed 20261219 published + PRNG + natural order = full sealed mapping", "status": "CONFIRMED: reproduced 113/113", "fix": "secret seed + commitment (SHA of sealed file) before annotation"},
+    {"id": "L6", "vector": "annotation table v3 contains event->snippet_code; controls seal derivable from public manifest", "status": "CONFIRMED", "fix": "external table without codes; reduced manifest"},
+    {"id": "L7", "vector": "track recognizable by ear (OWNER knows songs)", "status": "STRUCTURAL, not removable", "fix": "recognition_note + mandatory recognized/unrecognized split in report"},
+    {"id": "L8", "vector": "loop +-100ms defined for events only", "status": "CONFIRMED (controls loop undefined)", "fix": "identical loop rule for all 137"}
+  ],
+  "findings": [
+    {"id": "F-01", "severity": "CRITICAL", "area": "blinding", "finding": "Sealed B-mapping recomputable from published seed+method+order; reproduced 113/113; same seed reused for controls shuffle", "fix": "secret seed, commit-reveal, sealed files never co-distributed with codes"},
+    {"id": "F-02", "severity": "CRITICAL", "area": "data model", "finding": "series field = per-track ordinal pooled across tracks; S1-S9 span 2-6 tracks; real units 53 (track,series), mixed 14 not 9/11", "fix": "republish table with track_series tuples; recompute all cluster stats"},
+    {"id": "F-03", "severity": "CRITICAL", "area": "stats plan", "finding": "Prereg pair counts (57 from 9 clean mixed; 60 from 11 mixed) and contamination (48/113) not reproducible under any natural definition", "fix": "frozen pair list with event_keys + machine-checkable clean/contaminated predicate"},
+    {"id": "F-04", "severity": "HIGH", "area": "design", "finding": "88/113 clips contain >=2 events; clip verdict != event verdict; paired down/up members are the same acoustic complex", "fix": "multi-event flag; isolated-subset sensitivity (n=25); optional perceived-event count in pass1"},
+    {"id": "F-05", "severity": "HIGH", "area": "controls bias", "finding": "moat: all events |delta| in [11,13]; controls exclude [10.5,13.5]; matched RMS/vd; uniform 3.000s -> controls too clean; false-alarm is best-case bound", "fix": "hard-negative sensitivity sets (border-band, near-event, low-vd, random no-canonical-only); rename metric clean-control false-alarm rate"},
+    {"id": "F-06", "severity": "HIGH", "area": "blinding", "finding": "P(control|track) varies 0.083-0.308 vs pooled 0.175 under track recognition", "fix": "recognition stratification mandatory"},
+    {"id": "F-07", "severity": "HIGH", "area": "power", "finding": "24 controls ceiling 12.5%; events +-7 to +-18pp; paired >=25-45pp; retest CI [0.70,0.99] at 14/15", "fix": "forbidden claims list in prereg v4"},
+    {"id": "F-08", "severity": "HIGH", "area": "leak", "finding": "file size reveals type; README (19 sizes, max 3.149s) inconsistent with table (8 sizes, max 3.171s)", "fix": "uniform duration; 006 reconcile with actual WAVs"},
+    {"id": "F-09", "severity": "MED", "area": "leak", "finding": "source_sha256 resolves to track for 24/24 controls via published stem hashes", "fix": "reduced public manifest"},
+    {"id": "F-10", "severity": "MED", "area": "leak", "finding": "input_sha256 per B-code published in rerender manifest = original snippet SHA", "fix": "redact + assert SHA distinct"},
+    {"id": "F-11", "severity": "MED", "area": "gates", "finding": "LUFS tolerance unstated; detL deviations up to +0.26 LU", "fix": "prereg tolerance +-0.5 LU + ledger"},
+    {"id": "F-12", "severity": "MED", "area": "gates", "finding": "loop rule undefined for controls (event-region +-100ms)", "fix": "single loop rule for 137"},
+    {"id": "F-13", "severity": "MED", "area": "prereg", "finding": "snippets_manifest_sha256 (EXP03R) == vocals_stems_manifest_sha256 (EXP01C) same value, different labels", "fix": "per-file SHA list in v4"},
+    {"id": "F-14", "severity": "MED", "area": "prereg", "finding": "outputs list says controls manifest pending though it exists (d3b63cd3)", "fix": "cleanup in v4; supersedes chain v4->v3 SHA 3f6ed6f3"},
+    {"id": "F-15", "severity": "MED", "area": "retest", "finding": "retest stratification variables not frozen", "fix": "freeze track x verdict x confidence x recognition"},
+    {"id": "F-16", "severity": "LOW", "area": "form", "finding": "no perceived-event-count field while 88 clips contain >=2 events", "fix": "propose minimal pass1 extension to CEO"},
+    {"id": "F-17", "severity": "LOW", "area": "controls", "finding": "control separation 9.0-137.0s uneven; vd 0.49-1.0 strongly track-dependent", "fix": "per-subtype reporting"},
+    {"id": "F-18", "severity": "LOW", "area": "eligibility", "finding": "C016 only 0.055s from event window (margin applied)", "fix": "min gap >=1.0s in v4"},
+    {"id": "F-19", "severity": "MED", "area": "E1 exposure", "finding": "Lmax=8 truncation: runs of 9-16 frames excluded from event population; REAL-share estimates apply to short bounces only", "fix": "explicit caveat; long-run population out of scope"},
+    {"id": "F-20", "severity": "MED", "area": "E1 exposure", "finding": "7 real down stratum = MorningDaw note-aux (pseudo_reference), not OWNER ground truth", "fix": "rename stratum to morningdaw-note"},
+    {"id": "F-21", "severity": "LOW", "area": "E3 exposure", "finding": "blind sheet identity permutation; session order not randomized; fatigue unlogged", "fix": "per-session random order, session metadata in ledger"},
+    {"id": "F-22", "severity": "INFO", "area": "context", "finding": "G1 gates and C3 facts (gap-fill 600=594+6; 0 in 113 windows; 7 unstable points outside N=5 radius, min 13 frames) consistent", "fix": "carry into v4 ledger"},
+    {"id": "F-23", "severity": "MED", "area": "EXP-01c", "finding": "all 91 aux-stratified events are on 4 tracks without Tier A PCM; Tier A tracks carry only 22 aux-less events", "fix": "all strata labeled Tier B (labeled), within-run PCM identity"},
+    {"id": "F-24", "severity": "LOW", "area": "EXP-01c", "finding": "prereg predictions use word 'false' (harm1 creates false down)", "fix": "strike; only involvement language"}
+  ],
+  "exp03r_v4_cannot_prove": [
+    "recall/completeness (population defined by detector, Lmax=8, band [11,13], harm1 run)",
+    "universal PitchLine quality (6 tracks, one config, DEFF 2.8-6.4)",
+    "octave correctness (REAL_PITCH does not verify reported octave; cents not auditable by ear)",
+    "operational false-alarm rate (only clean-control bound due to moat)",
+    "harm1 vs harm0 adjudication (harm0-only events never annotated)",
+    "inter-annotator truth (single annotator; retest n=10-15)",
+    "independence from MorningDaw (strata defined by its aux)",
+    "event-level verdict validity for 88/113 multi-event clips",
+    "per-track precision (n=9-44)",
+    "causal claims about preferHarmonicOctave (that is EXP-01c, involvement only)",
+    "21ms event auditability (UNCERTAIN -> conditional coverage)",
+    "down vs up differences finer than 25-45pp"
+  ],
+  "exp01c_conclusion": {
+    "allowed_comparisons": [
+      "harm0 vs harm1 on identical PCM per arm (decode once, both arms in-process, SHA assert)",
+      "optionsKey diff only field 5 (machine-checked), other 21 fields byte-identical",
+      "same pipeline: stabilizeFrames(octaveDipLift:false), buildContour, frozen VJ-core with SHA",
+      "separately raw detector rows / stabilized rows / contour events",
+      "created/erased/preserved/shifted with frozen quantitative matching (same track+series; |dt_start|<=2 hops +-42.7ms; same direction; |drun_midi|<=1 for shifted)",
+      "strata: direction x aux x track x (track,series); primary 91 aux events (44 down / 47 up); nested 31 down-ctx and 7 morningdaw-note down; short-event strata 7 single-frame / 18 <=2 frames; 22 NOT_AVAILABLE descriptive",
+      "7 morningdaw-note down survival as mechanism probe",
+      "descriptive counts, rates, times, magnitudes; per-event two-arm tables"
+    ],
+    "tier_constraint": "All 91 aux-stratified events are on Tier B tracks (BTB/Creep/Iskala/Hal); Hurt+Levitating (Tier A) carry only 22 aux-less events. Falsifiable predictions (real down survive/disappear under harm0) are Tier-B-only evidence. No Tier A claims about strata are possible.",
+    "forbidden_conclusions": [
+      "harm1 better/worse (no OWNER valence; changes != corrections)",
+      "down-count reduction as improvement",
+      "harm1 creates FALSE events (only INVOLVEMENT; falsity only via EXP-03R verdict on that specific harm1-present event)",
+      "causality beyond the single switch (stop on any non-field-5 diff)",
+      "generalization to production/other tracks/genres/browsers",
+      "precision/recall claims; MorningDaw as ground truth",
+      "mixing raw/stabilized/contour levels in one conclusion",
+      "unqualified pooled rates (44 aux-down 48% BackToBlack)",
+      "Tier A labels for aux strata",
+      "prescriptive recommendations on preferHarmonicOctave default before EXP-03R join and CEO decision"
+    ],
+    "paired_design": "unit = event window, paired by construction across arms (identical PCM window); clusters (track,series) for CI; no independent negative control needed (mechanistic probe, not evaluation); addendum must contain: both optionsKeys, decode-once rule, VJ-core SHA, matching tolerances, tier table, forbidden-claims list, result-table plan (3 levels x strata), stop conditions, fixed headline: measurement of harm1 involvement, not quality verdict"
+  },
+  "v4_gate_ledger_spec": [
+    "SHA of all 137 clips + SHA != original check",
+    "uniform durations/sizes (power of size set = 1)",
+    "LUFS deviations vs tolerance +-0.5 LU",
+    "G3 alignment <=10ms per clip",
+    "eligibility artifact per control (excursion medians, n, margins)",
+    "recognition share",
+    "session metadata (order, date, time per clip)",
+    "pass1/pass2 divergences",
+    "retest table",
+    "all gate deviations with owner and disposition (ACCEPT/RE-RUN/STOP); published before unblinding"
+  ],
+  "c2_scripts": ["c2_exp03r_v4_analysis.py", "c2_exp03r_v4_deep.py", "c2_exp03r_v4_attack.py", "c2_exp03r_v4_series2.py", "c2_exp03r_v4_eligibility.py", "c2_final_numbers.py"],
+  "report_file": "C2-REDTEAM-EXP03R-V4-EXP01C-2026-12-19.md",
+  "data_file": "C2-REDTEAM-EXP03R-V4-EXP01C-2026-12-19-DATA.json"
+}
