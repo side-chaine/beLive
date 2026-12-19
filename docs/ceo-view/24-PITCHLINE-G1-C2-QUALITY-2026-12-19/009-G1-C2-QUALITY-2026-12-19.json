@@ -1,0 +1,131 @@
+{
+ "schema": "g1-c2-quality-verify-v1",
+ "id": "009-G1-C2-QUALITY-2026-12-19",
+ "agent": "009 (Independent Verification Agent)",
+ "created_at": "2026-12-19T18:07:07+03:00",
+ "task": "G1 · INDEPENDENT REPRODUCTION — CENTER_2 QUALITY ARTIFACTS (C2-QUALITY-PROGRAM)",
+ "verdicts": {
+  "G1-A_population_classifier": "ACCEPT",
+  "G1-B_harm0_matching": "ACCEPT",
+  "G1-C_pcm_fft": "ACCEPT WITH CONDITIONS",
+  "G1-D_residual_windows_joins": "ACCEPT"
+ },
+ "material_discrepancies": 0,
+ "confirmed": {
+  "classes_113": {
+   "REAL_EXCURSION": 74,
+   "FLICKER_ZONE": 18,
+   "MEDIAN_FABRICATION": 16,
+   "UNCERTAIN": 5
+  },
+  "rules": {
+   "R0": 0,
+   "R1": 18,
+   "R2": 59,
+   "R3": 16,
+   "R4": 15,
+   "R5": 5
+  },
+  "traces": [
+   "BackToBlack:E24",
+   "BackToBlack:E14",
+   "Levitating:E10",
+   "Creep:E3",
+   "Hurt:E4"
+  ],
+  "population": {
+   "raw_events": 306,
+   "stab_events": 113,
+   "raw_backed": 84,
+   "residual_median_only": 29,
+   "unmatched_raw": 222,
+   "net": -193,
+   "hist_killed": {
+    "1": 144,
+    "2": 72,
+    "3": 1,
+    "4": 2,
+    "5": 1,
+    "8": 2
+   }
+  },
+  "levels": {
+   "octave_pairs_adjacent": 4604,
+   "octave_pairs_gap3": 4815,
+   "stab_frame_voiced": 48375,
+   "voiced_gap": 5135,
+   "midi_no_midiF": 599,
+   "line_eligible": 6,
+   "points": 71486,
+   "point_voiced": 43240
+  },
+  "harm0": {
+   "stab": 91,
+   "survive": 64,
+   "gone": 49,
+   "new": 27,
+   "gone_by_class": {
+    "REAL_EXCURSION": 31,
+    "MEDIAN_FABRICATION": 12,
+    "FLICKER_ZONE": 4,
+    "UNCERTAIN": 2
+   }
+  },
+  "fft": {
+   "lines_verdict": {
+    "EVENT_REAL": 48,
+    "CONTEXT_ONLY": 49,
+    "UNCERTAIN": 16
+   },
+   "ctx_ctx_median": 0.4375,
+   "ctx_ctx_ge05": 54,
+   "note": "separate _fft_matched 30/30/53 is different method"
+  },
+  "residual_windows": {
+   "sha256": "7ac084a27cab8fb14f4153668f41190d788e3291d059cfd348ec1d85bf8e703e",
+   "n": 29,
+   "agree0": 10,
+   "agree0_mix": "7 context + E38 mixed + 2 third (BTB:E41, Iskala:E1)",
+   "agree_ge05": 19,
+   "raw_refs": 101
+  },
+  "join": {
+   "c6join_vs_recomputed": "113/113, 0 mismatches",
+   "note_overlap": 29,
+   "exact_note": 22,
+   "nested": 7,
+   "segment_only": 84,
+   "exact_seg": 106,
+   "source": "84/26/3",
+   "strata": "18/73/22",
+   "visibility_policy": {
+    "DRAWN_AS_NOTE": 22,
+    "INVISIBLE_GAP": 84,
+    "ERASED_DESPIKE": 7,
+    "no_visual_trace": 91
+   }
+  }
+ },
+ "not_verifiable": [
+  "PCM bytes/re-decode all 6 (no shell/ffmpeg; only manifest/head5s; Hurt SHA from manifest/702_1)",
+  "FFT agreement 62.6%/9.6% not stored in out/ (requires full PCM + c2_fft_matched.py)",
+  "byte-identical regeneration of _residual_windows (content checked 29/29, 101/101)",
+  "harm0 raw_events_total=223 not recomputed (no rawEvents in harm0 outputs)",
+  "re-run production detector/analyzer on audio (out of G1 scope)",
+  "SHA of original C2 files/zip (from context/702_1; addendum MD/DATA verified)",
+  "pixels/render visibility (91/113 is policy from join fields)"
+ ],
+ "answers_ceo_6": {
+  "1_74_18_16_5": "YES (own R0-R5; 113/113; 0 diffs)",
+  "2_306_113_matching_84_29": "YES (306=84+222; 113=84+29; net -193)",
+  "3_harm0_64_49_27": "YES (survive 64/gone 49/new 27; 31 gone REAL != 29 residual)",
+  "4_pcm_fft_residual": "PARTIAL (FFT 48/49/16 & median 0.4375 & residual windows OK; PCM decode & agreement NOT-VERIFIABLE)",
+  "5_join_annotation_c6join": "YES (annotation 113/113; recomputed join == c6join 113/113; 29=22+7; 84; 91/113 policy)",
+  "6_limits_musical_truth": "mechanical rules/detector-selected 6 tracks/no blind labels/heuristics; NOT musical truth"
+ },
+ "boundaries": "read-only; src unchanged (porcelain 90, dirty 473, HEAD bb72966); C2 artifacts not modified; sealed/blind not opened; no EXP; G1 does not choose musical class and does not authorize G2; P0-1/MP-Q HOLD",
+ "report_md": {
+  "path": "team-m/reports/observations/newtracks-2026-12-18/009-G1-C2-QUALITY-2026-12-19.md",
+  "sha256": "6e899f7282fab7eb22817bc934736d2bb2a7685cca5a79e0022949a0bc2b4ed6"
+ }
+}

@@ -1,0 +1,816 @@
+{
+ "schema": "c2-quality-program-addendum-data-2026-12-19",
+ "author": "Центр_2 (GLM 5.3, внешний архитектор beLive)",
+ "basis": {
+  "qc_report": "702_1-QC-C2-QUALITY-PROGRAM-2026-12-19.md",
+  "qc_report_sha256": "9f6899ab0e3f5035cc86cac5199fdf9c22b0cf2584f21a8423d5df6d23a54989",
+  "verdict": "ACCEPT WITH CONDITIONS (исследовательская основа, не GO)",
+  "originals_untouched": {
+   "md": "C2-QUALITY-PROGRAM-2026-12-19.md",
+   "md_sha256": "1facac0c295503af8a5e8c81a726ab3a7cd1a018b0467aad9f9a92a8fad36001",
+   "data": "C2-QUALITY-PROGRAM-2026-12-19-DATA.json",
+   "data_sha256": "1ecb75a684d35951978d27230cb19b84520ef678eaaec9128771d9a011ec8fb5"
+  }
+ },
+ "f1_arithmetic": {
+  "raw_events_total": 306,
+  "unmatched_raw_events": 222,
+  "matched_raw_events": 84,
+  "stab_events_total": 113,
+  "created_by_stabilization": 29,
+  "net_change": -193,
+  "identity_check": "306 = 84 matched + 222 unmatched; 113 = 84 raw_backed + 29 created; net = -193",
+  "killed_frames_hist_total": {
+   "1": 144,
+   "2": 72,
+   "3": 1,
+   "4": 2,
+   "5": 1,
+   "8": 2
+  },
+  "per_track": {
+   "Hurt": {
+    "raw_events": 11,
+    "unmatched_raw_killed": 4,
+    "matched_raw_backed": 7,
+    "created_residual": 2,
+    "stab_events": 9,
+    "killed_frames_hist": {
+     "1": 3,
+     "2": 1
+    }
+   },
+   "Levitating": {
+    "raw_events": 64,
+    "unmatched_raw_killed": 55,
+    "matched_raw_backed": 9,
+    "created_residual": 4,
+    "stab_events": 13,
+    "killed_frames_hist": {
+     "1": 39,
+     "2": 15,
+     "4": 1
+    }
+   },
+   "BackToBlack": {
+    "raw_events": 119,
+    "unmatched_raw_killed": 88,
+    "matched_raw_backed": 31,
+    "created_residual": 13,
+    "stab_events": 44,
+    "killed_frames_hist": {
+     "1": 58,
+     "2": 27,
+     "4": 1,
+     "5": 1,
+     "8": 1
+    }
+   },
+   "Creep": {
+    "raw_events": 66,
+    "unmatched_raw_killed": 44,
+    "matched_raw_backed": 22,
+    "created_residual": 5,
+    "stab_events": 27,
+    "killed_frames_hist": {
+     "1": 25,
+     "2": 18,
+     "3": 1
+    }
+   },
+   "Iskala": {
+    "raw_events": 16,
+    "unmatched_raw_killed": 10,
+    "matched_raw_backed": 6,
+    "created_residual": 4,
+    "stab_events": 10,
+    "killed_frames_hist": {
+     "1": 4,
+     "2": 5,
+     "8": 1
+    }
+   },
+   "Hallelujah": {
+    "raw_events": 30,
+    "unmatched_raw_killed": 21,
+    "matched_raw_backed": 9,
+    "created_residual": 1,
+    "stab_events": 10,
+    "killed_frames_hist": {
+     "1": 15,
+     "2": 6
+    }
+   }
+  },
+  "field_note": "killed_by_stabilization=222 в исходном DATA JSON означает unmatched_raw_events: raw-события, не сопоставленные ни с одним стаб-событием (overlap>=0.5 той же direction). 29 created НЕ порождаются из этих 222: это разные множества (222 — raw-без-преемника; 29 — стаб-без-предшественника)."
+ },
+ "f2_majority": {
+  "claim_original": "у большинства из 29 кадр события в raw несёт высоту контекста, а не события",
+  "corrected": "из 29 created: 10 (34.5%) имеют agree=0.0 (raw-кадры окна не согласованы с высотой события); 19 (65.5%) имеют agree>=0.5 — высота события наблюдалась в raw, но raw-детектор события не породил",
+  "total_created": 29,
+  "agree_lt_05": {
+   "n": 10,
+   "share": 34.5,
+   "all_exactly_zero": true,
+   "events": [
+    "BackToBlack:E11",
+    "BackToBlack:E25",
+    "BackToBlack:E31",
+    "BackToBlack:E34",
+    "BackToBlack:E38",
+    "BackToBlack:E40",
+    "BackToBlack:E41",
+    "Iskala:E1",
+    "Levitating:E6",
+    "Levitating:E9"
+   ],
+   "raw_frame_content_summary": {
+    "all_context": 7,
+    "context_plus_third": 1,
+    "all_third": 2
+   }
+  },
+  "agree_ge_05": {
+   "n": 19,
+   "ge_06": 15,
+   "eq_05": 4
+  },
+  "single_frame": {
+   "n": 7,
+   "all_agree_zero": true,
+   "context": 6,
+   "third": [
+    "BackToBlack:E41"
+   ]
+  },
+  "per_event": [
+   {
+    "event": "BackToBlack:E7",
+    "frames": 2,
+    "raw_pitch_agree": 0.5,
+    "cls": "FLICKER_ZONE",
+    "raw_frame_content": [
+     "context_height",
+     "event_height"
+    ]
+   },
+   {
+    "event": "BackToBlack:E11",
+    "frames": 2,
+    "raw_pitch_agree": 0.0,
+    "cls": "MEDIAN_FABRICATION",
+    "raw_frame_content": [
+     "context_height",
+     "context_height"
+    ]
+   },
+   {
+    "event": "BackToBlack:E13",
+    "frames": 5,
+    "raw_pitch_agree": 0.6,
+    "cls": "UNCERTAIN",
+    "raw_frame_content": [
+     "event_height",
+     "event_height",
+     "event_height",
+     "context_height",
+     "context_height"
+    ]
+   },
+   {
+    "event": "BackToBlack:E14",
+    "frames": 7,
+    "raw_pitch_agree": 1.0,
+    "cls": "UNCERTAIN",
+    "raw_frame_content": [
+     "event_height",
+     "event_height",
+     "event_height",
+     "event_height",
+     "event_height",
+     "event_height",
+     "event_height"
+    ]
+   },
+   {
+    "event": "BackToBlack:E17",
+    "frames": 2,
+    "raw_pitch_agree": 0.5,
+    "cls": "FLICKER_ZONE",
+    "raw_frame_content": [
+     "context_height",
+     "event_height"
+    ]
+   },
+   {
+    "event": "BackToBlack:E24",
+    "frames": 6,
+    "raw_pitch_agree": 1.0,
+    "cls": "MEDIAN_FABRICATION",
+    "raw_frame_content": [
+     "event_height",
+     "event_height",
+     "event_height",
+     "event_height",
+     "event_height",
+     "event_height"
+    ]
+   },
+   {
+    "event": "BackToBlack:E25",
+    "frames": 1,
+    "raw_pitch_agree": 0.0,
+    "cls": "MEDIAN_FABRICATION",
+    "raw_frame_content": [
+     "context_height"
+    ]
+   },
+   {
+    "event": "BackToBlack:E29",
+    "frames": 8,
+    "raw_pitch_agree": 0.75,
+    "cls": "MEDIAN_FABRICATION",
+    "raw_frame_content": [
+     "event_height",
+     "event_height",
+     "event_height",
+     "context_height",
+     "context_height",
+     "event_height",
+     "event_height",
+     "event_height"
+    ]
+   },
+   {
+    "event": "BackToBlack:E31",
+    "frames": 1,
+    "raw_pitch_agree": 0.0,
+    "cls": "MEDIAN_FABRICATION",
+    "raw_frame_content": [
+     "context_height"
+    ]
+   },
+   {
+    "event": "BackToBlack:E34",
+    "frames": 1,
+    "raw_pitch_agree": 0.0,
+    "cls": "MEDIAN_FABRICATION",
+    "raw_frame_content": [
+     "context_height"
+    ]
+   },
+   {
+    "event": "BackToBlack:E38",
+    "frames": 2,
+    "raw_pitch_agree": 0.0,
+    "cls": "FLICKER_ZONE",
+    "raw_frame_content": [
+     "context_height",
+     "third_height"
+    ]
+   },
+   {
+    "event": "BackToBlack:E40",
+    "frames": 1,
+    "raw_pitch_agree": 0.0,
+    "cls": "MEDIAN_FABRICATION",
+    "raw_frame_content": [
+     "context_height"
+    ]
+   },
+   {
+    "event": "BackToBlack:E41",
+    "frames": 1,
+    "raw_pitch_agree": 0.0,
+    "cls": "MEDIAN_FABRICATION",
+    "raw_frame_content": [
+     "third_height"
+    ]
+   },
+   {
+    "event": "Creep:E2",
+    "frames": 3,
+    "raw_pitch_agree": 0.6666666666666666,
+    "cls": "FLICKER_ZONE",
+    "raw_frame_content": [
+     "event_height",
+     "context_height",
+     "event_height"
+    ]
+   },
+   {
+    "event": "Creep:E3",
+    "frames": 5,
+    "raw_pitch_agree": 0.8,
+    "cls": "MEDIAN_FABRICATION",
+    "raw_frame_content": [
+     "event_height",
+     "event_height",
+     "event_height",
+     "event_height",
+     "context_height"
+    ]
+   },
+   {
+    "event": "Creep:E6",
+    "frames": 2,
+    "raw_pitch_agree": 0.5,
+    "cls": "FLICKER_ZONE",
+    "raw_frame_content": [
+     "context_height",
+     "event_height"
+    ]
+   },
+   {
+    "event": "Creep:E11",
+    "frames": 4,
+    "raw_pitch_agree": 0.75,
+    "cls": "MEDIAN_FABRICATION",
+    "raw_frame_content": [
+     "event_height",
+     "event_height",
+     "event_height",
+     "context_height"
+    ]
+   },
+   {
+    "event": "Creep:E12",
+    "frames": 8,
+    "raw_pitch_agree": 0.875,
+    "cls": "MEDIAN_FABRICATION",
+    "raw_frame_content": [
+     "event_height",
+     "event_height",
+     "event_height",
+     "event_height",
+     "event_height",
+     "event_height",
+     "context_height",
+     "event_height"
+    ]
+   },
+   {
+    "event": "Hallelujah:E1",
+    "frames": 3,
+    "raw_pitch_agree": 0.6666666666666666,
+    "cls": "FLICKER_ZONE",
+    "raw_frame_content": [
+     "context_height",
+     "event_height",
+     "event_height"
+    ]
+   },
+   {
+    "event": "Hurt:E3",
+    "frames": 3,
+    "raw_pitch_agree": 0.6666666666666666,
+    "cls": "FLICKER_ZONE",
+    "raw_frame_content": [
+     "event_height",
+     "context_height",
+     "event_height"
+    ]
+   },
+   {
+    "event": "Hurt:E4",
+    "frames": 5,
+    "raw_pitch_agree": 0.8,
+    "cls": "UNCERTAIN",
+    "raw_frame_content": [
+     "event_height",
+     "event_height",
+     "event_height",
+     "event_height",
+     "context_height"
+    ]
+   },
+   {
+    "event": "Iskala:E1",
+    "frames": 3,
+    "raw_pitch_agree": 0.0,
+    "cls": "MEDIAN_FABRICATION",
+    "raw_frame_content": [
+     "third_height",
+     "third_height",
+     "third_height"
+    ]
+   },
+   {
+    "event": "Iskala:E5",
+    "frames": 6,
+    "raw_pitch_agree": 0.6666666666666666,
+    "cls": "MEDIAN_FABRICATION",
+    "raw_frame_content": [
+     "context_height",
+     "event_height",
+     "event_height",
+     "event_height",
+     "event_height",
+     "context_height"
+    ]
+   },
+   {
+    "event": "Iskala:E8",
+    "frames": 5,
+    "raw_pitch_agree": 0.6,
+    "cls": "MEDIAN_FABRICATION",
+    "raw_frame_content": [
+     "event_height",
+     "event_height",
+     "event_height",
+     "third_height",
+     "context_height"
+    ]
+   },
+   {
+    "event": "Iskala:E10",
+    "frames": 8,
+    "raw_pitch_agree": 0.75,
+    "cls": "UNCERTAIN",
+    "raw_frame_content": [
+     "event_height",
+     "event_height",
+     "event_height",
+     "context_height",
+     "context_height",
+     "event_height",
+     "event_height",
+     "event_height"
+    ]
+   },
+   {
+    "event": "Levitating:E6",
+    "frames": 1,
+    "raw_pitch_agree": 0.0,
+    "cls": "MEDIAN_FABRICATION",
+    "raw_frame_content": [
+     "context_height"
+    ]
+   },
+   {
+    "event": "Levitating:E8",
+    "frames": 2,
+    "raw_pitch_agree": 0.5,
+    "cls": "FLICKER_ZONE",
+    "raw_frame_content": [
+     "context_height",
+     "event_height"
+    ]
+   },
+   {
+    "event": "Levitating:E9",
+    "frames": 1,
+    "raw_pitch_agree": 0.0,
+    "cls": "MEDIAN_FABRICATION",
+    "raw_frame_content": [
+     "context_height"
+    ]
+   },
+   {
+    "event": "Levitating:E10",
+    "frames": 3,
+    "raw_pitch_agree": 1.0,
+    "cls": "UNCERTAIN",
+    "raw_frame_content": [
+     "event_height",
+     "event_height",
+     "event_height"
+    ]
+   }
+  ]
+ },
+ "f3_creep_e3": {
+  "cases": {
+   "Creep:E3": {
+    "record": {
+     "frames": 5,
+     "direction": "up",
+     "runMed": 69.43233103099406,
+     "ctx": [
+      58.20495413946735,
+      58.37878642218746
+     ],
+     "delta": 11.14046075016666,
+     "raw_backed": false,
+     "raw_pitch_agree": 0.8,
+     "raw_midiF_std": 4.695464382549002,
+     "flicker_before": 0.2222222222222222,
+     "flicker_in": 0.25,
+     "flicker_after": 0.5555555555555556,
+     "rms_med": 0.18709567189216614,
+     "cls": "MEDIAN_FABRICATION"
+    },
+    "raw_window": " 57  57  58  58  56  56  56  57  44  62  59  59  58  57  69  69  69  69  58  58  70  59  71  59  70  71  71  71  71  71  60  59  59",
+    "raw_event_frames": [
+     [
+      6374,
+      69,
+      69.26275509243398
+     ],
+     [
+      6375,
+      69,
+      69.31557950506065
+     ],
+     [
+      6376,
+      69,
+      69.43233103099406
+     ],
+     [
+      6377,
+      69,
+      69.47496535626419
+     ],
+     [
+      6378,
+      58,
+      57.6343099989798
+     ]
+    ],
+    "rule_trace": "not backed + (agree<0.4? no) or (f_before>=0.25?) or (f_after>=0.25?)"
+   },
+   "Hurt:E4": {
+    "record": {
+     "frames": 5,
+     "direction": "down",
+     "runMed": 39,
+     "ctx": [
+      50,
+      51
+     ],
+     "delta": -11.5,
+     "raw_backed": false,
+     "raw_pitch_agree": 0.8,
+     "raw_midiF_std": 4.959399355928517,
+     "flicker_before": 0.0,
+     "flicker_in": 0.25,
+     "flicker_after": 0.2222222222222222,
+     "rms_med": 0.05887256935238838,
+     "cls": "UNCERTAIN"
+    },
+    "raw_window": " 50  50  50  50  50  49  50  50  50  50  51  51  51  51  39  39  39  39  51  51  38  51  51  51  51  52  52  52  51  51  50  50  50",
+    "raw_event_frames": [
+     [
+      1758,
+      39,
+      38.67068583578231
+     ],
+     [
+      1759,
+      39,
+      38.6109480231248
+     ],
+     [
+      1760,
+      39,
+      38.60240725066992
+     ],
+     [
+      1761,
+      39,
+      38.90605623880289
+     ],
+     [
+      1762,
+      51,
+      51.09296005354257
+     ]
+    ],
+    "rule_trace": "not backed + (agree<0.4? no) or (f_before>=0.25?) or (f_after>=0.25?)"
+   }
+  },
+  "decision": "Классификация НЕ меняется: правила зафиксированы до просмотра результата (§3.4 исходного отчёта); post-hoc перенос Creep:E3 из MEDIAN_FABRICATION был бы подгонкой и сломал бы воспроизводимость 74/18/16/5. Меняется ТЕКСТ §3.3: формулировка «реальные raw-экскурсии, «спасённые» медианой» неточна. Точное описание: raw-контент содержит высоту события (Creep:E3: agree=0.8, окно raw 69×4; Hurt:E4: 4 кадра 38.6–38.9), но (а) raw-детектор события НЕ породил (raw_backed=false) и (б) для Creep:E3 после окна мерцание 0.556 ≥ 0.25 → по замороженному правилу R3 класс MEDIAN_FABRICATION; Hurt:E4 имеет f_after=0.222 < 0.25 → UNCERTAIN. Оба события помечены edge_case=RAW_CONTENT_SUPPORTED (счётчики не меняются) и рекомендованы в слепую разметку EXP-03R v4 как кандидаты «медиана спасла реальную экскурсию» (falsifiable: слепой аннотатор решает)."
+ },
+ "f4_ruleset": {
+  "status": "механизм-эвристика по детекторным данным (слепобезопасная); НЕ музыкальная истина",
+  "applicability": "только harm1-популяция 113 событий пакета 006 (6 треков); признаки пересчитываются из raw-дампов; пороги выбраны до разметки",
+  "rules": [
+   {
+    "id": "R0",
+    "cls": "WEAK_AUDIO",
+    "rule": "rms_med is not None and rms_med < 0.002",
+    "priority": 1,
+    "fired": 0,
+    "note": "ни одно из 113 событий не попало"
+   },
+   {
+    "id": "R1",
+    "cls": "FLICKER_ZONE",
+    "rule": "flicker_in is not None and flicker_in >= 0.5",
+    "priority": 2,
+    "fired": 18,
+    "note": "проверяется ДО REAL/MEDIAN (приоритет мерцания)"
+   },
+   {
+    "id": "R2",
+    "cls": "REAL_EXCURSION",
+    "rule": "raw_backed and raw_pitch_agree is not None and raw_pitch_agree >= 0.6 and (raw_midiF_std is None or raw_midiF_std <= 1.0)",
+    "priority": 3,
+    "fired": 59,
+    "note": "«сильный» REAL"
+   },
+   {
+    "id": "R3",
+    "cls": "MEDIAN_FABRICATION",
+    "rule": "(not raw_backed) and ( (raw_pitch_agree is not None and raw_pitch_agree < 0.4) or (flicker_before or 0) >= 0.25 or (flicker_after or 0) >= 0.25 )",
+    "priority": 4,
+    "fired": 16,
+    "note": "пороги 0.4 и 0.25 не были опубликованы в §3.4 исходного отчёта — причина невоспроизводимости F4; None-мерцание трактуется как 0"
+   },
+   {
+    "id": "R4",
+    "cls": "REAL_EXCURSION",
+    "rule": "raw_backed and raw_pitch_agree is not None and raw_pitch_agree >= 0.4",
+    "priority": 5,
+    "fired": 15,
+    "note": "«слабый» REAL: покрывает backed с agree 0.4–0.6"
+   },
+   {
+    "id": "R5",
+    "cls": "UNCERTAIN",
+    "rule": "всё остальное",
+    "priority": 6,
+    "fired": 5,
+    "note": ""
+   }
+  ],
+  "feature_definitions": {
+   "raw_backed": "существует raw-событие той же direction с пересечением >0 и inter/min(lenA,lenB) >= 0.5",
+   "raw_pitch_agree": "доля voiced raw-кадров окна события с |midi - runMed| <= 1.5 (None, если в окне нет voiced raw-кадров)",
+   "raw_midiF_std": "std midiF raw-кадров окна события (None при <2 кадров с midiF; 0.0 при ровно 1)",
+   "flicker_before": "доля октавных пар (voiced-соседства с gap<=3, |Δmidi|>=11) в raw-окне [i0-10, i0)",
+   "flicker_in": "та же доля в окне [i0, i0+n) (n = frames события)",
+   "flicker_after": "та же доля в окне [i0+n, i0+n+10)",
+   "rms_med": "медиана rms кадров события (из _lines_verdict.json)",
+   "order": "первое совпавшее правило выигрывает: R0 → R1 → R2 → R3 → R4 → R5"
+  },
+  "discrepancy_cause": "§3.4 исходного отчёта опубликовал сокращение правил без числовых порогов (0.25/0.4/0.6), порядка проверки и ветки WEAK_AUDIO",
+  "traces": {
+   "BackToBlack:E24": {
+    "frames": 6,
+    "raw_backed": false,
+    "raw_pitch_agree": 1.0,
+    "raw_midiF_std": 0.6539878786580475,
+    "flicker_before": 0.0,
+    "flicker_in": 0.0,
+    "flicker_after": 0.3333333333333333,
+    "rms_med": 0.17549622058868408,
+    "cls": "MEDIAN_FABRICATION"
+   },
+   "BackToBlack:E14": {
+    "frames": 7,
+    "raw_backed": false,
+    "raw_pitch_agree": 1.0,
+    "raw_midiF_std": 0.1577584879788077,
+    "flicker_before": 0.2222222222222222,
+    "flicker_in": 0.0,
+    "flicker_after": 0.2222222222222222,
+    "rms_med": 0.2429829090833664,
+    "cls": "UNCERTAIN"
+   },
+   "Levitating:E10": {
+    "frames": 3,
+    "raw_backed": false,
+    "raw_pitch_agree": 1.0,
+    "raw_midiF_std": 0.13583996639532808,
+    "flicker_before": 0.2222222222222222,
+    "flicker_in": 0.0,
+    "flicker_after": 0.0,
+    "rms_med": 0.12090738862752914,
+    "cls": "UNCERTAIN"
+   }
+  },
+  "reproduction": {
+   "script": "scripts/c2_verify_ruleset.py",
+   "script_sha256": "6a8980ff01bc3047cb8ebb9562e75a2eb83121ca71c01967dde72179f8bc4057",
+   "input": "out/_master_events.json (только опубликованные признаки)",
+   "result": {
+    "script": "scripts/c2_verify_ruleset.py",
+    "exit": 0,
+    "output": [
+     "срабатываний правил: {'R2': 59, 'R1': 18, 'R3': 16, 'R4': 15, 'R5': 5}",
+     "классы из master-таблицы: {'REAL_EXCURSION': 74, 'FLICKER_ZONE': 18, 'UNCERTAIN': 5, 'MEDIAN_FABRICATION': 16}",
+     "ВОСПРОИЗВЕДЕНО 74/18/16/5 1:1: YES"
+    ]
+   },
+   "expected": "113/113 совпадений, классы 74/18/16/5, правила R2:59 R4:15 R1:18 R3:16 R5:5 R0:0"
+  }
+ },
+ "f5_id_mapping": {
+  "old_to_new": {
+   "Q1": "V3",
+   "Q2": "V4",
+   "Q3": "V5",
+   "Q4": "V6",
+   "Q5": "V7",
+   "Q6": "V8",
+   "Q7": "V9",
+   "Q8": "V10",
+   "Q9": "V11",
+   "Q10": "V12"
+  },
+  "note": "V1/V2 (валидация среды) без изменений; «10 главных результатов» §0 = V3..V12; все ссылки вида «Q1..Q10» в исходном отчёте читать как V3..V12",
+  "ceo_q1_q5_map": {
+   "Q1": {
+    "question": "Какие конкретно проблемы качества исследуются",
+    "answer": [
+     "V3: стабилизация медианой-5, а не детектор, формирует популяцию «событий» (306→113)",
+     "V7: 91/113 событий невидимы (84 галп + 7 despike) — главный user-facing разрыв",
+     "V12: conf-провал 5135 кадров рвёт линию; 599 midiF-less мост-кадров — вибрато-слепые якоря",
+     "V9: despike + коридор стирают и вложенные события",
+     "V5/V4: 29 медианно-созданных событий и 4604 октавных мерцания загрязняют статистику"
+    ]
+   },
+   "Q2": {
+    "question": "Какие гипотезы и какими данными (falsifiable)",
+    "answer": [
+     "H1 (V3): медиана-5 — главный формирователь популяции; данные: raw-дампы 306/222/84/29; опровержение — пересчёт из MP-Q1 raw-строк у OWNER",
+     "H2 (V6): страт frames=1–2 (18) — «не ноты/не музыка» ≥80% по слепой разметке; опровержение — ≥50% «настоящих»",
+     "H3 (V6): страт frames=3–5 (58 REAL) — реальные краткие экскурсии ≥70%; опровержение — <50%",
+     "H4 (V8): понижение minNoteMs — не рычаг (мусор:польза 9:1–96:1); опровержение — <2:1 на пороге 3f",
+     "H5 (V10): FFT на 42.7-мс окнах — слабый сигнал (CTX-медиана 0.44; согласие с YIN 62.6%); опровержение — ≥0.7/≥80% на слепых контекстах",
+     "H6 (V11): популяция — функция harm-опции (64/113 устойчивы); опровержение — harm0-прогон"
+    ]
+   },
+   "Q3": {
+    "question": "Как отделяется реальное улучшение от подгонки (циркулярность 113/6 треков/1 аннотатор)",
+    "answer": [
+     "страты §3.4 механизмные: считаются из детекторных данных, не раскрывают аудио — слепобезопасны",
+     "судья — только слепая разметка EXP-03R v4; oversample frames=1–2; фиксация harm-версии популяции",
+     "фликер-контроли из 222 убитых raw-событий вместо «слишком чистых» (лечит R-05)",
+     "циркулярность R-12 не снимается внутри корпуса: все precision-доли условны по функции отбора; population-level precision-заявки запрещены",
+     "внешняя валидация СРЕДЫ сделана (V1/V2: побитовый паритет, ffmpeg≡Chrome), валидации КОРПУСА нет: A-корпус/held-out FROZEN, не трогались",
+     "1 аннотатор — заявленный риск; вопрос дублирующей разметки страта 1–2к — на решение OWNER"
+    ]
+   },
+   "Q4": {
+    "question": "Какие frozen-границы затрагиваются или остаются нетронутыми",
+    "answer": [
+     "НЕТРОНУТО (в этой работе ничего не применялось): src/, F1/R2, stabilizeFrames, buildContour, пороги, minNoteMs, lineConfFloor, smoothing, corridor, painter, DPR, D0, C1, A-корпус, held-out, sealed, blind; коммитов нет",
+     "harm0 — Tier-B preview на моём PCM, НЕ EXP-01c; EXP-01c/D0 не запускались",
+     "БУДУЩИЕ GO могут затронуть: MP-Q1 (аддитивное поле F1-кэша), MP-Q2 (render dev-flag, op-log), MP-Q4 (optionsKey/F1_ALGORITHM_VERSION — кэш-инвалидация; только черновик), P0-1 (бумажная правка prereg EXP-03R v4)",
+     "P0-1 и MP-Q1..Q5 — только после решения OWNER/CEO"
+    ]
+   },
+   "Q5": {
+    "question": "Какие результаты могут стать основанием GO и чего заведомо недостаточно",
+    "answer": [
+     "кандидаты на GO: P0-1 (страты в prereg: ~0 риска, фальсифицируется слепой разметкой), P0-2/MP-Q1 (raw-строки в дампе: делает все числа воспроизводимыми у OWNER), P0-3 (метрики L0–L4)",
+     "заведомо недостаточно: музыкальная правильность (слепой разметки нет), спектральный пилот (слабый сигнал), видимость (op-log ≠ пиксели), «58 реальных» — механизм-класс, не вердикт",
+     "GO на MP-Q4 — только после EXP-03R (меняет cents ≥1 line-eligible кадра)",
+     "«113» — не физический факт о стемах, а функция опций детектора+стабилизации (V11)"
+    ]
+   }
+  },
+  "cannot_prove_reference": "§11 исходного отчёта (п.1–6) + дополнения: (7) аддендум и ARTIFACTS-PACK доказывают воспроизводимость чисел, но не реальность событий; (8) внешняя валидация корпуса (6 треков, циркулярный отбор) невозможна без нового корпуса — все доли остаются условными"
+ },
+ "removed_29_vs_31": {
+  "residual_harm1": {
+   "value": 29,
+   "meaning": "stab-события без raw-предшественника (harm1)",
+   "sources": [
+    "c2work/out/_levels.json: stab_median_residual",
+    "DATA JSON: hidden_population.median_residual",
+    "scripts/c2_residual_windows.py: RESID (29 событий)"
+   ]
+  },
+  "gone_real_harm0": {
+   "value": 31,
+   "meaning": "REAL_EXCURSION из 113, исчезающие при harm0 (не residual!); gone 49 = 31 REAL + 12 MEDIAN_FABRICATION + 4 FLICKER_ZONE + 2 UNCERTAIN",
+   "sources": [
+    "DATA JSON: harm0_preview.gone_by_class.REAL_EXCURSION",
+    "c2work/out/harm0-*.json"
+   ]
+  },
+  "erratum": "заголовок scripts/c2_residual_windows.py гласит «31 стаб-событий» — устаревший комментарий; фактически скрипт обрабатывает 29 событий из RESID; на вывод не влияет"
+ },
+ "confirmed_by_702_1": [
+  "мастер-таблица 113 vs annotation v3: 113/113, 0 расхождений (t_start max dev 0.3 мс)",
+  "канон из raw: points 71 486, voiced 43 240 (60.49%), segments 2 890, notes 1 415, in-note union 39 473/71 486 = 55.22%",
+  "видимость: 22 drawn / 84 gap / 7 despike → 91/113 (80.5%)",
+  "minNoteMs-лестница: ноты 1415/1582/1796/2097/2477/2890; события 29/47/69/102/113/113",
+  "despike 7/7 вложенных событий стёрты",
+  "Hurt voiced 4916+70=4986",
+  "flicker pairs Hurt 288",
+  "JSON-суммы классов 74/18/16/5",
+  "harm0: 113→91 (выжило 64, исчезло 49, новых 27)",
+  "fallback midiF??midi: 599 кадров / 6 line-eligible",
+  "conf gap 5135",
+  "7 unstable точек совпали с C3",
+  "границы (frozen) соблюдены: production/sandbox не изменён"
+ ],
+ "boundaries": {
+  "applied": "ничего; production/sandbox-код не изменён; коммитов нет",
+  "frozen": "F1/R2/stabilizeFrames/buildContour/пороги/minNoteMs/lineConfFloor/smoothing/corridor/painter/DPR; D0/C1/A-корпус/held-out/sealed/blind",
+  "waits_owner_ceo": "P0-1 (страты в prereg EXP-03R v4), MP-Q1..Q5 (черновики); EXP-01c — отдельно; harm0 — Tier-B preview, не EXP-01c"
+ },
+ "artifacts": {
+  "addendum_md": "C2-QUALITY-PROGRAM-ADDENDUM-2026-12-19.md",
+  "addendum_data": "C2-QUALITY-PROGRAM-ADDENDUM-2026-12-19-DATA.json",
+  "artifacts_pack": "C2-QUALITY-PROGRAM-ARTIFACTS-PACK-2026-12-19.zip",
+  "artifacts_pack_bytes": 16708330,
+  "artifacts_pack_sha256": "4ed6c14faee63402baf10e648da33fec251ea36c8d573bdd196c77a352593b75",
+  "latest": "C2-QUALITY-PROGRAM-ARTIFACTS-PACK-2026-12-19-LATEST.txt"
+ }
+}

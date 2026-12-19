@@ -1,0 +1,3932 @@
+{
+ "schema": "c2-quality-program-companion-2026-12-19",
+ "author": "Центр_2 (GLM 5.3, внешний архитектор beLive)",
+ "basis": {
+  "package": "006-CENTR2-QUALITY-IMPROVEMENTS-PACKAGE-2026-12-19",
+  "part1_sha256": "3a64087b71cb204ff5d2b91ca0da3954b860ebac401e8c34357cadd8e7bc318f",
+  "part2_sha256": "b91106e8559f3dfb0fc4c830de739ae9372cdc5f448088d7958e8ea4170c3608",
+  "integrity": "sha256sum -c SHA256SUMS.txt: 1049/1049 OK",
+  "pipeline": "производственный TS-код пакета (detectFrameMidi→stabilizeFrames→f1RowsToFrames→buildContour→analyzeOctaveBounces), optionsKey harm1, на ffmpeg-decode PCM стемов (левый канал, 48k f32le)"
+ },
+ "tier_b_validation": {
+  "events": "113/113 match annotation v3 (t_start max dev 0.3 ms; direction/source/frames 113/113)",
+  "series": "53/53",
+  "segments": "6/6 треков побайтово-идентичные списки границ",
+  "notes": "6/6 идентичны",
+  "voiced": "line-eligible 43240/43240 совпадает",
+  "contour_cents": "расхождения 1e-6 уровня (Chrome vs ffmpeg decode): 4894-12043 точек/трек, max 0.71 цента; >1 цента: 7 точек (Creep 4, Iskala 3), вне окон 113 событий",
+  "hurt_raw_rows": "мои raw-строки == shipped hurt-tierA-rawrows.json: midi 10150/10150 равны, midiF |Δ|<0.01, timeSec точно"
+ },
+ "hidden_population": {
+  "raw_events": {
+   "Hurt": 11,
+   "Levitating": 64,
+   "BackToBlack": 119,
+   "Creep": 66,
+   "Iskala": 16,
+   "Hallelujah": 30,
+   "total": 306
+  },
+  "stab_events": 113,
+  "killed_by_stabilization": 222,
+  "killed_frames_hist": {
+   "1": 144,
+   "2": 72,
+   "3": 1,
+   "4": 2,
+   "5": 1,
+   "8": 2
+  },
+  "raw_backed": 84,
+  "median_residual": 29,
+  "raw_octave_flicker_pairs": {
+   "Hurt": 288,
+   "Levitating": 1820,
+   "BackToBlack": 1362,
+   "Creep": 369,
+   "Iskala": 413,
+   "Hallelujah": 352,
+   "total": 4604
+  }
+ },
+ "composite_classes": {
+  "total": 113,
+  "counts": {
+   "REAL_EXCURSION": 74,
+   "FLICKER_ZONE": 18,
+   "UNCERTAIN": 5,
+   "MEDIAN_FABRICATION": 16
+  },
+  "by_frames_bucket": {
+   "1": {
+    "MEDIAN_FABRICATION": 7
+   },
+   "2": {
+    "FLICKER_ZONE": 9,
+    "REAL_EXCURSION": 1,
+    "MEDIAN_FABRICATION": 1
+   },
+   "3-5": {
+    "REAL_EXCURSION": 58,
+    "FLICKER_ZONE": 8,
+    "UNCERTAIN": 3,
+    "MEDIAN_FABRICATION": 4
+   },
+   "6+": {
+    "REAL_EXCURSION": 15,
+    "UNCERTAIN": 2,
+    "MEDIAN_FABRICATION": 4,
+    "FLICKER_ZONE": 1
+   }
+  }
+ },
+ "acoustic_pilot": {
+  "methods": [
+   "harmonic-sum argmax (0.5-st сетка)",
+   "line-presence (peak prominence, эксклюзивные линии)",
+   "matched ratio H(ev)/H(ctx)"
+  ],
+  "line_presence_votes": {
+   "EVENT_REAL": 48,
+   "CONTEXT_ONLY": 49,
+   "UNCERTAIN": 16
+  },
+  "calibration": "контекст-кадры голосуют CTX в медиане 0.44 (54/113 событий >=0.5); согласие FFT-argmax с YIN на Hurt 62.6% (4986 voiced), октавные расхождения 9.6%",
+  "verdict": "спектральный фронтенд на 42.7-мс окнах mp3-стемов недостаточно решающ для покадровых октавных вердиктов; использовать только как слабый сигнал; решающая проверка — слепая разметка EXP-03R v4"
+ },
+ "visibility": {
+  "drawn_as_note": 22,
+  "invisible_gap": 84,
+  "erased_despike": 7,
+  "invisibility_rate": "91/113 = 80.5%",
+  "despike_check": "7/7 nested-событий заменяются медианой ноты (порт smoothCents despike, байт-в-байт)",
+  "coverage": {
+   "hasPitch": 0.677,
+   "lineEligible": 0.605,
+   "inNote": 0.552
+  },
+  "per_track_coverage": {
+   "Hurt": {
+    "points": 10150,
+    "frame_voiced": 4986,
+    "point_voiced": 4415
+   },
+   "Levitating": {
+    "points": 9518,
+    "frame_voiced": 9245,
+    "point_voiced": 6909
+   },
+   "BackToBlack": {
+    "points": 11310,
+    "frame_voiced": 9396,
+    "point_voiced": 8710
+   },
+   "Creep": {
+    "points": 11185,
+    "frame_voiced": 5859,
+    "point_voiced": 5457
+   },
+   "Iskala": {
+    "points": 10031,
+    "frame_voiced": 6643,
+    "point_voiced": 6053
+   },
+   "Hallelujah": {
+    "points": 19292,
+    "frame_voiced": 12246,
+    "point_voiced": 11696
+   }
+  }
+ },
+ "policy_minNoteMs": {
+  "note": "симуляция на канон-контурах; порог minNoteMs НЕ менять (FROZEN), это оценка последствий",
+  "ladder": [
+   {
+    "frames": 6,
+    "ms": 128.0,
+    "added_notes": 0,
+    "total_notes": 1415,
+    "events_with_note_overlap": 29
+   },
+   {
+    "frames": 5,
+    "ms": 106.7,
+    "added_notes": 167,
+    "total_notes": 1582,
+    "events_with_note_overlap": 47
+   },
+   {
+    "frames": 4,
+    "ms": 85.3,
+    "added_notes": 381,
+    "total_notes": 1796,
+    "events_with_note_overlap": 69
+   },
+   {
+    "frames": 3,
+    "ms": 64.0,
+    "added_notes": 682,
+    "total_notes": 2097,
+    "events_with_note_overlap": 102
+   },
+   {
+    "frames": 2,
+    "ms": 42.7,
+    "added_notes": 1062,
+    "total_notes": 2477,
+    "events_with_note_overlap": 113
+   },
+   {
+    "frames": 1,
+    "ms": 21.3,
+    "added_notes": 1475,
+    "total_notes": 2890,
+    "events_with_note_overlap": 113
+   }
+  ],
+  "junk_ratio_at_3f": "682 добавленных нот на 73 event-сегмента = ~9.3:1 мусор:польза",
+  "verdict": "порог minNoteMs — не рычаг для коротких событий; правильный рычаг — display-tier (сегменты под линией), не трогая note-семантику"
+ },
+ "voiced_semantics": {
+  "frame_voiced_vs_point_voiced": {
+   "Hurt": {
+    "frame": 4986,
+    "point": 4415,
+    "gap": 571
+   },
+   "Levitating": {
+    "frame": 9245,
+    "point": 6909,
+    "gap": 2336
+   },
+   "BackToBlack": {
+    "frame": 9396,
+    "point": 8710,
+    "gap": 686
+   },
+   "Creep": {
+    "frame": 5859,
+    "point": 5457,
+    "gap": 402
+   },
+   "Iskala": {
+    "frame": 6643,
+    "point": 6053,
+    "gap": 590
+   },
+   "Hallelujah": {
+    "frame": 12246,
+    "point": 11696,
+    "gap": 550
+   }
+  },
+  "total_gap": 5135,
+  "midiF_fallback": {
+   "Hurt": {
+    "stab_midi_no_midiF": 70,
+    "line_eligible": 1
+   },
+   "Levitating": {
+    "stab_midi_no_midiF": 193,
+    "line_eligible": 1
+   },
+   "BackToBlack": {
+    "stab_midi_no_midiF": 42,
+    "line_eligible": 2
+   },
+   "Creep": {
+    "stab_midi_no_midiF": 80,
+    "line_eligible": 1
+   },
+   "Iskala": {
+    "stab_midi_no_midiF": 110,
+    "line_eligible": 0
+   },
+   "Hallelujah": {
+    "stab_midi_no_midiF": 104,
+    "line_eligible": 1
+   }
+  },
+  "total_midi_no_midiF": 599,
+  "total_line_eligible_of_those": 6
+ },
+ "harm0_preview": {
+  "note": "Tier-B диагностический прогон на моём PCM (НЕ EXP-01c); показывает, что популяция 113 зависит от опции preferHarmonicOctave",
+  "stab_events": {
+   "Hurt": 9,
+   "Levitating": 9,
+   "BackToBlack": 25,
+   "Creep": 31,
+   "Iskala": 8,
+   "Hallelujah": 9,
+   "total": 91
+  },
+  "raw_events_total": 223,
+  "matching": {
+   "survive": 64,
+   "gone": 49,
+   "new_in_harm0": 27
+  },
+  "gone_by_class": {
+   "REAL_EXCURSION": 31,
+   "MEDIAN_FABRICATION": 12,
+   "FLICKER_ZONE": 4,
+   "UNCERTAIN": 2
+  },
+  "implication": "EXP-01c — эксперимент об определении популяции, а не только о parity; слепая разметка должна фиксироваться относительно harm-версии"
+ },
+ "levels_metrics": {
+  "L0_frame_pitch_reality": [
+   "hasPitchRate",
+   "lineEligRate",
+   "rawFlickerPairRate",
+   "depthDist"
+  ],
+  "L1_line_attribution": [
+   "two voiced semantics",
+   "midiF??midi fallback frames",
+   "conf gap"
+  ],
+  "L2_musical_event": [
+   "population classes (real/flicker/fabrication/uncertain)",
+   "per frames-bucket",
+   "НЕ музыкальная истина без слепой разметки"
+  ],
+  "L3_notespan": [
+   "segment/note conversion",
+   "minNoteMs ladder",
+   "joinStatus canon v1.1"
+  ],
+  "L4_user_facing": [
+   "coverage",
+   "gap matrix 84/7/22",
+   "despike erasure",
+   "corridor clamps"
+  ],
+  "never_mix": [
+   "JOIN ≠ RENDER ≠ MUSICAL (CEO)",
+   "L2 события ≠ L4 видимость",
+   "frame.voiced ≠ point.voiced",
+   "NOTE_OVERLAP ≠ показана как нота",
+   "EMITTED_VERTEX ≠ видимый пиксель"
+  ]
+ },
+ "events": [
+  {
+   "event_key": "Hurt:E1",
+   "track": "Hurt",
+   "event_id": "E1",
+   "t_start": 21.461,
+   "t_end": 21.589,
+   "frames": 7,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 50,
+   "ctx": [
+    38,
+    39
+   ],
+   "delta_semitones": 11.5,
+   "frameRange": [
+    1005,
+    1012
+   ],
+   "joinStatus": "NOTE_OVERLAP",
+   "visibility": "DRAWN_AS_NOTE",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.29064195029940537,
+   "flicker_before": 0.2857142857142857,
+   "flicker_in": 0.0,
+   "flicker_after": 0.1111111111111111,
+   "spec_verdict": "UNCERTAIN",
+   "rms_med": 0.11667624861001968,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Hurt:E2",
+   "track": "Hurt",
+   "event_id": "E2",
+   "t_start": 21.611,
+   "t_end": 21.653,
+   "frames": 3,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 39,
+   "ctx": [
+    50,
+    50
+   ],
+   "delta_semitones": -11,
+   "frameRange": [
+    1012,
+    1015
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.32158909423122445,
+   "flicker_before": 0.1111111111111111,
+   "flicker_in": 0.0,
+   "flicker_after": 0.0,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.0861361026763916,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Hurt:E3",
+   "track": "Hurt",
+   "event_id": "E3",
+   "t_start": 36.48,
+   "t_end": 36.523,
+   "frames": 3,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 38,
+   "ctx": [
+    49.5,
+    49
+   ],
+   "delta_semitones": -11.25,
+   "frameRange": [
+    1709,
+    1712
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": false,
+   "raw_pitch_agree": 0.6666666666666666,
+   "raw_midiF_std": 6.039445675853998,
+   "flicker_before": 0.1111111111111111,
+   "flicker_in": 1.0,
+   "flicker_after": 0.2222222222222222,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.16019567847251892,
+   "cls": "FLICKER_ZONE",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Hurt:E4",
+   "track": "Hurt",
+   "event_id": "E4",
+   "t_start": 37.525,
+   "t_end": 37.611,
+   "frames": 5,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 39,
+   "ctx": [
+    50,
+    51
+   ],
+   "delta_semitones": -11.5,
+   "frameRange": [
+    1758,
+    1763
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": false,
+   "raw_pitch_agree": 0.8,
+   "raw_midiF_std": 4.959399355928517,
+   "flicker_before": 0.0,
+   "flicker_in": 0.25,
+   "flicker_after": 0.2222222222222222,
+   "spec_verdict": "UNCERTAIN",
+   "rms_med": 0.05887256935238838,
+   "cls": "UNCERTAIN",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Hurt:E5",
+   "track": "Hurt",
+   "event_id": "E5",
+   "t_start": 42.731,
+   "t_end": 42.816,
+   "frames": 5,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 38,
+   "ctx": [
+    49,
+    50
+   ],
+   "delta_semitones": -11.5,
+   "frameRange": [
+    2002,
+    2007
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.21887778237915073,
+   "flicker_before": 0.0,
+   "flicker_in": 0.0,
+   "flicker_after": 0.0,
+   "spec_verdict": "UNCERTAIN",
+   "rms_med": 0.09447742253541946,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Hurt:E6",
+   "track": "Hurt",
+   "event_id": "E6",
+   "t_start": 48.107,
+   "t_end": 48.149,
+   "frames": 3,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 39,
+   "ctx": [
+    51.5,
+    52
+   ],
+   "delta_semitones": -12.75,
+   "frameRange": [
+    2254,
+    2257
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.30512117204711103,
+   "flicker_before": 0.0,
+   "flicker_in": 0.0,
+   "flicker_after": 0.0,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.06620191782712936,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Hurt:E7",
+   "track": "Hurt",
+   "event_id": "E7",
+   "t_start": 63.872,
+   "t_end": 63.915,
+   "frames": 3,
+   "direction": "down",
+   "source": "segment",
+   "runMed": 37.783732322946946,
+   "ctx": [
+    49.294242290842476,
+    48.37534927684695
+   ],
+   "delta_semitones": -11.051063460897765,
+   "frameRange": [
+    2993,
+    2996
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.14655759807684826,
+   "flicker_before": 0.0,
+   "flicker_in": 0.0,
+   "flicker_after": 0.0,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.07265400141477585,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Hurt:E8",
+   "track": "Hurt",
+   "event_id": "E8",
+   "t_start": 141.525,
+   "t_end": 141.589,
+   "frames": 4,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 37,
+   "ctx": [
+    49,
+    49
+   ],
+   "delta_semitones": -12,
+   "frameRange": [
+    6633,
+    6637
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.1029306110769584,
+   "flicker_before": 0.4,
+   "flicker_in": 0.0,
+   "flicker_after": 0.0,
+   "spec_verdict": "UNCERTAIN",
+   "rms_med": 0.19869191199541092,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Hurt:E9",
+   "track": "Hurt",
+   "event_id": "E9",
+   "t_start": 142.485,
+   "t_end": 142.592,
+   "frames": 6,
+   "direction": "down",
+   "source": "note",
+   "runMed": 37.48967407727653,
+   "ctx": [
+    47.738644010510015,
+    49.44688082267442
+   ],
+   "delta_semitones": -11.10308833931569,
+   "frameRange": [
+    6678,
+    6684
+   ],
+   "joinStatus": "NOTE_OVERLAP",
+   "visibility": "DRAWN_AS_NOTE",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.37644996702867156,
+   "flicker_before": 0.0,
+   "flicker_in": 0.0,
+   "flicker_after": 0.0,
+   "spec_verdict": "UNCERTAIN",
+   "rms_med": 0.08082065731287003,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Levitating:E1",
+   "track": "Levitating",
+   "event_id": "E1",
+   "t_start": 15.04,
+   "t_end": 15.061,
+   "frames": 2,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 47,
+   "ctx": [
+    59,
+    59
+   ],
+   "delta_semitones": -12,
+   "frameRange": [
+    704,
+    706
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 0.5,
+   "raw_midiF_std": 5.95952893468219,
+   "flicker_before": 0.3333333333333333,
+   "flicker_in": 1.0,
+   "flicker_after": 0.1111111111111111,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.14728384464979172,
+   "cls": "FLICKER_ZONE",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Levitating:E2",
+   "track": "Levitating",
+   "event_id": "E2",
+   "t_start": 16.256,
+   "t_end": 16.341,
+   "frames": 5,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 50,
+   "ctx": [
+    62,
+    62
+   ],
+   "delta_semitones": -12,
+   "frameRange": [
+    761,
+    766
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.04436017580244441,
+   "flicker_before": 0.2222222222222222,
+   "flicker_in": 0.0,
+   "flicker_after": 0.1111111111111111,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.13645772635936737,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "Levitating:E3",
+   "track": "Levitating",
+   "event_id": "E3",
+   "t_start": 17.835,
+   "t_end": 17.92,
+   "frames": 5,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 54,
+   "ctx": [
+    66,
+    66
+   ],
+   "delta_semitones": -12,
+   "frameRange": [
+    835,
+    840
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 0.8,
+   "raw_midiF_std": 4.800071456852419,
+   "flicker_before": 0.2222222222222222,
+   "flicker_in": 0.25,
+   "flicker_after": 0.4444444444444444,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.1630931794643402,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Levitating:E4",
+   "track": "Levitating",
+   "event_id": "E4",
+   "t_start": 50.24,
+   "t_end": 50.304,
+   "frames": 4,
+   "direction": "up",
+   "source": "segment",
+   "runMed": 76.842416176533,
+   "ctx": [
+    64.03910305455301,
+    64.04826867225664
+   ],
+   "delta_semitones": 12.798730313128189,
+   "frameRange": [
+    2354,
+    2358
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.34547980288241187,
+   "flicker_before": 0.2222222222222222,
+   "flicker_in": 0.0,
+   "flicker_after": 0.3333333333333333,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.23863494396209717,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Levitating:E5",
+   "track": "Levitating",
+   "event_id": "E5",
+   "t_start": 112.384,
+   "t_end": 112.427,
+   "frames": 3,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 50,
+   "ctx": [
+    62,
+    62
+   ],
+   "delta_semitones": -12,
+   "frameRange": [
+    5267,
+    5270
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.1094178894869667,
+   "flicker_before": 0.2222222222222222,
+   "flicker_in": 0.0,
+   "flicker_after": 0.25,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.15624326467514038,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "Levitating:E6",
+   "track": "Levitating",
+   "event_id": "E6",
+   "t_start": 114.133,
+   "t_end": 114.133,
+   "frames": 1,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 76,
+   "ctx": [
+    64,
+    64
+   ],
+   "delta_semitones": 12,
+   "frameRange": [
+    5349,
+    5350
+   ],
+   "joinStatus": "NOTE_OVERLAP",
+   "visibility": "ERASED_DESPIKE",
+   "raw_backed": false,
+   "raw_pitch_agree": 0.0,
+   "raw_midiF_std": 0.0,
+   "flicker_before": 0.1111111111111111,
+   "flicker_in": null,
+   "flicker_after": 0.4444444444444444,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.20512180030345917,
+   "cls": "MEDIAN_FABRICATION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "Levitating:E7",
+   "track": "Levitating",
+   "event_id": "E7",
+   "t_start": 115.499,
+   "t_end": 115.563,
+   "frames": 4,
+   "direction": "up",
+   "source": "segment",
+   "runMed": 76.45761541927381,
+   "ctx": [
+    64.12284078184861,
+    64.06854536528797
+   ],
+   "delta_semitones": 12.361922345705509,
+   "frameRange": [
+    5413,
+    5417
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.40129232324840713,
+   "flicker_before": 0.1111111111111111,
+   "flicker_in": 0.0,
+   "flicker_after": 0.5,
+   "spec_verdict": "UNCERTAIN",
+   "rms_med": 0.24783430993556976,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Levitating:E8",
+   "track": "Levitating",
+   "event_id": "E8",
+   "t_start": 153.92,
+   "t_end": 153.941,
+   "frames": 2,
+   "direction": "up",
+   "source": "segment",
+   "runMed": 82.87104082026043,
+   "ctx": [
+    69.9677068752843,
+    70.7947167865025
+   ],
+   "delta_semitones": 12.489828989367027,
+   "frameRange": [
+    7214,
+    7216
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": false,
+   "raw_pitch_agree": 0.5,
+   "raw_midiF_std": 6.044208051325526,
+   "flicker_before": 0.3333333333333333,
+   "flicker_in": 1.0,
+   "flicker_after": 0.3333333333333333,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.2788345068693161,
+   "cls": "FLICKER_ZONE",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Levitating:E9",
+   "track": "Levitating",
+   "event_id": "E9",
+   "t_start": 154.283,
+   "t_end": 154.283,
+   "frames": 1,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 83,
+   "ctx": [
+    71,
+    71
+   ],
+   "delta_semitones": 12,
+   "frameRange": [
+    7231,
+    7232
+   ],
+   "joinStatus": "NOTE_OVERLAP",
+   "visibility": "ERASED_DESPIKE",
+   "raw_backed": false,
+   "raw_pitch_agree": 0.0,
+   "raw_midiF_std": 0.0,
+   "flicker_before": 0.3333333333333333,
+   "flicker_in": null,
+   "flicker_after": 0.5555555555555556,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.25067704916000366,
+   "cls": "MEDIAN_FABRICATION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "Levitating:E10",
+   "track": "Levitating",
+   "event_id": "E10",
+   "t_start": 154.709,
+   "t_end": 154.752,
+   "frames": 3,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 71,
+   "ctx": [
+    83,
+    83
+   ],
+   "delta_semitones": -12,
+   "frameRange": [
+    7251,
+    7254
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": false,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.13583996639532808,
+   "flicker_before": 0.2222222222222222,
+   "flicker_in": 0.0,
+   "flicker_after": 0.0,
+   "spec_verdict": "UNCERTAIN",
+   "rms_med": 0.12090738862752914,
+   "cls": "UNCERTAIN",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Levitating:E11",
+   "track": "Levitating",
+   "event_id": "E11",
+   "t_start": 160.32,
+   "t_end": 160.341,
+   "frames": 2,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 59,
+   "ctx": [
+    47,
+    47
+   ],
+   "delta_semitones": 12,
+   "frameRange": [
+    7514,
+    7516
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 0.5,
+   "raw_midiF_std": 6.0377745610877795,
+   "flicker_before": 0.2222222222222222,
+   "flicker_in": 1.0,
+   "flicker_after": 0.3333333333333333,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.17816467583179474,
+   "cls": "FLICKER_ZONE",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "Levitating:E12",
+   "track": "Levitating",
+   "event_id": "E12",
+   "t_start": 175.723,
+   "t_end": 175.808,
+   "frames": 5,
+   "direction": "up",
+   "source": "segment",
+   "runMed": 70.68793636270163,
+   "ctx": [
+    58.973621216496454,
+    57.7753627062944
+   ],
+   "delta_semitones": 12.313444401306207,
+   "frameRange": [
+    8236,
+    8241
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 0.8,
+   "raw_midiF_std": 7.7031674920523505,
+   "flicker_before": 0.0,
+   "flicker_in": 0.25,
+   "flicker_after": 0.4444444444444444,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.10481209307909012,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Levitating:E13",
+   "track": "Levitating",
+   "event_id": "E13",
+   "t_start": 186.24,
+   "t_end": 186.261,
+   "frames": 2,
+   "direction": "up",
+   "source": "segment",
+   "runMed": 75.27070728003073,
+   "ctx": [
+    62.02086480436904,
+    63.96312915191455
+   ],
+   "delta_semitones": 12.278710301888935,
+   "frameRange": [
+    8729,
+    8731
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 0.5,
+   "raw_midiF_std": 5.215464999643622,
+   "flicker_before": 0.1111111111111111,
+   "flicker_in": 0.0,
+   "flicker_after": 0.4444444444444444,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.1656082719564438,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "BackToBlack:E1",
+   "track": "BackToBlack",
+   "event_id": "E1",
+   "t_start": 27.669,
+   "t_end": 27.733,
+   "frames": 4,
+   "direction": "up",
+   "source": "segment",
+   "runMed": 69.67618290565174,
+   "ctx": [
+    57.104092468829336,
+    57.08386278028855
+   ],
+   "delta_semitones": 12.582205281092797,
+   "frameRange": [
+    1296,
+    1300
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.38838748682280483,
+   "flicker_before": 0.0,
+   "flicker_in": 0.0,
+   "flicker_after": 0.0,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.047116344794631004,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "BackToBlack:E2",
+   "track": "BackToBlack",
+   "event_id": "E2",
+   "t_start": 29.099,
+   "t_end": 29.141,
+   "frames": 3,
+   "direction": "down",
+   "source": "segment",
+   "runMed": 48.449653299472835,
+   "ctx": [
+    61.043534586284906,
+    61.016233859663664
+   ],
+   "delta_semitones": -12.580230923501453,
+   "frameRange": [
+    1363,
+    1366
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.3781261814607738,
+   "flicker_before": 0.0,
+   "flicker_in": 0.0,
+   "flicker_after": 0.0,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.11330333352088928,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "BackToBlack:E3",
+   "track": "BackToBlack",
+   "event_id": "E3",
+   "t_start": 36.672,
+   "t_end": 36.757,
+   "frames": 5,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 50,
+   "ctx": [
+    62,
+    62
+   ],
+   "delta_semitones": -12,
+   "frameRange": [
+    1718,
+    1723
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.3097232930040685,
+   "flicker_before": 0.0,
+   "flicker_in": 0.0,
+   "flicker_after": 0.0,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.08206821233034134,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "BackToBlack:E4",
+   "track": "BackToBlack",
+   "event_id": "E4",
+   "t_start": 42.112,
+   "t_end": 42.176,
+   "frames": 4,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 50,
+   "ctx": [
+    61,
+    62
+   ],
+   "delta_semitones": -11.5,
+   "frameRange": [
+    1973,
+    1977
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 0.75,
+   "raw_midiF_std": 5.240970734043915,
+   "flicker_before": 0.2222222222222222,
+   "flicker_in": 0.3333333333333333,
+   "flicker_after": 0.3333333333333333,
+   "spec_verdict": "UNCERTAIN",
+   "rms_med": 0.17060356587171555,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "BackToBlack:E5",
+   "track": "BackToBlack",
+   "event_id": "E5",
+   "t_start": 44.779,
+   "t_end": 44.821,
+   "frames": 3,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 49,
+   "ctx": [
+    61,
+    61
+   ],
+   "delta_semitones": -12,
+   "frameRange": [
+    2098,
+    2101
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.061836527909357245,
+   "flicker_before": 0.0,
+   "flicker_in": 0.0,
+   "flicker_after": 0.0,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.15804201364517212,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "BackToBlack:E6",
+   "track": "BackToBlack",
+   "event_id": "E6",
+   "t_start": 47.467,
+   "t_end": 47.616,
+   "frames": 8,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 50,
+   "ctx": [
+    62,
+    62
+   ],
+   "delta_semitones": -12,
+   "frameRange": [
+    2224,
+    2232
+   ],
+   "joinStatus": "NOTE_OVERLAP",
+   "visibility": "DRAWN_AS_NOTE",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.1528418492386741,
+   "flicker_before": 0.2222222222222222,
+   "flicker_in": 0.0,
+   "flicker_after": 0.4444444444444444,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.1980530321598053,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "BackToBlack:E7",
+   "track": "BackToBlack",
+   "event_id": "E7",
+   "t_start": 47.723,
+   "t_end": 47.744,
+   "frames": 2,
+   "direction": "down",
+   "source": "segment",
+   "runMed": 49.2680664881037,
+   "ctx": [
+    62.27168950358785,
+    61.743426811954635
+   ],
+   "delta_semitones": -12.739491669667544,
+   "frameRange": [
+    2236,
+    2238
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": false,
+   "raw_pitch_agree": 0.5,
+   "raw_midiF_std": 5.794678999983002,
+   "flicker_before": 0.2222222222222222,
+   "flicker_in": 1.0,
+   "flicker_after": 0.5555555555555556,
+   "spec_verdict": "UNCERTAIN",
+   "rms_med": 0.19817975908517838,
+   "cls": "FLICKER_ZONE",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "BackToBlack:E8",
+   "track": "BackToBlack",
+   "event_id": "E8",
+   "t_start": 51.349,
+   "t_end": 51.456,
+   "frames": 6,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 50,
+   "ctx": [
+    62,
+    62
+   ],
+   "delta_semitones": -12,
+   "frameRange": [
+    2406,
+    2412
+   ],
+   "joinStatus": "NOTE_OVERLAP",
+   "visibility": "DRAWN_AS_NOTE",
+   "raw_backed": true,
+   "raw_pitch_agree": 0.8333333333333334,
+   "raw_midiF_std": 4.479306241571573,
+   "flicker_before": 0.4444444444444444,
+   "flicker_in": 0.2,
+   "flicker_after": 0.5555555555555556,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.24991623312234879,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "BackToBlack:E9",
+   "track": "BackToBlack",
+   "event_id": "E9",
+   "t_start": 53.973,
+   "t_end": 54.037,
+   "frames": 4,
+   "direction": "up",
+   "source": "segment",
+   "runMed": 73.06217334020376,
+   "ctx": [
+    60.31161740790168,
+    61.772330887043694
+   ],
+   "delta_semitones": 12.02019919273107,
+   "frameRange": [
+    2529,
+    2533
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.15743882591919192,
+   "flicker_before": 0.2222222222222222,
+   "flicker_in": 0.0,
+   "flicker_after": 0.2222222222222222,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.22296010702848434,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "BackToBlack:E10",
+   "track": "BackToBlack",
+   "event_id": "E10",
+   "t_start": 55.296,
+   "t_end": 55.381,
+   "frames": 5,
+   "direction": "up",
+   "source": "segment",
+   "runMed": 61.237762074945124,
+   "ctx": [
+    49.84777762943999,
+    49.78439598061639
+   ],
+   "delta_semitones": 11.421675269916932,
+   "frameRange": [
+    2591,
+    2596
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 0.8,
+   "raw_midiF_std": 4.43873711869713,
+   "flicker_before": 0.4444444444444444,
+   "flicker_in": 0.25,
+   "flicker_after": 0.5555555555555556,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.21856944262981415,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "BackToBlack:E11",
+   "track": "BackToBlack",
+   "event_id": "E11",
+   "t_start": 56.96,
+   "t_end": 56.981,
+   "frames": 2,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 62,
+   "ctx": [
+    50,
+    49
+   ],
+   "delta_semitones": 12.5,
+   "frameRange": [
+    2669,
+    2671
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": false,
+   "raw_pitch_agree": 0.0,
+   "raw_midiF_std": 0.015304873706874389,
+   "flicker_before": 0.2222222222222222,
+   "flicker_in": 0.0,
+   "flicker_after": 0.1111111111111111,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.216029591858387,
+   "cls": "MEDIAN_FABRICATION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "BackToBlack:E12",
+   "track": "BackToBlack",
+   "event_id": "E12",
+   "t_start": 59.627,
+   "t_end": 59.776,
+   "frames": 8,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 61,
+   "ctx": [
+    49,
+    49
+   ],
+   "delta_semitones": 12,
+   "frameRange": [
+    2794,
+    2802
+   ],
+   "joinStatus": "NOTE_OVERLAP",
+   "visibility": "DRAWN_AS_NOTE",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.07112821276720843,
+   "flicker_before": 0.5555555555555556,
+   "flicker_in": 0.0,
+   "flicker_after": 0.3333333333333333,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.264887273311615,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "BackToBlack:E13",
+   "track": "BackToBlack",
+   "event_id": "E13",
+   "t_start": 59.797,
+   "t_end": 59.883,
+   "frames": 5,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 49,
+   "ctx": [
+    61,
+    61
+   ],
+   "delta_semitones": -12,
+   "frameRange": [
+    2802,
+    2807
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": false,
+   "raw_pitch_agree": 0.6,
+   "raw_midiF_std": 5.907318352413185,
+   "flicker_before": 0.1111111111111111,
+   "flicker_in": 0.25,
+   "flicker_after": 0.1111111111111111,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.23905906081199646,
+   "cls": "UNCERTAIN",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "BackToBlack:E14",
+   "track": "BackToBlack",
+   "event_id": "E14",
+   "t_start": 62.763,
+   "t_end": 62.891,
+   "frames": 7,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 50,
+   "ctx": [
+    62,
+    62
+   ],
+   "delta_semitones": -12,
+   "frameRange": [
+    2941,
+    2948
+   ],
+   "joinStatus": "NOTE_OVERLAP",
+   "visibility": "DRAWN_AS_NOTE",
+   "raw_backed": false,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.1577584879788077,
+   "flicker_before": 0.2222222222222222,
+   "flicker_in": 0.0,
+   "flicker_after": 0.2222222222222222,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.2429829090833664,
+   "cls": "UNCERTAIN",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "BackToBlack:E15",
+   "track": "BackToBlack",
+   "event_id": "E15",
+   "t_start": 68.864,
+   "t_end": 68.907,
+   "frames": 3,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 49,
+   "ctx": [
+    60,
+    62
+   ],
+   "delta_semitones": -12,
+   "frameRange": [
+    3227,
+    3230
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.08852059080942208,
+   "flicker_before": 0.0,
+   "flicker_in": 0.0,
+   "flicker_after": 0.2222222222222222,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.14970898628234863,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "BackToBlack:E16",
+   "track": "BackToBlack",
+   "event_id": "E16",
+   "t_start": 76.629,
+   "t_end": 76.672,
+   "frames": 3,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 48,
+   "ctx": [
+    61,
+    61
+   ],
+   "delta_semitones": -13,
+   "frameRange": [
+    3591,
+    3594
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.26410319200147164,
+   "flicker_before": 0.0,
+   "flicker_in": 0.0,
+   "flicker_after": 0.2222222222222222,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.07406404614448547,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "BackToBlack:E17",
+   "track": "BackToBlack",
+   "event_id": "E17",
+   "t_start": 110.016,
+   "t_end": 110.037,
+   "frames": 2,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 49,
+   "ctx": [
+    61,
+    61
+   ],
+   "delta_semitones": -12,
+   "frameRange": [
+    5156,
+    5158
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": false,
+   "raw_pitch_agree": 0.5,
+   "raw_midiF_std": 5.9631707604191675,
+   "flicker_before": 0.1111111111111111,
+   "flicker_in": 1.0,
+   "flicker_after": 0.4444444444444444,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.18906846642494202,
+   "cls": "FLICKER_ZONE",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "BackToBlack:E18",
+   "track": "BackToBlack",
+   "event_id": "E18",
+   "t_start": 114.133,
+   "t_end": 114.24,
+   "frames": 6,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 62,
+   "ctx": [
+    50,
+    50
+   ],
+   "delta_semitones": 12,
+   "frameRange": [
+    5349,
+    5355
+   ],
+   "joinStatus": "NOTE_OVERLAP",
+   "visibility": "DRAWN_AS_NOTE",
+   "raw_backed": true,
+   "raw_pitch_agree": 0.8333333333333334,
+   "raw_midiF_std": 4.471485152577789,
+   "flicker_before": 0.2222222222222222,
+   "flicker_in": 0.4,
+   "flicker_after": 0.3333333333333333,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.19747938960790634,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "BackToBlack:E19",
+   "track": "BackToBlack",
+   "event_id": "E19",
+   "t_start": 115.605,
+   "t_end": 115.669,
+   "frames": 4,
+   "direction": "down",
+   "source": "segment",
+   "runMed": 49.87902471989152,
+   "ctx": [
+    60.49795107002788,
+    61.77213718339448
+   ],
+   "delta_semitones": -11.25601940681966,
+   "frameRange": [
+    5418,
+    5422
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.06879540928149604,
+   "flicker_before": 0.1111111111111111,
+   "flicker_in": 0.0,
+   "flicker_after": 0.4444444444444444,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.2210298553109169,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "BackToBlack:E20",
+   "track": "BackToBlack",
+   "event_id": "E20",
+   "t_start": 116.245,
+   "t_end": 116.288,
+   "frames": 3,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 62,
+   "ctx": [
+    50,
+    50
+   ],
+   "delta_semitones": 12,
+   "frameRange": [
+    5448,
+    5451
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.04008001751328998,
+   "flicker_before": 0.2222222222222222,
+   "flicker_in": 0.0,
+   "flicker_after": 0.4444444444444444,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.22348445653915405,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "BackToBlack:E21",
+   "track": "BackToBlack",
+   "event_id": "E21",
+   "t_start": 116.544,
+   "t_end": 116.587,
+   "frames": 3,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 62,
+   "ctx": [
+    50,
+    50
+   ],
+   "delta_semitones": 12,
+   "frameRange": [
+    5462,
+    5465
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.021233205966880792,
+   "flicker_before": 0.4444444444444444,
+   "flicker_in": 0.0,
+   "flicker_after": 0.3333333333333333,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.18084515631198883,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "BackToBlack:E22",
+   "track": "BackToBlack",
+   "event_id": "E22",
+   "t_start": 117.12,
+   "t_end": 117.205,
+   "frames": 5,
+   "direction": "down",
+   "source": "segment",
+   "runMed": 49.86883366726252,
+   "ctx": [
+    62.735386372409856,
+    62.24472357824105
+   ],
+   "delta_semitones": -12.621221308062928,
+   "frameRange": [
+    5489,
+    5494
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 0.8,
+   "raw_midiF_std": 2.784311036095564,
+   "flicker_before": 0.2222222222222222,
+   "flicker_in": 0.0,
+   "flicker_after": 0.3333333333333333,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.06096921116113663,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "BackToBlack:E23",
+   "track": "BackToBlack",
+   "event_id": "E23",
+   "t_start": 117.248,
+   "t_end": 117.312,
+   "frames": 4,
+   "direction": "up",
+   "source": "segment",
+   "runMed": 62.24472357824105,
+   "ctx": [
+    49.86883366726252,
+    50.0630210036103
+   ],
+   "delta_semitones": 12.278796242804638,
+   "frameRange": [
+    5495,
+    5499
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 0.75,
+   "raw_midiF_std": 5.114271694712828,
+   "flicker_before": 0.1111111111111111,
+   "flicker_in": 0.3333333333333333,
+   "flicker_after": 0.2222222222222222,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.21586643904447556,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "BackToBlack:E24",
+   "track": "BackToBlack",
+   "event_id": "E24",
+   "t_start": 117.781,
+   "t_end": 117.888,
+   "frames": 6,
+   "direction": "up",
+   "source": "note",
+   "runMed": 61.679518078736876,
+   "ctx": [
+    50.0630210036103,
+    50.2672310754935
+   ],
+   "delta_semitones": 11.514392039184976,
+   "frameRange": [
+    5520,
+    5526
+   ],
+   "joinStatus": "NOTE_OVERLAP",
+   "visibility": "DRAWN_AS_NOTE",
+   "raw_backed": false,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.6539878786580475,
+   "flicker_before": 0.0,
+   "flicker_in": 0.0,
+   "flicker_after": 0.3333333333333333,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.17549622058868408,
+   "cls": "MEDIAN_FABRICATION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "BackToBlack:E25",
+   "track": "BackToBlack",
+   "event_id": "E25",
+   "t_start": 122.005,
+   "t_end": 122.005,
+   "frames": 1,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 62,
+   "ctx": [
+    50,
+    49
+   ],
+   "delta_semitones": 12.5,
+   "frameRange": [
+    5718,
+    5719
+   ],
+   "joinStatus": "NOTE_OVERLAP",
+   "visibility": "ERASED_DESPIKE",
+   "raw_backed": false,
+   "raw_pitch_agree": 0.0,
+   "raw_midiF_std": 0.0,
+   "flicker_before": 0.4444444444444444,
+   "flicker_in": null,
+   "flicker_after": 0.5555555555555556,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.17288090288639069,
+   "cls": "MEDIAN_FABRICATION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "BackToBlack:E26",
+   "track": "BackToBlack",
+   "event_id": "E26",
+   "t_start": 122.453,
+   "t_end": 122.496,
+   "frames": 3,
+   "direction": "down",
+   "source": "segment",
+   "runMed": 44.95316985912323,
+   "ctx": [
+    56.88380392873244,
+    57.437744083567026
+   ],
+   "delta_semitones": -12.207604147026508,
+   "frameRange": [
+    5739,
+    5742
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 0.3333333333333333,
+   "raw_midiF_std": 7.805546312482371,
+   "flicker_before": 0.5555555555555556,
+   "flicker_in": 1.0,
+   "flicker_after": 0.3333333333333333,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.15595200657844543,
+   "cls": "FLICKER_ZONE",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "BackToBlack:E27",
+   "track": "BackToBlack",
+   "event_id": "E27",
+   "t_start": 124.096,
+   "t_end": 124.203,
+   "frames": 6,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 62,
+   "ctx": [
+    50,
+    50
+   ],
+   "delta_semitones": 12,
+   "frameRange": [
+    5816,
+    5822
+   ],
+   "joinStatus": "NOTE_OVERLAP",
+   "visibility": "DRAWN_AS_NOTE",
+   "raw_backed": true,
+   "raw_pitch_agree": 0.8333333333333334,
+   "raw_midiF_std": 4.495803130679682,
+   "flicker_before": 0.4444444444444444,
+   "flicker_in": 0.2,
+   "flicker_after": 0.5555555555555556,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.2598431557416916,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "BackToBlack:E28",
+   "track": "BackToBlack",
+   "event_id": "E28",
+   "t_start": 124.224,
+   "t_end": 124.288,
+   "frames": 4,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 50,
+   "ctx": [
+    62,
+    62
+   ],
+   "delta_semitones": -12,
+   "frameRange": [
+    5822,
+    5826
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 0.75,
+   "raw_midiF_std": 5.166517439062228,
+   "flicker_before": 0.4444444444444444,
+   "flicker_in": 0.3333333333333333,
+   "flicker_after": 0.3333333333333333,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.25567878782749176,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "BackToBlack:E29",
+   "track": "BackToBlack",
+   "event_id": "E29",
+   "t_start": 125.909,
+   "t_end": 126.059,
+   "frames": 8,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 61,
+   "ctx": [
+    49,
+    49
+   ],
+   "delta_semitones": 12,
+   "frameRange": [
+    5901,
+    5909
+   ],
+   "joinStatus": "NOTE_OVERLAP",
+   "visibility": "DRAWN_AS_NOTE",
+   "raw_backed": false,
+   "raw_pitch_agree": 0.75,
+   "raw_midiF_std": 5.166193703628899,
+   "flicker_before": 0.2222222222222222,
+   "flicker_in": 0.2857142857142857,
+   "flicker_after": 0.4444444444444444,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.20398905873298645,
+   "cls": "MEDIAN_FABRICATION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "BackToBlack:E30",
+   "track": "BackToBlack",
+   "event_id": "E30",
+   "t_start": 126.08,
+   "t_end": 126.123,
+   "frames": 3,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 49,
+   "ctx": [
+    61,
+    61
+   ],
+   "delta_semitones": -12,
+   "frameRange": [
+    5909,
+    5912
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.022033209937098376,
+   "flicker_before": 0.3333333333333333,
+   "flicker_in": 0.0,
+   "flicker_after": 0.4444444444444444,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.18749219179153442,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "BackToBlack:E31",
+   "track": "BackToBlack",
+   "event_id": "E31",
+   "t_start": 128.405,
+   "t_end": 128.405,
+   "frames": 1,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 57,
+   "ctx": [
+    69,
+    69
+   ],
+   "delta_semitones": -12,
+   "frameRange": [
+    6018,
+    6019
+   ],
+   "joinStatus": "NOTE_OVERLAP",
+   "visibility": "ERASED_DESPIKE",
+   "raw_backed": false,
+   "raw_pitch_agree": 0.0,
+   "raw_midiF_std": 0.0,
+   "flicker_before": 0.1111111111111111,
+   "flicker_in": null,
+   "flicker_after": 0.75,
+   "spec_verdict": "UNCERTAIN",
+   "rms_med": 0.028110435232520103,
+   "cls": "MEDIAN_FABRICATION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "BackToBlack:E32",
+   "track": "BackToBlack",
+   "event_id": "E32",
+   "t_start": 133.056,
+   "t_end": 133.099,
+   "frames": 3,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 53,
+   "ctx": [
+    65,
+    65
+   ],
+   "delta_semitones": -12,
+   "frameRange": [
+    6236,
+    6239
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.05297236354818793,
+   "flicker_before": 0.2222222222222222,
+   "flicker_in": 0.0,
+   "flicker_after": 0.1111111111111111,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.031747929751873016,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "BackToBlack:E33",
+   "track": "BackToBlack",
+   "event_id": "E33",
+   "t_start": 182.187,
+   "t_end": 182.251,
+   "frames": 4,
+   "direction": "down",
+   "source": "segment",
+   "runMed": 45.00541034900136,
+   "ctx": [
+    56.85276095351485,
+    56.98809692766688
+   ],
+   "delta_semitones": -11.915018591589508,
+   "frameRange": [
+    8539,
+    8543
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 0.5,
+   "raw_midiF_std": 6.847118842067913,
+   "flicker_before": 0.5555555555555556,
+   "flicker_in": 0.3333333333333333,
+   "flicker_after": 0.4444444444444444,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.15216440707445145,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "BackToBlack:E34",
+   "track": "BackToBlack",
+   "event_id": "E34",
+   "t_start": 195.392,
+   "t_end": 195.392,
+   "frames": 1,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 52,
+   "ctx": [
+    64,
+    64
+   ],
+   "delta_semitones": -12,
+   "frameRange": [
+    9158,
+    9159
+   ],
+   "joinStatus": "NOTE_OVERLAP",
+   "visibility": "ERASED_DESPIKE",
+   "raw_backed": false,
+   "raw_pitch_agree": 0.0,
+   "raw_midiF_std": 0.0,
+   "flicker_before": 0.5555555555555556,
+   "flicker_in": null,
+   "flicker_after": 0.1111111111111111,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.26794034242630005,
+   "cls": "MEDIAN_FABRICATION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "BackToBlack:E35",
+   "track": "BackToBlack",
+   "event_id": "E35",
+   "t_start": 195.627,
+   "t_end": 195.712,
+   "frames": 5,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 50,
+   "ctx": [
+    60,
+    62
+   ],
+   "delta_semitones": -11,
+   "frameRange": [
+    9169,
+    9174
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 0.8,
+   "raw_midiF_std": 5.026893957189318,
+   "flicker_before": 0.1111111111111111,
+   "flicker_in": 0.5,
+   "flicker_after": 0.3333333333333333,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.28306934237480164,
+   "cls": "FLICKER_ZONE",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "BackToBlack:E36",
+   "track": "BackToBlack",
+   "event_id": "E36",
+   "t_start": 197.632,
+   "t_end": 197.675,
+   "frames": 3,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 49,
+   "ctx": [
+    61,
+    61
+   ],
+   "delta_semitones": -12,
+   "frameRange": [
+    9263,
+    9266
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.04188935285384344,
+   "flicker_before": 0.4444444444444444,
+   "flicker_in": 0.0,
+   "flicker_after": 0.4444444444444444,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.15114539861679077,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "BackToBlack:E37",
+   "track": "BackToBlack",
+   "event_id": "E37",
+   "t_start": 197.696,
+   "t_end": 197.739,
+   "frames": 3,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 61,
+   "ctx": [
+    49,
+    50
+   ],
+   "delta_semitones": 11.5,
+   "frameRange": [
+    9266,
+    9269
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.027365841218053348,
+   "flicker_before": 0.4444444444444444,
+   "flicker_in": 0.0,
+   "flicker_after": 0.5555555555555556,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.13221421837806702,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "BackToBlack:E38",
+   "track": "BackToBlack",
+   "event_id": "E38",
+   "t_start": 198.784,
+   "t_end": 198.805,
+   "frames": 2,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 53,
+   "ctx": [
+    65,
+    64
+   ],
+   "delta_semitones": -11.5,
+   "frameRange": [
+    9317,
+    9319
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": false,
+   "raw_pitch_agree": 0.0,
+   "raw_midiF_std": 12.014147085148924,
+   "flicker_before": 0.1111111111111111,
+   "flicker_in": 1.0,
+   "flicker_after": 0.1111111111111111,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.2923218607902527,
+   "cls": "FLICKER_ZONE",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "BackToBlack:E39",
+   "track": "BackToBlack",
+   "event_id": "E39",
+   "t_start": 199.957,
+   "t_end": 200.107,
+   "frames": 8,
+   "direction": "up",
+   "source": "note",
+   "runMed": 61.086516251724035,
+   "ctx": [
+    49.69974330719556,
+    49.88017116360376
+   ],
+   "delta_semitones": 11.296559016324373,
+   "frameRange": [
+    9372,
+    9380
+   ],
+   "joinStatus": "NOTE_OVERLAP",
+   "visibility": "DRAWN_AS_NOTE",
+   "raw_backed": true,
+   "raw_pitch_agree": 0.75,
+   "raw_midiF_std": 0.8824296492307407,
+   "flicker_before": 0.3333333333333333,
+   "flicker_in": 0.0,
+   "flicker_after": 0.4444444444444444,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.20596471428871155,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "BackToBlack:E40",
+   "track": "BackToBlack",
+   "event_id": "E40",
+   "t_start": 200.619,
+   "t_end": 200.619,
+   "frames": 1,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 62,
+   "ctx": [
+    50,
+    50
+   ],
+   "delta_semitones": 12,
+   "frameRange": [
+    9403,
+    9404
+   ],
+   "joinStatus": "NOTE_OVERLAP",
+   "visibility": "ERASED_DESPIKE",
+   "raw_backed": false,
+   "raw_pitch_agree": 0.0,
+   "raw_midiF_std": 0.0,
+   "flicker_before": 0.5555555555555556,
+   "flicker_in": null,
+   "flicker_after": 0.3333333333333333,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.39840197563171387,
+   "cls": "MEDIAN_FABRICATION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "BackToBlack:E41",
+   "track": "BackToBlack",
+   "event_id": "E41",
+   "t_start": 206.293,
+   "t_end": 206.293,
+   "frames": 1,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 77,
+   "ctx": [
+    65,
+    65
+   ],
+   "delta_semitones": 12,
+   "frameRange": [
+    9669,
+    9670
+   ],
+   "joinStatus": "NOTE_OVERLAP",
+   "visibility": "ERASED_DESPIKE",
+   "raw_backed": false,
+   "raw_pitch_agree": 0.0,
+   "raw_midiF_std": 0.0,
+   "flicker_before": 0.2222222222222222,
+   "flicker_in": null,
+   "flicker_after": 0.3333333333333333,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.059832457453012466,
+   "cls": "MEDIAN_FABRICATION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "BackToBlack:E42",
+   "track": "BackToBlack",
+   "event_id": "E42",
+   "t_start": 233.195,
+   "t_end": 233.28,
+   "frames": 5,
+   "direction": "down",
+   "source": "segment",
+   "runMed": 45.41531535996424,
+   "ctx": [
+    56.34969981234117,
+    56.79003720727745
+   ],
+   "delta_semitones": -11.154553149845071,
+   "frameRange": [
+    10930,
+    10935
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 0.8,
+   "raw_midiF_std": 14.72711201903182,
+   "flicker_before": 0.3333333333333333,
+   "flicker_in": 0.25,
+   "flicker_after": 0.1111111111111111,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.17175744473934174,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "BackToBlack:E43",
+   "track": "BackToBlack",
+   "event_id": "E43",
+   "t_start": 233.301,
+   "t_end": 233.451,
+   "frames": 8,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 57,
+   "ctx": [
+    45,
+    44.5
+   ],
+   "delta_semitones": 12.25,
+   "frameRange": [
+    10935,
+    10943
+   ],
+   "joinStatus": "NOTE_OVERLAP",
+   "visibility": "DRAWN_AS_NOTE",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.26972095124303486,
+   "flicker_before": 0.4444444444444444,
+   "flicker_in": 0.0,
+   "flicker_after": 0.1111111111111111,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.1499100849032402,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "BackToBlack:E44",
+   "track": "BackToBlack",
+   "event_id": "E44",
+   "t_start": 233.472,
+   "t_end": 233.536,
+   "frames": 4,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 44.5,
+   "ctx": [
+    57,
+    57
+   ],
+   "delta_semitones": -12.5,
+   "frameRange": [
+    10943,
+    10947
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.2135179892669817,
+   "flicker_before": 0.1111111111111111,
+   "flicker_in": 0.0,
+   "flicker_after": 0.1111111111111111,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.11209873482584953,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Creep:E1",
+   "track": "Creep",
+   "event_id": "E1",
+   "t_start": 73.131,
+   "t_end": 73.216,
+   "frames": 5,
+   "direction": "up",
+   "source": "segment",
+   "runMed": 70.48664721056215,
+   "ctx": [
+    57.672060620868336,
+    59.22846619890286
+   ],
+   "delta_semitones": 12.03638380067656,
+   "frameRange": [
+    3427,
+    3432
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 0.6,
+   "raw_midiF_std": 5.765572207715734,
+   "flicker_before": 0.4444444444444444,
+   "flicker_in": 0.5,
+   "flicker_after": 0.2222222222222222,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.15635333955287933,
+   "cls": "FLICKER_ZONE",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Creep:E2",
+   "track": "Creep",
+   "event_id": "E2",
+   "t_start": 131.755,
+   "t_end": 131.797,
+   "frames": 3,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 39,
+   "ctx": [
+    52,
+    51
+   ],
+   "delta_semitones": -12.5,
+   "frameRange": [
+    6175,
+    6178
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": false,
+   "raw_pitch_agree": 0.6666666666666666,
+   "raw_midiF_std": 5.810870589557922,
+   "flicker_before": 0.1111111111111111,
+   "flicker_in": 1.0,
+   "flicker_after": 0.1111111111111111,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.14228840172290802,
+   "cls": "FLICKER_ZONE",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Creep:E3",
+   "track": "Creep",
+   "event_id": "E3",
+   "t_start": 136,
+   "t_end": 136.085,
+   "frames": 5,
+   "direction": "up",
+   "source": "segment",
+   "runMed": 69.43233103099406,
+   "ctx": [
+    58.20495413946735,
+    58.37878642218746
+   ],
+   "delta_semitones": 11.14046075016666,
+   "frameRange": [
+    6374,
+    6379
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": false,
+   "raw_pitch_agree": 0.8,
+   "raw_midiF_std": 4.695464382549002,
+   "flicker_before": 0.2222222222222222,
+   "flicker_in": 0.25,
+   "flicker_after": 0.5555555555555556,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.18709567189216614,
+   "cls": "MEDIAN_FABRICATION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "Creep:E4",
+   "track": "Creep",
+   "event_id": "E4",
+   "t_start": 136.107,
+   "t_end": 136.149,
+   "frames": 3,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 58,
+   "ctx": [
+    69,
+    71
+   ],
+   "delta_semitones": -12,
+   "frameRange": [
+    6379,
+    6382
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 0.6666666666666666,
+   "raw_midiF_std": 5.587440540613979,
+   "flicker_before": 0.2222222222222222,
+   "flicker_in": 1.0,
+   "flicker_after": 0.3333333333333333,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.16324496269226074,
+   "cls": "FLICKER_ZONE",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "Creep:E5",
+   "track": "Creep",
+   "event_id": "E5",
+   "t_start": 136.171,
+   "t_end": 136.32,
+   "frames": 8,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 71,
+   "ctx": [
+    58,
+    59
+   ],
+   "delta_semitones": 12.5,
+   "frameRange": [
+    6382,
+    6390
+   ],
+   "joinStatus": "NOTE_OVERLAP",
+   "visibility": "DRAWN_AS_NOTE",
+   "raw_backed": true,
+   "raw_pitch_agree": 0.875,
+   "raw_midiF_std": 3.910671854117532,
+   "flicker_before": 0.4444444444444444,
+   "flicker_in": 0.2857142857142857,
+   "flicker_after": 0.4444444444444444,
+   "spec_verdict": "UNCERTAIN",
+   "rms_med": 0.176458939909935,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "Creep:E6",
+   "track": "Creep",
+   "event_id": "E6",
+   "t_start": 136.469,
+   "t_end": 136.491,
+   "frames": 2,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 71.5,
+   "ctx": [
+    59,
+    59
+   ],
+   "delta_semitones": 12.5,
+   "frameRange": [
+    6396,
+    6398
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": false,
+   "raw_pitch_agree": 0.5,
+   "raw_midiF_std": 6.205764927758146,
+   "flicker_before": 0.2222222222222222,
+   "flicker_in": 1.0,
+   "flicker_after": 0.3333333333333333,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.18333176523447037,
+   "cls": "FLICKER_ZONE",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Creep:E7",
+   "track": "Creep",
+   "event_id": "E7",
+   "t_start": 136.619,
+   "t_end": 136.683,
+   "frames": 4,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 72,
+   "ctx": [
+    59,
+    59
+   ],
+   "delta_semitones": 13,
+   "frameRange": [
+    6403,
+    6407
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.16684631495303034,
+   "flicker_before": 0.4444444444444444,
+   "flicker_in": 0.0,
+   "flicker_after": 0.2222222222222222,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.17982370406389236,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Creep:E8",
+   "track": "Creep",
+   "event_id": "E8",
+   "t_start": 136.704,
+   "t_end": 136.768,
+   "frames": 4,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 59,
+   "ctx": [
+    72,
+    71
+   ],
+   "delta_semitones": -12.5,
+   "frameRange": [
+    6407,
+    6411
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.19892569755367526,
+   "flicker_before": 0.2222222222222222,
+   "flicker_in": 0.0,
+   "flicker_after": 0.2222222222222222,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.1461634412407875,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Creep:E9",
+   "track": "Creep",
+   "event_id": "E9",
+   "t_start": 145.173,
+   "t_end": 145.237,
+   "frames": 4,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 62,
+   "ctx": [
+    74,
+    74
+   ],
+   "delta_semitones": -12,
+   "frameRange": [
+    6804,
+    6808
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.07054188135149585,
+   "flicker_before": 0.4444444444444444,
+   "flicker_in": 0.0,
+   "flicker_after": 0.1111111111111111,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.13570183515548706,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Creep:E10",
+   "track": "Creep",
+   "event_id": "E10",
+   "t_start": 145.259,
+   "t_end": 145.387,
+   "frames": 7,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 74,
+   "ctx": [
+    62,
+    61.5
+   ],
+   "delta_semitones": 12.25,
+   "frameRange": [
+    6808,
+    6815
+   ],
+   "joinStatus": "NOTE_OVERLAP",
+   "visibility": "DRAWN_AS_NOTE",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.10571988380513013,
+   "flicker_before": 0.3333333333333333,
+   "flicker_in": 0.0,
+   "flicker_after": 0.0,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.1744636446237564,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Creep:E11",
+   "track": "Creep",
+   "event_id": "E11",
+   "t_start": 145.899,
+   "t_end": 145.963,
+   "frames": 4,
+   "direction": "up",
+   "source": "segment",
+   "runMed": 73.21540666314394,
+   "ctx": [
+    60.63253977316051,
+    60.578658311598105
+   ],
+   "delta_semitones": 12.609807620764627,
+   "frameRange": [
+    6838,
+    6842
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": false,
+   "raw_pitch_agree": 0.75,
+   "raw_midiF_std": 5.6600585106042285,
+   "flicker_before": 0.0,
+   "flicker_in": 0.3333333333333333,
+   "flicker_after": 0.375,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.03744458593428135,
+   "cls": "MEDIAN_FABRICATION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Creep:E12",
+   "track": "Creep",
+   "event_id": "E12",
+   "t_start": 170.027,
+   "t_end": 170.176,
+   "frames": 8,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 67,
+   "ctx": [
+    79,
+    79
+   ],
+   "delta_semitones": -12,
+   "frameRange": [
+    7969,
+    7977
+   ],
+   "joinStatus": "NOTE_OVERLAP",
+   "visibility": "DRAWN_AS_NOTE",
+   "raw_backed": false,
+   "raw_pitch_agree": 0.875,
+   "raw_midiF_std": 3.9760160156850386,
+   "flicker_before": 0.4444444444444444,
+   "flicker_in": 0.2857142857142857,
+   "flicker_after": 0.2222222222222222,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.14213696867227554,
+   "cls": "MEDIAN_FABRICATION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "Creep:E13",
+   "track": "Creep",
+   "event_id": "E13",
+   "t_start": 170.197,
+   "t_end": 170.325,
+   "frames": 7,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 79,
+   "ctx": [
+    67,
+    67
+   ],
+   "delta_semitones": 12,
+   "frameRange": [
+    7977,
+    7984
+   ],
+   "joinStatus": "NOTE_OVERLAP",
+   "visibility": "DRAWN_AS_NOTE",
+   "raw_backed": true,
+   "raw_pitch_agree": 0.8571428571428571,
+   "raw_midiF_std": 4.189919221609117,
+   "flicker_before": 0.3333333333333333,
+   "flicker_in": 0.16666666666666666,
+   "flicker_after": 0.1111111111111111,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.10904587060213089,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "Creep:E14",
+   "track": "Creep",
+   "event_id": "E14",
+   "t_start": 170.347,
+   "t_end": 170.496,
+   "frames": 8,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 67,
+   "ctx": [
+    79,
+    79
+   ],
+   "delta_semitones": -12,
+   "frameRange": [
+    7984,
+    7992
+   ],
+   "joinStatus": "NOTE_OVERLAP",
+   "visibility": "DRAWN_AS_NOTE",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.03740699551459345,
+   "flicker_before": 0.3333333333333333,
+   "flicker_in": 0.0,
+   "flicker_after": 0.1111111111111111,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.14113256335258484,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "Creep:E15",
+   "track": "Creep",
+   "event_id": "E15",
+   "t_start": 170.517,
+   "t_end": 170.581,
+   "frames": 4,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 79,
+   "ctx": [
+    67,
+    67
+   ],
+   "delta_semitones": 12,
+   "frameRange": [
+    7992,
+    7996
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.013038499132045371,
+   "flicker_before": 0.1111111111111111,
+   "flicker_in": 0.0,
+   "flicker_after": 0.0,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.1486634761095047,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "Creep:E16",
+   "track": "Creep",
+   "event_id": "E16",
+   "t_start": 171.264,
+   "t_end": 171.328,
+   "frames": 4,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 79,
+   "ctx": [
+    67,
+    67
+   ],
+   "delta_semitones": 12,
+   "frameRange": [
+    8027,
+    8031
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.028165712948285588,
+   "flicker_before": 0.0,
+   "flicker_in": 0.0,
+   "flicker_after": 0.0,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.1304640881717205,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Creep:E17",
+   "track": "Creep",
+   "event_id": "E17",
+   "t_start": 172.075,
+   "t_end": 172.16,
+   "frames": 5,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 66,
+   "ctx": [
+    78,
+    78
+   ],
+   "delta_semitones": -12,
+   "frameRange": [
+    8065,
+    8070
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.1919501765977523,
+   "flicker_before": 0.2222222222222222,
+   "flicker_in": 0.0,
+   "flicker_after": 0.0,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.13319514691829681,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "Creep:E18",
+   "track": "Creep",
+   "event_id": "E18",
+   "t_start": 179.947,
+   "t_end": 179.968,
+   "frames": 2,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 79.5,
+   "ctx": [
+    69,
+    67
+   ],
+   "delta_semitones": 11.5,
+   "frameRange": [
+    8434,
+    8436
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 0.5,
+   "raw_midiF_std": 6.208524730243369,
+   "flicker_before": 0.1111111111111111,
+   "flicker_in": 1.0,
+   "flicker_after": 0.2222222222222222,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.13711146265268326,
+   "cls": "FLICKER_ZONE",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Creep:E19",
+   "track": "Creep",
+   "event_id": "E19",
+   "t_start": 180.075,
+   "t_end": 180.181,
+   "frames": 6,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 80,
+   "ctx": [
+    67,
+    67
+   ],
+   "delta_semitones": 13,
+   "frameRange": [
+    8440,
+    8446
+   ],
+   "joinStatus": "NOTE_OVERLAP",
+   "visibility": "DRAWN_AS_NOTE",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.13305708989888937,
+   "flicker_before": 0.4444444444444444,
+   "flicker_in": 0.0,
+   "flicker_after": 0.2222222222222222,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.18776614218950272,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Creep:E20",
+   "track": "Creep",
+   "event_id": "E20",
+   "t_start": 180.203,
+   "t_end": 180.267,
+   "frames": 4,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 67,
+   "ctx": [
+    80,
+    80
+   ],
+   "delta_semitones": -13,
+   "frameRange": [
+    8446,
+    8450
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.036220943178413297,
+   "flicker_before": 0.2222222222222222,
+   "flicker_in": 0.0,
+   "flicker_after": 0.1111111111111111,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.1427237093448639,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Creep:E21",
+   "track": "Creep",
+   "event_id": "E21",
+   "t_start": 180.288,
+   "t_end": 180.373,
+   "frames": 5,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 80,
+   "ctx": [
+    67,
+    67
+   ],
+   "delta_semitones": 13,
+   "frameRange": [
+    8450,
+    8455
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.11992432323431174,
+   "flicker_before": 0.1111111111111111,
+   "flicker_in": 0.0,
+   "flicker_after": 0.2222222222222222,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.189438596367836,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Creep:E22",
+   "track": "Creep",
+   "event_id": "E22",
+   "t_start": 180.651,
+   "t_end": 180.693,
+   "frames": 3,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 79,
+   "ctx": [
+    67,
+    67
+   ],
+   "delta_semitones": 12,
+   "frameRange": [
+    8467,
+    8470
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.013549416399971039,
+   "flicker_before": 0.2222222222222222,
+   "flicker_in": 0.0,
+   "flicker_after": 0.0,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.15682090818881989,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "Creep:E23",
+   "track": "Creep",
+   "event_id": "E23",
+   "t_start": 181.525,
+   "t_end": 181.568,
+   "frames": 3,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 66,
+   "ctx": [
+    79,
+    78
+   ],
+   "delta_semitones": -12.5,
+   "frameRange": [
+    8508,
+    8511
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.007561839958061066,
+   "flicker_before": 0.2222222222222222,
+   "flicker_in": 0.0,
+   "flicker_after": 0.1111111111111111,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.160225510597229,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "Creep:E24",
+   "track": "Creep",
+   "event_id": "E24",
+   "t_start": 181.589,
+   "t_end": 181.675,
+   "frames": 5,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 78,
+   "ctx": [
+    66,
+    66
+   ],
+   "delta_semitones": 12,
+   "frameRange": [
+    8511,
+    8516
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.03860259242498198,
+   "flicker_before": 0.2222222222222222,
+   "flicker_in": 0.0,
+   "flicker_after": 0.2222222222222222,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.20619536936283112,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "Creep:E25",
+   "track": "Creep",
+   "event_id": "E25",
+   "t_start": 182.123,
+   "t_end": 182.251,
+   "frames": 7,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 79,
+   "ctx": [
+    66,
+    67
+   ],
+   "delta_semitones": 12.5,
+   "frameRange": [
+    8536,
+    8543
+   ],
+   "joinStatus": "NOTE_OVERLAP",
+   "visibility": "DRAWN_AS_NOTE",
+   "raw_backed": true,
+   "raw_pitch_agree": 0.7142857142857143,
+   "raw_midiF_std": 5.396983237470802,
+   "flicker_before": 0.1111111111111111,
+   "flicker_in": 0.5,
+   "flicker_after": 0.0,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.13529761135578156,
+   "cls": "FLICKER_ZONE",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "Creep:E26",
+   "track": "Creep",
+   "event_id": "E26",
+   "t_start": 187.733,
+   "t_end": 187.776,
+   "frames": 3,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 43,
+   "ctx": [
+    55,
+    55
+   ],
+   "delta_semitones": -12,
+   "frameRange": [
+    8799,
+    8802
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.002096972803191042,
+   "flicker_before": 0.0,
+   "flicker_in": 0.0,
+   "flicker_after": 0.0,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.05767643079161644,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Creep:E27",
+   "track": "Creep",
+   "event_id": "E27",
+   "t_start": 215.147,
+   "t_end": 215.189,
+   "frames": 3,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 40,
+   "ctx": [
+    51,
+    51
+   ],
+   "delta_semitones": -11,
+   "frameRange": [
+    10084,
+    10087
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.11723963571080788,
+   "flicker_before": 0.0,
+   "flicker_in": 0.0,
+   "flicker_after": 0.0,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.07735037058591843,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Iskala:E1",
+   "track": "Iskala",
+   "event_id": "E1",
+   "t_start": 156.053,
+   "t_end": 156.096,
+   "frames": 3,
+   "direction": "down",
+   "source": "segment",
+   "runMed": 52.27363386258162,
+   "ctx": [
+    64.31075187208,
+    64.50755013924966
+   ],
+   "delta_semitones": -12.135517143083206,
+   "frameRange": [
+    7314,
+    7317
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": false,
+   "raw_pitch_agree": 0.0,
+   "raw_midiF_std": 2.969828458919864,
+   "flicker_before": 0.0,
+   "flicker_in": 0.0,
+   "flicker_after": 0.0,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.024196112528443336,
+   "cls": "MEDIAN_FABRICATION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Iskala:E2",
+   "track": "Iskala",
+   "event_id": "E2",
+   "t_start": 174.976,
+   "t_end": 175.04,
+   "frames": 4,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 76,
+   "ctx": [
+    64,
+    64
+   ],
+   "delta_semitones": 12,
+   "frameRange": [
+    8201,
+    8205
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.0769685555813806,
+   "flicker_before": 0.0,
+   "flicker_in": 0.0,
+   "flicker_after": 0.0,
+   "spec_verdict": "UNCERTAIN",
+   "rms_med": 0.07527715712785721,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Iskala:E3",
+   "track": "Iskala",
+   "event_id": "E3",
+   "t_start": 175.616,
+   "t_end": 175.659,
+   "frames": 3,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 76,
+   "ctx": [
+    64,
+    64
+   ],
+   "delta_semitones": 12,
+   "frameRange": [
+    8231,
+    8234
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.10913258854097248,
+   "flicker_before": 0.2222222222222222,
+   "flicker_in": 0.0,
+   "flicker_after": 0.1111111111111111,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.05887783318758011,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Iskala:E4",
+   "track": "Iskala",
+   "event_id": "E4",
+   "t_start": 176.235,
+   "t_end": 176.299,
+   "frames": 4,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 74,
+   "ctx": [
+    63,
+    63
+   ],
+   "delta_semitones": 11,
+   "frameRange": [
+    8260,
+    8264
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.13094672753349132,
+   "flicker_before": 0.2222222222222222,
+   "flicker_in": 0.0,
+   "flicker_after": 0.0,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.0643526241183281,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Iskala:E5",
+   "track": "Iskala",
+   "event_id": "E5",
+   "t_start": 179.584,
+   "t_end": 179.691,
+   "frames": 6,
+   "direction": "up",
+   "source": "segment",
+   "runMed": 75.61312396499827,
+   "ctx": [
+    62.47899360246321,
+    63.903154021766525
+   ],
+   "delta_semitones": 12.4220501528834,
+   "frameRange": [
+    8417,
+    8423
+   ],
+   "joinStatus": "NOTE_OVERLAP",
+   "visibility": "DRAWN_AS_NOTE",
+   "raw_backed": false,
+   "raw_pitch_agree": 0.6666666666666666,
+   "raw_midiF_std": 5.274749542158306,
+   "flicker_before": 0.2222222222222222,
+   "flicker_in": 0.4,
+   "flicker_after": 0.3333333333333333,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.09503932297229767,
+   "cls": "MEDIAN_FABRICATION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Iskala:E6",
+   "track": "Iskala",
+   "event_id": "E6",
+   "t_start": 181.184,
+   "t_end": 181.333,
+   "frames": 8,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 74,
+   "ctx": [
+    62,
+    62
+   ],
+   "delta_semitones": 12,
+   "frameRange": [
+    8492,
+    8500
+   ],
+   "joinStatus": "NOTE_OVERLAP",
+   "visibility": "DRAWN_AS_NOTE",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.08405461576572786,
+   "flicker_before": 0.1111111111111111,
+   "flicker_in": 0.0,
+   "flicker_after": 0.3333333333333333,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.09574573487043381,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Iskala:E7",
+   "track": "Iskala",
+   "event_id": "E7",
+   "t_start": 181.355,
+   "t_end": 181.397,
+   "frames": 3,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 62,
+   "ctx": [
+    74,
+    74
+   ],
+   "delta_semitones": -12,
+   "frameRange": [
+    8500,
+    8503
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.24277741947558115,
+   "flicker_before": 0.1111111111111111,
+   "flicker_in": 0.0,
+   "flicker_after": 0.4444444444444444,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.04615708440542221,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Iskala:E8",
+   "track": "Iskala",
+   "event_id": "E8",
+   "t_start": 181.419,
+   "t_end": 181.504,
+   "frames": 5,
+   "direction": "up",
+   "source": "segment",
+   "runMed": 74.33995901178898,
+   "ctx": [
+    62.28065139326182,
+    62.56988241720515
+   ],
+   "delta_semitones": 11.914692106555492,
+   "frameRange": [
+    8503,
+    8508
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": false,
+   "raw_pitch_agree": 0.6,
+   "raw_midiF_std": 7.942359825008303,
+   "flicker_before": 0.1111111111111111,
+   "flicker_in": 0.25,
+   "flicker_after": 0.6666666666666666,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.07647106796503067,
+   "cls": "MEDIAN_FABRICATION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Iskala:E9",
+   "track": "Iskala",
+   "event_id": "E9",
+   "t_start": 182.699,
+   "t_end": 182.741,
+   "frames": 3,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 64,
+   "ctx": [
+    77,
+    77
+   ],
+   "delta_semitones": -13,
+   "frameRange": [
+    8563,
+    8566
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.0789261264297257,
+   "flicker_before": 0.1111111111111111,
+   "flicker_in": 0.0,
+   "flicker_after": 0.3333333333333333,
+   "spec_verdict": "UNCERTAIN",
+   "rms_med": 0.06304246187210083,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "Iskala:E10",
+   "track": "Iskala",
+   "event_id": "E10",
+   "t_start": 182.763,
+   "t_end": 182.912,
+   "frames": 8,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 77,
+   "ctx": [
+    64,
+    65
+   ],
+   "delta_semitones": 12.5,
+   "frameRange": [
+    8566,
+    8574
+   ],
+   "joinStatus": "NOTE_OVERLAP",
+   "visibility": "DRAWN_AS_NOTE",
+   "raw_backed": false,
+   "raw_pitch_agree": 0.75,
+   "raw_midiF_std": 5.225759670748829,
+   "flicker_before": 0.1111111111111111,
+   "flicker_in": 0.2857142857142857,
+   "flicker_after": 0.0,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.07108594104647636,
+   "cls": "UNCERTAIN",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "Hallelujah:E1",
+   "track": "Hallelujah",
+   "event_id": "E1",
+   "t_start": 80.363,
+   "t_end": 80.405,
+   "frames": 3,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 74,
+   "ctx": [
+    62,
+    61
+   ],
+   "delta_semitones": 12.5,
+   "frameRange": [
+    3766,
+    3769
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": false,
+   "raw_pitch_agree": 0.6666666666666666,
+   "raw_midiF_std": 5.430157432263026,
+   "flicker_before": 0.1111111111111111,
+   "flicker_in": 0.5,
+   "flicker_after": 0.1111111111111111,
+   "spec_verdict": "UNCERTAIN",
+   "rms_med": 0.03259490057826042,
+   "cls": "FLICKER_ZONE",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Hallelujah:E2",
+   "track": "Hallelujah",
+   "event_id": "E2",
+   "t_start": 89.216,
+   "t_end": 89.28,
+   "frames": 4,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 45,
+   "ctx": [
+    57,
+    57
+   ],
+   "delta_semitones": -12,
+   "frameRange": [
+    4181,
+    4185
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.39044757181359996,
+   "flicker_before": 0.0,
+   "flicker_in": 0.0,
+   "flicker_after": 0.0,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.06461884453892708,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Hallelujah:E3",
+   "track": "Hallelujah",
+   "event_id": "E3",
+   "t_start": 93.163,
+   "t_end": 93.248,
+   "frames": 5,
+   "direction": "down",
+   "source": "segment",
+   "runMed": 40.26149884181141,
+   "ctx": [
+    52.45863060649402,
+    51.79434640966639
+   ],
+   "delta_semitones": -11.86498966626879,
+   "frameRange": [
+    4366,
+    4371
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.3477935813814498,
+   "flicker_before": 0.0,
+   "flicker_in": 0.0,
+   "flicker_after": 0.0,
+   "spec_verdict": "UNCERTAIN",
+   "rms_med": 0.03511562943458557,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Hallelujah:E4",
+   "track": "Hallelujah",
+   "event_id": "E4",
+   "t_start": 127.147,
+   "t_end": 127.189,
+   "frames": 3,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 72,
+   "ctx": [
+    60,
+    59
+   ],
+   "delta_semitones": 12.5,
+   "frameRange": [
+    5959,
+    5962
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.13694915945461011,
+   "flicker_before": 0.0,
+   "flicker_in": 0.0,
+   "flicker_after": 0.2222222222222222,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.30122965574264526,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Hallelujah:E5",
+   "track": "Hallelujah",
+   "event_id": "E5",
+   "t_start": 178.197,
+   "t_end": 178.219,
+   "frames": 2,
+   "direction": "up",
+   "source": "segment",
+   "runMed": 72.43418017463458,
+   "ctx": [
+    60.07123886577817,
+    59.907954006950405
+   ],
+   "delta_semitones": 12.444583738270289,
+   "frameRange": [
+    8352,
+    8354
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 0.5,
+   "raw_midiF_std": 6.195687451493903,
+   "flicker_before": 0.3333333333333333,
+   "flicker_in": 1.0,
+   "flicker_after": 0.2222222222222222,
+   "spec_verdict": "UNCERTAIN",
+   "rms_med": 0.2615797519683838,
+   "cls": "FLICKER_ZONE",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Hallelujah:E6",
+   "track": "Hallelujah",
+   "event_id": "E6",
+   "t_start": 180.544,
+   "t_end": 180.587,
+   "frames": 3,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 74,
+   "ctx": [
+    62.5,
+    62
+   ],
+   "delta_semitones": 11.75,
+   "frameRange": [
+    8462,
+    8465
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 0.6666666666666666,
+   "raw_midiF_std": 5.696398626154498,
+   "flicker_before": 0.3333333333333333,
+   "flicker_in": 1.0,
+   "flicker_after": 0.1111111111111111,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.3134034276008606,
+   "cls": "FLICKER_ZONE",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Hallelujah:E7",
+   "track": "Hallelujah",
+   "event_id": "E7",
+   "t_start": 233.152,
+   "t_end": 233.195,
+   "frames": 3,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 76,
+   "ctx": [
+    64,
+    63
+   ],
+   "delta_semitones": 12.5,
+   "frameRange": [
+    10928,
+    10931
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.3221896056394604,
+   "flicker_before": 0.0,
+   "flicker_in": 0.0,
+   "flicker_after": 0.0,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.2425137758255005,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Hallelujah:E8",
+   "track": "Hallelujah",
+   "event_id": "E8",
+   "t_start": 310.4,
+   "t_end": 310.464,
+   "frames": 4,
+   "direction": "down",
+   "source": "segment",
+   "runMed": 43.38666636997851,
+   "ctx": [
+    55.64682446869092,
+    53.88658170382223
+   ],
+   "delta_semitones": -11.38003671627807,
+   "frameRange": [
+    14549,
+    14553
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.302062096595317,
+   "flicker_before": 0.0,
+   "flicker_in": 0.0,
+   "flicker_after": 0.0,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.08857490494847298,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": false
+  },
+  {
+   "event_key": "Hallelujah:E9",
+   "track": "Hallelujah",
+   "event_id": "E9",
+   "t_start": 312.32,
+   "t_end": 312.363,
+   "frames": 3,
+   "direction": "down",
+   "source": "frame",
+   "runMed": 40,
+   "ctx": [
+    53,
+    52.5
+   ],
+   "delta_semitones": -12.75,
+   "frameRange": [
+    14639,
+    14642
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.17292907300432622,
+   "flicker_before": 0.2222222222222222,
+   "flicker_in": 0.0,
+   "flicker_after": 0.25,
+   "spec_verdict": "EVENT_REAL",
+   "rms_med": 0.01552463136613369,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  },
+  {
+   "event_key": "Hallelujah:E10",
+   "track": "Hallelujah",
+   "event_id": "E10",
+   "t_start": 323.861,
+   "t_end": 323.904,
+   "frames": 3,
+   "direction": "up",
+   "source": "frame",
+   "runMed": 74,
+   "ctx": [
+    63,
+    62
+   ],
+   "delta_semitones": 11.5,
+   "frameRange": [
+    15180,
+    15183
+   ],
+   "joinStatus": "SEGMENT_ONLY",
+   "visibility": "INVISIBLE_GAP",
+   "raw_backed": true,
+   "raw_pitch_agree": 1.0,
+   "raw_midiF_std": 0.2667620706111215,
+   "flicker_before": 0.1111111111111111,
+   "flicker_in": 0.0,
+   "flicker_after": 0.2222222222222222,
+   "spec_verdict": "CONTEXT_ONLY",
+   "rms_med": 0.26615649461746216,
+   "cls": "REAL_EXCURSION",
+   "harm0_survives": true
+  }
+ ]
+}
