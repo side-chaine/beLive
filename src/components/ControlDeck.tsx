@@ -21,6 +21,7 @@ import { BpmButtons } from './BpmButtons';
 import { useTrackStore } from '../stores/track.store';
 import { useTrackInfoStore } from '../stores/trackInfo.store';
 import { useShowStore } from '../stores/show.store';
+import { hasVocalStems } from './control-deck-fader';
 
 // Exact wing-core colors (sampled from welcome-splash.mp4) — keep in sync with LoadingSplash.
 const WING_RED = '#FE5C55';
@@ -70,6 +71,10 @@ export function ControlDeck() {
   const __v3Active = !!(window as any).__v3Active;
   const hasMusicStems = loadedStems.some(id => BUILTIN_STEMS[id]?.role === 'music');
   const instFaderValue = __v3Active && hasMusicStems ? musicBusVolume : instrumentalVolume;
+  // P6: синий Voc-фейдер = мастер вокала (vocal-bus) в V3-режиме, если есть вокальные стемы;
+  // без стемов — громкость стема vocals (как было).
+  const vocalBusVolume = useStemStore(s => s.busVolumes['vocal-bus'] ?? 1);
+  const vocFaderValue = __v3Active && hasVocalStems(loadedStems) ? vocalBusVolume : vocalsVolume;
   const playbackRate = useAudioStore(s => s.playbackRate);
   const isPracticeActive = usePracticeStore(s => s.isActive);
   const practiceCurrentRate = usePracticeStore(s => s.currentRate);
@@ -323,9 +328,16 @@ export function ControlDeck() {
                 const rect = e.currentTarget.getBoundingClientRect();
                 const x = e.clientX - rect.left;
                 const v = Math.max(0, Math.min(1, x / rect.width));
-                const ae = (window as any).audioEngine;
-                if (ae) {ae.setVocalsVolume(v);}
-                useStemStore.getState().setStemVolume('vocals', v);
+                const st = useStemStore.getState();
+                const __v3 = !!(window as unknown as { __v3Active?: boolean }).__v3Active;
+                if (__v3 && hasVocalStems(st.loadedStems)) {
+                  // P6: V3-стемы → Voc-фейдер = мастер вокала (vocal-bus: Voc + Back)
+                  st.setBusVolume('vocal-bus', v);
+                } else {
+                  const ae = (window as any).audioEngine;
+                  if (ae) {ae.setVocalsVolume(v);}
+                  st.setStemVolume('vocals', v);
+                }
                 if (activeExercise) {setVocalOverride(v);}
               }}
               onMouseDown={(e) => {
@@ -335,9 +347,15 @@ export function ControlDeck() {
                   const rect = slider.getBoundingClientRect();
                   const x = ev.clientX - rect.left;
                   const v = Math.max(0, Math.min(1, x / rect.width));
-                  const ae = (window as any).audioEngine;
-                  if (ae) {ae.setVocalsVolume(v);}
-                  useStemStore.getState().setStemVolume('vocals', v);
+                  const st = useStemStore.getState();
+                  const __v3 = !!(window as unknown as { __v3Active?: boolean }).__v3Active;
+                  if (__v3 && hasVocalStems(st.loadedStems)) {
+                    st.setBusVolume('vocal-bus', v);
+                  } else {
+                    const ae = (window as any).audioEngine;
+                    if (ae) {ae.setVocalsVolume(v);}
+                    st.setStemVolume('vocals', v);
+                  }
                   if (activeExercise) {setVocalOverride(v);}
                 };
                 const onUp = () => {
@@ -347,12 +365,12 @@ export function ControlDeck() {
                 document.addEventListener('mousemove', onMove);
                 document.addEventListener('mouseup', onUp);
               }}
-              title='Vocals volume'
+              title='V3-stems: Voc-фейдер = мастер вокала (vocal-bus: Voc + Back); no-stems: громкость вокала'
             >
               <div style={{
                 position: 'absolute',
                 left: 0, top: 0, bottom: 0,
-                width: `${Math.round(vocalsVolume * 100)}%`,
+                width: `${Math.round(vocFaderValue * 100)}%`,
               background: `linear-gradient(180deg, rgba(57, 164, 254, 0.9) 0%, rgba(57, 164, 254, 0.22) 50%, rgba(57, 164, 254, 0.9) 100%)`,
               boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.35), inset 0 -3px 6px rgba(0,0,0,0.45)',
                 transition: 'width 0.05s',
@@ -383,7 +401,7 @@ export function ControlDeck() {
                 pointerEvents: 'none',
                 textShadow: '0 1px 2px rgba(0,0,0,0.65)',
               }}>
-              Voc {Math.round(vocalsVolume * 100)}
+              Voc {Math.round(vocFaderValue * 100)}
             </span>
             </div>
           </div>
