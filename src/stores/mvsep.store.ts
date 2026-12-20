@@ -36,6 +36,8 @@ export interface MvsepJobState {
   /** Очередь MVSEP, пока джоба в waiting. undefined = MVSEP не отдал поля. */
   queue?: MvsepQueueInfo;
   error?: string;
+  /** P1: back-split джоба (доп. обработка вокала) — отдельно от основной. */
+  kind?: 'main' | 'back';
 }
 
 interface MvsepDailyUsage {
@@ -49,7 +51,7 @@ interface MvsepState {
 }
 
 interface MvsepActions {
-  addJob: (hash: string, trackId: number, fileName: string, keySource: MvsepKeySource, submittedAt?: number) => void;
+  addJob: (hash: string, trackId: number, fileName: string, keySource: MvsepKeySource, submittedAt?: number, kind?: 'main' | 'back') => void;
   updateJobStatus: (hash: string, status: MvsepInternalStatus, error?: string) => void;
   updateDownloadProgress: (hash: string, downloaded: number, total: number) => void;
   updateJobQueue: (hash: string, queue: MvsepQueueInfo) => void;
@@ -103,7 +105,7 @@ export const useMvsepStore = create<MvsepState & MvsepActions>((set, get) => ({
   activeJobs: new Map(),
   dailyUsage: { count: 0, date: getTodayString() },
 
-  addJob: (hash, trackId, fileName, keySource, submittedAt) => {
+  addJob: (hash, trackId, fileName, keySource, submittedAt, kind) => {
     set((state) => {
       const newJobs = new Map(state.activeJobs);
       newJobs.set(hash, {
@@ -115,6 +117,7 @@ export const useMvsepStore = create<MvsepState & MvsepActions>((set, get) => ({
         submittedAt: submittedAt ?? Date.now(),
         lastPolledAt: Date.now(),
         downloadProgress: { downloaded: 0, total: 0 },
+        kind: kind ?? 'main',
       });
       return { activeJobs: newJobs };
     });

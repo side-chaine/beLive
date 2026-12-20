@@ -35,6 +35,7 @@ import {
   getMvsepResumableTracks,
   updateTrackField,
 } from './idb.service';
+import { maybeStartBackSplit, resumeBackSplitJobs } from './back-split.service';
 
 // ─── Types ───────────────────────────────────────────────────
 
@@ -259,6 +260,9 @@ class MvsepPollingService {
 
         this.startPolling(track.mvsepHash, track.id, { firstDelayMs: 3_000 });
       }
+
+      // P1: resume back-split (flag OFF → no-op)
+      await resumeBackSplitJobs();
     } catch (err) {
       console.error('[MvsepPolling] resumeOrphanedJobs error:', err);
     }
@@ -430,6 +434,11 @@ class MvsepPollingService {
 
       // Clean up
       this.stopPolling(hash);
+
+      // P1: back-split стартует после main done (flag OFF → no-op)
+      void maybeStartBackSplit(trackId, stemsMap.get('vocals')).catch((err) => {
+        console.warn('[MvsepPolling] back-split start error:', err);
+      });
     } catch (err: any) {
       console.error('[MvsepPolling] handleDone error:', err);
       await this.handleFailed(hash, trackId, 'IMPORT_FAILED', `Import failed: ${err.message}`);

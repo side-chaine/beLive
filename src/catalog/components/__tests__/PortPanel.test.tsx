@@ -47,6 +47,12 @@ vi.mock('../../../services/mvsep-polling.service', () => ({
   mvsepPollingService: { pollNow: (hash: string) => pollNow(hash) },
 }));
 
+// Отмена back-split — только факт вызова: сам сервис тестируется отдельно.
+const cancelBackSplit = vi.fn();
+vi.mock('../../../services/back-split.service', () => ({
+  cancelBackSplit: (trackId: number) => cancelBackSplit(trackId),
+}));
+
 describe('PortPanel · «проверить сейчас» (FP-N7)', () => {
   beforeEach(() => {
     useMvsepStore.setState({ activeJobs: new Map() });
@@ -308,5 +314,50 @@ describe('PortPanel · что уже знаем о треке, пока идёт
     });
 
     expect(loadTrackFacts).toHaveBeenCalledTimes(1);
+  });
+});
+
+// ─── P1: доп. обработка вокала (lead/back) ───────────────────
+
+describe('PortPanel · доп. обработка вокала (lead/back)', () => {
+  beforeEach(() => {
+    useMvsepStore.setState({ activeJobs: new Map() });
+    cancelBackSplit.mockClear();
+  });
+
+  const addBackJob = (status: 'queued' | 'processing' = 'processing') => {
+    act(() => {
+      const s = useMvsepStore.getState();
+      s.addJob('back:7', 7, 'Song', 'beLive', undefined, 'back');
+      s.updateJobStatus('back:7', status);
+    });
+  };
+
+  it('back-джоба видна строкой «Доп. обработка вокала», основной Порт не занят', () => {
+    addBackJob();
+    render(<PortPanel onZip={noop} />);
+
+    expect(screen.getByText(/Доп\. обработка вокала \(lead\/back\)/)).toBeTruthy();
+    expect(screen.getByTestId('back-split-cancel')).toBeTruthy();
+    // main job = null: Порт остаётся в пустом состоянии
+    expect(screen.getByText('кинь трек — разделю его на 7 дорожек')).toBeTruthy();
+  });
+
+  it('кнопка «Отменить» зовёт cancelBackSplit(trackId)', () => {
+    addBackJob();
+    render(<PortPanel onZip={noop} />);
+    fireEvent.click(screen.getByTestId('back-split-cancel'));
+    expect(cancelBackSplit).toHaveBeenCalledWith(7);
+  });
+
+  it('удаление back-джобы не рисует outcome «разделение не удалось»', () => {
+    render(<PortPanel onZip={noop} />);
+    act(() => {
+      const s = useMvsepStore.getState();
+      s.addJob('back:8', 8, 'Song', 'beLive', undefined, 'back');
+      s.updateJobStatus('back:8', 'failed');
+      s.removeJob('back:8');
+    });
+    expect(screen.queryByText('разделение не удалось')).toBeNull();
   });
 });

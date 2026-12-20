@@ -18,11 +18,14 @@ vi.mock('../auth.service', async () => {
 import {
   mapMvsepStatus,
   classifyMvsepFiles,
+  classifyLeadBackFiles,
   pollStatus,
   pollStatusDetailed,
   readQueue,
   submitTrack,
+  submitLeadBackSplit,
   downloadStems,
+  downloadLeadBackStems,
   isWithinDailyLimit,
   syncDailyUsage,
   getDailyUsageInfo,
@@ -543,5 +546,118 @@ describe('downloadStems — всё через /download воркера (I9, D6)'
     });
     await expect(downloadStems('h1')).rejects.toMatchObject({ code: 'DOWNLOAD_ERROR_404' });
     expect(calls().filter((u) => u.includes('/download'))).toHaveLength(1);
+  });
+});
+
+// ─── P1: lead/back (sep_type 49) ─────────────────────────────
+
+describe('classifyLeadBackFiles — слоты lead/back', () => {
+  beforeEach(() => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+  });
+
+  it('имена MVSEP: lead, back, instrum only, back instrum', () => {
+    expect(classifyLeadBackFiles(['Vocals_lead', 'Vocals_back', 'Instrum_only', 'Back_instrum']))
+      .toEqual(['lead', 'back', 'instrum_only', 'back_instrum']);
+  });
+
+  it('название трека «Back To Black» не ломает разбор (общие токены сняты)', () => {
+    const title = 'Amy Winehouse - Back To Black';
+    expect(classifyLeadBackFiles([
+      `${title}_Vocals_lead`,
+      `${title}_Vocals_back`,
+      `${title}_Instrum_only`,
+      `${title}_Back_instrum`,
+    ])).toEqual(['lead', 'back', 'instrum_only', 'back_instrum']);
+  });
+
+  it('другой порядок файлов — слот по индексу', () => {
+    expect(classifyLeadBackFiles(['Vocals_back', 'Vocals_lead'])).toEqual(['back', 'lead']);
+  });
+
+  it('неизвестное имя → unknown_<i>, а не lead/back', () => {
+    expect(classifyLeadBackFiles(['Song_xyzzy'])).toEqual(['unknown_0']);
+  });
+});
+
+describe('submitLeadBackSplit — sep 49 и те же ошибки, что у submitTrack', () => {
+  it('FormData: sep_type=49, add_opt1=6, add_opt2=0, output_format=2', async () => {
+    fetchMock.mockResolvedValueOnce(json({ success: true, data: { hash: 'h-lb' }, quota: { keySource: 'beLive' } }));
+    await submitLeadBackSplit(new ArrayBuffer(8), 'song-vocals.mp3');
+
+    const body = fetchMock.mock.calls[0][1].body as FormData;
+    expect(String(body.get('sep_type'))).toBe('49');
+    expect(String(body.get('add_opt1'))).toBe('6');
+    expect(String(body.get('add_opt2'))).toBe('0');
+    expect(String(body.get('output_format'))).toBe('2');
+  });
+
+  it('BYOK-ключ уходит в X-Mvsep-User-Key', async () => {
+    useMvsepKeyStore.getState().setApiKey('my-key');
+    fetchMock.mockResolvedValueOnce(json({ success: true, data: { hash: 'h' }, quota: { keySource: 'user' } }));
+    await submitLeadBackSplit(new ArrayBuffer(8), 'a.mp3');
+    expect(fetchMock.mock.calls[0][1].headers['X-Mvsep-User-Key']).toBe('my-key');
+  });
+
+  it('429 CONCURRENT_LIMIT и лимит различаются', async () => {
+    fetchMock.mockResolvedValueOnce(json({ code: 'CONCURRENT_LIMIT' }, 429));
+    await expect(submitLeadBackSplit(new ArrayBuffer(8), 'a.mp3'))
+      .rejects.toMatchObject({ code: 'CONCURRENT_LIMIT' });
+    fetchMock.mockResolvedValueOnce(json({ errors: ['Daily limit reached'] }, 429));
+    await expect(submitLeadBackSplit(new ArrayBuffer(8), 'a.mp3'))
+      .rejects.toMatchObject({ code: 'MVSEP_LIMIT_REACHED' });
+  });
+
+  it('quota.used от воркера доезжает до локального счётчика', async () => {
+    localStorage.clear();
+    useMvsepKeyStore.getState().clearApiKey();
+    fetchMock.mockResolvedValueOnce(json({ success: true, data: { hash: 'h-q' }, quota: { used: 5, keySource: 'beLive' } }));
+    await submitLeadBackSplit(new ArrayBuffer(8), 'a.mp3');
+    expect(getDailyUsageInfo()).toMatchObject({ used: 5 });
+  });
+});
+
+describe('downloadLeadBackStems — качаем только lead/back', () => {
+  const files = [
+    { download: 'Song_Instrum_only.flac', url: 'https://mvsep.com/dl/1' },
+    { download: 'Song_Back_instrum.flac', url: 'https://mvsep.com/dl/2' },
+    { download: 'Song_Vocals_back.flac', url: 'https://mvsep.com/dl/3' },
+    { download: 'Song_Vocals_lead.flac', url: 'https://mvsep.com/dl/4' },
+  ];
+
+  function mockFiles(list: typeof files) {
+    fetchMock.mockImplementation(async (url: string) => {
+      if (url.includes('/status')) {return json({ status: 'done', data: { files: list } });}
+      if (url.includes('/download')) {return new Response('x', { status: 200 });}
+      throw new Error(`unexpected fetch: ${url}`);
+    });
+  }
+
+  it('lead/back скачаны, instrum-артефакты нет, инструментал не требуется', async () => {
+    mockFiles(files);
+    const res = await downloadLeadBackStems('h-lb');
+    // Blob от Response живёт в другом realm, чем jsdom-Blob: сверяем содержимое, не instanceof.
+    expect(res.lead.size).toBeGreaterThan(0);
+    expect(res.back?.size).toBeGreaterThan(0);
+
+    const dl = calls().filter((u) => u.includes('/download')).map((u) => decodeURIComponent(u));
+    expect(dl).toHaveLength(2);
+    expect(dl.some((u) => u.includes('/dl/3'))).toBe(true);
+    expect(dl.some((u) => u.includes('/dl/4'))).toBe(true);
+  });
+
+  it('нет lead → MVSEP_NO_LEAD', async () => {
+    mockFiles([files[2]]);
+    await expect(downloadLeadBackStems('h')).rejects.toMatchObject({ code: 'MVSEP_NO_LEAD' });
+  });
+
+  it('back нет — не ошибка: back = null', async () => {
+    mockFiles([files[3]]);
+    await expect(downloadLeadBackStems('h')).resolves.toMatchObject({ back: null });
+  });
+
+  it('пустой список файлов → MVSEP_NO_FILES', async () => {
+    fetchMock.mockResolvedValueOnce(json({ status: 'done', data: { files: [] } }));
+    await expect(downloadLeadBackStems('h')).rejects.toMatchObject({ code: 'MVSEP_NO_FILES' });
   });
 });

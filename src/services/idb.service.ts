@@ -19,6 +19,28 @@ export interface StemDataEntry {
   type: string;  // MIME type: 'audio/mpeg', 'audio/wav', etc.
 }
 
+/** P1 back-split: статус доп. обработки вокала (lead/back). */
+export type BackSplitStatus =
+  | 'queued' | 'waiting_lock' | 'processing'
+  | 'done' | 'empty' | 'failed'
+  | 'cancelled' | 'cancelled_after_submit' | 'skipped_quota' | 'interrupted';
+
+/** P1 back-split: манифест джобы — живёт в TrackRecord.backSplit, без миграции БД. */
+export interface BackSplitManifest {
+  status: BackSplitStatus;
+  hash?: string;
+  model?: string;
+  sepType?: number;
+  sourceVocalsSha256?: string;
+  /** Всегда присутствует: число (float RMS 0..1) или null, если аудио не получено. */
+  rmsBack: number | null;
+  leadBytes?: number;
+  backBytes?: number;
+  createdAt: string;
+  updatedAt: string;
+  errorCode?: string;
+}
+
 export interface TrackRecord {
   id: number;
   title: string;
@@ -73,6 +95,12 @@ export interface TrackRecord {
   mvsepErrorCode?: string | null;
   /** Сколько раз пытались скачать/импортировать результат. */
   mvsepAttempts?: number | null;
+  // P1 back-split (optional, no DB migration needed)
+  /** P1 back-split: lead-стем (для будущего F1-на-lead; в v1 движком НЕ используется). */
+  leadData?: ArrayBuffer | null;
+  leadType?: string | null;
+  /** P1 back-split: манифест (§3). */
+  backSplit?: BackSplitManifest | null;
 }
 
 export interface UserRecord {
@@ -328,6 +356,15 @@ export async function getMvsepResumableTracks(): Promise<TrackRecord[]> {
   return all.filter(
     (t) => t.mvsepStatus === 'processing' || t.mvsepStatus === 'timeout'
   );
+}
+
+/** P1 back-split: треки с живой (не финальной) back-split джобой — для resume при boot. */
+export async function getBackSplitResumableTracks(): Promise<TrackRecord[]> {
+  const all = await getAllTracks();
+  return all.filter((t) => {
+    const s = t.backSplit?.status;
+    return s === 'queued' || s === 'waiting_lock' || s === 'processing';
+  });
 }
 
 export async function getTrack(id: number): Promise<TrackRecord | undefined> {
