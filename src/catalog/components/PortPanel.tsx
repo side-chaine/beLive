@@ -16,6 +16,7 @@ import { useMvsepStore, getElapsedString } from '../../stores/mvsep.store';
 import type { MvsepJobState } from '../../stores/mvsep.store';
 import { isZipFile, MvsepError } from '../../services/mvsep.service';
 import { mvsepPollingService } from '../../services/mvsep-polling.service';
+import { cancelBackSplit } from '../../services/back-split.service';
 import {
   startFirstPath,
   checkFirstPathFile,
@@ -121,7 +122,8 @@ const ZIP_STEPS: ReadonlyArray<readonly [string, number]> = [
 
 export function PortPanel({ onZip, zipBusy, zipProgress = 0 }: Props) {
   const jobs = useMvsepStore((s) => s.activeJobs);
-  const job = [...jobs.values()].find((j) => j.status !== 'failed' && j.status !== 'timeout') ?? null;
+  const job = [...jobs.values()].find((j) => j.kind !== 'back' && j.status !== 'failed' && j.status !== 'timeout') ?? null;
+  const backJob = [...jobs.values()].find((j) => j.kind === 'back') ?? null;
 
   const [over, setOver] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -161,6 +163,7 @@ export function PortPanel({ onZip, zipBusy, zipProgress = 0 }: Props) {
   useEffect(() => {
     return useMvsepStore.subscribe((state, prev) => {
       for (const [hash, before] of prev.activeJobs) {
+        if (before.kind === 'back') {continue;}
         if (state.activeJobs.has(hash)) {continue;}
         if (before.status === 'failed') {
           setOutcome({ name: before.fileName, ok: false, text: before.error || 'разделение не удалось' });
@@ -587,6 +590,20 @@ export function PortPanel({ onZip, zipBusy, zipProgress = 0 }: Props) {
             );
           })}
         </div>
+        )}
+
+        {/* P1: доп. обработка вокала (lead/back) */}
+        {backJob && (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '0 12px 8px', fontSize: 12, color: '#b9b9b9' }}>
+            <span style={{ flex: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              Доп. обработка вокала (lead/back){backJob.status === 'queued' ? ' — ждёт очередь' : ' — идёт'}
+            </span>
+            <button
+              data-testid="back-split-cancel"
+              onClick={() => { void cancelBackSplit(backJob.trackId); }}
+              style={{ background: 'transparent', border: `1px solid ${T.border2}`, color: '#9a9a9a', fontSize: 11.5, padding: '4px 10px', borderRadius: 6, cursor: 'pointer', flex: '0 0 auto' }}
+            >Отменить</button>
+          </div>
         )}
 
         {/* низ: подсказка + кнопка */}

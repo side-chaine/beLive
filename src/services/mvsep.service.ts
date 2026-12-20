@@ -32,6 +32,13 @@ const MVSEP_DAILY_LIMIT_LOGGED = 10; // beLive quota for shared key
 const DOWNLOAD_RETRIES = 3;
 const DOWNLOAD_RETRY_DELAYS = [5000, 15000, 30000];
 
+// P1 back-split (lead/back): MVSep Karaoke lead/back на BS Roformer.
+export const MVSEP_LEADBACK_RENDER_ID = 49;       // MVSep Karaoke lead/back
+export const MVSEP_LEADBACK_MODEL = 'BS Roformer by MVSep Team';
+export const MVSEP_LEADBACK_OPT1 = 6;             // BS Roformer (SDR 10.41)
+export const MVSEP_LEADBACK_OPT2 = 0;             // Use as is
+export const MVSEP_LEADBACK_OUTPUT_FORMAT = 2;    // flac 16-bit
+
 // ─── Types ───────────────────────────────────────────────────
 
 export type MvsepJobStatus =
@@ -348,6 +355,65 @@ export async function submitTrack(
   return { hash: json.data.hash, keySource };
 }
 
+// ─── API: Submit lead/back split (P1) ────────────────────────
+
+/**
+ * Отправка вокала на lead/back-разделение (sep_type 49, BS Roformer).
+ * Копия submitTrack по обработке ответов; отличается только FormData.
+ */
+export async function submitLeadBackSplit(
+  vocalsData: ArrayBuffer,
+  fileName: string,
+): Promise<MvsepSubmitResult> {
+  if (vocalsData.byteLength > MVSEP_MAX_FILE_SIZE) {
+    throw new MvsepError('FILE_TOO_LARGE');
+  }
+
+  const formData = new FormData();
+  formData.append('audiofile', new Blob([vocalsData], { type: 'audio/mpeg' }), fileName);
+  formData.append('sep_type', String(MVSEP_LEADBACK_RENDER_ID));
+  formData.append('add_opt1', String(MVSEP_LEADBACK_OPT1));
+  formData.append('add_opt2', String(MVSEP_LEADBACK_OPT2));
+  formData.append('output_format', String(MVSEP_LEADBACK_OUTPUT_FORMAT));
+
+  const headers: Record<string, string> = {};
+  const userKey = useMvsepKeyStore.getState().apiKey?.trim();
+  if (userKey) {headers['X-Mvsep-User-Key'] = userKey;}
+
+  const resp = await workerFetch('/submit', { method: 'POST', headers, body: formData });
+
+  if (resp.status === 401) {
+    throw userKey
+      ? new MvsepError('MVSEP_KEY_INVALID')
+      : new MvsepError('MVSEP_SUBMIT_ERROR_401');
+  }
+  if (resp.status === 429) {
+    const body = await resp.json().catch(() => ({}));
+    if (body?.code === 'CONCURRENT_LIMIT') {throw new MvsepError('CONCURRENT_LIMIT');}
+    throw new MvsepError('MVSEP_LIMIT_REACHED');
+  }
+  if (!resp.ok) {
+    const text = extractMvsepMessage(await resp.json().catch(() => null));
+    if (KEY_INVALID_RE.test(text)) {throw new MvsepError('MVSEP_KEY_INVALID');}
+    throw new MvsepError(`MVSEP_SUBMIT_ERROR_${resp.status}`, text || undefined);
+  }
+
+  const json = await resp.json();
+  if (json.status === 'error' || json.success === false) {
+    const errors = extractMvsepMessage(json) || 'Unknown';
+    if (KEY_INVALID_RE.test(errors)) {throw new MvsepError('MVSEP_KEY_INVALID');}
+    if (/limit/i.test(errors)) {throw new MvsepError('MVSEP_LIMIT_REACHED');}
+    throw new MvsepError('MVSEP_API_ERROR', errors);
+  }
+  if (!json.data?.hash) {throw new MvsepError('MVSEP_NO_HASH');}
+
+  const keySource: MvsepKeySource = json.quota?.keySource || (userKey ? 'user' : 'beLive');
+  if (keySource === 'beLive' && typeof json.quota?.used === 'number') {
+    syncDailyUsage(json.quota.used);
+  }
+  return { hash: json.data.hash, keySource };
+}
+
 // ─── API: Poll Status ────────────────────────────────────────
 
 /**
@@ -509,6 +575,52 @@ export function classifyMvsepFiles(baseNames: string[]): string[] {
   });
 }
 
+/**
+ * Классификация файлов lead/back-разделения (sep_type 49) → массив слотов.
+ *
+ * Отдельная от `classifyMvsepFiles`: у этого режима свои метки
+ * (`lead`, `back`, `instrum only`, `back instrum`), и общий словарь
+ * `STEM_TOKEN_TO_SLOT` трогать нельзя. Общие для всех файлов токены
+ * (название трека, модель) снимаются так же, поэтому «Back To Black»
+ * в названии не ломает разбор: `back` из названия общий и снят,
+ * у `Vocals_back` остаётся свой.
+ */
+export function classifyLeadBackFiles(baseNames: string[]): string[] {
+  const tokenLists = baseNames.map(tokenizeName);
+
+  const counts = tokenLists.map((list) => {
+    const m = new Map<string, number>();
+    for (const t of list) {m.set(t, (m.get(t) ?? 0) + 1);}
+    return m;
+  });
+  const commonCount = new Map<string, number>();
+  if (counts.length >= 2) {
+    for (const [tok, n] of counts[0]) {
+      commonCount.set(tok, Math.min(n, ...counts.slice(1).map((c) => c.get(tok) ?? 0)));
+    }
+  }
+  const isCommon = (i: number, tok: string): boolean =>
+    (counts[i].get(tok) ?? 0) <= (commonCount.get(tok) ?? 0);
+
+  return baseNames.map((name, i) => {
+    const all = tokenLists[i];
+    const diff = all.filter((t) => !isCommon(i, t));
+    // Метка стема, общая для всех файлов, не должна «исчезнуть».
+    const toks = diff.length > 0 ? diff : all;
+
+    const has = (re: RegExp) => toks.some((t) => re.test(t));
+    const hasBack = has(/^backs?$/);
+    const hasInstrum = has(/^(instrum|instrumental|instrumentals|karaoke|accompaniment)$/);
+    const hasLead = has(/^lead$/);
+    if (hasBack && hasInstrum) {return 'back_instrum';}
+    if (hasInstrum) {return 'instrum_only';}
+    if (hasLead) {return 'lead';}
+    if (hasBack) {return 'back';}
+    console.warn(`[MVSEP] unclassified lead/back file "${name}" → unknown_${i}`);
+    return `unknown_${i}`;
+  });
+}
+
 // ─── API: Download Stems ─────────────────────────────────────
 
 export async function downloadStems(hash: string): Promise<Map<string, Blob>> {
@@ -548,6 +660,45 @@ export async function downloadStems(hash: string): Promise<Map<string, Blob>> {
   }
 
   return stemMap;
+}
+
+// ─── API: Download lead/back stems (P1) ──────────────────────
+
+/**
+ * Скачивание lead/back-стемов (sep_type 49) через /download воркера.
+ * Инструментал в этом режиме не требуется; артефакты `instrum_only` /
+ * `back_instrum` не качаются. Первый файл по слоту побеждает.
+ */
+export async function downloadLeadBackStems(
+  hash: string,
+): Promise<{ lead: Blob; back: Blob | null }> {
+  const statusResp = await workerFetch(`/status?hash=${encodeURIComponent(hash)}`);
+  if (!statusResp.ok) {throw new MvsepError(`MVSEP_STATUS_FETCH_ERROR_${statusResp.status}`);}
+  const json = await statusResp.json();
+  if (json.status !== 'done' || !json.data?.files) {
+    throw new MvsepError('MVSEP_NOT_READY', `status=${json.status}`);
+  }
+  const files: MvsepFileResult[] = json.data.files;
+  if (files.length === 0) {throw new MvsepError('MVSEP_NO_FILES');}
+
+  const baseNames = files.map((f) => getFileNameWithoutExtension(f.download));
+  const slots = classifyLeadBackFiles(baseNames);
+
+  let lead: Blob | null = null;
+  let back: Blob | null = null;
+  for (let i = 0; i < files.length; i++) {
+    const slot = slots[i];
+    if (slot !== 'lead' && slot !== 'back') {continue;}
+    if (slot === 'lead' && lead) {continue;}
+    if (slot === 'back' && back) {continue;}
+    const blob = await downloadViaWorker(files[i].url);
+    if (slot === 'lead') {lead = blob;} else {back = blob;}
+  }
+
+  if (!lead) {
+    throw new MvsepError('MVSEP_NO_LEAD', baseNames.join(' | '));
+  }
+  return { lead, back: back ?? null };
 }
 
 /** Ретраи на сетевые сбои и 5xx/429/408; 401 уже обработан в workerFetch, прочие 4xx — сразу. */
