@@ -99,4 +99,19 @@ describe('track-urls (702-F0: blob-URL не должны копиться)', () 
     revokeTrackUrls(host, revoke);
     expect(revoke).not.toHaveBeenCalled();
   });
+
+  it('P5: при наличии leadData вокал-URL строится из leadData (вокал без бэка)', async () => {
+    const revoke = vi.fn();
+    const blobs: Blob[] = [];
+    const create = (b: Blob) => { blobs.push(b); return `blob:${blobs.length}`; };
+    publishTrackUrls(
+      makeHost(),
+      { instrumentalData: ab(4), vocalsData: ab(8), leadData: ab(16), leadType: 'audio/flac' },
+      create,
+      revoke,
+    );
+    const vBlob = blobs[1];
+    expect(vBlob.type).toBe('audio/flac');
+    expect((await vBlob.arrayBuffer()).byteLength).toBe(16);
+  });
 });

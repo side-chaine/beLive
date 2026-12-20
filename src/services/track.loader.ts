@@ -9,6 +9,7 @@ import { BUILTIN_STEMS } from '../stem/stemTypes';
 import type { StemLoadMap } from '../stem/stemTypes';
 import type { StemDataEntry } from './idb.service';
 import { getTrack as getTrackFromIDB } from './idb.service';
+import { effectiveVocals } from './effective-vocals';
 import { useStemStore } from '../stem/stem.store';
 import { ENGINE_MODE } from '../engine-mode';
 import { autoApplyLrcAtLoad } from './auto-lyrics.service';
@@ -260,10 +261,11 @@ export async function loadTrack(index: number, opts: LoadTrackOptions = {}): Pro
       const additionalStems: StemLoadMap = {};
 
       // Vocals: pass ArrayBuffer directly (no Blob URL!)
-      if (track.vocalsData) {
+      const ev = effectiveVocals(track);
+      if (ev) {
         additionalStems['vocals'] = {
-          data: track.vocalsData,
-          type: track.vocalsType,
+          data: ev.data,
+          type: ev.type,
           role: 'vocal',
         };
       }
@@ -299,9 +301,10 @@ export async function loadTrack(index: number, opts: LoadTrackOptions = {}): Pro
       // NON-PROGRESSIVE: inst + voc Blob URLs, ★6 no stems
       // ════════════════════════════════════════════════
       let vUrl: string | null = null;
-      if (track.vocalsData) {
+      const evNonProg = effectiveVocals(track);
+      if (evNonProg) {
         vUrl = URL.createObjectURL(
-          new Blob([track.vocalsData], { type: track.vocalsType }));
+          new Blob([evNonProg.data], { type: evNonProg.type }));
         _prevStemUrls.set('vocals', vUrl);
       }
 
@@ -529,10 +532,11 @@ export async function loadStemsOnDemand(): Promise<void> {
   // Build StemLoadMap
   const additionalStems: StemLoadMap = {};
 
-  if (track.vocalsData && !ae.stems?.has?.('vocals')) {
+  const evOnDemand = effectiveVocals(track);
+  if (evOnDemand && !ae.stems?.has?.('vocals')) {
     additionalStems['vocals'] = {
-      data: track.vocalsData,
-      type: track.vocalsType,
+      data: evOnDemand.data,
+      type: evOnDemand.type,
       role: 'vocal',
     };
   }

@@ -7,6 +7,7 @@ import {
   getFileExtension,
   getBaseNameFromPath,
   createMvsepPlaceholder,
+  normalizeZipStemBaseName,
 } from '../upload.service';
 
 describe('upload.service — чистые функции', () => {
@@ -227,5 +228,23 @@ describe('createMvsepPlaceholder', () => {
       document.removeEventListener('mvsep-placeholder-created', onPlaceholder);
       document.removeEventListener('tracks-changed', onTracksChanged);
     }
+  });
+});
+
+describe('normalizeZipStemBaseName (P5: stems/Back → backing)', () => {
+  it('stems/Back.mp3 → backing', () => {
+    expect(normalizeZipStemBaseName('Back', 'stems/Back.mp3')).toBe('backing');
+  });
+
+  it('название трека с Back не подменяется', () => {
+    expect(normalizeZipStemBaseName('Back To Black', 'stems/Back To Black.mp3')).not.toBe('backing');
+  });
+
+  it('легаси stems/backing.mp3 остаётся backing', () => {
+    expect(normalizeZipStemBaseName('backing', 'stems/backing.mp3')).toBe('backing');
+  });
+
+  it('Back вне папки stems/ не трогаем', () => {
+    expect(normalizeZipStemBaseName('Back', 'Back.mp3')).toBe('Back');
   });
 });

@@ -48,6 +48,18 @@ export function classifyStemFromFilename(baseName: string): string | null {
   return null; // No keyword match = instrumental
 }
 
+/**
+ * P5: в ZIP-экспорте бэк лежит как `stems/Back.<ext>` (экспорт: backing → Back).
+ * Файл из папки `stems/` — уже стем, а не имя трека, поэтому отдаём классификатору
+ * 'backing'. Легаси `stems/backing.*` и раньше классифицировался по keyword.
+ */
+export function normalizeZipStemBaseName(rawBase: string, relPath: string): string {
+  if (/(^|\/)stems\//i.test(relPath) && rawBase.trim().toLowerCase() === 'back') {
+    return 'backing';
+  }
+  return rawBase;
+}
+
 /** W7.2: MVSEP bundles name the real instrumental with "instrum" in the filename. */
 export function isExplicitInstrumentalName(baseName: string): boolean {
   return baseName.toLowerCase().includes('instrum');
@@ -796,7 +808,8 @@ export async function handleZipFileSelect(file: File, onProgress?: (pct: number)
         };
         const mime = mimeMap[ext] || 'audio/mpeg';
         const audioFile = new File([buffer], getBaseNameFromPath(name), { type: mime });
-        const baseNameNoExt = getFileNameWithoutExtension(getBaseNameFromPath(name));
+        const baseNameNoExt = normalizeZipStemBaseName(
+          getFileNameWithoutExtension(getBaseNameFromPath(name)), name);
         audioFiles.push({ file: audioFile, baseNameNoExt });
       }
 

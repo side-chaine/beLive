@@ -1,6 +1,7 @@
 import type { StemOrchestrator } from '../core/StemOrchestrator';
 import type { TransportV3 } from '../core/TransportV3';
 import type { HybridPipelineService } from '../pipeline/HybridPipelineService';
+import { effectiveVocals } from '../../../services/effective-vocals';
 
 /**
  * Matches the IDB TrackRecord schema established earlier in this project's own recon
@@ -12,6 +13,8 @@ export interface TrackRecord {
   instrumentalType: string;
   vocalsData?: ArrayBuffer | null;
   vocalsType?: string | null;
+  leadData?: ArrayBuffer | null;
+  leadType?: string | null;
   stemsData?: Record<string, { data: ArrayBuffer; type: string }>;
 }
 
@@ -77,8 +80,9 @@ export class V3DataInterceptor {
     if (!hasStems) {
       jobs.push({ id: MASTER_CLOCK_STEM_ID, data: record.instrumentalData, type: record.instrumentalType });
     }
-    if (record.vocalsData) {
-      jobs.push({ id: 'vocals', data: record.vocalsData, type: record.vocalsType ?? 'audio/mpeg' });
+    const ev = effectiveVocals(record);
+    if (ev) {
+      jobs.push({ id: 'vocals', data: ev.data, type: ev.type });
     }
     if (hasStems) {
       // @ts-expect-error [FROZEN-REQUEST N1b | Центр_5 2026-11-08 | ok: 707 (и.о. Gate R) | ревью: Соннет постфактум] TS2769 stemsData опционален по типу, сужен гейтом hasStems (стр. 78) — типовая дыра, не рантайм-баг; лечится при разморозке
@@ -261,7 +265,7 @@ export class V3DataInterceptor {
     // типов подписчиков.
     if (loadedStemIds.length > 0) {
       const duration = this.transport.duration;
-      const hasVocals = !!record.vocalsData || loadedStemIds.includes('vocals');
+      const hasVocals = !!record.leadData || !!record.vocalsData || loadedStemIds.includes('vocals');
       // M1-2 фикс: V2-эмиттер (AudioEngineV2.ts:2147) передавал markers в detail.
       // marker-manager.js (слушает document 'track-loaded') при отсутствии
       // event.detail.markers вызывает resetMarkers() → сбрасывает mm.markers в 0.

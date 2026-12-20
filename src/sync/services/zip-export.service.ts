@@ -12,6 +12,7 @@ import { terminateWorker, transcodeStem } from '../../utils/mp3-transcoder';
 import { closeZipAudioContext, hasZipAudioContext } from '../../utils/audio-context-manager';
 import { logZipEvent } from '../../utils/zip-logger';
 import { STEM_TRANSCODE_CONFIG } from '../../config/stem-transcode.config';
+import { effectiveVocals } from '../../services/effective-vocals';
 
 function mimeToExt(mimeType?: string | null): string {
   if (!mimeType) {return 'mp3';}
@@ -23,6 +24,9 @@ function mimeToExt(mimeType?: string | null): string {
   };
   return map[mimeType.toLowerCase()] || 'mp3';
 }
+
+/** P5: бэк в архиве называется Back (такой же стем, как другие). */
+const stemExportName = (id: string) => (id === 'backing' ? 'Back' : id);
 
 export interface ZipExportCallbacks {
   onProgress?: (percent: number) => void;
@@ -55,12 +59,13 @@ export async function generateTrackZip(
   const zip = new JSZip();
   const trackName = meta?.title || 'track';
   const safeName = trackName.replace(/[<>:"/\\|?*]/g, '_');
+  const ev = effectiveVocals(fullTrack);
 
   if (fullTrack.instrumentalData) {
     zip.file(`${safeName}.${mimeToExt(fullTrack.instrumentalType)}`, fullTrack.instrumentalData, { compression: 'STORE' });
   }
-  if (fullTrack.vocalsData) {
-    zip.file(`${safeName}_vocals.${mimeToExt(fullTrack.vocalsType)}`, fullTrack.vocalsData, { compression: 'STORE' });
+  if (ev) {
+    zip.file(`${safeName}_vocals.${mimeToExt(ev.type)}`, ev.data, { compression: 'STORE' });
   }
 
   if (fullTrack.stemsData && Object.keys(fullTrack.stemsData).length > 0) {
@@ -78,7 +83,7 @@ export async function generateTrackZip(
       {
         stemsData: fullTrack.stemsData,
         instrumentalByteLength: fullTrack.instrumentalData?.byteLength,
-        vocalsByteLength: fullTrack.vocalsData?.byteLength,
+        vocalsByteLength: ev?.data.byteLength,
         coverByteLength: fullTrack.coverArtBlob?.size,
         bgByteLength: fullTrack.customBgBlob?.size,
         scenesByteLength: scenesBytes || undefined,
@@ -102,7 +107,7 @@ export async function generateTrackZip(
       });
 
       let finalBytes = (fullTrack.instrumentalData?.byteLength ?? 0)
-        + (fullTrack.vocalsData?.byteLength ?? 0)
+        + (ev?.data.byteLength ?? 0)
         + (fullTrack.coverArtBlob?.size ?? 0)
         + (fullTrack.customBgBlob?.size ?? 0)
         + scenesBytes;
@@ -136,14 +141,14 @@ export async function generateTrackZip(
       for (const [stemId, entry] of Object.entries(fullTrack.stemsData)) {
         if (!entry?.data) {continue;}
         const comp = result.compressed[stemId];
-        if (comp) {zip.file(`stems/${stemId}.mp3`, comp, { compression: 'STORE' });}
-        else if (!result.skipped.includes(stemId)) {zip.file(`stems/${stemId}.${mimeToExt(entry.type)}`, entry.data, { compression: 'STORE' });}
+        if (comp) {zip.file(`stems/${stemExportName(stemId)}.mp3`, comp, { compression: 'STORE' });}
+        else if (!result.skipped.includes(stemId)) {zip.file(`stems/${stemExportName(stemId)}.${mimeToExt(entry.type)}`, entry.data, { compression: 'STORE' });}
       }
       terminateWorker();
       if (hasZipAudioContext()) {closeZipAudioContext();}
     } else {
       for (const [stemId, entry] of Object.entries(fullTrack.stemsData)) {
-        if (entry?.data) {zip.file(`stems/${stemId}.${mimeToExt(entry.type)}`, entry.data, { compression: 'STORE' });}
+        if (entry?.data) {zip.file(`stems/${stemExportName(stemId)}.${mimeToExt(entry.type)}`, entry.data, { compression: 'STORE' });}
       }
     }
   }
