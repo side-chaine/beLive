@@ -10,6 +10,8 @@
  * было проверить тестом, а не глазами в 200-строчном boot-е.
  */
 
+import { effectiveVocals } from '../services/effective-vocals';
+
 export interface TrackUrlHost {
   trackUrls?: {
     instrumentalUrl?: string | null;
@@ -23,6 +25,8 @@ export interface TrackUrlSource {
   instrumentalType?: string | null;
   vocalsData?: ArrayBuffer | null;
   vocalsType?: string | null;
+  leadData?: ArrayBuffer | null;
+  leadType?: string | null;
 }
 
 export type RevokeFn = (url: string) => void;
@@ -73,10 +77,9 @@ export function publishTrackUrls(
     });
     tu.instrumentalUrl = create(blob);
   }
-  if (record?.vocalsData) {
-    const blob = new Blob([record.vocalsData], {
-      type: record.vocalsType ?? 'audio/mpeg',
-    });
+  const ev = effectiveVocals(record);
+  if (ev) {
+    const blob = new Blob([ev.data], { type: ev.type });
     tu.vocalsUrl = create(blob);
   }
 
