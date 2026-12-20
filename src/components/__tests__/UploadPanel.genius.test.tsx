@@ -25,4 +25,9 @@ describe('UploadPanel Genius CTA (P2)', () => {
     render(<UploadPanel onClose={noop} onSaved={noop} autoOpenLyrics pendingTrackId={101} pendingTrackTitle={null} />);
     expect(screen.queryByTestId('genius-lyrics-cta')).toBeNull();
   });
+
+  it('Genius CTA имеет класс пульсации (P3)', () => {
+    render(<UploadPanel onClose={noop} onSaved={noop} autoOpenLyrics pendingTrackId={101} pendingTrackTitle="Amy Winehouse - Back To Black" />);
+    expect(screen.getByTestId('genius-lyrics-cta').className).toContain('belive-genius-pulse');
+  });
 });

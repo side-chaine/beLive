@@ -70,6 +70,15 @@ describe('PortPanel · «проверить сейчас» (FP-N7)', () => {
     expect(pollNow).toHaveBeenCalledWith('h-q');
   });
 
+  it('в очереди кнопка подсказки называется «Сколько ещё?»', () => {
+    act(() => {
+      useMvsepStore.getState().addJob('h-q2', 7, 'track.wav', 'beLive');
+      useMvsepStore.getState().updateJobStatus('h-q2', 'queued');
+    });
+    render(<PortPanel onZip={noop} />);
+    expect(screen.getByText('Сколько ещё?')).toBeTruthy();
+  });
+
   it('в пустом Порте кнопки нет', () => {
     render(<PortPanel onZip={noop} />);
     expect(screen.queryByText('↻ проверить')).toBeNull();
@@ -215,11 +224,11 @@ describe('PortPanel · файл принимает вся панель, а не 
     }
   });
 
-  it('клик по «? что будет» не открывает выбор файла — кнопка остаётся кнопкой', () => {
+  it('клик по «Что будет?» не открывает выбор файла — кнопка остаётся кнопкой', () => {
     const click = vi.spyOn(HTMLInputElement.prototype, 'click').mockImplementation(() => {});
     try {
       render(<PortPanel onZip={noop} />);
-      fireEvent.click(screen.getByText('? что будет'));
+      fireEvent.click(screen.getByText('Что будет?'));
       expect(click).not.toHaveBeenCalled();
       expect(screen.getByText(/Стемы — это дорожки одного трека/)).toBeTruthy();
     } finally {
@@ -341,6 +350,12 @@ describe('PortPanel · доп. обработка вокала (lead/back)', () 
     expect(screen.getByTestId('back-split-cancel')).toBeTruthy();
     // main job = null: Порт остаётся в пустом состоянии
     expect(screen.getByText('кинь трек — разделю его на 7 дорожек')).toBeTruthy();
+  });
+
+  it('во время back-split карточка PortFacts остаётся (обложка/факты не пропадают)', () => {
+    addBackJob();
+    render(<PortPanel onZip={noop} />);
+    expect(screen.getByText('данных о треке не нашлось')).toBeTruthy();
   });
 
   it('кнопка «Отменить» зовёт cancelBackSplit(trackId)', () => {

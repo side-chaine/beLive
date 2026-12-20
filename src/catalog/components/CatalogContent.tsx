@@ -5,6 +5,7 @@ import { useTrackStore } from '../../stores/track.store';
 import { useCatalogStore } from '../store/catalog.store';
 import { useGhostStore } from '../../stores/ghost.store';
 import { useUserProfileStore } from '../../stores/user-profile.store';
+import { useMvsepStore } from '../../stores/mvsep.store';
 import { parseTrackName } from '../types';
 import { T, IB } from '../theme';
 import { GhostTrackCard } from './GhostTrackCard';
@@ -166,6 +167,7 @@ interface CatalogContentProps {
 
 export function CatalogContent({ handleZip, play, del }: CatalogContentProps) {
   const tracks = useTrackStore(s => s.tracksMeta);
+  const activeJobs = useMvsepStore(s => s.activeJobs);
   const currentIdx = useTrackStore(s => s.currentTrackIndex);
   const searchQuery = useCatalogStore(s => s.searchQuery);
   const setSearchQuery = useCatalogStore(s => s.setSearchQuery);
@@ -441,6 +443,10 @@ export function CatalogContent({ handleZip, play, del }: CatalogContentProps) {
           <div style={{ color: T.mute, fontSize: 11, padding: 12 }}>Нет треков</div>
         ) : (
           filtered.map((t, i) => {
+            const pending = t.mvsepStatus === 'processing';
+            const backRunning = [...activeJobs.values()].some(
+              (j) => j.kind === 'back' && String(j.trackId) === String(t.id),
+            );
             const a = t.index === currentIdx;
             const p = parseTrackName(t.title || '');
             const lb = p.artist ? `${p.artist} — ${p.title}` : p.title || `Track ${t.index + 1}`;
@@ -449,12 +455,14 @@ export function CatalogContent({ handleZip, play, del }: CatalogContentProps) {
             return (
               <div
                 key={t.id ?? i}
-                role="button"
-                tabIndex={0}
-                aria-label={`Воспроизвести ${lb}`}
-                className="bl-track-row"
-                onClick={() => play(t.index)}
+                role={pending ? undefined : 'button'}
+                tabIndex={pending ? -1 : 0}
+                aria-disabled={pending || undefined}
+                aria-label={pending ? `${lb} — обрабатывается` : `Воспроизвести ${lb}`}
+                className={`bl-track-row${pending ? ' bl-track-row-pending' : ''}`}
+                onClick={() => { if (pending) {return;} play(t.index); }}
                 onKeyDown={(e) => {
+                  if (pending) {return;}
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
                     play(t.index);
@@ -463,7 +471,7 @@ export function CatalogContent({ handleZip, play, del }: CatalogContentProps) {
                 style={{
                   display: 'flex', alignItems: 'center', padding: '6px 10px', borderRadius: T.r,
                   marginBottom: 2, background: a ? T.orangeD : T.surface,
-                  border: `1px solid ${a ? T.orange + '22' : T.border}`, cursor: 'pointer',
+                  border: `1px solid ${a ? T.orange + '22' : T.border}`, cursor: pending ? 'default' : 'pointer',
                 }}
               >
                 <span className="bl-track-cover">
@@ -478,7 +486,21 @@ export function CatalogContent({ handleZip, play, del }: CatalogContentProps) {
                 >
                   {a && '▶ '}{lb}
                 </span>
+                {pending && (
+                  <span style={{
+                    marginLeft: 6, fontSize: 10, color: '#9a9a9a', flexShrink: 0,
+                    animation: 'bl-pending-breathe 1.6s ease-in-out infinite',
+                  }}>обработка…</span>
+                )}
+                {!pending && backRunning && (
+                  <span style={{
+                    fontSize: 9, fontWeight: 700, padding: '2px 5px', borderRadius: 3,
+                    border: '1px solid #81ecec66', color: '#81ecec', letterSpacing: '0.05em',
+                    flexShrink: 0, marginLeft: 6, animation: 'bl-pending-breathe 1.6s ease-in-out infinite',
+                  }}>Back Vocal…</span>
+                )}
                 {(() => {
+                  if (pending) {return null;}
                   const tc = (window as any).trackCatalog;
                   const ft = tc?.tracks?.find((tr: any) => String(tr.id) === String(t.id));
                   const sc = ft?.stemsData ? Object.keys(ft.stemsData).length : 0;
@@ -490,7 +512,7 @@ export function CatalogContent({ handleZip, play, del }: CatalogContentProps) {
                   return null;
                 })()}
                 <div className="bl-track-actions">
-                  {!inMy && <IB c={T.green} onClick={(e) => { e.stopPropagation(); useCatalogStore.getState().addToMyMusic(Number(t.id)); }}>+</IB>}
+                  {!inMy && !pending && <IB c={T.green} onClick={(e) => { e.stopPropagation(); useCatalogStore.getState().addToMyMusic(Number(t.id)); }}>+</IB>}
                   <IB c={T.red} onClick={(e) => { e.stopPropagation(); del(t.id, lb); }}>✕</IB>
                 </div>
               </div>

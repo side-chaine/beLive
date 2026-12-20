@@ -36,6 +36,8 @@ export function UploadPanel({ onClose, onSaved, autoOpenLyrics, pendingTrackId, 
     lyrics: null,
   });
   const [saving, setSaving] = useState(false);
+  const [accepting, setAccepting] = useState(false);
+  const acceptingRef = useRef(false);
   const [showLyricsPaste, setShowLyricsPaste] = useState(false);
   const [pastedText, setPastedText] = useState('');
   const [lyricsFontSize, setLyricsFontSize] = useState(14);
@@ -123,6 +125,15 @@ export function UploadPanel({ onClose, onSaved, autoOpenLyrics, pendingTrackId, 
         50% { background-position: 100% 50%; }
         100% { background-position: 0% 50%; }
       }
+      @keyframes beLiveGeniusPulse {
+        0%, 100% { box-shadow: 0 6px 20px rgba(255, 207, 0, 0.30); filter: brightness(1); }
+        50% { box-shadow: 0 6px 30px rgba(255, 207, 0, 0.60); filter: brightness(1.06); }
+      }
+      .belive-genius-pulse { animation: beLiveGeniusPulse 2.6s ease-in-out infinite; }
+      .belive-genius-pulse:hover { animation-play-state: paused; }
+      @media (prefers-reduced-motion: reduce) { .belive-genius-pulse { animation: none; } }
+      .belive-accept-btn { transition: transform .08s ease, filter .08s ease; }
+      .belive-accept-btn:active:not(:disabled) { transform: scale(.95); filter: brightness(.9); }
     `;
     document.head.appendChild(style);
   }, []);
@@ -366,6 +377,7 @@ export function UploadPanel({ onClose, onSaved, autoOpenLyrics, pendingTrackId, 
             }}>
               <a
                 data-testid="genius-lyrics-cta"
+                className="belive-genius-pulse"
                 href={`https://genius.com/search?q=${encodeURIComponent(sanitizeTrackTitleForSearch(pendingTrackTitle || ''))}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -485,6 +497,10 @@ export function UploadPanel({ onClose, onSaved, autoOpenLyrics, pendingTrackId, 
             </button>
             <button
               onClick={async () => {
+                if (acceptingRef.current) {return;}
+                acceptingRef.current = true;
+                setAccepting(true);
+                try {
                 if (pastedText.trim()) {
                   if (pendingTrackId) {
                     const _t0 = import.meta.env.DEV ? performance.now() : 0;
@@ -758,13 +774,18 @@ export function UploadPanel({ onClose, onSaved, autoOpenLyrics, pendingTrackId, 
                 }
                 setShowLyricsPaste(false);
                 setPastedText('');
+                } finally {
+                  acceptingRef.current = false;
+                  setAccepting(false);
+                }
               }}
-              disabled={!pastedText.trim()}
+              disabled={!pastedText.trim() || accepting}
+              className="belive-accept-btn"
               style={{
-                background: pastedText.trim() ? '#FF8C00' : '#333',
+                background: accepting ? '#c97500' : pastedText.trim() ? '#FF8C00' : '#333',
                 border: 'none',
                 color: '#fff',
-                cursor: pastedText.trim() ? 'pointer' : 'default',
+                cursor: accepting ? 'default' : pastedText.trim() ? 'pointer' : 'default',
                 fontSize: 13,
                 padding: '8px 24px',
                 borderRadius: 8,

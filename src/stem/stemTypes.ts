@@ -143,7 +143,7 @@ export interface StemDefinition {
   role: StemRole;
   /** Human-readable label for UI: 'Drums', 'Bass', 'Lead Vocal', etc. */
   label: string;
-  /** Short label for compact UI: 'Drm', 'Bas', 'Vox', etc. */
+  /** Short label for compact UI: 'Drm', 'Bas', 'Voc', etc. */
   shortLabel?: string;
   /** CSS color for channel strip accent */
   color?: string;
@@ -167,7 +167,7 @@ export const BUILTIN_STEMS: Readonly<Record<string, StemDefinition>> = {
     id: 'vocals',
     role: 'vocal',
     label: 'Vocal',
-    shortLabel: 'Vox',
+    shortLabel: 'Voc',
     color: '#4f8bff',
   },
   drums: {
@@ -202,7 +202,7 @@ export const BUILTIN_STEMS: Readonly<Record<string, StemDefinition>> = {
     id: 'backing',
     role: 'backing',
     label: 'Back Vocal',
-    shortLabel: 'BVox',
+    shortLabel: 'Back',
     color: '#81ecec',
   },
   other: {
