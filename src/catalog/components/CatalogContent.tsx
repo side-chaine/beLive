@@ -494,9 +494,11 @@ export function CatalogContent({ handleZip, play, del }: CatalogContentProps) {
                 )}
                 {!pending && backRunning && (
                   <span style={{
-                    fontSize: 9, fontWeight: 700, padding: '2px 5px', borderRadius: 3,
-                    border: '1px solid #81ecec66', color: '#81ecec', letterSpacing: '0.05em',
-                    flexShrink: 0, marginLeft: 6, animation: 'bl-pending-breathe 1.6s ease-in-out infinite',
+                    fontSize: 11.5, fontWeight: 800, padding: '4px 10px', borderRadius: 5,
+                    border: '1.5px solid rgba(129,236,236,0.65)', color: '#81ecec',
+                    background: 'rgba(129,236,236,0.10)', letterSpacing: '0.03em',
+                    flexShrink: 0, marginLeft: 8, boxShadow: '0 0 10px rgba(129,236,236,0.25)',
+                    animation: 'bl-pending-breathe 1.6s ease-in-out infinite',
                   }}>Back Vocal…</span>
                 )}
                 {(() => {
@@ -507,7 +509,6 @@ export function CatalogContent({ handleZip, play, del }: CatalogContentProps) {
                   const slug = slugify(t.title || '');
                   const inTg = tgTracks.some(tg => tg.slug === slug);
                   if (inTg) {return <span style={{ fontSize: 9, fontWeight: 700, padding: '2px 5px', borderRadius: 3, border: '1px solid #A855F766', color: '#A855F7', letterSpacing: '0.05em', flexShrink: 0, marginLeft: 6 }}>☁</span>;}
-                  if (sc > 2) {return <span style={{ fontSize: 9, fontWeight: 700, padding: '2px 5px', borderRadius: 3, border: '1px solid #4CAF5066', color: '#4CAF50', letterSpacing: '0.05em', flexShrink: 0, marginLeft: 6 }}>‹ FULL ›</span>;}
                   if (ft?.vocalsData || sc === 2) {return <span style={{ fontSize: 9, fontWeight: 700, padding: '2px 5px', borderRadius: 3, border: '1px solid #FF8C0066', color: '#FF8C00', letterSpacing: '0.05em', flexShrink: 0, marginLeft: 6 }}>‹ DUO ›</span>;}
                   return null;
                 })()}
