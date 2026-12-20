@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import {
   classifyStemFromFilename,
   isExplicitInstrumentalName,
@@ -6,6 +6,7 @@ import {
   getFileNameWithoutExtension,
   getFileExtension,
   getBaseNameFromPath,
+  createMvsepPlaceholder,
 } from '../upload.service';
 
 describe('upload.service — чистые функции', () => {
@@ -197,5 +198,34 @@ describe('upload.service — чистые функции', () => {
     it('handles paths with multiple slashes', () => {
       expect(getBaseNameFromPath('/a/b/c/d/e/file.mp3')).toBe('file.mp3');
     });
+  });
+});
+
+describe('createMvsepPlaceholder', () => {
+  it('сохраняет placeholder и кидает mvsep-placeholder-created + tracks-changed', async () => {
+    const saveTrack = vi.fn(async (t: any) => ({ ...t, id: 424242 }));
+    (window as any).idbService = { saveTrack };
+    const placeholderEvents: any[] = [];
+    const tracksChangedEvents: any[] = [];
+    const onPlaceholder = (e: Event) => placeholderEvents.push((e as CustomEvent).detail);
+    const onTracksChanged = (e: Event) => tracksChangedEvents.push((e as CustomEvent).detail);
+    document.addEventListener('mvsep-placeholder-created', onPlaceholder);
+    document.addEventListener('tracks-changed', onTracksChanged);
+    try {
+      const id = await createMvsepPlaceholder('Amy Winehouse - Back To Black.mp3', 'h1', 'beLive');
+      expect(id).toBe(424242);
+      expect(placeholderEvents).toHaveLength(1);
+      expect(placeholderEvents[0]).toEqual({
+        trackId: 424242,
+        title: 'Amy Winehouse - Back To Black',
+        fileName: 'Amy Winehouse - Back To Black.mp3',
+      });
+      expect(tracksChangedEvents.some(d => d?.source === 'mvsep-placeholder')).toBe(true);
+      expect(saveTrack).toHaveBeenCalledTimes(1);
+    } finally {
+      delete (window as any).idbService;
+      document.removeEventListener('mvsep-placeholder-created', onPlaceholder);
+      document.removeEventListener('tracks-changed', onTracksChanged);
+    }
   });
 });

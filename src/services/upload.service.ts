@@ -1174,6 +1174,12 @@ export async function createMvsepPlaceholder(
     })
   );
 
+  document.dispatchEvent(
+    new CustomEvent('mvsep-placeholder-created', {
+      detail: { trackId: saved.id, title: trackTitle, fileName },
+    })
+  );
+
   return saved.id;
 }
 
