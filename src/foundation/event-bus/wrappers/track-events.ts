@@ -24,6 +24,7 @@ async function syncFromIDB(): Promise<void> {
       title: t.title,
       coverArtUrl: t.coverArtUrl || null,
       coverTheme: t.coverTheme || null,
+      mvsepStatus: t.mvsepStatus ?? null,
       index: i,
     }))
     const idx = Number((window as any).trackCatalog?.currentTrackIndex ?? -1)
@@ -53,6 +54,7 @@ export function initTrackEvents(): () => void {
         title: t.title,
         coverArtUrl: t.coverArtUrl || null,
         coverTheme: t.coverTheme || null,
+        mvsepStatus: t.mvsepStatus ?? null,
         index: i,
       }))
       const idx = Number((window as any).trackCatalog?.currentTrackIndex ?? -1)

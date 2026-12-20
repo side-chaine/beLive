@@ -26,6 +26,25 @@
   100% { opacity: 0.7; }
 }
 
+@keyframes bl-pending-breathe {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.bl-track-row-pending {
+  cursor: default;
+  animation: bl-pending-breathe 1.6s ease-in-out infinite;
+}
+.bl-track-row-pending:hover {
+  background-color: rgba(255, 255, 255, .035) !important;
+  border-color: rgba(255, 255, 255, .07) !important;
+}
+.bl-track-row-pending:active { transform: none; }
+.bl-track-row-pending:hover .bl-track-cover::after,
+.bl-track-row-pending:hover .bl-track-play { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .bl-track-row-pending { animation: none; }
+}
+
 @keyframes bl-tg-pulse {
   0%   { background-position: 200% 0%; }
   100% { background-position: -200% 0%; }

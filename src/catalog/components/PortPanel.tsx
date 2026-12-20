@@ -280,7 +280,7 @@ export function PortPanel({ onZip, zipBusy, zipProgress = 0 }: Props) {
    * ниже, в Пульте: человек целился в неё и получал тишину.
    */
   const onPanelClick = (e: React.MouseEvent) => {
-    // Кнопки внутри Пульта («? что будет») нажимаются сами, файл не открывают.
+    // Кнопки внутри Пульта («Что будет?») нажимаются сами, файл не открывают.
     if ((e.target as HTMLElement)?.closest?.('button')) {return;}
     openPicker();
   };
@@ -318,7 +318,10 @@ export function PortPanel({ onZip, zipBusy, zipProgress = 0 }: Props) {
   const steps = job ? stepValues(job) : busy ? ['…', '—', '—', '—'] : null;
   const timer = job ? getElapsedString(job.submittedAt) : '';
   // Имя файла в шапке Пульта: у джобы своё, у принятого-но-ещё-не-отправленного — своё.
-  const fileName = job ? (job.fileName || 'трек') : (picked?.name ?? '');
+  const factsFileName = job && job.status !== 'done'
+    ? (job.fileName || 'трек')
+    : (backJob ? (backJob.fileName || 'трек') : null);
+  const fileName = job ? (job.fileName || 'трек') : (picked?.name ?? (backJob?.fileName || ''));
   const fileSize = !job && picked ? humanSize(picked.size) : '';
 
   const statusText = (() => {
@@ -625,7 +628,7 @@ export function PortPanel({ onZip, zipBusy, zipProgress = 0 }: Props) {
                 background: 'transparent', border: `1px solid ${T.border2}`, color: '#9a9a9a',
                 fontSize: 11.5, padding: '5px 10px', borderRadius: 6, cursor: 'pointer', flex: '0 0 auto',
               }}
-            >{hint ? '×' : '? что будет'}</button>
+            >{hint ? '×' : 'Что будет?'}</button>
           )}
           {job && (job.status === 'queued' || job.status === 'processing') && (
             <button
@@ -644,14 +647,14 @@ export function PortPanel({ onZip, zipBusy, zipProgress = 0 }: Props) {
                 background: 'transparent', border: `1px solid ${T.border2}`, color: '#9a9a9a',
                 fontSize: 11.5, padding: '5px 10px', borderRadius: 6, cursor: 'pointer', flex: '0 0 auto',
               }}
-            >{hint ? '×' : '? сколько ещё'}</button>
+            >{hint ? '×' : 'Сколько ещё?'}</button>
           )}
         </div>
       </div>
 
-      {/* Пока идёт разделение — то, что уже можно знать о треке. */}
-      {job && job.status !== 'done' && (
-        <PortFacts fileName={job.fileName} facts={facts} pending={factsPending} />
+      {/* Пока идёт разделение (или доп. обработка вокала) — то, что уже можно знать о треке. */}
+      {factsFileName && (
+        <PortFacts fileName={factsFileName} facts={facts} pending={factsPending} />
       )}
     </div>
   );
