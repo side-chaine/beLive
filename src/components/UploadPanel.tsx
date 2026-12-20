@@ -354,32 +354,46 @@ export function UploadPanel({ onClose, onSaved, autoOpenLyrics, pendingTrackId, 
             </div>
           </div>
 
-          {/* TC-GENIUS-001: Genius link block */}
+          {/* TC-GENIUS-001: крупная primary-кнопка Genius (P2) */}
           {pendingTrackTitle && (
             <div style={{
-              padding: '8px 16px',
+              padding: '14px 16px',
               borderBottom: '1px solid rgba(255,255,255,0.06)',
               display: 'flex',
+              flexDirection: 'column',
               alignItems: 'center',
-              gap: 8,
-              fontSize: 13,
-              color: 'rgba(255,255,255,0.5)',
+              gap: 6,
             }}>
-              <span>Найди текст на</span>
               <a
+                data-testid="genius-lyrics-cta"
                 href={`https://genius.com/search?q=${encodeURIComponent(sanitizeTrackTitleForSearch(pendingTrackTitle || ''))}`}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`Найти текст на Genius: ${pendingTrackTitle}`}
                 style={{
-                  color: '#ffcf00', // Genius yellow
-                  fontWeight: 700,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 10,
+                  width: '100%',
+                  maxWidth: 420,
+                  minHeight: 52,
+                  padding: '12px 24px',
+                  boxSizing: 'border-box',
+                  background: '#ffcf00',
+                  color: '#111',
+                  borderRadius: 12,
                   textDecoration: 'none',
+                  fontWeight: 800,
+                  fontSize: 18,
                   letterSpacing: '0.5px',
+                  boxShadow: '0 6px 20px rgba(255, 207, 0, 0.35)',
                 }}
               >
-                ✦ Genius
+                <span>✦ Genius</span>
+                <span style={{ fontSize: 14, fontWeight: 700 }}>— ТЫК →</span>
               </a>
-              <span style={{ opacity: 0.4, fontSize: 11, marginLeft: 4 }}>
+              <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.5)' }}>
                 {pendingTrackTitle}
               </span>
             </div>

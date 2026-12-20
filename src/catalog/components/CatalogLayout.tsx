@@ -14,6 +14,7 @@ import { CatalogContent } from './CatalogContent';
 import { PortPanel } from './PortPanel';
 import { T, colBase, IB, NB } from '../theme';
 import { AvatarEngine } from '../../avatar/AvatarEngine';
+import { wasLyricsPrompted, markLyricsPrompted } from '../lyricsPrompt';
 
 interface Props { color: string; onClose: () => void; } // deploy-force
 
@@ -95,17 +96,36 @@ export function CatalogLayout({ color, onClose }: Props) {
   useEffect(() => {
     const handler = (e: Event) => {
       const d = (e as CustomEvent).detail;
-      if (!d.hasLyrics) {
-        setPendingLyricsTrackId(d.trackId);
-        setPendingLyricsTitle(d.title || '');
-        setShowManual(true);
-        goToUpload();
-      } else {
+      if (!d) { return; }
+      if (d.hasLyrics) {
         setActiveFeedColumn(1);
+        return;
       }
+      if (wasLyricsPrompted(d.trackId)) { return; }
+      markLyricsPrompted(d.trackId);
+      setPendingLyricsTrackId(d.trackId);
+      setPendingLyricsTitle(d.title || '');
+      setShowManual(true);
+      goToUpload();
     };
     document.addEventListener('track-saved', handler);
     return () => document.removeEventListener('track-saved', handler);
+  }, [goToUpload]);
+
+  // P2: placeholder готов сразу после submit — модалку текста показываем не дожидаясь стемов.
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const d = (e as CustomEvent).detail;
+      if (!d || d.trackId == null) { return; }
+      if (wasLyricsPrompted(d.trackId)) { return; }
+      markLyricsPrompted(d.trackId);
+      setPendingLyricsTrackId(d.trackId);
+      setPendingLyricsTitle(d.title || '');
+      setShowManual(true);
+      goToUpload();
+    };
+    document.addEventListener('mvsep-placeholder-created', handler);
+    return () => document.removeEventListener('mvsep-placeholder-created', handler);
   }, [goToUpload]);
 
   const play = useCallback((index: number) => {
