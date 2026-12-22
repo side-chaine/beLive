@@ -8,6 +8,8 @@ import { T } from '../theme';
 import { parseTrackName } from '../types';
 import { CamelotWheel } from './CamelotWheel';
 import { CAMELOT_NAMES_RU, camelotViewMode } from '../camelot-wheel';
+import { useTrackStats } from '../hooks/useTrackStats';
+import { formatLastDay } from '../../services/practice-journal/aggregate';
 import { isTrackAnalysisPending, subscribeAnalysisQueue } from '../../services/audio-analysis-queue.service';
 import { BackSplitControl } from './BackSplitControl';
 
@@ -32,6 +34,8 @@ export function TrackCard({ selectedTrackId, onDelete }: Props) {
     subscribeAnalysisQueue,
     () => selectedTrackId != null && isTrackAnalysisPending(selectedTrackId),
   );
+  // C2 P2: реальные счётчики практики (owner-scoped журнал)
+  const stats = useTrackStats(selectedTrackId != null ? String(selectedTrackId) : null);
 
   if (!track) {
     return (
@@ -111,23 +115,25 @@ export function TrackCard({ selectedTrackId, onDelete }: Props) {
         <div className="bl-practice-title">МОЯ ПРАКТИКА</div>
         <div className="bl-practice-grid">
           <div className="bl-practice-tile">
-            <span className="bl-practice-value" data-testid="practice-minutes">—</span>
+            <span className="bl-practice-value" data-testid="practice-minutes">{stats && stats.minutes > 0 ? String(stats.minutes) : '—'}</span>
             <span className="bl-practice-label">всего с треком</span>
           </div>
           <div className="bl-practice-tile">
-            <span className="bl-practice-value" data-testid="practice-runs">—</span>
+            <span className="bl-practice-value" data-testid="practice-runs">{stats && stats.runs > 0 ? String(stats.runs) : '—'}</span>
             <span className="bl-practice-label">прогонов</span>
           </div>
           <div className="bl-practice-tile">
-            <span className="bl-practice-value" data-testid="practice-blocks">—</span>
+            <span className="bl-practice-value" data-testid="practice-blocks">{stats && stats.blocksTotal > 0 ? `${stats.blocksDone ?? 0} из ${stats.blocksTotal}` : '—'}</span>
             <span className="bl-practice-label">блоков освоено</span>
           </div>
           <div className="bl-practice-tile">
-            <span className="bl-practice-value" data-testid="practice-last">—</span>
+            <span className="bl-practice-value" data-testid="practice-last">{stats?.lastDay ? formatLastDay(stats.lastDay) : '—'}</span>
             <span className="bl-practice-label">последний раз</span>
           </div>
         </div>
-        <div className="bl-practice-hint" data-testid="practice-hint">Статистика появится после входа</div>
+        <div className="bl-practice-hint" data-testid="practice-hint">
+          {stats && (stats.minutes > 0 || stats.runs > 0 || stats.lastDay !== null) ? '' : 'Статистика появится после первой репетиции'}
+        </div>
       </div>
       <div className="bl-track-card-back" data-testid="track-card-back">
         <BackSplitControl meta={track} backRunning={backRunning} trackLabel={label} />

@@ -149,3 +149,67 @@ export function lastSession(sessions: SessionRecord[]): ContinueTarget | null {
   };
 }
 
+// ─── C2 P2: статистика по одному треку (Track Card) ───
+
+export interface TrackStats {
+  minutes: number;
+  runs: number;
+  lastAt: number | null;
+  lastDay: string | null;
+  blocksDone: number | null;
+  blocksTotal: number;
+}
+
+/** Учитываемая сессия трека: закрытая, с проходами ИЛИ репетиция ≥ 60 с (reachedFull считается в runs). */
+function isCountedTrackSession(s: SessionRecord, trackId: string): boolean {
+  if (s.trackId !== trackId) {return false;}
+  if (s.status === 'open' || s.status === 'cancelled') {return false;}
+  if (s.passes > 0) {return true;}
+  return s.source === 'rehearsal' && s.durationMs >= MIN_MS;
+}
+
+/** Минуты/прогоны/последний раз/блоки освоено по треку. */
+export function trackStats(
+  sessions: SessionRecord[],
+  passes: PassRecord[],
+  trackId: string,
+  blocks: Array<{ id: string }>,
+): TrackStats {
+  const counted = sessions.filter((s) => isCountedTrackSession(s, trackId));
+  const minutes = Math.round(counted.reduce((sum, s) => sum + s.durationMs, 0) / MIN_MS);
+  const runs = counted.filter((s) => s.passes > 0 || s.reachedFull === true).length;
+
+  let lastAt: number | null = null;
+  for (const s of counted) {
+    const at = atOf(s);
+    if (lastAt === null || at > lastAt) {lastAt = at;}
+  }
+
+  const blocksTotal = blocks.length;
+  let blocksDone: number | null = null;
+  if (blocksTotal > 0) {
+    const sessionIds = new Set(counted.map((s) => s.id));
+    blocksDone = blocks.filter((b) =>
+      passes.some((p) => p.blockId === b.id && p.rate >= 1.0 && sessionIds.has(p.sessionId)),
+    ).length;
+  }
+
+  return {
+    minutes,
+    runs,
+    lastAt,
+    lastDay: lastAt === null ? null : localDay(new Date(lastAt)),
+    blocksDone,
+    blocksTotal,
+  };
+}
+
+/** «сегодня» / «вчера» / DD.MM для локального дня YYYY-MM-DD. */
+export function formatLastDay(day: string, now: number = Date.now()): string {
+  const today = localDay(new Date(now));
+  if (day === today) {return 'сегодня';}
+  if (day === shiftDay(today, -1)) {return 'вчера';}
+  const [, month, date] = day.split('-');
+  return `${date}.${month}`;
+}
+
