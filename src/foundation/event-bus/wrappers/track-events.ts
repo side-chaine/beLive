@@ -12,21 +12,31 @@
 import { eventBus } from '../event-bus'
 import { EventBusChannel, Subscription } from '../types'
 import { useTrackStore } from '../../../stores/track.store'
+import type { TrackMeta } from '../../../stores/track.store'
 import { getAllTracks } from '../../../services/idb.service'
+
+/** P8-01: единый маппинг IDB-записи → TrackMeta (cold-start и tracks-changed). */
+function toTrackMeta(t: any, i: number): TrackMeta {
+  return {
+    id: String(t.id ?? ''),
+    title: t.title,
+    coverArtUrl: t.coverArtUrl || null,
+    coverTheme: t.coverTheme || null,
+    mvsepStatus: t.mvsepStatus ?? null,
+    hasVocals: !!(t.vocalsData && t.vocalsData.byteLength > 0),
+    hasLead: !!(t.leadData && t.leadData.byteLength > 0),
+    hasBacking: !!(t.stemsData && t.stemsData.backing),
+    backSplitStatus: t.backSplit?.status ?? null,
+    index: i,
+  };
+}
 
 /** Прочитать IDB и обновить store */
 async function syncFromIDB(): Promise<void> {
   try {
     const tracks = await getAllTracks()
     if (!Array.isArray(tracks) || tracks.length === 0) {return}
-    const tracksMeta = tracks.map((t: any, i: number) => ({
-      id: String(t.id ?? ''),
-      title: t.title,
-      coverArtUrl: t.coverArtUrl || null,
-      coverTheme: t.coverTheme || null,
-      mvsepStatus: t.mvsepStatus ?? null,
-      index: i,
-    }))
+    const tracksMeta = tracks.map(toTrackMeta);
     const idx = Number((window as any).trackCatalog?.currentTrackIndex ?? -1)
     useTrackStore.setState({
       tracksMeta,
@@ -49,14 +59,7 @@ export function initTrackEvents(): () => void {
   subs.push(eventBus.subscribe(EventBusChannel.Catalog, 'tracks-changed', async () => {
     try {
       const tracks = await getAllTracks()
-      const tracksMeta = tracks.map((t: any, i: number) => ({
-        id: String(t.id ?? ''),
-        title: t.title,
-        coverArtUrl: t.coverArtUrl || null,
-        coverTheme: t.coverTheme || null,
-        mvsepStatus: t.mvsepStatus ?? null,
-        index: i,
-      }))
+      const tracksMeta = tracks.map(toTrackMeta);
       const idx = Number((window as any).trackCatalog?.currentTrackIndex ?? -1)
       useTrackStore.setState({
         tracksMeta,
