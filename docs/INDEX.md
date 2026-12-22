@@ -1,7 +1,7 @@
 # beLive — Index of docs (R-3, generated)
 
 > Сгенерировано скриптом `scripts/gen-doc-index.mjs` из `team-m/DOC-CENSUS.yaml` (census = единственный источник; правки индекса руками запрещены — правь census).
-> Публичных LIVING: 81 · публичных HISTORY: 94 · приватных (vault/, agents-only): 73.
+> Публичных LIVING: 82 · публичных HISTORY: 94 · приватных (vault/, agents-only): 73.
 
 ## LIVING (public)
 - [docs/007-SPEC-STATUS.md](docs/007-SPEC-STATUS.md)
@@ -26,7 +26,7 @@
 - [docs/architecture/exercises-system.md](docs/architecture/exercises-system.md)
 - [docs/architecture/feed-social-v2.md](docs/architecture/feed-social-v2.md)
 - [docs/architecture/init-registry.md](docs/architecture/init-registry.md)
-- [docs/architecture/lrc-parser-service.md](docs/architecture/lrc-parser-service.md) (историческое: снесено 71fcc4b)
+- [docs/architecture/lrc-parser-service.md](docs/architecture/lrc-parser-service.md)
 - [docs/architecture/marker-system-spec.md](docs/architecture/marker-system-spec.md)
 - [docs/architecture/metrics-system.md](docs/architecture/metrics-system.md)
 - [docs/architecture/performance-quality-system.md](docs/architecture/performance-quality-system.md)
@@ -85,6 +85,7 @@
 - [docs/operations/context/013-HANDOFF-NEW-ARCHITECT.md](docs/operations/context/013-HANDOFF-NEW-ARCHITECT.md)
 - [docs/sessions/2026-06-14-evening.md](docs/sessions/2026-06-14-evening.md)
 - [docs/telegram/bot-catalog-integration.md](docs/telegram/bot-catalog-integration.md)
+- [docs/versions/HARMONIC-CATALOG-V2.1.md](docs/versions/HARMONIC-CATALOG-V2.1.md)
 
 ## HISTORY (public lineage — надгробия читаются в файлах)
 - [history/02-PROGRAM-ROADMAP.md](history/02-PROGRAM-ROADMAP.md)
