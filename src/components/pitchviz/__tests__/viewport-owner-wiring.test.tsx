@@ -3,6 +3,7 @@
 // поверхность больше не меняет режим сама, а Play / кнопка / смена трека отпускают пин.
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import type { F1ReferenceInput } from '../../../sandbox702/pitchline/f1-source'
 
 let fsProps: any = null
 let canvasProps: any = null
@@ -10,10 +11,10 @@ let canvasProps: any = null
 const precompute = {
   current: {
     trackId: 'T', generation: 1, status: 'ready', progress: 100,
-    reference: null as any, error: null, fromCache: false,
+    reference: null as F1ReferenceInput | null, error: null, fromCache: false,
   },
 }
-const live = { current: null as any }
+const live = { current: null }
 
 vi.mock('../PitchCanvas', () => ({
   PitchCanvas: (p: any) => { canvasProps = p; return null },
@@ -42,7 +43,7 @@ const f1Ref = (url: string, generation = 1) => ({
 })
 
 const setReady = (trackId: string, generation: number, vocalsUrl: string | null) => {
-  ;(window as any).__belive = {
+  ;(window as unknown as { __belive?: { trackUrlsReady?: { trackId: string; generation: number; instrumentalUrl: string | null; vocalsUrl: string | null } } }).__belive = {
     trackUrlsReady: { trackId, generation, instrumentalUrl: null, vocalsUrl },
   }
 }
@@ -65,12 +66,12 @@ beforeEach(() => {
     reference: f1Ref('blob:T'), error: null, fromCache: false,
   }
   setReady('T', 1, 'blob:T')
-  useTrackStore.setState({ currentTrack: { id: 'T', index: 0 } as any })
+  useTrackStore.setState({ currentTrack: { id: 'T', index: 0 } as unknown as NonNullable<ReturnType<typeof useTrackStore.getState>['currentTrack']> })
   usePlateStore.setState({ position: 'left' })
   useAudioStore.setState({ isPlaying: false })
   window.history.pushState({}, '', '/')
 
-  ;(globalThis as any).ResizeObserver = class { observe() {} unobserve() {} disconnect() {} }
+  ;globalThis.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} } as unknown as typeof ResizeObserver
   vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
     width: 800, height: 240, top: 0, left: 0, right: 800, bottom: 240, x: 0, y: 0,
     toJSON() { return this },
@@ -147,7 +148,7 @@ describe('C-05 · viewport owner wiring', () => {
     act(() => { fsProps.viewport.focusAt(3) })
     expect(fsProps.viewport.isPinned()).toBe(true)
 
-    act(() => { useTrackStore.setState({ currentTrack: { id: 'other', index: 1 } as any }) })
+    act(() => { useTrackStore.setState({ currentTrack: { id: 'other', index: 1 } as unknown as NonNullable<ReturnType<typeof useTrackStore.getState>['currentTrack']> }) })
     expect(fsProps.viewport.isPinned()).toBe(false)
   })
 })

@@ -1,5 +1,6 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import type { F1ReferenceInput } from '../../../sandbox702/pitchline/f1-source'
 
 // C-01 FINAL WIRING: монтируем НАСТОЯЩИЙ RehearsalRail и смотрим, какие props он
 // реально отдаёт поверхностям. В отличие от rail-to-canvas-arbitration (там тест сам
@@ -9,16 +10,18 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 // Прод-код не меняется: мокаются только внешние для рейла модули (сами поверхности,
 // F1-precompute и живой фид), а сторы настраиваются через публичный setState.
 
+type CapturedProps = { explicitPayload?: unknown; f1Reference?: unknown; presentationMode?: string }
+
 const captured = {
-  compact: [] as any[],
-  fullscreen: [] as any[],
+  compact: [] as CapturedProps[],
+  fullscreen: [] as CapturedProps[],
   precompute: {
     current: {
       trackId: 'T', generation: 1, status: 'ready', progress: 100,
-      reference: null as any, error: null, fromCache: false,
+      reference: null as F1ReferenceInput | null, error: null, fromCache: false,
     },
   },
-  live: { current: null as any },
+  live: { current: null },
 }
 
 vi.mock('../PitchCanvas', () => ({
@@ -49,7 +52,7 @@ const f1Ref = (url: string, generation = 1) => ({
 })
 
 const setReady = (trackId: string, generation: number, vocalsUrl: string | null) => {
-  ;(window as any).__belive = {
+  ;(window as unknown as { __belive?: { trackUrlsReady?: { trackId: string; generation: number; instrumentalUrl: string | null; vocalsUrl: string | null } } }).__belive = {
     trackUrlsReady: { trackId, generation, instrumentalUrl: null, vocalsUrl },
   }
 }
@@ -67,7 +70,7 @@ beforeEach(() => {
   usePlateStore.setState({ position: 'left' })
   window.history.pushState({}, '', '/')
 
-  ;(globalThis as any).ResizeObserver = class { observe() {} unobserve() {} disconnect() {} }
+  ;globalThis.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} } as unknown as typeof ResizeObserver
   vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
     width: 800, height: 240, top: 0, left: 0, right: 800, bottom: 240, x: 0, y: 0,
     toJSON() { return this },
@@ -99,7 +102,7 @@ describe('C-01 · RehearsalRail wiring (настоящий mount)', () => {
     window.history.pushState({}, '', '/?pvizFix')
     await renderRail()
 
-    const props = captured.compact.at(-1)
+    const props = captured.compact.at(-1)!
     expect(props).toBeTruthy()
     expect(props.explicitPayload == null).toBe(false)
     expect(props.f1Reference).toBeNull()
@@ -108,10 +111,10 @@ describe('C-01 · RehearsalRail wiring (настоящий mount)', () => {
 
   it('2. explicit loading + F1 ready → ни explicit, ни F1', async () => {
     window.history.pushState({}, '', '/?pvizSrc=blob:slow')
-    globalThis.fetch = vi.fn(() => new Promise(() => {})) as any
+    globalThis.fetch = vi.fn(() => new Promise(() => {})) as unknown as typeof fetch
     await renderRail()
 
-    const props = captured.compact.at(-1)
+    const props = captured.compact.at(-1)!
     expect(props).toBeTruthy()
     expect(props.explicitPayload).toBeNull()
     expect(props.f1Reference).toBeNull()
@@ -119,10 +122,10 @@ describe('C-01 · RehearsalRail wiring (настоящий mount)', () => {
 
   it('3. explicit error + F1 ready → F1 терминально не подставлен', async () => {
     window.history.pushState({}, '', '/?pvizSrc=blob:bad')
-    globalThis.fetch = vi.fn(() => Promise.reject(new Error('boom'))) as any
+    globalThis.fetch = vi.fn(() => Promise.reject(new Error('boom'))) as unknown as typeof fetch
     await renderRail()
 
-    const props = captured.compact.at(-1)
+    const props = captured.compact.at(-1)!
     expect(props).toBeTruthy()
     expect(props.explicitPayload).toBeNull()
     expect(props.f1Reference).toBeNull()
@@ -131,7 +134,7 @@ describe('C-01 · RehearsalRail wiring (настоящий mount)', () => {
   it('4. no explicit + F1 ready → F1 честно подставлен', async () => {
     await renderRail()
 
-    const props = captured.compact.at(-1)
+    const props = captured.compact.at(-1)!
     expect(props).toBeTruthy()
     expect(props.f1Reference).not.toBeNull()
   })
@@ -143,8 +146,8 @@ describe('C-01 · RehearsalRail wiring (настоящий mount)', () => {
     fireEvent.click(screen.getByText('весь трек'))
     await act(async () => {})
 
-    const full = captured.fullscreen.at(-1)
-    const compact = captured.compact.at(-1)
+    const full = captured.fullscreen.at(-1)!
+    const compact = captured.compact.at(-1)!
     expect(full).toBeTruthy()
     expect(full.explicitPayload).toBe(compact.explicitPayload)
     expect(full.f1Reference).toBe(compact.f1Reference)

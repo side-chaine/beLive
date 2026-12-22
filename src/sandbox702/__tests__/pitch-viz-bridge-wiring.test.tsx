@@ -64,11 +64,11 @@ beforeEach(async () => {
   h.subs.vocal.length = 0
   vi.useFakeTimers()
   useAudioStore.setState({ currentTime: 0, isPlaying: false, playbackRate: 1 })
-  useTrackStore.setState({ currentTrack: { id: 'T', index: 0 } as any })
+  useTrackStore.setState({ currentTrack: { id: 'T', index: 0 } as unknown as NonNullable<ReturnType<typeof useTrackStore.getState>['currentTrack']> })
   pitchVizPublish.reset()
-  ;(window as any).audioEngine = { audioContext: { currentTime: 0, sampleRate: 48000 } }
-  ;(window as any).__belive = { pipeline: { vocalReferenceTap: {} as AudioNode } }
-  ;(window as any).__pitchOwner = undefined
+  ;(window as unknown as { audioEngine?: { audioContext: { currentTime: number; sampleRate: number } } }).audioEngine = { audioContext: { currentTime: 0, sampleRate: 48000 } }
+  ;(window as unknown as { __belive?: { pipeline?: { vocalReferenceTap?: AudioNode } } }).__belive = { pipeline: { vocalReferenceTap: {} as AudioNode } }
+  ;(window as unknown as { __pitchOwner?: unknown }).__pitchOwner = undefined
   for (const k of Object.keys(winListeners)) { delete winListeners[k] }
   const origAdd = window.addEventListener.bind(window)
   vi.spyOn(window, 'addEventListener').mockImplementation((type: string, fn: any, opts?: any) => {
@@ -85,9 +85,9 @@ afterEach(() => {
   cleanup()
   vi.restoreAllMocks()
   vi.useRealTimers()
-  delete (window as any).__pitchOwner
-  delete (window as any).audioEngine
-  delete (window as any).__belive
+  delete (window as unknown as { __pitchOwner?: unknown }).__pitchOwner
+  delete (window as unknown as { audioEngine?: unknown }).audioEngine
+  delete (window as unknown as { __belive?: unknown }).__belive
 })
 
 describe('PitchVizBridge · C-03a wiring', () => {
@@ -122,7 +122,7 @@ describe('PitchVizBridge · C-03a wiring', () => {
     expect(published.voice.length).toBeGreaterThan(0)
     const prevGeneration = published.meta!.generation!
 
-    ;(window as any).__belive.pipeline.vocalReferenceTap = {} as AudioNode
+    ;(window as unknown as { __belive: { pipeline: { vocalReferenceTap?: AudioNode } } }).__belive.pipeline.vocalReferenceTap = {} as AudioNode
     act(() => {
       winListeners['track-stem-ready']?.forEach((fn) => fn(new Event('track-stem-ready')))
     })
@@ -139,7 +139,7 @@ describe('PitchVizBridge · C-03a wiring', () => {
 
     const out = bridgePublication({
       trackId: 'T', mountId: 'm', generation: 2,
-      refBuf: [{ generation: 1 } as any, { generation: 2 } as any],
+      refBuf: [{ generation: 1 }, { generation: 2 }] as unknown as Parameters<typeof bridgePublication>[0]['refBuf'],
       voiceBuf: [{ tContent: 1, generation: 1 }, { tContent: 2, generation: 2 }],
     })
     expect(out!.ref).toHaveLength(1)

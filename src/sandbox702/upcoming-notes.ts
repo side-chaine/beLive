@@ -857,7 +857,7 @@ export async function decodeVocals(url: string, opts: AnalyzeOptions = {}): Prom
   if (cached) {return cached;}
   const res = await fetch(url);
   const buf = await res.arrayBuffer();
-  const Ctx = (window as any).OfflineAudioContext || (window as any).webkitOfflineAudioContext;
+  const Ctx = window.OfflineAudioContext || (window as unknown as { webkitOfflineAudioContext?: typeof OfflineAudioContext }).webkitOfflineAudioContext;
   if (!Ctx) {return null;}
   const ctx = new Ctx(1, 1, opts.sampleRate ?? 48000);
   const audio = await ctx.decodeAudioData(buf);
@@ -942,7 +942,7 @@ export async function analyzeVocalsUrl(
   const res = await fetch(url);
   const buf = await res.arrayBuffer();
   const Ctx = window.OfflineAudioContext
-    || (window as any).webkitOfflineAudioContext;
+    || (window as unknown as { webkitOfflineAudioContext?: typeof OfflineAudioContext }).webkitOfflineAudioContext;
   if (!Ctx) {return [];}
   // 902: длина контекста — в КАДРАХ и минимальная; decodeAudioData сам знает
   // длину файла. Раньше сюда передавался buf.byteLength (байты) — мусор.
@@ -963,7 +963,7 @@ export async function analyzeVocalsUrl(
  */
 export function getVocalsUrl(): string | null {
   if (typeof window === 'undefined') {return null;}
-  const w = window as any;
+  const w = window as unknown as { __belive?: { trackUrls?: { vocalsUrl?: unknown }; hybridEngine?: { vocalsUrl?: unknown }; pipeline?: { vocalsUrl?: unknown } } };
   const candidates = [
     w.__belive?.trackUrls?.vocalsUrl,
     w.__belive?.hybridEngine?.vocalsUrl,

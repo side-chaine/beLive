@@ -111,7 +111,7 @@ export function referenceArbitration(input: {
 
 function readTrackUrlsReady(): TrackUrlsReady | null {
   if (typeof window === 'undefined') return null
-  const ready = (window as any).__belive?.trackUrlsReady as TrackUrlsReady | null | undefined
+  const ready = (window as unknown as { __belive?: { trackUrlsReady?: TrackUrlsReady | null } }).__belive?.trackUrlsReady
   if (!ready || typeof ready.trackId !== 'string' || typeof ready.generation !== 'number') return null
   return ready
 }
@@ -464,7 +464,7 @@ export function RehearsalRail() {
             presentationMode={models.compact.presentationMode}
             viewport={viewportRef.current ?? undefined}
             paused={surface !== 'compact'}
-            getNow={() => (window as any).__belive?.transport?.currentTime ?? useAudioStore.getState().currentTime}
+            getNow={() => (window as unknown as { __belive?: { transport?: { currentTime?: number } } }).__belive?.transport?.currentTime ?? useAudioStore.getState().currentTime}
             getDur={() => useAudioStore.getState().duration}
             onStatus={setStatus}
           />
@@ -492,7 +492,7 @@ export function RehearsalRail() {
             f1Reference={models.fullscreen.f1Reference}
             f1Loading={f1Loading}
             f1Error={models.fullscreen.f1Error}
-            getNow={() => (window as any).__belive?.transport?.currentTime ?? useAudioStore.getState().currentTime}
+            getNow={() => (window as unknown as { __belive?: { transport?: { currentTime?: number } } }).__belive?.transport?.currentTime ?? useAudioStore.getState().currentTime}
             getDur={() => useAudioStore.getState().duration}
             onClose={() => { closeSurface() }}
             presentationMode={models.fullscreen.presentationMode}
@@ -506,7 +506,7 @@ export function RehearsalRail() {
             f1Reference={models.fullscreen.f1Reference}
             f1Loading={f1Loading}
             f1Error={models.fullscreen.f1Error}
-            getNow={() => (window as any).__belive?.transport?.currentTime ?? useAudioStore.getState().currentTime}
+            getNow={() => (window as unknown as { __belive?: { transport?: { currentTime?: number } } }).__belive?.transport?.currentTime ?? useAudioStore.getState().currentTime}
             getDur={() => useAudioStore.getState().duration}
             onClose={() => { closeSurface() }}
             mode="practice"

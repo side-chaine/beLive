@@ -12,7 +12,7 @@ describe('R4.2 blend-contract', () => {
   it('live меняет только y; флаги и conf наследуются от offline', () => {
     const off = [F(100, 6000, 0.8, false)]
     const live = [{ ...F(101, 6400, 1, false), source: 'live' }]
-    const r = blendContours(off as any, live as any, 23, 0.12)
+    const r = blendContours(off as unknown as Parameters<typeof blendContours>[0], live as unknown as Parameters<typeof blendContours>[1], 23, 0.12)
     expect(r.frames).toHaveLength(1)
     expect(r.frames[0].f0Cents).toBe(6400)
     expect(r.frames[0].conf).toBe(0.8)
@@ -21,12 +21,12 @@ describe('R4.2 blend-contract', () => {
     expect(r.counters.nearDuplicates).toBe(0)
   })
   it('live f0=null не затирает offline voiced', () => {
-    const r = blendContours([F(100, 6000) as any], [F(101, null, 1, true) as any], 23, 0.12)
+    const r = blendContours([F(100, 6000)] as unknown as Parameters<typeof blendContours>[0], [F(101, null, 1, true)] as unknown as Parameters<typeof blendContours>[1], 23, 0.12)
     expect(r.frames[0].f0Cents).toBe(6000)
     expect(r.counters.replaced).toBe(0)
   })
   it('±1 hop не даёт near-duplicate', () => {
-    const off = [F(100, 6000) as any, F(146, 6000) as any]
+    const off = [F(100, 6000), F(146, 6000)] as unknown as Parameters<typeof blendContours>[0]
     const live = [{ ...F(124, 6050, 0.9, false), source: 'live' }]
     const r = blendContours(off, live, 23, 0.12)
     expect(r.counters.nearByTolerance).toBe(1)

@@ -84,7 +84,7 @@ export function useF1Precompute(): F1PrecomputeState {
 
 function readReadySnapshot(): F1TrackUrlsReady | null {
   if (typeof window === 'undefined') return null
-  const ready = (window as any).__belive?.trackUrlsReady as F1TrackUrlsReady | null | undefined
+  const ready = (window as unknown as { __belive?: { trackUrlsReady?: F1TrackUrlsReady | null } }).__belive?.trackUrlsReady
   if (!ready || typeof ready.trackId !== 'string' || typeof ready.generation !== 'number') return null
   return ready
 }

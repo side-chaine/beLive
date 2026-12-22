@@ -45,8 +45,8 @@ vi.mock('../f1-persistent-cache', () => ({
 }))
 
 const readyListeners = new Set<EventListener>()
-const realAddEventListener = window.addEventListener.bind(window) as any
-const realRemoveEventListener = window.removeEventListener.bind(window) as any
+const realAddEventListener = window.addEventListener.bind(window)
+const realRemoveEventListener = window.removeEventListener.bind(window)
 const realCrypto = globalThis.crypto
 
 function installReadyListenerCapture(): void {
@@ -57,14 +57,14 @@ function installReadyListenerCapture(): void {
       return
     }
     realAddEventListener(type, listener, options)
-  }) as any
+  }) as typeof window.addEventListener
   window.removeEventListener = ((type: string, listener: EventListenerOrEventListenerObject, options?: any) => {
     if (type === 'belive:track-urls-ready') {
       if (typeof listener === 'function') readyListeners.delete(listener)
       return
     }
     realRemoveEventListener(type, listener, options)
-  }) as any
+  }) as typeof window.removeEventListener
 }
 
 function restoreAll(): void {
@@ -126,7 +126,7 @@ describe('F1 precompute owner', () => {
     mocks.loadF1PersistentRecord.mockResolvedValue(null)
     mocks.saveF1PersistentRecord.mockReset()
     mocks.saveF1PersistentRecord.mockResolvedValue(undefined)
-    ;(window as any).__belive = { trackUrlsReady: null }
+    ;(window as unknown as { __belive?: { trackUrlsReady?: F1TrackUrlsReady | null } }).__belive = { trackUrlsReady: null }
     installF1Precompute()
   })
 
@@ -230,7 +230,7 @@ describe('F1 precompute owner', () => {
   })
 
   it('stale ready event cannot become active', async () => {
-    ;(window as any).__belive = { trackUrlsReady: ready('2', 2, 'blob:2') }
+    ;(window as unknown as { __belive?: { trackUrlsReady?: F1TrackUrlsReady | null } }).__belive = { trackUrlsReady: ready('2', 2, 'blob:2') }
     renderHook(() => useF1Precompute())
     emitReady(ready('1', 1, 'blob:1'))
     await act(async () => { await Promise.resolve() })
@@ -240,11 +240,11 @@ describe('F1 precompute owner', () => {
   it('late result of a superseded event is not published', async () => {
     const dA = deferred<ReturnType<typeof source>>()
     mocks.ensureF1Source.mockImplementationOnce(() => dA.promise)
-    ;(window as any).__belive = { trackUrlsReady: ready('1', 1, 'blob:1') }
+    ;(window as unknown as { __belive?: { trackUrlsReady?: F1TrackUrlsReady | null } }).__belive = { trackUrlsReady: ready('1', 1, 'blob:1') }
     const { result } = renderHook(() => useF1Precompute())
     emitReady(ready('1', 1, 'blob:1'))
     await waitFor(() => expect(mocks.ensureF1Source).toHaveBeenCalledTimes(1))
-    ;(window as any).__belive = { trackUrlsReady: ready('2', 2, 'blob:2') }
+    ;(window as unknown as { __belive?: { trackUrlsReady?: F1TrackUrlsReady | null } }).__belive = { trackUrlsReady: ready('2', 2, 'blob:2') }
     await act(async () => { dA.resolve(source('1', 1)) })
     await act(async () => { await Promise.resolve() })
     expect(result.current.reference).toBeNull()

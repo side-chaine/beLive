@@ -15,8 +15,8 @@ function setSnapshot(detail: TrackUrlsReady | null): void {
 }
 
 const readyListeners = new Set<EventListener>()
-const realAddEventListener = window.addEventListener.bind(window) as any
-const realRemoveEventListener = window.removeEventListener.bind(window) as any
+const realAddEventListener = window.addEventListener.bind(window)
+const realRemoveEventListener = window.removeEventListener.bind(window)
 
 function installReadyListenerCapture(): void {
   readyListeners.clear()
@@ -26,14 +26,14 @@ function installReadyListenerCapture(): void {
       return
     }
     realAddEventListener(type, listener, options)
-  }) as any
+  }) as typeof window.addEventListener
   window.removeEventListener = ((type: string, listener: EventListenerOrEventListenerObject, options?: any) => {
     if (type === 'belive:track-urls-ready') {
       if (typeof listener === 'function') readyListeners.delete(listener)
       return
     }
     realRemoveEventListener(type, listener, options)
-  }) as any
+  }) as typeof window.removeEventListener
 }
 
 function restoreWindowListeners(): void {

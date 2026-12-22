@@ -104,9 +104,9 @@ beforeEach(() => {
   const fakeCtx = makeFakeCtx(ops)
 
   const canvasProto = Object.getPrototypeOf(document.createElement('canvas')) as HTMLCanvasElement
-  vi.spyOn(canvasProto as any, 'getContext').mockImplementation(() => fakeCtx)
+  vi.spyOn(canvasProto as unknown as { getContext: (contextId: string) => CanvasRenderingContext2D | null }, 'getContext').mockImplementation(() => fakeCtx)
 
-  ;(globalThis as any).ResizeObserver = class { observe() {} unobserve() {} disconnect() {} }
+  ;globalThis.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} } as unknown as typeof ResizeObserver
   vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
     width: 800, height: 240, top: 0, left: 0, right: 800, bottom: 240, x: 0, y: 0,
     toJSON() { return this },

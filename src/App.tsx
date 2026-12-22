@@ -273,7 +273,7 @@ export default function App() {
       const records = await getAllTracks()
       const index = records.findIndex((r) => String(r.id) === trackId)
       if (index < 0) { return; }
-      (window as any).trackCatalog = { tracks: records, currentTrackIndex: index }
+      ;(window as unknown as { trackCatalog?: { tracks: typeof records; currentTrackIndex: number } }).trackCatalog = { tracks: records, currentTrackIndex: index }
       useUserProfileStore.getState().setAuthChecked(true)
       useUserProfileStore.getState().setSurface('app')
       useModeStore.getState().setMode('rehearsal')
