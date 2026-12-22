@@ -2,94 +2,21 @@
  * Audio Analysis Service — WASM-based audio analysis via @libraz/libsonare
  * Layer 2: Client-side analysis of real audio data
  *
- * - Works offline
- * - Works for any track (even "Track_01")
- * - $0 cost
+ * - Works offline / works for any track / $0 cost
  * - Reads audio from IDB ArrayBuffer (not blob URLs) — safe against revocation
+ * - C1.2 ADD11: WASM-анализ вынесен в Web Worker (audio-analysis.worker.ts) — UI не замирает;
+ *   decode (async decodeAudioData) остаётся на main; в jsdom/старом браузере — fallback на main thread.
  */
 
-import type { TrackMeta } from '../types/track-meta.types';
+import type { TrackMeta, TrackMetaFacts, MusicalFact, AnalysisScope } from '../types/track-meta.types';
 import { getTrack, updateTrackField } from './idb.service';
+import { ANALYSIS_SR, sliceForScope, buildAnalysisResult } from './audio-analysis.pure';
+import type { AnalysisResult } from './audio-analysis.pure';
 
-// ─── Types ──────────────────────────────────────────────
+export { keyToCamelot } from './audio-analysis.pure';
+export type { AnalysisResult } from './audio-analysis.pure';
 
-export interface AnalysisResult {
-  bpm: number;
-  key: string | null;
-  camelot: string | null;
-  energy: number | null;
-  danceability: number | null;
-  mood: string | null;
-  analysedAt: string;
-  analysisEngine: string;
-}
-
-// ─── Camelot Wheel Mapping ─────────────────────────────
-// Правило: минор = номер параллельного мажора − 3 (mod 12), не просто B→A.
-// Старая таблица давала G# minor = 4A вместо 1A (сдвиг +3 по кругу).
-
-const CAMELOT_MAP: Record<string, string> = {
-  'C major': '8B', 'C minor': '5A',
-  'C# major': '3B', 'C# minor': '12A',
-  'Db major': '3B', 'Db minor': '12A',
-  'D major': '10B', 'D minor': '7A',
-  'D# major': '5B', 'D# minor': '2A',
-  'Eb major': '5B', 'Eb minor': '2A',
-  'E major': '12B', 'E minor': '9A',
-  'F major': '7B', 'F minor': '4A',
-  'F# major': '2B', 'F# minor': '11A',
-  'Gb major': '2B', 'Gb minor': '11A',
-  'G major': '9B', 'G minor': '6A',
-  'G# major': '4B', 'G# minor': '1A',
-  'Ab major': '4B', 'Ab minor': '1A',
-  'A major': '11B', 'A minor': '8A',
-  'A# major': '6B', 'A# minor': '3A',
-  'Bb major': '6B', 'Bb minor': '3A',
-  'B major': '1B', 'B minor': '10A',
-};
-
-export function keyToCamelot(keyName: string): string | null {
-  if (CAMELOT_MAP[keyName]) {return CAMELOT_MAP[keyName];}
-
-  const lower = keyName.toLowerCase();
-  for (const [k, v] of Object.entries(CAMELOT_MAP)) {
-    if (k.toLowerCase() === lower) {return v;}
-  }
-
-  if (!lower.includes('minor') && !lower.includes('major')) {
-    const majorKey = `${keyName} major`;
-    if (CAMELOT_MAP[majorKey]) {return CAMELOT_MAP[majorKey];}
-  }
-
-  return null;
-}
-
-// ─── Energy Calculation (RMS-based) ─────────────────────
-
-function computeEnergy(samples: Float32Array): number {
-  const len = Math.min(samples.length, 44100 * 30);
-  let sum = 0;
-  for (let i = 0; i < len; i++) {
-    sum += samples[i] * samples[i];
-  }
-  const rms = Math.sqrt(sum / len);
-  return Math.min(1, Math.max(0, rms * 3.33));
-}
-
-// ─── Mood Inference ─────────────────────────────────────
-
-function inferMood(keyName: string | null, energy: number | null): string | null {
-  if (!keyName) {return null;}
-  const isMinor = keyName.toLowerCase().includes('minor');
-  const isHighEnergy = energy !== null && energy > 0.6;
-
-  if (isMinor && isHighEnergy) {return 'aggressive';}
-  if (isMinor && !isHighEnergy) {return 'melancholic';}
-  if (!isMinor && isHighEnergy) {return 'energetic';}
-  return 'calm';
-}
-
-// ─── WASM Lifecycle ────────────────────────────────────
+// ─── WASM Lifecycle (main-thread fallback) ─────────────
 
 let _initPromise: Promise<void> | null = null;
 let _analyzeFn: ((samples: Float32Array, sampleRate: number) => any) | null = null;
@@ -105,7 +32,7 @@ async function ensureInit(): Promise<void> {
       try {
         await libsonare.init();
         _analyzeFn = libsonare.analyze;
-        
+
         if (import.meta.env.DEV) {console.log('[AudioAnalysis] WASM initialized (auto-detect)');}
         return;
       } catch (_) {
@@ -117,20 +44,20 @@ async function ensureInit(): Promise<void> {
         const wasmModule = await import('@libraz/libsonare/wasm?url');
         await libsonare.init({ locateFile: () => wasmModule.default });
         _analyzeFn = libsonare.analyze;
-        
+
         if (import.meta.env.DEV) {console.log('[AudioAnalysis] WASM initialized (explicit wasm path)');}
         return;
       } catch (e2) {
         _initPromise = null;
         _analyzeFn = null;
-        
+
         console.error('[AudioAnalysis] WASM init failed (both strategies):', e2);
         throw e2;
       }
     } catch (e) {
       _initPromise = null;
       _analyzeFn = null;
-      
+
       throw e;
     }
   })();
@@ -138,9 +65,88 @@ async function ensureInit(): Promise<void> {
   return _initPromise;
 }
 
-// ─── Audio Decode (ArrayBuffer → Float32Array) ─────────
+// ─── Web Worker adapter (C1.2 ADD11) ───────────────────
 
-const ANALYSIS_SR = 22050;
+interface AnalysisWorkerRequest {
+  id: number;
+  samples: Float32Array;
+  sampleRate: number;
+  scope: AnalysisScope;
+}
+
+interface AnalysisWorkerResponse {
+  id: number;
+  ok: boolean;
+  result?: AnalysisResult | null;
+  error?: string;
+}
+
+let _worker: Worker | null = null;
+let _workerBroken = false;
+let _workerJobId = 0;
+const _workerPending = new Map<number, {
+  resolve: (r: AnalysisResult | null) => void;
+  reject: (e: Error) => void;
+}>();
+
+/** Доступен ли Web Worker (в jsdom/старом браузере — нет: анализ идёт на main, авто-очередь выключена). */
+export function isAnalysisWorkerSupported(): boolean {
+  return typeof Worker !== 'undefined' && !_workerBroken;
+}
+
+function failAllWorkerJobs(reason: string): void {
+  _workerPending.forEach(({ reject }) => { reject(new Error(reason)); });
+  _workerPending.clear();
+}
+
+function getAnalysisWorker(): Worker | null {
+  if (_workerBroken || typeof Worker === 'undefined') {return null;}
+  if (_worker) {return _worker;}
+  try {
+    const worker = new Worker(
+      new URL('./audio-analysis.worker.ts', import.meta.url),
+      { type: 'module' },
+    );
+    worker.onmessage = (e: MessageEvent<AnalysisWorkerResponse>) => {
+      const data = e.data;
+      const job = data ? _workerPending.get(data.id) : undefined;
+      if (!data || !job) {return;}
+      _workerPending.delete(data.id);
+      if (data.ok) {job.resolve(data.result ?? null);}
+      else {job.reject(new Error(data.error || 'audio-analysis worker failed'));}
+    };
+    worker.onerror = () => {
+      _workerBroken = true;
+      try {worker.terminate();} catch { /* noop */ }
+      _worker = null;
+      failAllWorkerJobs('audio-analysis worker error');
+    };
+    _worker = worker;
+    return worker;
+  } catch {
+    _workerBroken = true;
+    return null;
+  }
+}
+
+function analyzeInWorker(
+  samples: Float32Array,
+  sampleRate: number,
+  scope: AnalysisScope,
+): Promise<AnalysisResult | null> | null {
+  const worker = getAnalysisWorker();
+  if (!worker) {return null;}
+  return new Promise<AnalysisResult | null>((resolve, reject) => {
+    const id = ++_workerJobId;
+    _workerPending.set(id, { resolve, reject });
+    const request: AnalysisWorkerRequest = { id, samples, sampleRate, scope };
+    // transfer: Float32Array уходит в воркер без копии (буфер на main детачится)
+    const transfer: Transferable[] = [samples.buffer as ArrayBuffer];
+    worker.postMessage(request, transfer);
+  });
+}
+
+// ─── Audio Decode (ArrayBuffer → Float32Array) ─────────
 
 async function decodeAudioFromArrayBuffer(
   arrayBuffer: ArrayBuffer,
@@ -173,60 +179,68 @@ async function decodeAudioFromArrayBuffer(
   return { samples: mono, sampleRate };
 }
 
+// ─── Provenance (C1.2 ADD9) ────────────────────────────
+
+/**
+ * Есть ли у трека локальный аудио-анализ: engine libsonare или факт source:'audio'.
+ * Только по нему пропускаем повторный анализ — GetSongBPM bpm НЕ блокирует локальный WASM.
+ */
+export function hasAudioAnalysis(meta: TrackMeta | null | undefined): boolean {
+  if (!meta) {return false;}
+  if (typeof meta.analysisEngine === 'string' && meta.analysisEngine.startsWith('@libraz/libsonare')) {return true;}
+  const f = meta.facts;
+  if (!f) {return false;}
+  return Boolean(
+    f.bpm?.some((x) => x.source === 'audio') ||
+    f.key?.some((x) => x.source === 'audio') ||
+    f.camelot?.some((x) => x.source === 'audio') ||
+    f.energy?.some((x) => x.source === 'audio'),
+  );
+}
+
 // ─── Core Analysis ─────────────────────────────────────
+
+export interface AnalyzeOptions {
+  /** 'first90s' — авто-анализ (срез 90 c), 'full' — весь трек (ручной «Analyze Audio»). По умолчанию 'full'. */
+  scope?: AnalysisScope;
+}
 
 export async function analyzeTrack(
   audioData: ArrayBuffer,
+  options: AnalyzeOptions = {},
 ): Promise<AnalysisResult | null> {
   try {
-    await ensureInit();
+    const scope: AnalysisScope = options.scope ?? 'full';
+    const { samples, sampleRate } = await decodeAudioFromArrayBuffer(audioData);
+    const useSamples = sliceForScope(samples, scope);
 
+    // C1.2 ADD11: WASM-анализ в Web Worker (UI не замирает на 7–24 c).
+    const pending = analyzeInWorker(useSamples, sampleRate, scope);
+    if (pending) {
+      try {
+        return await pending;
+      } catch (e) {
+        console.warn('[AudioAnalysis] worker analyze failed:', e);
+        return null;
+      }
+    }
+
+    // Fallback (jsdom / старый браузер): старый путь на main thread.
+    await ensureInit();
     if (!_analyzeFn) {
       console.error('[AudioAnalysis] analyze function not available');
       return null;
     }
-
-    const { samples, sampleRate } = await decodeAudioFromArrayBuffer(audioData);
-
     const t0 = performance.now();
-    const result = _analyzeFn(samples, sampleRate);
+    const raw = _analyzeFn(useSamples, sampleRate);
     const elapsed = performance.now() - t0;
-    if (import.meta.env.DEV) {console.log(`[AudioAnalysis] analyze() took ${elapsed.toFixed(0)}ms`);}
-
+    if (import.meta.env.DEV) {console.log(`[AudioAnalysis] analyze() took ${elapsed.toFixed(0)}ms (main fallback)`);}
+    const result = buildAnalysisResult(raw, useSamples, scope);
     if (!result) {
       console.warn('[AudioAnalysis] analyze() returned null/undefined');
       return null;
     }
-
-    // Extract BPM
-    const bpm = result.bpm || 0;
-    if (bpm <= 0 || isNaN(bpm)) {
-      console.warn('[AudioAnalysis] Invalid BPM:', bpm);
-      return null;
-    }
-
-    // Extract Key
-    const keyName = result.key?.name || null;
-
-    // Compute Camelot from key name
-    const camelot = keyName ? keyToCamelot(keyName) : null;
-
-    // Compute Energy (RMS-based, not from libsonare)
-    const energy = computeEnergy(samples);
-
-    // Infer mood from key + energy
-    const mood = inferMood(keyName, energy);
-
-    return {
-      bpm: Math.round(bpm),
-      key: keyName,
-      camelot,
-      energy: Math.round(energy * 100) / 100,
-      danceability: null,
-      mood,
-      analysedAt: new Date().toISOString(),
-      analysisEngine: '@libraz/libsonare@1.1.0',
-    };
+    return result;
   } catch (e) {
     console.error('[AudioAnalysis] analyzeTrack failed:', e);
     return null;
@@ -235,8 +249,14 @@ export async function analyzeTrack(
 
 // ─── Analyze + Persist to IDB ──────────────────────────
 
+export interface AnalyzePersistOptions {
+  /** 'first90s' — авто-очередь, 'full' — ручной «Analyze Audio» в DNA (по умолчанию). */
+  scope?: AnalysisScope;
+}
+
 export async function analyzeAndPersist(
   trackId: number,
+  options: AnalyzePersistOptions = {},
 ): Promise<AnalysisResult | null> {
   try {
     // 1. Read track from IDB
@@ -246,14 +266,14 @@ export async function analyzeAndPersist(
       return null;
     }
 
-    // 2. Skip if already analyzed (any bpm value present)
-    if (track.trackMeta?.bpm != null) {
-      if (import.meta.env.DEV) {console.log('[AudioAnalysis] Track', trackId, 'already analyzed (BPM:', track.trackMeta.bpm, ')');}
+    // 2. Skip only if the audio fact already exists (C1.2 ADD9: GetSongBPM bpm не блокирует локальный анализ)
+    if (hasAudioAnalysis(track.trackMeta)) {
+      if (import.meta.env.DEV) {console.log('[AudioAnalysis] Track', trackId, 'already has audio analysis — skip');}
       return null;
     }
 
-    // 3. Analyze
-    const result = await analyzeTrack(track.instrumentalData);
+    // 3. Analyze (ADD11: scope; авто — первые 90 c, ручной — full)
+    const result = await analyzeTrack(track.instrumentalData, { scope: options.scope ?? 'full' });
     if (!result) {return null;}
 
     // 4. Merge with existing meta and persist
@@ -262,6 +282,27 @@ export async function analyzeAndPersist(
       tags: null, listeners: null, playcount: null, similarTracks: null,
       bpm: null, key: null, camelot: null, energy: null,
       danceability: null, mood: null, analysedAt: null, analysisEngine: null,
+    };
+
+    // C1.2 ADD9: provenance — аудио-факт первым (primary), чужие утверждения (getsong/user) сохраняются.
+    const observedAt = Date.now();
+    const prevFacts: TrackMetaFacts = existingMeta.facts ?? {};
+    const audioFact = <T,>(value: T): MusicalFact<T> => ({
+      value,
+      source: 'audio',
+      status: 'reported',
+      observedAt,
+      analyzerVersion: result.analysisEngine,
+      scope: result.analysisScope,
+    });
+    const withoutOldAudio = <T,>(list: MusicalFact<T>[] | undefined): MusicalFact<T>[] =>
+      (list ?? []).filter((f) => f.source !== 'audio');
+    const facts: TrackMetaFacts = {
+      ...prevFacts,
+      bpm: [audioFact(result.bpm), ...withoutOldAudio(prevFacts.bpm)],
+      ...(result.key !== null ? { key: [audioFact(result.key), ...withoutOldAudio(prevFacts.key)] } : {}),
+      ...(result.camelot !== null ? { camelot: [audioFact(result.camelot), ...withoutOldAudio(prevFacts.camelot)] } : {}),
+      ...(result.energy !== null ? { energy: [audioFact(result.energy), ...withoutOldAudio(prevFacts.energy)] } : {}),
     };
 
     const mergedMeta: TrackMeta = {
@@ -274,12 +315,19 @@ export async function analyzeAndPersist(
       mood: result.mood,
       analysedAt: result.analysedAt,
       analysisEngine: result.analysisEngine,
+      analysisScope: result.analysisScope,
+      facts,
     };
 
     await updateTrackField(trackId, { trackMeta: mergedMeta });
 
+    // C1.2 ADD9: реактивность — каталог/круг/карта перечитывают метаданные (tracks-changed).
+    if (typeof document !== 'undefined') {
+      document.dispatchEvent(new CustomEvent('tracks-changed', { detail: { source: 'audio-analysis', trackId } }));
+    }
+
     if (import.meta.env.DEV) {console.log('[AudioAnalysis] Persisted for track', trackId,
-      { bpm: result.bpm, key: result.key, camelot: result.camelot, energy: result.energy });}
+      { bpm: result.bpm, key: result.key, camelot: result.camelot, energy: result.energy, scope: result.analysisScope });}
 
     return result;
   } catch (e) {

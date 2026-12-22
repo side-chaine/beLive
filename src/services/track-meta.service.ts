@@ -6,8 +6,9 @@
  * search endpoint does NOT support `inc` parameter
  */
 
-import type { TrackMeta, TrackMetaPartial } from '../types/track-meta.types';
+import type { TrackMeta, TrackMetaPartial, TrackMetaFacts, MusicalFact } from '../types/track-meta.types';
 import { updateTrackField, getTrack } from './idb.service';
+import { hasAudioAnalysis } from './audio-analysis.service';
 import { parseTrackName } from '../catalog/types';
 
 // Concurrency guard: tracks currently being fetched (prevents duplicate API calls)
@@ -144,15 +145,17 @@ async function fetchLastFm(
 }
 
 // ─── Open Key → Camelot Conversion ─────────────────────
+// Open Key: d и m с одним номером — относительная пара, и в Camelot у неё один номер
+// (8B = C major ↔ 8A = A minor). Мажоры идут по квинтовому кругу (1d=C, 2d=G, 3d=D, …).
 
-const OPEN_KEY_TO_CAMELOT: Record<string, string> = {
-  '1d': '8B', '2d': '3B', '3d': '10B', '4d': '5B', '5d': '12B', '6d': '7B',
-  '7d': '2B', '8d': '9B', '9d': '4B', '10d': '11B', '11d': '6B', '12d': '1B',
+export const OPEN_KEY_TO_CAMELOT: Record<string, string> = {
+  '1d': '8B', '2d': '9B', '3d': '10B', '4d': '11B', '5d': '12B', '6d': '1B',
+  '7d': '2B', '8d': '3B', '9d': '4B', '10d': '5B', '11d': '6B', '12d': '7B',
   '1m': '8A', '2m': '9A', '3m': '10A', '4m': '11A', '5m': '12A', '6m': '1A',
   '7m': '2A', '8m': '3A', '9m': '4A', '10m': '5A', '11m': '6A', '12m': '7A',
 };
 
-function openKeyToCamelot(openKey: string): string | null {
+export function openKeyToCamelot(openKey: string): string | null {
   const key = openKey.trim().toLowerCase();
   return OPEN_KEY_TO_CAMELOT[key] || null;
 }
@@ -224,6 +227,7 @@ function createEmptyMeta(): TrackMeta {
     mood: null,
     analysedAt: new Date().toISOString(),
     analysisEngine: null,
+    facts: null,
   };
 }
 
@@ -271,7 +275,24 @@ export async function fetchTrackMeta(
     mergeNonNull(merged, lfResult.value);
   }
   if (gsbResult.status === 'fulfilled' && gsbResult.value) {
-    mergeNonNull(merged, gsbResult.value);
+    const gsb = gsbResult.value;
+    // C1.2 ADD9: provenance — GetSongBPM пишется как альтернатива (source:'getsong');
+    // если аудио-анализ уже есть (primary) — derived-поля bpm/key/camelot им не перезаписываем.
+    const audioPrimary = hasAudioAnalysis(existingMeta);
+    const gsbDerived: TrackMetaPartial = audioPrimary
+      ? { ...gsb, bpm: undefined, key: undefined, camelot: undefined }
+      : gsb;
+    mergeNonNull(merged, gsbDerived);
+
+    const observedAt = Date.now();
+    const gsbFact = <T,>(value: T): MusicalFact<T> => ({ value, source: 'getsong', status: 'reported', observedAt });
+    const upsert = <T,>(list: MusicalFact<T>[] | undefined, fact: MusicalFact<T>): MusicalFact<T>[] =>
+      [fact, ...(list ?? []).filter((f) => !(f.source === fact.source && f.value === fact.value))];
+    const facts: TrackMetaFacts = { ...(merged.facts ?? {}) };
+    if (gsb.bpm != null) {facts.bpm = upsert(facts.bpm, gsbFact(gsb.bpm));}
+    if (gsb.key != null) {facts.key = upsert(facts.key, gsbFact(gsb.key));}
+    if (gsb.camelot != null) {facts.camelot = upsert(facts.camelot, gsbFact(gsb.camelot));}
+    merged.facts = facts;
   }
 
   // Diagnostic: log merged result
