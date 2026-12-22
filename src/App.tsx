@@ -264,22 +264,21 @@ export default function App() {
   //      затем приложение. Старт анимации ИМЕННО после реги/пропуска.
   const [splashGone, setSplashGone] = useState(false);
   useEffect(() => {
-    if (!import.meta.env.DEV) return
+    if (!import.meta.env.DEV) { return; }
     const trackId = new URLSearchParams(window.location.search).get('rehearseTrack')
-    if (!trackId) return
+    if (!trackId) { return; }
     void (async () => {
       const { getAllTracks } = await import('./services/idb.service')
       const { loadTrack } = await import('./services/track.actions')
       const records = await getAllTracks()
       const index = records.findIndex((r) => String(r.id) === trackId)
-      if (index < 0) return
+      if (index < 0) { return; }
       (window as any).trackCatalog = { tracks: records, currentTrackIndex: index }
       useUserProfileStore.getState().setAuthChecked(true)
       useUserProfileStore.getState().setSurface('app')
       useModeStore.getState().setMode('rehearsal')
       useUIStore.getState().setCatalogOpen(false)
       setSplashGone(true)
-      // eslint-disable-next-line no-console
       console.log('[dev-rehearsal]', JSON.stringify({ trackId, index }))
       await loadTrack(index, { autoplay: false, openSyncEditor: false })
     })()

@@ -129,9 +129,9 @@ export function octaveEvidenceAt(
     return { verdict: 'abstain', midi: base, steps: 0, prominence: 0, reason: 'probes-out-of-band' };
   }
   const w = hannCopy(frame);
-  let m = base, steps = 0, p = 0;
+  let m = base, steps = 0;
+  let p = peakProminence(w, sampleRate, hzOf(m));
   for (;;) {
-    p = peakProminence(w, sampleRate, hzOf(m));
     if (p >= pi) {break;} // пик на текущей частоте есть → высота настоящая, не трогаем
     if (steps >= maxSteps) {
       return { verdict: 'abstain', midi: base, steps: 0, prominence: p, reason: 'no-evidence-at-target' };
@@ -148,6 +148,7 @@ export function octaveEvidenceAt(
       return { verdict: 'abstain', midi: base, steps: 0, prominence: p, reason: 'no-octave-support' };
     }
     m += 12; steps++;
+    p = peakProminence(w, sampleRate, hzOf(m));
   }
   if (steps === 0) {return { verdict: 'keep', midi: base, steps: 0, prominence: p, reason: 'fundamental-present' };}
   return { verdict: 'lift', midi: m, steps, prominence: p, reason: 'absent-and-supported' };

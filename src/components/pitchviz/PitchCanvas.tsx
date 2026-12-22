@@ -361,6 +361,7 @@ export function shouldScheduleRaf(paused: boolean | undefined, active: boolean):
 export function PitchCanvas({ level, explicitPayload, data, f1Reference, f1Loading, f1Error, getNow, getDur, forceWindow, wholeSurface, demoClock, perfTag, paused, presentationMode, viewport, onStatus }: Props) {
   const hostRef = useRef<HTMLDivElement | null>(null)
   const cvRef = useRef<HTMLCanvasElement | null>(null)
+  const a8InterpRef = useRef<Record<string, number> | null>(null)
   const [payload, setPayload] = useState<{ data: PitchVizData; plaques: Plaque[] } | null>(data ? { data, plaques: [] } : null)
   const [load] = useState<'idle' | 'loading' | 'error'>('idle')
   const [clean, setClean] = useState(false)
@@ -1142,11 +1143,9 @@ function draw(
   let a8RawSourceName: 'offline' | 'snapshot' | 'live' = 'live'
   let a8OfflineDiag: Record<string, unknown> | null = null
   let a8BlendCount = 0
-  let a8BlendDiag: Record<string, number> | null = null
-  let a8InterpDiag: Record<string, number> | null = null
-  let coverageBase: Frame[] = []
+  let coverageBase: Frame[]
   let coverageMap: Record<string, unknown> | null = null
-  let a8RawPreOctFrames: Frame[] = []
+  let a8RawPreOctFrames: Frame[]
   let a8RawStatsSummary: Record<string, number> = {}
   if (a8On) {
     // Диагностика всегда доступна при ?a8=1, даже если кадров в окне нет.
@@ -1207,7 +1206,7 @@ function draw(
       const hopUnits = Math.max(1, hopSec * sr)
       const blended = blendContours(coverageBase, rawAll, hopUnits, d.meta.confFloor)
       a8BlendCount = blended.counters.replaced
-      a8BlendDiag = { ...blended.counters }
+      const a8BlendDiag = { ...blended.counters }
       if (a8OfflineDiag) {
         (a8OfflineDiag as Record<string, unknown>).blended = a8BlendCount
         ;(a8OfflineDiag as Record<string, unknown>).blend = a8BlendDiag
@@ -1216,7 +1215,6 @@ function draw(
       a8RawSourceName = 'offline'
     } else {
       coverageBase = []
-      a8BlendDiag = null
       a8RawFrames = rawAll.filter((f) => f.tContent / sr >= view.w0 && f.tContent / sr <= view.w1)
       a8RawSourceName = a8RawFrames.length > 0 && rawStore.length === 0 ? 'snapshot' : 'live'
     }
@@ -1380,7 +1378,7 @@ function draw(
         liveWindow: usePitchVizStore.getState().ref.length,
         offline: a8OfflineDiag,
         rawStats: a8RawStatsSummary,
-        interp: a8InterpDiag,
+        interp: a8InterpRef.current,
         layers: {
           sung: 'LIVE-TAP · bridge y-only near playhead',
           loaded: a8RawSourceName === 'offline' ? 'OFFLINE-STAB · full-track midi*100' : 'SNAPSHOT/LIVE',
@@ -1410,7 +1408,7 @@ function draw(
       liveWindow: usePitchVizStore.getState().ref.length,
       offline: a8OfflineDiag,
       rawStats: a8RawStatsSummary,
-      interp: a8InterpDiag,
+      interp: a8InterpRef.current,
       layers: {
         sung: 'LIVE-TAP · bridge y-only near playhead',
         loaded: a8RawSourceName === 'offline' ? 'OFFLINE-STAB · full-track midi*100' : 'SNAPSHOT/LIVE',
@@ -1909,7 +1907,7 @@ function draw(
         'a8interp',
       )
       const interp = interpOn ? interpolateQuantizedFrames(a8RawSmoothed) : null
-      a8InterpDiag = interp ? { ...interp.stats, on: 1 } : { on: 0 }
+      a8InterpRef.current = interp ? { ...interp.stats, on: 1 } : { on: 0 }
       const paintFrames = interp ? interp.frames : a8RawSmoothed
       const saved: DrawnRecord = {
         edges: drawnRef.current.edges.slice(),
