@@ -43,7 +43,7 @@ async function ensureLibsonare(): Promise<LibsonareModule> {
   const libsonare = await import('@libraz/libsonare');
   try {
     await libsonare.init();
-  } catch (_) {
+  } catch {
     // Strategy 2: Vite ?url import (как в main-thread сервисе)
     const wasmModule = await import('@libraz/libsonare/wasm?url');
     await libsonare.init({ locateFile: () => wasmModule.default });
