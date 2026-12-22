@@ -3,6 +3,32 @@
  * Sources: MusicBrainz API, Last.fm API, Essentia.js (Phase 2)
  */
 
+/** C1.2 ADD9: provenance — кто утверждает музыкальный факт. */
+export type FactSource = 'getsong' | 'audio' | 'user';
+export type FactStatus = 'reported' | 'confirmed' | 'conflicting';
+
+/** C1.2 ADD11: какой участок трека анализировался ('first90s' — авто-анализ, 'full' — ручной). */
+export type AnalysisScope = 'first90s' | 'full';
+
+export interface MusicalFact<T> {
+  value: T;
+  source: FactSource;
+  status: FactStatus;
+  /** epoch ms момента наблюдения факта */
+  observedAt: number;
+  /** для audio: '@libraz/libsonare@1.1.0' и т.п. */
+  analyzerVersion?: string;
+  /** C1.2 ADD11: скоуп аудио-факта */
+  scope?: AnalysisScope;
+}
+
+export interface TrackMetaFacts {
+  bpm?: MusicalFact<number>[];
+  key?: MusicalFact<string>[];
+  camelot?: MusicalFact<string>[];
+  energy?: MusicalFact<number>[];
+}
+
 export interface TrackMeta {
   // MusicBrainz API
   genre: string[] | null;
@@ -28,6 +54,12 @@ export interface TrackMeta {
   // Metadata
   analysedAt: string | null;
   analysisEngine: string | null;
+
+  // C1.2 ADD9: provenance (аддитивно; старые записи без facts — источник задним числом не придумываем)
+  facts?: TrackMetaFacts | null;
+
+  // C1.2 ADD11: скоуп последнего аудио-анализа ('first90s' — авто, 'full' — ручной)
+  analysisScope?: AnalysisScope | null;
 }
 
 export interface SimilarTrack {

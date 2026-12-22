@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import type { CoverArtTheme } from '../types/cover-theme.types';
+import type { BackSplitStatus } from '../services/idb.service';
 
 export interface TrackMeta {
   id: string;
@@ -12,6 +13,11 @@ export interface TrackMeta {
   customBgUrl?: string | null;
   index: number;
   mvsepStatus?: 'processing' | 'done' | 'failed' | 'timeout' | null;
+  /** P8-01: признаки вокального слоя (из IDB-записи) — матрица кнопки «Back» в каталоге. */
+  hasVocals?: boolean;
+  hasLead?: boolean;
+  hasBacking?: boolean;
+  backSplitStatus?: BackSplitStatus | null;
 }
 
 export interface TrackState {

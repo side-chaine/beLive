@@ -5,13 +5,11 @@ import { useTrackStore } from '../../stores/track.store';
 import { useCatalogStore } from '../store/catalog.store';
 import { useGhostStore } from '../../stores/ghost.store';
 import { useUserProfileStore } from '../../stores/user-profile.store';
-import { useMvsepStore } from '../../stores/mvsep.store';
 import { parseTrackName } from '../types';
-import { T, IB } from '../theme';
+import { T } from '../theme';
 import { GhostTrackCard } from './GhostTrackCard';
-import { batchPublishTracks } from '../../sync/services/batch-publish.service';
-import type { BatchTrackProgress, TrackPublishMeta } from '../../sync/services/batch-publish.service';
 import { slugify } from '../../utils/slugify';
+import { CAMELOT_NAMES_RU, compatibleKeys, matchesCamelotFilter } from '../camelot-wheel';
 
 const TG_API_URL = 'https://belive-feed-bot.nikitosss007.workers.dev/tracks';
 
@@ -165,23 +163,63 @@ interface CatalogContentProps {
   del: (id: string | number, label: string) => void;
 }
 
-export function CatalogContent({ handleZip, play, del }: CatalogContentProps) {
+export function CatalogContent({ handleZip, play }: CatalogContentProps) {
   const tracks = useTrackStore(s => s.tracksMeta);
-  const activeJobs = useMvsepStore(s => s.activeJobs);
-  const currentIdx = useTrackStore(s => s.currentTrackIndex);
   const searchQuery = useCatalogStore(s => s.searchQuery);
   const setSearchQuery = useCatalogStore(s => s.setSearchQuery);
+  const selectedTrackId = useCatalogStore(s => s.selectedTrackId);
+  const selectTrack = useCatalogStore(s => s.selectTrack);
   const ghosts = useGhostStore(s => s.ghosts);
+  const camelotFilter = useCatalogStore(s => s.camelotFilter);
+  const camelotLibrary = useCatalogStore(s => s.camelotLibrary);
+  const resetCamelotFilter = useCatalogStore(s => s.resetCamelotFilter);
+  const setCamelotMode = useCatalogStore(s => s.setCamelotMode);
+  const colorMode = useCatalogStore(s => s.colorMode);
+  const toggleColorMode = useCatalogStore(s => s.toggleColorMode);
+  const centerTab = useCatalogStore(s => s.centerTab);
+  const setCenterTab = useCatalogStore(s => s.setCenterTab);
+  const myMusicIds = useCatalogStore(s => s.myMusicIds);
+  const collectEdit = useCatalogStore(s => s.collectEdit);
+  const startCollectionEdit = useCatalogStore(s => s.startCollectionEdit);
+  const cancelCollectionEdit = useCatalogStore(s => s.cancelCollectionEdit);
+  const finishCollectionEdit = useCatalogStore(s => s.finishCollectionEdit);
+  const addToMyMusic = useCatalogStore(s => s.addToMyMusic);
+  const removeFromMyMusic = useCatalogStore(s => s.removeFromMyMusic);
+  // ADD21 (§2): набор в плейлист — «+»/«✓» в строках видны только в этом режиме
+  const isBuilding = useCatalogStore(s => s.isBuilding);
+  const buildingTracks = useCatalogStore(s => s.buildingTracks);
+  const buildingName = useCatalogStore(s => s.buildingName);
+  const savePlaylist = useCatalogStore(s => s.savePlaylist);
+  const cancelBuilding = useCatalogStore(s => s.cancelBuilding);
+
+  // C1.1 ADD5: тултип «+» (портал; сверху; на первой строке — flip вниз; delay 150ms).
+  const [addTip, setAddTip] = useState<{ id: number; top: number; left: number; place: 'top' | 'bottom' } | null>(null);
+  const addTipTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const clearAddTip = useCallback(() => {
+    if (addTipTimer.current) {clearTimeout(addTipTimer.current); addTipTimer.current = null;}
+    setAddTip(null);
+  }, []);
+  useEffect(() => () => {
+    if (addTipTimer.current) {clearTimeout(addTipTimer.current);}
+  }, []);
+  const showAddTip = (el: HTMLElement, id: number) => {
+    const r = el.getBoundingClientRect();
+    if (addTipTimer.current) {clearTimeout(addTipTimer.current);}
+    addTipTimer.current = setTimeout(() => {
+      const place: 'top' | 'bottom' = r.top >= 56 ? 'top' : 'bottom';
+      setAddTip({
+        id,
+        top: place === 'top' ? r.top - 8 : r.bottom + 8,
+        left: r.left + r.width / 2,
+        place,
+      });
+    }, 150);
+  };
 
   const [tgTracks, setTgTracks] = useState<TgTrack[]>([]);
   const [tgError, setTgError] = useState<false | 'auth' | 'other'>(false);
   const trackListRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLDivElement>(null);
-  const [batchProgress, setBatchProgress] = useState<BatchTrackProgress | null>(null);
-  const [batchRunning, setBatchRunning] = useState(false);
-  const [batchDone, setBatchDone] = useState(0);
-  const [batchTotal, setBatchTotal] = useState(0);
-  const [batchErrors, setBatchErrors] = useState(0);
 
   // Fetch Telegram tracks — вынесено для переиспользования
   const fetchTgTracks = useCallback(() => {
@@ -219,60 +257,6 @@ export function CatalogContent({ handleZip, play, del }: CatalogContentProps) {
     document.addEventListener('tg-upload-complete', handler);
     return () => document.removeEventListener('tg-upload-complete', handler);
   }, [fetchTgTracks]);
-
-  // Publish all ready tracks to Telegram
-  const handleBatchPublish = useCallback(() => {
-    if (batchRunning) {return;}
-
-    const readyTracks: TrackPublishMeta[] = [];
-    const tgSlugs = new Set(tgTracks.map(t => t.slug));
-
-    tracks.forEach(t => {
-      const tc = (window as any).trackCatalog;
-      const ft = tc?.tracks?.find((tr: any) => String(tr.id) === String(t.id));
-      if (!ft) {return;}
-      const hasStems = ft?.stemsData && Object.keys(ft.stemsData).length > 0;
-      if (!hasStems && !ft.vocalsData) {return;}
-      const slug = slugify(t.title || '');
-      if (tgSlugs.has(slug)) {return;}
-      const p = parseTrackName(t.title || '');
-      readyTracks.push({
-        trackId: Number(t.id),
-        title: p.title || t.title || 'Unknown',
-        artist: p.artist || 'Unknown Artist',
-      });
-    });
-
-    if (readyTracks.length === 0) {return;}
-
-    setBatchRunning(true);
-    setBatchDone(0);
-    setBatchTotal(readyTracks.length);
-    setBatchErrors(0);
-    setBatchProgress(null);
-
-    batchPublishTracks(readyTracks, {
-      onTrackStart: (p) => setBatchProgress(p),
-      onTrackProgress: (p) => setBatchProgress(p),
-      onTrackDone: (p) => {
-        setBatchDone(d => d + 1);
-        setBatchProgress(p);
-      },
-      onTrackError: (p) => {
-        setBatchErrors(e => e + 1);
-        setBatchProgress(p);
-      },
-      onOverallProgress: (done, total, errors) => {
-        setBatchDone(done);
-        setBatchTotal(total);
-        setBatchErrors(errors);
-        if (done + errors >= total) {
-          setBatchRunning(false);
-          fetchTgTracks();
-        }
-      },
-    });
-  }, [tracks, tgTracks, batchRunning, fetchTgTracks]);
 
   // Auto-scroll to bottom when new tracks added
   useEffect(() => {
@@ -319,7 +303,15 @@ export function CatalogContent({ handleZip, play, del }: CatalogContentProps) {
   }, []);
 
   // TC-TG-05: Main list = all IDB tracks. Search shows dropdown overlay.
-  const filtered = tracks;
+  // C1.1: Камелот-фильтр (exact/compatible) сужает список; при key=null — все треки.
+  const camelotActive = camelotFilter.key !== null;
+  const filtered = tracks.filter((t) =>
+    matchesCamelotFilter(camelotLibrary.byTrack[Number(t.id)]?.key ?? null, camelotFilter),
+  );
+  const hiddenNoKey = camelotActive
+    ? tracks.filter((t) => (camelotLibrary.byTrack[Number(t.id)]?.key ?? null) === null).length
+    : 0;
+  const collectionTracks = tracks.filter((t) => myMusicIds.includes(Number(t.id)));
   const q = searchQuery.toLowerCase().trim();
   const showingTg = q.length >= 2;
   const idbMatches = q ? tracks.filter(t => t.title?.toLowerCase().includes(q) || t.artist?.toLowerCase().includes(q)) : [];
@@ -353,6 +345,7 @@ export function CatalogContent({ handleZip, play, del }: CatalogContentProps) {
         )}
         {showDropdown && searchRef.current && createPortal(
           <div
+            className="bl-catalog-scroll"
             style={{
               position: 'fixed',
               left: searchRef.current.getBoundingClientRect().left,
@@ -376,7 +369,7 @@ export function CatalogContent({ handleZip, play, del }: CatalogContentProps) {
               return (
                 <div
                   key={t.id}
-                  onClick={() => play(t.index)}
+                  onClick={() => { selectTrack(Number(t.id)); setSearchQuery(''); }}
                   style={{ display: 'flex', alignItems: 'center', padding: '8px 12px', cursor: 'pointer', borderBottom: `1px solid ${T.border}` }}
                 >
                   <CoverArt url={t.coverArtUrl} title={t.title} size={28} borderRadius={5} />
@@ -415,63 +408,193 @@ export function CatalogContent({ handleZip, play, del }: CatalogContentProps) {
           document.body
         )}
       </div>
-      {tgError && <div style={{ fontSize: 10, color: T.mute, marginBottom: 8, textAlign: 'center', flexShrink: 0 }}>{tgError === 'auth' ? 'Войди, чтобы открыть каталог' : 'TG каталог недоступен'}</div>}
+      {tgError && tgError !== 'auth' && <div style={{ fontSize: 10, color: T.mute, marginBottom: 8, textAlign: 'center', flexShrink: 0 }}>TG каталог недоступен</div>}
 
-      {/* Batch publish header */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6, flexShrink: 0 }}>
-        <div style={{ fontSize: 10, fontWeight: 700, color: T.dim, letterSpacing: '0.05em', flex: 1 }}>
-          ВСЕ ТРЕКИ ({tracks.length})
-        </div>
-        <span
-          onClick={handleBatchPublish}
-          style={{
-            fontSize: 10, fontWeight: 600, padding: '3px 8px', borderRadius: 4,
-            background: batchRunning ? 'rgba(168, 85, 247, 0.15)' : 'rgba(168, 85, 247, 0.1)',
-            border: `1px solid ${batchRunning ? 'rgba(168, 85, 247, 0.4)' : 'rgba(168, 85, 247, 0.25)'}`,
-            color: batchRunning ? 'rgba(168, 85, 247, 0.9)' : 'rgba(192, 132, 252, 0.8)',
-            cursor: batchRunning ? 'wait' : 'pointer',
-            opacity: batchRunning ? 0.7 : 1,
-          }}
+      {/* ADD22: центр = вкладки «Каталог» / «Коллекции»; инструменты Камелота — только в «Каталоге» */}
+      <div className="bl-center-tabs" role="tablist" aria-label="Центр каталога" onKeyDown={(e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') {return;}
+        e.preventDefault();
+        setCenterTab(centerTab === 'catalog' ? 'collection' : 'catalog');
+      }}>
+        <button
+          type="button"
+          role="tab"
+          data-testid="center-tab-catalog"
+          aria-selected={centerTab === 'catalog'}
+          className={`bl-center-tab${centerTab === 'catalog' ? ' bl-center-tab--active' : ''}`}
+          onClick={() => setCenterTab('catalog')}
         >
-          {batchRunning ? `${batchProgress?.title || ''} ${batchDone + batchErrors}/${batchTotal}` : 'Publish'}
-        </span>
+          <span className="bl-center-tab-label">Каталог</span>
+          <span className="bl-center-tab-count">{tracks.length}</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          data-testid="center-tab-collection"
+          aria-selected={centerTab === 'collection'}
+          className={`bl-center-tab${centerTab === 'collection' ? ' bl-center-tab--active' : ''}`}
+          onClick={() => setCenterTab('collection')}
+        >
+          <span className="bl-center-tab-label">Коллекции</span>
+          <span className="bl-center-tab-count">
+            {tracks.filter((t) => myMusicIds.includes(Number(t.id))).length}
+          </span>
+        </button>
+        <span style={{ flex: 1 }} />
+        {centerTab === 'catalog' && camelotActive && (
+          <button
+            type="button"
+            data-testid="camelot-reset-chip"
+            className="bl-camelot-reset"
+            onClick={resetCamelotFilter}
+          >Сбросить фильтр</button>
+        )}
+        {centerTab === 'catalog' && (
+          <div className="bl-list-tools">
+            <button
+              type="button"
+              data-testid="camelot-compatible-toggle"
+              className={`bl-list-tool${camelotFilter.mode === 'compatible' ? ' bl-list-tool--on' : ''}`}
+              aria-label="Совместимые тональности"
+              aria-pressed={camelotFilter.mode === 'compatible'}
+              title={camelotFilter.mode === 'compatible' && camelotFilter.key !== null
+                ? `Совместимые: ${compatibleKeys(camelotFilter.key).join(' · ')}`
+                : 'Совместимые тональности'}
+              onClick={() => setCamelotMode(camelotFilter.mode === 'compatible' ? 'exact' : 'compatible')}
+            >±</button>
+            <button
+              type="button"
+              data-testid="camelot-spectrum-toggle"
+              className={`bl-list-tool bl-list-tool--text${colorMode === 'spectrum' ? ' bl-list-tool--on' : ''}`}
+              aria-pressed={colorMode === 'spectrum'}
+              onClick={toggleColorMode}
+            >Спектр</button>
+          </div>
+        )}
       </div>
 
+      {isBuilding && (
+        <div className="bl-playlist-builder-bar" data-testid="playlist-builder-bar">
+          <span className="bl-playlist-builder-text" data-testid="playlist-builder-text">
+            ● Набор в плейлист «{buildingName.trim() || 'новый плейлист'}» · {buildingTracks.length} треков
+          </span>
+          <button
+            type="button"
+            data-testid="playlist-builder-save"
+            className="bl-playlist-builder-save"
+            disabled={buildingTracks.length === 0}
+            onClick={savePlaylist}
+          >Сохранить</button>
+          <button
+            type="button"
+            data-testid="playlist-builder-cancel"
+            className="bl-playlist-builder-cancel"
+            onClick={cancelBuilding}
+          >Отмена</button>
+        </div>
+      )}
+
+      {collectEdit && (
+        <div className="bl-playlist-builder-bar bl-collection-bar" data-testid="collection-edit-bar">
+          <span className="bl-playlist-builder-text" data-testid="collection-edit-text">
+            ● Добавление в коллекцию · {myMusicIds.length} треков
+          </span>
+          <button type="button" data-testid="collection-edit-done" className="bl-playlist-builder-save" onClick={finishCollectionEdit}>Готово</button>
+          <button type="button" data-testid="collection-edit-cancel" className="bl-playlist-builder-cancel" onClick={cancelCollectionEdit}>Отмена</button>
+        </div>
+      )}
+
+      {centerTab === 'collection' && (
+        <div className="bl-coll-head" data-testid="collection-head">
+          <div style={{ minWidth: 0, flex: 1 }}>
+            <div className="bl-coll-title">Моя коллекция</div>
+            <div className="bl-coll-meta" data-testid="collection-count">{collectionTracks.length} треков</div>
+          </div>
+          <button type="button" data-testid="collection-add-btn" className="bl-coll-add" onClick={startCollectionEdit}>+ Добавить треки</button>
+        </div>
+      )}
+
       {/* Track list */}
-      <div ref={trackListRef} style={{ flex: 1, overflow: 'auto' }}>
-        {filtered.length === 0 ? (
-          <div style={{ color: T.mute, fontSize: 11, padding: 12 }}>Нет треков</div>
+      <div ref={trackListRef} className="bl-track-list" style={{ flex: 1, overflow: 'auto' }}>
+        {centerTab === 'collection' ? (
+          collectionTracks.length === 0 ? (
+            <div className="bl-coll-empty" data-testid="collection-empty">
+              <div>В коллекции пока нет треков</div>
+              <button type="button" className="bl-coll-add" onClick={startCollectionEdit}>+ Добавить треки из каталога</button>
+            </div>
+          ) : (
+            collectionTracks.map((t, i) => {
+              const p = parseTrackName(t.title || '');
+              const lb = p.artist ? `${p.artist} — ${p.title}` : p.title || `Track ${t.index + 1}`;
+              const key = camelotLibrary.byTrack[Number(t.id)]?.key ?? null;
+              return (
+                <div key={t.id ?? i} className="bl-track-row" data-testid={`collection-row-${t.id}`} onClick={() => selectTrack(Number(t.id))}>
+                  <span className="bl-track-cover">
+                    <CoverArt url={t.coverArtUrl} title={t.title} size={32} borderRadius={6} />
+                  </span>
+                  <span style={{ flex: 1, fontSize: 12, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: T.text, marginLeft: 8 }}>{lb}</span>
+                  {key && <span className="bl-coll-key" title={CAMELOT_NAMES_RU[key]}>{key}</span>}
+                  <button
+                    type="button"
+                    className="bl-row-x"
+                    data-testid={`collection-remove-${t.id}`}
+                    aria-label={`Убрать из коллекции: ${lb}`}
+                    onClick={(e) => { e.stopPropagation(); void removeFromMyMusic(Number(t.id)); }}
+                  >×</button>
+                  <button
+                    type="button"
+                    data-testid="track-go-btn"
+                    className="bl-track-go-btn"
+                    aria-label={`Репетировать: ${lb}`}
+                    onClick={(e) => { e.stopPropagation(); play(t.index); }}
+                  ><span aria-hidden="true">▶</span><span>GO</span></button>
+                </div>
+              );
+            })
+          )
+        ) : filtered.length === 0 ? (
+          camelotActive ? (
+            <div data-testid="camelot-empty-filter" style={{ color: T.mute, fontSize: 11, padding: 12 }}>
+              В тональности {camelotFilter.key} пока нет треков
+              <button
+                type="button"
+                data-testid="camelot-empty-reset"
+                className="bl-camelot-reset"
+                onClick={resetCamelotFilter}
+                style={{ marginLeft: 8 }}
+              >Сбросить фильтр</button>
+            </div>
+          ) : (
+            <div style={{ color: T.mute, fontSize: 11, padding: 12 }}>Нет треков</div>
+          )
         ) : (
           filtered.map((t, i) => {
             const pending = t.mvsepStatus === 'processing';
-            const backRunning = [...activeJobs.values()].some(
-              (j) => j.kind === 'back' && String(j.trackId) === String(t.id),
-            );
-            const a = t.index === currentIdx;
+            const selected = selectedTrackId !== null && Number(t.id) === selectedTrackId;
             const p = parseTrackName(t.title || '');
             const lb = p.artist ? `${p.artist} — ${p.title}` : p.title || `Track ${t.index + 1}`;
-            const myMusicIds = useCatalogStore.getState().myMusicIds;
-            const inMy = myMusicIds.includes(Number(t.id));
             return (
               <div
                 key={t.id ?? i}
                 role={pending ? undefined : 'button'}
                 tabIndex={pending ? -1 : 0}
                 aria-disabled={pending || undefined}
-                aria-label={pending ? `${lb} — обрабатывается` : `Воспроизвести ${lb}`}
-                className={`bl-track-row${pending ? ' bl-track-row-pending' : ''}`}
-                onClick={() => { if (pending) {return;} play(t.index); }}
+                aria-label={pending ? `${lb} — обрабатывается` : `Выбрать ${lb}`}
+                aria-pressed={selected || undefined}
+                className={`bl-track-row${pending ? ' bl-track-row-pending' : ''}${selected ? ' bl-track-row-selected' : ''}`}
+                onClick={() => { if (pending) {return;} selectTrack(Number(t.id)); }}
                 onKeyDown={(e) => {
                   if (pending) {return;}
+                  if (e.target !== e.currentTarget) {return;}
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
-                    play(t.index);
+                    selectTrack(Number(t.id));
                   }
                 }}
                 style={{
                   display: 'flex', alignItems: 'center', padding: '6px 10px', borderRadius: T.r,
-                  marginBottom: 2, background: a ? T.orangeD : T.surface,
-                  border: `1px solid ${a ? T.orange + '22' : T.border}`, cursor: pending ? 'default' : 'pointer',
+                  marginBottom: 2, background: T.surface,
+                  border: `1px solid ${T.border}`, cursor: pending ? 'default' : 'pointer',
                 }}
               >
                 <span className="bl-track-cover">
@@ -481,10 +604,10 @@ export function CatalogContent({ handleZip, play, del }: CatalogContentProps) {
                 <span
                   style={{
                     flex: 1, fontSize: 12, overflow: 'hidden', textOverflow: 'ellipsis',
-                    whiteSpace: 'nowrap', color: a ? T.orange : T.text, marginLeft: 8,
+                    whiteSpace: 'nowrap', color: T.text, marginLeft: 8,
                   }}
                 >
-                  {a && '▶ '}{lb}
+                  {lb}
                 </span>
                 {pending && (
                   <span style={{
@@ -492,36 +615,95 @@ export function CatalogContent({ handleZip, play, del }: CatalogContentProps) {
                     animation: 'bl-pending-breathe 1.6s ease-in-out infinite',
                   }}>обработка…</span>
                 )}
-                {!pending && backRunning && (
-                  <span style={{
-                    fontSize: 11.5, fontWeight: 800, padding: '4px 10px', borderRadius: 5,
-                    border: '1.5px solid rgba(129,236,236,0.65)', color: '#81ecec',
-                    background: 'rgba(129,236,236,0.10)', letterSpacing: '0.03em',
-                    flexShrink: 0, marginLeft: 8, boxShadow: '0 0 10px rgba(129,236,236,0.25)',
-                    animation: 'bl-pending-breathe 1.6s ease-in-out infinite',
-                  }}>Back Vocal…</span>
-                )}
                 {(() => {
                   if (pending) {return null;}
-                  const tc = (window as any).trackCatalog;
-                  const ft = tc?.tracks?.find((tr: any) => String(tr.id) === String(t.id));
-                  const sc = ft?.stemsData ? Object.keys(ft.stemsData).length : 0;
                   const slug = slugify(t.title || '');
                   const inTg = tgTracks.some(tg => tg.slug === slug);
                   if (inTg) {return <span style={{ fontSize: 9, fontWeight: 700, padding: '2px 5px', borderRadius: 3, border: '1px solid #A855F766', color: '#A855F7', letterSpacing: '0.05em', flexShrink: 0, marginLeft: 6 }}>☁</span>;}
-                  if (ft?.vocalsData || sc === 2) {return <span style={{ fontSize: 9, fontWeight: 700, padding: '2px 5px', borderRadius: 3, border: '1px solid #FF8C0066', color: '#FF8C00', letterSpacing: '0.05em', flexShrink: 0, marginLeft: 6 }}>‹ DUO ›</span>;}
                   return null;
                 })()}
                 <div className="bl-track-actions">
-                  {!inMy && !pending && <IB c={T.green} onClick={(e) => { e.stopPropagation(); useCatalogStore.getState().addToMyMusic(Number(t.id)); }}>+</IB>}
-                  <IB c={T.red} onClick={(e) => { e.stopPropagation(); del(t.id, lb); }}>✕</IB>
+                  {!pending && (isBuilding || collectEdit) && (() => {
+                    const isCollection = collectEdit && !isBuilding;
+                    const active = isCollection
+                      ? myMusicIds.includes(Number(t.id))
+                      : buildingTracks.some(e => e.trackId === Number(t.id));
+                    const verb = isCollection
+                      ? (active ? 'Убрать из коллекции' : 'Добавить в коллекцию')
+                      : (active ? 'Убрать из плейлиста' : 'Добавить в плейлист');
+                    return (
+                      <button
+                        type="button"
+                        data-testid="track-add-btn"
+                        className={`bl-track-add${active ? ' bl-track-add--in' : ''}`}
+                        aria-label={`${verb}: ${lb}`}
+                        aria-pressed={active}
+                        aria-describedby={!active && addTip?.id === Number(t.id) ? 'track-add-tooltip' : undefined}
+                        onMouseEnter={(e) => { if (!active) {showAddTip(e.currentTarget, Number(t.id));} }}
+                        onMouseLeave={clearAddTip}
+                        onFocus={(e) => { if (!active) {showAddTip(e.currentTarget, Number(t.id));} }}
+                        onBlur={clearAddTip}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          clearAddTip();
+                          const st = useCatalogStore.getState();
+                          if (isCollection) {
+                            if (active) { void st.removeFromMyMusic(Number(t.id)); }
+                            else { void addToMyMusic(Number(t.id)); }
+                          } else if (active) {
+                            st.removeFromBuildingPlaylist(Number(t.id));
+                          } else {
+                            st.addToBuildingPlaylist({ trackId: Number(t.id), title: lb, addedAt: new Date().toISOString() });
+                          }
+                        }}
+                      >{active ? '✓' : '+'}</button>
+                    );
+                  })()}
+                  <button
+                    type="button"
+                    data-testid="track-go-btn"
+                    className="bl-track-go-btn"
+                    aria-label={`Репетировать: ${lb}`}
+                    disabled={pending}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      const resolved = tracks.find(x => Number(x.id) === Number(t.id));
+                      if (!resolved) {
+                        (window as any).showAppNotification?.('Трек не найден', 'info');
+                        return;
+                      }
+                      play(resolved.index);
+                    }}
+                  ><span aria-hidden="true">▶</span><span>GO</span></button>
                 </div>
               </div>
             );
           })
         )}
-        {ghosts.map(g => <GhostTrackCard key={g.id} ghost={g} />)}
+        {centerTab === 'catalog' && hiddenNoKey > 0 && (
+          <div data-testid="camelot-hidden-note" style={{ fontSize: 10, color: T.mute, padding: '6px 2px' }}>
+            Скрыто: {hiddenNoKey}
+          </div>
+        )}
+        {centerTab === 'catalog' && ghosts.map(g => <GhostTrackCard key={g.id} ghost={g} />)}
       </div>
+      {centerTab === 'collection' && (
+        <div className="bl-coll-hint" data-testid="collection-hint">
+          Коллекция — твои избранные треки · × убирает из коллекции · «+ Добавить треки» открывает каталог в режиме выбора
+        </div>
+      )}
+      {addTip && createPortal(
+        <div
+          id="track-add-tooltip"
+          role="tooltip"
+          data-testid="track-add-tooltip"
+          className={`bl-track-add-tip bl-track-add-tip--${addTip.place}`}
+          style={{ top: addTip.top, left: addTip.left }}
+        >
+          {collectEdit ? 'Добавить в коллекцию' : 'Добавить в плейлист'}
+        </div>,
+        document.body,
+      )}
     </div>
   );
 }

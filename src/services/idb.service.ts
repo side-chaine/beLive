@@ -335,6 +335,19 @@ export async function getAllTracks(): Promise<TrackRecord[]> {
   return _req(_tx(db, 'tracks').getAll());
 }
 
+/** C1.1: лёгкая проекция трека для индекса Камелота — без аудио-буферов в результате. */
+export interface TrackMetaRow {
+  id: number;
+  title: string;
+  trackMeta?: import('../types/track-meta.types').TrackMeta | null;
+}
+
+/** C1.1: read-only проекция (id, title, trackMeta) для индекса Камелота. */
+export async function getAllTrackMetas(): Promise<TrackMetaRow[]> {
+  const all = await getAllTracks();
+  return all.map((t) => ({ id: t.id, title: t.title, trackMeta: t.trackMeta ?? null }));
+}
+
 /**
  * Get all tracks that are currently being processed by MVSEP.
  * Used for boot resume — resume orphaned jobs.

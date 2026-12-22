@@ -20,7 +20,13 @@ export function CatalogPanel() {
   useEffect(() => {
     if (!open) {return;}
     const handler = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {useUIStore.setState({ catalogOpen: false });}
+      if (e.key !== 'Escape') {return;}
+      // C1.0 ADD2: открытая (видимая) модалка (Back и т.п.) получает Esc первой — каталог не закрываем.
+      // Скрытые dialog'ы в DOM (напр. #ai-chat-window.hidden) модалкой не считаем.
+      const modalOpen = Array.from(document.querySelectorAll<HTMLElement>('[role="dialog"][aria-modal="true"]'))
+        .some((el) => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden');
+      if (modalOpen) {return;}
+      useUIStore.setState({ catalogOpen: false });
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
@@ -52,19 +58,38 @@ export function CatalogPanel() {
   if (!open) {return null;}
 
   return (
-    <div
-      onClick={close}
-      style={{
-        position: 'fixed',
-        top: 'var(--react-header-height, 64px)',
-        left: 0,
-        right: 0,
-        bottom: 'var(--bl-deck-height, 76px)',
-        zIndex: 999994,
-        background: 'rgba(0,0,0,0.4)',
-      }}
-    >
-      <CatalogLayout color={color} onClose={close} />
-    </div>
+    <>
+      {/* C1.1 ADD5: скрим шапки при открытом каталоге — гасит визуально, клики проходят (Catalog остаётся кликабельным) */}
+      <div
+        className="bl-catalog-header-scrim"
+        data-testid="catalog-header-scrim"
+        aria-hidden="true"
+        style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          height: 'var(--react-header-height, 64px)',
+          background: 'rgba(0, 0, 0, 0.55)',
+          zIndex: 999997,
+          pointerEvents: 'none',
+          animation: 'bl-scrim-fade 160ms ease',
+        }}
+      />
+      <div
+        onClick={close}
+        style={{
+          position: 'fixed',
+          top: 'var(--react-header-height, 64px)',
+          left: 0,
+          right: 0,
+          bottom: 'var(--bl-deck-height, 76px)',
+          zIndex: 999994,
+          background: 'rgba(0,0,0,0.4)',
+        }}
+      >
+        <CatalogLayout color={color} onClose={close} />
+      </div>
+    </>
   );
 }

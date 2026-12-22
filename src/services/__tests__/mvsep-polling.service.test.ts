@@ -28,6 +28,13 @@ vi.mock('../upload.service', async (orig) => ({
   completeMvsepTrack: (...a: unknown[]) => completeMvsepTrack(...a),
 }));
 
+const resumeBackSplitJobs = vi.fn().mockResolvedValue(undefined);
+const maybeStartBackSplit = vi.fn().mockResolvedValue(undefined);
+vi.mock('../back-split.service', () => ({
+  resumeBackSplitJobs: () => resumeBackSplitJobs(),
+  maybeStartBackSplit: (...a: unknown[]) => maybeStartBackSplit(...a),
+}));
+
 import { mvsepPollingService } from '../mvsep-polling.service';
 import { readQueueLog, clearQueueLog } from '../mvsep-queue-log';
 import { useUserProfileStore } from '../../stores/user-profile.store';
@@ -77,6 +84,8 @@ beforeEach(() => {
   updateTrackField.mockClear();
   getMvsepResumableTracks.mockReset().mockResolvedValue([]);
   completeMvsepTrack.mockClear().mockResolvedValue(undefined);
+  maybeStartBackSplit.mockClear();
+  resumeBackSplitJobs.mockClear();
   setToken('tok-1');
   useMvsepKeyStore.getState().clearApiKey();
   useMvsepStore.setState({ activeJobs: new Map() });
@@ -204,6 +213,8 @@ describe('R3: промежуточные статусы MVSEP (I6)', () => {
       'instrumental', 'vocals',
     ]);
     expect(storeJob()).toBeUndefined();
+    // P8: handleDone больше не стартует авто-back-split
+    expect(maybeStartBackSplit).not.toHaveBeenCalled();
   });
 
   it('failed от MVSEP → IDB failed + код', async () => {
@@ -294,6 +305,8 @@ describe('resumeOrphanedJobs (R4, R5)', () => {
     const job = storeJob('h-a');
     expect(job).toMatchObject({ trackId: 7, fileName: 'Song', keySource: 'user' });
     expect(job!.submittedAt).toBe(NOW - 5 * 60 * 1000);
+    // P8: resume back-split-джоб остался при boot
+    expect(resumeBackSplitJobs).toHaveBeenCalled();
 
     await vi.advanceTimersByTimeAsync(3_000);
     expect(fetchMock).toHaveBeenCalled();

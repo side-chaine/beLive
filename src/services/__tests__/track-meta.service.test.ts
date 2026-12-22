@@ -77,4 +77,23 @@ describe('track-meta.service', () => {
     expect(meta?.bpm).toBe(120);
     expect(meta?.genre).toEqual(['rock']);
   });
+
+  it('ADD9: GetSongBPM-факты пишутся как getsong (альтернатива), derived заполняется', async () => {
+    vi.resetModules();
+    vi.stubEnv('VITE_GETSONGBPM_KEY', 'test-key'); // secret-ok: публичный клиентский ключ GetSongBPM (класс Last.fm — решение OWNER 08.11) — тест-заглушка
+    const { getTrack, updateTrackField } = await import('../idb.service');
+    (getTrack as unknown as { mockResolvedValue: (v: unknown) => void }).mockResolvedValue({ trackMeta: null });
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      json: () => Promise.resolve({ search: [{ tempo: 120, key_of: 'G major', camelot: '9B' }] }),
+    });
+    const fresh = await import('../track-meta.service');
+    const meta = await fresh.fetchTrackMeta(1, 'Artist - Song');
+    expect(meta?.bpm).toBe(120);
+    expect(meta?.camelot).toBe('9B');
+    expect(meta?.facts?.bpm?.[0]).toMatchObject({ value: 120, source: 'getsong', status: 'reported' });
+    expect(meta?.facts?.camelot?.[0]).toMatchObject({ value: '9B', source: 'getsong' });
+    expect(updateTrackField).toHaveBeenCalled();
+    vi.unstubAllEnvs();
+  });
 });

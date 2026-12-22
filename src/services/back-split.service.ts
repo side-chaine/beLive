@@ -1,14 +1,16 @@
 /**
- * Back-split Service (P1) — доп. обработка вокала lead/back после основной
+ * Back-split Service (P1→P8) — доп. обработка вокала lead/back после основной
  * разделки MVSEP. Отдельная лёгкая джоба: свой манифест в TrackRecord.backSplit,
  * свой ключ в сторе (`back:<trackId>`), свой поллинг с таймаутами и backoff.
  *
- * Флаг OFF по умолчанию: `maybeStartBackSplit` / `resumeBackSplitJobs` — no-op,
- * пока не включён `localStorage['belive:back-split']='on'` или
- * `VITE_ENABLE_BACK_SPLIT === '1'`.
+ * P8: авто-старта после main больше нет — пользовательский вход `startBackSplit(trackId)`
+ * (кнопка «Back» в каталоге → модалка подтверждения); `maybeStartBackSplit(..., {userInitiated:true})`
+ * вызывается из него. `resumeBackSplitJobs` — только resume уже начатых джоб после reload.
+ * Kill-switch (`isBackSplitAvailable()`): `localStorage['belive:back-split']='off'` или
+ * `VITE_ENABLE_BACK_SPLIT === '0'` → кнопка скрыта, вход заблокирован (по умолчанию доступно).
  *
  * Важно: lead сохраняется в `leadData`, back — в `stemsData.backing`; `vocalsData`
- * не трогается, `track-saved` не кидается, worker `/cancel` не вызывается.
+ * не перезаписывается (P7 на паузе), `track-saved` не кидается, worker `/cancel` не вызывается.
  */
 
 import {
@@ -42,12 +44,16 @@ const RESUME_WINDOW_MS = 24 * 60 * 60 * 1000;
 
 export const BACK_JOB_KEY = (trackId: number) => `back:${trackId}`;
 
-// ─── Флаг ────────────────────────────────────────────────────
+// ─── Доступность ────────────────────────────────────────────
 
-/** Default OFF. localStorage-override — для тестового аккаунта. */
-export function isBackSplitEnabled(): boolean {
-  try { if (localStorage.getItem('belive:back-split') === 'on') {return true;} } catch { /* ignore */ }
-  return import.meta.env.VITE_ENABLE_BACK_SPLIT === '1';
+/**
+ * P8-03: внутренний kill-switch (откат без релиза): `localStorage['belive:back-split'] === 'off'`
+ * (или build-env `VITE_ENABLE_BACK_SPLIT === '0'`) прячет кнопку «Back» и блокирует вход.
+ * По умолчанию доступно — кнопка видна всем, предупреждение = модалка.
+ */
+export function isBackSplitAvailable(): boolean {
+  try { if (localStorage.getItem('belive:back-split') === 'off') {return false;} } catch { /* ignore */ }
+  return import.meta.env.VITE_ENABLE_BACK_SPLIT !== '0';
 }
 
 // ─── Состояние ──────────────────────────────────────────────
@@ -118,6 +124,42 @@ function nextPollDelay(st: BackState): number {
 
 // ─── Старт ──────────────────────────────────────────────────
 
+/** P8-02: уже разделено (lead или stemsData.backing — в т.ч. импорт P5-ZIP без манифеста). */
+function hasLeadOrBacking(track: TrackRecord): boolean {
+  const hasLead = !!(track.leadData && track.leadData.byteLength > 0);
+  const hasBacking = !!(track.stemsData && track.stemsData.backing);
+  return hasLead || hasBacking;
+}
+
+export type StartBackSplitResult = 'started' | 'running' | 'terminal' | 'no_vocals' | 'skipped_quota' | 'unavailable';
+
+/**
+ * P8: пользовательский вход (кнопка «Back» → модалка → подтверждение).
+ * Тонкая обёртка (логику не дублирует): проверки состояния → maybeStartBackSplit(userInitiated).
+ * Вход — `track.vocalsData` (исходный вокал-микс; не effectiveVocals).
+ */
+export async function startBackSplit(trackId: number): Promise<StartBackSplitResult> {
+  if (!isBackSplitAvailable()) {return 'unavailable';}
+  if (active.has(trackId)) {return 'running';}
+
+  const track = await getTrack(trackId);
+  if (!track) {return 'terminal';}
+
+  const st = track.backSplit?.status;
+  if (st === 'done' || st === 'empty' || hasLeadOrBacking(track)) {return 'terminal';} // P8-02
+  if (!track.vocalsData || track.vocalsData.byteLength === 0) {return 'no_vocals';}
+
+  const hasByok = !!useMvsepKeyStore.getState().apiKey?.trim();
+  if (!hasByok && !isWithinDailyLimit()) {return 'skipped_quota';} // БЕЗ записи в манифест!
+
+  await maybeStartBackSplit(
+    trackId,
+    new Blob([track.vocalsData], { type: track.vocalsType ?? 'audio/mpeg' }),
+    { userInitiated: true },
+  );
+  return 'started';
+}
+
 /**
  * После main done: решаем, нужна ли back-split. Авто — один раз:
  * финальные статусы (failed/interrupted/…) второй джоб не запускают.
@@ -125,12 +167,15 @@ function nextPollDelay(st: BackState): number {
 export async function maybeStartBackSplit(
   trackId: number,
   vocalsBlob: Blob | null | undefined,
+  opts?: { userInitiated?: boolean },
 ): Promise<void> {
-  if (!isBackSplitEnabled() || !vocalsBlob) {return;}
+  if (!isBackSplitAvailable() || !vocalsBlob) {return;}
   if (active.has(trackId)) {return;}
 
   const track = await getTrack(trackId);
   if (!track) {return;}
+  // P8-02: уже есть lead или stemsData.backing — не пересплитивать (напр. импорт P5-ZIP без манифеста).
+  if (hasLeadOrBacking(track)) {return;}
 
   const bytes = await vocalsBlob.arrayBuffer();
   const sha = await sha256Hex(bytes);
@@ -140,14 +185,14 @@ export async function maybeStartBackSplit(
     if (m.status === 'queued' || m.status === 'waiting_lock' || m.status === 'processing') {
       return; // уже идёт
     }
-    if (m.sourceVocalsSha256 === sha && (m.status === 'done' || m.status === 'empty')) {
-      return; // кэш-хит: второй джоб не создавать
+    if (m.status === 'done' || m.status === 'empty') {
+      return; // P8: терминальный статус — никогда не перезапускаем (даже userInitiated)
     }
-    if (
+    if (!opts?.userInitiated && (
       m.status === 'failed' || m.status === 'interrupted' || m.status === 'cancelled' ||
       m.status === 'cancelled_after_submit' || m.status === 'skipped_quota'
-    ) {
-      return; // авто — один раз; ручного retry-UI в v1 нет
+    )) {
+      return; // P8: авто-входа больше нет; повтор — только по кнопке (userInitiated)
     }
   }
 
@@ -188,6 +233,7 @@ async function submitOrRetry(st: BackState, bytes: ArrayBuffer, track: TrackReco
     const { hash } = await submitLeadBackSplit(bytes, fileName);
     if (st.cancelled) {
       await patchManifest(st.trackId, { status: 'cancelled_after_submit', hash });
+      document.dispatchEvent(new CustomEvent('tracks-changed', { detail: { source: 'back-split-status' } }));
       active.delete(st.trackId);
       return;
     }
@@ -458,10 +504,12 @@ export async function cancelBackSplit(
 
   if (hasHash) {
     await patchManifest(trackId, { status: 'cancelled_after_submit' });
+    document.dispatchEvent(new CustomEvent('tracks-changed', { detail: { source: 'back-split-status' } }));
     console.info('[BackSplit] cancelled_after_submit', { trackId });
     return 'cancelled_after_submit';
   }
   await patchManifest(trackId, { status: 'cancelled' });
+  document.dispatchEvent(new CustomEvent('tracks-changed', { detail: { source: 'back-split-status' } }));
   return 'cancelled';
 }
 
@@ -469,7 +517,7 @@ export async function cancelBackSplit(
 
 /** Подобрать живые back-джобы из IDB: свежий hash → поллинг, иначе `interrupted`. */
 export async function resumeBackSplitJobs(): Promise<void> {
-  if (!isBackSplitEnabled()) {return;}
+  if (!isBackSplitAvailable()) {return;}
   try {
     const tracks = await getBackSplitResumableTracks();
     for (const track of tracks) {
@@ -480,6 +528,7 @@ export async function resumeBackSplitJobs(): Promise<void> {
       const fresh = Date.now() - (Date.parse(m.updatedAt) || 0) <= RESUME_WINDOW_MS;
       if (!m.hash || !fresh) {
         await patchManifest(track.id, { status: 'interrupted' });
+        document.dispatchEvent(new CustomEvent('tracks-changed', { detail: { source: 'back-split-status' } }));
         console.info('[BackSplit] interrupted', { trackId: track.id });
         continue;
       }

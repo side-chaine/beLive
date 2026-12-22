@@ -50,10 +50,14 @@
   100% { background-position: -200% 0%; }
 }
 
+/* C1.1 ADD13 REV4: COL0 шире (колесо читаемо) — 26% 1fr 24%; 1025–1200 — 28% 1fr 22% */
 .bl-catalog-grid {
   display: grid;
-  grid-template-columns: 22% 1fr 28%;
+  grid-template-columns: 26% 1fr 24%;
   gap: 12px;
+}
+@media (max-width: 1200px) and (min-width: 1025px) {
+  .bl-catalog-grid { grid-template-columns: 28% 1fr 22%; }
 }
 
 @media (max-width: 1024px) {
@@ -83,8 +87,8 @@
   transition: background-color .16s ease, border-color .16s ease, transform .12s ease;
 }
 .bl-track-row:hover {
-  background-color: rgba(245, 158, 11, .10) !important;
-  border-color: rgba(245, 158, 11, .40) !important;
+  background-color: rgba(255, 255, 255, .05) !important;
+  border-color: rgba(255, 255, 255, .16) !important;
 }
 .bl-track-row:active { transform: scale(.996); }
 .bl-track-row:focus-visible {
@@ -149,3 +153,918 @@
 @media (prefers-reduced-motion: reduce) {
   .bl-port-anim, .bl-port-anim * { animation: none !important; transition: none !important; }
 }
+
+/* C1.1 ADD6: тихое выделение — нейтральный фон + тонкая оранжевая полоска-маркер слева */
+.bl-track-row-selected {
+  background-color: rgba(255, 255, 255, .055) !important;
+  border-color: rgba(255, 140, 0, .30) !important;
+}
+.bl-track-row-selected::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 2px;
+  background: #FF8C00;
+  pointer-events: none;
+}
+.bl-track-row-selected:hover {
+  background-color: rgba(255, 255, 255, .075) !important;
+  border-color: rgba(255, 140, 0, .45) !important;
+}
+
+/* ── C1.0: кнопка GO в строке трека (ADR: спокойная, оранжевая только на hover) ── */
+.bl-track-go-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 64px;
+  height: 30px;
+  margin-left: 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #1b1b22;
+  color: #d8d8d8;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), inset 0 -2px 0 rgba(0, 0, 0, 0.35), 0 2px 0 rgba(0, 0, 0, 0.45), 0 4px 8px rgba(0, 0, 0, 0.30);
+  transition: color .14s ease, background .14s ease, transform .14s ease, box-shadow .14s ease, border-color .14s ease;
+}
+.bl-track-go-btn:hover:not(:disabled) {
+  background: linear-gradient(#FF9A1F, #F57C00);
+  border-color: #FFB15C;
+  color: #14100a;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), inset 0 -2px 0 rgba(0, 0, 0, 0.28), 0 2px 0 #8a4a00, 0 4px 10px rgba(0, 0, 0, 0.35);
+  transform: translateY(-1px);
+}
+.bl-track-go-btn:active:not(:disabled) {
+  background: #F57C00;
+  color: #14100a;
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(0, 0, 0, 0.28), 0 1px 0 #8a4a00;
+}
+.bl-track-go-btn:focus-visible { outline: 2px solid #FF8C00; outline-offset: 2px; }
+.bl-track-go-btn:disabled { opacity: 0.4; cursor: default; box-shadow: none; }
+
+/* ── C1.0: Track Card в COL0 ───────────────────────────────────────────── */
+.bl-track-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 5px;
+  width: 100%;
+  min-width: 0;
+}
+.bl-track-card--empty {
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+}
+/* ADD18 (§4): × удаления в строке названия (24×24, тихий, красный на hover) */
+.bl-track-card-delete {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: #6f6f6f;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.bl-track-card-delete:hover {
+  color: #e74c3c;
+  border-color: rgba(231, 76, 60, 0.45);
+  background: rgba(231, 76, 60, 0.08);
+}
+.bl-track-card-delete:focus-visible { outline: 2px solid #FF8C00; outline-offset: 1px; }
+
+/* ≤1024px: карточка — нижняя панель (bottom sheet); пустое состояние остаётся на месте */
+@media (max-width: 1024px) {
+  .bl-track-card--selected {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 80;
+    padding: 10px 14px;
+    background: rgba(8, 8, 14, 0.98);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    max-height: 40vh;
+    overflow: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bl-track-go-btn { transition: none; }
+  .bl-track-go-btn:hover:not(:disabled),
+  .bl-track-go-btn:active:not(:disabled) { transform: none; }
+}
+
+/* ── C1.0 ADD2: полноэкранный каталог — точки пагинации и отступ списка ── */
+/* desktop: точки вне потока не нужны (3 колонки видны), ≤767 — absolute-оверлей */
+.bl-catalog-dots { display: none; }
+@media (max-width: 767px) {
+  .bl-catalog-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    pointer-events: none;
+    z-index: 5;
+  }
+}
+/* последняя строка списка (и её GO) прокручивается выше круглой кнопки Play над доком */
+.bl-track-list { padding-bottom: 32px; }
+
+/* ── C1.1: Камелот-блок в Track Card (Harmonic Catalog) ── */
+.bl-track-card--selected {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+/* C1.1 ADD13 REV4: читаемость — колесо = внутренняя ширина (max 300px), шрифты от --wheel, контраст, всё в потоке */
+/* ADD21: блок Камелота = только колесо + подпись (без рамки/фона/обвязки) */
+.bl-camelot-block {
+  container-type: inline-size;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  flex-shrink: 0;
+  min-height: 0;
+}
+/* шапка в потоке: слева КАТАЛОГ · ТОНАЛЬНОСТЬ, справа чип/фильтр/map-сводка */
+
+/* колесо: 100% внутренней ширины (cap 300px); --wheel = диаметр для шрифтов/ячеек */
+.bl-camelot-wheel {
+  --wheel: min(100cqw, 244px);
+  position: relative;
+  flex: 0 0 auto;
+  width: var(--wheel);
+  height: var(--wheel);
+  max-width: 244px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  align-self: center;
+}
+.bl-camelot-rings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.bl-camelot-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+/* центр: 2 строки — код 9.1% Ø (24px @264) + имя 4.5% Ø (12px @264) */
+.bl-camelot-center-code {
+  font-size: calc(var(--wheel, 264px) * 0.091);
+  font-weight: 500;
+  color: #e8e8e8;
+  line-height: 1.05;
+}
+.bl-camelot-center-name {
+  font-size: calc(var(--wheel, 264px) * 0.045);
+  color: #a8a8a8;
+}
+/* C1.1 ADD15: ячейка — SVG-сектор (<g role="button"> с <path> и <text>), а не круглая кнопка */
+.bl-camelot-cell { cursor: pointer; outline: none; }
+.bl-camelot-sector {
+  fill: var(--sector-fill, transparent);
+  stroke: rgba(255, 255, 255, 0.10);
+  stroke-width: 0.5;
+  transition: fill 0.12s ease, stroke 0.12s ease;
+}
+/* hover: лёгкое осветление сектора; focus-visible: пунктирная обводка */
+.bl-camelot-cell:hover .bl-camelot-sector { filter: brightness(1.12); }
+.bl-camelot-cell:focus-visible .bl-camelot-sector {
+  stroke: #ffffff;
+  stroke-width: 0.9;
+  stroke-dasharray: 1.4 0.8;
+}
+/* шрифты секторов в единицах viewBox (масштабируются с колесом): B 5.2 · A 4.8 · счётчик 4.4 */
+/* ADD18 (§1): счётчиков-текста в секторах нет — код по центру; число в data-camelot-count/aria */
+.bl-camelot-cell-code { font-size: 5.6px; font-weight: 500; fill: #e8e8e8; pointer-events: none; }
+.bl-camelot-cell[data-camelot-ring="A"] .bl-camelot-cell-code { font-size: 5.2px; }
+/* пустые сектора: без заливки, обводка border, текст приглушён */
+.bl-camelot-cell--empty .bl-camelot-sector { fill: none; stroke: rgba(255, 255, 255, 0.07); }
+.bl-camelot-cell--empty .bl-camelot-cell-code { fill: #7a7a7a; }
+/* выбранный трек (монохром): amber-заливка + обводка, белый код */
+.bl-camelot-cell--selected .bl-camelot-sector { fill: rgba(255, 140, 0, 0.30); stroke: #FF8C00; stroke-width: 0.7; }
+.bl-camelot-cell--selected .bl-camelot-cell-code { fill: #ffffff; }
+/* активный фильтр — белая обводка; код белый */
+.bl-camelot-cell--filtered .bl-camelot-sector { stroke: #e2e2e2; stroke-width: 0.8; }
+.bl-camelot-cell--filtered .bl-camelot-cell-code { fill: #ffffff; }
+/* совместимые (teal) */
+.bl-camelot-cell--compatible .bl-camelot-sector { stroke: #81ecec; stroke-width: 0.6; }
+/* C1.1 ADD16: нижние углы в потоке (BPM слева, письменная тональность справа) + чип «Спектр» между ними */
+/* ADD21/REV2: подпись русской тональностью по центру под колесом */
+.bl-camelot-caption {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.3;
+  color: #c9c9c9;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* ADD21 §2.2: инструменты Камелота в шапке списка (± и Спектр), ghost 24px, активные teal */
+.bl-list-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.bl-list-tool {
+  height: 24px;
+  min-width: 24px;
+  padding: 0 6px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  color: #9b9b9b;
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+}
+.bl-list-tool:hover { background: rgba(255, 255, 255, 0.06); color: #e2e2e2; }
+.bl-list-tool--on { border-color: #81ecec; color: #81ecec; }
+
+/* ADD21 REV2 §2: мета-строка трека под названием — только BPM */
+.bl-track-meta {
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.2;
+  color: #9b9b9b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bl-track-meta-conflict { color: #FF8C00; font-weight: 600; }
+.bl-camelot-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 0;
+}
+.bl-camelot-empty-code { font-size: 24px; color: #7a7a7a; }
+.bl-camelot-empty-text { font-size: 12px; color: #a8a8a8; text-align: center; }
+/* в empty нет колеса — держим читаемую высоту */
+.bl-camelot-block[data-camelot-mode="empty"] { min-height: 140px; }
+.bl-camelot-compat {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #d8d8d8;
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 11px;
+  line-height: 1.2;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.bl-camelot-compat:hover { background: rgba(255, 255, 255, 0.09); }
+.bl-camelot-compat--on {
+  border-color: #81ecec;
+  color: #81ecec;
+}
+/* чип совместимых — в шапке (справа от названия) */
+.bl-camelot-compat-chip { font-size: 11px; color: #81ecec; letter-spacing: 0.02em; white-space: nowrap; }
+.bl-camelot-reset {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #d8d8d8;
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 10px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.bl-camelot-reset:hover { background: rgba(255, 255, 255, 0.10); }
+@media (max-width: 1024px) {
+  .bl-camelot-block { max-width: 280px; margin: 0 auto; }
+  /* sheet: колесо 200 (ADD18 §3) */
+  .bl-camelot-wheel { --wheel: min(100cqw, 200px); max-width: 200px; }
+}
+/* ── C1.1 ADD15-B: режим «Спектр» (живые цвета; монохром по умолчанию) ── */
+.bl-camelot-foot { gap: 6px; }
+.bl-camelot-compat { padding: 2px 8px; line-height: 1.1; }
+/* ADD18 (§2): «Спектр» — чип в шапке (height 18, как «±»), активный teal */
+.bl-camelot-spectrum {
+  height: 18px;
+  box-sizing: border-box;
+  padding: 1px 7px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #d8d8d8;
+  border-radius: 6px;
+  font-size: 10px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.bl-camelot-spectrum:hover { background: rgba(255, 255, 255, 0.09); }
+.bl-camelot-spectrum--on { border-color: #81ecec; color: #81ecec; background: rgba(129, 236, 236, 0.06); }
+/* scoped-переопределения: цвет сектора из --sector-fill, текст из --sector-text */
+.bl-camelot-block[data-camelot-color="spectrum"] .bl-camelot-sector {
+  fill: var(--sector-fill, transparent);
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 0.5;
+}
+.bl-camelot-block[data-camelot-color="spectrum"] .bl-camelot-cell--empty .bl-camelot-sector {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.07);
+}
+.bl-camelot-block[data-camelot-color="spectrum"] .bl-camelot-cell--selected .bl-camelot-sector {
+  stroke: #ffffff;
+  stroke-width: 1.0;
+}
+.bl-camelot-block[data-camelot-color="spectrum"] .bl-camelot-cell--filtered .bl-camelot-sector {
+  stroke: #ffffff;
+  stroke-width: 0.8;
+}
+/* C1.1 ADD17: в «Спектре» teal сливается с циановыми секторами → белый пунктир (teal остаётся в монохроме) */
+.bl-camelot-block[data-camelot-color="spectrum"] .bl-camelot-cell--compatible .bl-camelot-sector {
+  stroke: #ffffff;
+  stroke-width: 0.6;
+  stroke-dasharray: 1.2 0.8;
+}
+.bl-camelot-block[data-camelot-color="spectrum"] .bl-camelot-cell-code {
+  fill: var(--sector-text, #e8e8e8);
+}
+.bl-camelot-block[data-camelot-color="spectrum"] .bl-camelot-cell--empty .bl-camelot-cell-code {
+  fill: #7a7a7a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bl-camelot-cell { transition: none; }
+  .bl-camelot-sector { transition: none; }
+}
+
+/* ── C1.3: Back в Track Card (sticky внизу колонки) ── */
+.bl-track-card-back {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  padding: 6px 0 8px;
+  background: linear-gradient(to bottom, rgba(10, 10, 16, 0), rgba(10, 10, 16, 0.92) 40%);
+  flex-shrink: 0;
+}
+.bl-back-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #1b1b22;
+  color: #d8d8d8;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.bl-back-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+.bl-back-btn:focus-visible { outline: 2px solid #e2e2e2; outline-offset: 2px; }
+.bl-back-btn--running,
+.bl-back-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.bl-back-pulse {
+  display: inline-block;
+  font-size: 8px;
+  line-height: 1;
+  animation: bl-pending-breathe 1.6s ease-in-out infinite;
+}
+.bl-back-btn--active {
+  border-color: #81ecec;
+  color: #81ecec;
+  background: rgba(129, 236, 236, 0.08);
+  box-shadow: 0 0 10px rgba(129, 236, 236, 0.35);
+  cursor: default;
+}
+.bl-back-btn--active:hover:not(:disabled) {
+  background: rgba(129, 236, 236, 0.08);
+  border-color: #81ecec;
+}
+.bl-back-empty {
+  display: block;
+  width: 100%;
+  text-align: center;
+  font-size: 10px;
+  color: #8a8a8a;
+  padding: 6px 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bl-back-pulse { animation: none; }
+  .bl-back-btn { transition: none; }
+}
+
+/* ── C1.1 ADD4: кнопка «+» в строке трека (в паре с GO) ── */
+.bl-track-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  margin-left: 6px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #1b1b22;
+  color: #cfcfcf;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.30);
+  transition: color 0.14s ease, background-color 0.14s ease, border-color 0.14s ease, transform 0.14s ease, box-shadow 0.14s ease;
+}
+.bl-track-add:hover:not(:disabled) {
+  border-color: #4CAF50;
+  color: #4CAF50;
+  background: rgba(76, 175, 80, 0.10);
+  transform: translateY(-1px) scale(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.30),
+    0 2px 0 rgba(0, 0, 0, 0.40),
+    0 4px 10px rgba(0, 0, 0, 0.35),
+    0 0 8px rgba(76, 175, 80, 0.25);
+}
+.bl-track-add:active:not(:disabled) {
+  transform: translateY(1px) scale(1.0);
+  background: rgba(76, 175, 80, 0.16);
+  border-color: #4CAF50;
+  color: #4CAF50;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.30), 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+.bl-track-add:focus-visible { outline: 2px solid #4CAF50; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .bl-track-add { transition: none; }
+  .bl-track-add:hover:not(:disabled),
+  .bl-track-add:active:not(:disabled) { transform: none; }
+}
+
+/* ── C1.1 ADD4: тонкие спокойные скроллбары каталога ── */
+.bl-track-list,
+.bl-track-card--selected,
+.bl-catalog-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+.bl-track-list::-webkit-scrollbar,
+.bl-track-card--selected::-webkit-scrollbar,
+.bl-catalog-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.bl-track-list::-webkit-scrollbar-track,
+.bl-track-card--selected::-webkit-scrollbar-track,
+.bl-catalog-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.bl-track-list::-webkit-scrollbar-thumb,
+.bl-track-card--selected::-webkit-scrollbar-thumb,
+.bl-catalog-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 3px;
+}
+.bl-track-list::-webkit-scrollbar-thumb:hover,
+.bl-track-card--selected::-webkit-scrollbar-thumb:hover,
+.bl-catalog-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* ── C1.1 ADD5: тултип «+» (портал, position fixed; сверху / flip вниз) ── */
+.bl-track-add-tip {
+  position: fixed;
+  z-index: 999999;
+  transform: translate(-50%, -100%);
+  background: #14141c;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 7px;
+  padding: 5px 9px;
+  font-size: 11px;
+  line-height: 1.2;
+  color: #e2e2e2;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  animation: bl-tip-fade 120ms ease;
+}
+.bl-track-add-tip::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  background: #14141c;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  transform: rotate(45deg);
+}
+.bl-track-add-tip--bottom { transform: translate(-50%, 0); }
+.bl-track-add-tip--bottom::after {
+  bottom: auto;
+  top: -5px;
+  border-right: none;
+  border-bottom: none;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+@keyframes bl-tip-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+/* C1.1 ADD5: скрим шапки при открытом каталоге (рендерит CatalogPanel) */
+@keyframes bl-scrim-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bl-track-add-tip,
+  .bl-catalog-header-scrim { animation: none; }
+  .bl-track-row { transition: none; }
+}
+
+/* ADD16 §3 / ADD17: «Моя практика» в Track Card (2×2, честный плейсхолдер до прод-статистики) */
+.bl-practice {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 10px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+.bl-practice-title {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #888;
+}
+.bl-practice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.bl-practice-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  min-width: 0;
+}
+.bl-practice-value {
+  font-size: 19px;
+  font-weight: 500;
+  color: #dcded7;
+  line-height: 1.1;
+}
+.bl-practice-label {
+  font-size: 11px;
+  color: #9b9b9b;
+}
+.bl-practice-hint {
+  font-size: 11px;
+  color: #666;
+  margin-top: 6px;
+}
+/* ADD18 (§5): низкий экран (1097×495) — карточка плотнее, без скролла */
+@media (max-height: 760px) {
+  .bl-practice-tile { padding: 5px 8px; }
+  .bl-practice-value { font-size: 16px; }
+  .bl-practice-title { margin-bottom: 6px; }
+}
+/* ADD27: низкий экран — колесо уступает высоте, карточка без скролла */
+@media (max-height: 660px) {
+  .bl-camelot-wheel { --wheel: min(100cqw, 196px); max-width: 196px; }
+}
+@media (max-height: 580px) {
+  .bl-camelot-wheel { --wheel: min(100cqw, 156px); max-width: 156px; }
+}
+
+/* ADD22 §2: вкладки центра «Каталог» / «Коллекции» */
+.bl-center-tabs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+  flex-shrink: 0;
+}
+.bl-center-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 0 0 2px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8b8b8b;
+}
+.bl-center-tab:hover { color: #cfcfcf; }
+.bl-center-tab--active { color: #ededeb; }
+.bl-center-tab--active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 1px;
+  background: #FF8C00;
+}
+.bl-center-tab-count { font-size: 11px; color: #777; }
+.bl-center-tab--active .bl-center-tab-count { color: #a8a8a8; }
+
+/* ADD19 (§2): кнопка-пилюля «+ Добавить трек» в шапке COL2 (вместо таба «ЗАГРУЗКА») */
+.bl-add-track {
+  height: 28px;
+  padding: 0 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: #4CAF50;
+  color: #0d0d10;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+  transition: filter 140ms ease, transform 140ms ease, background-color 140ms ease,
+    color 140ms ease, border-color 140ms ease;
+  flex-shrink: 0;
+}
+.bl-add-track-plus { font-size: 15px; font-weight: 500; line-height: 1; }
+.bl-add-track:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.bl-add-track:active { transform: translateY(1px); }
+.bl-add-track:focus-visible { outline: 2px solid #FF8C00; outline-offset: 2px; }
+/* активное состояние (вкладка загрузки открыта) — читается как активный таб */
+.bl-add-track[aria-pressed="true"] {
+  background: rgba(255, 140, 0, 0.14);
+  border-color: #FF8C00;
+  color: #FFB15C;
+  box-shadow: none;
+}
+.bl-add-track[aria-pressed="true"]:hover { filter: none; transform: none; }
+@media (max-width: 1200px) {
+  .bl-add-track { padding: 0 8px; }
+}
+
+/* ADD21 (§2): бар набора в плейлист + активный ✓ */
+.bl-playlist-builder-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  margin-bottom: 6px;
+  border-radius: 6px;
+  background: rgba(155, 89, 182, 0.12);
+  border: 1px solid rgba(155, 89, 182, 0.40);
+  flex-shrink: 0;
+}
+.bl-playlist-builder-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 10px;
+  color: #d8c6e6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bl-playlist-builder-save {
+  padding: 3px 10px;
+  border-radius: 5px;
+  border: none;
+  background: #4CAF50;
+  color: #0d0d10;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.bl-playlist-builder-save:disabled { opacity: 0.45; cursor: default; }
+.bl-playlist-builder-cancel {
+  padding: 3px 10px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: transparent;
+  color: #aaa;
+  font-size: 10px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.bl-playlist-builder-cancel:hover { background: rgba(255, 255, 255, 0.06); }
+.bl-track-add--in {
+  background: rgba(76, 175, 80, 0.16);
+  border-color: #4CAF50;
+  color: #4CAF50;
+}
+
+/* ── ADD20 (вариант A «Обложки»): правая колонка «Плейлисты» ── */
+/* ADD23: полоски нет; таб и pill одной высоты (30px), «ПЛЕЙЛИСТЫ» крупнее; в загрузках таб зажигается */
+.bl-pl-tab { display:flex; align-items:center; gap:6px; flex:1; min-width:0; height:30px; padding:0; background:none; border:none; cursor:pointer; text-align:left; }
+.bl-pl-tab-label { font-size:13px; font-weight:600; letter-spacing:.06em; color:#e2e2e2; text-transform:uppercase; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; transition:color .12s ease; }
+.bl-pl-tab--return .bl-pl-tab-label { color:#ffffff; }
+.bl-pl-tab-count { font-size:11px; color:#9b9b9b; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.07); border-radius:20px; padding:1px 7px; min-width:20px; box-sizing:border-box; text-align:center; flex-shrink:0; }
+.bl-add-track { height:30px; padding:0 12px 0 10px; border-radius:9px; gap:6px; font-size:12px; font-weight:600; color:#0b1a0d; background:linear-gradient(180deg,#5cc760,#43a047); box-shadow:0 2px 10px rgba(76,175,80,.28), inset 0 1px 0 rgba(255,255,255,.25); }
+.bl-add-track-plus { display:inline-flex; align-items:center; justify-content:center; width:16px; height:16px; border-radius:50%; background:rgba(0,0,0,.16); font-size:14px; font-weight:500; line-height:1; }
+.bl-add-track[aria-pressed="true"] { background:rgba(255,140,0,.14); border:1px solid #FF8C00; color:#FFB15C; box-shadow:none; }
+.bl-pl-new { display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:12px; border:1px dashed rgba(255,255,255,.16); margin-bottom:8px; cursor:pointer; transition:border-color .14s ease, background-color .14s ease; }
+.bl-pl-new:hover { border-color:rgba(255,140,0,.5); background:rgba(255,140,0,.05); }
+.bl-pl-new-plus { width:38px; height:38px; border-radius:9px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.07); display:inline-flex; align-items:center; justify-content:center; font-size:18px; color:#b9b9b9; flex-shrink:0; }
+.bl-pl-new-text { display:flex; flex-direction:column; gap:2px; min-width:0; }
+.bl-pl-new-title { font-size:13px; font-weight:500; color:#e2e2e2; }
+.bl-pl-new-sub { font-size:11px; color:#6b6b6b; }
+.bl-pl-editor { border:1px solid rgba(255,140,0,.35); background:rgba(255,140,0,.05); border-radius:12px; padding:10px; margin-bottom:8px; }
+.bl-pl-editor-input { width:100%; box-sizing:border-box; background:rgba(0,0,0,.3); border:1px solid rgba(255,255,255,.12); border-radius:6px; padding:5px 8px; font-size:11px; margin-bottom:6px; outline:none; color:#e2e2e2; }
+.bl-pl-editor-status { font-size:11px; color:#9b9b9b; margin-bottom:6px; }
+.bl-pl-editor-actions { display:flex; gap:6px; }
+.bl-pl-editor-save { background:linear-gradient(180deg,#5cc760,#43a047); color:#0b1a0d; border:none; border-radius:7px; padding:4px 12px; font-size:10px; font-weight:600; cursor:pointer; }
+.bl-pl-editor-save:disabled { opacity:.45; cursor:default; }
+.bl-pl-editor-cancel { background:transparent; color:#9b9b9b; border:1px solid rgba(255,255,255,.14); border-radius:7px; padding:4px 12px; font-size:10px; cursor:pointer; }
+.bl-pl-editor-cancel:hover { background:rgba(255,255,255,.06); }
+.bl-pl-empty { color:#6b6b6b; font-size:11px; padding:16px 4px; line-height:1.6; }
+.bl-pl-group { margin-bottom:6px; }
+.bl-pl-head { display:flex; align-items:center; gap:10px; padding:8px; border-radius:12px; cursor:pointer; transition:background-color .12s ease; }
+.bl-pl-head:hover { background:rgba(255,255,255,.04); }
+.bl-pl-head.open { background:rgba(255,255,255,.05); }
+.bl-pl-mosaic { width:44px; height:44px; border-radius:10px; overflow:hidden; flex-shrink:0; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; box-shadow:0 2px 8px rgba(0,0,0,.35); background:rgba(255,255,255,.05); }
+.bl-pl-mosaic--0 { display:flex; align-items:center; justify-content:center; }
+.bl-pl-mosaic--1 { grid-template-columns:1fr; grid-template-rows:1fr; }
+.bl-pl-mosaic--2 { grid-template-columns:1fr 1fr; grid-template-rows:1fr; }
+.bl-pl-mosaic--3 .bl-pl-mosaic-cell:nth-child(3) { grid-column:span 2; }
+.bl-pl-mosaic-cell { overflow:hidden; background:rgba(255,255,255,.06); min-width:0; min-height:0; }
+.bl-pl-mosaic-cell img { width:100%; height:100%; object-fit:cover; display:block; }
+.bl-pl-mosaic-fallback { display:flex; align-items:center; justify-content:center; height:100%; font-size:9px; color:#9b9b9b; }
+.bl-pl-mosaic-empty { font-size:14px; color:#6b6b6b; }
+.bl-pl-info { flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.bl-pl-name { font-size:13px; font-weight:600; color:#f0f0f0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.bl-pl-meta { font-size:11px; color:#9b9b9b; }
+.bl-pl-actions { position:relative; width:48px; height:28px; flex-shrink:0; }
+.bl-pl-play, .bl-pl-edit, .bl-pl-delete { position:absolute; top:2px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; }
+.bl-pl-play { left:0; width:28px; height:28px; top:0; border-radius:50%; border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.03); color:#cfcfcf; font-size:10px; transition:opacity .12s ease, background-color .12s ease, color .12s ease; }
+.bl-pl-edit, .bl-pl-delete { width:24px; height:24px; border:none; background:transparent; border-radius:6px; font-size:11px; opacity:0; pointer-events:none; transition:opacity .12s ease; }
+.bl-pl-edit { right:24px; color:#cfcfcf; }
+.bl-pl-delete { right:0; color:#e74c3c; }
+.bl-pl-head:hover .bl-pl-play, .bl-pl-head.open .bl-pl-play, .bl-pl-head:focus-within .bl-pl-play { opacity:0; }
+.bl-pl-head:hover .bl-pl-play { background:#FF8C00; border-color:#FF8C00; color:#14100a; }
+.bl-pl-head:hover .bl-pl-edit, .bl-pl-head.open .bl-pl-edit, .bl-pl-head:focus-within .bl-pl-edit,
+.bl-pl-head:hover .bl-pl-delete, .bl-pl-head.open .bl-pl-delete, .bl-pl-head:focus-within .bl-pl-delete { opacity:1; pointer-events:auto; }
+.bl-pl-tracks { padding-left:54px; padding-bottom:4px; display:flex; flex-direction:column; gap:1px; }
+.bl-pl-track { display:flex; align-items:center; gap:6px; padding:4px 6px; border-radius:7px; cursor:pointer; min-width:0; }
+.bl-pl-track:hover { background:rgba(255,255,255,.045); }
+.bl-pl-track-title { flex:1; min-width:0; font-size:12px; color:#cfcfcf; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bl-pl-sep { height:1px; background:rgba(255,255,255,.07); margin:14px 0; }
+.bl-pl-nav { display:flex; gap:8px; justify-content:center; }
+.bl-pl-nav-btn { height:28px; padding:0 12px; border-radius:8px; border:1px solid rgba(255,255,255,.07); background:rgba(255,255,255,.03); color:#9b9b9b; font-size:11px; cursor:pointer; }
+.bl-pl-nav-btn:hover { color:#ececec; border-color:rgba(255,255,255,.18); }
+
+/* ADD23: в загрузках pill притушен (мы уже там), таб «ПЛЕЙЛИСТЫ» зажжён (клик вернёт) */
+.bl-add-track.bl-add-track--dim {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #9b9b9b;
+  box-shadow: none;
+  opacity: 0.55;
+}
+.bl-add-track.bl-add-track--dim:hover { filter: none; transform: none; }
+.bl-add-track.bl-add-track--dim .bl-add-track-plus { background: rgba(255, 255, 255, 0.08); }
+
+/* ADD24: свап-зона 52px — ▶ не гаснет, ✎ появляется справа; ✕ у трека; удалить плейлист — в редакторе */
+.bl-pl-actions { width: 52px; }
+.bl-pl-head:hover .bl-pl-play,
+.bl-pl-head.open .bl-pl-play,
+.bl-pl-head:focus-within .bl-pl-play { opacity: 1; }
+.bl-pl-edit { right: 0; top: 2px; width: 24px; height: 24px; }
+.bl-pl-track-remove {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: #6f6f6f;
+  border-radius: 5px;
+  font-size: 10px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.12s ease, color 0.12s ease, background-color 0.12s ease;
+}
+.bl-pl-track:hover .bl-pl-track-remove { opacity: 1; }
+.bl-pl-track-remove:hover { color: #e74c3c; background: rgba(231, 76, 60, 0.10); }
+.bl-pl-editor-delete {
+  margin-left: auto;
+  padding: 4px 6px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #e74c3c;
+  font-size: 10px;
+  cursor: pointer;
+}
+.bl-pl-editor-delete:hover { background: rgba(231, 76, 60, 0.10); }
+/* бар набора в центре — оранжевый (вариант A) */
+.bl-playlist-builder-bar { background:rgba(255,140,0,.08); border-color:rgba(255,140,0,.30); }
+.bl-playlist-builder-text { color:#ffd6a8; }
+.bl-playlist-builder-save { background:linear-gradient(180deg,#5cc760,#43a047); color:#0b1a0d; }
+.bl-playlist-builder-cancel { background:transparent; border:1px solid rgba(255,255,255,.14); color:#9b9b9b; }
+
+/* ADD22 §4: вкладка «Коллекции» и режим добавления */
+.bl-coll-head { display: flex; align-items: center; gap: 8px; padding: 0 2px 6px; flex-shrink: 0; }
+.bl-coll-title { font-size: 13px; font-weight: 600; color: #f0f0f0; }
+.bl-coll-meta { font-size: 11px; color: #9b9b9b; }
+.bl-coll-add {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: #cfcfcf;
+  font-size: 11px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.bl-coll-add:hover { border-color: rgba(255, 140, 0, 0.6); color: #FFB15C; background: rgba(255, 140, 0, 0.06); }
+.bl-coll-empty { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 28px 12px; color: #6b6b6b; font-size: 12px; }
+.bl-coll-key { font-size: 9px; color: #a8a8a8; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 4px; padding: 1px 5px; margin-right: 6px; flex-shrink: 0; }
+.bl-row-x {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin-right: 2px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #6f6f6f;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.12s ease, color 0.12s ease;
+}
+.bl-track-row:hover .bl-row-x, .bl-row-x:focus-visible { opacity: 1; }
+.bl-row-x:hover { color: #e74c3c; border-color: rgba(231, 76, 60, 0.45); background: rgba(231, 76, 60, 0.08); }
+.bl-coll-hint { font-size: 10px; color: #6b6b6b; padding: 6px 2px 0; flex-shrink: 0; }
+.bl-collection-bar { border-color: rgba(255, 140, 0, 0.30); }
+

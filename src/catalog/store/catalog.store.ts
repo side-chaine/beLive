@@ -6,6 +6,20 @@ import { switchMode } from '../../services/mode-switch.service';
 import * as idb from '../../services/idb.service';
 import { useTrackStore } from '../../stores/track.store';
 import { loadTrack, getTracksArray } from '../../services/track.actions';
+import { emptyCamelotLibrary, buildCamelotLibrary } from '../camelot-wheel';
+import type { CamelotColorMode, CamelotFilter, CamelotLibrary, CamelotMode } from '../camelot-wheel';
+import type { CamelotKey } from '../camelot-keys';
+
+/**
+ * ADD25: естественный конец трека по событию транспорта playback-state-changed.
+ * Пауза в середине (currentTime < duration) и любой играющий статус — не конец.
+ */
+export function isNaturalTrackEnd(
+  detail: { isPlaying: boolean; currentTime: number; duration: number } | null | undefined,
+): boolean {
+  if (!detail || detail.isPlaying) {return false;}
+  return detail.duration > 0 && detail.currentTime >= detail.duration - 0.25;
+}
 
 /* ═══════════════════════════════════════════
    Catalog Store — Sprint 37
@@ -21,8 +35,11 @@ interface CatalogState {
   playlists: Playlist[];
   activeTab: CenterTab;
   isBuilding: boolean;
+  editingPlaylistId: number | null;
   buildingName: string;
   buildingTracks: PlaylistEntry[];
+  /** ADD22: режим добавления треков в коллекцию (взаимоисключающий с набором плейлиста). */
+  collectEdit: boolean;
 
   /* ── Column 3: Search ── */
   searchQuery: string;
@@ -33,6 +50,7 @@ interface CatalogState {
 
   /* ── Actions: My Music ── */
   setMyMusicIds: (ids: number[]) => void;
+  /** ADD22: снова в UI — вкладка «Коллекции». */
   addToMyMusic: (trackId: number) => Promise<void>;
   removeFromMyMusic: (trackId: number) => Promise<void>;
   isInMyMusic: (trackId: number) => boolean;
@@ -42,12 +60,18 @@ interface CatalogState {
   setPlaylists: (p: Playlist[]) => void;
   setActiveTab: (tab: CenterTab) => void;
   startBuildingPlaylist: (name?: string) => void;
+  startEditingPlaylist: (id: number) => void;
   cancelBuilding: () => void;
+  startCollectionEdit: () => void;
+  cancelCollectionEdit: () => void;
+  finishCollectionEdit: () => void;
   setBuildingName: (name: string) => void;
   addToBuildingPlaylist: (entry: PlaylistEntry) => void;
   removeFromBuildingPlaylist: (trackId: number) => void;
   savePlaylist: () => void;
   deletePlaylist: (id: number) => void;
+  /** ADD24: убрать трек из плейлиста (не удаляя плейлист). */
+  removeTrackFromPlaylist: (playlistId: number, trackId: number) => void;
   loadPlaylist: (id: number) => void;
   syncPlaylistsFromLegacy: () => void;
 
@@ -65,6 +89,25 @@ interface CatalogState {
   expandedArtists: string[];
   toggleArtist: (artist: string) => void;
   getGroupedMyMusic: () => ArtistGroup[];
+
+  /* ── Selection (C1.0) ── */
+  selectedTrackId: number | null;
+  selectTrack: (id: number | null) => void;
+
+  /* ── Camelot (C1.1) ── */
+  camelotFilter: CamelotFilter;
+  camelotLibrary: CamelotLibrary;
+  camelotLoaded: boolean;
+  /** ADD21: режим цвета колеса (mono|spectrum) — кнопка «Спектр» живёт в шапке списка. */
+  colorMode: CamelotColorMode;
+  /** ADD22: вкладка центра — каталог или коллекция. */
+  centerTab: 'catalog' | 'collection';
+  setCenterTab: (tab: 'catalog' | 'collection') => void;
+  reloadCamelotLibrary: () => Promise<void>;
+  toggleCamelotFilter: (key: CamelotKey) => void;
+  setCamelotMode: (mode: CamelotMode) => void;
+  resetCamelotFilter: () => void;
+  toggleColorMode: () => void;
 
   /* ── Actions: Search ── */
   setSearchQuery: (q: string) => void;
@@ -124,8 +167,10 @@ export const useCatalogStore = create<CatalogState>((set, get) => ({
   playlists: [],
   activeTab: 'playlists',
   isBuilding: false,
+  editingPlaylistId: null,
   buildingName: '',
   buildingTracks: [],
+  collectEdit: false,
   searchQuery: '',
   showUpload: false,
   // ADDITIVE: ghost tracks (migrated from ghostStore)
@@ -135,6 +180,14 @@ export const useCatalogStore = create<CatalogState>((set, get) => ({
   showcaseSections: _defaultShowcase(),
   recentTrackIds: [],
   expandedArtists: [],
+  selectedTrackId: null,
+
+  /* ── Camelot (C1.1) ── */
+  camelotFilter: { key: null, mode: 'exact' },
+  camelotLibrary: emptyCamelotLibrary(),
+  camelotLoaded: false,
+  colorMode: 'mono',
+  centerTab: 'catalog',
 
   /* ── My Music ── */
 
@@ -170,15 +223,46 @@ export const useCatalogStore = create<CatalogState>((set, get) => ({
 
   startBuildingPlaylist: (name) => set({
     isBuilding: true,
+    collectEdit: false,
+    editingPlaylistId: null,
     buildingName: name !== undefined ? name : '',
     buildingTracks: [],
   }),
 
+  /** C1.2 ADD19: редактирование существующего плейлиста (имя + треки в карточку набора). */
+  startEditingPlaylist: (id) => {
+    const p = get().playlists.find(x => x.id === id);
+    if (!p) {return;}
+    set({
+      isBuilding: true,
+      collectEdit: false,
+      editingPlaylistId: id,
+      buildingName: p.name,
+      buildingTracks: [...p.tracks],
+    });
+  },
+
   cancelBuilding: () => set({
     isBuilding: false,
+    editingPlaylistId: null,
     buildingName: '',
     buildingTracks: [],
   }),
+
+  /** ADD22: вход в режим добавления треков в коллекцию (сбрасывает набор плейлиста). */
+  startCollectionEdit: () => set({
+    collectEdit: true,
+    centerTab: 'catalog',
+    isBuilding: false,
+    editingPlaylistId: null,
+    buildingName: '',
+    buildingTracks: [],
+  }),
+
+  cancelCollectionEdit: () => set({ collectEdit: false }),
+
+  /** ADD22: «Готово» — выйти из режима и вернуться на вкладку «Коллекции». */
+  finishCollectionEdit: () => set({ collectEdit: false, centerTab: 'collection' }),
 
   setBuildingName: (name) => set({ buildingName: name }),
 
@@ -193,7 +277,7 @@ export const useCatalogStore = create<CatalogState>((set, get) => ({
   })),
 
   savePlaylist: () => {
-    const { isBuilding, buildingName, buildingTracks, playlists } = get();
+    const { isBuilding, editingPlaylistId, buildingName, buildingTracks, playlists } = get();
     if (!isBuilding || buildingTracks.length === 0) {return;}
 
     // Auto-generate name if empty
@@ -211,16 +295,14 @@ export const useCatalogStore = create<CatalogState>((set, get) => ({
       }
     }
 
-    const newPlaylist: Playlist = {
-      id: Date.now(),
-      name,
-      tracks: [...buildingTracks],
-    };
-
-    const updated = [...playlists, newPlaylist];
+    // C1.2 ADD19: при редактировании — обновляем существующий (id сохраняется), иначе новый
+    const updated = editingPlaylistId != null
+      ? playlists.map(p => (p.id === editingPlaylistId ? { ...p, name, tracks: [...buildingTracks] } : p))
+      : [...playlists, { id: Date.now(), name, tracks: [...buildingTracks] } as Playlist];
     set({
       playlists: updated,
       isBuilding: false,
+      editingPlaylistId: null,
       buildingName: '',
       buildingTracks: [],
     });
@@ -235,6 +317,14 @@ export const useCatalogStore = create<CatalogState>((set, get) => ({
     idb.savePlaylists(updated);
   },
 
+  removeTrackFromPlaylist: (playlistId, trackId) => {
+    const updated = get().playlists.map(p => (p.id === playlistId
+      ? { ...p, tracks: p.tracks.filter(t => t.trackId !== trackId) }
+      : p));
+    set({ playlists: updated });
+    idb.savePlaylists(updated);
+  },
+
   loadPlaylist: (id) => {
     const playlist = get().playlists.find(p => p.id === id);
     if (!playlist || playlist.tracks.length === 0) {return;}
@@ -246,13 +336,16 @@ export const useCatalogStore = create<CatalogState>((set, get) => ({
     switchMode('rehearsal');
     document.dispatchEvent(new CustomEvent('deck-set-tab', { detail: { tab: 'mix', expanded: true } }));
 
-    // Start sequential playback (same pattern as legacy _playPlaylistSequentially)
-    const ae = (window as any).audioEngine;
-
+    // Start sequential playback: следующий трек — по реальному событию конца
+    // (playback-state-changed: !isPlaying && currentTime ≥ duration − 0.25).
     set({ _activePlaylist: playlist, _activePlaylistIndex: 0 });
 
     let index = 0;
+    let detachEnd: (() => void) | null = null;
+    const stopEndListener = () => { if (detachEnd) { detachEnd(); detachEnd = null; } };
+
     const playNext = () => {
+      stopEndListener();
       if (index >= playlist.tracks.length) {
         set({ _activePlaylist: null, _activePlaylistIndex: 0 });
         if (import.meta.env.DEV) {console.log('[CatalogStore] Playlist finished:', playlist.name);}
@@ -279,21 +372,20 @@ export const useCatalogStore = create<CatalogState>((set, get) => ({
 
       const loadPromise = loadTrack(trackIdx, { autoplay: true, openSyncEditor: false });
 
-      // loadTrack may return Promise or undefined
       Promise.resolve(loadPromise).then(() => {
-        if (ae && typeof ae.onBothEnded === 'function') {
-          const unsub = ae.onBothEnded(() => {
-            // Cleanup this callback
-            if (typeof unsub === 'function') { try { unsub(); } catch (_) {} }
-            // Advance to next track
-            index++;
-            playNext();
-          });
-        } else {
-          // Fallback: use duration timeout
-          const dur = candidate.duration || 0;
-          setTimeout(() => { index++; playNext(); }, Math.max(500, dur * 1000));
-        }
+        // поздний resolve от предыдущего трека не должен вешать второй слушатель
+        if (index >= playlist.tracks.length) {return;}
+        let advanced = false;
+        const onState = (ev: Event) => {
+          const d = (ev as CustomEvent<{ isPlaying: boolean; currentTime: number; duration: number }>).detail;
+          if (advanced || !isNaturalTrackEnd(d)) {return;}
+          advanced = true;
+          stopEndListener();
+          index++;
+          playNext();
+        };
+        window.addEventListener('playback-state-changed', onState);
+        detachEnd = () => window.removeEventListener('playback-state-changed', onState);
       }).catch((err: any) => {
         console.warn('[CatalogStore] loadTrack failed, skipping:', err);
         index++;
@@ -314,6 +406,40 @@ export const useCatalogStore = create<CatalogState>((set, get) => ({
   syncPlaylistsFromLegacy: () => {
     idb.loadPlaylists().then(pl => set({ playlists: pl }));
   },
+
+  /* ── Selection (C1.0) ── */
+
+  selectTrack: (id) => set({ selectedTrackId: id }),
+
+  /* ── Camelot (C1.1) ── */
+
+  reloadCamelotLibrary: async () => {
+    try {
+      const rows = await idb.getAllTrackMetas();
+      set({ camelotLibrary: buildCamelotLibrary(rows), camelotLoaded: true });
+    } catch (err) {
+      console.warn('[CatalogStore] reloadCamelotLibrary failed:', err);
+      set({ camelotLoaded: true });
+    }
+  },
+
+  toggleCamelotFilter: (key) => set((s) => ({
+    camelotFilter: { ...s.camelotFilter, key: s.camelotFilter.key === key ? null : key },
+  })),
+
+  setCamelotMode: (mode) => set((s) => ({
+    camelotFilter: { ...s.camelotFilter, mode },
+  })),
+
+  resetCamelotFilter: () => set((s) => ({
+    camelotFilter: { ...s.camelotFilter, key: null },
+  })),
+
+  toggleColorMode: () => set((s) => ({
+    colorMode: s.colorMode === 'spectrum' ? 'mono' : 'spectrum',
+  })),
+
+  setCenterTab: (tab) => set({ centerTab: tab }),
 
   /* ── Search ── */
 
