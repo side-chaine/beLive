@@ -11,11 +11,13 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 const submitLeadBackSplit = vi.fn();
 const downloadLeadBackStems = vi.fn();
 const pollStatusDetailed = vi.fn();
+const isWithinDailyLimitMock = vi.fn(() => true);
 vi.mock('../mvsep.service', async (orig) => ({
   ...(await orig<typeof import('../mvsep.service')>()),
   submitLeadBackSplit: (...a: unknown[]) => submitLeadBackSplit(...a),
   downloadLeadBackStems: (...a: unknown[]) => downloadLeadBackStems(...a),
   pollStatusDetailed: (...a: unknown[]) => pollStatusDetailed(...a),
+  isWithinDailyLimit: () => isWithinDailyLimitMock(),
 }));
 
 // ── in-memory фейк IDB ──────────────────────────────────────
@@ -43,8 +45,9 @@ vi.mock('../idb.service', async (orig) => ({
 
 import {
   BACK_SPLIT_RMS_MIN,
-  isBackSplitEnabled,
+  isBackSplitAvailable,
   maybeStartBackSplit,
+  startBackSplit,
   completeBackSplit,
   cancelBackSplit,
   resumeBackSplitJobs,
@@ -100,6 +103,7 @@ beforeEach(() => {
   submitLeadBackSplit.mockReset();
   downloadLeadBackStems.mockReset();
   pollStatusDetailed.mockReset();
+  isWithinDailyLimitMock.mockReturnValue(true);
   useMvsepStore.setState({ activeJobs: new Map() });
   useMvsepKeyStore.getState().clearApiKey();
   // jsdom-крипто может не иметь subtle — подменяем только digest.
@@ -116,17 +120,19 @@ afterEach(async () => {
   vi.restoreAllMocks();
 });
 
-// ─── 1. Флаг ────────────────────────────────────────────────
+// ─── 1. Доступность (kill-switch) ──────────────────────────
 
-describe('флаг back-split', () => {
-  it('по умолчанию OFF; localStorage on → ON', () => {
-    expect(isBackSplitEnabled()).toBe(false);
-    enable();
-    expect(isBackSplitEnabled()).toBe(true);
+describe('доступность back-split (kill-switch)', () => {
+  it('P8: по умолчанию доступно; localStorage off → недоступно', () => {
+    expect(isBackSplitAvailable()).toBe(true);
+    localStorage.setItem('belive:back-split', 'off');
+    expect(isBackSplitAvailable()).toBe(false);
   });
 
-  it('flag OFF: maybeStartBackSplit ничего не отправляет и не пишет манифест', async () => {
+  it('P8: kill-switch off — startBackSplit и maybeStartBackSplit не отправляют', async () => {
+    localStorage.setItem('belive:back-split', 'off');
     tracks.set(ID, makeTrack());
+    expect(await startBackSplit(ID)).toBe('unavailable');
     await maybeStartBackSplit(ID, new Blob(['x']));
     expect(submitLeadBackSplit).not.toHaveBeenCalled();
     expect(updateTrackField).not.toHaveBeenCalled();
@@ -330,7 +336,8 @@ describe('resumeBackSplitJobs', () => {
     expect(pollStatusDetailed).not.toHaveBeenCalled();
   });
 
-  it('flag OFF → no-op', async () => {
+  it('P8: kill-switch off → resumeBackSplitJobs no-op', async () => {
+    localStorage.setItem('belive:back-split', 'off');
     tracks.set(ID, makeTrack({
       backSplit: { status: 'processing', hash: 'h-r', rmsBack: null, createdAt: iso, updatedAt: iso },
     }));
@@ -393,5 +400,94 @@ describe('отмена не пишет результат', () => {
     expect(manifest()?.status).toBe('cancelled_after_submit');
     expect(tracks.get(ID)?.leadData).toBeUndefined();
     expect(useMvsepStore.getState().activeJobs.has(`back:${ID}`)).toBe(false);
+  });
+});
+
+// ─── 10. P8: startBackSplit / userInitiated / dispatches ────
+
+describe('P8 · startBackSplit / userInitiated / dispatches', () => {
+  it('startBackSplit: нет vocalsData → no_vocals', async () => {
+    tracks.set(ID, makeTrack({ vocalsData: null }));
+    expect(await startBackSplit(ID)).toBe('no_vocals');
+  });
+
+  it('startBackSplit: status done / empty → terminal, submit не зовётся', async () => {
+    tracks.set(ID, makeTrack({ backSplit: { status: 'done', rmsBack: 0.1, createdAt: 'x', updatedAt: 'y' } }));
+    expect(await startBackSplit(ID)).toBe('terminal');
+    tracks.set(ID, makeTrack({ backSplit: { status: 'empty', rmsBack: null, createdAt: 'x', updatedAt: 'y' } }));
+    expect(await startBackSplit(ID)).toBe('terminal');
+    expect(submitLeadBackSplit).not.toHaveBeenCalled();
+  });
+
+  it('startBackSplit: P5-ZIP-импорт (stemsData.backing) или leadData → terminal', async () => {
+    tracks.set(ID, makeTrack({ stemsData: { backing: { data: new ArrayBuffer(2), type: 'audio/mpeg' } } }));
+    expect(await startBackSplit(ID)).toBe('terminal');
+    tracks.set(ID, makeTrack({ leadData: new ArrayBuffer(2) }));
+    expect(await startBackSplit(ID)).toBe('terminal');
+    expect(submitLeadBackSplit).not.toHaveBeenCalled();
+  });
+
+  it('startBackSplit: уже идёт → running', async () => {
+    tracks.set(ID, makeTrack());
+    submitLeadBackSplit.mockReturnValueOnce(new Promise(() => {})); // submit висит
+    void maybeStartBackSplit(ID, new Blob(['x']));
+    await vi.advanceTimersByTimeAsync(0); // дать active.set произойти
+    expect(await startBackSplit(ID)).toBe('running');
+  });
+
+  it('startBackSplit: квота исчерпана → skipped_quota и манифест НЕ пишется', async () => {
+    isWithinDailyLimitMock.mockReturnValue(false);
+    useMvsepKeyStore.getState().clearApiKey();
+    tracks.set(ID, makeTrack());
+    expect(await startBackSplit(ID)).toBe('skipped_quota');
+    expect(updateTrackField).not.toHaveBeenCalled();
+    expect(submitLeadBackSplit).not.toHaveBeenCalled();
+  });
+
+  it('startBackSplit: failed + userInitiated → повторный submit', async () => {
+    tracks.set(ID, makeTrack({ backSplit: { status: 'failed', rmsBack: null, createdAt: 'x', updatedAt: 'y' } }));
+    submitLeadBackSplit.mockResolvedValueOnce({ hash: 'h-retry', keySource: 'beLive' });
+    expect(await startBackSplit(ID)).toBe('started');
+    expect(submitLeadBackSplit).toHaveBeenCalledTimes(1);
+    expect(manifest()?.status).toBe('processing');
+  });
+
+  it('maybeStartBackSplit: failed без userInitiated → no-op', async () => {
+    tracks.set(ID, makeTrack({ backSplit: { status: 'failed', rmsBack: null, createdAt: 'x', updatedAt: 'y' } }));
+    await maybeStartBackSplit(ID, new Blob(['x']));
+    expect(submitLeadBackSplit).not.toHaveBeenCalled();
+  });
+
+  it('maybeStartBackSplit: failed с userInitiated → старт', async () => {
+    tracks.set(ID, makeTrack({ backSplit: { status: 'failed', rmsBack: null, createdAt: 'x', updatedAt: 'y' } }));
+    submitLeadBackSplit.mockResolvedValueOnce({ hash: 'h2', keySource: 'beLive' });
+    await maybeStartBackSplit(ID, new Blob(['x']), { userInitiated: true });
+    expect(submitLeadBackSplit).toHaveBeenCalledTimes(1);
+  });
+
+  it('maybeStartBackSplit: done терминален даже с userInitiated', async () => {
+    tracks.set(ID, makeTrack({ backSplit: { status: 'done', rmsBack: 0.1, createdAt: 'x', updatedAt: 'y' } }));
+    await maybeStartBackSplit(ID, new Blob(['x']), { userInitiated: true });
+    expect(submitLeadBackSplit).not.toHaveBeenCalled();
+  });
+
+  it('cancelBackSplit диспатчит tracks-changed (back-split-status)', async () => {
+    tracks.set(ID, makeTrack({ backSplit: { status: 'processing', hash: 'h', rmsBack: null, createdAt: 'x', updatedAt: 'y' } }));
+    const dispatch = vi.spyOn(document, 'dispatchEvent');
+    await cancelBackSplit(ID);
+    const events = dispatch.mock.calls.map((c) => c[0]);
+    expect(events.some((e) => e.type === 'tracks-changed' && (e as CustomEvent).detail?.source === 'back-split-status')).toBe(true);
+  });
+
+  it('resumeBackSplitJobs при interrupted (нет hash) диспатчит tracks-changed', async () => {
+    const iso2 = new Date(NOW).toISOString();
+    tracks.set(ID, makeTrack({
+      backSplit: { status: 'processing', rmsBack: null, createdAt: iso2, updatedAt: iso2 },
+    }));
+    const dispatch = vi.spyOn(document, 'dispatchEvent');
+    await resumeBackSplitJobs();
+    expect(manifest()?.status).toBe('interrupted');
+    const events = dispatch.mock.calls.map((c) => c[0]);
+    expect(events.some((e) => e.type === 'tracks-changed' && (e as CustomEvent).detail?.source === 'back-split-status')).toBe(true);
   });
 });
