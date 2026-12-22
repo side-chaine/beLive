@@ -6,6 +6,9 @@ import { useUserProfileStore } from '../../stores/user-profile.store';
 import { useMvsepKeyStore } from '../../stores/mvsep-key.store';
 import { useCurrentTrackId } from '../../stores/track.store';
 import { usePracticeStore } from '../../stores/practice-session.store';
+import { useTrackStore } from '../../stores/track.store';
+import { useDeckStore } from '../../stores/deck.store';
+import { loadTrack } from '../../services/track.actions';
 import { useThemeStore } from '../../theme/store/theme-store';
 import { themeRegistry, getThemeById } from '../../theme/themes/index';
 import { applyTheme, applyMode } from '../../theme/engine/css-injector';
@@ -62,13 +65,24 @@ export function UserRoom() {
   };
 
   const handleContinue = () => {
-    if (!last?.scenarioId) {return;}
-    usePracticeStore.getState().startPractice(
-      last.scenarioId,
-      undefined,
-      undefined,
-      last.blockId ?? undefined,
-    );
+    if (!last) {return;}
+    if (last.scenarioId) {
+      usePracticeStore.getState().startPractice(
+        last.scenarioId,
+        undefined,
+        undefined,
+        last.blockId ?? undefined,
+      );
+      return;
+    }
+    // C2.1: rehearsal-сессия без сценария → загрузить трек и вернуться к репетиции
+    if (!last.trackId) {return;}
+    const track = useTrackStore.getState().tracksMeta.find((t) => t.id === last.trackId);
+    if (!track) {return;}
+    void loadTrack(track.index, { autoplay: true, openSyncEditor: false });
+    (window as unknown as { beLiveSwitchMode?: (mode: string) => void }).beLiveSwitchMode?.('rehearsal');
+    useDeckStore.setState({ expanded: true, activeTabId: 'mix' });
+    setSurface('app');
   };
 
   const accent = getThemeById(activeThemeId).semantic.accentPrimary;

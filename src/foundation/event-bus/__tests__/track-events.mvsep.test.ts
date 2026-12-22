@@ -26,31 +26,44 @@ describe('track-events · mvsepStatus в tracksMeta (P3)', () => {
     off();
   });
 
-  it('P8-01: hasVocals/hasLead/hasBacking/backSplitStatus маппятся из IDB-записи', async () => {
+  it('P8: toTrackMeta заполняет hasVocals/hasLead/hasBacking/backSplitStatus', async () => {
+    getAllTracks.mockResolvedValue([{
+      id: 1, title: 'T',
+      vocalsData: new ArrayBuffer(4),
+      leadData: new ArrayBuffer(2),
+      stemsData: { backing: { data: new ArrayBuffer(2), type: 'audio/mpeg' } },
+      backSplit: { status: 'done', rmsBack: 0.01, createdAt: 'x', updatedAt: 'y' },
+    }]);
+    const off = initTrackEvents();
+    await new Promise((r) => setTimeout(r, 0));
+
+    expect(useTrackStore.getState().tracksMeta[0]).toMatchObject({
+      hasVocals: true, hasLead: true, hasBacking: true, backSplitStatus: 'done',
+    });
+    off();
+  });
+
+  it('P8: без вокала/бэка поля false/null', async () => {
+    getAllTracks.mockResolvedValue([{ id: 2, title: 'U' }]);
+    const off = initTrackEvents();
+    await new Promise((r) => setTimeout(r, 0));
+
+    expect(useTrackStore.getState().tracksMeta[0]).toMatchObject({
+      hasVocals: false, hasLead: false, hasBacking: false, backSplitStatus: null,
+    });
+    off();
+  });
+
+  it('C2.1: blockIds маппятся из blocksData (и [] без них)', async () => {
     getAllTracks.mockResolvedValue([
-      {
-        id: 2,
-        title: 'With vocals',
-        vocalsData: { byteLength: 10 },
-        leadData: { byteLength: 5 },
-        stemsData: { backing: { byteLength: 3 } },
-        backSplit: { status: 'done' },
-      },
-      { id: 3, title: 'No vocals' },
+      { id: 1, title: 'T', blocksData: [{ id: 'b1' }, { id: 2 }, { id: 'b2' }] },
+      { id: 2, title: 'U' },
     ]);
     const off = initTrackEvents();
     await new Promise((r) => setTimeout(r, 0));
 
-    const [withVocals, noVocals] = useTrackStore.getState().tracksMeta;
-    expect(withVocals?.hasVocals).toBe(true);
-    expect(withVocals?.hasLead).toBe(true);
-    expect(withVocals?.hasBacking).toBe(true);
-    expect(withVocals?.backSplitStatus).toBe('done');
-
-    expect(noVocals?.hasVocals).toBe(false);
-    expect(noVocals?.hasLead).toBe(false);
-    expect(noVocals?.hasBacking).toBe(false);
-    expect(noVocals?.backSplitStatus).toBeNull();
+    expect(useTrackStore.getState().tracksMeta[0]?.blockIds).toEqual(['b1', 'b2']);
+    expect(useTrackStore.getState().tracksMeta[1]?.blockIds).toEqual([]);
     off();
   });
 });

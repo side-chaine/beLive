@@ -51,8 +51,14 @@ export function sessionMinutes(s: SessionRecord): number {
   return Math.round(s.durationMs / MIN_MS);
 }
 
-/** «Прогон»: сессия, в которой был хотя бы один проход. */
-const isCounted = (s: SessionRecord): boolean => s.passes > 0;
+/**
+ * C2.1: учитываемая сессия — сценарная с проходами ИЛИ репетиция ≥ 60 с.
+ * `open` rehearsal с durationMs из heartbeat тоже учитывается (live-обновление);
+ * `cancelled` не проходит порог (там durationMs < 60 с).
+ */
+function isCountedSession(s: SessionRecord): boolean {
+  return s.passes > 0 || (s.source === 'rehearsal' && s.durationMs >= MIN_MS);
+}
 
 /** Непрерывная серия дней назад от today. Сегодня пусто → старт со вчера. */
 export function streak(days: string[], today: string): number {
@@ -75,7 +81,7 @@ export function weekStats(sessions: SessionRecord[], now: number = Date.now()): 
   for (let i = 0; i < WINDOW_DAYS; i++) {index.set(shiftDay(oldest, i), i);}
 
   const spark = new Array<number>(WINDOW_DAYS).fill(0);
-  const counted = sessions.filter(isCounted);
+  const counted = sessions.filter(isCountedSession);
   const countedDays: string[] = [];
   let minutes = 0;
   let runs = 0;
@@ -134,7 +140,7 @@ export function lastSession(sessions: SessionRecord[]): ContinueTarget | null {
   let best: SessionRecord | null = null;
   for (const s of sessions) {
     if (s.status !== 'ended' && s.status !== 'kept') {continue;}
-    if (!isCounted(s)) {continue;}
+    if (!isCountedSession(s)) {continue;}
     if (!best || atOf(s) > atOf(best)) {best = s;}
   }
   if (!best) {return null;}
@@ -158,15 +164,11 @@ export interface TrackStats {
   lastDay: string | null;
   blocksDone: number | null;
   blocksTotal: number;
+  /** C2.2: завершённые круги Loop + pass-проходы тренажёра по сессиям этого трека. */
+  blockRuns: number;
 }
 
-/** Учитываемая сессия трека: закрытая, с проходами ИЛИ репетиция ≥ 60 с (reachedFull считается в runs). */
-function isCountedTrackSession(s: SessionRecord, trackId: string): boolean {
-  if (s.trackId !== trackId) {return false;}
-  if (s.status === 'open' || s.status === 'cancelled') {return false;}
-  if (s.passes > 0) {return true;}
-  return s.source === 'rehearsal' && s.durationMs >= MIN_MS;
-}
+
 
 /** Минуты/прогоны/последний раз/блоки освоено по треку. */
 export function trackStats(
@@ -175,9 +177,14 @@ export function trackStats(
   trackId: string,
   blocks: Array<{ id: string }>,
 ): TrackStats {
-  const counted = sessions.filter((s) => isCountedTrackSession(s, trackId));
-  const minutes = Math.round(counted.reduce((sum, s) => sum + s.durationMs, 0) / MIN_MS);
-  const runs = counted.filter((s) => s.passes > 0 || s.reachedFull === true).length;
+  const counted = sessions.filter((s) => s.trackId === trackId && isCountedSession(s));
+  // C2.2 (решение OWNER B): floor, но ≥ 1 минута при 60+ секундах
+  const totalMs = counted.reduce((sum, s) => sum + s.durationMs, 0);
+  const minutes = totalMs >= MIN_MS ? Math.max(1, Math.floor(totalMs / MIN_MS)) : 0;
+  // C2.2: прогон = трек доигран целиком (reachedFull); pass-проходы идут в blockRuns
+  const runs = counted.filter((s) => s.reachedFull === true).length;
+  const sessionIds = new Set(counted.map((s) => s.id));
+  const blockRuns = passes.filter((p) => sessionIds.has(p.sessionId)).length;
 
   let lastAt: number | null = null;
   for (const s of counted) {
@@ -188,7 +195,6 @@ export function trackStats(
   const blocksTotal = blocks.length;
   let blocksDone: number | null = null;
   if (blocksTotal > 0) {
-    const sessionIds = new Set(counted.map((s) => s.id));
     blocksDone = blocks.filter((b) =>
       passes.some((p) => p.blockId === b.id && p.rate >= 1.0 && sessionIds.has(p.sessionId)),
     ).length;
@@ -201,6 +207,7 @@ export function trackStats(
     lastDay: lastAt === null ? null : localDay(new Date(lastAt)),
     blocksDone,
     blocksTotal,
+    blockRuns,
   };
 }
 

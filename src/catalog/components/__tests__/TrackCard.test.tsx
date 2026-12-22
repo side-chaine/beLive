@@ -2,9 +2,17 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 
 const queueState = vi.hoisted(() => ({ pending: false }));
-const statsState = vi.hoisted(() => ({ value: null as null | { minutes: number; runs: number; lastAt: number | null; lastDay: string | null; blocksDone: number | null; blocksTotal: number } }));
+const statsState = vi.hoisted(() => ({
+  value: null as null | { minutes: number; runs: number; lastAt: number | null; lastDay: string | null; blocksDone: number | null; blocksTotal: number; blockRuns: number },
+  blockIds: [] as string[],
+}));
 
-vi.mock('../../hooks/useTrackStats', () => ({ useTrackStats: () => statsState.value }));
+vi.mock('../../hooks/useTrackStats', () => ({
+  useTrackStats: (_trackId: string | null, blockIds: string[]) => {
+    statsState.blockIds = blockIds;
+    return statsState.value;
+  },
+}));
 
 vi.mock('../../../avatar/AvatarEngine', () => ({
   AvatarEngine: () => <div data-testid="avatar" />,
@@ -43,6 +51,7 @@ describe('C1.0 · TrackCard', () => {
   beforeEach(() => {
     queueState.pending = false;
     statsState.value = null;
+    statsState.blockIds = [];
     useTrackStore.setState({ tracksMeta: [] });
     useMvsepStore.setState({ activeJobs: new Map() });
     useCatalogStore.setState({
@@ -239,11 +248,13 @@ describe('C1.0 · TrackCard', () => {
 
   it('ADD26 · «Моя практика» с данными: минуты/прогоны/блоки/последний раз, hint скрыт', () => {
     useTrackStore.setState({ tracksMeta: [track()] });
-    statsState.value = { minutes: 12, runs: 3, lastAt: Date.now(), lastDay: '2020-03-05', blocksDone: 2, blocksTotal: 5 };
+    statsState.value = { minutes: 2, runs: 1, lastAt: Date.now(), lastDay: '2020-03-05', blocksDone: 2, blocksTotal: 5, blockRuns: 3 };
     render(<TrackCard selectedTrackId={7} onDelete={vi.fn()} />);
-    expect(screen.getByTestId('practice-minutes').textContent).toBe('12');
-    expect(screen.getByTestId('practice-runs').textContent).toBe('3');
-    expect(screen.getByTestId('practice-blocks').textContent).toBe('2 из 5');
+    expect(screen.getByTestId('practice-minutes').textContent).toBe('2');
+    expect(screen.getByTestId('practice-runs').textContent).toBe('1');
+    expect(screen.getByTestId('practice-blocks').textContent).toBe('3');
+    expect(screen.getByText('минут с треком')).toBeTruthy();
+    expect(screen.getByText('Блок Loop')).toBeTruthy();
     expect(screen.getByTestId('practice-last').textContent).toBe('05.03');
     expect(screen.getByTestId('practice-hint').textContent).toBe('');
   });
@@ -291,6 +302,21 @@ describe('C1.0 · TrackCard', () => {
     });
     render(<TrackCard selectedTrackId={7} onDelete={vi.fn()} />);
     expect(screen.queryByTestId('track-card-meta')).toBeNull();
+  });
+
+  it('ADD25 · blockIds выбранного трека уходят в useTrackStats; 0 из 6 и «—» без блоков', () => {
+    useTrackStore.setState({ tracksMeta: [track({ blockIds: ['b1', 'b2', 'b3', 'b4', 'b5', 'b6'] })] });
+    statsState.value = { minutes: 0, runs: 0, lastAt: null, lastDay: null, blocksDone: 0, blocksTotal: 6, blockRuns: 0 };
+    const { unmount } = render(<TrackCard selectedTrackId={7} onDelete={vi.fn()} />);
+    expect(statsState.blockIds).toEqual(['b1', 'b2', 'b3', 'b4', 'b5', 'b6']);
+    expect(screen.getByTestId('practice-blocks').textContent).toBe('—');
+    unmount();
+
+    useTrackStore.setState({ tracksMeta: [track()] });
+    statsState.value = { minutes: 0, runs: 0, lastAt: null, lastDay: null, blocksDone: null, blocksTotal: 0, blockRuns: 0 };
+    render(<TrackCard selectedTrackId={7} onDelete={vi.fn()} />);
+    expect(statsState.blockIds).toEqual([]);
+    expect(screen.getByTestId('practice-blocks').textContent).toBe('—');
   });
 
 });

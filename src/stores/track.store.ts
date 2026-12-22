@@ -18,6 +18,8 @@ export interface TrackMeta {
   hasLead?: boolean;
   hasBacking?: boolean;
   backSplitStatus?: BackSplitStatus | null;
+  /** C2.1: id блоков выбранного трека из IDB (для «блоков освоено» в Track Card). */
+  blockIds?: string[];
 }
 
 export interface TrackState {
