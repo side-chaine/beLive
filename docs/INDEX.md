@@ -1,7 +1,7 @@
 # beLive — Index of docs (R-3, generated)
 
 > Сгенерировано скриптом `scripts/gen-doc-index.mjs` из `team-m/DOC-CENSUS.yaml` (census = единственный источник; правки индекса руками запрещены — правь census).
-> Публичных LIVING: 82 · публичных HISTORY: 94 · приватных (vault/, agents-only): 73.
+> Публичных LIVING: 83 · публичных HISTORY: 94 · приватных (vault/, agents-only): 73.
 
 ## LIVING (public)
 - [docs/007-SPEC-STATUS.md](docs/007-SPEC-STATUS.md)
@@ -86,6 +86,7 @@
 - [docs/sessions/2026-06-14-evening.md](docs/sessions/2026-06-14-evening.md)
 - [docs/telegram/bot-catalog-integration.md](docs/telegram/bot-catalog-integration.md)
 - [docs/versions/HARMONIC-CATALOG-V2.1.md](docs/versions/HARMONIC-CATALOG-V2.1.md)
+- [docs/versions/PITCHLINE-V1.1.md](docs/versions/PITCHLINE-V1.1.md)
 
 ## HISTORY (public lineage — надгробия читаются в файлах)
 - [history/02-PROGRAM-ROADMAP.md](history/02-PROGRAM-ROADMAP.md)
