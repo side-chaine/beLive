@@ -1,7 +1,9 @@
 import { useEffect } from 'react';
 import { useBillyRuntimeStore } from '../billy/billy-runtime.store';
 import { BILLY_MARGIN_X, CORNER_POS } from '../billy/billy.constants';
+import { setBillyCornerX } from '../billy/billy-runtime';
 import { useDeckStore } from '../stores/deck.store';
+import { usePlateStore } from '../stores/plate.store';
 
 /**
  * Вычисляет ZoneBounds из реальной геометрии layout-компонентов.
@@ -11,6 +13,11 @@ import { useDeckStore } from '../stores/deck.store';
  * INV-BILLY-SURFACE: cornerY = groundBottom — Билли стоит НА деке
  */
 export function useBillyZoneCache() {
+  // MP-03: угол Билли на стороне области инструментов.
+  // Плашка справа → Билли уходит в левый нижний угол, и наоборот.
+  const platePosition = usePlateStore((s) => s.position);
+  const toolSide = platePosition === 'right' ? 'left' : 'right';
+
   useEffect(() => {
     const compute = () => {
       const root = document.documentElement;
@@ -32,9 +39,15 @@ export function useBillyZoneCache() {
       const groundLeft = BILLY_MARGIN_X / vw;
       const groundRight = 1 - BILLY_MARGIN_X / vw;
 
-      // ── Corner: правый край, стоит НА поверхности дока ──
-      const cornerX = Math.min(groundRight - 0.06, CORNER_POS.x);
+      // ── Corner: угол на стороне области инструментов ──
+      // Зеркало CORNER_POS.x: правый угол 0.92 → левый 0.08.
+      const cornerX = toolSide === 'left'
+        ? Math.max(groundLeft + 0.06, 1 - CORNER_POS.x)
+        : Math.min(groundRight - 0.06, CORNER_POS.x);
       const cornerY = groundBottom; // НЕ CORNER_POS.y! Ноги = поверхность
+
+      // Hot-state угол: reset и первый кадр должны стартовать с правильной стороны.
+      setBillyCornerX(cornerX);
 
       useBillyRuntimeStore.getState().updateZoneCache({
         ground: {
@@ -105,5 +118,5 @@ export function useBillyZoneCache() {
       clearTimeout(settle2);
       unsubDeck();
     };
-  }, []);
+  }, [toolSide]);
 }

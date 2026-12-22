@@ -9,6 +9,7 @@ import { initBridgeRegistry } from './boot/registry';
 import { bootAether, disposeAether } from './boot/aetherBoot';
 import { installLegacyHost } from './boot/legacyHost';
 import { installDevHooks } from './boot/devHooks';
+import { disposeF1Precompute, installF1Precompute } from './sandbox702/pitchline/f1-precompute.service';
 
 declare global { interface Window { __BELIVE_BOOTED__?: boolean } }
 
@@ -26,11 +27,13 @@ declare global { interface Window { __BELIVE_BOOTED__?: boolean } }
  */
 const cleanupAll = initBridgeRegistry();
 bootAether();
+installF1Precompute();
 
 if (import.meta.hot) {
   import.meta.hot.dispose(() => {
     cleanupAll();
     bridgeFacade.destroy();
+    disposeF1Precompute();
     disposeAether();
   });
 }
