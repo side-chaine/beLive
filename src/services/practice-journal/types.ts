@@ -34,6 +34,8 @@ export interface SessionRecord extends JournalBase {
   rateStart: number;
   rateEnd: number;
   reachedFull?: boolean;
+  /** C2: источник сессии. Нет поля (legacy) = 'scenario'. */
+  source?: 'scenario' | 'rehearsal';
 }
 
 export interface PassRecord extends JournalBase {

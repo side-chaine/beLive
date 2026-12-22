@@ -18,6 +18,7 @@ import { initAudioEvents } from '../foundation/event-bus/wrappers/audio-events';
 import { registerInit, runAll } from '../foundation/registry/initRegistry';
 import { initStemEngineSync } from '../foundation/reactions/stem-engine-sync';
 import { init } from '../services/practice-journal/init';
+import { initRehearsalRecorder } from '../services/practice-journal/rehearsal-recorder.service';
 
 /**
  * Bridge facade + event-wrapper registry. Synchronous and DOM-free: wrappers
@@ -45,5 +46,6 @@ registerInit({ id: 'position-sync', init: initPositionSync })
 registerInit({ id: 'audio-events', init: initAudioEvents })
 registerInit({ id: 'loop-events', init: initLoopEvents })
 registerInit({ id: 'practice-journal', init })
+registerInit({ id: 'rehearsal-recorder', init: initRehearsalRecorder })
   return runAll();
 }
