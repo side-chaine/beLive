@@ -12,9 +12,11 @@ import { useUIStore } from '../../stores/ui.store';
 import { useSwipe } from '../hooks/useSwipe';
 import { CatalogContent } from './CatalogContent';
 import { PortPanel } from './PortPanel';
-import { T, colBase, IB, NB } from '../theme';
-import { AvatarEngine } from '../../avatar/AvatarEngine';
+import { T, colBase } from '../theme';
+import { TrackCard } from './TrackCard';
 import { wasLyricsPrompted, markLyricsPrompted } from '../lyricsPrompt';
+import { initAudioAnalysisTriggers, scanLibraryForAnalysis } from '../../services/audio-analysis-queue.service';
+import { tracksWord } from '../camelot-wheel';
 
 interface Props { color: string; onClose: () => void; } // deploy-force
 
@@ -29,16 +31,17 @@ export function CatalogLayout({ color, onClose }: Props) {
   const {
     playlists,
     syncMyMusicFromLegacy, syncPlaylistsFromLegacy,
-    removeFromMyMusic,
-    startBuildingPlaylist, savePlaylist, deletePlaylist, loadPlaylist,
+    startBuildingPlaylist, savePlaylist, deletePlaylist, removeTrackFromPlaylist, loadPlaylist,
     cancelBuilding, isBuilding, buildingName, setBuildingName,
-    addToBuildingPlaylist, buildingTracks,
+    buildingTracks, editingPlaylistId, startEditingPlaylist,
     addRecentTrack,
-    toggleArtist, getGroupedMyMusic,
   } = store;
 
-  const [plOpen, setPlOpen] = useState(false);
-  const [hovId, setHovId] = useState<number | null>(null);
+  // ADD21-C: раскрытые плейлисты-группы (локальное состояние колонки)
+  const [expandedPlaylists, setExpandedPlaylists] = useState<number[]>([]);
+  const togglePlaylist = useCallback((id: number) => {
+    setExpandedPlaylists((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  }, []);
   const [zipBusy, setZipBusy] = useState(false);
   const [zipProgress, setZipProgress] = useState(0);
   const zipBusyRef = useRef(false);
@@ -91,6 +94,24 @@ export function CatalogLayout({ color, onClose }: Props) {
 
   useEffect(() => { syncMyMusicFromLegacy(); syncPlaylistsFromLegacy(); }, []);
 
+  // C1.1 + C1.2 ADD9: индекс Камелота (счётчики/фильтр) + авто-анализ.
+  // При открытии каталога — дозаполняем библиотеку; импорт (track-saved) → в очередь;
+  // tracks-changed (zip/TG/MVSEP/анализ) → перечитать индекс + дозаполнить недостающее.
+  const reloadCamelotLibrary = useCatalogStore(s => s.reloadCamelotLibrary);
+  useEffect(() => {
+    reloadCamelotLibrary();
+    void scanLibraryForAnalysis();
+    const offAnalysisTriggers = initAudioAnalysisTriggers();
+    const onTracks = () => { reloadCamelotLibrary(); };
+    document.addEventListener('tracks-changed', onTracks);
+    document.addEventListener('track-saved', onTracks);
+    return () => {
+      offAnalysisTriggers();
+      document.removeEventListener('tracks-changed', onTracks);
+      document.removeEventListener('track-saved', onTracks);
+    };
+  }, [reloadCamelotLibrary]);
+
   // Listen for track-saved event to open upload tab (Listener #2 of 2)
   // Listener #1 (ghost cleanup) lives in CatalogContent.tsx. НЕ объединять.
   useEffect(() => {
@@ -137,10 +158,22 @@ export function CatalogLayout({ color, onClose }: Props) {
     onClose();
   }, [onClose, addRecentTrack, tracks]);
 
+  const step = useCallback((dir: 1 | -1) => {
+    if (!tracks.length) {return;}
+    const next = ((currentIdx ?? 0) + dir + tracks.length) % tracks.length;
+    loadTrack(next, { autoplay: true });
+    const tr = tracks[next];
+    if (tr?.id) {useCatalogStore.getState().selectTrack(Number(tr.id));}
+    (window as any).beLiveSwitchMode?.('rehearsal');
+    useSyncStore.getState().closeSync();
+    useDeckStore.setState({ expanded: true, activeTabId: 'mix' });
+  }, [tracks, currentIdx]);
+
   const del = useCallback((id: string | number, l: string) => {
     if (!confirm(`Delete "${l}"?`)) {return;}
     deleteTrack(Number(id));
     useTrackStore.getState().removeTrack(String(id));
+    useCatalogStore.getState().selectTrack(null);
   }, []);
 
   const handleZip = useCallback(async (file: File, onProgress?: (pct: number) => void) => {
@@ -182,8 +215,6 @@ export function CatalogLayout({ color, onClose }: Props) {
 
   // TG download — не используется в текущей версии (будет восстановлен позже)
 
-  const groups = getGroupedMyMusic();
-
   return (
     <div onClick={e => e.stopPropagation()} style={{
       position: 'absolute', inset: 0,
@@ -191,18 +222,12 @@ export function CatalogLayout({ color, onClose }: Props) {
       display: 'flex', flexDirection: 'column',
       color: T.text, fontFamily: 'system-ui, -apple-system, sans-serif',
     }}>
-      {/* Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 20px', flexShrink: 0, borderBottom: `1px solid ${T.border}` }}>
-        <span style={{ fontWeight: 800, color, fontSize: 15, letterSpacing: '0.05em' }}>CATALOG</span>
-        <button onClick={onClose} style={{ background: 'transparent', border: `1px solid ${color}44`, color, padding: '5px 16px', borderRadius: T.r, cursor: 'pointer', fontSize: 12, fontWeight: 600 }}>Close</button>
-      </div>
-
       {/* Grid — fills remaining space */}
-      <div ref={gridRef} className="bl-catalog-grid" style={{ flex: 1, minHeight: 0, padding: '12px 16px 16px' }}>
+      <div ref={gridRef} className="bl-catalog-grid" style={{ flex: 1, minHeight: 0, padding: '8px 16px 0' }}>
 
-        {/* ═══ COL 0: AVATAR ═══ */}
-        <div className="bl-catalog-col" style={{ ...colBase, alignItems: 'center', justifyContent: 'center' }}>
-          <AvatarEngine mode="compact" />
+        {/* ═══ COL 0: TRACK CARD (C1.0) ═══ */}
+        <div className="bl-catalog-col" style={colBase}>
+          <TrackCard selectedTrackId={store.selectedTrackId} onDelete={del} />
         </div>
 
         {/* ═══ COL 1: CATALOG CENTER (search + tracks + TG) ═══ */}
@@ -217,54 +242,117 @@ export function CatalogLayout({ color, onClose }: Props) {
 
         {/* ═══ COL 2: CATALOG ═══ */}
         <div className="bl-catalog-col" style={colBase}>
-          <div style={{ display:'flex', gap:4, marginBottom:8, flexShrink:0 }}>
-            <button onClick={()=>setCatalogTab('my-music')} style={{ flex:1, padding:'6px 0', fontSize:11, fontWeight:700, cursor:'pointer', color:catalogTab==='my-music'?T.green:T.dim, borderBottom:catalogTab==='my-music'?`2px solid ${T.green}`:'2px solid transparent', background:'none', borderTop:'none', borderLeft:'none', borderRight:'none', letterSpacing:'0.05em' }}>МОЯ МУЗЫКА</button>
-            <button data-bl-hint-target="upload" onClick={goToUpload} style={{ flex:1, padding:'6px 0', fontSize:11, fontWeight:700, cursor:'pointer', color:catalogTab==='upload'?T.orange:T.dim, borderBottom:catalogTab==='upload'?`2px solid ${T.orange}`:'2px solid transparent', background:'none', borderTop:'none', borderLeft:'none', borderRight:'none', letterSpacing:'0.05em' }}>ЗАГРУЗКА</button>
+          {/* ADD19 (§1): «Загрузка» больше не текст-таб — кнопка-пилюля «+ Добавить трек» (та же goToUpload) */}
+          <div style={{ display:'flex', gap:6, marginBottom:8, flexShrink:0, alignItems:'center' }}>
+            <button
+              type="button"
+              data-testid="playlists-tab"
+              onClick={()=>setCatalogTab('my-music')}
+              className={`bl-pl-tab${catalogTab==='my-music' ? ' bl-pl-tab--active' : ''}${catalogTab==='upload' ? ' bl-pl-tab--return' : ''}`}
+            >
+              <span className="bl-pl-tab-label">ПЛЕЙЛИСТЫ</span>
+              <span className="bl-pl-tab-count" data-testid="playlists-count">{playlists.length}</span>
+            </button>
+            <button
+              type="button"
+              data-bl-hint-target="upload"
+              data-testid="add-track-btn"
+              aria-pressed={catalogTab==='upload'}
+              aria-label="Добавить трек"
+              onClick={goToUpload}
+              className={`bl-add-track${catalogTab==='upload' ? ' bl-add-track--dim' : ''}`}
+            ><span className="bl-add-track-plus">+</span> Добавить трек</button>
           </div>
 
           <div style={{ display:catalogTab==='my-music'?'flex':'none', flexDirection:'column', flex:1, minHeight:0 }}>
-            <div style={{ flex:1, overflow:'auto', paddingRight:2 }}>
-              {groups.length===0&&<div style={{ color:T.mute, fontSize:11, padding:'16px 4px', lineHeight:1.6 }}>Нажмите + на треке в каталоге</div>}
-              {groups.map(g=>(
-                <div key={g.artist} style={{ marginBottom:8 }}>
-                  <div onClick={()=>toggleArtist(g.artist)} style={{ display:'flex', alignItems:'center', gap:6, padding:'6px 10px', cursor:'pointer', borderRadius:T.r, borderLeft:`3px solid ${T.green}`, background:g.expanded?T.greenD:'transparent' }}>
-                    <span style={{ fontSize:9, color:T.dim, width:10 }}>{g.expanded?'▼':'▶'}</span>
-                    <span style={{ flex:1, fontSize:13, fontWeight:600 }}>{g.artist}</span>
-                    <span style={{ fontSize:10, color:T.dim }}>{g.tracks.length}</span>
-                  </div>
-                  {g.expanded&&g.tracks.map(t=>{const a=t.index===currentIdx; return(
-                    <div key={t.id} onMouseEnter={()=>setHovId(t.id)} onMouseLeave={()=>setHovId(null)} onClick={()=>play(t.index)} style={{ display:'flex', alignItems:'center', marginLeft:18, padding:'5px 10px', borderRadius:4, background:a?T.greenD:'transparent', cursor:'pointer', marginTop:2 }}>
-                      <CoverArt url={t.coverArtUrl} title={t.title} size={28} borderRadius={5} />
-                      <span style={{ flex:1, fontSize:12, color:a?T.green:T.text, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap', marginLeft:8 }}>{a&&'▶ '}{t.title}</span>
-                      {(()=>{const tc=(window as any).trackCatalog;const ft=tc?.tracks?.find((tr:any)=>String(tr.id)===String(t.id));const sc=ft?.stemsData?Object.keys(ft.stemsData).length:0;if(ft?.vocalsData||sc===2){return<span style={{fontSize:9,fontWeight:700,padding:'2px 5px',borderRadius:3,border:'1px solid #FF8C0066',color:'#FF8C00',letterSpacing:'0.05em',flexShrink:0,marginLeft:6}}>‹ DUO ›</span>;}return null;})()}
-                      {isBuilding&&<IB c={T.purple} onClick={e=>{e.stopPropagation();addToBuildingPlaylist({trackId:t.id,title:t.fullTitle,addedAt:new Date().toISOString()});}}>+</IB>}
-                      <IB c={T.red} o={hovId===t.id?1:0} onClick={e=>{e.stopPropagation();removeFromMyMusic(t.id);}}>✕</IB>
-                    </div>);})}
+            <div className="bl-catalog-scroll" style={{ flex:1, overflow:'auto', paddingRight:2 }}>
+              {!isBuilding && (
+                <div onClick={()=>startBuildingPlaylist()} data-testid="new-playlist-btn" className="bl-pl-new">
+                  <span className="bl-pl-new-plus">+</span>
+                  <span className="bl-pl-new-text">
+                    <span className="bl-pl-new-title">Новый плейлист</span>
+                    <span className="bl-pl-new-sub">дай название и отметь треки плюсиками</span>
+                  </span>
                 </div>
-              ))}
-              <div style={{ height:1, background:T.border2, margin:'14px 0' }} />
-              <div onClick={()=>setPlOpen(!plOpen)} style={{ display:'flex', alignItems:'center', gap:6, padding:'4px 0', cursor:'pointer' }}>
-                <span style={{ fontSize:9, color:T.dim, width:10 }}>{plOpen?'▼':'▶'}</span>
-                <span style={{ fontSize:11, fontWeight:700, color:T.dim, letterSpacing:'0.05em' }}>ПЛЕЙЛИСТЫ</span>
-                <span style={{ fontSize:10, color:T.mute }}>({playlists.length})</span>
-              </div>
-              {plOpen&&(<div style={{ marginTop:6 }}>
-                {isBuilding?(<div style={{ background:T.purpleD, border:`1px solid ${T.purple}33`, borderRadius:T.r, padding:10, marginBottom:6 }}>
-                  <input value={buildingName} onChange={e=>setBuildingName(e.target.value)} placeholder="Авто-имя" autoFocus style={{ width:'100%', background:'rgba(0,0,0,0.3)', border:`1px solid ${T.border2}`, borderRadius:4, padding:'5px 8px', fontSize:11, marginBottom:5, boxSizing:'border-box', outline:'none' }} />
-                  <div style={{ fontSize:10, color:T.dim, marginBottom:5 }}>Треков: {buildingTracks.length}</div>
-                  <div style={{ display:'flex', gap:4 }}><button onClick={savePlaylist} style={{ background:T.green, color:'#fff', border:'none', borderRadius:4, padding:'4px 12px', cursor:'pointer', fontSize:10 }}>Save</button><button onClick={cancelBuilding} style={{ background:T.border2, color:'#ccc', border:'none', borderRadius:4, padding:'4px 12px', cursor:'pointer', fontSize:10 }}>Cancel</button></div>
-                </div>):<div onClick={()=>startBuildingPlaylist()} style={{ border:`1px dashed ${T.purple}55`, borderRadius:T.r, padding:7, cursor:'pointer', color:T.purple, fontSize:11, textAlign:'center', marginBottom:6 }}>+ Новый плейлист</div>}
-                {playlists.map(p=>(<div key={p.id} style={{ display:'flex', alignItems:'center', padding:'6px 10px', borderRadius:T.r, borderLeft:`3px solid ${T.purple}`, background:T.surface, marginBottom:3 }}><span style={{ flex:1, fontSize:11, cursor:'pointer' }} onClick={()=>loadPlaylist(p.id)}>{p.name} <span style={{ color:T.dim, fontSize:9 }}>({p.tracks.length})</span></span><IB c={T.green} onClick={()=>loadPlaylist(p.id)}>▶</IB><IB c={T.red} onClick={()=>deletePlaylist(p.id)}>✕</IB></div>))}
-              </div>)}
-              <div style={{ height:1, background:T.border2, margin:'14px 0' }} />
-              <div style={{ display:'flex', gap:8, justifyContent:'center' }}>
-                <NB onClick={()=>{if(!tracks.length){return;}const prev=(currentIdx??0)-1;loadTrack(prev<0?tracks.length-1:prev,{autoplay:true});(window as any).beLiveSwitchMode?.('rehearsal');useSyncStore.getState().closeSync();useDeckStore.setState({expanded:true,activeTabId:'mix'});}}>Prev</NB>
-                <NB onClick={()=>{if(!tracks.length){return;}const next=(currentIdx??0)+1;loadTrack(next>=tracks.length?0:next,{autoplay:true});(window as any).beLiveSwitchMode?.('rehearsal');useSyncStore.getState().closeSync();useDeckStore.setState({expanded:true,activeTabId:'mix'});}}>Next</NB>
+              )}
+              {isBuilding && (
+                <div data-testid="playlist-editor-card" className="bl-pl-editor">
+                  <input className="bl-pl-editor-input" value={buildingName} onChange={e=>setBuildingName(e.target.value)} placeholder="Название плейлиста" autoFocus />
+                  <div data-testid="playlist-editor-status" className="bl-pl-editor-status">{editingPlaylistId != null ? 'Редактирование' : 'Новый плейлист'} · {buildingTracks.length} треков</div>
+                  <div className="bl-pl-editor-actions">
+                    <button data-testid="playlist-editor-save" className="bl-pl-editor-save" onClick={savePlaylist} disabled={buildingTracks.length===0}>Сохранить</button>
+                    <button data-testid="playlist-editor-cancel" className="bl-pl-editor-cancel" onClick={cancelBuilding}>Отмена</button>
+                    {editingPlaylistId != null && (
+                      <button
+                        type="button"
+                        data-testid="playlist-editor-delete"
+                        className="bl-pl-editor-delete"
+                        aria-label={`Удалить плейлист: ${buildingName || 'без названия'}`}
+                        onClick={() => { deletePlaylist(editingPlaylistId); cancelBuilding(); }}
+                      >✕ Удалить</button>
+                    )}
+                  </div>
+                </div>
+              )}
+              {playlists.length===0&&!isBuilding&&(
+                <div className="bl-pl-empty">Пока нет плейлистов. Нажми «+ Новый плейлист» и отметь треки плюсиками в каталоге.</div>
+              )}
+              {playlists.map(p=>{
+                const open = expandedPlaylists.includes(p.id);
+                const covers = p.tracks.slice(0,4).map(entry => tracks.find(x=>Number(x.id)===entry.trackId)?.coverArtUrl ?? null);
+                const n = Math.min(p.tracks.length, 4);
+                return (
+                  <div key={p.id} className="bl-pl-group" data-testid={`playlist-group-${p.id}`}>
+                    <div className={`bl-pl-head${open ? ' open' : ''}`} data-testid={`playlist-row-${p.id}`} onClick={()=>togglePlaylist(p.id)}>
+                      <div className={`bl-pl-mosaic bl-pl-mosaic--${n}`} data-testid={`playlist-mosaic-${p.id}`}>
+                        {n === 0 && <span className="bl-pl-mosaic-empty">♪</span>}
+                        {covers.slice(0, n).map((url, idx) => (
+                          <span key={idx} className="bl-pl-mosaic-cell">
+                            {url ? <img src={url} alt="" /> : <span className="bl-pl-mosaic-fallback">{idx + 1}</span>}
+                          </span>
+                        ))}
+                      </div>
+                      <div className="bl-pl-info">
+                        <span className="bl-pl-name">{p.name}</span>
+                        <span className="bl-pl-meta" data-testid={`playlist-meta-${p.id}`}>{p.tracks.length} {tracksWord(p.tracks.length)}</span>
+                      </div>
+                      <div className="bl-pl-actions" onClick={(e)=>e.stopPropagation()}>
+                        <button type="button" className="bl-pl-play" aria-label={`Загрузить плейлист: ${p.name}`} onClick={()=>loadPlaylist(p.id)}>▶</button>
+                        <button type="button" className="bl-pl-edit" aria-label={`Редактировать плейлист: ${p.name}`} onClick={()=>startEditingPlaylist(p.id)}>✎</button>
+                      </div>
+                    </div>
+                    {open && (
+                      <div className="bl-pl-tracks" data-testid={`playlist-tracks-${p.id}`}>
+                        {p.tracks.map(entry=>{
+                          const meta = tracks.find(x=>Number(x.id)===entry.trackId);
+                          return (
+                            <div key={entry.trackId} className="bl-pl-track" onClick={()=>{ if(meta){play(meta.index);} else {loadPlaylist(p.id);} }}>
+                              <CoverArt url={meta?.coverArtUrl ?? null} title={entry.title} size={24} borderRadius={5} />
+                              <span className="bl-pl-track-title">{entry.title}</span>
+                              <button
+                                type="button"
+                                className="bl-pl-track-remove"
+                                data-testid={`playlist-track-remove-${p.id}-${entry.trackId}`}
+                                aria-label={`Убрать из плейлиста: ${entry.title}`}
+                                onClick={(e)=>{ e.stopPropagation(); removeTrackFromPlaylist(p.id, entry.trackId); }}
+                              >✕</button>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+              <div className="bl-pl-sep" />
+              <div className="bl-pl-nav">
+                <button type="button" className="bl-pl-nav-btn" onClick={()=>step(-1)}>‹ Prev</button>
+                <button type="button" className="bl-pl-nav-btn" onClick={()=>step(1)}>Next ›</button>
               </div>
             </div>
           </div>
           {/* ── Upload tab: PORT + Manual upload ── */}
-          <div style={{ display:catalogTab==='upload'?'flex':'none', flexDirection:'column', flex:1, minHeight:0, overflow:'auto', gap:8 }}>
+          <div className="bl-catalog-scroll" style={{ display:catalogTab==='upload'?'flex':'none', flexDirection:'column', flex:1, minHeight:0, overflow:'auto', gap:8 }}>
             <PortPanel onZip={handleZip} zipBusy={zipBusy} zipProgress={zipProgress} />
 
             {/* Manual upload toggle */}
@@ -277,7 +365,7 @@ export function CatalogLayout({ color, onClose }: Props) {
           </div>
         </div>
       </div>
-      <div style={{ display:'flex', justifyContent:'center', gap:8, padding:'8px 0', flexShrink:0 }}>
+      <div className="bl-catalog-dots">
         {[0,1,2].map(i=>(<div key={i} style={{ width:6, height:6, borderRadius:'50%', background:i===activeFeedColumn?'#FF8C00':'rgba(255,255,255,0.2)', transition:'background 0.2s' }} />))}
       </div>
     </div>
