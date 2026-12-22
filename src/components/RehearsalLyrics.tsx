@@ -120,9 +120,7 @@ export function RehearsalLyrics() {
     '--bl-ps-enter-slide-y': `${effectivePreset.enter.slideY}px`,
   } as React.CSSProperties;
 
-  const rootAlignItems = platePosition === 'left' ? 'flex-start'
-    : platePosition === 'right' ? 'flex-end'
-    : 'center';
+  const rootAlignItems = platePosition === 'right' ? 'flex-end' : 'flex-start';
 
   // Block Cue: sync horizontal position with plate center
   const [cueLeft, setCueLeft] = useState('50%');

@@ -662,13 +662,13 @@ export async function clearCatalogClearedFlag(): Promise<void> {
 
 // ── Generic App State Helpers ──
 
-async function loadFromAppState<T>(key: string): Promise<T | null> {
+export async function loadAppStateValue<T>(key: string): Promise<T | null> {
   const db = await _getDB();
   const row = await _req<any>(_tx(db, 'app_state').get(key));
   return row?.value ?? null;
 }
 
-async function saveToAppState<T>(key: string, value: T): Promise<void> {
+export async function saveAppStateValue<T>(key: string, value: T): Promise<void> {
   const db = await _getDB();
   await _req(
     _tx(db, 'app_state', 'readwrite').put({
@@ -689,7 +689,7 @@ interface ShowScenarioPersisted {
 }
 
 export async function loadShowScenario(): Promise<import('../types/show.types').ShowScenario | null> {
-  const raw = await loadFromAppState<ShowScenarioPersisted>(REC_SCENARIO_KEY);
+  const raw = await loadAppStateValue<ShowScenarioPersisted>(REC_SCENARIO_KEY);
   if (!raw) {return null;}
   return raw.scenario;
 }
@@ -699,7 +699,7 @@ export async function saveShowScenario(scenario: import('../types/show.types').S
     schemaVersion: 1,
     scenario,
   };
-  await saveToAppState(REC_SCENARIO_KEY, persisted);
+  await saveAppStateValue(REC_SCENARIO_KEY, persisted);
 }
 
 // ── Show Slide Image Persistence ──

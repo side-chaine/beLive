@@ -9,6 +9,18 @@ import {
 // Только этот модуль владеет позиционными данными.
 // Zustand (billy-runtime.store) владеет ТОЛЬКО mode/facing/zone.
 
+// MP-03: угол Билли зависит от стороны области инструментов.
+// Значение приходит из useBillyZoneCache уже нормализованным (0..1).
+let _cornerX: number = CORNER_POS.x;
+
+export function setBillyCornerX(x: number): void {
+  _cornerX = x;
+}
+
+export function getBillyCornerX(): number {
+  return _cornerX;
+}
+
 export interface BillyHotState {
   // Position (normalized 0..1)
   posX: number;
@@ -32,9 +44,9 @@ export interface BillyHotState {
 
 // ── Singleton State ──
 let _state: BillyHotState = {
-  posX: CORNER_POS.x,
+  posX: _cornerX,
   posY: CORNER_POS.y,
-  targetX: CORNER_POS.x,
+  targetX: _cornerX,
   targetY: CORNER_POS.y,
   pixelX: 0,   // вычислится при первом tick
   pixelY: 0,
@@ -73,9 +85,9 @@ export function setBillyHotState(update: Partial<BillyHotState>): void {
 // ── Reset (before-track-change) ──
 export function resetBillyHotState(): void {
   _state = {
-    posX: CORNER_POS.x,
+    posX: _cornerX,
     posY: CORNER_POS.y,
-    targetX: CORNER_POS.x,
+    targetX: _cornerX,
     targetY: CORNER_POS.y,
     pixelX: 0,
     pixelY: 0,
@@ -105,7 +117,7 @@ export function computePixelPosition(
 
 // ── Initial Pixel Position (для useLayoutEffect) ──
 export function getInitialPixelPosition(): { pixelX: number; pixelY: number } {
-  return computePixelPosition(CORNER_POS.x, CORNER_POS.y);
+  return computePixelPosition(_cornerX, CORNER_POS.y);
 }
 
 // ── Public alias for bridge (same as resetBillyHotState) ──

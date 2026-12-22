@@ -18,6 +18,8 @@ import { LiveControls } from './components/LiveControls';
 import { ControlDeck } from './components/ControlDeck';
 import { BillyDock } from './components/BillyDock/BillyDock';
 import { AiCoachPanel } from './features/ai-coach';
+import { Sandbox702Layer } from './sandbox702/Sandbox702Layer';
+import { PitchVizBridge } from './sandbox702/PitchVizBridge';
 // TC-PITCH-04: Removed PianoOverlay import (now PitchTab in dock)
 
 // retired: textStyle.bridge → text-style-events (main.tsx)
@@ -62,6 +64,9 @@ import { useUserProfileStore } from './stores/user-profile.store';
 import { mvsepPollingService } from './services/mvsep-polling.service';
 import { FeedScreen } from './feed/FeedScreen';
 import { useFeedStore } from './catalog/feed/feed.store';
+import { useHasTrack } from './stores/track.store';
+import { useLyricsStore } from './stores/lyrics.store';
+import { useMarkersStore } from './stores/markers.store';
 // retired: metrics.bridge → metrics data frozen in store
 
 import { initSyncLifecycle } from './services/metrics-sync.service';
@@ -71,6 +76,14 @@ import { handleRehearsalDeepLink, connectRehearsalSession } from './Rehearsal/se
 // only after the splash has finished and the app surface is live. Nothing from
 // src/hints/ (except the tiny settings store) is pulled into first paint.
 const HintLayer = lazy(() => import('./hints/HintLayer').then((m) => ({ default: m.HintLayer })));
+
+export function isRehearsalSceneReady(
+  hasTrack: boolean,
+  linesCount: number,
+  markersCount: number,
+): boolean {
+  return hasTrack && linesCount > 0 && markersCount > 0;
+}
 
 export default function App() {
   const mode = useModeStore((s) => s.mode);
@@ -87,6 +100,12 @@ export default function App() {
   const surface = useAppStore(s => s.surface);
   const authChecked = useAppStore(s => s.authChecked);
   const appMode = useUIStore(s => s.appMode);
+  // MP-05: сцена репетиции (плашка, PitchLine, Билли) живёт только с треком.
+  const hasTrack = useHasTrack();
+  const catalogOpen = useUIStore((s) => s.catalogOpen);
+  const linesCount = useLyricsStore((s) => s.lines.length);
+  const markersCount = useMarkersStore((s) => s.markers.length);
+  const rehearsalSceneReady = isRehearsalSceneReady(hasTrack, linesCount, markersCount);
 
   useEffect(() => {
     if (surface !== 'app') {return;}
@@ -244,6 +263,26 @@ export default function App() {
   //   3) authChecked && surface === 'app' → видео-сплеш с крыльями (LoadingSplash),
   //      затем приложение. Старт анимации ИМЕННО после реги/пропуска.
   const [splashGone, setSplashGone] = useState(false);
+  useEffect(() => {
+    if (!import.meta.env.DEV) { return; }
+    const trackId = new URLSearchParams(window.location.search).get('rehearseTrack')
+    if (!trackId) { return; }
+    void (async () => {
+      const { getAllTracks } = await import('./services/idb.service')
+      const { loadTrack } = await import('./services/track.actions')
+      const records = await getAllTracks()
+      const index = records.findIndex((r) => String(r.id) === trackId)
+      if (index < 0) { return; }
+      ;(window as unknown as { trackCatalog?: { tracks: typeof records; currentTrackIndex: number } }).trackCatalog = { tracks: records, currentTrackIndex: index }
+      useUserProfileStore.getState().setAuthChecked(true)
+      useUserProfileStore.getState().setSurface('app')
+      useModeStore.getState().setMode('rehearsal')
+      useUIStore.getState().setCatalogOpen(false)
+      setSplashGone(true)
+      console.log('[dev-rehearsal]', JSON.stringify({ trackId, index }))
+      await loadTrack(index, { autoplay: false, openSyncEditor: false })
+    })()
+  }, [])
   const showVideoSplash = !splashGone && authChecked && surface === 'app';
   const splash = showVideoSplash ? (
     <LoadingSplash authReady={authChecked} onComplete={() => setSplashGone(true)} />
@@ -262,10 +301,14 @@ export default function App() {
           <BlockScenesModal />
           {mode === 'rehearsal' && !syncOpen && !showActive && !featureActive && (
             <>
-              <div data-wagon-train-wrapper>
-                <WagonTrain />
-              </div>
-              <RehearsalLyrics />
+              {rehearsalSceneReady && (
+                <>
+                  <div data-wagon-train-wrapper>
+                    <WagonTrain />
+                  </div>
+                  <RehearsalLyrics />
+                </>
+              )}
             </>
           )}
           {syncOpen && !showActive && !featureActive && <SyncLyrics />}
@@ -282,8 +325,11 @@ export default function App() {
           )}
           {featureActive && <FeatureOverlay />}
           {isPresenting && <PresenterDock />}
-          {!showActive && !featureActive && <BillyDock />}
-          <AiCoachPanel />
+          {!catalogOpen && !showActive && !featureActive && <BillyDock />}
+          {rehearsalSceneReady && mode === 'rehearsal' && !catalogOpen && !syncOpen && !showActive && !featureActive && <AiCoachPanel />}
+          {/* P0 · headless-бридж кадров питча → pitchViz.store (полотно). Только под ?s702=1. */}
+          {typeof window !== 'undefined' && rehearsalSceneReady && mode === 'rehearsal' && !catalogOpen && !syncOpen && !showActive && !featureActive && <PitchVizBridge />}
+          <Sandbox702Layer active={splashGone && surface === 'app' && rehearsalSceneReady && mode === 'rehearsal' && !catalogOpen && !syncOpen && !showActive && !featureActive} />
           {!showActive && !featureActive && <TriggerDebugOverlay />}
           {!showActive && !featureActive && <PlaybackPerfOverlay />}
           <AudioCrashModal visible={!isHealthy} />
