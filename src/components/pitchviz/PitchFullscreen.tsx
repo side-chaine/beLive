@@ -21,8 +21,6 @@ interface Props {
   getNow: () => number
   getDur: () => number
   onClose: () => void
-  /** куда поставить фокус (переход в «строку» на этом времени) */
-  onFocus: (t: number) => void
   mode?: 'whole' | 'practice'
   level?: ZoomLevel
   onLevel?: (level: ZoomLevel) => void
@@ -31,7 +29,7 @@ interface Props {
   viewport?: SessionViewport
 }
 
-export function PitchFullscreen({ data, explicitPayload, f1Reference, f1Loading, f1Error, getNow, getDur, onClose, onFocus, mode = 'whole', level = 'block', onLevel, presentationMode, viewport }: Props) {
+export function PitchFullscreen({ data, explicitPayload, f1Reference, f1Loading, f1Error, getNow, getDur, onClose, mode = 'whole', level = 'block', onLevel, presentationMode, viewport }: Props) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
       if (e.code === 'Escape') { onClose() }
@@ -125,20 +123,10 @@ export function PitchFullscreen({ data, explicitPayload, f1Reference, f1Loading,
         {analysis.counts.points > 0 && (
           <button type="button" className={styles.export} onClick={exportBounces} title="Экспорт отскоков JSON: мс, длительность, серия, Δ">⤓ JSON</button>
         )}
-        <span className={styles.hint}>клик по полотну — фокус на этом месте · Esc закрыть</span>
+        <span className={styles.hint}>Esc или ✕ — закрыть</span>
         <button type="button" className={styles.close} onClick={onClose} title="Закрыть (Esc)">✕</button>
       </div>
-      <div
-        className={styles.body}
-        onClick={(e) => {
-          const box = e.currentTarget.getBoundingClientRect()
-          const x = (e.clientX - box.left) / box.width
-          const w = viewport?.getWindow()
-          if (!w) return
-          const t = w.w0 + x * (w.w1 - w.w0)
-          onFocus(Math.max(0, t))
-        }}
-      >
+      <div className={styles.body} data-testid="pitch-fullscreen-body">
         <PitchCanvas
           level={mode === 'practice' ? level : 'block'}
           explicitPayload={explicitPayload}
@@ -160,7 +148,6 @@ export function PitchFullscreen({ data, explicitPayload, f1Reference, f1Loading,
         events={analysis.events}
         series={analysis.series}
         getNow={getNow}
-        onSeek={(t) => onFocus(Math.max(0, t))}
       />
       <div className={styles.foot}>
         {liveOnly

@@ -376,7 +376,6 @@ export function RehearsalRail() {
   // Обзор всей партии: нужен, чтобы видеть рисунок на расстоянии и калибровать движок.
   // T3.1: ровно одна активная поверхность вместо двух независимых булевых.
   const [surface, setSurface] = useState<PitchSurface>('compact')
-  const [pinned, setPinned] = useState(false)
   const isPlaying = useAudioStore((s) => s.isPlaying)
   const lastExplicitRef = useRef<PitchSurface | null>(null)
   const openSurface = (s: PitchSurface): void => {
@@ -398,9 +397,9 @@ export function RehearsalRail() {
   const trackId = useTrackStore((s) => s.currentTrack?.id ?? '')
   const trackGeneration = readTrackUrlsReady()?.generation ?? 0
   // Смена трека/сессии — полный сброс окна: чужие границы не наследуем.
-  useEffect(() => { viewportRef.current?.reset(); setPinned(false) }, [trackId, trackGeneration])
+  useEffect(() => { viewportRef.current?.reset() }, [trackId, trackGeneration])
   // C-05: pin не залипает — Play возвращает следование за курсором.
-  useEffect(() => { if (isPlaying) { viewportRef.current?.clearPin(); setPinned(false) } }, [isPlaying])
+  useEffect(() => { if (isPlaying) { viewportRef.current?.clearPin() } }, [isPlaying])
   // Поверхность — ярлык вьюпорта; сам по себе он окно не сбрасывает.
   useEffect(() => { viewportRef.current?.setSurface(surface) }, [surface])
   const activeVocalsUrl = useActiveVocalsUrl(trackId)
@@ -482,10 +481,6 @@ export function RehearsalRail() {
               onClick={() => { setLevel(level === 'block' ? 'line' : 'word') }}>+</button>
             <button type="button" aria-label="Отдалить"
               onClick={() => { setLevel(level === 'word' ? 'line' : 'block') }}>−</button>
-            {pinned && (
-              <button type="button" aria-label="Снять пин с окна" title="Снять пин"
-                onClick={() => { viewportRef.current?.clearPin(); setPinned(false) }}>⨯</button>
-            )}
             <button type="button" aria-label="Fullscreen PitchLine" title="Fullscreen PitchLine"
               onClick={() => { openSurface('practiceFullscreen') }}>⛶</button>
           </div>
@@ -500,13 +495,6 @@ export function RehearsalRail() {
             getNow={() => (window as any).__belive?.transport?.currentTime ?? useAudioStore.getState().currentTime}
             getDur={() => useAudioStore.getState().duration}
             onClose={() => { closeSurface() }}
-            onFocus={(t) => {
-              viewportRef.current?.focusAt(t)
-              closeSurface()
-              viewportRef.current?.requestMode('practice', 'line')
-              setPinned(true)
-              setLevel('line')
-            }}
             presentationMode={models.fullscreen.presentationMode}
             viewport={viewportRef.current ?? undefined}
           />
@@ -521,13 +509,6 @@ export function RehearsalRail() {
             getNow={() => (window as any).__belive?.transport?.currentTime ?? useAudioStore.getState().currentTime}
             getDur={() => useAudioStore.getState().duration}
             onClose={() => { closeSurface() }}
-            onFocus={(t) => {
-              viewportRef.current?.focusAt(t)
-              closeSurface()
-              viewportRef.current?.requestMode('practice', 'line')
-              setPinned(true)
-              setLevel('line')
-            }}
             mode="practice"
             level={level}
             onLevel={setLevel}

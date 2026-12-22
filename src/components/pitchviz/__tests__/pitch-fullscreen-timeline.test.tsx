@@ -55,7 +55,6 @@ describe('PitchFullscreen sandbox timeline', () => {
         getNow={() => 0}
         getDur={() => 3}
         onClose={() => {}}
-        onFocus={() => {}}
         viewport={viewport}
       />,
     )

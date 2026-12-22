@@ -19,7 +19,7 @@ vi.mock('../PitchCanvas', () => ({
   PitchCanvas: (p: any) => { canvasProps = p; return null },
 }))
 vi.mock('../PitchFullscreen', () => ({
-  PitchFullscreen: (p: any) => { fsProps = p; return <div /> },
+  PitchFullscreen: (p: any) => { fsProps = p; return <div data-testid="fullscreen" /> },
 }))
 vi.mock('../../../sandbox702/pitchline/f1-precompute.service', () => ({
   useF1Precompute: () => precompute.current,
@@ -117,16 +117,14 @@ describe('C-05 · viewport owner wiring', () => {
     expect(practice.w1 - practice.w0).toBeCloseTo(8, 6)
   })
 
-  it('focus pins the window and the pin button releases it', async () => {
+  it('Fullscreen exposes no focus handler and does not pin; onClose returns to rail', async () => {
     await renderRail()
     fireEvent.click(screen.getByLabelText('Fullscreen PitchLine'))
     await act(async () => {})
-
-    act(() => { fsProps.onFocus(3) })
-    expect(fsProps.viewport.isPinned()).toBe(true)
-
-    fireEvent.click(screen.getByLabelText('Снять пин с окна'))
+    expect(fsProps.onFocus).toBeUndefined()
     expect(fsProps.viewport.isPinned()).toBe(false)
+    act(() => { fsProps.onClose() })
+    expect(screen.queryByTestId('fullscreen')).toBeNull()
   })
 
   it('play releases the pin', async () => {
@@ -134,7 +132,7 @@ describe('C-05 · viewport owner wiring', () => {
     fireEvent.click(screen.getByLabelText('Fullscreen PitchLine'))
     await act(async () => {})
 
-    act(() => { fsProps.onFocus(3) })
+    act(() => { fsProps.viewport.focusAt(3) })
     expect(fsProps.viewport.isPinned()).toBe(true)
 
     act(() => { useAudioStore.setState({ isPlaying: true }) })
@@ -146,7 +144,7 @@ describe('C-05 · viewport owner wiring', () => {
     fireEvent.click(screen.getByLabelText('Fullscreen PitchLine'))
     await act(async () => {})
 
-    act(() => { fsProps.onFocus(3) })
+    act(() => { fsProps.viewport.focusAt(3) })
     expect(fsProps.viewport.isPinned()).toBe(true)
 
     act(() => { useTrackStore.setState({ currentTrack: { id: 'other', index: 1 } as any }) })
