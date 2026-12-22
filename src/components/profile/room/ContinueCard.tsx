@@ -23,24 +23,39 @@ export function ContinueCard({ target, currentTrackId, onContinue }: Props) {
   if (!target) {return null;}
 
   const sameTrack = currentTrackId === target.trackId;
+  // C2.1: rehearsal-сессия (без сценария) продолжается по кнопке без требования «тот же трек»
+  const isRehearsal = target.scenarioId === null;
+  const canContinue = isRehearsal || sameTrack;
 
   return (
     <section className="bl-continue">
       <div className="bl-continue__title">Продолжить</div>
       <div className="bl-continue__track">{target.trackTitle ?? 'Без трека'}</div>
       <div className="bl-continue__meta">
-        {target.blockType && <span className="bl-continue__block">{target.blockType}</span>}
-        {target.blockId && <span className="bl-continue__block-id">{target.blockId}</span>}
+        {isRehearsal
+          ? <span className="bl-continue__block">репетиция</span>
+          : (
+            <>
+              {target.blockType && <span className="bl-continue__block">{target.blockType}</span>}
+              {target.blockId && <span className="bl-continue__block-id">{target.blockId}</span>}
+            </>
+          )}
       </div>
       <div className="bl-continue__meta bl-continue__meta--second">
         <span>{relTime(target.at)}</span>
-        <span>блок {target.blockId ?? target.blockType ?? '—'}</span>
-        <span>темп {Math.round(target.rate * 100)}%</span>
+        {isRehearsal
+          ? <span>{Math.round(target.rate * 100)}%</span>
+          : (
+            <>
+              <span>блок {target.blockId ?? target.blockType ?? '—'}</span>
+              <span>темп {Math.round(target.rate * 100)}%</span>
+            </>
+          )}
       </div>
-      <button className="bl-continue__btn" disabled={!sameTrack} onClick={onContinue}>
+      <button className="bl-continue__btn" disabled={!canContinue} onClick={onContinue}>
         ▶ ВЕРНУТЬСЯ
       </button>
-      {!sameTrack && (
+      {!canContinue && (
         <div className="bl-continue__hint">Открой этот трек, чтобы продолжить</div>
       )}
     </section>

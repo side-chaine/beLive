@@ -15,7 +15,9 @@ import { useTrackStore } from '../../stores/track.store';
 import { useModeStore } from '../../stores/mode.store';
 import { usePracticeStore } from '../../stores/practice-session.store';
 import { useUserProfileStore } from '../../stores/user-profile.store';
-import type { SessionRecord } from './types';
+import { useLoopStore } from '../../stores/loop.store';
+import { useBlocksStore } from '../../stores/blocks.store';
+import type { PassRecord, SessionRecord } from './types';
 
 const STORE = 'practice_log';
 const HEARTBEAT_MS = 30_000;
@@ -35,6 +37,9 @@ interface Acc {
   rateStart: number;
   rateEnd: number;
   reachedFull: boolean;
+  passes: number;
+  prevTime: number | null;
+  lastLapAt: number;
   pauseTimer: ReturnType<typeof setTimeout> | null;
 }
 
@@ -72,7 +77,7 @@ function buildRecord(a: Acc, status: SessionRecord['status'], endedAt: number | 
     blockId: null,
     blockType: null,
     label: null,
-    passes: 0,
+    passes: a.passes,
     rateStart: a.rateStart,
     rateEnd: a.rateEnd,
     reachedFull: a.reachedFull,
@@ -91,7 +96,18 @@ async function putRecord(rec: SessionRecord): Promise<void> {
   }
 }
 
-/** Начислить активное время с прошлого тика; обновить rateEnd/reachedFull. */
+async function putPass(rec: PassRecord): Promise<void> {
+  try {
+    await enqueueWrite(async () => {
+      const db = await getDB();
+      await req(tx(db, STORE, 'readwrite').put(rec));
+    });
+  } catch {
+    /* best-effort */
+  }
+}
+
+/** Начислить активное время с прошлого тика; обновить rateEnd/reachedFull; круг петли → PassRecord. */
 function tick(): void {
   const a = acc;
   if (!a || a.lastTickAt === null) {return;}
@@ -103,6 +119,47 @@ function tick(): void {
   if (!a.reachedFull && audio.duration > 0 && audio.currentTime >= REACHED_FULL_RATIO * audio.duration) {
     a.reachedFull = true;
   }
+
+  // C2.2: завершённый круг петли блока → PassRecord (wrap = движок вернул на старт, crossed = дошли до end)
+  const loop = useLoopStore.getState();
+  const prev = a.prevTime;
+  const cur = audio.currentTime;
+  if (
+    prev !== null &&
+    loop.isLooping &&
+    loop.loopStartTime !== null && loop.loopEndTime !== null && loop.loopEndTime > loop.loopStartTime
+  ) {
+    const start = loop.loopStartTime;
+    const end = loop.loopEndTime;
+    const wrap = prev > cur && prev >= end - 1.5 && cur <= start + 1.5;
+    const crossed = prev < cur && prev < end && cur >= end;
+    if ((wrap || crossed) && now - a.lastLapAt > 1000) {
+      a.passes += 1;
+      a.lastLapAt = now;
+      const blockId = loop.loopBlockIds[0] ?? null;
+      const block = useBlocksStore.getState().blocks.find((b) => b.id === blockId) ?? null;
+      void putPass({
+        id: newId(),
+        kind: 'pass',
+        at: now,
+        day: localDay(),
+        ownerId: a.ownerId,
+        sessionId: a.id,
+        blockId,
+        blockType: block?.type ?? null,
+        passIndex: a.passes,
+        rate: audio.playbackRate,
+        label: null,
+      });
+      void putRecord(buildRecord(a, 'open', null));
+      if (typeof document !== 'undefined') {
+        document.dispatchEvent(new CustomEvent('rehearsal:progress', {
+          detail: { trackId: a.trackId, durationMs: a.activeMs, reachedFull: a.reachedFull, passes: a.passes },
+        }));
+      }
+    }
+  }
+  a.prevTime = cur;
 }
 
 function clearTimers(): void {
@@ -147,12 +204,24 @@ function startIfNeeded(): void {
     rateStart: audio.playbackRate,
     rateEnd: audio.playbackRate,
     reachedFull: false,
+    passes: 0,
+    prevTime: null,
+    lastLapAt: 0,
     pauseTimer: null,
   };
+  // C2.2: open-запись сразу, чтобы PassRecord.sessionId всегда ссылался на существующую сессию
+  void putRecord(buildRecord(acc, 'open', null));
   heartbeatId = setInterval(() => {
     tick();
     // на паузе не пишем 'open' (нет активного времени) — меньше записей в очередь
-    if (acc && acc.lastTickAt !== null) {void putRecord(buildRecord(acc, 'open', null));}
+    if (acc && acc.lastTickAt !== null) {
+      const current = acc;
+      void putRecord(buildRecord(current, 'open', null));
+      // C2.1: live-обновление карточки/комнаты во время репетиции
+      document.dispatchEvent(new CustomEvent('rehearsal:progress', {
+        detail: { trackId: current.trackId, durationMs: current.activeMs, reachedFull: current.reachedFull, passes: current.passes },
+      }));
+    }
   }, HEARTBEAT_MS);
 }
 
@@ -168,7 +237,14 @@ function onPlayback(): void {
     return;
   }
   if (acc) {
+    // C2.1: трек доигран (≥ 99%) → закрываем сразу, без 5-минутной паузы
+    if (audio.duration > 0 && audio.currentTime >= 0.99 * audio.duration) {
+      acc.reachedFull = true;
+      closeAcc();
+      return;
+    }
     acc.lastTickAt = null;
+    acc.prevTime = null; // после паузы круг не склеивается через разрыв
     if (acc.pauseTimer != null) {clearTimeout(acc.pauseTimer);}
     acc.pauseTimer = setTimeout(() => { closeAcc(); }, PAUSE_CLOSE_MS);
   }

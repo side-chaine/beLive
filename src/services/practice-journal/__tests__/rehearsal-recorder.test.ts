@@ -14,6 +14,7 @@ import { useTrackStore } from '../../../stores/track.store';
 import { useModeStore } from '../../../stores/mode.store';
 import { usePracticeStore } from '../../../stores/practice-session.store';
 import { useUserProfileStore } from '../../../stores/user-profile.store';
+import { useLoopStore } from '../../../stores/loop.store';
 import type { TrackMeta } from '../../../stores/track.store';
 
 // enqueueWrite сериализует записи (heartbeat 'open' → финальная): прокачиваем очередь глубже
@@ -152,5 +153,79 @@ describe('C2 P1 · rehearsal-recorder', () => {
     vi.advanceTimersByTime(65_000);
     expect(() => stop()).not.toThrow();
     await flush();
+  });
+
+  it('конец трека (currentTime ≥ 99% duration) → закрытие сразу, без 5-мин паузы', async () => {
+    play({ currentTime: 100, duration: 100 });
+    vi.advanceTimersByTime(65_000);
+    useAudioStore.setState({ currentTime: 100, duration: 100, isPlaying: false });
+    await flush();
+    expect(last()).toMatchObject({ status: 'ended', reachedFull: true });
+  });
+
+  it('heartbeat диспатчит rehearsal:progress', async () => {
+    const events: Array<Record<string, unknown>> = [];
+    const onProgress = (e: Event) => { events.push((e as CustomEvent).detail as Record<string, unknown>); };
+    document.addEventListener('rehearsal:progress', onProgress);
+    play();
+    vi.advanceTimersByTime(30_000);
+    document.removeEventListener('rehearsal:progress', onProgress);
+    expect(events.length).toBeGreaterThan(0);
+    expect(events[0]).toMatchObject({ trackId: '7' });
+    expect(Number(events[0].durationMs)).toBeGreaterThanOrEqual(30_000);
+  });
+
+  it('петля: 3 круга → 3 PassRecord, session.passes 3, progress.passes', async () => {
+    useLoopStore.setState({ isLooping: true, loopStartTime: 10, loopEndTime: 20, loopBlockIds: ['b1'] });
+    const progress: Array<Record<string, unknown>> = [];
+    const onProgress = (e: Event) => { progress.push((e as CustomEvent).detail as Record<string, unknown>); };
+    document.addEventListener('rehearsal:progress', onProgress);
+    play({ currentTime: 10, duration: 200 });
+    await flush();
+    for (let lap = 0; lap < 3; lap++) {
+      useAudioStore.setState({ currentTime: 19.9 }); // prevTime для детекта
+      useAudioStore.setState({ currentTime: 20.05 }); // crossed
+      vi.advanceTimersByTime(1_100);
+    }
+    document.removeEventListener('rehearsal:progress', onProgress);
+    await flush();
+    const passes = h.put.mock.calls.map((c) => c[0] as Record<string, unknown>).filter((r) => r.kind === 'pass');
+    expect(passes).toHaveLength(3);
+    expect(passes.map((p) => p.passIndex)).toEqual([1, 2, 3]);
+    expect(passes[0]).toMatchObject({ blockId: 'b1', sessionId: expect.any(String) });
+    const sessions = h.put.mock.calls.map((c) => c[0] as Record<string, unknown>).filter((r) => r.kind === 'session');
+    expect(sessions.some((r) => r.status === 'open')).toBe(true); // open-запись сразу на старте
+    expect(sessions.at(-1)?.passes).toBe(3);
+    expect(progress.some((d) => d.passes === 3)).toBe(true);
+  });
+
+  it('петля: прерванный круг (стоп на середине) не считается', async () => {
+    useLoopStore.setState({ isLooping: true, loopStartTime: 10, loopEndTime: 20, loopBlockIds: ['b1'] });
+    play({ currentTime: 10, duration: 200 });
+    await flush();
+    useAudioStore.setState({ currentTime: 19.9 });
+    useAudioStore.setState({ currentTime: 20.05 });
+    vi.advanceTimersByTime(1_100);
+    useAudioStore.setState({ currentTime: 15 }); // середина второго круга
+    stop();
+    vi.advanceTimersByTime(5 * 60_000 + 1);
+    await flush();
+    const passes = h.put.mock.calls.map((c) => c[0] as Record<string, unknown>).filter((r) => r.kind === 'pass');
+    expect(passes).toHaveLength(1);
+  });
+
+  it('петля: wrap и crossed считаются, дебаунс 1 с не плодит pass', async () => {
+    useLoopStore.setState({ isLooping: true, loopStartTime: 10, loopEndTime: 20, loopBlockIds: ['b1'] });
+    play({ currentTime: 19.5, duration: 200 });
+    await flush();
+    useAudioStore.setState({ currentTime: 19.9 }); // prevTime
+    useAudioStore.setState({ currentTime: 20.05 }); // crossed
+    useAudioStore.setState({ currentTime: 20.10 }); // в том же круге, дебаунс
+    await flush();
+    expect(h.put.mock.calls.map((c) => c[0] as Record<string, unknown>).filter((r) => r.kind === 'pass')).toHaveLength(1);
+    vi.advanceTimersByTime(1_100);
+    useAudioStore.setState({ currentTime: 10.2 }); // wrap (prev 20.10 → cur 10.2)
+    await flush();
+    expect(h.put.mock.calls.map((c) => c[0] as Record<string, unknown>).filter((r) => r.kind === 'pass')).toHaveLength(2);
   });
 });

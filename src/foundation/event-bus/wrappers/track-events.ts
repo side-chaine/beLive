@@ -27,6 +27,10 @@ function toTrackMeta(t: any, i: number): TrackMeta {
     hasLead: !!(t.leadData && t.leadData.byteLength > 0),
     hasBacking: !!(t.stemsData && t.stemsData.backing),
     backSplitStatus: t.backSplit?.status ?? null,
+    // C2.1: блоки ИМЕННО ЭТОГО трека (P8-01 поля выше не трогаем)
+    blockIds: Array.isArray(t.blocksData)
+      ? t.blocksData.map((b: { id?: unknown }) => b?.id).filter((x: unknown): x is string => typeof x === 'string')
+      : [],
     index: i,
   };
 }
