@@ -2,6 +2,9 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 
 const queueState = vi.hoisted(() => ({ pending: false }));
+const statsState = vi.hoisted(() => ({ value: null as null | { minutes: number; runs: number; lastAt: number | null; lastDay: string | null; blocksDone: number | null; blocksTotal: number } }));
+
+vi.mock('../../hooks/useTrackStats', () => ({ useTrackStats: () => statsState.value }));
 
 vi.mock('../../../avatar/AvatarEngine', () => ({
   AvatarEngine: () => <div data-testid="avatar" />,
@@ -39,6 +42,7 @@ const track = (over: Partial<TrackMeta> = {}): TrackMeta => ({
 describe('C1.0 · TrackCard', () => {
   beforeEach(() => {
     queueState.pending = false;
+    statsState.value = null;
     useTrackStore.setState({ tracksMeta: [] });
     useMvsepStore.setState({ activeJobs: new Map() });
     useCatalogStore.setState({
@@ -229,8 +233,19 @@ describe('C1.0 · TrackCard', () => {
     for (const id of ['practice-minutes', 'practice-runs', 'practice-blocks', 'practice-last']) {
       expect(screen.getByTestId(id).textContent).toBe('—');
     }
-    expect(screen.getByTestId('practice-hint').textContent).toBe('Статистика появится после входа');
+    expect(screen.getByTestId('practice-hint').textContent).toBe('Статистика появится после первой репетиции');
     expect(block.textContent).not.toMatch(/\d/);
+  });
+
+  it('ADD26 · «Моя практика» с данными: минуты/прогоны/блоки/последний раз, hint скрыт', () => {
+    useTrackStore.setState({ tracksMeta: [track()] });
+    statsState.value = { minutes: 12, runs: 3, lastAt: Date.now(), lastDay: '2020-03-05', blocksDone: 2, blocksTotal: 5 };
+    render(<TrackCard selectedTrackId={7} onDelete={vi.fn()} />);
+    expect(screen.getByTestId('practice-minutes').textContent).toBe('12');
+    expect(screen.getByTestId('practice-runs').textContent).toBe('3');
+    expect(screen.getByTestId('practice-blocks').textContent).toBe('2 из 5');
+    expect(screen.getByTestId('practice-last').textContent).toBe('05.03');
+    expect(screen.getByTestId('practice-hint').textContent).toBe('');
   });
 
   it('ADD18 · × доступен с клавиатуры (button) и не выбивает название', () => {
