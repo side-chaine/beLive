@@ -361,7 +361,6 @@ export function shouldScheduleRaf(paused: boolean | undefined, active: boolean):
 export function PitchCanvas({ level, explicitPayload, data, f1Reference, f1Loading, f1Error, getNow, getDur, forceWindow, wholeSurface, demoClock, perfTag, paused, presentationMode, viewport, onStatus }: Props) {
   const hostRef = useRef<HTMLDivElement | null>(null)
   const cvRef = useRef<HTMLCanvasElement | null>(null)
-  const a8InterpRef = useRef<Record<string, number> | null>(null)
   const [payload, setPayload] = useState<{ data: PitchVizData; plaques: Plaque[] } | null>(data ? { data, plaques: [] } : null)
   const [load] = useState<'idle' | 'loading' | 'error'>('idle')
   const [clean, setClean] = useState(false)
@@ -980,6 +979,9 @@ function octRunDebug(frames: readonly Frame[], opts: OctaveOptions, sr: number):
   }
   return out
 }
+
+// ?a8interp=1 диагностика: paint() и счётчики живут в модульной draw(), поэтому ref — модульный.
+const a8InterpRef: { current: Record<string, number> | null } = { current: null };
 
 function draw(
   ctx: CanvasRenderingContext2D, W: number, H: number,
