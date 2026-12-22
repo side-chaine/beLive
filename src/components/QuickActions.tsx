@@ -23,6 +23,7 @@ const MODE_COLORS: Record<string, string> = {
 export function QuickActions() {
   const mode = useModeStore((s) => s.mode);
   const color = MODE_COLORS[mode] || '#fff';
+  const catalogOpen = useUIStore((s) => s.catalogOpen);
   const setCatalogOpen = useUIStore((s) => s.setCatalogOpen);
   const setSurface = useAppStore((s) => s.setSurface);
   const avatarUrl = useUserProfileStore((s) => s.currentUser?.avatarUrl);
@@ -30,8 +31,8 @@ export function QuickActions() {
   const userName = useUserProfileStore((s) => s.userName);
 
   const openCatalog = useCallback(() => {
-    setCatalogOpen(true);
-  }, [setCatalogOpen]);
+    setCatalogOpen(!catalogOpen);
+  }, [setCatalogOpen, catalogOpen]);
 
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -103,7 +104,7 @@ export function QuickActions() {
     <div style={{ display: 'flex', gap: 6, alignItems: 'center', position: 'relative' }}>
       {/* Anchor for the guided-tour layer. HintLayer measures this node; never
           replace it with hard-coded coordinates. */}
-      <button data-bl-hint-target="catalog" onClick={openCatalog} style={btnStyle()}>Catalog</button>
+      <button data-bl-hint-target="catalog" onClick={openCatalog} aria-pressed={catalogOpen || undefined} style={btnStyle()}>Catalog</button>
       <button
         ref={avatarBtnRef}
         onClick={toggleMenu}

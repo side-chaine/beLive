@@ -21,6 +21,7 @@ import { BpmButtons } from './BpmButtons';
 import { useTrackStore } from '../stores/track.store';
 import { useTrackInfoStore } from '../stores/trackInfo.store';
 import { useShowStore } from '../stores/show.store';
+import { useUIStore } from '../stores/ui.store';
 import { hasVocalStems } from './control-deck-fader';
 
 // Exact wing-core colors (sampled from welcome-splash.mp4) — keep in sync with LoadingSplash.
@@ -37,6 +38,8 @@ export function ControlDeck() {
   const toggle = useDeckStore(s => s.toggle);
   const setTab = useDeckStore(s => s.setTab);
   const mode = useModeStore(s => s.mode);
+  // C1.1 ADD5: при открытом каталоге док затемняется (раундел z-index 2 остаётся сверху и кликабельным).
+  const catalogOpen = useUIStore(s => s.catalogOpen);
   const recFeatureActive = useShowStore(s => s.featureActive);
   const deactivateFeature = useShowStore(s => s.deactivateFeature);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -182,14 +185,15 @@ export function ControlDeck() {
             are anchored to the SAME 50% axis as the top bL roundel, so their
             position can no longer drift when tab / BPM / VMix widths change
             (a loaded track adds a "Split" tab and used to push play ~19px right). */}
-        <div style={{
-          flex: 1,
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
-          gap: 6,
-          minWidth: 0,
-        }}>
+        <div
+          className={styles.transportRail}
+          data-bl-transport-rail
+          style={{
+            flex: 1,
+            display: 'flex',
+            alignItems: 'center',
+          }}
+        >
           {/* Nearest positioned ancestor is `.tabs` (this group is static),
               so 50% here means 50% of the viewport, not of the leftover flex
               space. All other controls keep their old flow positions. */}
@@ -204,9 +208,10 @@ export function ControlDeck() {
             zIndex: 2,
           }}>
           <div
+            data-bl-fader="inst"
+            className={styles.transportFader}
             style={{
               position: 'relative',
-              width: 180,
               height: 22,
               borderRadius: 4,
               background: 'rgba(255, 255, 255, 0.05)',
@@ -310,9 +315,10 @@ export function ControlDeck() {
           <DeckPlayPause />
 
           <div
+              data-bl-fader="voc"
+              className={styles.transportFader}
               style={{
                 position: 'relative',
-                width: 180,
                 height: 22,
                 borderRadius: 4,
                 background: 'rgba(255, 255, 255, 0.05)',
@@ -405,9 +411,10 @@ export function ControlDeck() {
             </span>
             </div>
           </div>
-          {/* Reserves exactly the trio width (180 + 6 + 52 + 6 + 180 = 424)
-              inside the flex row, so BpmButtons / VMix stay pixel-identical. */}
-          <div aria-hidden="true" style={{ width: 424, height: 22, flexShrink: 0, pointerEvents: 'none' }} />
+          {/* C1.1 ADD7: резерв центра — растёт на свободное место, но не меньше ширины
+              группы транспорта + запас (430 / 350 / 278 по медиа-брейкпоинтам в CSS),
+              чтобы BPM/VMix никогда не уходили под Voc-фейдер. */}
+          <div aria-hidden="true" className={styles.transportReserve} data-bl-transport-reserve />
 
           <BpmButtons
             playbackRate={(isPracticeActive ? practiceCurrentRate : playbackRate) || 1}
@@ -606,7 +613,7 @@ export function ControlDeck() {
 
         {/* TrackMap Info Board */}
         <button
-          className={styles.tab}
+          className={`${styles.tab} ${styles.tabMinor}`}
           data-active={trackInfoOpen ? 'true' : 'false'}
           onClick={() => {
             interruptPracticeSession(() => {
@@ -658,6 +665,13 @@ export function ControlDeck() {
       )}
 
       <TransportBar />
+      {catalogOpen && (
+        <div
+          className={styles.catalogDim}
+          data-testid="deck-catalog-overlay"
+          aria-hidden="true"
+        />
+      )}
     </div>
   );
 }

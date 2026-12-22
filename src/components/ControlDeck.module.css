@@ -39,7 +39,8 @@
   display: flex;
   align-items: center;
   gap: 2px;
-  flex: 0 0 auto;
+  /* C1.1 ADD7: сжимается (overflow-x:auto) — отдаёт место резерву центра */
+  flex: 0 1 auto;
   min-width: 0;
   overflow-x: auto;
   overflow-y: hidden;
@@ -146,4 +147,49 @@
   background: transparent !important;
   border: none !important;
   padding: 4px 8px;
+}
+
+/* ── C1.1 ADD5: оверлей дока при открытом каталоге (раундел z-index 2 — выше) ── */
+.catalogDim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.58);
+  z-index: 1;
+  pointer-events: auto;
+  animation: deckCatalogDim 160ms ease;
+}
+@keyframes deckCatalogDim {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .catalogDim { animation: none; }
+}
+
+/* ── C1.1 ADD7: док — резерв центра + адаптив фейдеров (BPM не уходит под Voc) ──
+   Инвариант: BPM.left ≥ 50vw + T/2 + 4, T = ширина группы транспорта:
+   >1366: 180+6+52+6+180 = 424 · ≤1366: 140+6+52+6+140 = 344 · ≤1080: 104+6+52+6+104 = 272.
+   Резерв = T + 6; rail.min-width = резерв + 6 + BPM(116) + 6 + правый блок(121) + 8 запас. */
+.transportRail {
+  justify-content: flex-start;
+  gap: 6px;
+  min-width: 687px;   /* 430 + 6 + 116 + 6 + 121 + 8 */
+}
+.transportRail [role="group"] { flex-shrink: 0; }
+.transportFader { width: 180px; }
+.transportReserve { flex: 1 1 0; min-width: 430px; height: 22px; pointer-events: none; }
+
+@media (max-width: 1366px) {
+  .transportFader { width: 140px; }
+  .transportReserve { min-width: 350px; }
+  .transportRail { min-width: 607px; }
+}
+@media (max-width: 1300px) {
+  /* второстепенные модули уступают место центральной зоне; BPM/VMix/Sync/раундел/⤢ — остаются */
+  .tabMinor { display: none; }
+}
+@media (max-width: 1080px) {
+  .transportFader { width: 104px; }
+  .transportReserve { min-width: 278px; }
+  .transportRail { min-width: 535px; }
 }
