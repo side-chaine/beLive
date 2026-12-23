@@ -28,3 +28,4 @@ effectiveVocals/P5, auto-lyrics removal, P8/P4-ханки, F1/R2/engine-v3, FROZ
 ## История
 - **1.2 · 2026-12-23** · LRCLIB word-timed alignment, min-hold, VOC-нормализация, C-G7; отдельный PR (не часть PitchLine 1.1).
 - **1.2.1 · 2026-12-23** · backfill LRCLIB word-sync при открытии уже загруженного трека; приоритет ai-aligner > LRCLIB; 6 тестов.
+- **1.2.2 · 2026-12-23** · Unicode-aware `textTokens` (кириллица/не-латиница в LRCLIB DP-remap), защита от пустого `alignmentData`.

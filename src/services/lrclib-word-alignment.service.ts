@@ -82,7 +82,7 @@ function textTokens(text: string): string[] {
   return text
     .toLowerCase()
     .replace(/[’`]/g, "'")
-    .replace(/[^a-z0-9'\s]/g, ' ')
+    .replace(/[^\p{L}\p{N}'\s]/gu, ' ')
     .split(/\s+/)
     .filter(Boolean);
 }
@@ -269,8 +269,14 @@ export async function fetchLrclibWordAlignment(
       || parsed.map((l) => l.text).join('\n');
     const shift = (t: number) => Math.max(0, Number((t - offset).toFixed(3)));
 
-    const lines: LineTiming[] = opts.displayLyrics
+    // HF 1.2.2: a full text mismatch can make buildAlignedLines return [].
+    // Never persist an empty lines array — fall back to the parsed.map branch
+    // so the word-sync cache stays usable instead of poisoning IDB.
+    const aligned = opts.displayLyrics
       ? buildAlignedLines(parsed, opts.displayLyrics, shift)
+      : [];
+    const lines: LineTiming[] = aligned.length
+      ? aligned
       : parsed.map((l, i) => ({
         rawLineIndex: i,
         contentLineIndex: i,

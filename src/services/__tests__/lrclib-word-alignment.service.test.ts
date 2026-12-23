@@ -1,5 +1,9 @@
-import { describe, expect, it } from 'vitest';
-import { buildAlignedLines, parseLyricsfile } from '../lrclib-word-alignment.service';
+import { describe, expect, it, vi } from 'vitest';
+import {
+  buildAlignedLines,
+  fetchLrclibWordAlignment,
+  parseLyricsfile,
+} from '../lrclib-word-alignment.service';
 
 describe('parseLyricsfile', () => {
   it('maps start_ms/end_ms onto start/end for lines and words', () => {
@@ -62,5 +66,150 @@ describe('buildAlignedLines', () => {
     expect(lines[1].words[0].start).toBeCloseTo(40.66, 3);
     expect(lines[2].words[0].start).toBeCloseTo(42.61, 3);
     expect(new Set(lines.flatMap((l) => l.words.map((w) => w.id))).size).toBe(22);
+  });
+});
+
+// HF 1.2.2 — Unicode (Cyrillic) support + fallback guard
+describe('SyncWord 1.2.2 — Unicode textTokens', () => {
+  const cyrYaml = [
+    '- text: Я искала тебя годами долгими',
+    '  start_ms: 20100',
+    '  end_ms: 22500',
+    '  words:',
+    "  - text: 'Я'",
+    '    start_ms: 20100',
+    "  - text: 'искала'",
+    '    start_ms: 20300',
+    "  - text: 'тебя'",
+    '    start_ms: 20800',
+    "  - text: 'годами'",
+    '    start_ms: 21400',
+    "  - text: 'долгими'",
+    '    start_ms: 21900',
+    '- text: В лабиринте снов моих',
+    '  start_ms: 23000',
+    '  end_ms: 24800',
+    '  words:',
+    "  - text: 'В'",
+    '    start_ms: 23000',
+    "  - text: 'лабиринте'",
+    '    start_ms: 23100',
+    "  - text: 'снов'",
+    '    start_ms: 23900',
+    "  - text: 'моих'",
+    '    start_ms: 24300',
+  ].join('\n');
+  const cyrDisplay = 'Я искала тебя годами долгими\nВ лабиринте снов моих';
+
+  it('1. Cyrillic identical lines: DP maps every pair, words carry timings', () => {
+    const parsed = parseLyricsfile(cyrYaml);
+    expect(parsed.length).toBe(2);
+
+    const lines = buildAlignedLines(parsed, cyrDisplay, (t) => t);
+    expect(lines.map((l) => l.rawLineIndex)).toEqual([0, 1]);
+    expect(lines.map((l) => l.text)).toEqual(cyrDisplay.split('\n'));
+    expect(lines.map((l) => l.words.length)).toEqual([5, 4]);
+    expect(lines[0].words[0].text).toBe('Я');
+    expect(lines[0].words[0].start).toBeCloseTo(20.1, 3);
+    expect(lines[1].words[0].start).toBeCloseTo(23.0, 3);
+  });
+
+  it('2. fetchLrclibWordAlignment with Cyrillic lyricsfile + displayLyrics -> non-empty lines', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        id: 2751693,
+        hasWordSync: true,
+        language: 'ru',
+        plainLyrics: cyrDisplay,
+        lyricsfile: cyrYaml,
+      }),
+    } as unknown as Response);
+    try {
+      const artifact = await fetchLrclibWordAlignment({
+        artist: 'Земфира',
+        title: 'ИСКАЛА',
+        hashSourceLyrics: cyrDisplay,
+        displayLyrics: cyrDisplay,
+        audioSource: 'instrumental',
+      });
+      expect(artifact).not.toBeNull();
+      expect(artifact!.lines.length).toBe(2);
+      expect(artifact!.lines[0].words[0].start).toBeCloseTo(20.1, 3);
+      expect(artifact!.lines[0].words[0].text).toBe('Я');
+      expect(artifact!.providerVersion).toBe('lrclib-id:2751693');
+    } finally {
+      fetchSpy.mockRestore();
+    }
+  });
+
+  it('3. full displayLyrics mismatch -> fallback to parsed.map, never empty lines', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        id: 2751693,
+        hasWordSync: true,
+        language: 'ru',
+        plainLyrics: cyrDisplay,
+        lyricsfile: cyrYaml,
+      }),
+    } as unknown as Response);
+    try {
+      const artifact = await fetchLrclibWordAlignment({
+        artist: 'Земфира',
+        title: 'ИСКАЛА',
+        hashSourceLyrics: cyrDisplay,
+        displayLyrics: 'Полностью другой текст без совпадений xyzzy',
+        audioSource: 'instrumental',
+      });
+      expect(artifact).not.toBeNull();
+      expect(artifact!.lines.length).toBe(2);
+      expect(artifact!.lines.map((l) => l.text)).toEqual(cyrDisplay.split('\n'));
+      expect(artifact!.lines[0].words[0].start).toBeCloseTo(20.1, 3);
+      expect(artifact!.lines[0].words[0].text).toBe('Я');
+    } finally {
+      fetchSpy.mockRestore();
+    }
+  });
+});
+
+describe('SyncWord 1.2.2 — Latin regression (57 -> 61 DP-remap)', () => {
+  it('4. split 4 of 57 parsed lines into 61 display lines without losing words', () => {
+    const yamlLine = (text: string, start: number) => {
+      const words = text.split(' ');
+      const rows = [`- text: ${text}`, `  start_ms: ${start}`, `  end_ms: ${start + words.length * 100}`, '  words:'];
+      words.forEach((w, i) => rows.push(`  - text: '${w}'`, `    start_ms: ${start + i * 100}`));
+      return rows.join('\n');
+    };
+    const parsedTexts: string[] = [];
+    const yamlRows: string[] = [];
+    const splitAt = new Set([5, 15, 25, 35]);
+    for (let i = 0; i < 57; i += 1) {
+      const text = `Line number ${i} alpha beta`;
+      parsedTexts.push(text);
+      yamlRows.push(yamlLine(text, (i + 1) * 1000));
+    }
+    const parsed = parseLyricsfile(yamlRows.join('\n'));
+    expect(parsed.length).toBe(57);
+
+    const display: string[] = [];
+    parsedTexts.forEach((text, i) => {
+      if (splitAt.has(i)) {
+        display.push('Line number ' + i, 'alpha beta');
+      } else {
+        display.push(text);
+      }
+    });
+    expect(display.length).toBe(61);
+
+    const lines = buildAlignedLines(parsed, display.join('\n'), (t) => t);
+    expect(lines.length).toBe(61);
+    expect(lines.map((l) => l.rawLineIndex)).toEqual(Array.from({ length: 61 }, (_, i) => i));
+    expect(lines.every((l) => l.words.length > 0)).toBe(true);
+    expect(new Set(lines.flatMap((l) => l.words.map((w) => w.id))).size).toBe(
+      lines.reduce((n, l) => n + l.words.length, 0),
+    );
+    expect(lines[0].words[0].start).toBeCloseTo(1.0, 3);
+    expect(lines[60].words[0].start).toBeCloseTo(57.0, 3);
   });
 });
