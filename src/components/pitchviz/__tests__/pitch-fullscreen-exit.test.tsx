@@ -71,8 +71,13 @@ describe('PitchFullscreen exit', () => {
     expect(onClose).not.toHaveBeenCalled()
     expect(focusAt).not.toHaveBeenCalled()
 
-    fireEvent.keyDown(document.body, { code: 'Escape' })
+    const bubble = vi.fn()
+    window.addEventListener('keydown', bubble)
+    const notPrevented = fireEvent.keyDown(document.body, { code: 'Escape' })
+    window.removeEventListener('keydown', bubble)
     expect(onClose).toHaveBeenCalledTimes(1)
+    expect(bubble).not.toHaveBeenCalled()   // capture-фаза + stopPropagation
+    expect(notPrevented).toBe(false)        // preventDefault сработал
 
     fireEvent.click(screen.getByTitle('Закрыть (Esc)'))
     expect(onClose).toHaveBeenCalledTimes(2)
