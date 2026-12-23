@@ -10,7 +10,7 @@ export interface AiCoachMessage {
 }
 
 interface AiCoachState {
-  /** Панель открыта (точка входа — кнопка в Header). */
+  /** Панель открыта (с HF1 default true; кнопка-вход в Header удалена). */
   open: boolean;
   /** Панель свёрнута в узкий рейл. */
   collapsed: boolean;
@@ -38,7 +38,7 @@ let seq = 0;
 const nextId = (): string => `ac-${Date.now().toString(36)}-${++seq}`;
 
 export const useAiCoachStore = create<AiCoachState>((set) => ({
-  open: false,
+  open: true,
   collapsed: false,
   messages: [],
   isStreaming: false,
