@@ -21,6 +21,7 @@ export interface HintContext {
   catalogOpen: boolean;
   catalogTab: string;
   trackCount: number;
+  hasTrack: boolean;
   enabled: boolean;
   completed: HintId[];
   sessionDone: HintId[];
@@ -88,7 +89,8 @@ export function isStepEligible(spec: HintSpec, c: HintContext): boolean {
     case 'start':
       // Pointing at the Catalog button while the catalog is already open is
       // noise, not help.
-      if (c.catalogOpen) {return false;}
+      // Same noise when a track is already loaded: the start nudge's moment is gone.
+      if (c.catalogOpen || c.hasTrack) {return false;}
       break;
     case 'catalog':
       if (!c.catalogOpen) {return false;}
