@@ -100,6 +100,7 @@ export function HintLayer() {
   const catalogOpen = useUIStore((s) => s.catalogOpen);
   const catalogTab = useUIStore((s) => s.catalogTab);
   const trackCount = useTrackStore((s) => s.tracksMeta.length);
+  const hasTrack = useTrackStore((s) => s.currentTrack !== null);
 
   /**
    * `sessionDone` is in-memory only: doing the action ends the step for THIS
@@ -111,9 +112,9 @@ export function HintLayer() {
   const [savedThisVisit, setSavedThisVisit] = useState(false);
 
   const context: HintContext = useMemo(() => ({
-    surface, catalogOpen, catalogTab, trackCount,
+    surface, catalogOpen, catalogTab, trackCount, hasTrack,
     enabled, completed, sessionDone, stats,
-  }), [surface, catalogOpen, catalogTab, trackCount, enabled, completed, sessionDone, stats]);
+  }), [surface, catalogOpen, catalogTab, trackCount, hasTrack, enabled, completed, sessionDone, stats]);
 
   const spec = useMemo(
     () => HINT_ORDER.map((id) => HINT_REGISTRY[id]).find(
