@@ -315,3 +315,27 @@ export async function fetchLrclibWordAlignment(
     return null;
   }
 }
+
+export interface EnsureLrclibWordSyncOptions extends LrclibWordAlignmentOptions {
+  /** Existing alignment artifact on the track; a valid ai-aligner artifact wins. */
+  existingAlignment?: AlignmentResult | null;
+}
+
+/**
+ * Shared entry point for upload hooks and loadTrack backfill.
+ * Priority: our own ai-aligner artifact is never overwritten by LRCLIB.
+ * Returns null quietly when LRCLIB has no word-sync or the network fails.
+ */
+export async function ensureLrclibWordSync(
+  opts: EnsureLrclibWordSyncOptions,
+): Promise<AlignmentResult | null> {
+  const existing = opts.existingAlignment;
+  if (
+    existing?.source === 'ai-aligner'
+    && Array.isArray(existing.lines)
+    && existing.lines.length > 0
+  ) {
+    return null;
+  }
+  return fetchLrclibWordAlignment(opts);
+}

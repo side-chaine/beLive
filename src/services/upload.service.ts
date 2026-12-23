@@ -470,14 +470,15 @@ export async function saveTrack(): Promise<void> {
       const rawTitle = session.overrideTitle?.trim()
         || getFileNameWithoutExtension(session.instrumental.name);
       const { parseTitleToArtistTrack } = await import('./auto-lyrics.service');
-      const { fetchLrclibWordAlignment } = await import('./lrclib-word-alignment.service');
+      const { ensureLrclibWordSync } = await import('./lrclib-word-alignment.service');
       const { artist, track } = parseTitleToArtistTrack(rawTitle);
       if (artist && track) {
-        const artifact = await fetchLrclibWordAlignment({
+        const artifact = await ensureLrclibWordSync({
           artist,
           title: track,
           hashSourceLyrics: session.lyricsOriginalContent || session.parsedLyricsContent,
           audioSource: session.vocal ? 'vocal-stem' : 'instrumental',
+          existingAlignment: null, // !session.alignmentArtifact guard above guarantees no existing artifact
         });
         if (artifact) {
           session.alignmentArtifact = { name: 'alignment.json', data: artifact };

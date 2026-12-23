@@ -18,6 +18,7 @@
 - `confidence = 1` — константа.
 - `VITE_LRCLIB_OFFSET_SEC` по умолчанию 0; в прод-конфиг 1.2 не добавлять.
 - Приоритет источников (наш `ai-aligner` > LRCLIB) — будущая версия.
+- С 1.2.1: приоритет ai-aligner > LRCLIB и backfill при-open реализованы.
 - P3 (LRC-picker без artist/title) и P4 (`gateway-align:missing` stub) — вне 1.2.
 - off-by-one `i=43` — зона Гвен/TrackMap, не SyncWord.
 
@@ -26,3 +27,4 @@ effectiveVocals/P5, auto-lyrics removal, P8/P4-ханки, F1/R2/engine-v3, FROZ
 
 ## История
 - **1.2 · 2026-12-23** · LRCLIB word-timed alignment, min-hold, VOC-нормализация, C-G7; отдельный PR (не часть PitchLine 1.1).
+- **1.2.1 · 2026-12-23** · backfill LRCLIB word-sync при открытии уже загруженного трека; приоритет ai-aligner > LRCLIB; 6 тестов.
