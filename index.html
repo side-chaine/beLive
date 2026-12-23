@@ -366,14 +366,17 @@
             </div>
         </header>
         
-        <!-- 3. Основной контейнер для текста -->
+        <!-- 3. Основной контейнер для текста.
+             C61-V2 (center61/start-screen): со стартовой страницы удалена
+             legacy-HTML-надпись «Welcome to beLIVE / Art Platform» — её
+             место занимает витрина StartCarousel (React, см.
+             src/components/start/). ВАЖНО (erratum 17.10): в сплеш-видео
+             и постере надпись ОСТАЁТСЯ — стартовая анимация не является
+             целью правки. Контейнеры lyrics-container/lyrics-display
+             СОХРАНЕНЫ: на них ссылается legacy-слой (lyrics.service,
+             mode-switch.service). -->
         <div id="lyrics-container">
-            <div id="lyrics-display">
-                <div class="welcome-message">
-                    <h1>Welcome to beLIVE</h1>
-                    <p>Art Platform</p>
-                </div>
-            </div>
+            <div id="lyrics-display"></div>
         </div>
         
         <!-- 4. Нижняя панель управления плеером (ПЕРЕМЕЩЕНА ВНИЗ) -->
