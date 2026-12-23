@@ -38,3 +38,4 @@ F1/R2/engine-v3, FROZEN-пороги, painter, DPR, `optionsKey`, `effectiveVoca
 
 ## История
 - **1.1 · 2026-12-22** · первый релиз PitchLine в `main` (PR-1): интеграция стека, Q-C.1, ограничения выше.
+- **1.1 · HF1 · 2026-12-23** · `track-urls-ready` публикуется из `aetherBoot` (generation guard), AI Coach открыт по умолчанию, кнопка AI Coach убрана из Header.
