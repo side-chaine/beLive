@@ -58,6 +58,7 @@ import { authService } from './services/auth.service';
 import { WelcomePage } from './components/welcome/WelcomePage';
 import { LoadingSplash } from './components/welcome/LoadingSplash';
 import { SplashSimple } from './components/welcome/SplashSimple';
+import { StartCarousel } from './components/start/StartCarousel';
 import { UserRoom } from './components/profile/UserRoom';
 import { useUIStore } from './stores/ui.store';
 import { useUserProfileStore } from './stores/user-profile.store';
@@ -299,8 +300,9 @@ export default function App() {
           <div id="belive-react" data-track-info={trackInfoOpen ? 'active' : 'inactive'}>
           <BlockEditorModal />
           <BlockScenesModal />
-          {mode === 'rehearsal' && !syncOpen && !showActive && !featureActive && (
+          {mode === 'rehearsal' && !catalogOpen && !syncOpen && !showActive && !featureActive && (
             <>
+              <StartCarousel enabled={splashGone} />
               {rehearsalSceneReady && (
                 <>
                   <div data-wagon-train-wrapper>
