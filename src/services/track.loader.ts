@@ -20,6 +20,8 @@ export interface LoadTrackOptions {
 }
 
 let _autoplayTimer: ReturnType<typeof setTimeout> | null = null;
+// SyncWord 1.2.1: monotonic load epoch for async backfill race guards.
+let _loadEpoch = 0;
 // W3min: Track all stem blob URLs for cleanup (replaces _prevIUrl/_prevVUrl)
 let _prevStemUrls: Map<string, string> = new Map(); // stemId → blobUrl
 
@@ -36,6 +38,7 @@ export async function loadTrack(index: number, opts: LoadTrackOptions = {}): Pro
   }
   const tc = (window as any).trackCatalog;
   if (!tc?.tracks || index < 0 || index >= tc.tracks.length) {return;}
+  const loadEpoch = ++_loadEpoch;
 
   // ── Timing instrumentation ──
   const _t0 = performance.now();
@@ -481,8 +484,30 @@ export async function loadTrack(index: number, opts: LoadTrackOptions = {}): Pro
         cachedAlignmentData: cachedAlignment,
       };
       _mark('Step 11b: word-sync input ready');
-      prepareWordSyncLayer(wsInput);
+      const wsResult = prepareWordSyncLayer(wsInput);
       _mark('Step 11b: prepareWordSyncLayer done');
+
+      // SyncWord 1.2.1: backfill LRCLIB word-sync for tracks loaded without a
+      // valid alignment cache and without our ai-aligner artifact. Fire-and-forget
+      // like VOC (Step 11a.5); race-guarded by load epoch + active track id.
+      if (wsResult.status !== 'ready' && cachedAlignment?.source !== 'ai-aligner') {
+        const backfillTrackId = track.id;
+        void (async () => {
+          const { backfillLrclibWordSync } = await import('./lrclib-word-backfill.service');
+          await backfillLrclibWordSync({
+            trackId: backfillTrackId,
+            title: track.title || '',
+            duration: track.duration,
+            hashSourceLyrics: typeof raw === 'string' ? raw : '',
+            displayLyrics: typeof lyrics === 'string' ? lyrics : '',
+            audioSource: wsInput.audioSource,
+            existingAlignment: cachedAlignment,
+            isActive: () => loadEpoch === _loadEpoch
+              && tc.currentTrackIndex === index
+              && tc.tracks[index]?.id === backfillTrackId,
+          });
+        })();
+      }
     } catch (err) {
       console.warn('[Orchestrator] prepareWordSyncLayer failed:', err);
       _mark('Step 11b: prepareWordSyncLayer FAILED');

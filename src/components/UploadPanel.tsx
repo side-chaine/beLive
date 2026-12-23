@@ -670,17 +670,18 @@ export function UploadPanel({ onClose, onSaved, autoOpenLyrics, pendingTrackId, 
                     if (pendingTrackTitle) {
                       try {
                         const autoLyrics = await import('../services/auto-lyrics.service');
-                        const { fetchLrclibWordAlignment } = await import('../services/lrclib-word-alignment.service');
+                        const { ensureLrclibWordSync } = await import('../services/lrclib-word-alignment.service');
                         const { buildLineMap } = await import('../sync/word-sync/line-map.builder');
                         const { artist, track } = autoLyrics.parseTitleToArtistTrack(pendingTrackTitle);
                         if (artist && track) {
                           const current = w.trackCatalog?.tracks?.find((t: any) => t.id === pendingTrackId);
-                          const artifact = await fetchLrclibWordAlignment({
+                          const artifact = await ensureLrclibWordSync({
                             artist,
                             title: track,
                             hashSourceLyrics: idbFields.lyricsOriginalContent as string,
                             audioSource: current?.vocalsData ? 'vocal-stem' : 'instrumental',
                             displayLyrics: idbFields.lyrics as string,
+                            existingAlignment: current?.alignmentData,
                           });
                           if (artifact) {
                             const { lineMap } = buildLineMap(idbFields.lyrics as string);
