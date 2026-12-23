@@ -462,6 +462,33 @@ export async function saveTrack(): Promise<void> {
 
   const session = detachUploadSession();
 
+  // ── lrclib word sync: auto-attach word timings for a newly uploaded track ──
+  // Only when the upload already carries lyrics: hash the same raw source the
+  // loader uses (lyricsOriginalContent || lyrics), else the verdict is stale.
+  if (!session.alignmentArtifact && session.instrumental && session.parsedLyricsContent) {
+    try {
+      const rawTitle = session.overrideTitle?.trim()
+        || getFileNameWithoutExtension(session.instrumental.name);
+      const { parseTitleToArtistTrack } = await import('./auto-lyrics.service');
+      const { fetchLrclibWordAlignment } = await import('./lrclib-word-alignment.service');
+      const { artist, track } = parseTitleToArtistTrack(rawTitle);
+      if (artist && track) {
+        const artifact = await fetchLrclibWordAlignment({
+          artist,
+          title: track,
+          hashSourceLyrics: session.lyricsOriginalContent || session.parsedLyricsContent,
+          audioSource: session.vocal ? 'vocal-stem' : 'instrumental',
+        });
+        if (artifact) {
+          session.alignmentArtifact = { name: 'alignment.json', data: artifact };
+          session.lyricsHash = artifact.lyricsHash;
+        }
+      }
+    } catch (err) {
+      console.warn('[Upload] lrclib word alignment skipped:', (err as Error)?.message);
+    }
+  }
+
   // cancelUpload before branch split — exact legacy order
 
 

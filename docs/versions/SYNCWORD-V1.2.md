@@ -1,0 +1,28 @@
+# SyncWord V1.2
+
+**Дата:** 2026-12-23
+**Состав:** LRCLIB word-timed alignment + min-hold 0.16 s + нормализация VOC-сдвига (`getLineTimeOffset`) + C-G7 usable-gate
+**Основание:** план 702_1 `702_1-PLAN-SYNCWORD-1.2-PUSH-PACKAGES-2026-12-22.md` (`661a6641…`), отчёт 702 (`ea2ed252…`, сверен 702_1); OWNER GO на отдельный PR SyncWord 1.2.
+
+## Что это
+Подсветка слов по словам: источник `ai-aligner | lrclib`, режим `word-timed`. LRCLIB `lyricsfile` → `AlignmentResult`, DP-remap под display-строки, min-hold, VOC-сдвиг ≤ 3 с, C-G7 usable.
+
+## Поведение
+- Хук при загрузке трека: ZIP-текст (UploadPanel), `saveTrack` (upload.service), Step 11b remap (track.loader). Срабатывает только на новую загрузку без артефакта: существующие `ai-aligner`-артефакты не перезаписываются.
+- `MIN_WORD_VISIBLE_SEC = 0.16` — только отображение; исходные тайминги не меняются.
+- `getLineTimeOffset(lineIndex)`: маркеры в runtime сдвинуты VOC-сдвигом, слова LRCLIB — нет; дельта ≤ 3 с нормализует запрос (Rehearsal + SyncEditor), артефакт не мутируется.
+- C-G7: строка usable только при `words.length > 0 && shouldEnableWordHighlight(confidence)`.
+
+## Ограничения 1.2 (честно)
+- LRCLIB — crowd-тайминги, не GT.
+- `confidence = 1` — константа.
+- `VITE_LRCLIB_OFFSET_SEC` по умолчанию 0; в прод-конфиг 1.2 не добавлять.
+- Приоритет источников (наш `ai-aligner` > LRCLIB) — будущая версия.
+- P3 (LRC-picker без artist/title) и P4 (`gateway-align:missing` stub) — вне 1.2.
+- off-by-one `i=43` — зона Гвен/TrackMap, не SyncWord.
+
+## Не тронуто
+effectiveVocals/P5, auto-lyrics removal, P8/P4-ханки, F1/R2/engine-v3, FROZEN, package.json.
+
+## История
+- **1.2 · 2026-12-23** · LRCLIB word-timed alignment, min-hold, VOC-нормализация, C-G7; отдельный PR (не часть PitchLine 1.1).
