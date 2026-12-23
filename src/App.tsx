@@ -325,8 +325,8 @@ export default function App() {
           )}
           {featureActive && <FeatureOverlay />}
           {isPresenting && <PresenterDock />}
-          {!catalogOpen && !showActive && !featureActive && <BillyDock />}
-          {rehearsalSceneReady && mode === 'rehearsal' && !catalogOpen && !syncOpen && !showActive && !featureActive && <AiCoachPanel />}
+          {surface === 'app' && !catalogOpen && !showActive && !featureActive && <BillyDock />}
+          {surface === 'app' && rehearsalSceneReady && mode === 'rehearsal' && !catalogOpen && !syncOpen && !showActive && !featureActive && <AiCoachPanel />}
           {/* P0 · headless-бридж кадров питча → pitchViz.store (полотно). Только под ?s702=1. */}
           {typeof window !== 'undefined' && rehearsalSceneReady && mode === 'rehearsal' && !catalogOpen && !syncOpen && !showActive && !featureActive && <PitchVizBridge />}
           <Sandbox702Layer active={splashGone && surface === 'app' && rehearsalSceneReady && mode === 'rehearsal' && !catalogOpen && !syncOpen && !showActive && !featureActive} />

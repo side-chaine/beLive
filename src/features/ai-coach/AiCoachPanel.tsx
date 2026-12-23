@@ -46,7 +46,6 @@ export function AiCoachPanel() {
   const messages = useAiCoachStore((s) => s.messages);
   const isStreaming = useAiCoachStore((s) => s.isStreaming);
   const toggleCollapsed = useAiCoachStore((s) => s.toggleCollapsed);
-  const setCollapsed = useAiCoachStore((s) => s.setCollapsed);
   // Слой песка ставит data-s702 на <html> уже после маунта панели —
   // поэтому следим за атрибутом, а не читаем один раз.
   const [s702, setS702] = useState(() => typeof document !== 'undefined'
@@ -71,19 +70,6 @@ export function AiCoachPanel() {
   useEffect(() => {
     if (open && !collapsed) {inputRef.current?.focus();}
   }, [open, collapsed]);
-
-  // Esc сворачивает панель, не теряя переписку.
-  useEffect(() => {
-    if (!open || collapsed) {return;}
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.stopPropagation();
-        setCollapsed(true);
-      }
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [open, collapsed, setCollapsed]);
 
   if (!open) {return null;}
 

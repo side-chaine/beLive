@@ -32,10 +32,14 @@ interface Props {
 export function PitchFullscreen({ data, explicitPayload, f1Reference, f1Loading, f1Error, getNow, getDur, onClose, mode = 'whole', level = 'block', onLevel, presentationMode, viewport }: Props) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
-      if (e.code === 'Escape') { onClose() }
+      if (e.code === 'Escape') {
+        e.preventDefault()
+        e.stopPropagation()
+        onClose()
+      }
     }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    window.addEventListener('keydown', onKey, true)
+    return () => window.removeEventListener('keydown', onKey, true)
   }, [onClose])
 
   const refCount = data?.ref.length ?? 0
