@@ -1,7 +1,7 @@
 // C-02: Voice-only Feed и независимость дорожек.
 // Тест проверяет РЕАЛЬНЫЙ useLivePitchFeed (интеграция со стором), а не копию логики.
 import { act, renderHook } from '@testing-library/react'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useLivePitchFeed } from '../useLivePitchFeed'
 import { pitchVizPublish } from '../../../stores/pitchViz.store'
 import { presentationFromData } from '../../RehearsalRail'
@@ -15,6 +15,10 @@ const publish = (ref: Frame[], voice: VoiceFrame[]) => pitchVizPublish.publish({
 
 beforeEach(() => {
   pitchVizPublish.reset()
+})
+
+afterEach(() => {
+  vi.restoreAllMocks()
 })
 
 describe('useLivePitchFeed · C-02', () => {
@@ -49,5 +53,24 @@ describe('useLivePitchFeed · C-02', () => {
     act(() => {})
     expect(result.current?.ref).toEqual([])
     expect(result.current?.voice).toEqual([])
+  })
+
+  it('повторная публикация того же содержимого с новым publishedAt НЕ пересоздаёт data; смена кадров — пересоздаёт', () => {
+    let now = 1000
+    vi.spyOn(Date, 'now').mockImplementation(() => { now += 60; return now })
+    publish([refFrame(0), refFrame(1000)], [voiceFrame(0)])
+    const { result } = renderHook(() => useLivePitchFeed())
+    act(() => {})
+    const first = result.current
+    expect(first).not.toBeNull()
+
+    // Тот же контент в новых массивах + новый publishedAt (как 60-мс цикл моста на паузе)
+    act(() => { publish([refFrame(0), refFrame(1000)], [voiceFrame(0)]) })
+    expect(result.current).toBe(first)
+
+    // Изменение реального кадра обязано дать новый data
+    const changed = refFrame(1000)
+    act(() => { publish([refFrame(0), { ...changed, f0Cents: 6500 }], [voiceFrame(0)]) })
+    expect(result.current).not.toBe(first)
   })
 })

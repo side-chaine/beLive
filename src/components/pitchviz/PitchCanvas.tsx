@@ -39,6 +39,7 @@ import { readSmoothMode, smoothCents } from '../../sandbox702/pitchline/smoothin
 import { perfDraw, perfDrew, perfEnter, perfLeave, perfLoopPoints, perfMatches, perfRaf, perfRetarget, perfStart } from '../../sandbox702/pitchline/perf-probe'
 import type { SessionViewport } from './session-viewport'
 import { unionRanges } from './session-viewport'
+import { paintScaleLadderF1, type ScaleLadderView } from './scale-ladder-layer'
 import {
   RENDER_PROJECTION_VERSION,
   type ProjectionStatus,
@@ -297,6 +298,8 @@ interface Props {
   viewport?: SessionViewport
   /** T2.3: что показывать из пары эталон/голос. Пока только хранится в propsRef. */
   presentationMode?: PresentationMode
+  /** Локальный прототип: лестница тональности / мятно-синий контур поверх F1. Не влияет на детектор и selfTest. */
+  scaleLadder?: ScaleLadderView | null
   onStatus?: (s: PitchVizStatus) => void
 }
 
@@ -358,7 +361,7 @@ export function shouldScheduleRaf(paused: boolean | undefined, active: boolean):
   return !paused && active
 }
 
-export function PitchCanvas({ level, explicitPayload, data, f1Reference, f1Loading, f1Error, getNow, getDur, forceWindow, wholeSurface, demoClock, perfTag, paused, presentationMode, viewport, onStatus }: Props) {
+export function PitchCanvas({ level, explicitPayload, data, f1Reference, f1Loading, f1Error, getNow, getDur, forceWindow, wholeSurface, demoClock, perfTag, paused, presentationMode, viewport, scaleLadder, onStatus }: Props) {
   const hostRef = useRef<HTMLDivElement | null>(null)
   const cvRef = useRef<HTMLCanvasElement | null>(null)
   const [payload, setPayload] = useState<{ data: PitchVizData; plaques: Plaque[] } | null>(data ? { data, plaques: [] } : null)
@@ -367,8 +370,8 @@ export function PitchCanvas({ level, explicitPayload, data, f1Reference, f1Loadi
   const cleanRef = useRef(false)
   const perfOn = perfMatches(perfTag ?? 'canvas')
 
-  const propsRef = useRef({ level, getNow, getDur, forceWindow, wholeSurface, demoClock, f1Reference, f1Loading, f1Error, paused, presentationMode, viewport })
-  propsRef.current = { level, getNow, getDur, forceWindow, wholeSurface, demoClock, f1Reference, f1Loading, f1Error, paused, presentationMode, viewport }
+  const propsRef = useRef({ level, getNow, getDur, forceWindow, wholeSurface, demoClock, f1Reference, f1Loading, f1Error, paused, presentationMode, viewport, scaleLadder })
+  propsRef.current = { level, getNow, getDur, forceWindow, wholeSurface, demoClock, f1Reference, f1Loading, f1Error, paused, presentationMode, viewport, scaleLadder }
   const payRef = useRef(payload)
   payRef.current = payload
   const sizeRef = useRef({ w: 0, h: 0, dpr: 1 })
@@ -775,7 +778,7 @@ export function PitchCanvas({ level, explicitPayload, data, f1Reference, f1Loadi
         drawnRef, notesRef.current, rawFlag, propsRef.current.getDur ? propsRef.current.getDur() : 0,
         !!propsRef.current.forceWindow || !!propsRef.current.wholeSurface, a8Flag, a8CacheRef, a8RawSnapRef, octFlag, octTierFlag, octDebugFlag, jitterRef, soloFlag,
         (i) => { r43InputRef.current = i }, propsRef.current.f1Reference, propsRef.current.presentationMode,
-        renderProjFlag, canvasIdRef.current, projectionSeqRef)
+        renderProjFlag, canvasIdRef.current, projectionSeqRef, propsRef.current.scaleLadder)
       if (perfOn) {
         perfLeave()
         perfDraw(performance.now() - perfT0)
@@ -999,8 +1002,10 @@ function draw(
   renderProjOn = false,
   canvasId = '',
   projSeq?: { current: number },
+  scaleLadder?: ScaleLadderView | null,
 ): void {
   const drawStart = performance.now()
+  const ladderOn = scaleLadder?.enabled === true && !!f1Reference && !renderProjOn
   ctx.clearRect(0, 0, W, H)
   const grad = ctx.createLinearGradient(0, 0, 0, H)
   grad.addColorStop(0, 'rgba(255,255,255,.03)')
@@ -1016,8 +1021,12 @@ function draw(
     // T2.1: F1 paints on its own view even without a payload window.
     const f1 = f1Reference
     // §C.4: paintStatus по фактическому вызову painter, не по presentationMode.
-    if (f1) { paintF1Reference(f1, f1OwnView(f1), proj ? { ...proj, viewKind: 'ownF1', showRef: null, showVoice: null } : null) }
-    else if (proj) { writeNotCalledProjection(proj, null) }
+    if (f1) {
+      paintF1Reference(f1, f1OwnView(f1), proj ? { ...proj, viewKind: 'ownF1', showRef: null, showVoice: null } : null)
+      if (ladderOn && scaleLadder) {
+        paintScaleLadderF1({ ctx, W, H, input: f1, view: f1OwnView(f1), nowSec: now, scale: scaleLadder.scale, opts: scaleLadder.opts })
+      }
+    } else if (proj) { writeNotCalledProjection(proj, null) }
     return
   }
   const d = p.data
@@ -2000,8 +2009,12 @@ function draw(
   const voiceIdx = frameIndex(d.voice)
   // Курсор — это время, а не кадр. frameAt/cursorTime квантовали его до сетки
   // хопа (21.3 мс), что давало скачки до 16 px на зуме word.
+  if (ladderOn && scaleLadder && f1Reference && p) {
+    // Изолированный прототип: непрозрачный фон перекрывает legacy-кривую, но drawnRef/selfTest уже наполнены.
+    paintScaleLadderF1({ ctx, W, H, input: f1Reference, view, nowSec: now, scale: scaleLadder.scale, opts: scaleLadder.opts })
+  }
   const cx = X(now)
-  if (cx >= 0 && cx <= W) {
+  if (!ladderOn && cx >= 0 && cx <= W) {
     ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = 1.4; ctx.setLineDash([5, 5])
     ctx.beginPath(); ctx.moveTo(cx, 4); ctx.lineTo(cx, splitMode ? H / 2 - 4 : H - 4); ctx.stroke(); ctx.setLineDash([])
     ctx.fillStyle = C.text2

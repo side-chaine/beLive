@@ -38,6 +38,7 @@
     { "member": "src/blocks/c36/corpus/square-corpus.ts", "class": "H-1c", "reason": "standalone corpus lib (tsx CLI), не в app-графе", "owner": "007", "until": "BL-048/050 corpus tooling" },
     { "member": "src/blocks/c36/corpus/near-calibration.ts", "class": "H-1c", "reason": "standalone corpus CLI (tsx), не в app-графе", "owner": "007", "until": "BL-048/050 corpus tooling" },
     { "member": "src/blocks/c36/corpus/run-corpus.ts", "class": "H-1c", "reason": "standalone corpus CLI (tsx), не в app-графе", "owner": "007", "until": "BL-048/050 corpus tooling" },
-    { "member": "src/blocks/c36/corpus/run-near-theta.ts", "class": "H-1c", "reason": "standalone corpus CLI (tsx), не в app-графе", "owner": "007", "until": "BL-048/050 corpus tooling" }
+    { "member": "src/blocks/c36/corpus/run-near-theta.ts", "class": "H-1c", "reason": "standalone corpus CLI (tsx), не в app-графе", "owner": "007", "until": "BL-048/050 corpus tooling" },
+    { "member": "src/sandbox702/pitch/octave-down-guard.ts", "class": "H-1c", "reason": "net-new octave-down guard prototype (spectral H2/H3 evidence), not wired to F1 path until OWNER GO", "owner": "702", "until": "подключение к F1-пути по OWNER GO" }
   ]
 }

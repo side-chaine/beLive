@@ -8,6 +8,7 @@ import styles from './PitchFullscreen.module.css'
 import { PitchCanvas } from './PitchCanvas'
 import { PitchTimeline } from './PitchTimeline'
 import { analyzeOctaveBounces, buildBounceExport } from '../../sandbox702/pitchline/octave-bounce-analyzer'
+import { useScaleLadderView } from './useScaleLadderView'
 import type { PitchVizData, Plaque, PresentationMode, ZoomLevel } from './contract'
 import type { F1ReferenceInput } from '../../sandbox702/pitchline/f1-source'
 import type { SessionViewport } from './session-viewport'
@@ -45,6 +46,9 @@ export function PitchFullscreen({ data, explicitPayload, f1Reference, f1Loading,
   const refCount = data?.ref.length ?? 0
   const voiced = data ? data.ref.filter((f) => f.f0Cents !== null).length : 0
   const liveOnly = data?.meta.live === true
+
+  // Локальный прототип «лад и контур»: общий с компактом источник тональности и настроек.
+  const { enabled: ladderOn, toggle: toggleLadder, opts: ladderOpts, setOpts, scale, ladderView } = useScaleLadderView()
 
   const getDurRef = useRef(getDur)
   getDurRef.current = getDur
@@ -124,6 +128,9 @@ export function PitchFullscreen({ data, explicitPayload, f1Reference, f1Loading,
             <button type="button" onClick={() => onLevel('block')} title="zoom: block">B</button>
           </span>
         )}
+        <button type="button" className={styles.export} onClick={toggleLadder} title="Локальный прототип: ступени лада + мятно-синий контур">
+          {ladderOn ? 'Лад: вкл' : 'Лад: выкл'}
+        </button>
         {analysis.counts.points > 0 && (
           <button type="button" className={styles.export} onClick={exportBounces} title="Экспорт отскоков JSON: мс, длительность, серия, Δ">⤓ JSON</button>
         )}
@@ -131,6 +138,25 @@ export function PitchFullscreen({ data, explicitPayload, f1Reference, f1Loading,
         <button type="button" className={styles.close} onClick={onClose} title="Закрыть (Esc)">✕</button>
       </div>
       <div className={styles.body} data-testid="pitch-fullscreen-body">
+        {ladderOn && (
+          <div style={{ position: 'absolute', top: 6, right: 14, zIndex: 3, display: 'flex', alignItems: 'center', gap: 8, background: 'rgba(14,18,26,.88)', border: '1px solid rgba(255,255,255,.12)', borderRadius: 8, padding: '4px 8px', fontSize: 11, color: 'rgba(238,242,247,.82)' }}>
+            <span>Тональность: {scale ? scale.label : 'не определена'}</span>
+            <label style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+              <span>±A {ladderOpts.bandCents}ц</span>
+              <input type="range" min={20} max={60} step={2} value={ladderOpts.bandCents}
+                onChange={(e) => { setOpts({ bandCents: Number(e.target.value) }) }}
+                style={{ width: 64 }} aria-label="Ширина зоны лада в центах" />
+            </label>
+            <button type="button" onClick={() => { setOpts({ filterBounces: !ladderOpts.filterBounces }) }}
+              style={{ background: 'transparent', color: 'inherit', border: '1px solid rgba(255,255,255,.18)', borderRadius: 6, padding: '2px 7px', cursor: 'pointer', font: 'inherit' }}>
+              Фильтр: {ladderOpts.filterBounces ? 'вкл' : 'выкл'}
+            </button>
+            <button type="button" onClick={() => { setOpts({ connectPhrase: !ladderOpts.connectPhrase }) }}
+              style={{ background: 'transparent', color: 'inherit', border: '1px solid rgba(255,255,255,.18)', borderRadius: 6, padding: '2px 7px', cursor: 'pointer', font: 'inherit' }}>
+              Связки: {ladderOpts.connectPhrase ? 'вкл' : 'выкл'}
+            </button>
+          </div>
+        )}
         <PitchCanvas
           level={mode === 'practice' ? level : 'block'}
           explicitPayload={explicitPayload}
@@ -144,6 +170,7 @@ export function PitchFullscreen({ data, explicitPayload, f1Reference, f1Loading,
           presentationMode={presentationMode}
           viewport={viewport}
           wholeSurface={mode === 'whole'}
+          scaleLadder={ladderView}
         />
       </div>
       <PitchTimeline
