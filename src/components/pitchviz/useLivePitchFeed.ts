@@ -15,7 +15,7 @@ import { createPitchEngine } from '../../sandbox702/pitch/createPitchEngine'
 import { usePitchVizStore } from '../../stores/pitchViz.store'
 import type { PitchEngineLike, PitchV2Context } from '../../sandbox702/pitch/types'
 import type { WorkletMessage } from '../../audio/pitch/types'
-import type { Frame, PitchVizData, VoiceFrame } from './contract'
+import type { Frame, Meta, PitchVizData, VoiceFrame } from './contract'
 import { DRAW_DEFAULT, requireMeta } from './contract'
 import { applyReferenceLine, installReferenceLineProbe, lastReferenceLineStats, markReferenceLineFeed } from './reference-line-feed'
 import { DEV_DIAGNOSTICS, diagnosticHas } from '../../sandbox702/pitchline/dev-diagnostics'
@@ -308,32 +308,65 @@ export function useLivePitchFeed(): PitchVizData | null {
   // Читаем ТОЛЬКО стор 902 (read-only), когда писатель — их бридж.
   useEffect(() => {
     let lastSig = ''
+    let lineBase: readonly Frame[] | null = null
+    let lineSr = -1
+    let lineSig = ''
+    let lineFrames: Frame[] = []
+    // Содержательный отпечаток кадров: длина + равномерная выборка + хвост.
+    // publishedAt в сторе меняется при каждой публикации моста (60 мс, в т.ч. на паузе),
+    // поэтому ключ по publishedAt заставлял пересчитывать фильтр и рендерить впустую.
+    const framesSig = (arr: readonly Frame[]): string => {
+      const n = arr.length
+      if (n === 0) { return '0' }
+      let h = 2166136261 >>> 0
+      const step = n <= 512 ? 1 : Math.ceil(n / 512)
+      for (let i = 0; i < n; i += step) {
+        const c = arr[i].f0Cents
+        const v = c === null ? -999999 : Math.round(c * 10)
+        h = Math.imul(h ^ (arr[i].tContent + v * 31), 16777619) >>> 0
+      }
+      const lastC = arr[n - 1].f0Cents
+      const lv = lastC === null ? -999999 : Math.round(lastC * 10)
+      h = Math.imul(h ^ (n * 7 + lv), 16777619) >>> 0
+      return `${n}:${step}:${h.toString(36)}`
+    }
     const pull = (): void => {
       const st = usePitchVizStore.getState()
       if (st.meta?.writer !== 'bridge' && !st.bridge) { return }
-      // Бридж владеет, но кадров ещё нет: показываем состояние, а не «макет».
-      const sig = `${st.publishedAt}:${_offlineFrames.length}:${_offlineKey}`
+      const meta = requireMeta(st.meta)
+      const base = _offlineFrames.length > 0 ? _offlineFrames : (st.ref as Frame[])
+      const baseSr = base === _offlineFrames ? 1000 : meta.sr
+      const baseSig = framesSig(base)
+      const mProg = (meta as Meta & { progress?: number }).progress
+      const metaSig = [
+        meta.contract, meta.sr, baseSr, meta.draw?.jumpCents, meta.tonRef === true, meta.stemRef === true, mProg,
+      ].join('|')
+      const bridgeSig = st.bridge ? `${st.bridge.status}|${st.bridge.message ?? ''}|${st.bridge.generation ?? ''}` : ''
+      const sig = [
+        base === _offlineFrames ? 'off' : 'live', _offlineKey, metaSig, baseSig, framesSig(st.voice as Frame[]),
+        st.seams.length, st.units === null, bridgeSig, st.meta === null,
+      ].join('#')
+      if (sig === lastSig) { return }
+      lastSig = sig
       if (st.ref.length === 0 && _offlineFrames.length === 0) {
-        if (lastSig !== '' && !st.bridge) { return }
-        lastSig = sig
         // Честный ноль: зонд показывает «кадров эталона нет», а не null.
-        applyReferenceLine([], requireMeta(st.meta).sr)
+        applyReferenceLine([], meta.sr)
         // C-02: пустой Reference не обнуляет Voice — дорожки независимы.
         setData(withPresentation({
-          meta: { ...requireMeta(st.meta), live: true }, ref: [], voice: st.voice, seams: [], units: null,
+          meta: { ...meta, live: true }, ref: [], voice: st.voice, seams: [], units: null,
           bridge: st.bridge ?? null,
         }))
         return
       }
-      if (sig === lastSig) { return }
-      lastSig = sig
       const t0 = performance.now()
-      const meta = requireMeta(st.meta)
-      // 702 · 21.11: эталон из бриджа идёт через канон med7nc. Канон не трогаем —
-      // адаптер только переводит Frame[] ↔ точки и возвращает те же времена.
-      const base = _offlineFrames.length > 0 ? _offlineFrames : (st.ref as Frame[])
-      const baseSr = base === _offlineFrames ? 1000 : meta.sr
-      const line = applyReferenceLine(base, baseSr)
+      // Пересчёт med7nc только если сами базовые кадры изменились (новый массив того же содержимого — без пересчёта).
+      if (lineBase === null || lineSr !== baseSr || lineSig !== baseSig) {
+        const line = applyReferenceLine(base, baseSr)
+        lineFrames = line.frames
+        lineBase = base
+        lineSr = baseSr
+        lineSig = baseSig
+      }
       setData(withPresentation({
         // meta от бриджа: это ЖИВОЙ поток, даже если флага live в ней нет.
         // Без флага «конец данных» скачет вместе с последним кадром и окно дёргается.
@@ -345,7 +378,7 @@ export function useLivePitchFeed(): PitchVizData | null {
           // с каноном med7nc (600 ¢), иначе линия рвётся на каждом полутоне.
           draw: { ...meta.draw, jumpCents: _offlineFrames.length > 0 ? 600 : meta.draw.jumpCents },
         },
-        ref: line.frames,
+        ref: lineFrames,
         voice: st.voice,
         seams: st.seams,
         units: st.units,

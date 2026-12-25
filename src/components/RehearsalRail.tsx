@@ -16,6 +16,7 @@ import { createSessionViewport, type SessionViewport } from './pitchviz/session-
 import { perfLayout } from '../sandbox702/pitchline/perf-probe'
 import { type F1ReferenceInput } from '../sandbox702/pitchline/f1-source'
 import { useF1Precompute } from '../sandbox702/pitchline/f1-precompute.service'
+import { useScaleLadderView } from './pitchviz/useScaleLadderView'
 import { useTrackStore } from '../stores/track.store'
 import { DEV_DIAGNOSTICS, diagnosticHas, diagnosticParam, diagnosticValue } from '../sandbox702/pitchline/dev-diagnostics'
 
@@ -395,6 +396,7 @@ export function RehearsalRail() {
   const q = new URLSearchParams(window.location.search)
   const live = useLivePitchFeed()
   const trackId = useTrackStore((s) => s.currentTrack?.id ?? '')
+  const { enabled: ladderOn, toggle: toggleLadder, scale: ladderScale, ladderView } = useScaleLadderView()
   const trackGeneration = readTrackUrlsReady()?.generation ?? 0
   // Смена трека/сессии — полный сброс окна: чужие границы не наследуем.
   useEffect(() => { viewportRef.current?.reset() }, [trackId, trackGeneration])
@@ -452,6 +454,11 @@ export function RehearsalRail() {
           </div>
         </div>
         <div className={styles.plot}>
+          <button type="button" onClick={toggleLadder}
+            title="Локальный прототип: ступени лада + мятно-синий контур (общий с Fullscreen)"
+            style={{ position: 'absolute', top: 6, right: 44, zIndex: 3, background: ladderOn ? 'rgba(16,52,40,.92)' : 'rgba(14,18,26,.88)', color: ladderOn ? '#d8ffef' : 'rgba(238,242,247,.78)', border: ladderOn ? '1px solid rgba(110,231,183,.55)' : '1px solid rgba(255,255,255,.14)', borderRadius: 7, padding: '3px 8px', fontSize: 11, cursor: 'pointer' }}>
+            Лад {ladderScale ? ladderScale.label : '—'}: {ladderOn ? 'вкл' : 'выкл'}
+          </button>
           <PitchCanvas
             level={level}
             explicitPayload={models.compact.explicitPayload}
@@ -466,6 +473,7 @@ export function RehearsalRail() {
             paused={surface !== 'compact'}
             getNow={() => (window as unknown as { __belive?: { transport?: { currentTime?: number } } }).__belive?.transport?.currentTime ?? useAudioStore.getState().currentTime}
             getDur={() => useAudioStore.getState().duration}
+            scaleLadder={ladderView}
             onStatus={setStatus}
           />
           {f1Loading && activeVocalsUrl && (
