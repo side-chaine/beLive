@@ -89,7 +89,7 @@ export function RehearsalLyrics() {
 
   // Computed plate styles
   const plateStyle: React.CSSProperties = {
-    width: `${plateWidth}%`,
+    width: `var(--s702-plate-width, ${plateWidth}%)`,
     '--plate-glow-size': `${Math.round(glowIntensity * 0.3)}px`,
     '--plate-bg': vignetteIntensity > 0
       ? `radial-gradient(ellipse calc(100% - ${vignetteIntensity * 0.4}%) calc(100% - ${vignetteIntensity * 0.4}%) at center, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.35) 60%, transparent 100%)`

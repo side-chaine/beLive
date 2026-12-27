@@ -11,8 +11,10 @@
     + var(--bl-plate-top-gap, 0px)
     + env(safe-area-inset-top, 0px)
   );
-  left: 0;
-  right: 0;
+  /* rail-aware: колонка PitchCanvas/AI Coach резервирует сторону (s702-layer),
+     без s702 переменные не заданы → fallback 0px = прежняя вёрстка. */
+  left: var(--bl-rail-left, 0px);
+  right: var(--bl-rail-right, 0px);
   bottom: var(--bl-deck-height, 76px);
   z-index: 5;
   display: flex;
@@ -88,6 +90,7 @@
   display: grid;
   /* grid-template-rows set via inline style from useSlotMatrix() */
   grid-template-rows: auto;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--bl-slot-gap, 16px);
   align-content: flex-start;
   justify-items: center;
@@ -98,6 +101,8 @@
 .slotMatrixActive .line {
   padding-top: 0;
   padding-bottom: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .slotMatrixActive .line[data-is-preview="true"] {
