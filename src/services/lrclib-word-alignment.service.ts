@@ -9,7 +9,7 @@
  * Install to: src/services/lrclib-word-alignment.service.ts
  */
 import { computeLyricsHash } from '../sync/word-sync/hash';
-import type { AlignmentResult, AudioSource, LineTiming, WordTiming } from '../sync/word-sync/types';
+import type { AlignmentResult, AudioSource, LineTiming, WordOrigin, WordTiming } from '../sync/word-sync/types';
 
 export interface LrclibWordAlignmentOptions {
   artist: string;
@@ -103,6 +103,76 @@ function lineSimilarity(a: string, b: string): number {
   return Math.max(overlap, containment);
 }
 
+type IntervalFeatures = {
+  monotonicity: number;
+  uniqueness: number;
+  windowFit: number;
+  positiveDuration: number;
+};
+
+function round3(v: number): number {
+  return Number(v.toFixed(3));
+}
+
+/** Measurable properties of a candidate word-timing slice, relative to its line window. */
+function intervalFeatures(
+  words: ParsedLine['words'],
+  shift: (t: number) => number,
+  lineStart: number,
+  lineEnd: number,
+): IntervalFeatures {
+  const n = words.length;
+  if (!n) {
+    return { monotonicity: 0, uniqueness: 0, windowFit: 0, positiveDuration: 0 };
+  }
+  const starts = words.map((w) => shift(w.start));
+  const ends = words.map((w) => shift(w.end ?? w.start));
+  let positive = 0;
+  let mono = 0;
+  let inWindow = 0;
+  const seen = new Set<string>();
+  const tol = 0.05;
+  const windowOk = Number.isFinite(lineStart) && Number.isFinite(lineEnd) && lineEnd > lineStart;
+  for (let i = 0; i < n; i += 1) {
+    if (ends[i] > starts[i]) { positive += 1; }
+    if (i > 0 && starts[i] >= starts[i - 1] && ends[i] >= ends[i - 1]) { mono += 1; }
+    if (windowOk && starts[i] >= lineStart - tol && ends[i] <= lineEnd + tol) { inWindow += 1; }
+    seen.add(`${starts[i]}:${ends[i]}`);
+  }
+  const pairs = n - 1;
+  return {
+    monotonicity: pairs > 0 ? mono / pairs : (starts[0] <= ends[0] ? 1 : 0),
+    uniqueness: seen.size / n,
+    windowFit: inWindow / n,
+    positiveDuration: positive / n,
+  };
+}
+
+function axisScores(
+  features: IntervalFeatures,
+  sim: number,
+  lenRatio: number,
+  origin: WordOrigin,
+): { alignmentQuality: number | null; timingConfidence: number | null } {
+  if (origin === 'line-only' || origin === 'absent') {
+    return {
+      alignmentQuality: sim > 0 ? round3(sim * lenRatio) : null,
+      timingConfidence: null,
+    };
+  }
+  const evidence = Math.min(
+    features.monotonicity,
+    features.uniqueness,
+    features.windowFit,
+    features.positiveDuration,
+  );
+  const cap = origin === 'exact' ? 1 : 0.85;
+  return {
+    alignmentQuality: round3(sim * lenRatio),
+    timingConfidence: round3(Math.min(evidence * lenRatio, cap)),
+  };
+}
+
 /**
  * Map lrclib lines onto the lines the UI actually renders.
  * lrclib and the selected LRC version often split/merge lines differently
@@ -170,6 +240,28 @@ export function buildAlignedLines(
   });
 
   const lines: LineTiming[] = [];
+  const pushLineOnly = (di: number, source: ParsedLine | null, sim: number, lenRatio: number) => {
+    const axes = axisScores(
+      { monotonicity: 0, uniqueness: 0, windowFit: 0, positiveDuration: 0 },
+      sim,
+      lenRatio,
+      'line-only',
+    );
+    lines.push({
+      rawLineIndex: di,
+      contentLineIndex: di,
+      text: display[di],
+      start: source ? shift(source.start) : null,
+      end: source ? shift(source.end) : null,
+      origin: 'line-only',
+      confidence: undefined,
+      alignmentQuality: axes.alignmentQuality,
+      timingConfidence: null,
+      acousticConfidence: null,
+      words: [],
+    });
+  };
+
   groups.forEach((displayIndices, lj) => {
     const source = parsed[lj];
     const ordered = [...displayIndices].sort((a, b) => a - b);
@@ -183,19 +275,39 @@ export function buildAlignedLines(
         : Math.max(1, Math.round(source.words.length * share / totalTokens));
       const slice = source.words.slice(cursor, cursor + Math.max(0, take));
       cursor += Math.max(0, take);
-      if (!tokens.length || !slice.length) {return;}
+      const sim = lineSimilarity(display[di], source.text);
+      const lenRatio = tokens.length && slice.length
+        ? Math.min(tokens.length, slice.length) / Math.max(tokens.length, slice.length)
+        : 0;
+      const features = intervalFeatures(slice, shift, shift(source.start), shift(source.end));
+      const countOk = tokens.length > 0 && tokens.length === slice.length;
+      const intervalsOk = features.monotonicity === 1 && features.uniqueness === 1
+        && features.windowFit === 1 && features.positiveDuration === 1;
+      // No 1:1 interval proof: tokens get origin 'absent' and never enter highlighting.
+      const origin: WordOrigin = countOk && intervalsOk
+        ? (Math.abs(sim - 1) < 1e-9 ? 'exact' : 'dp-remapped')
+        : 'absent';
+      if (origin === 'absent') {
+        pushLineOnly(di, source, sim, lenRatio);
+        return;
+      }
 
+      const axes = axisScores(features, sim, lenRatio, origin);
       const words = tokens.map<WordTiming>((text, wi) => {
-        const timing = slice[Math.min(slice.length - 1, Math.floor(wi * slice.length / tokens.length))];
+        const timing = slice[wi];
         return {
           id: `lrclib-${di}-${wi}`,
           text,
           start: shift(timing.start),
           end: shift(timing.end ?? timing.start),
-          confidence: 1,
           rawLineIndex: di,
           contentLineIndex: di,
           wordIndex: wi,
+          origin,
+          confidence: axes.timingConfidence ?? undefined,
+          alignmentQuality: axes.alignmentQuality,
+          timingConfidence: axes.timingConfidence,
+          acousticConfidence: null,
         };
       });
       lines.push({
@@ -204,11 +316,22 @@ export function buildAlignedLines(
         text: display[di],
         start: words[0].start,
         end: words[words.length - 1].end,
-        confidence: 1,
+        origin,
+        confidence: axes.timingConfidence ?? undefined,
+        alignmentQuality: axes.alignmentQuality,
+        timingConfidence: axes.timingConfidence,
+        acousticConfidence: null,
         words,
       });
     });
   });
+
+  // Display lines without a DP pair stay in the result as line-only entries.
+  const paired = new Set<number>();
+  groups.forEach((displayIndices) => displayIndices.forEach((di) => paired.add(di)));
+  for (let di = 0; di < n; di += 1) {
+    if (!paired.has(di)) { pushLineOnly(di, null, 0, 0); }
+  }
   return lines.sort((a, b) => a.rawLineIndex - b.rawLineIndex);
 }
 
@@ -277,24 +400,42 @@ export async function fetchLrclibWordAlignment(
       : [];
     const lines: LineTiming[] = aligned.length
       ? aligned
-      : parsed.map((l, i) => ({
-        rawLineIndex: i,
-        contentLineIndex: i,
-        text: l.text,
-        start: shift(l.start),
-        end: shift(l.end || l.words[l.words.length - 1]?.end || l.start),
-        confidence: 1,
-        words: l.words.map<WordTiming>((w, j) => ({
-          id: `lrclib-${i}-${j}`,
-          text: w.text,
-          start: shift(w.start),
-          end: shift(w.end ?? w.start),
-          confidence: 1,
+      : parsed.map((l, i) => {
+        const lineEnd = shift(l.end || l.words[l.words.length - 1]?.end || l.start);
+        const features = intervalFeatures(l.words, shift, shift(l.start), lineEnd);
+        const timingConfidence = round3(Math.min(
+          features.monotonicity,
+          features.uniqueness,
+          features.windowFit,
+          features.positiveDuration,
+        ));
+        return {
           rawLineIndex: i,
           contentLineIndex: i,
-          wordIndex: j,
-        })),
-      }));
+          text: l.text,
+          start: shift(l.start),
+          end: lineEnd,
+          origin: 'exact' as WordOrigin,
+          confidence: timingConfidence ?? undefined,
+          alignmentQuality: null,
+          timingConfidence,
+          acousticConfidence: null,
+          words: l.words.map<WordTiming>((w, j) => ({
+            id: `lrclib-${i}-${j}`,
+            text: w.text,
+            start: shift(w.start),
+            end: shift(w.end ?? w.start),
+            rawLineIndex: i,
+            contentLineIndex: i,
+            wordIndex: j,
+            origin: 'exact',
+            confidence: timingConfidence ?? undefined,
+            alignmentQuality: null,
+            timingConfidence,
+            acousticConfidence: null,
+          })),
+        };
+      });
 
     if ((import.meta as any).env?.DEV) {
       const wordCount = lines.reduce((n, l) => n + l.words.length, 0);

@@ -143,7 +143,7 @@ describe('SyncWord 1.2.2 — Unicode textTokens', () => {
     }
   });
 
-  it('3. full displayLyrics mismatch -> fallback to parsed.map, never empty lines', async () => {
+  it('3. full displayLyrics mismatch -> display lines stay line-only, never empty', async () => {
     const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue({
       ok: true,
       json: async () => ({
@@ -163,10 +163,11 @@ describe('SyncWord 1.2.2 — Unicode textTokens', () => {
         audioSource: 'instrumental',
       });
       expect(artifact).not.toBeNull();
-      expect(artifact!.lines.length).toBe(2);
-      expect(artifact!.lines.map((l) => l.text)).toEqual(cyrDisplay.split('\n'));
-      expect(artifact!.lines[0].words[0].start).toBeCloseTo(20.1, 3);
-      expect(artifact!.lines[0].words[0].text).toBe('Я');
+      // P0: no DP pair for the display line -> honest line-only entry, no invented words.
+      expect(artifact!.lines.length).toBe(1);
+      expect(artifact!.lines[0].text).toBe('Полностью другой текст без совпадений xyzzy');
+      expect(artifact!.lines[0].origin).toBe('line-only');
+      expect(artifact!.lines[0].words).toEqual([]);
     } finally {
       fetchSpy.mockRestore();
     }
@@ -211,5 +212,64 @@ describe('SyncWord 1.2.2 — Latin regression (57 -> 61 DP-remap)', () => {
     );
     expect(lines[0].words[0].start).toBeCloseTo(1.0, 3);
     expect(lines[60].words[0].start).toBeCloseTo(57.0, 3);
+  });
+});
+
+
+// P0 (1.2.3) — anti-collapse без интерполяции, origin/quality, confidence
+describe('SyncWord 1.2.3 — P0 anti-collapse & quality axes', () => {
+  const yaml = [
+    '- text: one two three four',
+    '  start_ms: 10000',
+    '  end_ms: 12000',
+    '  words:',
+    "  - text: 'one'",
+    '    start_ms: 10000',
+    "  - text: 'two'",
+    '    start_ms: 10500',
+    "  - text: 'three'",
+    '    start_ms: 11000',
+    "  - text: 'four'",
+    '    start_ms: 11500',
+  ].join('\n');
+
+  it('no collapsed words: tokens > slice -> line-only with empty words', () => {
+    const parsed = parseLyricsfile(yaml);
+    const lines = buildAlignedLines(parsed, 'one two three four (one two three four)', (t) => t);
+    expect(lines.length).toBe(1);
+    expect(lines[0].origin).toBe('line-only');
+    expect(lines[0].words).toEqual([]);
+  });
+
+  it('exact line keeps timings and reports separate quality axes', () => {
+    const parsed = parseLyricsfile(yaml);
+    const lines = buildAlignedLines(parsed, 'one two three four', (t) => t);
+    expect(lines.length).toBe(1);
+    expect(lines[0].origin).toBe('exact');
+    expect(lines[0].words.length).toBe(4);
+    expect(lines[0].words[0].start).toBeCloseTo(10, 3);
+    expect(lines[0].words[3].start).toBeCloseTo(11.5, 3);
+    expect(lines[0].acousticConfidence).toBeNull();
+    expect(typeof lines[0].alignmentQuality).toBe('number');
+    expect(typeof lines[0].timingConfidence).toBe('number');
+    expect(lines[0].confidence).toBe(lines[0].timingConfidence);
+  });
+
+  it('no constant confidence=1 on words; every word has origin', () => {
+    const parsed = parseLyricsfile(yaml);
+    const lines = buildAlignedLines(parsed, 'one two three four', (t) => t);
+    for (const w of lines[0].words) {
+      expect(w.origin).toBe('exact');
+      expect(w.acousticConfidence).toBeNull();
+      expect(w.confidence).toBe(w.timingConfidence);
+    }
+  });
+
+  it('line-only entries never invent words and keep line timings from source', () => {
+    const parsed = parseLyricsfile(yaml);
+    const lines = buildAlignedLines(parsed, 'completely different text zzz', (t) => t);
+    expect(lines.length).toBe(1);
+    expect(lines[0].origin).toBe('line-only');
+    expect(lines[0].words).toEqual([]);
   });
 });

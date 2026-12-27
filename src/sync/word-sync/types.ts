@@ -6,6 +6,8 @@ export type AlignableLine = {
   text: string;
 };
 
+export type WordOrigin = 'exact' | 'dp-remapped' | 'line-only' | 'absent';
+
 export type WordTiming = {
   id: string;
   text: string;
@@ -18,6 +20,10 @@ export type WordTiming = {
   wordIndex: number;
   charStart?: number;
   charEnd?: number;
+  origin?: WordOrigin;
+  alignmentQuality?: number | null;
+  timingConfidence?: number | null;
+  acousticConfidence?: number | null;
 };
 
 export type LineTiming = {
@@ -29,6 +35,10 @@ export type LineTiming = {
   confidence?: number;
   words: WordTiming[];
   anchorTime?: number;
+  origin?: WordOrigin;
+  alignmentQuality?: number | null;
+  timingConfidence?: number | null;
+  acousticConfidence?: number | null;
 };
 
 export type SeparatorTiming = {

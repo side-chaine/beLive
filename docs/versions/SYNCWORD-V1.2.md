@@ -29,3 +29,20 @@ effectiveVocals/P5, auto-lyrics removal, P8/P4-ханки, F1/R2/engine-v3, FROZ
 - **1.2 · 2026-12-23** · LRCLIB word-timed alignment, min-hold, VOC-нормализация, C-G7; отдельный PR (не часть PitchLine 1.1).
 - **1.2.1 · 2026-12-23** · backfill LRCLIB word-sync при открытии уже загруженного трека; приоритет ai-aligner > LRCLIB; 6 тестов.
 - **1.2.2 · 2026-12-23** · Unicode-aware `textTokens` (кириллица/не-латиница в LRCLIB DP-remap), защита от пустого `alignmentData`.
+- **1.2.3 · 2026-12-27** · P0: anti-collapse без интерполяции (`origin:'absent'`/`line-only`), real quality (`alignmentQuality` + `timingConfidence`, `acousticConfidence:null`), L0–L4, `confidence` = `timingConfidence` для совместимости гейта, CSS-перенос длинных строк плашки.
+
+
+## 1.2.3 · P0 (2026-12-27)
+
+**Основание:** SW deep-dive `97c20e78…`, SW response `8274283e…`, OWNER GO-I на P0 (18:59), верификация 702_1 `P0 PASS · SANDBOX`.
+
+**Что сделано в `lrclib-word-alignment.service.ts`:**
+- anti-collapse: при `tokens.length !== slice.length` (нет доказательства 1:1) слово/строка получает `origin:'absent'` → `line-only`, `words: []`; интерполяция (`floor(wi*slice.length/tokens.length)`) удалена;
+- real quality: `alignmentQuality` + `timingConfidence` (раздельные оси, не складываются), `acousticConfidence: null`;
+- `origin` как факт: `exact | dp-remapped | line-only | absent`;
+- `confidence = timingConfidence` — совместимость с гейтом `shouldEnableWordHighlight(line.confidence)`;
+- fallback `parsed.map` помечает `origin:'exact'`, `confidence = timingConfidence`.
+
+**Проверка (worktree 7ab9676):** `tsc --noEmit` 0; `vitest run` 237 файлов / 2417 тестов PASS; CASE0 49 строк / 263 слова byte-identical; CASE2/2b/4 collapse 0; CASE4 53 строки (45 exact + 8 line-only), 0 выдуманных.
+
+**Вне 1.2.3:** offset-калибровка (P1), G2P/фонемный prior (P2), MMS (P3), детектор/F1/R2/FROZEN не тронуты.
