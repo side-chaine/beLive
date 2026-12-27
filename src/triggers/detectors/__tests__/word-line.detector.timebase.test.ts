@@ -27,7 +27,7 @@ const artifact: AlignmentResult = {
   }],
 };
 
-describe('WordLineDetector uses the VOC-corrected time base', () => {
+describe('WordLineDetector uses the word-sync time base when ready', () => {
   beforeEach(() => {
     useWordSyncStore.setState({ alignmentData: artifact, status: 'ready' });
     useMarkersStore.setState({
@@ -36,10 +36,10 @@ describe('WordLineDetector uses the VOC-corrected time base', () => {
     useLyricsStore.setState({ activeLineIndex: 2 });
   });
 
-  it('emits the first word at the shifted marker time', () => {
+  it('emits the first word at its raw start (offset 0)', () => {
     const detector = new WordLineDetector();
-    detector.tick(26.71);
-    const events = detector.tick(26.72);
+    detector.tick(25.94);
+    const events = detector.tick(25.95);
     const wordStart = events.find((e) => e.id === 'word-start');
     expect(wordStart?.metadata?.wordText).toBe('Why');
     expect(wordStart?.metadata?.wordId).toBe('lrclib-2-0');

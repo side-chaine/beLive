@@ -18,6 +18,7 @@ export type WordTiming = {
   rawLineIndex: number;
   contentLineIndex: number;
   wordIndex: number;
+  srcIndex?: number;
   charStart?: number;
   charEnd?: number;
   origin?: WordOrigin;
@@ -64,6 +65,9 @@ export type AlignmentResult = {
   mode?: AlignmentMode;
   lines: LineTiming[];
   separators?: SeparatorTiming[];
+  mappingVersion?: number;
+  timebaseSource?: 'word-sync' | 'markers';
+  calibrationOffsetSec?: number;
 };
 
 export type AlignmentAnchor = {

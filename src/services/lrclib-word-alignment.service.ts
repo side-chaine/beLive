@@ -44,7 +44,7 @@ export function parseLyricsfile(yamlText: string): ParsedLine[] {
   for (const raw of yamlText.split(/\r?\n/)) {
     if (/^- text:/.test(raw)) {
       line = {
-        text: raw.slice(raw.indexOf(':') + 1).trim().replace(/^['"]|['"]$/g, ''),
+        text: raw.slice(raw.indexOf(':') + 1).trim().replace(/^['"]|['"]$/g, '').replace(/''/g, "'"),
         start: 0,
         end: 0,
         words: [],
@@ -56,7 +56,7 @@ export function parseLyricsfile(yamlText: string): ParsedLine[] {
     if (!line) {continue;}
     if (/^\s+- text:/.test(raw)) {
       word = {
-        text: raw.slice(raw.indexOf(':') + 1).trim().replace(/^['"]|['"]$/g, ''),
+        text: raw.slice(raw.indexOf(':') + 1).trim().replace(/^['"]|['"]$/g, '').replace(/''/g, "'"),
         start: 0,
       };
       line.words.push(word);
@@ -193,6 +193,8 @@ export function buildAlignedLines(
 
   const GAP = -0.35;
   const REUSE = 0.12;
+  const ANCHOR_SIM = 0.9;
+  const MIN_BLOCK_RATIO = 0.5;
   const dp: number[][] = Array.from({ length: n + 1 }, () => new Array<number>(m + 1).fill(0));
   for (let i = 1; i <= n; i += 1) {dp[i][0] = i * GAP;}
   for (let j = 1; j <= m; j += 1) {dp[0][j] = j * GAP;}
@@ -232,88 +234,149 @@ export function buildAlignedLines(
   }
   pairs.reverse();
 
-  const groups = new Map<number, number[]>();
-  pairs.forEach(([di, lj]) => {
-    const group = groups.get(lj) ?? [];
-    group.push(di);
-    groups.set(lj, group);
-  });
+  // 1. Blocks: high-similarity pairs are anchors, everything between them is a block.
+  const blocks: Array<Array<[number, number]>> = [];
+  let cur: Array<[number, number]> = [];
+  for (const [di, lj] of pairs) {
+    const sim = lineSimilarity(display[di], parsed[lj].text);
+    if (sim >= ANCHOR_SIM) {
+      if (cur.length) { blocks.push(cur); cur = []; }
+      blocks.push([[di, lj]]);
+    } else {
+      cur.push([di, lj]);
+    }
+  }
+  if (cur.length) { blocks.push(cur); }
+
+  const normToken = (t: string) => t.replace(/'+/g, "'");
+  const range = (a: number, b: number) => {
+    const out: number[] = [];
+    for (let k = a; k < b; k += 1) { out.push(k); }
+    return out;
+  };
 
   const lines: LineTiming[] = [];
-  const pushLineOnly = (di: number, source: ParsedLine | null, sim: number, lenRatio: number) => {
-    const axes = axisScores(
-      { monotonicity: 0, uniqueness: 0, windowFit: 0, positiveDuration: 0 },
-      sim,
-      lenRatio,
-      'line-only',
-    );
+  const covered = new Set<number>();
+  const pushLineOnly = (di: number) => {
+    covered.add(di);
     lines.push({
       rawLineIndex: di,
       contentLineIndex: di,
       text: display[di],
-      start: source ? shift(source.start) : null,
-      end: source ? shift(source.end) : null,
+      start: null,
+      end: null,
       origin: 'line-only',
       confidence: undefined,
-      alignmentQuality: axes.alignmentQuality,
+      alignmentQuality: null,
       timingConfidence: null,
       acousticConfidence: null,
       words: [],
     });
   };
 
-  groups.forEach((displayIndices, lj) => {
-    const source = parsed[lj];
-    const ordered = [...displayIndices].sort((a, b) => a - b);
-    const totalTokens = ordered.reduce((sum, di) => sum + Math.max(1, textTokens(display[di]).length), 0);
-    let cursor = 0;
-    ordered.forEach((di, k) => {
-      const tokens = display[di].split(/\s+/).filter(Boolean);
-      const share = Math.max(1, textTokens(display[di]).length);
-      const take = k === ordered.length - 1
-        ? source.words.length - cursor
-        : Math.max(1, Math.round(source.words.length * share / totalTokens));
-      const slice = source.words.slice(cursor, cursor + Math.max(0, take));
-      cursor += Math.max(0, take);
-      const sim = lineSimilarity(display[di], source.text);
-      const lenRatio = tokens.length && slice.length
-        ? Math.min(tokens.length, slice.length) / Math.max(tokens.length, slice.length)
-        : 0;
-      const features = intervalFeatures(slice, shift, shift(source.start), shift(source.end));
-      const countOk = tokens.length > 0 && tokens.length === slice.length;
-      const intervalsOk = features.monotonicity === 1 && features.uniqueness === 1
-        && features.windowFit === 1 && features.positiveDuration === 1;
-      // No 1:1 interval proof: tokens get origin 'absent' and never enter highlighting.
-      const origin: WordOrigin = countOk && intervalsOk
-        ? (Math.abs(sim - 1) < 1e-9 ? 'exact' : 'dp-remapped')
-        : 'absent';
-      if (origin === 'absent') {
-        pushLineOnly(di, source, sim, lenRatio);
-        return;
+  // 2. Per block.
+  for (const blk of blocks) {
+    let ds = Array.from(new Set(blk.map(([di]) => di))).sort((a, b) => a - b);
+    let ps = Array.from(new Set(blk.map(([, lj]) => lj))).sort((a, b) => a - b);
+    if (blk.length > 1) {
+      // E1: contiguous span.
+      ds = range(ds[0], ds[ds.length - 1] + 1);
+      ps = range(ps[0], ps[ps.length - 1] + 1);
+    }
+    // F-4: zero-duration source words cannot participate in the subsequence.
+    const src: Array<{ text: string; start: number; end: number }> = [];
+    for (const pIdx of ps) {
+      for (const w of parsed[pIdx].words) {
+        if (w.end !== undefined && w.end > w.start) {
+          src.push({ text: w.text, start: w.start, end: w.end });
+        }
       }
+    }
+    const toks: string[] = [];
+    const tokLine: number[] = [];
+    for (const d of ds) {
+      for (const t of textTokens(display[d])) {
+        toks.push(t);
+        tokLine.push(d);
+      }
+    }
+    const normSrc = src.map((w) => normToken(textTokens(w.text)[0] ?? ''));
+    const normTok = toks.map((t) => normToken(t));
 
+    // 3. Greedy monotone subsequence.
+    let cursor = 0;
+    const assign = new Map<number, number>();
+    for (let qi = 0; qi < toks.length; qi += 1) {
+      for (let sj = cursor; sj < src.length; sj += 1) {
+        if (normSrc[sj] === normTok[qi]) {
+          assign.set(qi, sj);
+          cursor = sj + 1;
+          break;
+        }
+      }
+    }
+
+    if (toks.length === 0 || assign.size / toks.length < MIN_BLOCK_RATIO) {
+      for (const d of ds) { pushLineOnly(d); }
+      continue;
+    }
+
+    // 4. Per line.
+    const groups = new Map<number, number[]>();
+    for (let qi = 0; qi < toks.length; qi += 1) {
+      const d = tokLine[qi];
+      const group = groups.get(d) ?? [];
+      group.push(qi);
+      groups.set(d, group);
+    }
+
+    for (const d of ds) {
+      const qis = groups.get(d) ?? [];
+      if (!qis.length || qis.some((qi) => !assign.has(qi))) {
+        pushLineOnly(d);
+        continue;
+      }
+      const sliceWords = qis.map((qi) => src[assign.get(qi) as number]);
+      let sim = 0;
+      for (const pIdx of ps) {
+        sim = Math.max(sim, lineSimilarity(display[d], parsed[pIdx].text));
+      }
+      const lenRatio = qis.length && sliceWords.length
+        ? Math.min(qis.length, sliceWords.length) / Math.max(qis.length, sliceWords.length)
+        : 0;
+      const origin: WordOrigin = (sim === 1 && qis.length === src.length)
+        ? 'exact'
+        : 'dp-remapped';
+      const features = intervalFeatures(
+        sliceWords,
+        shift,
+        shift(parsed[ps[0]].start),
+        shift(parsed[ps[ps.length - 1]].end),
+      );
       const axes = axisScores(features, sim, lenRatio, origin);
-      const words = tokens.map<WordTiming>((text, wi) => {
-        const timing = slice[wi];
+      const words = qis.map<WordTiming>((qi, wi) => {
+        const sj = assign.get(qi) as number;
         return {
-          id: `lrclib-${di}-${wi}`,
-          text,
-          start: shift(timing.start),
-          end: shift(timing.end ?? timing.start),
-          rawLineIndex: di,
-          contentLineIndex: di,
+          id: `lrclib-${d}-${wi}`,
+          text: toks[qi],
+          start: shift(src[sj].start),
+          end: shift(src[sj].end),
+          rawLineIndex: d,
+          contentLineIndex: d,
           wordIndex: wi,
           origin,
+          srcIndex: sj,
           confidence: axes.timingConfidence ?? undefined,
           alignmentQuality: axes.alignmentQuality,
           timingConfidence: axes.timingConfidence,
           acousticConfidence: null,
         };
       });
+      covered.add(d);
       lines.push({
-        rawLineIndex: di,
-        contentLineIndex: di,
-        text: display[di],
+        rawLineIndex: d,
+        contentLineIndex: d,
+        text: display[d],
         start: words[0].start,
         end: words[words.length - 1].end,
         origin,
@@ -323,15 +386,14 @@ export function buildAlignedLines(
         acousticConfidence: null,
         words,
       });
-    });
-  });
-
-  // Display lines without a DP pair stay in the result as line-only entries.
-  const paired = new Set<number>();
-  groups.forEach((displayIndices) => displayIndices.forEach((di) => paired.add(di)));
-  for (let di = 0; di < n; di += 1) {
-    if (!paired.has(di)) { pushLineOnly(di, null, 0, 0); }
+    }
   }
+
+  // 5. Display lines without a record stay as honest line-only entries.
+  for (let di = 0; di < n; di += 1) {
+    if (!covered.has(di)) { pushLineOnly(di); }
+  }
+  // 6.
   return lines.sort((a, b) => a.rawLineIndex - b.rawLineIndex);
 }
 
@@ -357,6 +419,7 @@ export function remapLrclibArtifact(
     ...alignment,
     lines,
     providerVersion: `${alignment.providerVersion ?? 'lrclib'}+remap2`,
+    mappingVersion: 2,
   };
 }
 
@@ -456,6 +519,7 @@ export async function fetchLrclibWordAlignment(
       providerVersion: `lrclib-id:${data.id ?? 'unknown'}`,
       mode: 'word-timed',
       lines,
+      mappingVersion: 2,
     };
   } catch (err) {
     console.warn('[LrclibWordSync] fetch failed:', (err as Error)?.message);

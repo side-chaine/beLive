@@ -30,6 +30,7 @@ effectiveVocals/P5, auto-lyrics removal, P8/P4-ханки, F1/R2/engine-v3, FROZ
 - **1.2.1 · 2026-12-23** · backfill LRCLIB word-sync при открытии уже загруженного трека; приоритет ai-aligner > LRCLIB; 6 тестов.
 - **1.2.2 · 2026-12-23** · Unicode-aware `textTokens` (кириллица/не-латиница в LRCLIB DP-remap), защита от пустого `alignmentData`.
 - **1.2.3 · 2026-12-27** · P0: anti-collapse без интерполяции (`origin:'absent'`/`line-only`), real quality (`alignmentQuality` + `timingConfidence`, `acousticConfidence:null`), L0–L4, `confidence` = `timingConfidence` для совместимости гейта, CSS-перенос длинных строк плашки.
+- **1.2.4 · 2026-12-27** · P0.1 mapping (anchors + monotone subsequence + E1), F-1 YAML-unescape, F-4 zero-duration filter, единая таймбаза word-sync, миграция `mappingVersion: 2`.
 
 
 ## 1.2.3 · P0 (2026-12-27)
@@ -46,3 +47,15 @@ effectiveVocals/P5, auto-lyrics removal, P8/P4-ханки, F1/R2/engine-v3, FROZ
 **Проверка (worktree 7ab9676):** `tsc --noEmit` 0; `vitest run` 237 файлов / 2417 тестов PASS; CASE0 49 строк / 263 слова byte-identical; CASE2/2b/4 collapse 0; CASE4 53 строки (45 exact + 8 line-only), 0 выдуманных.
 
 **Вне 1.2.3:** offset-калибровка (P1), G2P/фонемный prior (P2), MMS (P3), детектор/F1/R2/FROZEN не тронуты.
+
+## 1.2.4 · P0.1 mapping + единая таймбаза (2026-12-27)
+
+**Что сделано:**
+- P0.1 `buildAlignedLines`: блоки по якорям (`ANCHOR_SIM = 0.9`), contiguous span E1 для блоков длиннее 1, жадный монотонный subsequence display-токенов по словам источника (`MIN_BLOCK_RATIO = 0.5`), нормализация апострофов (`normToken`), строгое «все токены смапились» (иначе `line-only`), `origin = exact | dp-remapped`, `srcIndex` у слова, `start/end = null` у `line-only` (F-3).
+- F-1: YAML-unescape `'' -> '` в `parseLyricsfile` (строка `- text:` и слово).
+- F-4: фильтр слов источника с `end <= start` до subsequence.
+- `mappingVersion: 2` в `fetchLrclibWordAlignment` (aligned и fallback) и `remapLrclibArtifact`; миграция старых артефактов в `track.loader.ts` (`needsMappingMigration`).
+- Единая таймбаза: `getLineTimeOffset` → 0 при `status === 'ready'` / `timebaseSource === 'word-sync'`; новый `getLineStartTime`; детектор `lyrics-events` и `resolveLineByTime` (`position-sync`) используют `effectiveLineStarts` (words[0].start → marker fallback → монотонная склейка `eff[i] = max(eff[i], prev + 1e-3)`).
+- Типы: аддитивные `WordTiming.srcIndex?`, `AlignmentResult.mappingVersion? / timebaseSource? / calibrationOffsetSec?`.
+
+**Проверка (worktree 7ab9676, ветка feat/syncword-1.2.4):** `tsc --noEmit` 0; `vitest run` PASS; `vite build` 0; `git diff --check` 0; harness 702_1: FTI_LIVE 256 слов (exact 29 / dp-remapped 13), FTI_BRIDGE 123.083/124.968, BTH_CASE0 49/263 mismatch 0, WORD27_HONEST 6932 (line-only 5), WORD27_PLAIN 6234 (line-only 72), collapse 0.
