@@ -32,6 +32,9 @@ export interface AliasEntry {
 
 /** Текущая версия taxonomy. Инкрементировать при изменении схемы полей блока. */
 export const TAXONOMY_VERSION = 1;
+/** Версия продукта «Загрузка TrackMap»: алгоритм построения lineIndices/блоков.
+ *  1.3 — repaired-seam (c36) + оффлайн-миграция переплетённых блоков. */
+export const TRACKMAP_VERSION = 1.3;
 
 export const ROLE_MAP: Record<BlockType, BlockRole> = {
   intro: 'core',

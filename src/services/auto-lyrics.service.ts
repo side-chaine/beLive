@@ -7,7 +7,7 @@ import { parseTaggedLyrics } from '../blocks/parser/tagged-lyrics.parser';
 import type { DetectedBlock } from '../blocks/parser/tagged-lyrics.parser';
 import type { PersistedSyncMarker, PersistedTextBlock } from '../types/persistence.types';
 import { computeLocalStopWords } from '../utils/block-utils';
-import { TAXONOMY_VERSION } from '../blocks/parser/block-taxonomy';
+import { TAXONOMY_VERSION, TRACKMAP_VERSION } from '../blocks/parser/block-taxonomy';
 import { runC36Gate } from '../blocks/c36/wiring.js';
 
 // ── Types ──────────────────────────────────────────────
@@ -386,6 +386,7 @@ export function blockFirstLineSync(
       instrument: block.instrument,
       reviewRequired: block.reviewRequired,
       taxonomyVersion: TAXONOMY_VERSION,
+      trackMapVersion: TRACKMAP_VERSION,
       // @ts-expect-error — diagnostic field, not in PersistedTextBlock
       _expectedLines: contentLines.length,
     });
@@ -1755,6 +1756,7 @@ export function detectedBlocksToPersistedBlocks(
       instrument: block.instrument,
       reviewRequired: block.reviewRequired,
       taxonomyVersion: TAXONOMY_VERSION,
+      trackMapVersion: TRACKMAP_VERSION,
     });
   }
 

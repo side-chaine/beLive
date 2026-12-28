@@ -30,6 +30,7 @@ export interface SavedBlock {
   delivery?: string;        // 'sing', 'rap', 'spoken', 'scream', 'whisper'
   reviewRequired?: boolean;
   taxonomyVersion?: number;
+  trackMapVersion?: number;
 }
 
 /** Config entry for each block type */

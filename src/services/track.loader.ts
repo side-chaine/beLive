@@ -13,6 +13,7 @@ import { effectiveVocals } from './effective-vocals';
 import { useStemStore } from '../stem/stem.store';
 import { ENGINE_MODE } from '../engine-mode';
 import { autoApplyLrcAtLoad } from './auto-lyrics.service';
+import { TRACKMAP_VERSION } from '../blocks/parser/block-taxonomy';
 
 export interface LoadTrackOptions {
   autoplay?: boolean;
@@ -115,8 +116,30 @@ export async function loadTrack(index: number, opts: LoadTrackOptions = {}): Pro
         loadPath: (track.blocksData as any[])?.length > 0 && ld ? 'loadImportedBlocks' : 'reloadLyrics',
       });
     }
+    // Загрузка TrackMap v1.3: оффлайн-миграция устаревших blocksData
+    let effectiveBlocks = track.blocksData;
+    try {
+      const { migrateTrackMapBlocks } = await import('./trackmap-migration.service');
+      const mig = migrateTrackMapBlocks(
+        track.blocksData,
+        track.lyricsOriginalContent,
+        track.syncMarkers,
+      );
+      if (mig?.migrated) {
+        effectiveBlocks = mig.blocks;
+        const { updateTrackField } = await import('./idb.service');
+        await updateTrackField(track.id, { blocksData: effectiveBlocks });
+        if (import.meta.env.DEV) {
+          console.log(`[TrackMap] v${TRACKMAP_VERSION} migrated: ${mig.reason}`);
+        }
+      } else if (mig && import.meta.env.DEV) {
+        console.log(`[TrackMap] migration skipped: ${mig.reason}`);
+      }
+    } catch (e) {
+      console.warn('[TrackMap] migration failed:', e);
+    }
     if (track.blocksData?.length > 0 && ld) {
-      await ld.loadImportedBlocks(track.blocksData, lyrics, false);
+      await ld.loadImportedBlocks(effectiveBlocks, lyrics, false);
     } else if (ld) {
       await ld.reloadLyrics(lyrics, track.duration, false);
     }
