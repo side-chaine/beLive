@@ -13,8 +13,32 @@ import { eventBus } from '../event-bus'
 import { EventBusChannel, Subscription } from '../types'
 import { useLyricsStore } from '../../../stores/lyrics.store'
 import { useMarkersStore } from '../../../stores/markers.store'
+import { useWordSyncStore } from '../../../stores/wordSync.store'
 import { getPlaybackVisualScheduler } from '../../../playback'
 import type { PlaybackVisualFrameDetector, PlaybackVisualFrameWriter } from '../../../playback'
+
+/** Effective line starts for the word-sync ready timebase (monotone, gaps filled). */
+export function effectiveLineStarts(markers: any[], lineCount: number): number[] {
+  const ws = useWordSyncStore.getState()
+  const eff: Array<number | null> = new Array(lineCount).fill(null)
+  for (let i = 0; i < lineCount; i++) {
+    const t = ws.getLineStartTime(i)
+    if (typeof t === 'number' && Number.isFinite(t)) {eff[i] = t}
+  }
+  // fallback: marker of this line
+  for (const m of markers) {
+    if (m.markerType === 'M2' || m.lineIndex < 0 || m.lineIndex >= lineCount) {continue}
+    if (eff[m.lineIndex] == null && Number.isFinite(m.time)) {eff[m.lineIndex] = m.time}
+  }
+  // monotonicity + gap fill
+  let prev = -Infinity
+  for (let i = 0; i < lineCount; i++) {
+    if (eff[i] == null) {eff[i] = prev === -Infinity ? 0 : prev}
+    if ((eff[i] as number) <= prev) {eff[i] = prev + 1e-3}
+    prev = eff[i] as number
+  }
+  return eff as number[]
+}
 
 export function initLyricsEvents(): () => void {
   const subs: Subscription[] = []
@@ -43,6 +67,16 @@ export function initLyricsEvents(): () => void {
       const lines = useLyricsStore.getState().lines
       if (!Array.isArray(markers) || !Array.isArray(lines)) {
         frameActiveLineIndex = -1
+        return
+      }
+
+      // Word-sync ready: single timebase from effective line starts
+      const ws = useWordSyncStore.getState()
+      if (ws.status === 'ready' && ws.alignmentData?.lines?.length) {
+        const eff = effectiveLineStarts(markers, lines.length)
+        let best = -1
+        for (let idx = 0; idx < lines.length; idx++) {if (eff[idx] <= time) {best = idx}}
+        frameActiveLineIndex = best
         return
       }
 

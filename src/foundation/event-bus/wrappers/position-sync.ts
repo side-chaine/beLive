@@ -12,6 +12,8 @@ import { EventBusChannel } from '../types'
 import { useAudioStore } from '../../../stores/audio.store'
 import { useLyricsStore } from '../../../stores/lyrics.store'
 import { useMarkersStore } from '../../../stores/markers.store'
+import { useWordSyncStore } from '../../../stores/wordSync.store'
+import { effectiveLineStarts } from './lyrics-events'
 import { getTransport } from '../../../audio/engine-v3'
 
 const POLL_INTERVAL_MS = 100 // 10Hz
@@ -23,6 +25,15 @@ function resolveLineByTime(t: number): number {
   // трека (GUARD: "old markers vs new lines"), из-за чего resolveLineByTime возвращал -1 и
   // activeLineIndex не обновлялся после сика. M2-маркеры пропускаем (parity с detector).
   const markers = (useMarkersStore.getState().markers ?? []) as any[]
+  const ws = useWordSyncStore.getState()
+  if (ws.status === 'ready' && ws.alignmentData?.lines?.length) {
+    const lines = useLyricsStore.getState().lines
+    const n = Array.isArray(lines) ? lines.length : 0
+    const eff = effectiveLineStarts(markers, n)
+    let best = -1
+    for (let i = 0; i < n; i++) {if (eff[i] <= t) {best = i}}
+    return best
+  }
   let bestLine = -1
   let bestTime = -Infinity
   for (const m of markers) {

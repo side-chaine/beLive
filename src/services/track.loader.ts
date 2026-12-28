@@ -513,7 +513,9 @@ export async function loadTrack(index: number, opts: LoadTrackOptions = {}): Pro
       // SyncWord 1.2.1: backfill LRCLIB word-sync for tracks loaded without a
       // valid alignment cache and without our ai-aligner artifact. Fire-and-forget
       // like VOC (Step 11a.5); race-guarded by load epoch + active track id.
-      if (wsResult.status !== 'ready' && cachedAlignment?.source !== 'ai-aligner') {
+      const needsMappingMigration = cachedAlignment?.provider === 'lrclib-word-timed'
+        && cachedAlignment?.mappingVersion !== 2;
+      if ((wsResult.status !== 'ready' || needsMappingMigration) && cachedAlignment?.source !== 'ai-aligner') {
         const backfillTrackId = track.id;
         void (async () => {
           const { backfillLrclibWordSync } = await import('./lrclib-word-backfill.service');

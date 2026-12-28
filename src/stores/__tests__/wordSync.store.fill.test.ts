@@ -83,11 +83,17 @@ describe('getLineTimeOffset — VOC-corrected markers vs raw word timings', () =
 
   afterEach(() => useMarkersStore.setState({ markers: [] }));
 
-  it('uses the VOC delta and selects the first word at the shifted marker time', () => {
+  it('returns zero when status is ready (single word-sync timebase)', () => {
+    const offset = useWordSyncStore.getState().getLineTimeOffset(2);
+    expect(offset).toBe(0);
+    expect(useWordSyncStore.getState().getFillWordForLine(2, 26.72)?.text).toBe('uptight');
+  });
+
+  it('keeps legacy VOC marker delta when status is not ready', () => {
+    useWordSyncStore.setState({ status: 'missing' });
     const offset = useWordSyncStore.getState().getLineTimeOffset(2);
     expect(offset).toBeCloseTo(0.77, 3);
     expect(useWordSyncStore.getState().getFillWordForLine(2, 26.72 - offset)?.text).toBe('Why');
-    expect(useWordSyncStore.getState().getFillWordForLine(2, 26.72)?.text).toBe('uptight');
   });
 
   it('returns zero and keeps legacy behaviour when the line has no marker', () => {

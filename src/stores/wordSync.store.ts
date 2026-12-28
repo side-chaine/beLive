@@ -42,6 +42,7 @@ interface WordSyncState {
   getActiveWordForLine: (rawLineIndex: number, currentTime: number) => WordTiming | null;
   getFillWordForLine: (rawLineIndex: number, currentTime: number) => WordTiming | null;
   getLineTimeOffset: (rawLineIndex: number) => number;
+  getLineStartTime: (rawLineIndex: number) => number | null;
 }
 
 export const useWordSyncStore = create<WordSyncState>((set, get) => ({
@@ -137,7 +138,9 @@ export const useWordSyncStore = create<WordSyncState>((set, get) => ({
    * Rehearsal and SyncEditor select the right word without mutating the artifact.
    */
   getLineTimeOffset: (rawLineIndex) => {
-    const line = get().getLineTiming(rawLineIndex);
+    const st = get();
+    if (st.status === 'ready' || st.alignmentData?.timebaseSource === 'word-sync') { return 0; }
+    const line = st.getLineTiming(rawLineIndex);
     if (!line?.words?.length) {return 0;}
     const markers = useMarkersStore.getState().markers as Array<{
       lineIndex: number; time: number; markerType?: string;
@@ -149,5 +152,11 @@ export const useWordSyncStore = create<WordSyncState>((set, get) => ({
     if (!marker) {return 0;}
     const delta = marker.time - line.words[0].start;
     return Number.isFinite(delta) && Math.abs(delta) <= 3 ? delta : 0;
+  },
+
+  getLineStartTime: (rawLineIndex) => {
+    const line = get().getLineTiming(rawLineIndex);
+    if (!line || line.origin === 'line-only' || !line.words?.length) { return null; }
+    return line.words[0].start;
   },
 }));
