@@ -25,6 +25,7 @@ export interface PersistedTextBlock {
   delivery?: string;           // 'sing', 'rap', 'spoken', 'scream', 'whisper'
   reviewRequired?: boolean;
   taxonomyVersion?: number;    // для lazy migration
+  trackMapVersion?: number;   // версия алгоритма «Загрузка TrackMap» для lazy offline-миграции
 }
 
 /**

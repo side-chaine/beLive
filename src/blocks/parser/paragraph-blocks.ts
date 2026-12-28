@@ -5,6 +5,8 @@
 /** Ведущие bracket-метки: [Testo di «…»], [ti:…], [ar:…] — метаданные, не лирика. */
 const BRACKET_PREFIX_RE = /^(?:\[[^\]]*\]\s*)+/;
 
+import { TRACKMAP_VERSION } from './block-taxonomy';
+
 /** LRC-тайминг вида [mm:ss] / [mm:ss.xx] ⇒ это не song-text. */
 const LRC_TIMESTAMP_RE = /\[\d{1,3}:\d{2}/;
 
@@ -14,6 +16,7 @@ export interface ParagraphBlock {
   name: string;
   type: string;
   lineIndices: number[];
+  trackMapVersion?: number;
 }
 
 /**
@@ -101,6 +104,7 @@ export function buildParagraphBlocks(sourceText: string, lineSpace: string[]): P
       name: type === 'chorus' ? `Припев ${counters.chorus}` : `Куплет ${counters.verse}`,
       type,
       lineIndices,
+      trackMapVersion: TRACKMAP_VERSION,
     });
   }
 
