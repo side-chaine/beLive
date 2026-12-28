@@ -23,18 +23,18 @@ export function effectiveLineStarts(markers: any[], lineCount: number): number[]
   const eff: Array<number | null> = new Array(lineCount).fill(null)
   for (let i = 0; i < lineCount; i++) {
     const t = ws.getLineStartTime(i)
-    if (typeof t === 'number' && Number.isFinite(t)) eff[i] = t
+    if (typeof t === 'number' && Number.isFinite(t)) {eff[i] = t}
   }
   // fallback: marker of this line
   for (const m of markers) {
-    if (m.markerType === 'M2' || m.lineIndex < 0 || m.lineIndex >= lineCount) continue
-    if (eff[m.lineIndex] == null && Number.isFinite(m.time)) eff[m.lineIndex] = m.time
+    if (m.markerType === 'M2' || m.lineIndex < 0 || m.lineIndex >= lineCount) {continue}
+    if (eff[m.lineIndex] == null && Number.isFinite(m.time)) {eff[m.lineIndex] = m.time}
   }
   // monotonicity + gap fill
   let prev = -Infinity
   for (let i = 0; i < lineCount; i++) {
-    if (eff[i] == null) eff[i] = prev === -Infinity ? 0 : prev
-    if ((eff[i] as number) <= prev) eff[i] = prev + 1e-3
+    if (eff[i] == null) {eff[i] = prev === -Infinity ? 0 : prev}
+    if ((eff[i] as number) <= prev) {eff[i] = prev + 1e-3}
     prev = eff[i] as number
   }
   return eff as number[]
@@ -75,7 +75,7 @@ export function initLyricsEvents(): () => void {
       if (ws.status === 'ready' && ws.alignmentData?.lines?.length) {
         const eff = effectiveLineStarts(markers, lines.length)
         let best = -1
-        for (let idx = 0; idx < lines.length; idx++) if (eff[idx] <= time) best = idx
+        for (let idx = 0; idx < lines.length; idx++) {if (eff[idx] <= time) {best = idx}}
         frameActiveLineIndex = best
         return
       }

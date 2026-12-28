@@ -31,7 +31,7 @@ function resolveLineByTime(t: number): number {
     const n = Array.isArray(lines) ? lines.length : 0
     const eff = effectiveLineStarts(markers, n)
     let best = -1
-    for (let i = 0; i < n; i++) if (eff[i] <= t) best = i
+    for (let i = 0; i < n; i++) {if (eff[i] <= t) {best = i}}
     return best
   }
   let bestLine = -1

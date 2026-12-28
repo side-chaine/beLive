@@ -83,7 +83,7 @@ describe('SyncWord 1.2.4 — single timebase selectors', () => {
       ],
     });
     const eff = effectiveLineStarts(
-      useMarkersStore.getState().markers as any[],
+      useMarkersStore.getState().markers,
       4,
     );
     expect(eff.length).toBe(4);
@@ -91,6 +91,6 @@ describe('SyncWord 1.2.4 — single timebase selectors', () => {
     expect(eff[1]).toBe(15); // marker fallback for line-only line
     expect(eff[2]).toBeCloseTo(15.001, 6); // word start 8 clamped above previous
     expect(eff[3]).toBeCloseTo(15.002, 6); // gap filled monotonically
-    for (let i = 1; i < eff.length; i++) expect(eff[i]).toBeGreaterThan(eff[i - 1]);
+    for (let i = 1; i < eff.length; i++) {expect(eff[i]).toBeGreaterThan(eff[i - 1]);}
   });
 });
