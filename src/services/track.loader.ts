@@ -121,12 +121,12 @@ export async function loadTrack(index: number, opts: LoadTrackOptions = {}): Pro
     try {
       const { migrateTrackMapBlocks } = await import('./trackmap-migration.service');
       const mig = migrateTrackMapBlocks(
-        track.blocksData as any,
+        track.blocksData,
         track.lyricsOriginalContent,
-        track.syncMarkers as any,
+        track.syncMarkers,
       );
       if (mig?.migrated) {
-        effectiveBlocks = mig.blocks as any;
+        effectiveBlocks = mig.blocks;
         const { updateTrackField } = await import('./idb.service');
         await updateTrackField(track.id, { blocksData: effectiveBlocks });
         if (import.meta.env.DEV) {
