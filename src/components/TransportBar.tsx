@@ -18,6 +18,10 @@ export function TransportBar() {
   const duration = useAudioStore((s) => s.duration);
   const mode = useModeStore((s) => s.mode);
   const trackRef = useRef<HTMLDivElement>(null);
+  /** A.E.v.3: клик-в-seek считается по геометрии САМОЙ полосы прогресса,
+   *  а не всего бара (в бар входит подпись времени справа — из-за неё
+   *  в конце полосы ratio занижался и seek уезжал назад). */
+  const barRef = useRef<HTMLDivElement>(null);
 
   const color = MODE_COLORS[mode] || '#fff';
   const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
@@ -32,8 +36,10 @@ export function TransportBar() {
     (e: React.MouseEvent<HTMLDivElement>) => {
       // Interrupt practice first if active, then seek
       interruptPracticeSession(() => {
-        if (!trackRef.current || duration === 0) {return;}
-        const rect = trackRef.current.getBoundingClientRect();
+        const bar = barRef.current ?? trackRef.current;
+        if (!bar || duration === 0) {return;}
+        const rect = bar.getBoundingClientRect();
+        if (rect.width <= 0) {return;}
         const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
         const newTime = ratio * duration;
         const transport = getTransport();
@@ -76,6 +82,8 @@ export function TransportBar() {
     >
       {/* Progress track */}
       <div
+        ref={barRef}
+        data-testid="transport-progress-track"
         style={{
           flex: 1,
           height: 3,

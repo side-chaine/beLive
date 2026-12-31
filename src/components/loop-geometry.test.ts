@@ -9,8 +9,12 @@ import {
   wagonOfLine,
   xEnd,
   xStart,
+  loopClearPosition,
   LOOP_CAP,
+  LOOP_CLEAR_SIZE,
+  LOOP_CLEAR_WALL_GAP,
   LOOP_GAP,
+  LOOP_HANDLE_HIT_W,
   LOOP_PAD,
   type WagonSpan,
 } from './loop-geometry';
@@ -176,5 +180,32 @@ describe('loop-geometry · вертикальные границы', () => {
 
   it('пустой регион отдаёт нули, а не Infinity', () => {
     expect(regionBounds(SPANS, 100, 200)).toEqual({ top: 0, bottom: 0 });
+  });
+});
+
+
+describe('loop-geometry · ✕ «снять петлю» отодвинут от стенки скобки', () => {
+  const shape = { x: 10, y: 5, w: 260, h: 54 };
+
+  it('правый край ✕ не заходит в зону захвата правой вертикали (нижняя «по строкам» свободна)', () => {
+    const { left, top } = loopClearPosition(shape);
+    const rightEdge = left + LOOP_CLEAR_SIZE;
+    const rightZoneLeft = shape.x + shape.w - LOOP_HANDLE_HIT_W / 2;
+    expect(rightEdge).toBeLessThanOrEqual(rightZoneLeft - LOOP_CLEAR_WALL_GAP + 1e-6);
+    // по вертикали ✕ остаётся в нижней части скобки
+    expect(top).toBeGreaterThan(shape.y + shape.h / 2);
+    expect(top + LOOP_CLEAR_SIZE).toBeLessThanOrEqual(shape.y + shape.h);
+  });
+
+  it('✕ едет вместе со скобкой при частичном захвате (сдвиг shapes[0].w → сдвиг left на ту же величину)', () => {
+    const a = loopClearPosition(shape);
+    const b = loopClearPosition({ ...shape, w: shape.w - 60 });
+    expect(a.left - b.left).toBeCloseTo(60, 6);
+    expect(a.top).toBe(b.top);
+  });
+
+  it('на очень узком регионе ✕ не переходит за левую зону захвата', () => {
+    const { left } = loopClearPosition({ x: 10, y: 5, w: 12, h: 54 });
+    expect(left).toBeGreaterThanOrEqual(10 + LOOP_HANDLE_HIT_W / 2 + 2);
   });
 });

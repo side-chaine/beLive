@@ -12,16 +12,7 @@ interface SubSegmentRowProps {
   weights?: (number | null)[] | null;
   isActive: boolean;
   activeSubIdx: number;
-  /** Блок целиком в петле — тогда у суб-блоков доступны кнопки +/−. */
-  inLoopBlock: boolean;
-  loopSubBlockKeys: string[];
-  /** Края непрерывного пробега петли по суб-блокам — только они съёмные. */
-  firstSubKey: string | null;
-  lastSubKey: string | null;
-  /** Суб-блоки сразу за пробегом — на них показываем «+» (расширить). */
-  adjacentSubKeys: Set<string>;
   onSubClick: (block: TextBlock, subFirstLineIndex: number) => void;
-  onToggleSub: (block: TextBlock, subIndex: number) => void;
 }
 
 /**
@@ -41,15 +32,9 @@ export function SubSegmentRow({
   weights,
   isActive,
   activeSubIdx,
-  inLoopBlock,
-  loopSubBlockKeys,
-  firstSubKey,
-  lastSubKey,
-  adjacentSubKeys,
   onSubClick,
-  onToggleSub,
 }: SubSegmentRowProps) {
-  if (subBlocks.length <= 1) return null;
+  if (subBlocks.length <= 1) {return null;}
 
   // Ширина ∝ времени — только если ВСЕ веса известны (иначе смешаем единицы).
   const byTime = !!weights && weights.length === subBlocks.length &&
@@ -58,13 +43,7 @@ export function SubSegmentRow({
   return (
     <div className={styles.subSegments}>
       {subBlocks.map((sub, si) => {
-        const key = `${block.id}:${si}`;
         const active = isActive && si === activeSubIdx;
-        const inSubLoop = loopSubBlockKeys.includes(key);
-        // Только крайние суб-блоки пробега петли съёмные (как и у вагонов):
-        // середина не удаляется — стор сам откажет. «+» — только на соседях.
-        const showMinus = inSubLoop && (key === firstSubKey || key === lastSubKey);
-        const showPlus = !inSubLoop && adjacentSubKeys.has(key);
         const flex = byTime ? weights![si]! : sub.lineIndices.length;
         return (
           <div
@@ -75,10 +54,6 @@ export function SubSegmentRow({
             <div
               className={styles.subSegment}
               data-sub-active={active || undefined}
-              /* 708 / 07.11 · шаг 3: data-in-loop носят ТОЛЬКО вагоны.
-                 Иначе useLoopContourGeometry собирал подблоки в геометрию =>
-                 4 контура вместо одного и разрыв пробега по nextElementSibling. */
-              data-sub-in-loop={inSubLoop || undefined}
               onClick={(e) => {
                 e.stopPropagation();
                 onSubClick(block, sub.lineIndices[0]);
@@ -90,21 +65,6 @@ export function SubSegmentRow({
                 </span>
               )}
             </div>
-            {inLoopBlock && (showMinus || showPlus) && (
-              <span
-                role="button"
-                tabIndex={0}
-                className={styles.subLoopToggle}
-                data-active={showMinus || undefined}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onToggleSub(block, si);
-                }}
-                title={showMinus ? 'Remove from loop' : 'Add to loop'}
-              >
-                {showMinus ? '−' : '+'}
-              </span>
-            )}
           </div>
         );
       })}

@@ -233,6 +233,37 @@ export function rightBracket(
   );
 }
 
+/** Ширина зоны захвата скобки (.loopZone: 20px, translateX(-50%) → ±10 от вертикали). */
+export const LOOP_HANDLE_HIT_W = 20;
+/** Размер кнопки «снять петлю» (.loopClear). */
+export const LOOP_CLEAR_SIZE = 14;
+/** Зазор между правым краем ✕ и зоной захвата (с запасом на hover scale(1.15)). */
+export const LOOP_CLEAR_WALL_GAP = 6;
+
+/**
+ * Позиция кнопки «снять петлю целиком» в координатах контура.
+ *
+ * 🔴 Зачем отодвигать от стенки: ✕ (z-index 5) раньше стоял в углу скобки,
+ * прямо поверх НИЖНЕЙ зоны захвата «по строкам» (.loopZone, z-index 4) —
+ * при тяге скобки снизу срабатывал clearLoop() вместо перетаскивания.
+ * Теперь правый край ✕ отстоит от вертикали на half(20) + gap(6) = 16px,
+ * обе зоны захвата (шаг сверху / строки снизу) свободны.
+ * Кнопка по-прежнему в координатах shapes[0], поэтому при частичном захвате
+ * едет вместе со скобкой, а не остаётся в конце вагона.
+ */
+export function loopClearPosition(shape: {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}): { left: number; top: number } {
+  const halfHit = LOOP_HANDLE_HIT_W / 2;
+  const rightClear = shape.x + shape.w - halfHit - LOOP_CLEAR_WALL_GAP - LOOP_CLEAR_SIZE;
+  // не пускаем ✕ за левую зону захвата на очень узком регионе
+  const left = Math.max(shape.x + halfHit + 2, rightClear);
+  return { left, top: shape.y + shape.h - 15 };
+}
+
 /**
  * Доля подблока, попавшая в регион [startLine, endLine] (включительно).
  * Возвращает {from, to} в процентах ширины подблока — ровно то, что просил

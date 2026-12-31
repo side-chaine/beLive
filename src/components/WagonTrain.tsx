@@ -1,4 +1,4 @@
-import { useMemo, useRef, useEffect, useCallback, type CSSProperties } from 'react';
+import { useMemo, useRef, useEffect, useCallback, useState, type CSSProperties } from 'react';
 import { useBlocksStore } from '../stores/blocks.store';
 import { useMarkersStore } from '../stores/markers.store';
 import { useLyricsStore } from '../stores/lyrics.store';
@@ -16,12 +16,13 @@ import { interruptPracticeSession } from '../exercises/exercise.interruption';
 import { useTrackMapStore } from '../trackmap/trackmap.store';
 import { useTrackMapFx } from '../trackmap/use-trackmap-fx';
 import { useLoopGeometry, buildLoopShapes, handlesOf } from './useLoopContourGeometry';
-import { subFill } from './loop-geometry';
+import { subFill, loopClearPosition } from './loop-geometry';
 import { useLoopDrag } from './useLoopDrag';
 import { LoopContour } from './LoopContour';
 import { LoopHandles } from './LoopHandles';
 import { LoopRuler } from './LoopRuler';
 import { SubSegmentRow } from './SubSegmentRow';
+import { decideLoopClick } from './loopClickPolicy';
 
 /** 00:21 · ВРЕМЕННЫЙ отладочный бейдж: печатает на вагоне region / cutL / cutR
  *  и наличие геометрии. Чтобы понять, почему маска не режет родной свет,
@@ -54,7 +55,6 @@ export function WagonTrain() {
     ? 'square' : 'all';
   const rootRef = useRef<HTMLDivElement>(null);
   const loopBlockIds = useLoopStore(s => s.loopBlockIds);
-  const loopSubBlockKeys = useLoopStore(s => s.loopSubBlockKeys);
   const loopStartLine = useLoopStore(s => s.loopStartLine);
   const loopEndLine = useLoopStore(s => s.loopEndLine);
   const isLooping = useLoopStore(s => s.isLooping);
@@ -79,7 +79,7 @@ export function WagonTrain() {
       const subs = subBlocksOf(b, lines, MAX_SUB_BLOCK_LINES);
       for (let i = 1; i < subs.length; i++) {
         const first = subs[i].lineIndices[0];
-        if (typeof first === 'number') out.push(first);
+        if (typeof first === 'number') {out.push(first);}
       }
     }
     return out;
@@ -108,7 +108,7 @@ export function WagonTrain() {
   const handles = useMemo(() => handlesOf(shapes), [shapes]);
 
   const magnetX = useMemo(() => {
-    if (!drag.grab) return null;
+    if (!drag.grab) {return null;}
     const h = handles.find(x => x.side === drag.grab!.side);
     return h ? h.x : null;
   }, [handles, drag.grab]);
@@ -126,7 +126,7 @@ export function WagonTrain() {
       const pinned = useTakesStore.getState().pinnedBlockId;
       if (pinned) {
         const held = blocks.find(b => b.id === pinned);
-        if (held) return held;
+        if (held) {return held;}
       }
       return getActiveBlock(activeLineIndex, blocks);
     },
@@ -134,9 +134,32 @@ export function WagonTrain() {
   );
 
   const activeSubBlockIndex = useMemo(() => {
-    if (!activeBlock) return -1;
+    if (!activeBlock) {return -1;}
     return getActiveSubBlockIndex(activeLineIndex, activeBlock, MAX_SUB_BLOCK_LINES, lines);
   }, [activeLineIndex, activeBlock]);
+
+  /* A.E.v.3 · 30.12: клик по блоку ВНЕ активной петли не меняет петлю и не двигает
+     плейхед — только коротко подмигиваем границами лупа (data-loop-blink на корне). */
+  const [loopBlink, setLoopBlink] = useState(false);
+  const blinkTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const blinkRafRef = useRef<number | null>(null);
+  const triggerLoopBlink = useCallback(() => {
+    if (blinkTimerRef.current) {clearTimeout(blinkTimerRef.current);}
+    if (blinkRafRef.current != null) {cancelAnimationFrame(blinkRafRef.current);}
+    setLoopBlink(false);
+    blinkRafRef.current = requestAnimationFrame(() => {
+      blinkRafRef.current = null;
+      setLoopBlink(true);
+      blinkTimerRef.current = setTimeout(() => {
+        blinkTimerRef.current = null;
+        setLoopBlink(false);
+      }, 520);
+    });
+  }, []);
+  useEffect(() => () => {
+    if (blinkTimerRef.current) {clearTimeout(blinkTimerRef.current);}
+    if (blinkRafRef.current != null) {cancelAnimationFrame(blinkRafRef.current);}
+  }, []);
 
   // Loop edges: only the first/last block in the contiguous loop can be
   // removed — the store itself refuses inner removals (loop.store toggleBlock:
@@ -144,7 +167,7 @@ export function WagonTrain() {
   // in-loop outline but show NO toggle, so a dead minus never glows there.
   const loopIndices = useMemo(() => {
     const idx: number[] = [];
-    blocks.forEach((b, i) => { if (loopBlockIds.includes(b.id)) idx.push(i); });
+    blocks.forEach((b, i) => { if (loopBlockIds.includes(b.id)) {idx.push(i);} });
     return idx;
   }, [blocks, loopBlockIds]);
   const leftEdge = loopIndices.length ? Math.min(...loopIndices) : -1;
@@ -155,7 +178,7 @@ export function WagonTrain() {
       if (loopBlockIds.includes(blockId)) {
         return (blockIdx === leftEdge || blockIdx === rightEdge) ? 'in-loop' : 'in-loop-inner';
       }
-      if (!isLooping) return 'idle';
+      if (!isLooping) {return 'idle';}
       const isAdjacent =
         (blockIdx > 0 && loopBlockIds.includes(blocks[blockIdx - 1].id)) ||
         (blockIdx < blocks.length - 1 && loopBlockIds.includes(blocks[blockIdx + 1].id));
@@ -164,52 +187,13 @@ export function WagonTrain() {
     [loopBlockIds, isLooping, blocks, leftEdge, rightEdge]
   );
 
-  // Sub-block loop edges: same rule as whole-block edges — only the first/last
-  // sub-block key in the contiguous loop run is removable; inner ones are dead
-  // (store toggleSubBlock also refuses mid-run removal). Plus shows only on the
-  // sub-blocks immediately outside the run (extend), never on far ones.
-  const orderedSubKeys = useMemo(() => {
-    return [...loopSubBlockKeys].sort((a, b) => {
-      const [aB, aS] = a.split(':');
-      const [bB, bS] = b.split(':');
-      const ai = blocks.findIndex(bl => bl.id === aB);
-      const bi = blocks.findIndex(bl => bl.id === bB);
-      return ai !== bi ? ai - bi : Number(aS) - Number(bS);
-    });
-  }, [blocks, loopSubBlockKeys]);
-  const firstSubKey = orderedSubKeys.length ? orderedSubKeys[0] : null;
-  const lastSubKey = orderedSubKeys.length ? orderedSubKeys[orderedSubKeys.length - 1] : null;
-  const adjacentSubKeys = useMemo(() => {
-    const set = new Set<string>();
-    if (!firstSubKey || !lastSubKey) return set;
-    const [fb, fs] = firstSubKey.split(':');
-    const [lb, ls] = lastSubKey.split(':');
-    const fi = Number(fs);
-    const li = Number(ls);
-    const fBi = blocks.findIndex(b => b.id === fb);
-    const lBi = blocks.findIndex(b => b.id === lb);
-    if (fi > 0) set.add(`${fb}:${fi - 1}`);
-    else if (fBi > 0) {
-      const pb = blocks[fBi - 1];
-      const subs = subBlocksOf(pb, lines, MAX_SUB_BLOCK_LINES);
-      set.add(`${pb.id}:${subs.length - 1}`);
-    }
-    if (lBi >= 0) {
-      const lbBlock = blocks[lBi];
-      const subs = subBlocksOf(lbBlock, lines, MAX_SUB_BLOCK_LINES);
-      if (li < subs.length - 1) set.add(`${lb}:${li + 1}`);
-      else if (lBi < blocks.length - 1) set.add(`${blocks[lBi + 1].id}:0`);
-    }
-    return set;
-  }, [blocks, firstSubKey, lastSubKey, loopSubBlockKeys, lines]);
-
   // Publish height as CSS var (RehearsalLyrics reads it).
   // 706: WagonTrain may mount with blocks.length === 0 and render null, so the ref
   // is not ready and a []-effect would never run again. Re-publish when blocks
   // appear, and use offsetHeight (contentRect excludes the root padding).
   useEffect(() => {
     const el = rootRef.current;
-    if (!el) return;
+    if (!el) {return;}
 
     const apply = () => {
       document.documentElement.style.setProperty(
@@ -227,7 +211,7 @@ export function WagonTrain() {
   // Auto-scroll to active wagon
   useEffect(() => {
     const el = rootRef.current;
-    if (!el || !activeBlock) return;
+    if (!el || !activeBlock) {return;}
     const active = el.querySelector('[data-active="true"]') as HTMLElement;
     if (active) {
       const left = active.offsetLeft - el.offsetWidth / 2 + active.offsetWidth / 2;
@@ -235,28 +219,36 @@ export function WagonTrain() {
     }
   }, [activeBlock?.id]);
 
-  if (blocks.length === 0) return null;
+  if (blocks.length === 0) {return null;}
 
   const handleWagonClick = (block: TextBlock) => {
     // №17-TRACE (449): ручной клик по чипу блока
-    if (import.meta.env.DEV) console.log(`[CHIP-CLICK] ${block.id}`);
+    if (import.meta.env.DEV) {console.log(`[CHIP-CLICK] ${block.id}`);}
     // Interrupt practice first if active, then continue requested action
     interruptPracticeSession(() => {
       const firstLine = Math.min(...block.lineIndices);
       const marker = markers.find(m => m.lineIndex === firstLine);
-      if (!marker) return;
+      if (!marker) {return;}
 
       const loopStore = useLoopStore.getState();
-      if (loopStore.isLooping) {
-        loopStore.rebindToBlock(block);
-      }
+      // A.E.v.3: при активной петле клик вне лупа — не перепривязываем петлю и не
+      // двигаем плейхед, только подмигиваем границами лупа. Внутри лупа — seek
+      // без изменения петли (rebindToBlock больше не вызывается из клика).
+      const decision = decideLoopClick({
+        isLooping: loopStore.isLooping,
+        loopBlockIds: loopStore.loopBlockIds,
+        loopSubBlockKeys: loopStore.loopSubBlockKeys,
+        loopStartTime: loopStore.loopStartTime,
+        loopEndTime: loopStore.loopEndTime,
+      }, { blockId: block.id, time: marker.time });
+      if (decision.action === 'blink') { triggerLoopBlink(); return; }
 
       const transport = getTransport();
       if (transport && transport.state !== 'idle' && ((window as any).__v3Active || transport.orchestrator.all().length > 0)) {
-        void transport.seek(marker.time);
+        void transport.seek(decision.time);
         // publishSeek идёт через _onSeek (V3StatePublisher) — не дублируем (#TASK-013.4)
       } else {
-        try { getTransport()?.seek(marker.time) } catch {}
+        try { getTransport()?.seek(decision.time) } catch {}
       }
 
       // If Takes panel is active (open and selected), select this block for recording
@@ -269,19 +261,30 @@ export function WagonTrain() {
   const handleSubBlockClick = (block: TextBlock, subFirstLineIndex: number) => {
     interruptPracticeSession(() => {
       const marker = markers.find(m => m.lineIndex === subFirstLineIndex);
-      if (!marker) return;
+      if (!marker) {return;}
 
       const loopStore = useLoopStore.getState();
-      if (loopStore.isLooping) {
-        loopStore.rebindToBlock(block);
-      }
+      const subs = subBlocksOf(block, lines, MAX_SUB_BLOCK_LINES);
+      const subIndex = subs.findIndex(s => s.lineIndices[0] === subFirstLineIndex);
+      const decision = decideLoopClick({
+        isLooping: loopStore.isLooping,
+        loopBlockIds: loopStore.loopBlockIds,
+        loopSubBlockKeys: loopStore.loopSubBlockKeys,
+        loopStartTime: loopStore.loopStartTime,
+        loopEndTime: loopStore.loopEndTime,
+      }, {
+        blockId: block.id,
+        subIndex: subIndex >= 0 ? subIndex : undefined,
+        time: marker.time,
+      });
+      if (decision.action === 'blink') { triggerLoopBlink(); return; }
 
       const transport = getTransport();
       if (transport && transport.state !== 'idle' && ((window as any).__v3Active || transport.orchestrator.all().length > 0)) {
-        void transport.seek(marker.time);
+        void transport.seek(decision.time);
         // publishSeek идёт через _onSeek (V3StatePublisher) — не дублируем (#TASK-013.4)
       } else {
-        try { getTransport()?.seek(marker.time) } catch {}
+        try { getTransport()?.seek(decision.time) } catch {}
       }
 
       // TASK-011 / №17-H: клик по субблоку тоже выбирает блок панели тейков
@@ -289,13 +292,6 @@ export function WagonTrain() {
       if (takesPanelActive) {
         setActiveBlock(block.id, { fromUser: true });
       }
-    });
-  };
-
-  const handleToggleSub = (block: TextBlock, subIndex: number) => {
-    interruptPracticeSession(() => {
-      const loopStore = useLoopStore.getState();
-      loopStore.toggleSubBlock(block, subIndex, lines);
     });
   };
 
@@ -311,6 +307,7 @@ export function WagonTrain() {
          берут его через CSS-переменную, без единого лишнего рендера. */
       data-loop-grab={drag.grab?.mode}
       data-loop-on={drag.hasLoop ? 'true' : undefined}
+      data-loop-blink={loopBlink ? 'true' : undefined}
       style={{
         '--tm-fx-k': fxRun.intensity,
         '--tm-fx-duration': fxRun.durationMs > 0 ? `${fxRun.durationMs}ms` : undefined,
@@ -346,9 +343,9 @@ export function WagonTrain() {
            выключен. Новых цветов не вводим (канон Никиты). */
         let region: 'in' | 'part' | 'out' | undefined;
         if (regionFrom != null && regionTo != null && typeof firstLine === 'number' && typeof lastLine === 'number') {
-          if (lastLine < regionFrom || firstLine > regionTo) region = 'out';
-          else if (firstLine >= regionFrom && lastLine <= regionTo) region = 'in';
-          else region = 'part';
+          if (lastLine < regionFrom || firstLine > regionTo) {region = 'out';}
+          else if (firstLine >= regionFrom && lastLine <= regionTo) {region = 'in';}
+          else {region = 'part';}
         }
 
         const subBreaks = hasSubs
@@ -372,8 +369,10 @@ export function WagonTrain() {
         if (slice && span && span.boxRight > span.boxLeft && span.width > 0) {
           const boxW = span.boxRight - span.boxLeft;
           const inset = span.left - span.boxLeft;
-          cutL = ((inset + (slice.from / 100) * span.width) / boxW) * 100;
-          cutR = 100 - ((inset + (slice.to / 100) * span.width) / boxW) * 100;
+          // A.E.v.3 · 30.12: если выбранная часть доходит до края блока (from≈0 / to≈100),
+          // край НЕ режем маской — иначе padding (8px) выпадает в тёмную полосу в углу.
+          cutL = slice.from <= 0.5 ? 0 : ((inset + (slice.from / 100) * span.width) / boxW) * 100;
+          cutR = slice.to >= 99.5 ? 0 : 100 - ((inset + (slice.to / 100) * span.width) / boxW) * 100;
         }
 
         /* 🔴 00:38 · Мягкий край маски только на СТЫКЕ СТРОКИ, а не на границе
@@ -391,12 +390,12 @@ export function WagonTrain() {
         // adjacent → the «+» badge lights up so the user can extend the loop.
         const loopState = getLoopToggleState(block.id, i);
         const loopJoin = (() => {
-          if (loopState !== 'adjacent') return undefined;
+          if (loopState !== 'adjacent') {return undefined;}
           const hasLeft = loopBlockIds.some(id => blocks.findIndex(b => b.id === id) === i - 1);
           const hasRight = loopBlockIds.some(id => blocks.findIndex(b => b.id === id) === i + 1);
-          if (hasLeft && hasRight) return 'both';
-          if (hasLeft) return 'left';
-          if (hasRight) return 'right';
+          if (hasLeft && hasRight) {return 'both';}
+          if (hasLeft) {return 'left';}
+          if (hasRight) {return 'right';}
           return undefined;
         })();
 
@@ -427,10 +426,10 @@ export function WagonTrain() {
           >
             <span className={styles.title}>
               {(() => {
-                if (block.name && !block.name.match(/^Block \d+$/)) return block.name;
+                if (block.name && !block.name.match(/^Block \d+$/)) {return block.name;}
                 if (block.type) {
                   const config = BLOCK_TYPE_CONFIG.find(c => c.type === block.type);
-                  if (config) return config.label;
+                  if (config) {return config.label;}
                 }
                 return block.name || 'Block';
               })()}
@@ -466,13 +465,7 @@ export function WagonTrain() {
               weights={subWeights}
               isActive={isActive}
               activeSubIdx={activeSubIdx}
-              inLoopBlock={loopBlockIds.includes(block.id)}
-              loopSubBlockKeys={loopSubBlockKeys}
-              firstSubKey={firstSubKey}
-              lastSubKey={lastSubKey}
-              adjacentSubKeys={adjacentSubKeys}
               onSubClick={handleSubBlockClick}
-              onToggleSub={handleToggleSub}
             />
             <LoopRuler lineCount={block.lineIndices.length} subBreaks={subBreaks} />
             {loopState !== 'in-loop-inner' && (
@@ -494,8 +487,8 @@ export function WagonTrain() {
                 });
               }}
               title={(() => {
-                if (loopState === 'in-loop') return 'Remove from loop';
-                if (loopState === 'adjacent') return 'Add to loop';
+                if (loopState === 'in-loop') {return 'Remove from loop';}
+                if (loopState === 'adjacent') {return 'Add to loop';}
                 return 'Start loop';
               })()}
               style={{
@@ -518,15 +511,13 @@ export function WagonTrain() {
       {shapes.length > 0 && (
         /* ✕ живёт в координатах СКОБКИ, а не блока: при частичном захвате
            правая скобка уезжает внутрь вагона — крестик едет вместе с ней.
-           left = правая вертикаль (x+w) минус 16px → «чуть внутрь лупа»,
-           top  = уровень верхней полоски (y) + 1px → не вылезает за клип root. */
+           A.E.v.3 · 31.12: отодвинут от правой стенки скобки (loopClearPosition)
+           на 18px внутрь, чтобы не перекрывать нижнюю зону захвата «по строкам»
+           при переносе скобки вниз. */
         <button
           type="button"
           className={styles.loopClear}
-          style={{
-            left: shapes[0].x + shapes[0].w - 16,
-            top: shapes[0].y + 1,
-          }}
+          style={loopClearPosition(shapes[0])}
           onClick={(e) => {
             e.stopPropagation();
             interruptPracticeSession(() => useLoopStore.getState().clearLoop());
