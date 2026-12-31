@@ -53,20 +53,35 @@ export class V3StatePublisher {
   /** Starts the continuous 60Hz tick loop + background visibility fallback. Requires
    * a real rAF/document — statechange publishing above works without calling this. */
   start(): void {
-    if (this._started) return;
+    if (this._started) {return;}
     this._started = true;
-    this._rafHandle = requestAnimationFrame(this._tickLoop);
+    this._ensureTickLoop();
     if (typeof document !== 'undefined') {
       this._visibilityHandler = () => this._onVisibilityChange();
       document.addEventListener('visibilitychange', this._visibilityHandler);
     }
   }
 
+  /** NEW-4: rAF-цикл живёт только пока transport playing (не крутится в паузе/idle). */
+  private _ensureTickLoop(): void {
+    if (!this._started) {return;}
+    if (this._rafHandle !== null) {return;}
+    if (this.transport.state !== 'playing') {return;}
+    this._rafHandle = requestAnimationFrame(this._tickLoop);
+  }
+
+  private _cancelTickLoop(): void {
+    if (this._rafHandle !== null) {
+      cancelAnimationFrame(this._rafHandle);
+      this._rafHandle = null;
+    }
+  }
+
   stop(): void {
     this._started = false;
-    if (this._rafHandle !== null) cancelAnimationFrame(this._rafHandle);
+    if (this._rafHandle !== null) {cancelAnimationFrame(this._rafHandle);}
     this._rafHandle = null;
-    if (this._fallbackInterval !== null) clearInterval(this._fallbackInterval);
+    if (this._fallbackInterval !== null) {clearInterval(this._fallbackInterval);}
     this._fallbackInterval = null;
     if (this._visibilityHandler && typeof document !== 'undefined') {
       document.removeEventListener('visibilitychange', this._visibilityHandler);
@@ -106,10 +121,10 @@ export class V3StatePublisher {
   private _onStateChange = (e: Event): void => {
     const detail = (e as CustomEvent<TransportStateChangeDetail>).detail;
     // 369: при остановке сбрасываем базу детекции loop-wrap
-    if (detail.state !== 'playing') this._lastTickTimeForLoop = -1;
+    if (detail.state !== 'playing') {this._lastTickTimeForLoop = -1;}
     const isPlaying = detail.state === 'playing';
     // В1 п.2: новый play-сеанс снимает идемпотент-флаг ended-watchdog
-    if (isPlaying) this._naturalEndFired = false;
+    if (isPlaying) {this._naturalEndFired = false;}
     const currentTime = this.transport.currentTime;
     const duration = this.transport.duration;
 
@@ -136,6 +151,9 @@ export class V3StatePublisher {
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent('playback-state-changed', { detail: { isPlaying, currentTime, duration } }));
     }
+    // NEW-4: старт/стоп rAF по состоянию
+    if (isPlaying) {this._ensureTickLoop();}
+    else {this._cancelTickLoop();}
   };
 
   private _onRateChange = (e: Event): void => {
@@ -154,42 +172,45 @@ export class V3StatePublisher {
 
   private _lastTickAt = 0
   private _tickLoop = (): void => {
-    this._rafHandle = requestAnimationFrame(this._tickLoop)
-    if (this.transport.state !== 'playing') return
+    this._rafHandle = null
+    if (!this._started || this.transport.state !== 'playing') {return}
     const now = performance.now()
-    if (now - this._lastTickAt < 50) return
-    this._lastTickAt = now
-    const t = this.transport.currentTime
-    // 369: V2→V3 parity — loopcompleted при wrap (V2: AudioEngineV2.ts:1509)
-    if (this.transport.loopEnabled && this._lastTickTimeForLoop >= 0) {
-      if (t < this._lastTickTimeForLoop - 0.25) {
-        if (typeof document !== 'undefined') {
-          document.dispatchEvent(new CustomEvent('loopcompleted', {
-            detail: {
-              previousTime: this._lastTickTimeForLoop,
-              newTime: t,
-              loopStart: this.transport.loopStart,
-              loopEnd: this.transport.loopEnd,
-            },
-          }));
+    if (now - this._lastTickAt >= 50) {
+      this._lastTickAt = now
+      const t = this.transport.currentTime
+      // 369: V2→V3 parity — loopcompleted при wrap (V2: AudioEngineV2.ts:1509)
+      if (this.transport.loopEnabled && this._lastTickTimeForLoop >= 0) {
+        if (t < this._lastTickTimeForLoop - 0.25) {
+          if (typeof document !== 'undefined') {
+            document.dispatchEvent(new CustomEvent('loopcompleted', {
+              detail: {
+                previousTime: this._lastTickTimeForLoop,
+                newTime: t,
+                loopStart: this.transport.loopStart,
+                loopEnd: this.transport.loopEnd,
+              },
+            }));
+          }
         }
       }
+      this._lastTickTimeForLoop = t
+      // В1 п.2: ended-watchdog — natural-end, когда трек дошёл до конца
+      this._checkNaturalEnd()
+      this._publishTickIfChanged(t)
     }
-    this._lastTickTimeForLoop = t
-    // В1 п.2: ended-watchdog — natural-end, когда трек дошёл до конца
-    this._checkNaturalEnd()
-    this._publishTickIfChanged(t)
+    // NEW-4: следующий кадр — только если всё ещё playing
+    this._ensureTickLoop()
   }
 
   /** В1 п.2: ended-watchdog — t ≥ duration−ε при живом play и БЕЗ loop-режима.
    *  Идемпотентен: повторные тики для того же трека молчат (флаг снимается
    *  только новым play/seek). Loop-режим исключён — HybridLoopStrategy не трогаем. */
   private _checkNaturalEnd(): void {
-    if (this._naturalEndFired) return;
-    if (this.transport.state !== 'playing') return;
-    if (this.transport.loopEnabled) return;
+    if (this._naturalEndFired) {return;}
+    if (this.transport.state !== 'playing') {return;}
+    if (this.transport.loopEnabled) {return;}
     const duration = this.transport.duration;
-    if (duration <= 0) return;
+    if (duration <= 0) {return;}
     const t = this.transport.currentTime;
     if (t >= duration - NATURAL_END_EPSILON_MS / 1000) {
       this._naturalEndFired = true;
@@ -198,7 +219,7 @@ export class V3StatePublisher {
   }
 
   private _publishTickIfChanged(currentTime: number): void {
-    if (Math.abs(currentTime - this._lastPublishedTime) < TICK_EPSILON_SEC) return;
+    if (Math.abs(currentTime - this._lastPublishedTime) < TICK_EPSILON_SEC) {return;}
     this._lastPublishedTime = currentTime;
     useAudioStore.getState().setCurrentTime(currentTime);
     // M1 (342): публикация V3-времени для классического фасада (js/audio-facade-v3.js)
@@ -212,13 +233,13 @@ export class V3StatePublisher {
   }
 
   private _onVisibilityChange(): void {
-    if (typeof document === 'undefined') return;
+    if (typeof document === 'undefined') {return;}
     if (document.hidden) {
       // rAF is throttled/fully stopped in background tabs in most browsers — fall
       // back to a coarse interval so the store doesn't go stale while hidden.
       if (this._fallbackInterval === null) {
         this._fallbackInterval = setInterval(() => {
-          if (this.transport.state === 'playing') this._publishTickIfChanged(this.transport.currentTime);
+          if (this.transport.state === 'playing') {this._publishTickIfChanged(this.transport.currentTime);}
         }, BACKGROUND_FALLBACK_MS);
       }
     } else if (this._fallbackInterval !== null) {

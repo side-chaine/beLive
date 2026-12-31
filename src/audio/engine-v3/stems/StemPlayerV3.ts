@@ -114,18 +114,18 @@ export class StemPlayerV3 {
     this._loopActive = true;
     this._loopStart = canonicalStart;
     this._loopEnd = canonicalEnd;
-    if (this._source) this._applyLoopToSource(this._source);
+    if (this._source) {this._applyLoopToSource(this._source);}
   }
 
   clearLoop(): void {
     this._loopActive = false;
-    if (this._source) this._source.loop = false;
+    if (this._source) {this._source.loop = false;}
     this._duck.cancel(this.ctx.currentTime, 1.0);
   }
 
   private _applyLoopToSource(source: AudioBufferSourceNode): void {
-    if (!this._loopActive || !this._buffer) return;
-    if (this._buffer.duration < this._loopEnd) return; // loop range past this stem's own audio
+    if (!this._loopActive || !this._buffer) {return;}
+    if (this._buffer.duration < this._loopEnd) {return;} // loop range past this stem's own audio
     source.loop = true;
     source.loopStart = this._loopStart;
     source.loopEnd = this._loopEnd;
@@ -133,12 +133,12 @@ export class StemPlayerV3 {
 
   /** Pre-schedules loop-boundary micro-ducks. Called automatically from startAt() when looping. */
   private _scheduleLoopDucks(startedAtCtxTime: number, startedAtOffset: number, rate: number, coverSeconds = 120): void {
-    if (!this._loopActive || !this._buffer || rate <= 0) return;
+    if (!this._loopActive || !this._buffer || rate <= 0) {return;}
     const loopPeriodCtx = (this._loopEnd - this._loopStart) / rate;
-    if (loopPeriodCtx <= 0) return;
+    if (loopPeriodCtx <= 0) {return;}
 
     const distanceToFirstEnd = (this._loopEnd - startedAtOffset) / rate;
-    if (distanceToFirstEnd <= 0) return; // started already past the loop's own end point
+    if (distanceToFirstEnd <= 0) {return;} // started already past the loop's own end point
 
     const firstWrapAt = startedAtCtxTime + distanceToFirstEnd;
     const wrapCount = Math.max(1, Math.ceil(coverSeconds / loopPeriodCtx));
@@ -157,7 +157,7 @@ export class StemPlayerV3 {
    * Kills previous source immediately — no crossfade.
    */
   startAt(targetStartCtxTime: number, offsetSec: number, rate: number): void {
-    if (!this.shouldPlayAt(offsetSec)) return;
+    if (!this.shouldPlayAt(offsetSec)) {return;}
     this._killAllSources();
 
     const source = this.ctx.createBufferSource();
@@ -171,20 +171,20 @@ export class StemPlayerV3 {
     sourceGain.connect(this._faderGain);
 
     // 🔬 RECON-1: аудит gains перед стартом (dev only)
-    if (import.meta.env.DEV) console.log(`[RECON-1] Stem:${this.id} | faderGain:${this._faderGain.gain.value.toFixed(4)} | duckGain:${this._duckGain.gain.value.toFixed(4)} | buffer:${!!this._buffer} | rate:${rate} | offset:${offsetSec}`);
+    if (import.meta.env.DEV) {console.log(`[RECON-1] Stem:${this.id} | faderGain:${this._faderGain.gain.value.toFixed(4)} | duckGain:${this._duckGain.gain.value.toFixed(4)} | buffer:${!!this._buffer} | rate:${rate} | offset:${offsetSec}`);}
 
     source.onended = () => {
-      if (this._isDisposing) return; // intentional stop/pause/seek, not a natural end
+      if (this._isDisposing) {return;} // intentional stop/pause/seek, not a natural end
       this._source = null;
       this._sourceGain = null;
-      if (this.isMasterClock) this.onNaturalEnd?.(this.id);
+      if (this.isMasterClock) {this.onNaturalEnd?.(this.id);}
     };
 
     source.start(targetStartCtxTime, offsetSec);
     this._source = source;
     this._sourceGain = sourceGain;
 
-    if (this._loopActive) this._scheduleLoopDucks(targetStartCtxTime, offsetSec, rate);
+    if (this._loopActive) {this._scheduleLoopDucks(targetStartCtxTime, offsetSec, rate);}
   }
 
   /**
@@ -207,7 +207,7 @@ export class StemPlayerV3 {
     rate: number,
     fadeMs: number = 20
   ): void {
-    if (!this.shouldPlayAt(offsetSec)) return;
+    if (!this.shouldPlayAt(offsetSec)) {return;}
 
     const now = this.ctx.currentTime;
     const switchTime = Math.max(targetStartCtxTime, now);
@@ -215,18 +215,27 @@ export class StemPlayerV3 {
 
     // 1. Move current source to _oldSources (will be faded out)
     if (this._source && this._sourceGain) {
+      const oldGain = this._sourceGain;
+      const oldSource = this._source;
       // Schedule fade-out on old source
-      this._sourceGain.gain.cancelScheduledValues(now);
-      this._sourceGain.gain.setValueAtTime(this._sourceGain.gain.value, switchTime);
-      this._sourceGain.gain.linearRampToValueAtTime(0, switchTime + fadeSec);
+      oldGain.gain.cancelScheduledValues(now);
+      oldGain.gain.setValueAtTime(oldGain.gain.value, switchTime);
+      oldGain.gain.linearRampToValueAtTime(0, switchTime + fadeSec);
 
       // Schedule stop after crossfade completes
       try {
-        this._source.onended = null; // detach master-clock handler
-        this._source.stop(switchTime + fadeSec + 0.005);
+        oldSource.onended = null; // detach master-clock handler
+        oldSource.stop(switchTime + fadeSec + 0.005);
       } catch { /* already stopped */ }
 
-      this._oldSources.push({ source: this._source, gain: this._sourceGain });
+      // NEW-6: свой cleanup старого source/gain (onended обнулён выше → раньше gain не дисконнектился)
+      oldSource.onended = () => {
+        this._oldSources = this._oldSources.filter(s => s.source !== oldSource);
+        try { oldSource.disconnect(); } catch {}
+        try { oldGain.disconnect(); } catch {}
+      };
+
+      this._oldSources.push({ source: oldSource, gain: oldGain });
       this._source = null;
       this._sourceGain = null;
 
@@ -248,7 +257,7 @@ export class StemPlayerV3 {
     sourceGain.connect(this._faderGain);
 
     // 🔬 RECON-1: аудит gains перед стартом (dev only)
-    if (import.meta.env.DEV) console.log(`[RECON-1] Stem:${this.id} OVERLAP | rate:${rate} | offset:${offsetSec} | fade:${fadeMs}ms`);
+    if (import.meta.env.DEV) {console.log(`[RECON-1] Stem:${this.id} OVERLAP | rate:${rate} | offset:${offsetSec} | fade:${fadeMs}ms`);}
 
     source.onended = () => {
       // Clean up from _oldSources
@@ -268,7 +277,7 @@ export class StemPlayerV3 {
     this._source = source;
     this._sourceGain = sourceGain;
 
-    if (this._loopActive) this._scheduleLoopDucks(switchTime, offsetSec, rate);
+    if (this._loopActive) {this._scheduleLoopDucks(switchTime, offsetSec, rate);}
   }
 
   /**
@@ -282,7 +291,7 @@ export class StemPlayerV3 {
    * после того как мы убрали _restartStemsAt() из RateThrottler (баг #2).
    */
   setLiveRate(rate: number): void {
-    if (!this._source) return
+    if (!this._source) {return}
     const now = this.ctx.currentTime
     this._source.playbackRate.cancelScheduledValues(now)
     this._source.playbackRate.setValueAtTime(rate, now)
@@ -306,6 +315,8 @@ export class StemPlayerV3 {
       s.onended = null;
       try { s.stop(); } catch { /* Safari: InvalidStateError — harmless */ }
       try { s.disconnect(); } catch { /* already disconnected */ }
+      // #10: sourceGain тоже отключаем (раньше терялся без disconnect)
+      try { this._sourceGain?.disconnect(); } catch { /* already disconnected */ }
       this._source = null;
       this._sourceGain = null;
     }

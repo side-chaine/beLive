@@ -223,10 +223,11 @@ export class V3DataInterceptor {
 
       // 8d. 🛡️ MP-28: safety net — запуск с timeout и rollback
       const PLAY_TIMEOUT_MS = 5000
+      let playTimer: ReturnType<typeof setTimeout> | null = null
       try {
-        const timeoutPromise = new Promise<void>((_, reject) =>
-          setTimeout(() => reject(new Error('V3 play timeout')), PLAY_TIMEOUT_MS)
-        )
+        const timeoutPromise = new Promise<void>((_, reject) => {
+          playTimer = setTimeout(() => reject(new Error('V3 play timeout')), PLAY_TIMEOUT_MS)
+        })
         await Promise.race([this.transport.play(offset), timeoutPromise])
         // P1: тихий возврат play() без 'playing' (TransportV3.ts:135-155) = фейл → catch :177 → rollback
         if (this.transport.state !== 'playing') {throw new Error('V3 play() resolved without playing state')}
@@ -240,14 +241,21 @@ export class V3DataInterceptor {
         console.error('[V3DataInterceptor] ❌ V3 activation failed — V3-native recovery:', error)
         try { this._pipeline?.stop() } catch {}                          // 🔇 ghost sound kill
         try { (window as any).__setV3Active(false) } catch {}            // ⛔ сброс флага
-        // M1 (342): V3-native recovery через transport health + crash UI
+        // M1 (342): V3-native recovery через transport health + crash UI.
+        // P3 fix: pause() async — отменяет in-flight play() (generation-гард TransportV3),
+        // затем stop() добивает состояние, если play уже успел стартовать.
         try {
-          this.transport.pause?.() ?? this.transport.stop?.()
+          await this.transport.pause?.()
         } catch {}
+        if (this.transport.state === 'playing' || this.transport.state === 'ready') {
+          try { this.transport.stop?.() } catch { /* already stopped */ }
+        }
         // всплываем событие для AudioCrashModal / useAudioContextHealth
         try {
           window.dispatchEvent(new CustomEvent('belive:v3-activation-failed', { detail: { error: String(error) } }))
         } catch {}
+      } finally {
+        if (playTimer !== null) {clearTimeout(playTimer)}
       }
     }
 
