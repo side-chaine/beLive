@@ -32,6 +32,9 @@ export interface IPipelineController {
   /** Установить loop */
   setLoop(start: number, end: number): void
 
+  /** NEW-3: канонические границы петли (zero-crossing по мастер-стему) или null, если буфера нет */
+  canonicalLoop?(start: number, end: number): { start: number; end: number } | null
+
   /** Очистить loop */
   clearLoop(): void
 

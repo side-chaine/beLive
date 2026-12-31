@@ -15,6 +15,7 @@ import { StemPlayerV3 } from '../stems/StemPlayerV3'
 import { StemChain } from './StemChain'
 import { StretchInstancePool, MAX_STRETCH_INSTANCES } from './StretchInstancePool'
 import { HybridLoopStrategy } from './HybridLoopStrategy'
+import { computeCanonicalLoop } from '../integration/LoopEngineV3'
 import type { IPipelineController, BusType } from './IPipelineController'
 import { BUILTIN_STEMS } from '../../../stem/stemTypes'
 import {
@@ -55,6 +56,8 @@ export class HybridPipelineService implements IPipelineController {
   private _seekGeneration = 0
   /** 🚦 SONNET-VERDICT-10: transport lock — сериализация play/pause */
   private _transportLock: Promise<void> = Promise.resolve()
+  /** A3-002: epoch остановки — stop() инвалидирует уже идущие/ждущие play/pause/seek */
+  private _stopEpoch = 0
   /** 🔧 ОПУС-ДЕНЬ-0: _hasSeparateStems удалён — instrumental всегда идёт в Bus A stretch.
    *  В FULL мастер не грузить — это задача будущего PeaksExtractor + MultichannelStretch. */
   /** 🆕 кэш — защита от duration=0 при reset */
@@ -93,6 +96,9 @@ export class HybridPipelineService implements IPipelineController {
   private readonly _meterScratch = new Float32Array(256)
   /** 061-B1: generation counter для switchBackend — старый callback не убивает новый backend */
   private _switchGeneration = 0;
+  /** P-6: граф stretchGains считается «чистым» после loadStem; play() переподключает
+   *  гейны только когда граф помечен грязным (reset / смена V-Mix целей), а не каждый play. */
+  private _graphDirty = false;
 
   constructor(ctx: AudioContext) {
     this._ctx = ctx
@@ -122,12 +128,12 @@ export class HybridPipelineService implements IPipelineController {
     // 058: Global diagnostics API
     const w = typeof window !== 'undefined' ? window as any : null
     if (w) {
-      if (!w.__belive) w.__belive = {}
+      if (!w.__belive) {w.__belive = {}}
       w.__belive.routeCheck = () => {
-        if (!this.getRouteCheckReport) return { ok: false, error: 'pipeline not ready' }
+        if (!this.getRouteCheckReport) {return { ok: false, error: 'pipeline not ready' }}
         const report = this.getRouteCheckReport()
         console.table(report.audibleRoutes)
-        if (!report.ok) console.error(report.issues)
+        if (!report.ok) {console.error(report.issues)}
         return report
       }
     }
@@ -152,7 +158,7 @@ export class HybridPipelineService implements IPipelineController {
   get vocalReferenceTap(): AudioNode | null { return this._vocalHallSource }
 
   get currentTime(): number {
-    if (!this._isPlaying) return this._currentOffset
+    if (!this._isPlaying) {return this._currentOffset}
     return Math.max(0, this._currentOffset +
       (this._ctx.currentTime - this._playStartTime) * this._currentRate)
   }
@@ -163,12 +169,12 @@ export class HybridPipelineService implements IPipelineController {
     }
     let maxDur = 0
     for (const stem of this._chainA.stems.values()) {
-      if (stem.duration > maxDur) maxDur = stem.duration
+      if (stem.duration > maxDur) {maxDur = stem.duration}
     }
     for (const stem of this._chainB.stems.values()) {
-      if (stem.duration > maxDur) maxDur = stem.duration
+      if (stem.duration > maxDur) {maxDur = stem.duration}
     }
-    if (maxDur > 0) this._lastKnownDuration = maxDur
+    if (maxDur > 0) {this._lastKnownDuration = maxDur}
     return maxDur
   }
 
@@ -194,18 +200,20 @@ export class HybridPipelineService implements IPipelineController {
       try { this._vocalHallSend.disconnect() } catch {}
       this._vocalHallSend.connect(target)
       // 428: после полного disconnect пере-подключаем R1-метр (иначе тап разорван)
-      if (this._vocalHallMeter) this._vocalHallSend.connect(this._vocalHallMeter)
+      if (this._vocalHallMeter) {this._vocalHallSend.connect(this._vocalHallMeter)}
     }
   }
 
   /** TASK-015 fix: задать цель V-Mix centre (router.vmixCenterIn) — post-fader music-стемы */
   setVMixCenterTarget(target: AudioNode | null): void {
     this._vmixCenterTarget = target
+    this._graphDirty = true   // P-6: цель изменилась — существующие гейны нужно переподключить
   }
 
   /** TASK-015 fix: задать цель V-Mix vocal-L (router.vmixVocalIn) — post-fader вокал */
   setVMixVocalTarget(target: AudioNode | null): void {
     this._vmixVocalTarget = target
+    this._graphDirty = true   // P-6: цель изменилась — существующие гейны нужно переподключить
   }
 
   async loadStem(stemId: string, buffer: AudioBuffer): Promise<void> {
@@ -214,6 +222,7 @@ export class HybridPipelineService implements IPipelineController {
     busAStem.setBuffer(buffer)
     this._chainA.addStem(busAStem)
 
+    const poolBefore = new Set(this._stretchPool.assignedStems)
     const instance = await this._stretchPool.ensureSlot(stemId)
     if (instance) {
       try {
@@ -249,9 +258,38 @@ export class HybridPipelineService implements IPipelineController {
           }
         }
 
+        // #4/C-0001: вытесненные пулом стемы — рвём их старый маршрут (gain/meter/vocal-tap),
+        // иначе новый стем на переиспользованном инстансе звучит ещё и через чужой gain.
+        const evictedIds = [...poolBefore].filter(
+          (id) => id !== stemId && !this._stretchPool.assignedStems.includes(id)
+        )
+        for (const evictedId of evictedIds) {
+          const oldGain = this._stretchGains.get(evictedId)
+          if (oldGain) {
+            try { instance.outputNode.disconnect(oldGain) } catch {}
+            try { oldGain.disconnect() } catch {}
+            this._stretchGains.delete(evictedId)
+          }
+          const oldMeter = this._stretchMeters.get(evictedId)
+          if (oldMeter) {
+            try { oldMeter.disconnect() } catch {}
+            this._stretchMeters.delete(evictedId)
+          }
+          if (evictedId === 'vocals' && this._vocalHallSource === instance.outputNode) {
+            try { instance.outputNode.disconnect(this._vocalHallSend) } catch {}
+            this._vocalHallSource = null
+          }
+          // вытесненный стем больше не звучит — убираем из chainA (liveStems/duration/route-check)
+          this._chainA.removeStem(evictedId)
+        }
+
         // 053-B2: снести дубликат stretch gain
         const staleGain = this._stretchGains.get(stemId)
-        if (staleGain) { try { staleGain.disconnect() } catch {}; this._stretchGains.delete(stemId) }
+        if (staleGain) {
+          try { instance.outputNode.disconnect(staleGain) } catch {}
+          try { staleGain.disconnect() } catch {}
+          this._stretchGains.delete(stemId)
+        }
         const staleMeter = this._stretchMeters.get(stemId)
         if (staleMeter) { try { staleMeter.disconnect() } catch {}; this._stretchMeters.delete(stemId) }
 
@@ -304,7 +342,7 @@ export class HybridPipelineService implements IPipelineController {
           console.warn(`[HybridPipeline] ⚠️ Stretch "${stemId}" crashed — silent (no fallback)`)
           // №18-BUS H1.2: двусторонний crash — effective gain 0, play/seek не воскрешают
           this._crashedStems.add(stemId)
-          if (!stemId) return
+          if (!stemId) {return}
           // Per-stem mute: mute только stretch gain, Direct (Bus B) остаётся
           const sg = this._stretchGains.get(stemId)
           if (sg) {
@@ -314,6 +352,8 @@ export class HybridPipelineService implements IPipelineController {
         node.addEventListener('stretch-crash', handler)
         this._stretchCrashHandlers.set(node, handler)
 
+        // P-6: loadStem сам подключает gain → mergeGain/meter/V-Mix, граф чист
+        this._graphDirty = false
         console.log(`[HybridPipeline] 🔥 "${stemId}" → Single: Stretch only (067-D)`)
         // №18-BUS H1.5: повторный успешный loadStem снимает dead/crash и применяет effective gain
         this._deadStems.delete(stemId)
@@ -340,6 +380,7 @@ export class HybridPipelineService implements IPipelineController {
   }
 
   async play(offset: number, rate: number): Promise<void> {
+    const myEpoch = this._stopEpoch
     // 🚦 Transport lock: ждём, пока предыдущая операция не закончится
     const prev = this._transportLock
     let release!: () => void
@@ -347,6 +388,8 @@ export class HybridPipelineService implements IPipelineController {
     await prev
 
     try {
+      // A3-002: stop() случился, пока ждали lock — этот play отменён
+      if (myEpoch !== this._stopEpoch) {return}
       this._currentOffset = offset
       this._playStartTime = this._ctx.currentTime
       this._currentRate = rate
@@ -356,25 +399,33 @@ export class HybridPipelineService implements IPipelineController {
       this._busBGain.gain.value = 0.0
       this._activeBackend = 'stretch'
 
-      // stretch gains → chainA.mergeGain + parallel meter taps (366: метр живёт тем же циклом, что реконнект)
-      for (const [stemId, g] of this._stretchGains.entries()) {
-        try { g.disconnect() } catch {}
-        g.connect(this._chainA.mergeGain)
-        const meter = this._stretchMeters.get(stemId)
-        if (meter) g.connect(meter)
-        // TASK-015 fix: вернуть V-Mix тапы (g.disconnect() выше снёс все исходящие рёбра)
-        if (this._vmixCenterTarget && stemId !== 'vocals') {
-          try { g.connect(this._vmixCenterTarget) } catch {}
+      // P-6: stretch gains → chainA.mergeGain + parallel meter taps. loadStem уже подключил
+      // граф; переподключаем ТОЛЬКО когда граф помечен грязным (reset / смена V-Mix целей),
+      // а не на каждом play (было disconnect+connect ×N на каждый запуск).
+      if (this._graphDirty) {
+        for (const [stemId, g] of this._stretchGains.entries()) {
+          try { g.disconnect() } catch {}
+          g.connect(this._chainA.mergeGain)
+          const meter = this._stretchMeters.get(stemId)
+          if (meter) {g.connect(meter)}
+          // TASK-015 fix: вернуть V-Mix тапы (g.disconnect() выше снёс все исходящие рёбра)
+          if (this._vmixCenterTarget && stemId !== 'vocals') {
+            try { g.connect(this._vmixCenterTarget) } catch {}
+          }
+          if (this._vmixVocalTarget && stemId === 'vocals') {
+            try { g.connect(this._vmixVocalTarget) } catch {}
+          }
         }
-        if (this._vmixVocalTarget && stemId === 'vocals') {
-          try { g.connect(this._vmixVocalTarget) } catch {}
-        }
+        this._graphDirty = false
       }
 
       // Bus A: REGIME 3 — параллельный старт stretch (включая фолбэк-инстансы)
       await Promise.all([...this._chainA.stems].map(async ([stemId, stem]) => {
         const instance = this._stretchPool.get(stemId)
         const stretchGain = this._stretchGains.get(stemId)
+        // NEW-2: короткий стем (offset за его длительностью) не стартуем — иначе
+        // StretchInstance клэмпит offset к duration-0.1 и играет хвост не в такт.
+        if (stem.duration > 0 && offset >= stem.duration) {return}
         // 🔁 hasFallback — ворклет упал, но сырой буфер играет через фолбэк
         if ((instance?.isActive || instance?.hasFallback) && stretchGain) {
           try {
@@ -383,7 +434,7 @@ export class HybridPipelineService implements IPipelineController {
             if (!this._crashedStems.has(stemId)) {
               stretchGain.gain.value = stem.volume ?? 1.0
             }
-            if (import.meta.env.DEV) console.log(`[RECON-1] Pipeline:${stemId} | ...`)
+            if (import.meta.env.DEV) {console.log(`[RECON-1] Pipeline:${stemId} | ...`)}
           } catch (e) {
             console.warn(`[HybridPipeline] Stretch start error for ${stemId}:`, e)
           }
@@ -394,8 +445,15 @@ export class HybridPipelineService implements IPipelineController {
 
       // ❌ Bus B playAll удалён
 
+      if (myEpoch !== this._stopEpoch) {
+        // stop() во время await старта стемов — глушим то, что успели запустить, и не ставим playing
+        this._chainA.pauseAll()
+        this._stretchPool.stopAll()
+        this._isPlaying = false
+        return
+      }
       this._isPlaying = true
-      if (import.meta.env.DEV) this.assertRouteIntegrity()
+      if (import.meta.env.DEV) {this.assertRouteIntegrity()}
       console.log(`[HybridPipeline] ▶️ Play at ${offset.toFixed(2)}s × ${rate.toFixed(3)} (067-D)`)
     } finally {
       release()
@@ -403,6 +461,7 @@ export class HybridPipelineService implements IPipelineController {
   }
 
   async pause(): Promise<void> {
+    const myEpoch = this._stopEpoch
     // 🚦 Transport lock: ждём, пока предыдущая операция не закончится
     const prev = this._transportLock
     let release!: () => void
@@ -410,6 +469,7 @@ export class HybridPipelineService implements IPipelineController {
     await prev
 
     try {
+      if (myEpoch !== this._stopEpoch) {return}
       // 🔧 Fix D: input position, не wall-clock — иначе memory monitor дропнет всё во время паузы (FM-N2)
       this._currentOffset = this._currentOffset +
         (this._ctx.currentTime - this._playStartTime) * this._currentRate
@@ -422,6 +482,8 @@ export class HybridPipelineService implements IPipelineController {
   }
 
   stop(): void {
+    // A3-002: epoch инвалидирует ждущие/идущие play/pause/seek (lock не блокирует sync-stop)
+    this._stopEpoch++
     this._currentOffset = 0
     this._isPlaying = false
 
@@ -431,26 +493,30 @@ export class HybridPipelineService implements IPipelineController {
 
   async seek(time: number, rate: number): Promise<void> {
     const myGen = ++this._seekGeneration        // 🔧 свежий seek побеждает ждущий
+    const myEpoch = this._stopEpoch
     const prev = this._transportLock             // 🚦 transport lock
     let release!: () => void
     this._transportLock = new Promise<void>(r => { release = r })
     await prev
 
     try {
-      if (myGen !== this._seekGeneration) return   // 🔧 нас обогнали, пока ждали lock
+      if (myGen !== this._seekGeneration) {return}   // 🔧 нас обогнали, пока ждали lock
+      if (myEpoch !== this._stopEpoch) {return}
 
-      console.log(`[RECON-SEEK] seek(time=${time.toFixed(2)}, rate=${rate.toFixed(3)}) gen=${myGen} isPlaying=${this._isPlaying} | ${(new Error().stack ?? '').split('\n').slice(1, 6).join(' << ')}`)
+      if (import.meta.env.DEV) {console.log(`[RECON-SEEK] seek(time=${time.toFixed(2)}, rate=${rate.toFixed(3)}) gen=${myGen} isPlaying=${this._isPlaying} | ${(new Error().stack ?? '').split('\n').slice(1, 6).join(' << ')}`)}
       this._currentOffset = time
       this._playStartTime = this._ctx.currentTime
       this._currentRate = rate
 
-      if (!this._isPlaying) return
+      if (!this._isPlaying) {return}
 
       // Bus A: REGIME 3 — параллельный seek для всех stretch (varispeed fallback удалён)
       const seekPromises: Promise<void>[] = []
       for (const [stemId, stem] of this._chainA.stems) {
         const instance = this._stretchPool.get(stemId)
         const stretchGain = this._stretchGains.get(stemId)
+        // NEW-2: короткий стем за своей длительностью не перепозиционируем
+        if (stem.duration > 0 && time >= stem.duration) {continue}
         // 🔁 hasFallback — ворклет упал, сырой фолбэк должен перепозиционироваться, иначе клик по TrackMap двигает только UI
         if ((instance?.isActive || instance?.hasFallback) && stretchGain) {
           seekPromises.push(
@@ -462,7 +528,7 @@ export class HybridPipelineService implements IPipelineController {
               })
               .then(() => {
                 // №18-BUS H1.2: resurrection-гвард — crashed stem не получает gain обратно
-                if (!this._crashedStems.has(stemId)) stretchGain.gain.value = stem.volume ?? 1.0
+                if (!this._crashedStems.has(stemId)) {stretchGain.gain.value = stem.volume ?? 1.0}
               })
               .catch(e => console.warn(`[HybridPipeline] Stretch seek error for ${stemId}:`, e))
           )
@@ -475,16 +541,24 @@ export class HybridPipelineService implements IPipelineController {
       }
 
       // Guard: если новый seek пришёл — старый не применяем
-      if (myGen !== this._seekGeneration) return
-      if (import.meta.env.DEV) this.assertRouteIntegrity()
+      if (myGen !== this._seekGeneration) {return}
+      if (import.meta.env.DEV) {this.assertRouteIntegrity()}
     } finally {
       release()   // 🔧 всегда отпускаем lock
     }
   }
 
   setPlaybackRate(rate: number): void {
-    if (!Number.isFinite(rate) || rate <= 0) return
+    if (!Number.isFinite(rate) || rate <= 0) {return}
+    // A3-004: сначала фиксируем offset по СТАРОМУ rate, затем меняем rate
+    if (this._isPlaying) {
+      this._currentOffset = this.currentTime
+      this._playStartTime = this._ctx.currentTime
+    }
     this._currentRate = rate
+    // NEW-1: на паузе/idle только запоминаем rate — worklet не трогаем
+    // (следующий play(offset, rate) получит актуальный clock.playbackRate).
+    if (!this._isPlaying) {return}
     // 067-D: single path — один rate на все стемы, всегда через stretch.
     // Никакого switchBackend, никакой границы режимов.
     void this._stretchPool.scheduleRateAll(rate, 0)
@@ -508,10 +582,25 @@ export class HybridPipelineService implements IPipelineController {
 
   // 067-D: _scheduleCrossfadeEnd удалён — single path не использует crossfade
 
+  /** NEW-3: канонические границы петли по мастер-буферу (instrumental) — stretch-петля
+   *  заворачивается в тех же zero-crossing точках, что и clock/playhead. */
+  canonicalLoop(start: number, end: number): { start: number; end: number } | null {
+    if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start) {return null}
+    const master = this._chainA.stems.get('instrumental')
+      ?? [...this._chainA.stems.values()].find(s => s.getBuffer() !== null)
+    const buf = master?.getBuffer()
+    if (!buf || typeof buf.getChannelData !== 'function' || !(buf.sampleRate > 0)) {return null}
+    const channels: Float32Array[] = []
+    for (let c = 0; c < buf.numberOfChannels; c++) {channels.push(buf.getChannelData(c))}
+    const canonical = computeCanonicalLoop(channels, start, end, buf.sampleRate)
+    return { start: canonical.start, end: canonical.end }
+  }
+
   setLoop(start: number, end: number): void {
-    this._loopStrategy.setLoop(start, end)
+    // M2/HybridLoopStrategy: scheduleLoopAll внутри стратегии — без дубля и без floating rejection
+    void this._loopStrategy.setLoop(start, end).catch((e) =>
+      console.warn('[HybridPipeline] setLoop failed:', e))
     this._chainA.setLoopOnAll(start, end)
-    void this._stretchPool.scheduleLoopAll(start, end)
   }
 
   clearLoop(): void {
@@ -557,7 +646,7 @@ export class HybridPipelineService implements IPipelineController {
   }
 
   assertRouteIntegrity(): void {
-    if (!import.meta.env.DEV) return
+    if (!import.meta.env.DEV) {return}
     // 067-D: route checker — только лог, никогда throw/rollback
     const report = this.getRouteCheckReport()
     if (!report.ok) {
@@ -569,7 +658,7 @@ export class HybridPipelineService implements IPipelineController {
 
   /** 062: DEV-only диагностика — полное состояние backend для тестов гонок. */
   getBackendState(): Record<string, unknown> | null {
-    if (!import.meta.env.DEV) return null
+    if (!import.meta.env.DEV) {return null}
     const EPSILON = 0.0005
     const busAGain = this._busAGain.gain.value
     const busBGain = this._busBGain.gain.value
@@ -597,17 +686,17 @@ export class HybridPipelineService implements IPipelineController {
 
   /** Плавная регулировка громкости стема (для UI fader). raw сохраняется; solo/mute применятся автоматически */
   setStemVolume(stemId: string, volume: number): void {
-    if (!Number.isFinite(volume)) return // №18-BUS H2.5: NaN-гард — первая строка
+    if (!Number.isFinite(volume)) {return} // №18-BUS H2.5: NaN-гард — первая строка
     this._stemRawVolumes[stemId] = Math.max(0, Math.min(1, volume))
     this._applyEffectiveGain(stemId)
   }
 
   /** №18-BUS H1.3: bus fader V3 — clamp 0..1, пересчёт всех стемов этой шины */
   setBusVolume(busId: string, volume: number): void {
-    if (!Number.isFinite(volume)) return
+    if (!Number.isFinite(volume)) {return}
     this._busVolumes[busId] = Math.max(0, Math.min(1, volume))
     for (const id of this._chainA.stems.keys()) {
-      if (this.busOf(id) === busId) this._applyEffectiveGain(id)
+      if (this.busOf(id) === busId) {this._applyEffectiveGain(id)}
     }
   }
   getBusVolume(busId: string): number { return this._busVolumes[busId] ?? 1 }
@@ -617,9 +706,9 @@ export class HybridPipelineService implements IPipelineController {
     const c = Number.isFinite(target) ? Math.max(0, Math.min(1, target)) : 1
     this._busVolumes[busId] = c
     for (const id of this._chainA.stems.keys()) {
-      if (this.busOf(id) !== busId) continue
+      if (this.busOf(id) !== busId) {continue}
       const sg = this._stretchGains.get(id)
-      if (sg) this._rampGain(sg, this._effectiveGainOf(id), Math.max(0, rampMs))
+      if (sg) {this._rampGain(sg, this._effectiveGainOf(id), Math.max(0, rampMs))}
     }
   }
 
@@ -632,17 +721,17 @@ export class HybridPipelineService implements IPipelineController {
   soloStem(stemId: string, soloed: boolean): void {
     this._chainA.soloStem(stemId, soloed)
     // Single-writer: пересчитываем ВСЕ гейны по маске
-    for (const id of this._chainA.stems.keys()) this._applyEffectiveGain(id)
+    for (const id of this._chainA.stems.keys()) {this._applyEffectiveGain(id)}
   }
 
   /** RMS-уровень (0-1) стема, читается с AnalyserNode-тапа ПОСЛЕ volume+mute+solo (366) */
   getStemMeterLevel(stemId: string): number {
     const meter = this._stretchMeters.get(stemId)
-    if (!meter) return 0
+    if (!meter) {return 0}
     try {
       meter.getFloatTimeDomainData(this._meterScratch)
       let sumSq = 0
-      for (let i = 0; i < this._meterScratch.length; i++) sumSq += this._meterScratch[i] * this._meterScratch[i]
+      for (let i = 0; i < this._meterScratch.length; i++) {sumSq += this._meterScratch[i] * this._meterScratch[i]}
       return Math.sqrt(sumSq / this._meterScratch.length)
     } catch {
       return 0
@@ -653,11 +742,11 @@ export class HybridPipelineService implements IPipelineController {
    *  Mute/solo/volume vocals НЕ влияют на зал — метр доказывает это числами (CDP R1-proof). */
   getVocalHallLevel(): number {
     const meter = this._vocalHallMeter
-    if (!meter) return 0
+    if (!meter) {return 0}
     try {
       meter.getFloatTimeDomainData(this._meterScratch)
       let sumSq = 0
-      for (let i = 0; i < this._meterScratch.length; i++) sumSq += this._meterScratch[i] * this._meterScratch[i]
+      for (let i = 0; i < this._meterScratch.length; i++) {sumSq += this._meterScratch[i] * this._meterScratch[i]}
       return Math.sqrt(sumSq / this._meterScratch.length)
     } catch {
       return 0
@@ -691,7 +780,7 @@ export class HybridPipelineService implements IPipelineController {
   /** Эффективный гейн стема: 0 при mute или вне solo-маски, иначе raw × busFactor (parity V2._applyEffectiveGain) */
   private _effectiveGainOf(stemId: string): number {
     // №18-BUS H1.2: crashed/dead стемы всегда тише — двусторонний crash
-    if (this._crashedStems.has(stemId) || this._deadStems.has(stemId)) return 0
+    if (this._crashedStems.has(stemId) || this._deadStems.has(stemId)) {return 0}
     const raw = this._stemRawVolumes[stemId] ?? 1
     const muted = this._stemMuted[stemId] === true
     const audible = this._chainA.isStemAudible(stemId)
@@ -701,9 +790,9 @@ export class HybridPipelineService implements IPipelineController {
 
   /** №18-BUS H1.4: роль стема → шина. instrumental вне шин, effect/fx вне скоупа (фактор 1.0) */
   private busOf(stemId: string): string | null {
-    if (stemId === 'instrumental') return null            // master clock-tap инвариант A2.25
+    if (stemId === 'instrumental') {return null}            // master clock-tap инвариант A2.25
     const role = BUILTIN_STEMS[stemId as keyof typeof BUILTIN_STEMS]?.role
-    if (!role) return 'music-bus'                          // паритет V2 :1152 unknown→music-bus (009-fix A1)
+    if (!role) {return 'music-bus'}                          // паритет V2 :1152 unknown→music-bus (009-fix A1)
     return role === 'vocal' || role === 'backing' ? 'vocal-bus'
          : role === 'music' ? 'music-bus' : null           // effect/fx → вне скоупа (фактор 1.0)
   }
@@ -712,9 +801,9 @@ export class HybridPipelineService implements IPipelineController {
   private _applyEffectiveGain(stemId: string): void {
     const target = this._effectiveGainOf(stemId)
     const sg = this._stretchGains.get(stemId)
-    if (sg) this._rampGain(sg, target)
+    if (sg) {this._rampGain(sg, target)}
     const stem = this._chainA.stems.get(stemId)
-    if (stem) stem.volume = target
+    if (stem) {stem.volume = target}
   }
 
   /** 🧹 Полный сброс pipeline при смене трека — очистка цепей и WASM */
@@ -748,13 +837,15 @@ export class HybridPipelineService implements IPipelineController {
     
     // Пересоздаём chains (они лёгкие, без WASM)
     this._chainA = new StemChain(this._ctx, 'A')
-    this._chainA.outputNode.connect(this._outputGain)
+    // A3-003: сохраняем топологию Bus A — chainA → _busAGain → _outputGain (не мимо _busAGain)
+    this._chainA.outputNode.connect(this._busAGain)
     // _chainB не пересоздаём — не используется
     
     // Сброс state
     this._currentOffset = 0
     this._isPlaying = false
     this._seekGeneration = 0
+    this._graphDirty = true   // P-6: после reset граф соберётся заново на следующем play/load
     this._playStartTime = 0       // 🔧 Fix D (FM-N3)
     this._currentRate = 1.0       // 🔧 Fix D (FM-N3)
 
@@ -792,7 +883,8 @@ export class HybridPipelineService implements IPipelineController {
     }
     this._stretchMeters.clear()
     this._chainA.dispose()
-    // _chainB не dispose — не используется
+    // NEW-7: _chainB мог быть уже disposed в reset() — StemChain.dispose идемпотентен (try/catch)
+    try { this._chainB.dispose() } catch { /* already disposed */ }
     // 🧹 053-B4: чистим все listener через Map
     for (const [node, h] of this._stretchCrashHandlers) {
       try { node.removeEventListener('stretch-crash', h) } catch {}

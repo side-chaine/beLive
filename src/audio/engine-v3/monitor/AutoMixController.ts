@@ -83,7 +83,7 @@ export class AutoMixController {
         if (b.lineIndices?.includes(lineIndex)) {
           const t = (b.type ?? '').toLowerCase()
           if (t === 'chorus' || t === 'bridge' || t === 'verse') { blockType = t; break }
-          if (t === 'prechorus' || t === 'pre-chorus') { blockType = 'prechorus'; break }
+          if (t === 'prechorus' || t === 'pre-chorus') { blockType = 'preChorus'; break }
           if (t === 'intro') { blockType = 'intro'; break }
           if (t === 'outro') { blockType = 'outro'; break }
           // Unknown block type → strict zero (TC-065, legacy monitor-mix.js:447-448)

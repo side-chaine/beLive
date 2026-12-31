@@ -107,6 +107,8 @@ export class PulseCalibrator {
   }
 
   stopSyncSequence(): void { this.endPulseCalibration() }
+  /** #7: полный teardown (алиас endPulseCalibration для симметрии с AutoMixController.dispose) */
+  dispose(): void { this.endPulseCalibration() }
   /** R8: калибровочная задержка → _mainDelay через router.setDelayMs (clamp 0..1000 — legacy monitor-mix.js:1084) */
   previewDelayMs(ms: number): void {
     try { this._router.setDelayMs(ms) } catch (e) { console.warn('[PulseCalibrator] previewDelayMs failed', e) }
