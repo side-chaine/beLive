@@ -42,7 +42,10 @@
      ровно там же, где начинается полоса строк, иначе засечки и подсветка
      расходятся (баг v3 — несимметричный padding 8/30). */
   --wagon-pad-l: var(--bl-spacing-sm, 8px);
-  --wagon-pad-r: calc(var(--bl-spacing-sm, 8px) + 22px);
+  /* A.E.v.3 · 30.12: кнопка петли уехала на верхний край — правый отступ
+     больше не резервирует 22px под круг. Ряд подблоков, линейка строк и
+     геометрия скобок/региона теперь заканчиваются ровно на границе блока. */
+  --wagon-pad-r: var(--bl-spacing-sm, 8px);
   padding-top: var(--bl-spacing-xs, 4px);
   padding-bottom: var(--bl-spacing-xs, 4px);
   padding-left: var(--wagon-pad-l);
@@ -294,6 +297,12 @@
     0 0 4px color-mix(in srgb, var(--tm-color) 45%, transparent);
 }
 
+/* A.E.v.3 · 30.12: кнопка петли на верхнем крае (top-right) — название
+   с подблоками не заезжает под неё, низ вагона свободен для подблоков. */
+.wagon[data-has-subs] .title {
+  padding-right: 20px;
+}
+
 /* 708 / 22.1x · Никита: блок БЕЗ подблоков не должен выглядеть пустым.
    Тело у него свободно ⇒ имя крупнее и по центру вагона. У блоков с
    подблоками имя остаётся мелким в верхней строке, потому что низ занят.
@@ -309,12 +318,12 @@
 
 .loopToggle {
   position: absolute;
-  z-index: 2;
-  right: 5px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 22px;
-  height: 22px;
+  z-index: 3;
+  right: 3px;
+  top: 2px;
+  transform: none;
+  width: 18px;
+  height: 18px;
   padding: 0;
   border-radius: 50%;
   display: grid;
@@ -335,7 +344,7 @@
 }
 
 .loopToggle:hover {
-  transform: translateY(-50%) scale(1.08);
+  transform: scale(1.08);
 }
 
 /* ── глифы ────────────────────────────────────────────────────────────────
@@ -344,8 +353,8 @@
 .loopGlyph {
   position: relative;
   display: block;
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   color: inherit;
 }
 
@@ -380,10 +389,10 @@
   display: none;
 }
 
-/* ✕ «снять петлю целиком» — у ВЕРХНЕЙ ПРАВОЙ скобки, на уровне её верхней
-   полоски, чуть внутри лупа. Позиция задаётся инлайном из геометрии shapes[0]
-   (x+w / y), поэтому при частичном захвате блока крестик едет за скобкой,
-   а не остаётся в конце вагона. Один клик → clearLoop(). */
+/* ✕ «снять петлю целиком» — НИЖНЕ-ПРАВЫЙ угол скобки, но отодвинут от
+   правой стенки на 16px (loopClearPosition), чтобы не перекрывать ручки захвата
+   (шаг сверху / строки снизу). Позиция из геометрии shapes[0], поэтому при
+   частичном захвате блока крестик едет за скобкой. Один клик → clearLoop(). */
 .loopClear {
   position: absolute;
   z-index: 5;
@@ -432,7 +441,7 @@
 }
 
 .loopInfinity {
-  font-size: 14px;
+  font-size: 12px;
   line-height: 1;
   letter-spacing: -0.5px;
   transform: translateY(-1px);
@@ -440,17 +449,55 @@
 
 /* ── состояния ────────────────────────────────────────────────────────── */
 
-/* idle: ∞ видно, но тихо — чтобы полоса не превращалась в ряд кнопок */
+/* idle: ∞ видно, но тихо — чтобы полоса не превращалась в ряд кнопок.
+   A.E.v.3 · 30.12: кнопка уменьшена (18px) — поднимаем читаемость ∞:
+   контрастнее фон/обводка/глиф; на активном блоке ∞ подсвечивается и «дышит»
+   (подсказка новому пользователю «вот тут кнопка петли»). */
 .loopToggle[data-loop-state="idle"] {
-  opacity: 0.32;
+  opacity: 0.55;
   pointer-events: auto;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.78);
+  background: rgba(0, 0, 0, 0.52);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.wagon[data-active="true"] .loopToggle[data-loop-state="idle"] {
+  opacity: 1;
+  color: #ffe3b6;
+  background: rgba(40, 22, 4, 0.72);
+  border-color: rgba(255, 205, 130, 0.85);
+  text-shadow: 0 0 6px rgba(255, 200, 120, 0.8);
+  animation: loopHint 2.6s ease-in-out infinite;
+}
+
+@keyframes loopHint {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px rgba(255, 178, 66, 0.28),
+      0 0 6px rgba(255, 167, 38, 0.38),
+      inset 0 1px 2px rgba(255, 255, 255, 0.12);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(255, 205, 130, 0.55),
+      0 0 14px rgba(255, 176, 52, 0.7),
+      inset 0 1px 3px rgba(255, 255, 255, 0.22);
+  }
 }
 
 .loopToggle[data-loop-state="idle"]:hover {
   opacity: 1;
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  background: rgba(255, 190, 100, 0.22);
+  border-color: rgba(255, 220, 170, 0.9);
+  box-shadow: 0 0 12px rgba(255, 176, 52, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wagon[data-active="true"] .loopToggle[data-loop-state="idle"] {
+    animation: none;
+  }
 }
 
 /* Лампа петли: та же формула, что у активного блока — тёплое ядро снизу,
@@ -515,7 +562,7 @@
 .wagon:hover .loopToggle,
 .wagon:focus-within .loopToggle {
   pointer-events: auto;
-  transform: translateY(-50%) scale(1);
+  transform: scale(1);
 }
 
 .wagon:hover .loopToggle[data-loop-state="idle"],
@@ -525,7 +572,7 @@
 
 .loopToggle:focus-visible {
   pointer-events: auto;
-  transform: translateY(-50%) scale(1);
+  transform: scale(1);
 }
 
 /* Сосед петли: тёплый край со стороны, где петля уже идёт — читается как
@@ -578,6 +625,25 @@
   /* Дыхание обводки — единственное движение петли. Направленной искры нет:
      активный блок и так ходит по треку, бегущий блик был лишним шумом. */
   animation: loopBreath 3.4s ease-in-out infinite;
+}
+
+/* A.E.v.3 · 30.12: клик по блоку ВНЕ активной петли — границы лупа коротко
+   подмигивают (сигнал «петля активна; сними луп, чтобы уйти»). */
+.root[data-loop-blink="true"] .loopOutline {
+  animation: loopBlink 0.16s ease-in-out 3;
+  stroke: #ffd089;
+  stroke-width: 2.6;
+  opacity: 1;
+}
+
+@keyframes loopBlink {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 @keyframes loopBreath {
@@ -807,44 +873,26 @@
   border-color: rgba(255, 179, 71, 0.75);
 }
 
-/* ── подсветка ТОЛЬКО выбранной части ──────────────────────────────────────
-   23:5x · Никита: «такие же квадратные области, не смотрится».
-   Причина была в способе: второй слой света ПОВЕРХ уже светящегося блока
-   делал долю вдвое ярче, и граница читалась наклейкой. Любая подсветка
-   «поверх» — это всегда прямоугольник.
-   Теперь наоборот: НЕ добавляем свет, а ОТРЕЗАЕМ родной. У вагона уже есть
-   свой цвет в ::before — маска оставляет его только на выбранных строках.
-   Один слой, не два ⇒ патча не существует физически: блок буквально гаснет
-   за отсечкой.
-   `--loop-cut-l/-r` — проценты ГАБАРИТА вагона (маска считается от него),
-   их ставит WagonTrain из геометрии строк. */
-/* 🔴 00:21 · Маска режет ОБА слоя света блока — и ::before (базовый цвет), и
-   .lamp (лампа активного/играющего блока). Раньше маска была только на
-   ::before, поэтому активный «частично в петле» блок светил .lamp целиком и
-   читался как «не режется». Теперь отсечка одинакова для обоих слоёв.
-   🔴 00:38 · Край мягкий (градиент) только на СТЫКЕ СТРОКИ (--loop-soft-r/-l =
-   16px), а на границе блока — резкий (0). Иначе цвет = прямоугольник с
-   вертикальной кромкой («квадратность», на которую жаловался Никита). */
-.wagon[data-loop-region="part"]::before,
-.wagon[data-loop-region="part"] .lamp {
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent var(--loop-cut-l, 0%),
-    #000 calc(var(--loop-cut-l, 0%) + var(--loop-soft-l, 0px)),
-    #000 calc(100% - var(--loop-cut-r, 0%) - var(--loop-soft-r, 0px)),
-    transparent calc(100% - var(--loop-cut-r, 0%))
-  );
-  mask-image: linear-gradient(
-    90deg,
-    transparent var(--loop-cut-l, 0%),
-    #000 calc(var(--loop-cut-l, 0%) + var(--loop-soft-l, 0px)),
-    #000 calc(100% - var(--loop-cut-r, 0%) - var(--loop-soft-r, 0px)),
-    transparent calc(100% - var(--loop-cut-r, 0%))
-  );
+/* ── частичный блок (region="part"): НЕ затемняем ──────────────────────────
+   A.E.v.3 · 30.12: раньше край блока вне петли отрезался маской (родной цвет
+   «гаснул» за отсечкой) — на частичном блоке это выглядело так, будто блок
+   почернел наполовину. Теперь блок остаётся полностью цветным (как обычный),
+   а вхождение в петлю показывают: янтарное ребро блока (как у in) + тонкий
+   янтарный кант на суб-блоках, реально входящих в петлю. Скобки лупа
+   по-прежнему стоят точно на границах строк. */
+.root[data-loop-on="true"] .wagon[data-loop-region="part"]:not([data-active="true"]) {
+  border-color: rgba(255, 179, 71, 0.55);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 179, 71, 0.22),
+    0 0 9px rgba(255, 179, 71, 0.16);
 }
 
-/* На жесте доля вспыхивает вместе с блоком — тот же «как активный», но
-   обрезанный по строкам. */
+.wagon[data-loop-region="part"] .subSegment[data-sub-in-loop="true"] {
+  border-color: rgba(255, 179, 71, 0.6);
+  box-shadow: inset 0 0 0 1px rgba(255, 179, 71, 0.2);
+}
+
+/* На жесте блок региона вспыхивает ярче — как активный, без отсечки. */
 .root[data-loop-grab] .wagon[data-loop-region="part"]::before {
   opacity: 0.34;
 }
@@ -954,62 +1002,6 @@
   bottom: 2px;
   width: 1px;
   background: rgba(255, 255, 255, 0.25);
-}
-
-/* Sub-loop toggle button */
-.subLoopToggle {
-  /* 708 / шаг 2: знак +/- ВНУТРИ карточки подблока, по её центру (канон Никиты). */
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 14px;
-  height: 14px;
-  padding: 0;
-  border-radius: 50%;
-  font-size: 10px;
-  line-height: 1;
-  display: grid;
-  place-items: center;
-  background: rgba(0, 0, 0, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: rgba(255, 255, 255, 0.7);
-  cursor: pointer;
-  /* 708: знаки видны ВСЕГДА (не только по hover) — состояние петли читается по ним. */
-  opacity: 0.6;
-  pointer-events: auto;
-  transition: opacity 150ms ease, background 150ms ease, transform 150ms ease;
-  z-index: 3;
-  font-family: system-ui, -apple-system, sans-serif;
-}
-
-/* Sub-loop toggle: нейтральный контрол, БЕЗ янтаря — иначе ряд суб-блоков
-   «зеркалит» петлю блока (toggleBlock зеркалит состояние на все sub-keys ⇒
-   у каждого data-active=true ⇒ ряд янтарных кружков). Никита 07.11: петлю
-   показывает только общий контур. */
-.subLoopToggle[data-active="true"] {
-  background: rgba(0, 0, 0, 0.5);
-  border-color: rgba(255, 255, 255, 0.28);
-  color: #ffffff;
-  opacity: 0.9;
-  pointer-events: auto;
-}
-
-.subSegmentWrapper:hover .subLoopToggle {
-  opacity: 0.7;
-  pointer-events: auto;
-}
-
-/* 708 / шаг 2: база стала translate(-50%, -50%) — ховер обязан сохранять
-   обе оси, иначе знак при наведении прыгает вниз на полвысоты карточки. */
-.subLoopToggle:hover {
-  background: rgba(255, 255, 255, 0.22);
-  transform: translate(-50%, -50%) scale(1.15);
-}
-
-.subLoopToggle[data-active="true"]:hover {
-  background: rgba(255, 255, 255, 0.22);
-  transform: translate(-50%, -50%) scale(1.15);
 }
 
 /* ============================================================================
