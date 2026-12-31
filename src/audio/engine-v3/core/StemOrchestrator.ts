@@ -21,13 +21,13 @@ export class StemOrchestrator {
 
   /** TASK-015: тап центра v-Mix — все стемы КРОМЕ vocals. */
   setVMixCenterTap(node: AudioNode | null): void {
-    if (this._vmixCenter) for (const [id, st] of this.stems) {
+    if (this._vmixCenter) {for (const [id, st] of this.stems) {
       if (id !== 'vocals') { try { st.outputNode.disconnect(this._vmixCenter) } catch {} }
-    }
+    }}
     this._vmixCenter = node;
-    if (node) for (const [id, st] of this.stems) {
-      if (id !== 'vocals') st.outputNode.connect(node);
-    }
+    if (node) {for (const [id, st] of this.stems) {
+      if (id !== 'vocals') {st.outputNode.connect(node);}
+    }}
   }
 
   constructor(opts: StemOrchestratorOptions) {
@@ -36,18 +36,17 @@ export class StemOrchestrator {
     this.onTrackEnded = opts.onTrackEnded;
   }
 
-  /** Установить выходы MonitorRouter (TC-2C). Разрешаем повторный вызов — для переключения V2↔V3 */
+  /** Установить выходы MonitorRouter (TC-2C). Разрешаем повторный вызов — для переключения V2↔V3.
+   *  #8: переподключаем ВСЕ рёбра (program + vocalHall для vocals + vmixCenter для не-vocals). */
   setOutputRouting(programMix: AudioNode, vocalHall?: AudioNode): void {
-    // Разрешаем повторный вызов — для переключения V2↔V3
-    if (this._programOut) {
-      // Переподключаем существующие стемы на новый output
-      for (const stem of this.stems.values()) {
-        try { stem.outputNode.disconnect() } catch {}
-        stem.outputNode.connect(programMix)
-      }
-    }
     this._programOut = programMix
     this._vocalHall = vocalHall ?? null
+    for (const [id, stem] of this.stems) {
+      try { stem.outputNode.disconnect() } catch {}
+      stem.outputNode.connect(programMix)
+      if (id === 'vocals' && this._vocalHall) {stem.outputNode.connect(this._vocalHall)}
+      if (id !== 'vocals' && this._vmixCenter) {stem.outputNode.connect(this._vmixCenter)}
+    }
   }
 
   addStem(id: StemId, buffer: AudioBuffer): StemPlayerV3 {
@@ -61,9 +60,9 @@ export class StemOrchestrator {
     stem.setBuffer(buffer);
     // TC-2C: stems подключаются к Router (или destination если Router не установлен)
     stem.outputNode.connect(this._programOut ?? this.ctx.destination)
-    if (id === 'vocals' && this._vocalHall) stem.outputNode.connect(this._vocalHall)
+    if (id === 'vocals' && this._vocalHall) {stem.outputNode.connect(this._vocalHall)}
     // TASK-015: центр v-Mix — все стемы КРОМЕ vocals (тапы аддитивные).
-    if (id !== 'vocals' && this._vmixCenter) stem.outputNode.connect(this._vmixCenter)
+    if (id !== 'vocals' && this._vmixCenter) {stem.outputNode.connect(this._vmixCenter)}
     this.stems.set(id, stem);
     return stem;
   }
@@ -105,14 +104,16 @@ export class StemOrchestrator {
   }
 
   pauseAll(): void {
-    for (const stem of this.stems.values()) stem.pause();
+    for (const stem of this.stems.values()) {stem.pause();}
   }
 
-  /** Derives ONE canonical loop duration from the master-clock stem, applies it to every stem. */
-  setLoopOnAllStems(requestedStart: number, requestedEnd: number): void {
+  /** NEW-3: канонические границы петли (zero-crossing по мастер-буферу) или null,
+   *  если мастер-стем/буфер недоступны. Одни и те же значения получают stems, pipeline и clock. */
+  canonicalLoop(requestedStart: number, requestedEnd: number): { start: number; end: number } | null {
+    if (!Number.isFinite(requestedStart) || !Number.isFinite(requestedEnd) || requestedEnd <= requestedStart) {return null;}
     const master = this.stems.get(this.masterClockStemId);
     const masterBuffer = master?.getBuffer();
-    if (!master || !masterBuffer) return;
+    if (!master || !masterBuffer) {return null;}
 
     const channels: Float32Array[] = [];
     for (let c = 0; c < masterBuffer.numberOfChannels; c++) {
@@ -120,15 +121,22 @@ export class StemOrchestrator {
     }
 
     const canonical = computeCanonicalLoop(channels, requestedStart, requestedEnd, masterBuffer.sampleRate);
-    for (const stem of this.stems.values()) stem.setLoop(canonical.start, canonical.end);
+    return { start: canonical.start, end: canonical.end };
+  }
+
+  /** Derives ONE canonical loop duration from the master-clock stem, applies it to every stem. */
+  setLoopOnAllStems(requestedStart: number, requestedEnd: number): void {
+    const canonical = this.canonicalLoop(requestedStart, requestedEnd);
+    if (!canonical) {return;}
+    for (const stem of this.stems.values()) {stem.setLoop(canonical.start, canonical.end);}
   }
 
   clearLoopOnAllStems(): void {
-    for (const stem of this.stems.values()) stem.clearLoop();
+    for (const stem of this.stems.values()) {stem.clearLoop();}
   }
 
   disposeAll(): void {
-    for (const stem of this.stems.values()) stem.dispose();
+    for (const stem of this.stems.values()) {stem.dispose();}
     this.stems.clear();
   }
 }

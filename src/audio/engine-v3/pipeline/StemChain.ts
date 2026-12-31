@@ -54,8 +54,15 @@ export class StemChain {
   get mergeGain(): GainNode { return this._mergeGain }
   get delayNode(): DelayNode | null { return this._delayNode }
 
-  /** Добавить стем в цепь — подключается к mergeGain */
+  /** Добавить стем в цепь — подключается к mergeGain.
+   *  #6: повторный addStem того же id сначала снимает и dispose'ит старый стем
+   *  (иначе старый outputNode остаётся подключён к mergeGain — утечка узла/буфера). */
   addStem(stem: StemPlayerV3): void {
+    const prev = this.stems.get(stem.id)
+    if (prev && prev !== stem) {
+      try { prev.outputNode.disconnect() } catch {}
+      try { prev.dispose() } catch {}
+    }
     this.stems.set(stem.id, stem)
     stem.outputNode.connect(this._mergeGain)
   }
@@ -129,24 +136,24 @@ export class StemChain {
 
   /** Пауза всех стемов */
   pauseAll(): void {
-    for (const stem of this.stems.values()) stem.pause()
+    for (const stem of this.stems.values()) {stem.pause()}
   }
 
   /** Loop */
   setLoopOnAll(start: number, end: number): void {
-    for (const stem of this.stems.values()) stem.setLoop(start, end)
+    for (const stem of this.stems.values()) {stem.setLoop(start, end)}
   }
 
   clearLoopOnAll(): void {
-    for (const stem of this.stems.values()) stem.clearLoop()
+    for (const stem of this.stems.values()) {stem.clearLoop()}
   }
 
   dispose(): void {
-    for (const stem of this.stems.values()) stem.dispose()
+    for (const stem of this.stems.values()) {stem.dispose()}
     this.stems.clear()
     try { this._mergeGain.disconnect() } catch {}
     try { this._muteGain.disconnect() } catch {}
     try { this._outputGain.disconnect() } catch {}
-    if (this._delayNode) try { this._delayNode.disconnect() } catch {}
+    if (this._delayNode) {try { this._delayNode.disconnect() } catch {}}
   }
 }

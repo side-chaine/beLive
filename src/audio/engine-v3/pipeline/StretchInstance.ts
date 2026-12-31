@@ -5,6 +5,34 @@
 // @ts-expect-error — SignalsmithStretch.mjs.d.ts exists in vendor/ but TS may not resolve .mjs imports
 import SignalsmithStretch from '../vendor/SignalsmithStretch.mjs'
 
+/** P2-12: явный контракт worklet-ноды signalsmith (vendor/SignalsmithStretch.mjs)
+ *  вместо `as any` в каждом вызове. */
+interface StretchWorkletNode extends AudioWorkletNode {
+  inputTime?: number
+  configure(config: { blockMs?: number; intervalMs?: number; splitComputation?: boolean }): Promise<void> | void
+  latency(): Promise<number>
+  addBuffers(channels: Float32Array[], transfer?: ArrayBufferLike[]): Promise<number>
+  dropBuffers(toSeconds?: number): Promise<{ start: number; end: number }>
+  start(opts: { input?: number; rate?: number; semitones?: number; active?: boolean }): Promise<void>
+  schedule(opts: {
+    input?: number
+    rate?: number
+    semitones?: number
+    active?: boolean
+    loopStart?: number
+    loopEnd?: number
+    output?: number
+    outputTime?: number
+  }): Promise<unknown>
+  stop(when?: number): Promise<void> | void
+  setUpdateInterval?(seconds: number, callback?: (time: number) => void): Promise<void> | void
+}
+
+type SignalsmithStretchFactory = ((
+  ctx: AudioContext,
+  opts: { numberOfInputs: number; outputChannelCount: number[] }
+) => Promise<StretchWorkletNode>) & { moduleUrl?: string }
+
 export interface StretchInstanceOptions {
   ctx: AudioContext
   blockMs?: number
@@ -14,7 +42,7 @@ export interface StretchInstanceOptions {
 export class StretchInstance {
   private readonly _ctx: AudioContext
   private readonly _id: string
-  private _node: AudioWorkletNode | null = null
+  private _node: StretchWorkletNode | null = null
   private _buffer: AudioBuffer | null = null
   private readonly _inputGain: GainNode
   private readonly _outputGain: GainNode
@@ -28,6 +56,13 @@ export class StretchInstance {
   private _lastOffset = 0
   private _lastRate = 1
   private _fallbackSource: AudioBufferSourceNode | null = null
+  /** NEW-1: реально ли идёт воспроизведение (start→true, stop/clearBuffers/dispose→false).
+   *  scheduleRate() не должен слать active:true на остановленном инстансе — иначе вендор
+   *  (schedule: active:true без input) запускает обработку и звук на паузе/idle. */
+  private _playing = false
+  /** #5: сохранённые ссылки на листенеры — снимаются в dispose() */
+  private _onProcessorError: ((ev: Event) => void) | null = null
+  private _onPortMessage: ((event: MessageEvent) => void) | null = null
 
 
   constructor(id: string, opts: StretchInstanceOptions) {
@@ -53,25 +88,25 @@ export class StretchInstance {
     this._stemId = value
   }
   get inputTime(): number {
-    return (this._node as any)?.inputTime ?? 0
+    return this._node?.inputTime ?? 0
   }
 
   async init(): Promise<void> {
     try {
-      ;(SignalsmithStretch as any).moduleUrl = import.meta.env.BASE_URL + 'vendor/SignalsmithStretch.mjs'
+      ;(SignalsmithStretch as SignalsmithStretchFactory).moduleUrl = import.meta.env.BASE_URL + 'vendor/SignalsmithStretch.mjs'
       this._node = await SignalsmithStretch(this._ctx, {
         numberOfInputs: 0,    // 🎯 REGIME 3: NO live input — uses addBuffers() + schedule() only
         outputChannelCount: [2]
-      }) as unknown as AudioWorkletNode
+      }) as unknown as StretchWorkletNode
 
       // 054-C: blockMs 40 / intervalMs 20 → −45% CPU, вдвое лучше бас
-      await (this._node as any).configure({
+      await this._node.configure({
         blockMs: 40,
         intervalMs: 20,
         splitComputation: true
       })
 
-      const latency = await (this._node as any).latency()
+      const latency = await this._node.latency()
       console.log(`[StretchInstance:${this._id}] ✅ Init OK, latency: ${(latency * 1000).toFixed(1)}ms`)
 
       // ⚠️ НЕ подключаем AudioNode к stretchNode!
@@ -79,33 +114,37 @@ export class StretchInstance {
       // Live-input (AudioNode → stretchNode) блокирует REGIME 3.
       // Оставляем bypass: inputGain → outputGain (уже из constructor)
       // stretchNode.output по-прежнему подключен для schedule({ active: true })
-      ;(this._node as unknown as AudioNode).connect(this._outputGain)
+      this._node.connect(this._outputGain)
 
       // 🛡️ WASM crash guard: если processor упал — фолбэк на сырой буфер (а не вечная тишина)
-      ;(this._node as AudioWorkletNode).onprocessorerror = () => {
+      this._onProcessorError = () => {
         console.warn(`[StretchInstance:${this._id}] ⚠️ WASM processor error — fallback to raw playback`)
         this._active = false
         this._failed = true
-        if (this._rawBuffer || this._buffer) this._playFallback(this._lastOffset, this._lastRate)
+        this._playing = false
+        if (this._rawBuffer || this._buffer) {this._playFallback(this._lastOffset, this._lastRate)}
       }
+      this._node.onprocessorerror = this._onProcessorError
 
       // 🛡️ Live error listener — ловим детали краха из try/catch в WasmProcessor
       // 🔧 FIX: addEventListener — НЕ затирает SignalSmith's внутренний onmessage,
       // который обрабатывает ответы addBuffers/dropBuffers/start и резолвит промисы.
-      ;(this._node as AudioWorkletNode).port.addEventListener('message', (event) => {
+      this._onPortMessage = (event: MessageEvent) => {
         const data = event.data
         if (Array.isArray(data) && data[0] === 'error') {
           console.warn(`[StretchInstance:${this._id}] ❌ WASM runtime error (from worklet):`, data[1])
           this._active = false
           this._failed = true
+          this._playing = false
           // Notify external listeners through outputGain
           this._outputGain.dispatchEvent(new CustomEvent('stretch-crash', {
             detail: { id: this._stemId ?? this._id, error: data[1] }
           }))
-          if (this._rawBuffer || this._buffer) this._playFallback(this._lastOffset, this._lastRate)
+          if (this._rawBuffer || this._buffer) {this._playFallback(this._lastOffset, this._lastRate)}
         }
         // time messages handled by signalsmith internally via its own handler
-      })
+      }
+      this._node.port.addEventListener('message', this._onPortMessage)
 
       this._active = true
     } catch (e) {
@@ -141,7 +180,7 @@ export class StretchInstance {
   async chunkedLoad(buffer: AudioBuffer): Promise<void> {
     // Сохраняем сырой буфер для фолбэка независимо от состояния ворклета.
     this._rawBuffer = buffer
-    if (!this._node || !this._active) return
+    if (!this._node || !this._active) {return}
     this._buffer = buffer
 
     // 15 с ≈ 2.7 МБ/канал @48к — любая 32-битная куча тянет; в 10 раз меньше
@@ -161,7 +200,7 @@ export class StretchInstance {
       // ← КЛЮЧЕВАЯ СТРОКА: второй аргумент = transfer-list (vendor wrapper
       //    ловит его как args.length > argCount → args.pop()).
       //    Клон невозможен by construction: transfer не клонирует.
-      await (this._node as any).addBuffers(piece, piece.map((p) => p.buffer))
+      await this._node.addBuffers(piece, piece.map((p) => p.buffer))
     }
 
     console.log(
@@ -184,14 +223,15 @@ export class StretchInstance {
     if (this._node && this._active) {
       const maxTime = this._buffer?.duration ?? 3600
       const safeOffset = Math.min(offset, maxTime - 0.1)
-      if (safeOffset < 0 || !Number.isFinite(safeOffset)) return
-      await (this._node as any).start({
+      if (safeOffset < 0 || !Number.isFinite(safeOffset)) {return}
+      await this._node.start({
         input: safeOffset,
         rate,
         semitones: 0,
         active: true
       })
-      if (import.meta.env.DEV) console.log(`[RECON-1] StretchInstance:${this._id} | start(offset=${safeOffset.toFixed(2)}, rate=${rate.toFixed(3)}) ✅ resolved | buffer=${this._buffer?.duration.toFixed(1)}s | active=${this._active} | node=${!!this._node}`)
+      this._playing = true
+      if (import.meta.env.DEV) {console.log(`[RECON-1] StretchInstance:${this._id} | start(offset=${safeOffset.toFixed(2)}, rate=${rate.toFixed(3)}) ✅ resolved | buffer=${this._buffer?.duration.toFixed(1)}s | active=${this._active} | node=${!!this._node}`)}
       return
     }
     // 🔁 Фолбэк: ворклет недоступен, но сырой буфер загружен → играем напрямую.
@@ -201,11 +241,14 @@ export class StretchInstance {
   }
 
   /** Запланировать rate change с сохранением pitch (semitones=0).
-   *  В фолбэке — playbackRate (меняет и тон; приемлемо для деградированного режима). */
+   *  В фолбэке — playbackRate (меняет и тон; приемлемо для деградированного режима).
+   *  NEW-1: на остановленном инстансе только запоминаем rate — НЕ шлём active:true,
+   *  иначе вендор запускает обработку/звук вне play(). */
   async scheduleRate(rate: number, semitones: number = 0): Promise<void> {
     this._lastRate = rate
     if (this._node && this._active) {
-      await (this._node as any).schedule({
+      if (!this._playing) {return}
+      await this._node.schedule({
         rate,
         semitones,
         active: true
@@ -226,58 +269,66 @@ export class StretchInstance {
       // Валидация: не выходим за пределы буфера
       const maxTime = this._buffer?.duration ?? 3600
       const safeOffset = Math.min(offset, maxTime - 0.1)
-      if (safeOffset < 0 || !Number.isFinite(safeOffset)) return
-      await (this._node as any).schedule({
+      if (safeOffset < 0 || !Number.isFinite(safeOffset)) {return}
+      await this._node.schedule({
         input: safeOffset,
         rate,
         semitones: 0,
         active: true
       })
+      this._playing = true
       return
     }
-    if (this._rawBuffer || this._buffer) this._playFallback(offset, rate)
+    if (this._rawBuffer || this._buffer) {this._playFallback(offset, rate)}
   }
 
   /** Запланировать loop (native — без щелчков) */
   async scheduleLoop(start: number, end: number): Promise<void> {
-    if (!this._node || !this._active) return
-    await (this._node as any).schedule({ loopStart: start, loopEnd: end })
+    if (!this._node || !this._active) {return}
+    await this._node.schedule({ loopStart: start, loopEnd: end })
   }
 
   /** Снять loop (M2, Корень B): возвращаем ноду к дефолту вендора loopStart=0, loopEnd=0.
    *  Подтверждено SignalsmithStretch.mjs:48-49 (дефолт) + :424-425 (loopLength<=0 → без wrap). */
   async scheduleLoopNone(): Promise<void> {
-    if (!this._node || !this._active) return
-    await (this._node as any).schedule({ loopStart: 0, loopEnd: 0 })
+    if (!this._node || !this._active) {return}
+    await this._node.schedule({ loopStart: 0, loopEnd: 0 })
   }
 
   /** Запланировать seek */
   async scheduleSeek(time: number): Promise<void> {
     this._lastOffset = time
     if (this._node && this._active) {
-      await (this._node as any).schedule({ input: time })
+      // NEW-1-совместимо: на остановленном инстансе не шлём schedule. Вендор наследует
+      // active=false из последнего сегмента (звука не будет), но это лишний round-trip.
+      if (!this._playing) {return}
+      // Вендор (SignalsmithStretch.mjs schedule) мержит obj поверх latestSegment:
+      // { input } наследует active/rate/loop — rate при seek сохраняется.
+      await this._node.schedule({ input: time })
       return
     }
-    if (this._rawBuffer || this._buffer) this._playFallback(time, this._lastRate)
+    if (this._rawBuffer || this._buffer) {this._playFallback(time, this._lastRate)}
   }
 
   /** Стоп */
   stop(): void {
-    if (!this._node) return
-    try { (this._node as any).stop() } catch {}
+    this._playing = false
+    if (!this._node) {return}
+    try { void this._node.stop() } catch {}
     try { this._fallbackSource?.stop() } catch {}
     this._fallbackSource = null
   }
 
   /** 🧹 Очистить все буферы в WASM — вызывается при reset() для предотвращения утечки памяти между треками */
   async clearBuffers(): Promise<void> {
-    if (!this._node) return
+    this._playing = false
+    if (!this._node) {return}
     try {
       // Без аргумента signalsmith очищает все буферы и сбрасывает audioBuffersStart/End в 0
-      await (this._node as any).dropBuffers()
+      await this._node.dropBuffers()
       this._buffer = null
       this._rawBuffer = null
-      if (import.meta.env.DEV) console.log(`[StretchInstance:${this._id}] 🧹 Buffers cleared`)
+      if (import.meta.env.DEV) {console.log(`[StretchInstance:${this._id}] 🧹 Buffers cleared`)}
     } catch (e) {
       console.warn(`[StretchInstance:${this._id}] clearBuffers failed:`, e)
     }
@@ -290,7 +341,7 @@ export class StretchInstance {
    *  но звук ЕСТЬ (в отличие от прежней вечной тишины). Деградированный режим. */
   private _playFallback(offset: number, rate: number): void {
     const buf = this._rawBuffer ?? this._buffer
-    if (!buf) return
+    if (!buf) {return}
     try { this._fallbackSource?.stop() } catch {}
     const src = this._ctx.createBufferSource()
     src.buffer = buf
@@ -304,15 +355,27 @@ export class StretchInstance {
       return
     }
     this._fallbackSource = src
+    this._playing = true
     console.warn(`[StretchInstance:${this._id}] 🔁 Fallback: raw playback (no time-stretch) — worklet unavailable`)
   }
 
 
   dispose(): void {
+    this._playing = false
     this.stop()    // stop() больше не проверяет _active — disconnect и при крахе
     try { this._fallbackSource?.stop() } catch {}
     this._fallbackSource = null
-    try { (this._node as any)?.disconnect?.() } catch {}
+    // #5: снять порт-листенер и onprocessorerror, иначе worklet держит замыкание/буферы
+    try {
+      const node = this._node
+      if (node) {
+        if (this._onPortMessage) {node.port.removeEventListener('message', this._onPortMessage)}
+        node.onprocessorerror = null
+      }
+    } catch { /* ignore */ }
+    this._onPortMessage = null
+    this._onProcessorError = null
+    try { this._node?.disconnect() } catch {}
     this._inputGain.disconnect()
     this._outputGain.disconnect()
     this._node = null

@@ -81,7 +81,7 @@ export class HybridClock {
   }
 
   pause(): void {
-    if (this._state === 'playing') this._startOffset = this.getCurrentTime();
+    if (this._state === 'playing') {this._startOffset = this.getCurrentTime();}
     this._state = 'paused';
   }
 
@@ -102,14 +102,16 @@ export class HybridClock {
   }
 
   getCurrentTime(): number {
-    if (this._state !== 'playing') return this._startOffset;
+    if (this._state !== 'playing') {return this._startOffset;}
     const perfElapsedSec = (performance.now() - this._startPerfTime) / 1000;
     // Suspend time is subtracted BEFORE scaling by rate: it's wall-clock time that
     // never happened for playback purposes, regardless of what rate was set.
     const adjustedSec = Math.max(0, perfElapsedSec - this._totalSuspendDuration);
     const raw = this._startOffset + adjustedSec * this._playbackRate;
-    // M2 (2b): loop-aware — если loop активен, currentTime сворачивается на loopStart
-    if (this._loopEnabled && this._loopEnd > this._loopStart) {
+    // M2 (2b): loop-aware — если loop активен, currentTime сворачивается на loopStart.
+    // A3 loop-seek edge: seek ЗА loopEnd выводит плейхэд из петли (_startOffset >= _loopEnd),
+    // поэтому wrap применяется только когда стартовая точка внутри петли.
+    if (this._loopEnabled && this._loopEnd > this._loopStart && this._startOffset < this._loopEnd) {
       const span = this._loopEnd - this._loopStart;
       if (raw >= this._loopEnd) {
         return this._loopStart + ((raw - this._loopStart) % span);
@@ -131,7 +133,7 @@ export class HybridClock {
   get loopEnd(): number { return this._loopEnd; }
 
   setPlaybackRate(rate: number): void {
-    if (rate <= 0) throw new Error('playbackRate must be > 0');
+    if (rate <= 0) {throw new Error('playbackRate must be > 0');}
     if (this._state === 'playing') {
       this._startOffset = this.getCurrentTime();
       this._startPerfTime = performance.now();
@@ -143,17 +145,22 @@ export class HybridClock {
 
   /** Idempotent — safe to call redundantly (e.g. from both play() and a visibility check). */
   async ensureResumed(timeoutMs = 3000): Promise<boolean> {
-    if (this.ctx.state === 'running') return true;
+    if (this.ctx.state === 'running') {return true;}
+    let timer: ReturnType<typeof setTimeout> | null = null;
     try {
       const TIMED_OUT = Symbol('timeout');
       const result = await Promise.race([
         this.ctx.resume().then((): 'resumed' => 'resumed'),
-        new Promise<typeof TIMED_OUT>((resolve) => setTimeout(() => resolve(TIMED_OUT), timeoutMs)),
+        new Promise<typeof TIMED_OUT>((resolve) => {
+          timer = setTimeout(() => resolve(TIMED_OUT), timeoutMs);
+        }),
       ]);
+      if (timer !== null) { clearTimeout(timer); timer = null; }
       const ok = result !== TIMED_OUT && (this.ctx.state as string) === 'running';
-      if (!ok) this.events.onResumeFailed?.();
+      if (!ok) {this.events.onResumeFailed?.();}
       return ok;
     } catch {
+      if (timer !== null) {clearTimeout(timer);}
       this.events.onResumeFailed?.();
       return false;
     }

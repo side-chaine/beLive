@@ -59,6 +59,11 @@ export class MonitorEngine {
 
   /** Подключить Router + контроллеры (вызывается из bootAether после создания Router) */
   setBackend(router: MonitorRouter, ctx: AudioContext, deviceManager?: DeviceManager): void {
+    // #7: идемпотентность — снимаем прежние AutoMix-подписку и таймер PulseCalibrator
+    this._teardownControllers()
+    if (this._deviceManager && this._deviceManager !== deviceManager) {
+      this._deviceManager.onLocalRouteChange = undefined
+    }
     this._ctx = ctx
     this._router = router
     this._deviceManager = deviceManager ?? null
@@ -68,6 +73,27 @@ export class MonitorEngine {
     this._calibrator = new PulseCalibrator(router, ctx)
     this._autoMix = new AutoMixController(router)
     this._autoMix.start()
+  }
+
+  /** #7: остановить контроллеры (EventBus-подписка AutoMix, lookahead-таймер калибратора) */
+  private _teardownControllers(): void {
+    try { this._autoMix?.stop() } catch { /* ignore */ }
+    try { this._calibrator?.endPulseCalibration() } catch { /* ignore */ }
+    this._autoMix = null
+    this._calibrator = null
+  }
+
+  /** #7: полный teardown фасада (повторный boot/тесты/HMR) */
+  dispose(): void {
+    this._teardownControllers()
+    if (this._deviceManager) {
+      this._deviceManager.onLocalRouteChange = undefined
+    }
+    this._deviceManager = null
+    this._router = null
+    this._ctx = null
+    this._state.enabled = false
+    this._dispatch('monitor-state-changed')
   }
 
   setBackendMode(mode: BackendMode): void {

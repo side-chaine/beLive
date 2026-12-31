@@ -29,9 +29,16 @@ export class StretchInstancePool {
   private readonly _slotStates: Map<StretchSlot, SlotState> = new Map()
   private readonly _slotToStem: Map<StretchSlot, string> = new Map()
   private readonly _ctx: AudioContext
+  /** C-0001: сериализация ensureSlot — параллельные вызовы не выбирают один и тот же слот */
+  private _ensureLock: Promise<void> = Promise.resolve()
 
   constructor(ctx: AudioContext) {
     this._ctx = ctx
+  }
+
+  /** Текущие stemId, назначенные на слоты (для cleanup вытесненных маршрутов в HPS) */
+  get assignedStems(): string[] {
+    return [...this._assignedStems.keys()]
   }
 
   async initAll(): Promise<void> {
@@ -53,7 +60,7 @@ export class StretchInstancePool {
   get activeCount(): number {
     let count = 0
     for (const inst of this._instances.values()) {
-      if (inst.isActive) count++
+      if (inst.isActive) {count++}
     }
     return count
   }
@@ -69,12 +76,12 @@ export class StretchInstancePool {
     this._assignedPriorities.set(slot, this._priorityOf(stemId))
     this._slotStates.set(slot, 'assigned')
     const instance = this._instances.get(slot)
-    if (instance) instance.stemId = stemId
+    if (instance) {instance.stemId = stemId}
   }
 
   private _findFreeSlot(): StretchSlot | null {
     for (const [slot, state] of this._slotStates) {
-      if (state === 'free') return slot
+      if (state === 'free') {return slot}
     }
     return null
   }
@@ -84,6 +91,8 @@ export class StretchInstancePool {
     let lowestSlot: StretchSlot | null = null
     let lowestPriority = -1
     for (const [slot, priority] of this._assignedPriorities) {
+      // C-0001: слот в состоянии clearing уже вытесняется — второй раз его не выбираем
+      if (this._slotStates.get(slot) !== 'assigned') {continue}
       if (priority > lowestPriority) {
         lowestPriority = priority
         lowestSlot = slot
@@ -116,41 +125,50 @@ export class StretchInstancePool {
   }
 
   async ensureSlot(stemId: string): Promise<StretchInstance | null> {
-    // 1. Если уже есть — возвращаем
-    const existing = this.get(stemId)
-    if (existing) return existing
+    // C-0001: lock — пока слот в clearing (await clearBuffers), второй ensureSlot ждёт
+    const prev = this._ensureLock
+    let release!: () => void
+    this._ensureLock = new Promise<void>(r => { release = r })
+    await prev
+    try {
+      // 1. Если уже есть — возвращаем
+      const existing = this.get(stemId)
+      if (existing) {return existing}
 
-    // 2. Пробуем sync assign (только free slot)
-    const inst = this.assign(stemId)
-    if (inst) return inst
+      // 2. Пробуем sync assign (только free slot)
+      const inst = this.assign(stemId)
+      if (inst) {return inst}
 
-    // 3. Все заняты → eviction кандидат
-    const evict = this._findEvictionCandidate(stemId)
-    if (evict === null) return null
+      // 3. Все заняты → eviction кандидат
+      const evict = this._findEvictionCandidate(stemId)
+      if (evict === null) {return null}
 
-    const evictedStemId = this._slotToStem.get(evict)
-    const instance = this._instances.get(evict)!
+      const evictedStemId = this._slotToStem.get(evict)
+      const instance = this._instances.get(evict)!
 
-    // Transactional: assigned → clearing
-    this._slotStates.set(evict, 'clearing')
+      // Transactional: assigned → clearing
+      this._slotStates.set(evict, 'clearing')
 
-    // Асинхронная очистка (stop + dropBuffers)
-    instance.stop()
-    await instance.clearBuffers()
+      // Асинхронная очистка (stop + dropBuffers)
+      instance.stop()
+      await instance.clearBuffers()
 
-    // Очищаем старый mapping
-    if (evictedStemId) {
-      this._assignedStems.delete(evictedStemId)
+      // Очищаем старый mapping
+      if (evictedStemId) {
+        this._assignedStems.delete(evictedStemId)
+      }
+      this._slotToStem.delete(evict)
+      this._assignedPriorities.delete(evict)
+      this._slotStates.set(evict, 'free')
+
+      // Назначаем новому stem'у
+      this._assignSlot(stemId, evict)
+
+      console.warn(`[StretchPool] 🔄 Evicted "${evictedStemId}" (async cleanup) → assigned "${stemId}"`)
+      return instance
+    } finally {
+      release()
     }
-    this._slotToStem.delete(evict)
-    this._assignedPriorities.delete(evict)
-    this._slotStates.set(evict, 'free')
-
-    // Назначаем новому stem'у
-    this._assignSlot(stemId, evict)
-
-    console.warn(`[StretchPool] 🔄 Evicted "${evictedStemId}" (async cleanup) → assigned "${stemId}"`)
-    return instance
   }
 
   /** Освободить слот */
@@ -167,14 +185,14 @@ export class StretchInstancePool {
   /** Получить StretchInstance по stemId */
   get(stemId: string): StretchInstance | null {
     const slot = this._assignedStems.get(stemId)
-    if (slot === undefined) return null
+    if (slot === undefined) {return null}
     return this._instances.get(slot) ?? null
   }
 
   /** Загрузить буфер в инстанс для стема */
   async loadBuffer(stemId: string, buffer: AudioBuffer): Promise<void> {
     const inst = this.get(stemId)
-    if (inst) await inst.loadBuffer(buffer)
+    if (inst) {await inst.loadBuffer(buffer)}
   }
 
   /** 057: Старт всех активных stretch инстансов с позиции P.
@@ -199,7 +217,7 @@ export class StretchInstancePool {
   /** Применить rate ко всем активным */
   async scheduleRateAll(rate: number, semitones: number = 0): Promise<void> {
     const assignedSlots = new Set(this._assignedStems.values())
-    if (assignedSlots.size === 0) return
+    if (assignedSlots.size === 0) {return}
     const promises: Promise<void>[] = []
     for (const [slot, inst] of this._instances) {
       if ((inst.isActive || inst.hasFallback) && assignedSlots.has(slot)) {
@@ -212,7 +230,7 @@ export class StretchInstancePool {
   /** Применить loop ко всем активным */
   async scheduleLoopAll(start: number, end: number): Promise<void> {
     const assignedSlots = new Set(this._assignedStems.values())
-    if (assignedSlots.size === 0) return
+    if (assignedSlots.size === 0) {return}
     const promises: Promise<void>[] = []
     for (const [slot, inst] of this._instances) {
       if (inst.isActive && assignedSlots.has(slot)) {
@@ -225,7 +243,7 @@ export class StretchInstancePool {
   /** Снять loop со всех активных (M2, Корень B) */
   async scheduleLoopNoneAll(): Promise<void> {
     const assignedSlots = new Set(this._assignedStems.values())
-    if (assignedSlots.size === 0) return
+    if (assignedSlots.size === 0) {return}
     const promises: Promise<void>[] = []
     for (const [slot, inst] of this._instances) {
       if (inst.isActive && assignedSlots.has(slot)) {
@@ -239,7 +257,7 @@ export class StretchInstancePool {
   /** Seek всех к позиции */
   async scheduleSeekAll(time: number, rate: number): Promise<void> {
     const assignedSlots = new Set(this._assignedStems.values())
-    if (assignedSlots.size === 0) return
+    if (assignedSlots.size === 0) {return}
     const promises: Promise<void>[] = []
     for (const [slot, inst] of this._instances) {
       if ((inst.isActive || inst.hasFallback) && assignedSlots.has(slot)) {
@@ -252,7 +270,7 @@ export class StretchInstancePool {
   /** Стоп всех (включая фолбэк-инстансы) */
   stopAll(): void {
     for (const inst of this._instances.values()) {
-      if (inst.isActive || inst.hasFallback) inst.stop()
+      if (inst.isActive || inst.hasFallback) {inst.stop()}
     }
   }
 
@@ -274,7 +292,7 @@ export class StretchInstancePool {
 
   dispose(): void {
     this.stopAll()
-    for (const inst of this._instances.values()) inst.dispose()
+    for (const inst of this._instances.values()) {inst.dispose()}
     this._instances.clear()
     this._assignedStems.clear()
     this._assignedPriorities.clear()

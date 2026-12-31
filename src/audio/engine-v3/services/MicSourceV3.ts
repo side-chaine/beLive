@@ -33,17 +33,23 @@ export class MicSourceV3 {
   async acquire(): Promise<MediaStream> {
     this._refCount++;
     if (this._stream) return this._stream;
-    if (this._inflight) return this._inflight; // делим in-flight между UI-входами (REC + 🎤)
-    this._inflight = this._open().then((stream) => {
-      this._stream = stream;
-      this._inflight = null;
-      return stream;
-    }).catch((e) => {
+    if (!this._inflight) {
+      this._inflight = this._open().then((stream) => {
+        this._stream = stream;
+        this._inflight = null;
+        return stream;
+      }).catch((e) => {
+        this._inflight = null;
+        throw e;
+      });
+    }
+    // #9: каждый неудачный acquire откатывает СВОЙ refCount (раньше откатывался один на всех)
+    try {
+      return await this._inflight;
+    } catch (e) {
       this._refCount = Math.max(0, this._refCount - 1);
-      this._inflight = null;
       throw e;
-    });
-    return this._inflight;
+    }
   }
 
   /** Отдать стрим. При refCount=0 — dispose-tracks. */
@@ -58,10 +64,25 @@ export class MicSourceV3 {
     this._deviceId = id;
     try { localStorage.setItem(MIC_DEVICE_KEY, id); } catch { /* private mode */ }
     if (!this._stream) return;
+    // #9: дожидаемся in-flight acquire — не открываем второй getUserMedia параллельно
+    if (this._inflight) { try { await this._inflight; } catch { /* ignore */ } }
+    if (!this._stream) return;
     // Живой стрим: перезапуск на новом устройстве (refCount сохраняем).
-    // Если переоткрытие упало — стрим остаётся закрыт до следующего acquire (degraded, честный отказ).
+    // Если переоткрытие упало — стрим закрыт, refCount сброшен, ошибка проброшена (честный отказ).
     this._stop();
-    this._stream = await this._open();
+    try {
+      this._stream = await this._open();
+    } catch (e) {
+      this._refCount = 0;
+      throw e;
+    }
+  }
+
+  /** #9: принудительное освобождение (teardown/HMR): стрим закрыт, refCount/in-flight сброшены. */
+  dispose(): void {
+    this._stop();
+    this._refCount = 0;
+    this._inflight = null;
   }
 
   private _stop(): void {

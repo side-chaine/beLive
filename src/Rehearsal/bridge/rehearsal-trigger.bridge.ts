@@ -24,6 +24,8 @@ export class RehearsalTriggerBridge {
   private driftCheckInterval: ReturnType<typeof setInterval> | null = null;
   private telemetryStats = { worstDriftMs: 0, resyncCount: 0, lastReportAt: 0 };
   private statusEl: HTMLDivElement | null = null;
+  /** A.E.v.3: отписка от store в dispose (раньше subscribe не снимался — утечка на каждый мост) */
+  private _unsubStore: (() => void) | null = null;
 
   /** Сохраняем ссылку на handler для removeEventListener в dispose.
    *  [ПРАВКА ПО ЖИВОМУ ТЕСТУ 2026-07-07]: раньше обработчик ничего
@@ -51,7 +53,7 @@ export class RehearsalTriggerBridge {
    *  Нужна для теста телефона: не требует USB debugging,
    *  просто открываешь страницу и видишь цифры глазами. */
   private createStatusOverlay(): void {
-    if (this.statusEl) return;
+    if (this.statusEl) {return;}
     const el = document.createElement('div');
     el.id = 'bl-rehearsal-status';
     el.style.cssText = `
@@ -74,7 +76,7 @@ export class RehearsalTriggerBridge {
 
   private updateStatusOverlay(): void {
     const el = this.statusEl;
-    if (!el) return;
+    if (!el) {return;}
     const s = useRehearsalSessionStore.getState();
     const ae = (window as any).audioEngine;
     const driftMs = (() => {
@@ -113,10 +115,10 @@ export class RehearsalTriggerBridge {
     this.createStatusOverlay();
     this.updateStatusOverlay();
     // Обновляем плашку при любом изменении состояния сессии
-    useRehearsalSessionStore.subscribe(() => this.updateStatusOverlay());
+    this._unsubStore = useRehearsalSessionStore.subscribe(() => this.updateStatusOverlay());
 
     // ★ Teacher: авто-перехват play/pause/seek — broadcast через bridge
-    if (role === 'teacher') this.hijackAudioTransport();
+    if (role === 'teacher') {this.hijackAudioTransport();}
   }
 
   /** Патчит window.audioEngine.play/pause/seekTo — каждый вызов
@@ -130,7 +132,7 @@ export class RehearsalTriggerBridge {
     // (dispose не снимал патч — пересоздание моста = двойной broadcast) + ARC-2d сделал
     // ae.play живым async → broadcast ДО resolve с pre-play getCurrentTime + unhandled
     // rejection (тот же класс, что баг 21:00). Обёртки в _blHijackFns — restore в dispose.
-    if (ae.__blHijacked) return;
+    if (ae.__blHijacked) {return;}
     ae.__blHijacked = true;
     const wrap = <A extends unknown[]>(broadcastType: 'play' | 'pause' | 'seek', fn: (...a: A) => unknown) =>
       (...args: A) => {
@@ -164,8 +166,8 @@ export class RehearsalTriggerBridge {
 
   private handleControl(raw: unknown) {
     const envelope = safeParseEnvelope(raw);
-    if (!envelope) return;
-    if (!this.guard.accept(envelope)) return;
+    if (!envelope) {return;}
+    if (!this.guard.accept(envelope)) {return;}
 
     if (isStale(envelope)) {
       this.send({ type: 'sync-request' });
@@ -187,7 +189,7 @@ export class RehearsalTriggerBridge {
         this.applySnapshot(payload);
         break;
       case 'sync-request':
-        if (this.role === 'teacher') this.sendSnapshot();
+        if (this.role === 'teacher') {this.sendSnapshot();}
         break;
       case 'set-loop':
         useLoopStore.setState({
@@ -222,7 +224,7 @@ export class RehearsalTriggerBridge {
   private applyPlayPauseSeek(payload: any) {
     const ae = (window as any).audioEngine;
     const t = 'mediaTime' in payload ? payload.mediaTime : undefined;
-    if (t != null) ae?.seekTo?.(t);
+    if (t != null) {ae?.seekTo?.(t);}
     if (payload.type === 'play') {
       this.vclock.anchor(t ?? ae?.getCurrentTime?.() ?? 0, ae?.playbackRate ?? 1);
       this.playWithWatchdog(2, t);
@@ -243,7 +245,7 @@ export class RehearsalTriggerBridge {
   private onWorkerFire(msg: { id: string; firedAt: number }) {
     const merged = this.pendingApplies.get(msg.id);
     this.pendingApplies.delete(msg.id);
-    if (!merged) return;
+    if (!merged) {return;}
     const ae = (window as any).audioEngine;
     if (merged.mediaTime != null) {
       ae?.seekTo?.(merged.mediaTime);
@@ -278,7 +280,7 @@ export class RehearsalTriggerBridge {
       if (Math.abs(driftMs) > Math.abs(this.telemetryStats.worstDriftMs)) {
         this.telemetryStats.worstDriftMs = driftMs;
       }
-      if (Math.abs(driftMs) > 40) this.telemetryStats.resyncCount++;
+      if (Math.abs(driftMs) > 40) {this.telemetryStats.resyncCount++;}
       if (Date.now() - this.telemetryStats.lastReportAt > 10000) {
         console.log('[telemetry] drift:', this.telemetryStats.worstDriftMs.toFixed(1),
           'ms, resyncs:', this.telemetryStats.resyncCount);
@@ -311,7 +313,7 @@ export class RehearsalTriggerBridge {
   }
 
   private stopDriftMonitoring() {
-    if (this.driftCheckInterval != null) clearInterval(this.driftCheckInterval);
+    if (this.driftCheckInterval != null) {clearInterval(this.driftCheckInterval);}
     this.driftCheckInterval = null;
   }
 
@@ -340,7 +342,7 @@ export class RehearsalTriggerBridge {
     this.watchdog.start(
       () => ae?.getCurrentTime?.() ?? 0,
       () => {},
-      () => { if (retriesLeft > 0) this.playWithWatchdog(retriesLeft - 1); },
+      () => { if (retriesLeft > 0) {this.playWithWatchdog(retriesLeft - 1);} },
     );
   }
 
@@ -364,7 +366,7 @@ export class RehearsalTriggerBridge {
       useStemStore.getState().setStemVolume(stemId, volume);
     }
     (window as any).audioEngine?.seekTo?.(s.currentTime);
-    if ('playbackRate' in s) (window as any).audioEngine?.setPlaybackRate?.(s.playbackRate);
+    if ('playbackRate' in s) {(window as any).audioEngine?.setPlaybackRate?.(s.playbackRate);}
     this.vclock.anchor(s.currentTime, s.playbackRate ?? (window as any).audioEngine?.playbackRate ?? 1);
     // Сбрасываем отложенные apply'ы — snapshot приоритетнее, чем pending команды
     this.cancelPendingApplies();
@@ -409,13 +411,15 @@ export class RehearsalTriggerBridge {
     // BRG-2: снимаем hijack-обёртки (маркер + оригиналы) — пересоздание моста не наследует патч
     const ae = (window as any).audioEngine;
     if (ae?.__blHijacked) {
-      if (this._blHijackFns.play !== undefined) ae.play = this._blHijackFns.play;
-      if (this._blHijackFns.pause !== undefined) ae.pause = this._blHijackFns.pause;
-      if (this._blHijackFns.seekTo !== undefined) ae.seekTo = this._blHijackFns.seekTo;
-      if (this._blHijackFns.setCurrentTime !== undefined) ae.setCurrentTime = this._blHijackFns.setCurrentTime;
+      if (this._blHijackFns.play !== undefined) {ae.play = this._blHijackFns.play;}
+      if (this._blHijackFns.pause !== undefined) {ae.pause = this._blHijackFns.pause;}
+      if (this._blHijackFns.seekTo !== undefined) {ae.seekTo = this._blHijackFns.seekTo;}
+      if (this._blHijackFns.setCurrentTime !== undefined) {ae.setCurrentTime = this._blHijackFns.setCurrentTime;}
       delete ae.__blHijacked;
     }
     document.removeEventListener('visibilitychange', this.onVisibilityChange);
+    try { this._unsubStore?.(); } catch {}
+    this._unsubStore = null;
     this.cancelPendingApplies();
     this.clockWorker.terminate();
     this.watchdog.stop();
