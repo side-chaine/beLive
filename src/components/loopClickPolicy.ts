@@ -43,6 +43,23 @@ function isTargetInLoop(ctx: LoopClickContext, target: LoopClickTarget): boolean
   return false;
 }
 
+/**
+ * Time-based решение для seek, который не привязан к блоку (полоса прогресс-бара).
+ * Канон тот же: при активной петле клик ВНЕ [loopStartTime, loopEndTime) не двигает
+ * плейхед (blink), внутри — обычный seek. В отличие от decideLoopClick, здесь нет
+ * blockId/subIndex, поэтому принадлежность определяется строго по времени.
+ */
+export function decideLoopSeek(ctx: LoopClickContext, time: number): LoopClickDecision {
+  if (!ctx.isLooping) {return { action: 'seek', time };}
+  if (ctx.loopStartTime == null || ctx.loopEndTime == null) {return { action: 'seek', time };}
+  if (time < ctx.loopStartTime || time >= ctx.loopEndTime) {return { action: 'blink' };}
+  // Не пускаем seek точно в loopEnd: иначе петля мгновенно заворачивает на начало.
+  // Та же поправка, что в decideLoopClick (0.05 c).
+  const safeEnd = ctx.loopEndTime - 0.05;
+  if (safeEnd > ctx.loopStartTime && time >= safeEnd) {return { action: 'seek', time: safeEnd };}
+  return { action: 'seek', time };
+}
+
 export function decideLoopClick(ctx: LoopClickContext, target: LoopClickTarget): LoopClickDecision {
   if (!ctx.isLooping) {return { action: 'seek', time: target.time };}
   if (!isTargetInLoop(ctx, target)) {return { action: 'blink' };}

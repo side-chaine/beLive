@@ -25,6 +25,7 @@ import { getTransport } from '../audio/engine-v3';
 
 import styles from './RehearsalLyrics.module.css';
 import { WordHighlightLine } from '../triggers/WordHighlightLine';
+import { LoopBlockButton } from './LoopBlockButton';
 
 export function RehearsalLyrics() {
   const lines = useLyricsStore(s => s.lines);
@@ -845,6 +846,9 @@ export function RehearsalLyrics() {
             )}
           </div>
         )}
+        <div className={styles.plateRim} style={{ width: plateStyle.width }}>
+          <LoopBlockButton />
+        </div>
         <div ref={activeBlockRef} className={`${styles.activeBlock}${USE_SLOT_GRID && slotMatrix ? ` ${styles.slotMatrixActive}` : ''}`} 
           data-slot-group-id={activeSlotGroup?.id}
           data-slot-group-type={activeSlotGroup?.blockType}

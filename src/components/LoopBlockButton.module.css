@@ -1,0 +1,146 @@
+/* Loop seam: two mirrored hairlines flanking the loop command, inscribed in
+   the rim of the rehearsal glass. Functional contract and four states come
+   from LoopBlockButton.tsx unchanged. */
+
+.loopBtn {
+  --seam-amber: #ffb347;
+  --seam-line-color: var(--seam-amber);
+  --seam-hi: #ffd08a;
+  --seam-lit: #ffe3b6;
+  --seam-line: 0.72;
+
+  position: absolute;
+  top: 6px;
+  left: 24px;
+  display: inline-flex;
+  align-items: center;
+  width: 264px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--seam-amber);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  pointer-events: auto;
+  transition: color 0.2s ease;
+}
+
+.detail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 24px;
+}
+
+/* Identical mirrored hairlines: same length, same fade, same glow/opacity.
+   .lead fades out to the left, .trail to the right — perfect symmetry. */
+.lead,
+.trail {
+  flex: 1 1 0;
+  min-width: 36px;
+  max-width: 66px;
+  height: 2px;
+  border-radius: 1px;
+  opacity: var(--seam-line);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--seam-line-color) 55%, transparent);
+}
+.lead {
+  background: linear-gradient(90deg, transparent 0%, var(--seam-line-color) 100%);
+}
+.trail {
+  background: linear-gradient(90deg, var(--seam-line-color) 0%, transparent 100%);
+}
+
+.caption {
+  flex: 0 0 auto;
+  font-size: 14px;
+  line-height: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 0, 0, 0.75);
+}
+
+.loopBtn:focus-visible {
+  outline: 2px solid var(--seam-amber);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .loopBtn:hover {
+    --seam-line: 1;
+    --seam-hi: #ffe3b6;
+  }
+  .loopBtn:hover .caption {
+    color: #fff;
+  }
+}
+
+/* idle */
+.loopBtn[data-loop-state="idle"] {
+  --seam-line: 0.72;
+  color: var(--seam-amber);
+}
+
+/* replace: transfer, both lines dashed and pulsing 1.8s */
+.loopBtn[data-loop-state="replace"] {
+  --seam-line: 0.86;
+  color: var(--seam-hi);
+  animation: loopReplaceLead 1.8s ease-in-out infinite;
+}
+.loopBtn[data-loop-state="replace"] .lead,
+.loopBtn[data-loop-state="replace"] .trail {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--seam-line-color) 0 4px,
+    transparent 4px 7px
+  );
+}
+
+/* in-loop / in-loop-inner: both lines solid lit, 2.6s breath */
+.loopBtn[data-loop-state="in-loop"],
+.loopBtn[data-loop-state="in-loop-inner"] {
+  --seam-line: 1;
+  color: var(--seam-lit);
+  animation: loopHint 2.6s ease-in-out infinite;
+}
+.loopBtn[data-loop-state="in-loop"] .caption,
+.loopBtn[data-loop-state="in-loop-inner"] .caption {
+  color: #fff;
+}
+
+/* Glow only on the line; 0% === 100% for a neutral cycle */
+@keyframes loopHint {
+  0%, 100% { filter: drop-shadow(0 0 2px color-mix(in srgb, var(--seam-line-color) 28%, transparent)); }
+  50%      { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--seam-line-color) 65%, transparent)); }
+}
+
+/* Animating opacity (not an unregistered custom property) keeps the pulse smooth. */
+@keyframes loopReplaceLead {
+  0%, 100% { opacity: 0.55; }
+  50%      { opacity: 0.95; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loopBtn {
+    animation: none !important;
+    transition: none;
+  }
+}
+
+/* Touch: same visible detail, larger transparent hit area */
+@media (pointer: coarse) {
+  .loopBtn { height: 44px; }
+}
+
+/* Narrow glass: keep the centered caption, shorten both lines equally */
+@media (max-width: 720px) {
+  .loopBtn { width: 220px; }
+  .lead, .trail { min-width: 16px; max-width: 32px; }
+  .caption { font-size: 13px; }
+}

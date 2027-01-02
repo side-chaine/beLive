@@ -5,6 +5,8 @@ import { interruptPracticeSession } from '../exercises/exercise.interruption';
 import { getTransport } from '../audio/engine-v3';
 import { eventBus } from '../foundation/event-bus/event-bus';
 import { EventBusChannel } from '../foundation/event-bus/types';
+import { useLoopStore } from '../stores/loop.store';
+import { decideLoopSeek } from './loopClickPolicy';
 
 const MODE_COLORS: Record<string, string> = {
   concert: '#3498db',
@@ -42,20 +44,39 @@ export function TransportBar() {
         if (rect.width <= 0) {return;}
         const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
         const newTime = ratio * duration;
+        // A.E.v.3 · 31.12: при активной петле полоса прогресса подчинена тому же
+        // канону, что и клик по блоку (decideLoopClick): клик ВНЕ лупа не двигает
+        // плейхед и не «разбивает» активный блок — только подмигиваем границами
+        // петли (CustomEvent → WagonTrain.triggerLoopBlink).
+        const loopStore = useLoopStore.getState();
+        const decision = decideLoopSeek({
+          isLooping: loopStore.isLooping,
+          loopBlockIds: loopStore.loopBlockIds,
+          loopSubBlockKeys: loopStore.loopSubBlockKeys,
+          loopStartTime: loopStore.loopStartTime,
+          loopEndTime: loopStore.loopEndTime,
+        }, newTime);
+        if (decision.action === 'blink') {
+          if (typeof document !== 'undefined') {
+            document.dispatchEvent(new CustomEvent('loop-blink'));
+          }
+          return;
+        }
+        const targetTime = decision.time;
         const transport = getTransport();
         if (transport && transport.state !== 'idle' && ((window as any).__v3Active || transport.orchestrator.all().length > 0)) {
           // V3 path — seek через transport; publisher сам публикует seek-position-changed
           // через _onSeek (V3StatePublisher) — publishSeek здесь не дублируем (#TASK-013.4)
-          void transport.seek(newTime);
+          void transport.seek(targetTime);
         } else {
           // V2 fallback — байт-идентичен оригиналу (001 требование)
           // eventBus.publish тут ОСТАЁТСЯ — position-sync.seekSub подписан на него
           try {
-            getTransport()?.seek(newTime)
+            getTransport()?.seek(targetTime)
             eventBus.publish(EventBusChannel.Audio, 'seek-position-changed', {
-              currentTime: newTime, duration,
+              currentTime: targetTime, duration,
             })
-            useAudioStore.setState({ currentTime: newTime });
+            useAudioStore.setState({ currentTime: targetTime });
           } catch {}
         }
       });

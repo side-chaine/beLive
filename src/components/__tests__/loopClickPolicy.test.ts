@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { decideLoopClick, type LoopClickContext } from '../loopClickPolicy';
+import { decideLoopClick, decideLoopSeek, type LoopClickContext } from '../loopClickPolicy';
 
 const base: LoopClickContext = {
   isLooping: true,
@@ -66,3 +66,30 @@ describe('decideLoopClick · клик по блокам при активной 
     expect(decideLoopClick(raw, { blockId: 'y', time: 70 })).toEqual({ action: 'blink' });
   });
 });
+
+
+describe('decideLoopSeek · полоса прогресс-бара при активной петле', () => {
+  it('петля не активна → обычный seek в любую точку', () => {
+    expect(decideLoopSeek({ ...base, isLooping: false }, 10)).toEqual({ action: 'seek', time: 10 });
+  });
+
+  it('клик ВНЕ [loopStart, loopEnd) → blink (плейхед не двигаем, блок не разбиваем)', () => {
+    expect(decideLoopSeek(base, 10)).toEqual({ action: 'blink' });
+    expect(decideLoopSeek(base, 95)).toEqual({ action: 'blink' });
+    expect(decideLoopSeek(base, 60)).toEqual({ action: 'blink' }); // right-exclusive
+  });
+
+  it('клик ВНУТРИ лупа → seek ровно в эту точку', () => {
+    expect(decideLoopSeek(base, 40)).toEqual({ action: 'seek', time: 40 });
+    expect(decideLoopSeek(base, 50)).toEqual({ action: 'seek', time: 50 });
+    expect(decideLoopSeek(base, 59.9)).toEqual({ action: 'seek', time: 59.9 });
+  });
+
+  it('нет границ времени (raw без тайминга) → обычный seek', () => {
+    expect(decideLoopSeek({ ...base, loopStartTime: null, loopEndTime: null }, 10)).toEqual({ action: 'seek', time: 10 });
+  });
+});
+
+  it("клик у самой правой кромки лупа → clamp на end-0.05 (не мгновенный wrap)", () => {
+    expect(decideLoopSeek(base, 59.99)).toEqual({ action: "seek", time: 59.95 });
+  });
