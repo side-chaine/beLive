@@ -706,3 +706,16 @@
 .slotMatrixActive .line > .loopBoundary:hover::after {
   transform: translate(-50%, -50%) scale(1);
 }
+
+/* Loop seam (Astra 6.3 · Knopka): zero-height rim inside .root, sharing
+   .activeBlock width/alignment so the loop control is inscribed in the rim
+   of the same glass, not stuck in the header. z-index above .loopBoundary (20). */
+.plateRim {
+  position: relative;
+  width: 80%;
+  max-width: 900px;
+  height: 0;
+  flex: 0 0 0;
+  z-index: 21;
+  pointer-events: none;
+}
